@@ -1,2 +1,1 @@
-# sdks
-work in progress
+# Hyperfluid SDKs
