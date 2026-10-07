@@ -5,36 +5,6 @@
     "version": "0.1.0"
   },
   "paths": {
-    "/.well-known/terraform.json": {
-      "get": {
-        "tags": [
-          "Terraform Registry"
-        ],
-        "operationId": "well_known",
-        "responses": {
-          "200": {
-            "description": "Terraform service discovery",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DiscoveryResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/dev/forgejo/{harbor_id}/repositories": {
       "get": {
         "tags": [
@@ -5004,231 +4974,6 @@
         }
       }
     },
-    "/api/internal/iceberg-optimize/{optimize_name}/runs": {
-      "post": {
-        "tags": [
-          "iceberg::optimize"
-        ],
-        "summary": "The runner announcing itself before it touches a table.",
-        "description": "This is what makes a SCHEDULED run visible: nothing else creates a row for\nit. It also hands the runner back the snapshot each table was left at by the\nlast successful run, which is what `skip_unchanged` compares against.",
-        "operationId": "register_optimize_run",
-        "parameters": [
-          {
-            "name": "optimize_name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RegisterOptimizeRunRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Run registered",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RegisterOptimizeRunResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "No optimize config for this resource",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/internal/iceberg-optimize/{optimize_name}/runs/{run_id}/status": {
-      "patch": {
-        "tags": [
-          "iceberg::optimize"
-        ],
-        "summary": "A runner report for ONE run.",
-        "description": "Writes are ignored once the row is terminal, so a pod that comes back after\nthe reaper settled its run cannot rewrite the outcome. That case answers 200\nwith `updated: false` rather than an error: the runner has nothing to retry.",
-        "operationId": "patch_optimize_run_status",
-        "parameters": [
-          {
-            "name": "optimize_name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "run_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateOptimizeRunStatusRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Report accepted (see `updated`)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OptimizeStatusAck"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "No optimize config for this resource",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/internal/iceberg-optimize/{optimize_name}/status": {
-      "patch": {
-        "tags": [
-          "iceberg::optimize"
-        ],
-        "summary": "DEPRECATED — the run-less callback a pre-registration runner sends.",
-        "description": "Kept only so a Job already in flight across an upgrade can still report\ninstead of being reaped. It resolves to the newest run of this config that\nis still `running`, and does nothing when there is none — which is the\nhonest answer: without a run id there is no row such a report belongs to.\nDelete once no cluster runs an optimizer image older than the registration\nendpoint.",
-        "operationId": "patch_optimize_status",
-        "parameters": [
-          {
-            "name": "optimize_name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateOptimizeRunStatusRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Report accepted (see `updated`)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OptimizeStatusAck"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "No optimize config for this resource",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/v1/app-templates": {
       "get": {
         "tags": [
@@ -5460,7 +5205,7 @@
           {
             "name": "start_date",
             "in": "query",
-            "description": "Start of the time window (ISO 8601)",
+            "description": "Start of the time window (ISO 8601). Defaults to 7 days before `end_date` (or now); the response's `window_start` says what was applied",
             "required": false,
             "schema": {
               "type": "string"
@@ -5494,13 +5239,12 @@
             }
           },
           {
-            "name": "page",
+            "name": "cursor",
             "in": "query",
-            "description": "Zero-based page index (default 0)",
+            "description": "The `next_cursor` of the previous page, unchanged; omit for the newest page",
             "required": false,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           },
           {
@@ -5520,7 +5264,17 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PaginatedResponse_ListAuditLogItem"
+                  "$ref": "#/components/schemas/AuditLogPage_ListAuditLogItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A malformed `cursor`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
                 }
               }
             }
@@ -5566,7 +5320,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/bifrost/info": {
@@ -5597,7 +5354,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/caas/resource-tiers": {
@@ -5719,7 +5479,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/config": {
@@ -5759,7 +5522,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/context-providers/{provider_id}": {
@@ -11178,6 +10944,19 @@
             }
           }
         ],
+        "requestBody": {
+          "description": "The raw object, at most 2 GiB. The request's `Content-Type` becomes the object's.",
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary",
+                "description": "The raw object, documented as `string`/`binary` so generated clients take a\n`Blob`/byte stream rather than a JSON array of integers."
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "201": {
             "description": "Object uploaded"
@@ -13140,7 +12919,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/invitations/{token}/identity-providers": {
@@ -13204,7 +12986,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/invitations/{token}/preview": {
@@ -13265,7 +13050,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/invitations/{token}/redeem": {
@@ -13418,7 +13206,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/kafka-services/{kafka_service_id}": {
@@ -14083,82 +13874,6 @@
         }
       }
     },
-    "/api/v1/newsletter/unsubscribe/{token}": {
-      "get": {
-        "tags": [
-          "Newsletter"
-        ],
-        "summary": "Render the confirmation page.",
-        "description": "Deliberately does **not** opt anyone out. Corporate mail scanners, link\ncheckers and chat link-preview bots follow every URL in a message before a\nhuman sees it; acting on the GET would unsubscribe people who never clicked.\nThe page's button issues the POST below.\n\nAnswers 200 for an unknown token too. Telling a caller whether a token\nexists turns this route into an oracle for guessing them, and there is\nnothing a real recipient can do with the distinction anyway.",
-        "operationId": "unsubscribe_page",
-        "parameters": [
-          {
-            "name": "token",
-            "in": "path",
-            "description": "Per-user unsubscribe token from the email",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Confirmation page",
-            "content": {
-              "text/html": {}
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Newsletter"
-        ],
-        "summary": "Record the opt-out.",
-        "description": "Serves two callers with one handler: the confirmation form above, and the\nmail provider's RFC 8058 one-click POST (body `List-Unsubscribe=One-Click`,\nwhich needs no parsing — the URL identifies the person, and there is only\none thing to do).\n\nIdempotent, and 200 whether or not the token matched: a recipient who\nclicks twice, or whose provider POSTs after they already used the link, has\ndone nothing wrong and should see the same confirmation.",
-        "operationId": "unsubscribe_submit",
-        "parameters": [
-          {
-            "name": "token",
-            "in": "path",
-            "description": "Per-user unsubscribe token from the email",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Opt-out recorded",
-            "content": {
-              "text/html": {}
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/v1/open-data/catalog": {
       "get": {
         "tags": [
@@ -14187,7 +13902,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/opendata/connectors": {
@@ -14228,7 +13946,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/opendata/ingestions": {
@@ -14382,12 +14103,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "shared_secret": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/organizations/crd": {
@@ -14808,12 +14524,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "shared_secret": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/organizations/{organization_id}/access": {
@@ -22205,12 +21916,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "shared_secret": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/organizations/{organization_id}/harbors/crd": {
@@ -28262,12 +27968,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "shared_secret": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}": {
@@ -35718,7 +35419,7 @@
           {
             "name": "harbor_id",
             "in": "query",
-            "description": "Restrict to one harbor of this organization (exact match). Absent\nmatches every pipeline in the org.",
+            "description": "Restrict to one harbor of this organization (exact match). Absent\nmatches every pipeline in the org. The request is authorized against\nthis harbor when it is given and against the whole organization when it\nis not, so a grant scoped to one harbor admits only a request that names\nthat harbor.",
             "required": false,
             "schema": {
               "type": "string",
@@ -35790,7 +35491,7 @@
           {
             "name": "harbor_id",
             "in": "query",
-            "description": "Restrict the counts and `recent` rows to one harbor of this organization\n(exact match). Absent covers the whole org.",
+            "description": "Restrict the counts and `recent` rows to one harbor of this organization\n(exact match). Absent covers the whole org. Authorized as the list route\nis: against this harbor when given, against the whole organization when\nnot.",
             "required": false,
             "schema": {
               "type": "string",
@@ -36012,6 +35713,16 @@
               }
             }
           },
+          "404": {
+            "description": "The pipeline does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -36065,6 +35776,26 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pipeline not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The pipeline runs outside its environment's namespace; delete it and create it again",
             "content": {
               "application/json": {
                 "schema": {
@@ -36186,7 +35917,7 @@
           "Pipelines"
         ],
         "summary": "Re-resolves S3 credentials for every S3 connection in the pipeline CRD and\npatches the CRD `spec.pipelineConfig.raw`. Intended to be called after an\norg has migrated off a legacy DataDock to the shared per-Org RGW (#2228) so\nscheduled pipeline runs pick up the new credentials without operator\nrecreating the pipeline.",
-        "description": "Returns:\n- `200` with the per-connection backing sources on success\n- `404` if neither the DB row nor the CRD for the pipeline exists\n- `409` if the pipeline currently has a run in `Running` status — swapping\n   creds out from under a running task would corrupt the in-flight transfer",
+        "description": "Returns:\n- `200` with the per-connection backing sources on success\n- `404` if neither the DB row nor the CRD for the pipeline exists\n- `409` if the pipeline currently has a run in `Running` status — swapping\n   creds out from under a running task would corrupt the in-flight transfer\n- `409` if the pipeline's CR runs outside its environment's namespace, where\n   no refresh can reach it; deleting the pipeline and creating it again can",
         "operationId": "refresh_pipeline_credentials",
         "parameters": [
           {
@@ -36402,6 +36133,26 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pipeline not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The pipeline runs outside its environment's namespace; delete it and create it again",
             "content": {
               "application/json": {
                 "schema": {
@@ -36855,6 +36606,26 @@
               }
             }
           },
+          "404": {
+            "description": "Pipeline not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The pipeline runs outside its environment's namespace; delete it and create it again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -36900,6 +36671,16 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pipeline not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -37986,7 +37767,7 @@
           {
             "name": "prefix",
             "in": "query",
-            "description": "Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`).",
+            "description": "Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the\nsecrets directly in it; its sub-folders come back as `common_prefixes`.",
             "required": false,
             "schema": {
               "type": "string",
@@ -38172,7 +37953,7 @@
           {
             "name": "prefix",
             "in": "query",
-            "description": "Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`).",
+            "description": "Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the\nsecrets directly in it, not those of its sub-folders.",
             "required": false,
             "schema": {
               "type": "string",
@@ -41458,7 +41239,7 @@
           {
             "name": "from",
             "in": "query",
-            "description": "Start of the time window (ISO 8601)",
+            "description": "Start of the time window (ISO 8601). Defaults to 7 days before `to` (or now); the response's `window_start` says what was applied",
             "required": false,
             "schema": {
               "type": "string"
@@ -41474,13 +41255,12 @@
             }
           },
           {
-            "name": "page",
+            "name": "cursor",
             "in": "query",
-            "description": "Zero-based page index (default 0)",
+            "description": "The `next_cursor` of the previous page, unchanged; omit for the newest page",
             "required": false,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           },
           {
@@ -41500,13 +41280,13 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PaginatedResponse_AuditEntry"
+                  "$ref": "#/components/schemas/AuditLogPage_AuditEntry"
                 }
               }
             }
           },
           "400": {
-            "description": "Unknown `kind`, or an empty `source`",
+            "description": "Unknown `kind`, an empty `source`, or a malformed `cursor`",
             "content": {
               "application/json": {
                 "schema": {
@@ -41730,7 +41510,7 @@
           {
             "name": "from",
             "in": "query",
-            "description": "Start timestamp (ISO 8601)",
+            "description": "Start timestamp (ISO 8601). Defaults to 7 days before `to` (or now)",
             "required": false,
             "schema": {
               "type": "string"
@@ -42177,12 +41957,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "api_key": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/orgs/{organization_id}/data-docks/{data_dock_id}/security/effective": {
@@ -44768,7 +44543,7 @@
       }
     },
     "/api/v1/refs/count": {
-      "get": {
+      "post": {
         "tags": [
           "Pipelines"
         ],
@@ -45505,7 +45280,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/signup-requests": {
@@ -45556,7 +45334,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/signup-requests/{id}/verify": {
@@ -45622,7 +45403,10 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     },
     "/api/v1/tiny-query/cancel/{trino_query_id}": {
@@ -46303,12 +46087,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "api_key": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/users": {
@@ -46761,540 +46540,6 @@
         }
       }
     },
-    "/downloads/hfctl-darwin-aarch64": {
-      "get": {
-        "tags": [
-          "CLI"
-        ],
-        "operationId": "download_darwin_aarch64",
-        "responses": {
-          "200": {
-            "description": "hfctl binary for macOS aarch64 (Apple Silicon)",
-            "content": {
-              "application/octet-stream": {}
-            }
-          },
-          "404": {
-            "description": "Binary not yet built",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/downloads/hfctl-darwin-aarch64.sha256": {
-      "get": {
-        "tags": [
-          "CLI"
-        ],
-        "operationId": "download_darwin_aarch64_sha256",
-        "responses": {
-          "200": {
-            "description": "SHA-256 checksum for the macOS aarch64 binary",
-            "content": {
-              "text/plain": {}
-            }
-          },
-          "404": {
-            "description": "Binary not yet built",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/downloads/hfctl-darwin-x86_64": {
-      "get": {
-        "tags": [
-          "CLI"
-        ],
-        "operationId": "download_darwin_x86",
-        "responses": {
-          "200": {
-            "description": "hfctl binary for macOS x86_64 (Intel)",
-            "content": {
-              "application/octet-stream": {}
-            }
-          },
-          "404": {
-            "description": "Binary not yet built",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/downloads/hfctl-darwin-x86_64.sha256": {
-      "get": {
-        "tags": [
-          "CLI"
-        ],
-        "operationId": "download_darwin_x86_sha256",
-        "responses": {
-          "200": {
-            "description": "SHA-256 checksum for the macOS x86_64 binary",
-            "content": {
-              "text/plain": {}
-            }
-          },
-          "404": {
-            "description": "Binary not yet built",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/downloads/hfctl-linux-aarch64": {
-      "get": {
-        "tags": [
-          "CLI"
-        ],
-        "operationId": "download_aarch64",
-        "responses": {
-          "200": {
-            "description": "hfctl binary for Linux aarch64",
-            "content": {
-              "application/octet-stream": {}
-            }
-          },
-          "404": {
-            "description": "Binary not yet built",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/downloads/hfctl-linux-aarch64.sha256": {
-      "get": {
-        "tags": [
-          "CLI"
-        ],
-        "operationId": "download_aarch64_sha256",
-        "responses": {
-          "200": {
-            "description": "SHA-256 checksum for the aarch64 binary",
-            "content": {
-              "text/plain": {}
-            }
-          },
-          "404": {
-            "description": "Binary not yet built",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/downloads/hfctl-linux-x86_64": {
-      "get": {
-        "tags": [
-          "CLI"
-        ],
-        "operationId": "download_x86",
-        "responses": {
-          "200": {
-            "description": "hfctl binary for Linux x86_64",
-            "content": {
-              "application/octet-stream": {}
-            }
-          },
-          "404": {
-            "description": "Binary not yet built",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/downloads/hfctl-linux-x86_64.sha256": {
-      "get": {
-        "tags": [
-          "CLI"
-        ],
-        "operationId": "download_x86_sha256",
-        "responses": {
-          "200": {
-            "description": "SHA-256 checksum for the x86_64 binary",
-            "content": {
-              "text/plain": {}
-            }
-          },
-          "404": {
-            "description": "Binary not yet built",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/downloads/hfctl-windows-x86_64.exe": {
-      "get": {
-        "tags": [
-          "CLI"
-        ],
-        "operationId": "download_windows_x86",
-        "responses": {
-          "200": {
-            "description": "hfctl binary for Windows x86_64",
-            "content": {
-              "application/octet-stream": {}
-            }
-          },
-          "404": {
-            "description": "Binary not yet built",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/downloads/hfctl-windows-x86_64.exe.sha256": {
-      "get": {
-        "tags": [
-          "CLI"
-        ],
-        "operationId": "download_windows_x86_sha256",
-        "responses": {
-          "200": {
-            "description": "SHA-256 checksum for the Windows x86_64 binary",
-            "content": {
-              "text/plain": {}
-            }
-          },
-          "404": {
-            "description": "Binary not yet built",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/downloads/install.ps1": {
-      "get": {
-        "tags": [
-          "CLI"
-        ],
-        "operationId": "download_install_ps1",
-        "responses": {
-          "200": {
-            "description": "hfctl install script for Windows (PowerShell) with console URL baked in",
-            "content": {
-              "text/plain": {}
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/downloads/install.sh": {
-      "get": {
-        "tags": [
-          "CLI"
-        ],
-        "operationId": "download_install_sh",
-        "responses": {
-          "200": {
-            "description": "hfctl install script with console URL baked in",
-            "content": {
-              "text/x-sh": {}
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/downloads/terraform-provider/{version}/{filename}": {
-      "get": {
-        "tags": [
-          "Terraform Registry"
-        ],
-        "operationId": "download_artifact",
-        "parameters": [
-          {
-            "name": "version",
-            "in": "path",
-            "description": "Provider version",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filename",
-            "in": "path",
-            "description": "Artifact filename (zip / SHA256SUMS / .sig)",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Provider artifact (zip / SHA256SUMS / .sig)"
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/registry/token": {
-      "get": {
-        "tags": [
-          "Registry"
-        ],
-        "operationId": "issue_registry_token",
-        "parameters": [
-          {
-            "name": "service",
-            "in": "query",
-            "description": "The registry's advertised service name (echoed into the JWT `aud`).",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "scope",
-            "in": "query",
-            "description": "Requested scope. Docker repeats `scope` once per requested repository;\nthe handler collects **all** occurrences (this doc shows one).",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "offline_token",
-            "in": "query",
-            "description": "Docker requests a refreshable token. v1 mints short-lived tokens only.",
-            "required": false,
-            "schema": {
-              "type": "boolean"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Minted registry JWT (Docker token-auth)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RegistryTokenResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing/invalid Basic credentials — Bearer challenge returned",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Authenticated but not authorized for the requested scope",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Signing key not yet available (cert-manager Secret not mounted)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/providers/{namespace}/{provider_type}/versions": {
       "get": {
         "tags": [
@@ -47342,84 +46587,10 @@
               }
             }
           }
-        }
-      }
-    },
-    "/v1/providers/{namespace}/{provider_type}/{version}/download/{os}/{arch}": {
-      "get": {
-        "tags": [
-          "Terraform Registry"
-        ],
-        "operationId": "download",
-        "parameters": [
-          {
-            "name": "namespace",
-            "in": "path",
-            "description": "Provider namespace",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "provider_type",
-            "in": "path",
-            "description": "Provider type",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "version",
-            "in": "path",
-            "description": "Provider version",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "os",
-            "in": "path",
-            "description": "Target operating system",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "arch",
-            "in": "path",
-            "description": "Target architecture",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Download metadata for a provider build",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DownloadResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
+        },
+        "security": [
+          {}
+        ]
       }
     }
   },
@@ -50368,6 +49539,31 @@
           }
         }
       },
+      "AuditActor": {
+        "type": "object",
+        "description": "The person behind a decision, when its `oauth_id` resolved to a console user.",
+        "required": [
+          "id",
+          "first_name",
+          "last_name",
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "first_name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_name": {
+            "type": "string"
+          }
+        }
+      },
       "AuditActorKind": {
         "type": "string",
         "description": "Which kind of principal an audited `oauth_id` resolved to. `Platform` is a\nclient the operator provisioned for the platform's own components in the\norg's realm (Bifrost, the dock's Trino OAuth client, object-storage STS —\nsee `platform_identities`). `Unknown` covers both a human with no\n`user_identities` row yet and a subject nobody owns.",
@@ -50384,6 +49580,7 @@
         "required": [
           "id",
           "kind",
+          "organization_id",
           "timestamp",
           "oauth_id",
           "actor_kind",
@@ -50483,6 +49680,11 @@
           },
           "oauth_id": {
             "type": "string"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Always the row's real org, projected on every branch of the union — including on the\ncross-org internal read, where it is what lets the cockpit label/filter the merged stream\nclient-side (the cockpit maps ids to names itself via its own org list, never the reverse)."
           },
           "output_bytes": {
             "type": "integer",
@@ -50895,6 +50097,321 @@
             "format": "date-time",
             "description": "Every decision ingested up to this instant has been rolled up into the durable log;\n`None` until the first rollup has run (or with no audit warehouse configured).",
             "nullable": true
+          }
+        }
+      },
+      "AuditLogPage_AuditEntry": {
+        "type": "object",
+        "description": "One keyset-paged slice of an audit read. No total: counting needs a second full scan, so a\nreader pages forward by `next_cursor` until `has_more` is false.",
+        "required": [
+          "data",
+          "has_more",
+          "window_start"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "One row in the unified audit log; a query and an event share the same columns.",
+              "required": [
+                "id",
+                "kind",
+                "organization_id",
+                "timestamp",
+                "oauth_id",
+                "actor_kind",
+                "event_type",
+                "resources",
+                "columns_accessed"
+              ],
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "description": "The OPA operation for an event (`GetObject`, …); `None` for a query row.",
+                  "nullable": true
+                },
+                "actor_kind": {
+                  "$ref": "#/components/schemas/AuditActorKind"
+                },
+                "allow": {
+                  "type": "boolean",
+                  "description": "Overall verdict; `None` when no boolean decision contributed one (filter-only).",
+                  "nullable": true
+                },
+                "client_source": {
+                  "type": "string",
+                  "description": "`context.source` — the client that submitted the query (`trino-cli`, `bifrost`, …).",
+                  "nullable": true
+                },
+                "client_trace_tag": {
+                  "type": "string",
+                  "description": "The submitting Hyperfluid client's own id for the statement (tinyQuery\nhistory id, Bifrost access-event `query_id`); `None` for other clients.",
+                  "nullable": true
+                },
+                "columns_accessed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "`catalog.schema.table.column`, from `metadata.tables[].columns[]`."
+                },
+                "completed_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "nullable": true
+                },
+                "cpu_time_ms": {
+                  "type": "integer",
+                  "format": "int64",
+                  "nullable": true
+                },
+                "data_dock_id": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "decision_count": {
+                  "type": "integer",
+                  "format": "int64",
+                  "description": "Number of OPA decisions compacted into a query row; `None` for events.",
+                  "nullable": true
+                },
+                "error_code": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "event": {
+                  "$ref": "#/components/schemas/AuditLogEvent",
+                  "nullable": true
+                },
+                "event_type": {
+                  "type": "string",
+                  "description": "The bronze `event_type` (`data_dock_opa_evaluation`, `console_authz_decision`, …)."
+                },
+                "failure_message": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "id": {
+                  "type": "string",
+                  "description": "`query_id` for a query, `record_id` for an event — the drill-down key."
+                },
+                "ingested_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "When the platform received the (last) decision behind this row — the arrival-time twin of\n`timestamp`, so a reader can tell a late-arriving row from a late-happening one.",
+                  "nullable": true
+                },
+                "input_bytes": {
+                  "type": "integer",
+                  "format": "int64",
+                  "nullable": true
+                },
+                "input_rows": {
+                  "type": "integer",
+                  "format": "int64",
+                  "nullable": true
+                },
+                "kind": {
+                  "$ref": "#/components/schemas/AuditEntryKind"
+                },
+                "oauth_id": {
+                  "type": "string"
+                },
+                "organization_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Always the row's real org, projected on every branch of the union — including on the\ncross-org internal read, where it is what lets the cockpit label/filter the merged stream\nclient-side (the cockpit maps ids to names itself via its own org list, never the reverse)."
+                },
+                "output_bytes": {
+                  "type": "integer",
+                  "format": "int64",
+                  "nullable": true
+                },
+                "output_rows": {
+                  "type": "integer",
+                  "format": "int64",
+                  "nullable": true
+                },
+                "peak_memory_bytes": {
+                  "type": "integer",
+                  "format": "int64",
+                  "nullable": true
+                },
+                "platform_client_id": {
+                  "type": "string",
+                  "description": "Set only when `actor_kind` is `platform` — the provisioned client's\nKeycloak `client_id` (`<dock>-bifrost-sa`, `<org>-storage-sa`, …).",
+                  "nullable": true
+                },
+                "query_state": {
+                  "type": "string",
+                  "description": "`FINISHED` / `FAILED` (Trino's own `QueryState`, passed through verbatim).",
+                  "nullable": true
+                },
+                "queued_time_ms": {
+                  "type": "integer",
+                  "format": "int64",
+                  "nullable": true
+                },
+                "resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Tables touched (query) or the single resource id (event), best-effort."
+                },
+                "restricted": {
+                  "type": "boolean",
+                  "description": "The query ran but a row filter or column mask shaped the result. Query rows only.",
+                  "nullable": true
+                },
+                "service_account_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Set only when `actor_kind` is `service_account` — the console\n`service_accounts.id`, so the UI can link to the account.",
+                  "nullable": true
+                },
+                "service_account_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "source": {
+                  "type": "string",
+                  "description": "`trino` / `s3-gateway` / `console` — origin of the action.",
+                  "nullable": true
+                },
+                "sql": {
+                  "type": "string",
+                  "description": "The rest of this block is populated only once the Trino query-completion\nlistener's event has landed for this query (ADR-0040 roadmap item 4) —\n`None`/empty on a query row until then, and always `None`/empty on an\nevent row (the `access_events` branch of the union projects NULLs).",
+                  "nullable": true
+                },
+                "sql_truncated": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "When the action happened (a query's start, an event's original timestamp)."
+                },
+                "update_type": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "user_email": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "user_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "wall_time_ms": {
+                  "type": "integer",
+                  "format": "int64",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Pass back as `cursor` for the next page; `None` on the last page.",
+            "nullable": true
+          },
+          "window_start": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Earliest instant the read covered: the caller's `from`, or the default window's start.\nRows older than this were not searched."
+          }
+        }
+      },
+      "AuditLogPage_ListAuditLogItem": {
+        "type": "object",
+        "description": "One keyset-paged slice of an audit read. No total: counting needs a second full scan, so a\nreader pages forward by `next_cursor` until `has_more` is false.",
+        "required": [
+          "data",
+          "has_more",
+          "window_start"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "created_at",
+                "oauth_id",
+                "actor_kind",
+                "organization_id",
+                "event",
+                "original_timestamp"
+              ],
+              "properties": {
+                "actor_kind": {
+                  "$ref": "#/components/schemas/AuditActorKind"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "event": {
+                  "$ref": "#/components/schemas/AuditLogEvent"
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "oauth_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "organization_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "original_timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "platform_client_id": {
+                  "type": "string",
+                  "description": "Set only when `actor_kind` is `platform` — see `AuditEntry::platform_client_id`.",
+                  "nullable": true
+                },
+                "service_account_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Set only when `actor_kind` is `service_account`.",
+                  "nullable": true
+                },
+                "service_account_name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "user": {
+                  "$ref": "#/components/schemas/AuditActor",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Pass back as `cursor` for the next page; `None` on the last page.",
+            "nullable": true
+          },
+          "window_start": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Earliest instant the read covered: the caller's `from`, or the default window's start.\nRows older than this were not searched."
           }
         }
       },
@@ -53527,6 +53044,7 @@
           "container",
           "pod",
           "init_container",
+          "internal",
           "image_ref",
           "ready",
           "pod_phase",
@@ -53545,6 +53063,10 @@
           },
           "init_container": {
             "type": "boolean"
+          },
+          "internal": {
+            "type": "boolean",
+            "description": "Platform machinery rather than the organization's own container.\nAlways `false` in an organization-facing response (those rows are\nfiltered out, see [`Audience`]); the cockpit renders it as a badge."
           },
           "last_termination_exit_code": {
             "type": "integer",
@@ -59138,17 +58660,6 @@
           }
         }
       },
-      "DiscoveryResponse": {
-        "type": "object",
-        "required": [
-          "providers.v1"
-        ],
-        "properties": {
-          "providers.v1": {
-            "type": "string"
-          }
-        }
-      },
       "DomainVerificationResponse": {
         "type": "object",
         "required": [
@@ -59220,53 +58731,6 @@
           "pending",
           "verified"
         ]
-      },
-      "DownloadResponse": {
-        "type": "object",
-        "required": [
-          "protocols",
-          "os",
-          "arch",
-          "filename",
-          "download_url",
-          "shasums_url",
-          "shasums_signature_url",
-          "shasum",
-          "signing_keys"
-        ],
-        "properties": {
-          "arch": {
-            "type": "string"
-          },
-          "download_url": {
-            "type": "string",
-            "description": "Root-relative; Terraform resolves it against the registry host it queried."
-          },
-          "filename": {
-            "type": "string"
-          },
-          "os": {
-            "type": "string"
-          },
-          "protocols": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "shasum": {
-            "type": "string"
-          },
-          "shasums_signature_url": {
-            "type": "string"
-          },
-          "shasums_url": {
-            "type": "string"
-          },
-          "signing_keys": {
-            "$ref": "#/components/schemas/SigningKeys"
-          }
-        }
       },
       "DownloadServiceAccountResponse": {
         "type": "object",
@@ -61266,21 +60730,6 @@
             "type": "integer",
             "format": "int32",
             "description": "Runners currently executing a job."
-          }
-        }
-      },
-      "GpgPublicKey": {
-        "type": "object",
-        "required": [
-          "key_id",
-          "ascii_armor"
-        ],
-        "properties": {
-          "ascii_armor": {
-            "type": "string"
-          },
-          "key_id": {
-            "type": "string"
           }
         }
       },
@@ -64289,7 +63738,7 @@
             "nullable": true
           },
           "user": {
-            "$ref": "#/components/schemas/User",
+            "$ref": "#/components/schemas/AuditActor",
             "nullable": true
           }
         }
@@ -67463,18 +66912,6 @@
           }
         }
       },
-      "OptimizeStatusAck": {
-        "type": "object",
-        "description": "Whether a report actually moved a row.",
-        "required": [
-          "updated"
-        ],
-        "properties": {
-          "updated": {
-            "type": "boolean"
-          }
-        }
-      },
       "OptimizeTableResult": {
         "type": "object",
         "description": "What one table looked like before and after its operations ran.\n\nTrino's `ALTER TABLE … EXECUTE optimize` reports nothing about what it did,\nso these are measured by the runner from the table's own `$files` and\n`$snapshots` metadata tables on either side of the operations. `None` means\nthe measurement itself failed — never zero, which would read as \"nothing to\nreclaim\".",
@@ -68142,350 +67579,6 @@
             "items": {
               "$ref": "#/components/schemas/WorkloadRow"
             }
-          }
-        }
-      },
-      "PaginatedResponse_AuditEntry": {
-        "type": "object",
-        "required": [
-          "meta",
-          "data"
-        ],
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "description": "One row in the unified audit log; a query and an event share the same columns.",
-              "required": [
-                "id",
-                "kind",
-                "timestamp",
-                "oauth_id",
-                "actor_kind",
-                "event_type",
-                "resources",
-                "columns_accessed"
-              ],
-              "properties": {
-                "action": {
-                  "type": "string",
-                  "description": "The OPA operation for an event (`GetObject`, …); `None` for a query row.",
-                  "nullable": true
-                },
-                "actor_kind": {
-                  "$ref": "#/components/schemas/AuditActorKind"
-                },
-                "allow": {
-                  "type": "boolean",
-                  "description": "Overall verdict; `None` when no boolean decision contributed one (filter-only).",
-                  "nullable": true
-                },
-                "client_source": {
-                  "type": "string",
-                  "description": "`context.source` — the client that submitted the query (`trino-cli`, `bifrost`, …).",
-                  "nullable": true
-                },
-                "client_trace_tag": {
-                  "type": "string",
-                  "description": "The submitting Hyperfluid client's own id for the statement (tinyQuery\nhistory id, Bifrost access-event `query_id`); `None` for other clients.",
-                  "nullable": true
-                },
-                "columns_accessed": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "`catalog.schema.table.column`, from `metadata.tables[].columns[]`."
-                },
-                "completed_at": {
-                  "type": "string",
-                  "format": "date-time",
-                  "nullable": true
-                },
-                "cpu_time_ms": {
-                  "type": "integer",
-                  "format": "int64",
-                  "nullable": true
-                },
-                "data_dock_id": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "decision_count": {
-                  "type": "integer",
-                  "format": "int64",
-                  "description": "Number of OPA decisions compacted into a query row; `None` for events.",
-                  "nullable": true
-                },
-                "error_code": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "event": {
-                  "$ref": "#/components/schemas/AuditLogEvent",
-                  "nullable": true
-                },
-                "event_type": {
-                  "type": "string",
-                  "description": "The bronze `event_type` (`data_dock_opa_evaluation`, `console_authz_decision`, …)."
-                },
-                "failure_message": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "id": {
-                  "type": "string",
-                  "description": "`query_id` for a query, `record_id` for an event — the drill-down key."
-                },
-                "ingested_at": {
-                  "type": "string",
-                  "format": "date-time",
-                  "description": "When the platform received the (last) decision behind this row — the arrival-time twin of\n`timestamp`, so a reader can tell a late-arriving row from a late-happening one.",
-                  "nullable": true
-                },
-                "input_bytes": {
-                  "type": "integer",
-                  "format": "int64",
-                  "nullable": true
-                },
-                "input_rows": {
-                  "type": "integer",
-                  "format": "int64",
-                  "nullable": true
-                },
-                "kind": {
-                  "$ref": "#/components/schemas/AuditEntryKind"
-                },
-                "oauth_id": {
-                  "type": "string"
-                },
-                "output_bytes": {
-                  "type": "integer",
-                  "format": "int64",
-                  "nullable": true
-                },
-                "output_rows": {
-                  "type": "integer",
-                  "format": "int64",
-                  "nullable": true
-                },
-                "peak_memory_bytes": {
-                  "type": "integer",
-                  "format": "int64",
-                  "nullable": true
-                },
-                "platform_client_id": {
-                  "type": "string",
-                  "description": "Set only when `actor_kind` is `platform` — the provisioned client's\nKeycloak `client_id` (`<dock>-bifrost-sa`, `<org>-storage-sa`, …).",
-                  "nullable": true
-                },
-                "query_state": {
-                  "type": "string",
-                  "description": "`FINISHED` / `FAILED` (Trino's own `QueryState`, passed through verbatim).",
-                  "nullable": true
-                },
-                "queued_time_ms": {
-                  "type": "integer",
-                  "format": "int64",
-                  "nullable": true
-                },
-                "resources": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "Tables touched (query) or the single resource id (event), best-effort."
-                },
-                "restricted": {
-                  "type": "boolean",
-                  "description": "The query ran but a row filter or column mask shaped the result. Query rows only.",
-                  "nullable": true
-                },
-                "service_account_id": {
-                  "type": "string",
-                  "format": "uuid",
-                  "description": "Set only when `actor_kind` is `service_account` — the console\n`service_accounts.id`, so the UI can link to the account.",
-                  "nullable": true
-                },
-                "service_account_name": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "source": {
-                  "type": "string",
-                  "description": "`trino` / `s3-gateway` / `console` — origin of the action.",
-                  "nullable": true
-                },
-                "sql": {
-                  "type": "string",
-                  "description": "The rest of this block is populated only once the Trino query-completion\nlistener's event has landed for this query (ADR-0040 roadmap item 4) —\n`None`/empty on a query row until then, and always `None`/empty on an\nevent row (the `access_events` branch of the union projects NULLs).",
-                  "nullable": true
-                },
-                "sql_truncated": {
-                  "type": "boolean",
-                  "nullable": true
-                },
-                "timestamp": {
-                  "type": "string",
-                  "format": "date-time",
-                  "description": "When the action happened (a query's start, an event's original timestamp)."
-                },
-                "update_type": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "user_email": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "user_name": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "wall_time_ms": {
-                  "type": "integer",
-                  "format": "int64",
-                  "nullable": true
-                }
-              }
-            }
-          },
-          "meta": {
-            "$ref": "#/components/schemas/PaginationMeta"
-          }
-        }
-      },
-      "PaginatedResponse_ListAuditLogItem": {
-        "type": "object",
-        "required": [
-          "meta",
-          "data"
-        ],
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": [
-                "id",
-                "created_at",
-                "oauth_id",
-                "actor_kind",
-                "organization_id",
-                "event",
-                "original_timestamp"
-              ],
-              "properties": {
-                "actor_kind": {
-                  "$ref": "#/components/schemas/AuditActorKind"
-                },
-                "created_at": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "event": {
-                  "$ref": "#/components/schemas/AuditLogEvent"
-                },
-                "id": {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                "oauth_id": {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                "organization_id": {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                "original_timestamp": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "platform_client_id": {
-                  "type": "string",
-                  "description": "Set only when `actor_kind` is `platform` — see `AuditEntry::platform_client_id`.",
-                  "nullable": true
-                },
-                "service_account_id": {
-                  "type": "string",
-                  "format": "uuid",
-                  "description": "Set only when `actor_kind` is `service_account`.",
-                  "nullable": true
-                },
-                "service_account_name": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "user": {
-                  "$ref": "#/components/schemas/User",
-                  "nullable": true
-                }
-              }
-            }
-          },
-          "meta": {
-            "$ref": "#/components/schemas/PaginationMeta"
-          }
-        }
-      },
-      "PaginationMeta": {
-        "type": "object",
-        "required": [
-          "total",
-          "per_page",
-          "current_page",
-          "last_page",
-          "first_page",
-          "first_page_url",
-          "last_page_url",
-          "next_page"
-        ],
-        "properties": {
-          "current_page": {
-            "type": "integer",
-            "format": "int32",
-            "minimum": 0
-          },
-          "first_page": {
-            "type": "integer",
-            "format": "int32",
-            "minimum": 0
-          },
-          "first_page_url": {
-            "type": "string"
-          },
-          "last_page": {
-            "type": "integer",
-            "format": "int32",
-            "minimum": 0
-          },
-          "last_page_url": {
-            "type": "string"
-          },
-          "next_page": {
-            "type": "integer",
-            "format": "int32",
-            "minimum": 0
-          },
-          "next_page_url": {
-            "type": "string",
-            "nullable": true
-          },
-          "per_page": {
-            "type": "integer",
-            "format": "int32",
-            "minimum": 0
-          },
-          "previous_page_url": {
-            "type": "string",
-            "nullable": true
-          },
-          "total": {
-            "type": "integer",
-            "format": "int32",
-            "minimum": 0
           }
         }
       },
@@ -71477,54 +70570,6 @@
           }
         }
       },
-      "RegisterOptimizeRunRequest": {
-        "type": "object",
-        "description": "The runner claiming a run before it starts working.\n\n`run_id` is present for a manual trigger (the console created the row so the\nUI could show it immediately) and absent for a scheduled one, where the row\nis created here — which is why a cron run appears in the history at all.",
-        "properties": {
-          "job_name": {
-            "type": "string",
-            "nullable": true
-          },
-          "namespace": {
-            "type": "string",
-            "nullable": true
-          },
-          "pod_name": {
-            "type": "string",
-            "nullable": true
-          },
-          "run_id": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
-          },
-          "trigger_source": {
-            "type": "string",
-            "nullable": true
-          }
-        }
-      },
-      "RegisterOptimizeRunResponse": {
-        "type": "object",
-        "description": "What the runner needs back to do its job: which run it owns, and the\nsnapshot each table was last left optimized at (the `skip_unchanged`\ncomparison basis).",
-        "required": [
-          "run_id",
-          "previous_snapshots"
-        ],
-        "properties": {
-          "previous_snapshots": {
-            "type": "object",
-            "description": "Fully qualified table name (`catalog.schema.table`, exactly as the run\nreports it in `table_results`) → the snapshot id the most recent run\nthat finished that table left it at. Empty when `skip_unchanged` is off,\nor when no run has finished a table yet.",
-            "additionalProperties": {
-              "type": "string"
-            }
-          },
-          "run_id": {
-            "type": "string",
-            "format": "uuid"
-          }
-        }
-      },
       "RegistryProjectResponse": {
         "type": "object",
         "required": [
@@ -71659,32 +70704,6 @@
           "owner"
         ]
       },
-      "RegistryTokenResponse": {
-        "type": "object",
-        "description": "Docker token-auth success body (returned by the real impl in #2294).",
-        "required": [
-          "token",
-          "access_token",
-          "expires_in",
-          "issued_at"
-        ],
-        "properties": {
-          "access_token": {
-            "type": "string"
-          },
-          "expires_in": {
-            "type": "integer",
-            "format": "int64",
-            "minimum": 0
-          },
-          "issued_at": {
-            "type": "string"
-          },
-          "token": {
-            "type": "string"
-          }
-        }
-      },
       "RegistryUsageResponse": {
         "type": "object",
         "description": "The per-harbor registry usage / quota read model (ADR-0014 #2303).\n\nReturns the **exact per-harbor quota limit** (from the Registry CR\n`spec.storage_quota_gb`; `null` ⇒ inherits the org `OrgStorage` quota), plus\nrepository / tag **counts** and a **best-effort** size sum derived from the\nmanifests the caller can pull. **Byte-level per-project usage accounting is\nDEFERRED to #2300** (push-time blob accounting in the broker); until then\n`byte_usage_pending = true` flags every size field as approximate and not\nauthoritative — the UI (#2307) must label it as such.",
@@ -71778,6 +70797,7 @@
       },
       "RescanScope": {
         "type": "string",
+        "description": "What an organization-scoped rescan may target. Every scope is bounded by\nthe caller's organization.",
         "enum": [
           "digest",
           "workload",
@@ -74644,20 +73664,6 @@
           }
         }
       },
-      "SigningKeys": {
-        "type": "object",
-        "required": [
-          "gpg_public_keys"
-        ],
-        "properties": {
-          "gpg_public_keys": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GpgPublicKey"
-            }
-          }
-        }
-      },
       "SkillRegistryCatalogEntry": {
         "type": "object",
         "description": "One catalog row: everything the picker needs, no skill bodies.",
@@ -76780,7 +75786,7 @@
         "properties": {
           "bucket_name": {
             "type": "string",
-            "description": "HFBucket CRD name (must be Ready), within the pipeline's existing Harbor"
+            "description": "HFBucket CRD name (must be Ready). The destination is resolved in the\nharbor that owns the bucket, which may differ from the pipeline's."
           },
           "destination_prefix": {
             "type": "string",
@@ -77092,60 +76098,6 @@
           }
         }
       },
-      "UpdateOptimizeRunStatusRequest": {
-        "type": "object",
-        "required": [
-          "status"
-        ],
-        "properties": {
-          "duration_ms": {
-            "type": "integer",
-            "format": "int64",
-            "nullable": true
-          },
-          "errors": {
-            "type": "array",
-            "items": {},
-            "nullable": true
-          },
-          "logs": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "nullable": true
-          },
-          "metrics": {
-            "$ref": "#/components/schemas/OptimizeRunMetrics",
-            "nullable": true
-          },
-          "status": {
-            "type": "string"
-          },
-          "table_results": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OptimizeTableResult"
-            },
-            "nullable": true
-          },
-          "tables_failed": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "tables_processed": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "tables_succeeded": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          }
-        }
-      },
       "UpdateOrgSecuritySettingsBody": {
         "type": "object",
         "description": "Request to update organization security settings.",
@@ -77441,7 +76393,7 @@
         "properties": {
           "bucket_name": {
             "type": "string",
-            "description": "HFBucket CRD name (must be Ready), within the pipeline's existing Harbor"
+            "description": "HFBucket CRD name (must be Ready). The destination is resolved in the\nharbor that owns the bucket, which may differ from the pipeline's."
           },
           "destination_prefix": {
             "type": "string",
@@ -78221,7 +77173,8 @@
           "ingress_policy",
           "egress_policy",
           "restart_count",
-          "risk_tier"
+          "risk_tier",
+          "internal"
         ],
         "properties": {
           "containers": {
@@ -78263,6 +77216,10 @@
           },
           "ingress_policy": {
             "type": "boolean"
+          },
+          "internal": {
+            "type": "boolean",
+            "description": "Every container of this workload is platform machinery (the per-org\nOPA, the DataDock's Trino, Strimzi's entity operator…). Only ever\n`true` in a cockpit ([`Audience::Platform`]) response — an\norganization never sees such a workload at all."
           },
           "kind": {
             "$ref": "#/components/schemas/WorkloadKind"
@@ -78709,8 +77666,21 @@
           }
         }
       }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Keycloak access token of a user or a service account"
+      }
     }
   },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
   "tags": [
     {
       "name": "Users",
@@ -79009,10 +77979,6 @@
       "description": "Organization invitation operations"
     },
     {
-      "name": "Newsletter",
-      "description": "Public newsletter opt-out"
-    },
-    {
       "name": "Signup",
       "description": "Public trial-signup request + email verification"
     },
@@ -79023,10 +77989,6 @@
     {
       "name": "Authorization",
       "description": "Control-plane authorization management"
-    },
-    {
-      "name": "Registry",
-      "description": "Internal OCI registry token broker (Docker v2 token-auth)"
     },
     {
       "name": "RegistryProjects",
