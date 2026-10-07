@@ -162,6 +162,7 @@ public sealed class OpenDataApiWithRawResponse : IOpenDataApiWithRawResponse
     )
     {
         var request = new ApiRequest(HttpMethod.Get, "/api/v1/open-data/catalog", "open_data.retrieve_catalog");
+        request.Security = [];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
@@ -181,6 +182,7 @@ public sealed class OpenDataApiWithRawResponse : IOpenDataApiWithRawResponse
     )
     {
         var request = new ApiRequest(HttpMethod.Get, "/api/v1/opendata/connectors", "open_data.list_connectors");
+        request.Security = [];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),

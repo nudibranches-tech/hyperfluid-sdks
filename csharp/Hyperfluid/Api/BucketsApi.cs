@@ -296,6 +296,7 @@ public interface IBucketsApi
     /// <summary>Calls <c>POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload</c>.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="body">The request body.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -305,6 +306,7 @@ public interface IBucketsApi
     Task UploadObjectAsync(
         Guid harborId,
         string bucketName,
+        Upload body,
         BucketsUploadObjectOptions options,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -547,12 +549,14 @@ public interface IBucketsApiWithRawResponse
     /// <summary><see cref="IBucketsApi.UploadObjectAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="bucketName">The <c>bucket_name</c> path parameter.</param>
+    /// <param name="body">The request body.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse> UploadObjectAsync(
         Guid harborId,
         string bucketName,
+        Upload body,
         BucketsUploadObjectOptions options,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -830,10 +834,11 @@ public sealed partial class BucketsApi : IBucketsApi
     public Task UploadObjectAsync(
         Guid harborId,
         string bucketName,
+        Upload body,
         BucketsUploadObjectOptions options,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
-    ) => WithRawResponse.UploadObjectAsync(harborId, bucketName, options, requestOptions, cancellationToken);
+    ) => WithRawResponse.UploadObjectAsync(harborId, bucketName, body, options, requestOptions, cancellationToken);
 }
 
 /// <summary>The <c>buckets</c> operations, returning the status and headers of the response with its body.</summary>
@@ -1470,12 +1475,14 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
     public Task<ApiResponse> UploadObjectAsync(
         Guid harborId,
         string bucketName,
+        Upload body,
         BucketsUploadObjectOptions options,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
         ArgumentException.ThrowIfNullOrEmpty(bucketName);
+        ArgumentNullException.ThrowIfNull(body);
         ArgumentNullException.ThrowIfNull(options);
 
         var harborIdSegment = ApiRequest.EncodePathParam(
@@ -1497,6 +1504,7 @@ public sealed class BucketsApiWithRawResponse : IBucketsApiWithRawResponse
             new("413", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("key", options.Key);
+        request.SetUploadBody(body);
         return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 }

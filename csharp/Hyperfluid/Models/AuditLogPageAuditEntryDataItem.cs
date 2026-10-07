@@ -12,7 +12,7 @@ namespace Hyperfluid.Models;
 /// <summary>
 /// One row in the unified audit log; a query and an event share the same columns.
 /// </summary>
-public sealed partial record PaginatedResponseAuditEntryDataItem
+public sealed partial record AuditLogPageAuditEntryDataItem
 {
     /// <summary>
     /// The OPA operation for an event (<c>GetObject</c>, …); <c>None</c> for a query row.
@@ -114,6 +114,14 @@ public sealed partial record PaginatedResponseAuditEntryDataItem
     [JsonPropertyName("oauth_id")]
     public required string OauthId { get; init; }
 
+    /// <summary>
+    /// Always the row's real org, projected on every branch of the union — including on the
+    /// cross-org internal read, where it is what lets the cockpit label/filter the merged stream
+    /// client-side (the cockpit maps ids to names itself via its own org list, never the reverse).
+    /// </summary>
+    [JsonPropertyName("organization_id")]
+    public required Guid OrganizationId { get; init; }
+
     /// <summary>The <c>output_bytes</c> property.</summary>
     [JsonPropertyName("output_bytes")]
     public long? OutputBytes { get; init; }
@@ -214,7 +222,7 @@ public sealed partial record PaginatedResponseAuditEntryDataItem
     /// <summary>Whether <paramref name="other"/> holds the same values, collections and JSON compared by content.</summary>
     /// <param name="other">The record to compare with.</param>
     /// <returns>Whether the records are equal.</returns>
-    public bool Equals(PaginatedResponseAuditEntryDataItem? other) =>
+    public bool Equals(AuditLogPageAuditEntryDataItem? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Action, other.Action)
         && global::Hyperfluid.Equality.Equal(ActorKind, other.ActorKind)
@@ -236,6 +244,7 @@ public sealed partial record PaginatedResponseAuditEntryDataItem
         && global::Hyperfluid.Equality.Equal(InputRows, other.InputRows)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(OauthId, other.OauthId)
+        && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(OutputBytes, other.OutputBytes)
         && global::Hyperfluid.Equality.Equal(OutputRows, other.OutputRows)
         && global::Hyperfluid.Equality.Equal(PeakMemoryBytes, other.PeakMemoryBytes)
@@ -280,6 +289,7 @@ public sealed partial record PaginatedResponseAuditEntryDataItem
         hash.Add(global::Hyperfluid.Equality.Hash(InputRows));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(OauthId));
+        hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(OutputBytes));
         hash.Add(global::Hyperfluid.Equality.Hash(OutputRows));
         hash.Add(global::Hyperfluid.Equality.Hash(PeakMemoryBytes));

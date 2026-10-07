@@ -84,6 +84,7 @@ public sealed class ConsoleConfigApiWithRawResponse : IConsoleConfigApiWithRawRe
     )
     {
         var request = new ApiRequest(HttpMethod.Get, "/api/v1/config", "console_config.retrieve_config");
+        request.Security = [];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),

@@ -92,6 +92,7 @@ public sealed class DeclineInvitationApiWithRawResponse : IDeclineInvitationApiW
             $"/api/v1/invitations/{Uri.EscapeDataString(token)}/decline",
             "decline_invitation.decline_invitation"
         );
+        request.Security = [];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),

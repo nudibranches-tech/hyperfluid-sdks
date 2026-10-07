@@ -319,10 +319,6 @@ public sealed class OrganizationsApiWithRawResponse : IOrganizationsApiWithRawRe
     )
     {
         var request = new ApiRequest(HttpMethod.Get, "/api/v1/organizations", "organizations.list");
-        request.Security =
-        [
-            ["shared_secret"],
-        ];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
@@ -408,10 +404,6 @@ public sealed class OrganizationsApiWithRawResponse : IOrganizationsApiWithRawRe
             $"/api/v1/organizations/{organizationIdSegment}",
             "organizations.retrieve"
         );
-        request.Security =
-        [
-            ["shared_secret"],
-        ];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
@@ -471,10 +463,6 @@ public sealed class OrganizationsApiWithRawResponse : IOrganizationsApiWithRawRe
             $"/api/v1/organizations/{organizationIdSegment}/logs-retention",
             "organizations.update_logs_retention"
         );
-        request.Security =
-        [
-            ["shared_secret"],
-        ];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),

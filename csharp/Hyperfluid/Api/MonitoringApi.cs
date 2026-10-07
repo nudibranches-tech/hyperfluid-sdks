@@ -80,10 +80,12 @@ public interface IMonitoringApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="MonitoringListBifrostEventsPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<BifrostEventsResponse> ListBifrostEventsAsync(
+    AsyncPager<MonitoringListBifrostEventsPage, BifrostEventDto> ListBifrostEventsAsync(
         Guid organizationId,
         MonitoringListBifrostEventsOptions? options = null,
         RequestOptions? requestOptions = null,
@@ -407,6 +409,25 @@ public interface IMonitoringApi
     Task<DevWorkstationSetupReportResponse> RetrieveDevWorkstationSetupReportAsync(
         Guid organizationId,
         Guid workstationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Resource usage of every container app of an environment.
+    /// </summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ContainerAppsUsageResponse> RetrieveHarborContainerAppsUsageAsync(
+        Guid organizationId,
+        Guid harborId,
+        MonitoringRetrieveHarborContainerAppsUsageOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -770,7 +791,7 @@ public interface IMonitoringApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IMonitoringApi.ListBifrostEventsAsync"/>, with the status and headers of the response.</summary>
+    /// <summary>The single request of a page of <see cref="IMonitoringApi.ListBifrostEventsAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -978,6 +999,20 @@ public interface IMonitoringApiWithRawResponse
     Task<ApiResponse<DevWorkstationSetupReportResponse>> RetrieveDevWorkstationSetupReportAsync(
         Guid organizationId,
         Guid workstationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IMonitoringApi.RetrieveHarborContainerAppsUsageAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ContainerAppsUsageResponse>> RetrieveHarborContainerAppsUsageAsync(
+        Guid organizationId,
+        Guid harborId,
+        MonitoringRetrieveHarborContainerAppsUsageOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -1227,17 +1262,31 @@ public sealed partial class MonitoringApi : IMonitoringApi
     }
 
     /// <inheritdoc/>
-    public async Task<BifrostEventsResponse> ListBifrostEventsAsync(
+    public AsyncPager<MonitoringListBifrostEventsPage, BifrostEventDto> ListBifrostEventsAsync(
         Guid organizationId,
         MonitoringListBifrostEventsOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .ListBifrostEventsAsync(organizationId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
+        return Paging.Cursor<MonitoringListBifrostEventsPage, BifrostEventsResponse, BifrostEventDto>(
+            options?.Cursor,
+            (cursor, ct) =>
+                WithRawResponse.ListBifrostEventsAsync(
+                    organizationId,
+                    (options ?? new()) with
+                    {
+                        Cursor = cursor,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            (body, items, next) => new(body, items, next),
+            body => body.Events,
+            null,
+            (body, _) => body.NextCursor,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
@@ -1462,6 +1511,21 @@ public sealed partial class MonitoringApi : IMonitoringApi
     {
         var response = await WithRawResponse
             .RetrieveDevWorkstationSetupReportAsync(organizationId, workstationId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<ContainerAppsUsageResponse> RetrieveHarborContainerAppsUsageAsync(
+        Guid organizationId,
+        Guid harborId,
+        MonitoringRetrieveHarborContainerAppsUsageOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveHarborContainerAppsUsageAsync(organizationId, harborId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -2501,6 +2565,49 @@ public sealed class MonitoringApiWithRawResponse : IMonitoringApiWithRawResponse
     }
 
     /// <inheritdoc/>
+    public Task<ApiResponse<ContainerAppsUsageResponse>> RetrieveHarborContainerAppsUsageAsync(
+        Guid organizationId,
+        Guid harborId,
+        MonitoringRetrieveHarborContainerAppsUsageOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/monitoring/harbors/{harborIdSegment}/container-apps/usage",
+            "monitoring.retrieve_harbor_container_apps_usage"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("401", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("range", options?.Range);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ContainerAppsUsageResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponse<GithubRunnerPoolEgressFlowsResponse>> ListHarborGithubRunnerEgressFlowsAsync(
         Guid organizationId,
         Guid harborId,
@@ -3164,4 +3271,36 @@ public sealed class MonitoringApiWithRawResponse : IMonitoringApiWithRawResponse
             cancellationToken
         );
     }
+}
+
+/// <summary>A page of <see cref="MonitoringApi.ListBifrostEventsAsync"/>: its <see cref="BifrostEventsResponse"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class MonitoringListBifrostEventsPage
+    : Page<MonitoringListBifrostEventsPage, BifrostEventsResponse, BifrostEventDto>
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public MonitoringListBifrostEventsPage(
+        BifrostEventsResponse body,
+        IReadOnlyList<BifrostEventDto> items,
+        Func<CancellationToken, Task<MonitoringListBifrostEventsPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="BifrostEventsResponse.End"/>
+    public long End => Body.End;
+
+    /// <inheritdoc cref="BifrostEventsResponse.Events"/>
+    public IReadOnlyList<BifrostEventDto> Events => Body.Events;
+
+    /// <inheritdoc cref="BifrostEventsResponse.NextCursor"/>
+    public string? NextCursor => Body.NextCursor;
+
+    /// <inheritdoc cref="BifrostEventsResponse.Range"/>
+    public MetricsRange Range => Body.Range;
+
+    /// <inheritdoc cref="BifrostEventsResponse.Start"/>
+    public long Start => Body.Start;
 }

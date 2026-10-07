@@ -285,9 +285,6 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>monitoring</c> operations.</summary>
     IMonitoringApi Monitoring { get; }
 
-    /// <summary>The <c>newsletter</c> operations.</summary>
-    INewsletterApi Newsletter { get; }
-
     /// <summary>The <c>nextflow</c> operations.</summary>
     INextflowApi Nextflow { get; }
 
@@ -332,9 +329,6 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>registries</c> operations.</summary>
     IRegistriesApi Registries { get; }
-
-    /// <summary>The <c>registry</c> operations.</summary>
-    IRegistryApi Registry { get; }
 
     /// <summary>The <c>registry_projects</c> operations.</summary>
     IRegistryProjectsApi RegistryProjects { get; }
@@ -538,7 +532,6 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ModelCatalog = new(_transport);
         ModelServing = new(_transport);
         Monitoring = new(_transport);
-        Newsletter = new(_transport);
         Nextflow = new(_transport);
         Ontology = new(_transport);
         OpenData = new(_transport);
@@ -554,7 +547,6 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         RedeemInvitation = new(_transport);
         RegisterInvitation = new(_transport);
         Registries = new(_transport);
-        Registry = new(_transport);
         RegistryProjects = new(_transport);
         RegistryViews = new(_transport);
         ResendInvitation = new(_transport);
@@ -687,7 +679,6 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ModelCatalog = new(_transport);
         ModelServing = new(_transport);
         Monitoring = new(_transport);
-        Newsletter = new(_transport);
         Nextflow = new(_transport);
         Ontology = new(_transport);
         OpenData = new(_transport);
@@ -703,7 +694,6 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         RedeemInvitation = new(_transport);
         RegisterInvitation = new(_transport);
         Registries = new(_transport);
-        Registry = new(_transport);
         RegistryProjects = new(_transport);
         RegistryViews = new(_transport);
         ResendInvitation = new(_transport);
@@ -1206,11 +1196,6 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     IMonitoringApi IHyperfluidClient.Monitoring => Monitoring;
 
-    /// <summary>The <c>newsletter</c> operations.</summary>
-    public NewsletterApi Newsletter { get; }
-
-    INewsletterApi IHyperfluidClient.Newsletter => Newsletter;
-
     /// <summary>The <c>nextflow</c> operations.</summary>
     public NextflowApi Nextflow { get; }
 
@@ -1287,11 +1272,6 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public RegistriesApi Registries { get; }
 
     IRegistriesApi IHyperfluidClient.Registries => Registries;
-
-    /// <summary>The <c>registry</c> operations.</summary>
-    public RegistryApi Registry { get; }
-
-    IRegistryApi IHyperfluidClient.Registry => Registry;
 
     /// <summary>The <c>registry_projects</c> operations.</summary>
     public RegistryProjectsApi RegistryProjects { get; }

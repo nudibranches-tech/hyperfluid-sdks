@@ -55,6 +55,15 @@ public sealed partial record WorkloadRow
     [JsonPropertyName("ingress_policy")]
     public required bool IngressPolicy { get; init; }
 
+    /// <summary>
+    /// Every container of this workload is platform machinery (the per-org
+    /// OPA, the DataDock's Trino, Strimzi's entity operator…). Only ever
+    /// <c>true</c> in a cockpit ([<c>Audience::Platform</c>]) response — an
+    /// organization never sees such a workload at all.
+    /// </summary>
+    [JsonPropertyName("internal")]
+    public required bool Internal { get; init; }
+
     /// <summary>The <c>kind</c> property.</summary>
     [JsonPropertyName("kind")]
     public required WorkloadKind Kind { get; init; }
@@ -110,6 +119,7 @@ public sealed partial record WorkloadRow
         && global::Hyperfluid.Equality.Equal(HarborSlug, other.HarborSlug)
         && global::Hyperfluid.Equality.Equal(Images, other.Images)
         && global::Hyperfluid.Equality.Equal(IngressPolicy, other.IngressPolicy)
+        && global::Hyperfluid.Equality.Equal(Internal, other.Internal)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(LastTerminationReason, other.LastTerminationReason)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
@@ -135,6 +145,7 @@ public sealed partial record WorkloadRow
         hash.Add(global::Hyperfluid.Equality.Hash(HarborSlug));
         hash.Add(global::Hyperfluid.Equality.Hash(Images));
         hash.Add(global::Hyperfluid.Equality.Hash(IngressPolicy));
+        hash.Add(global::Hyperfluid.Equality.Hash(Internal));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(LastTerminationReason));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));

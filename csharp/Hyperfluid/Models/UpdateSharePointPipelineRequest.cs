@@ -35,7 +35,8 @@ namespace Hyperfluid.Models;
 public sealed partial record UpdateSharePointPipelineRequest
 {
     /// <summary>
-    /// HFBucket CRD name (must be Ready), within the pipeline's existing Harbor
+    /// HFBucket CRD name (must be Ready). The destination is resolved in the
+    /// harbor that owns the bucket, which may differ from the pipeline's.
     /// </summary>
     [JsonPropertyName("bucket_name")]
     public required string BucketName { get; init; }

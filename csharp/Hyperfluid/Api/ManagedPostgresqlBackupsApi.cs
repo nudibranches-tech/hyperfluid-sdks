@@ -69,9 +69,14 @@ public interface IManagedPostgresqlBackupsApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<ManagedPostgresqlBackupsPage> ListOrganizationManagedPostgresqlBackupsAsync(
+    AsyncPager<
+        ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage,
+        ManagedPostgresqlBackupResponse
+    > ListOrganizationManagedPostgresqlBackupsAsync(
         Guid organizationId,
         Guid managedPostgresqlId,
         ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions? options = null,
@@ -138,7 +143,7 @@ public interface IManagedPostgresqlBackupsApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IManagedPostgresqlBackupsApi.ListOrganizationManagedPostgresqlBackupsAsync"/>, with the status and headers of the response.</summary>
+    /// <summary>The single request of a page of <see cref="IManagedPostgresqlBackupsApi.ListOrganizationManagedPostgresqlBackupsAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="managedPostgresqlId">The <c>managed_postgresql_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -217,7 +222,10 @@ public sealed partial class ManagedPostgresqlBackupsApi : IManagedPostgresqlBack
     ) => WithRawResponse.DeleteCrdAsync(organizationId, backupId, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
-    public async Task<ManagedPostgresqlBackupsPage> ListOrganizationManagedPostgresqlBackupsAsync(
+    public AsyncPager<
+        ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage,
+        ManagedPostgresqlBackupResponse
+    > ListOrganizationManagedPostgresqlBackupsAsync(
         Guid organizationId,
         Guid managedPostgresqlId,
         ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions? options = null,
@@ -225,16 +233,31 @@ public sealed partial class ManagedPostgresqlBackupsApi : IManagedPostgresqlBack
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .ListOrganizationManagedPostgresqlBackupsAsync(
-                organizationId,
-                managedPostgresqlId,
-                options,
-                requestOptions,
-                cancellationToken
-            )
-            .ConfigureAwait(false);
-        return response.Value;
+        return Paging.Numbered<
+            ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage,
+            ManagedPostgresqlBackupsPage,
+            ManagedPostgresqlBackupResponse
+        >(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                WithRawResponse.ListOrganizationManagedPostgresqlBackupsAsync(
+                    organizationId,
+                    managedPostgresqlId,
+                    (options ?? new()) with
+                    {
+                        Page = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            (body, items, next) => new(body, items, next),
+            body => body.Data,
+            null,
+            null,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
@@ -479,4 +502,37 @@ public sealed class ManagedPostgresqlBackupsApiWithRawResponse : IManagedPostgre
             cancellationToken
         );
     }
+}
+
+/// <summary>A page of <see cref="ManagedPostgresqlBackupsApi.ListOrganizationManagedPostgresqlBackupsAsync"/>: its <see cref="ManagedPostgresqlBackupsPage"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage
+    : Page<
+        ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage,
+        ManagedPostgresqlBackupsPage,
+        ManagedPostgresqlBackupResponse
+    >
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage(
+        ManagedPostgresqlBackupsPage body,
+        IReadOnlyList<ManagedPostgresqlBackupResponse> items,
+        Func<CancellationToken, Task<ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="ManagedPostgresqlBackupsPage.Data"/>
+    public IReadOnlyList<ManagedPostgresqlBackupResponse> Data => Body.Data;
+
+    /// <inheritdoc cref="ManagedPostgresqlBackupsPage.Limit"/>
+    public long Limit => Body.Limit;
+
+    /// <inheritdoc cref="ManagedPostgresqlBackupsPage.Page"/>
+    public long Page => Body.Page;
+
+    /// <inheritdoc cref="ManagedPostgresqlBackupsPage.Total"/>
+    public long Total => Body.Total;
 }

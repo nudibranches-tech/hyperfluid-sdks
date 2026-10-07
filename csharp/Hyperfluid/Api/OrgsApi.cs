@@ -173,10 +173,6 @@ public sealed class OrgsApiWithRawResponse : IOrgsApiWithRawResponse
             $"/api/v1/orgs/{organizationIdSegment}/data-docks/refresh",
             "orgs.refresh_data_docks"
         );
-        request.Security =
-        [
-            ["api_key"],
-        ];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),

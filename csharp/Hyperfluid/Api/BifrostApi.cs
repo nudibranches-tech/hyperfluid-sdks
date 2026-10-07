@@ -112,6 +112,7 @@ public sealed class BifrostApiWithRawResponse : IBifrostApiWithRawResponse
     )
     {
         var request = new ApiRequest(HttpMethod.Get, "/api/v1/bifrost/features", "bifrost.list_features");
+        request.Security = [];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
@@ -131,6 +132,7 @@ public sealed class BifrostApiWithRawResponse : IBifrostApiWithRawResponse
     )
     {
         var request = new ApiRequest(HttpMethod.Get, "/api/v1/bifrost/info", "bifrost.retrieve_info");
+        request.Security = [];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),

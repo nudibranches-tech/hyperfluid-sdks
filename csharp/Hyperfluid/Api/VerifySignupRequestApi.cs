@@ -103,6 +103,7 @@ public sealed class VerifySignupRequestApiWithRawResponse : IVerifySignupRequest
             $"/api/v1/signup-requests/{idSegment}/verify",
             "verify_signup_request.verify_signup_request"
         );
+        request.Security = [];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),

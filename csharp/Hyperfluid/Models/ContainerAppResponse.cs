@@ -53,6 +53,15 @@ public sealed partial record ContainerAppResponse
     [JsonPropertyName("id")]
     public required Guid Id { get; init; }
 
+    /// <summary>
+    /// The <c>repository:tag</c> the app is configured to run, from its CRD.
+    /// Populated on list only. Absent when the CRD could not be read, and for
+    /// a freshly created app until the operator has written its console id
+    /// back to the CRD status (that id is what the CRD is matched on).
+    /// </summary>
+    [JsonPropertyName("image")]
+    public string? Image { get; init; }
+
     /// <summary>The <c>name</c> property.</summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -123,6 +132,7 @@ public sealed partial record ContainerAppResponse
         && global::Hyperfluid.Equality.Equal(Endpoints, other.Endpoints)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
+        && global::Hyperfluid.Equality.Equal(Image, other.Image)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
@@ -151,6 +161,7 @@ public sealed partial record ContainerAppResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Endpoints));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
+        hash.Add(global::Hyperfluid.Equality.Hash(Image));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));

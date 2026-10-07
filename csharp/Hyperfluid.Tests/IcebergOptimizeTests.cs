@@ -9,50 +9,6 @@ namespace Hyperfluid.Tests;
 public class IcebergOptimizeTests
 {
     [Fact]
-    public async Task CreateRun()
-    {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "{\"previous_snapshots\":{\"alpha\":\"sample\"},\"run_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"}"
-        );
-        await mock.Client.IcebergOptimize.CreateRunAsync(
-            "optimize_name",
-            PerseidMock.Decode<global::Hyperfluid.Models.RegisterOptimizeRunRequest>("{}")
-        );
-        Assert.Equal(new[] { "POST /api/internal/iceberg-optimize/optimize_name/runs" }, mock.Requests);
-    }
-
-    [Fact]
-    public async Task UpdateRunStatus()
-    {
-        using var mock = new PerseidMock(200, "application/json", "{\"updated\":false}");
-        await mock.Client.IcebergOptimize.UpdateRunStatusAsync(
-            "optimize_name",
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            PerseidMock.Decode<global::Hyperfluid.Models.UpdateOptimizeRunStatusRequest>("{\"status\":\"sample\"}")
-        );
-        Assert.Equal(
-            new[]
-            {
-                "PATCH /api/internal/iceberg-optimize/optimize_name/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6/status",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task UpdateStatus()
-    {
-        using var mock = new PerseidMock(200, "application/json", "{\"updated\":false}");
-        await mock.Client.IcebergOptimize.UpdateStatusAsync(
-            "optimize_name",
-            PerseidMock.Decode<global::Hyperfluid.Models.UpdateOptimizeRunStatusRequest>("{\"status\":\"sample\"}")
-        );
-        Assert.Equal(new[] { "PATCH /api/internal/iceberg-optimize/optimize_name/status" }, mock.Requests);
-    }
-
-    [Fact]
     public async Task RetrieveDataContainerOptimize()
     {
         using var mock = new PerseidMock(

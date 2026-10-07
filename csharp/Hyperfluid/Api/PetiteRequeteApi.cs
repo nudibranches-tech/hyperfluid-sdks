@@ -62,8 +62,10 @@ public interface IPetiteRequeteApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="PetiteRequeteListHarborTinyQueryHistoryPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<QueryHistoryPage> ListHarborTinyQueryHistoryAsync(
+    AsyncPager<PetiteRequeteListHarborTinyQueryHistoryPage, QueryHistoryEntry> ListHarborTinyQueryHistoryAsync(
         Guid harborId,
         PetiteRequeteListHarborTinyQueryHistoryOptions? options = null,
         RequestOptions? requestOptions = null,
@@ -75,8 +77,10 @@ public interface IPetiteRequeteApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="PetiteRequeteListHarborTinyQueryQueriesPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<SavedQueriesPage> ListHarborTinyQueryQueriesAsync(
+    AsyncPager<PetiteRequeteListHarborTinyQueryQueriesPage, SavedQuery> ListHarborTinyQueryQueriesAsync(
         Guid harborId,
         PetiteRequeteListHarborTinyQueryQueriesOptions? options = null,
         RequestOptions? requestOptions = null,
@@ -291,7 +295,7 @@ public interface IPetiteRequeteApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IPetiteRequeteApi.ListHarborTinyQueryHistoryAsync"/>, with the status and headers of the response.</summary>
+    /// <summary>The single request of a page of <see cref="IPetiteRequeteApi.ListHarborTinyQueryHistoryAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -303,7 +307,7 @@ public interface IPetiteRequeteApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IPetiteRequeteApi.ListHarborTinyQueryQueriesAsync"/>, with the status and headers of the response.</summary>
+    /// <summary>The single request of a page of <see cref="IPetiteRequeteApi.ListHarborTinyQueryQueriesAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -490,31 +494,63 @@ public sealed partial class PetiteRequeteApi : IPetiteRequeteApi
     }
 
     /// <inheritdoc/>
-    public async Task<QueryHistoryPage> ListHarborTinyQueryHistoryAsync(
+    public AsyncPager<PetiteRequeteListHarborTinyQueryHistoryPage, QueryHistoryEntry> ListHarborTinyQueryHistoryAsync(
         Guid harborId,
         PetiteRequeteListHarborTinyQueryHistoryOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .ListHarborTinyQueryHistoryAsync(harborId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
+        return Paging.Numbered<PetiteRequeteListHarborTinyQueryHistoryPage, QueryHistoryPage, QueryHistoryEntry>(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                WithRawResponse.ListHarborTinyQueryHistoryAsync(
+                    harborId,
+                    (options ?? new()) with
+                    {
+                        Page = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            (body, items, next) => new(body, items, next),
+            body => body.Data,
+            null,
+            null,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
-    public async Task<SavedQueriesPage> ListHarborTinyQueryQueriesAsync(
+    public AsyncPager<PetiteRequeteListHarborTinyQueryQueriesPage, SavedQuery> ListHarborTinyQueryQueriesAsync(
         Guid harborId,
         PetiteRequeteListHarborTinyQueryQueriesOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .ListHarborTinyQueryQueriesAsync(harborId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
+        return Paging.Numbered<PetiteRequeteListHarborTinyQueryQueriesPage, SavedQueriesPage, SavedQuery>(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                WithRawResponse.ListHarborTinyQueryQueriesAsync(
+                    harborId,
+                    (options ?? new()) with
+                    {
+                        Page = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            (body, items, next) => new(body, items, next),
+            body => body.Data,
+            null,
+            null,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
@@ -1190,4 +1226,62 @@ public sealed class PetiteRequeteApiWithRawResponse : IPetiteRequeteApiWithRawRe
             cancellationToken
         );
     }
+}
+
+/// <summary>A page of <see cref="PetiteRequeteApi.ListHarborTinyQueryHistoryAsync"/>: its <see cref="QueryHistoryPage"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class PetiteRequeteListHarborTinyQueryHistoryPage
+    : Page<PetiteRequeteListHarborTinyQueryHistoryPage, QueryHistoryPage, QueryHistoryEntry>
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public PetiteRequeteListHarborTinyQueryHistoryPage(
+        QueryHistoryPage body,
+        IReadOnlyList<QueryHistoryEntry> items,
+        Func<CancellationToken, Task<PetiteRequeteListHarborTinyQueryHistoryPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="QueryHistoryPage.Data"/>
+    public IReadOnlyList<QueryHistoryEntry> Data => Body.Data;
+
+    /// <inheritdoc cref="QueryHistoryPage.Limit"/>
+    public long Limit => Body.Limit;
+
+    /// <inheritdoc cref="QueryHistoryPage.Page"/>
+    public long Page => Body.Page;
+
+    /// <inheritdoc cref="QueryHistoryPage.Total"/>
+    public long Total => Body.Total;
+}
+
+/// <summary>A page of <see cref="PetiteRequeteApi.ListHarborTinyQueryQueriesAsync"/>: its <see cref="SavedQueriesPage"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class PetiteRequeteListHarborTinyQueryQueriesPage
+    : Page<PetiteRequeteListHarborTinyQueryQueriesPage, SavedQueriesPage, SavedQuery>
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public PetiteRequeteListHarborTinyQueryQueriesPage(
+        SavedQueriesPage body,
+        IReadOnlyList<SavedQuery> items,
+        Func<CancellationToken, Task<PetiteRequeteListHarborTinyQueryQueriesPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="SavedQueriesPage.Data"/>
+    public IReadOnlyList<SavedQuery> Data => Body.Data;
+
+    /// <inheritdoc cref="SavedQueriesPage.Limit"/>
+    public long Limit => Body.Limit;
+
+    /// <inheritdoc cref="SavedQueriesPage.Page"/>
+    public long Page => Body.Page;
+
+    /// <inheritdoc cref="SavedQueriesPage.Total"/>
+    public long Total => Body.Total;
 }

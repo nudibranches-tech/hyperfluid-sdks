@@ -58,7 +58,7 @@ public sealed partial record ListAuditLogItem
 
     /// <summary>The <c>user</c> property.</summary>
     [JsonPropertyName("user")]
-    public User? User { get; init; }
+    public AuditActor? User { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
