@@ -1,0 +1,44 @@
+// this file is @generated
+use serde::{Deserialize, Serialize};
+
+/// Editable Keycloak-client settings. `client_id` is not among them — the CRD
+/// marks it immutable, since changing it would re-point the account's grants.
+#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+pub struct UpdateServiceAccountCrdRequestBody {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+
+    pub enabled: bool,
+
+    /// `true` switches the client to browser flow: it authenticates without a
+    /// secret, and its stored credentials are dropped.
+    pub public_client: bool,
+
+    pub redirect_uris: Vec<String>,
+
+    pub web_origins: Vec<String>,
+
+    /// Properties this version of the SDK does not know, sent back as received.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+impl UpdateServiceAccountCrdRequestBody {
+    /// Creates a value from its required fields.
+    #[must_use]
+    pub fn new(
+        enabled: bool,
+        public_client: bool,
+        redirect_uris: Vec<String>,
+        web_origins: Vec<String>,
+    ) -> Self {
+        Self {
+            description: None,
+            enabled,
+            public_client,
+            redirect_uris,
+            web_origins,
+            extra: serde_json::Map::new(),
+        }
+    }
+}

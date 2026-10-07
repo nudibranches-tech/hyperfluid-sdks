@@ -1,0 +1,24 @@
+// this file is @generated
+/**
+ * East-west posture of a harbor, surfaced to the UI so the topology page can
+ * frame ServiceLinks as enforced (`strict`) or additive (`lenient`). Mirrors
+ * `HarborSpec::network_isolation` on the Harbor CRD.
+ */
+export const NetworkIsolationView = {
+  Lenient: "lenient",
+  Strict: "strict",
+} as const;
+export type NetworkIsolationView =
+  | (typeof NetworkIsolationView)[keyof typeof NetworkIsolationView]
+  | (string & {});
+
+/** Converts `NetworkIsolationView` values from (`parse`) and to (`serialize`) their JSON form. */
+export const NetworkIsolationViewSerializer = {
+  parse(json: any): NetworkIsolationView {
+    return json;
+  },
+
+  serialize(value: NetworkIsolationView): any {
+    return value;
+  },
+};

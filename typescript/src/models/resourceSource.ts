@@ -1,0 +1,26 @@
+// this file is @generated
+/**
+ * Whether a schema / table was declared via a Hyperfluid CRD
+ * (`TrinoSchema`, `TrinoTable`) or materialized ad-hoc through Trino DDL.
+ *
+ * Lives here (domain layer) rather than in the HTTP DTO layer because
+ * both domain models and HTTP responses carry this label.
+ */
+export const ResourceSource = {
+  Crd: "crd",
+  Adhoc: "adhoc",
+} as const;
+export type ResourceSource =
+  | (typeof ResourceSource)[keyof typeof ResourceSource]
+  | (string & {});
+
+/** Converts `ResourceSource` values from (`parse`) and to (`serialize`) their JSON form. */
+export const ResourceSourceSerializer = {
+  parse(json: any): ResourceSource {
+    return json;
+  },
+
+  serialize(value: ResourceSource): any {
+    return value;
+  },
+};

@@ -1,0 +1,77 @@
+// this file is @generated
+use std::fmt;
+
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[non_exhaustive]
+pub enum HfDataType {
+    Int,
+    String,
+    Float,
+    Double,
+    Boolean,
+    Date,
+    Timestamp,
+    StringArray,
+    /// A value this version of the SDK does not know yet.
+    Unknown(String),
+}
+
+impl HfDataType {
+    /// The value as sent on the wire.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Int => "Int",
+            Self::String => "String",
+            Self::Float => "Float",
+            Self::Double => "Double",
+            Self::Boolean => "Boolean",
+            Self::Date => "Date",
+            Self::Timestamp => "Timestamp",
+            Self::StringArray => "StringArray",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl From<&str> for HfDataType {
+    fn from(value: &str) -> Self {
+        match value {
+            "Int" => Self::Int,
+            "String" => Self::String,
+            "Float" => Self::Float,
+            "Double" => Self::Double,
+            "Boolean" => Self::Boolean,
+            "Date" => Self::Date,
+            "Timestamp" => Self::Timestamp,
+            "StringArray" => Self::StringArray,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+impl fmt::Display for HfDataType {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl Serialize for HfDataType {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for HfDataType {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        String::deserialize(deserializer).map(|value| Self::from(value.as_str()))
+    }
+}
+
+impl crate::request::QueryParamValue for HfDataType {
+    fn encode(&self) -> String {
+        self.to_string()
+    }
+}

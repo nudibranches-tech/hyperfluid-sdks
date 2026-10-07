@@ -1,0 +1,1539 @@
+// this file is @generated
+import { AcceptInvitation } from "./api/acceptInvitation.js";
+import { AiAgents } from "./api/aiAgents.js";
+import { AirflowConnections } from "./api/airflowConnections.js";
+import { Airflows } from "./api/airflows.js";
+import { AlertRules } from "./api/alertRules.js";
+import { AlertingSettings } from "./api/alertingSettings.js";
+import { ApiKeys } from "./api/apiKeys.js";
+import { AppInstances } from "./api/appInstances.js";
+import { AppTemplates } from "./api/appTemplates.js";
+import { Atlas } from "./api/atlas.js";
+import { AuditLogs } from "./api/auditLogs.js";
+import { Authorization } from "./api/authorization.js";
+import { BackupTargets } from "./api/backupTargets.js";
+import { Bifrost } from "./api/bifrost.js";
+import { Buckets } from "./api/buckets.js";
+import { Changelogs } from "./api/changelogs.js";
+import { CheckNameAvailability } from "./api/checkNameAvailability.js";
+import { CiRunners } from "./api/ciRunners.js";
+import { Cli } from "./api/cli.js";
+import { ComputeDocks } from "./api/computeDocks.js";
+import { ConsoleConfig } from "./api/consoleConfig.js";
+import { ContainerApps } from "./api/containerApps.js";
+import { Converters } from "./api/converters.js";
+import { CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable } from "./api/crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable.js";
+import { CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers } from "./api/crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers.js";
+import { CreateInvitation } from "./api/createInvitation.js";
+import { CreateSignupRequest } from "./api/createSignupRequest.js";
+import { Dagsters } from "./api/dagsters.js";
+import { Dashboards } from "./api/dashboards.js";
+import { DataDocks } from "./api/dataDocks.js";
+import { DeclineInvitation } from "./api/declineInvitation.js";
+import { DevWorkstations } from "./api/devWorkstations.js";
+import { DevWorkstationsAgentChat } from "./api/devWorkstationsAgentChat.js";
+import { DevWorkstationsAi } from "./api/devWorkstationsAi.js";
+import { DevWorkstationsAudit } from "./api/devWorkstationsAudit.js";
+import { DevWorkstationsEgressAllowlists } from "./api/devWorkstationsEgressAllowlists.js";
+import { DevWorkstationsEgressFlows } from "./api/devWorkstationsEgressFlows.js";
+import { DevWorkstationsFiles } from "./api/devWorkstationsFiles.js";
+import { DevWorkstationsForgejo } from "./api/devWorkstationsForgejo.js";
+import { DevWorkstationsGitOps } from "./api/devWorkstationsGitOps.js";
+import { DevWorkstationsMetrics } from "./api/devWorkstationsMetrics.js";
+import { DevWorkstationsPreviewPorts } from "./api/devWorkstationsPreviewPorts.js";
+import { DevWorkstationsPreviewProxy } from "./api/devWorkstationsPreviewProxy.js";
+import { DevWorkstationsRepositories } from "./api/devWorkstationsRepositories.js";
+import { DevWorkstationsScm } from "./api/devWorkstationsScm.js";
+import { DevWorkstationsSkillRegistries } from "./api/devWorkstationsSkillRegistries.js";
+import { DomainVerifications } from "./api/domainVerifications.js";
+import { FakerCreateSchema } from "./api/fakerCreateSchema.js";
+import { FakerCreateTable } from "./api/fakerCreateTable.js";
+import { FakerCreateTableStructured } from "./api/fakerCreateTableStructured.js";
+import { FakerDeleteSchema } from "./api/fakerDeleteSchema.js";
+import { FakerDeleteSchemaPreview } from "./api/fakerDeleteSchemaPreview.js";
+import { FakerDeleteTable } from "./api/fakerDeleteTable.js";
+import { FakerDeleteTablePreview } from "./api/fakerDeleteTablePreview.js";
+import { FakerGetFieldTypes } from "./api/fakerGetFieldTypes.js";
+import { FakerGetSchemas } from "./api/fakerGetSchemas.js";
+import { FakerGetTable } from "./api/fakerGetTable.js";
+import { FakerGetTables } from "./api/fakerGetTables.js";
+import { FakerUpdateTable } from "./api/fakerUpdateTable.js";
+import { ForgejoRunners } from "./api/forgejoRunners.js";
+import { GetDataContainer } from "./api/getDataContainer.js";
+import { GetInvitationPreview } from "./api/getInvitationPreview.js";
+import { GetSignupPageCopy } from "./api/getSignupPageCopy.js";
+import { GitHubRunners } from "./api/gitHubRunners.js";
+import { Handlers } from "./api/handlers.js";
+import { Harbors } from "./api/harbors.js";
+import { HfKeyValueCaches } from "./api/hfKeyValueCaches.js";
+import { IcebergCreateIcebergDataContainer } from "./api/icebergCreateIcebergDataContainer.js";
+import { IcebergCreateSchema } from "./api/icebergCreateSchema.js";
+import { IcebergCreateTable } from "./api/icebergCreateTable.js";
+import { IcebergDeleteSchema } from "./api/icebergDeleteSchema.js";
+import { IcebergDeleteTable } from "./api/icebergDeleteTable.js";
+import { IcebergGetIcebergDataContainer } from "./api/icebergGetIcebergDataContainer.js";
+import { IcebergGetSchemas } from "./api/icebergGetSchemas.js";
+import { IcebergGetTableColumns } from "./api/icebergGetTableColumns.js";
+import { IcebergGetTables } from "./api/icebergGetTables.js";
+import { IcebergHealth } from "./api/icebergHealth.js";
+import { IcebergOptimize } from "./api/icebergOptimize.js";
+import { IdentityProviders } from "./api/identityProviders.js";
+import { KafkaServices } from "./api/kafkaServices.js";
+import { KafkaTopics } from "./api/kafkaTopics.js";
+import { ListIdentityProviders } from "./api/listIdentityProviders.js";
+import { ListInvitations } from "./api/listInvitations.js";
+import { LlmCredits } from "./api/llmCredits.js";
+import { ManagedPostgreSqLs } from "./api/managedPostgreSqLs.js";
+import { ManagedPostgreSqlUsers } from "./api/managedPostgreSqlUsers.js";
+import { ManagedPostgresqlBackups } from "./api/managedPostgresqlBackups.js";
+import { ManagedPostgresqlImports } from "./api/managedPostgresqlImports.js";
+import { ModelCatalog } from "./api/modelCatalog.js";
+import { ModelServing } from "./api/modelServing.js";
+import { Monitoring } from "./api/monitoring.js";
+import { Newsletter } from "./api/newsletter.js";
+import { Nextflow } from "./api/nextflow.js";
+import { Ontology } from "./api/ontology.js";
+import { OpenData } from "./api/openData.js";
+import { OrgStorage } from "./api/orgStorage.js";
+import { OrganizationFeatures } from "./api/organizationFeatures.js";
+import { Organizations } from "./api/organizations.js";
+import { Orgs } from "./api/orgs.js";
+import { PetiteRequete } from "./api/petiteRequete.js";
+import { Pipelines } from "./api/pipelines.js";
+import { PostgresqlCreatePostgresqlDataContainer } from "./api/postgresqlCreatePostgresqlDataContainer.js";
+import { PostgresqlGetPostgresqlDataContainer } from "./api/postgresqlGetPostgresqlDataContainer.js";
+import { Quotas } from "./api/quotas.js";
+import { RedeemInvitation } from "./api/redeemInvitation.js";
+import { RegisterInvitation } from "./api/registerInvitation.js";
+import { Registries } from "./api/registries.js";
+import { Registry } from "./api/registry.js";
+import { RegistryProjects } from "./api/registryProjects.js";
+import { RegistryViews } from "./api/registryViews.js";
+import { ResendInvitation } from "./api/resendInvitation.js";
+import { RevokeInvitation } from "./api/revokeInvitation.js";
+import { S3LongLivedKeys } from "./api/s3LongLivedKeys.js";
+import { S3Sessions } from "./api/s3Sessions.js";
+import { SapienceResources } from "./api/sapienceResources.js";
+import { Secrets } from "./api/secrets.js";
+import { SecurityApi } from "./api/securityApi.js";
+import { ServiceAccounts } from "./api/serviceAccounts.js";
+import { ServiceLinks } from "./api/serviceLinks.js";
+import { SharedModels } from "./api/sharedModels.js";
+import { SuperCatalogExposureHandlers } from "./api/superCatalogExposureHandlers.js";
+import { SuperCatalogHandlers } from "./api/superCatalogHandlers.js";
+import { SuperInternetExposureHandlers } from "./api/superInternetExposureHandlers.js";
+import { SuperOrganizationsListUsers } from "./api/superOrganizationsListUsers.js";
+import { SuperResourceGroupsHandlers } from "./api/superResourceGroupsHandlers.js";
+import { SuperSearchHandlers } from "./api/superSearchHandlers.js";
+import { Support } from "./api/support.js";
+import { TableClassifications } from "./api/tableClassifications.js";
+import { TerraformRegistry } from "./api/terraformRegistry.js";
+import { TokenUsage } from "./api/tokenUsage.js";
+import { TrinoConnectors } from "./api/trinoConnectors.js";
+import { UnifiedCatalog } from "./api/unifiedCatalog.js";
+import { UserAttributes } from "./api/userAttributes.js";
+import { VerifySignupRequest } from "./api/verifySignupRequest.js";
+import { WorkloadSecurity } from "./api/workloadSecurity.js";
+import { WorkstationTemplates } from "./api/workstationTemplates.js";
+import type { Security, SecurityScheme } from "./auth.js";
+import type { Middleware } from "./middleware.js";
+import { readEnv, type HyperfluidRequestContext } from "./request.js";
+import {
+  HyperfluidError,
+  APIError,
+  BadRequestError,
+  AuthenticationError,
+  PermissionDeniedError,
+  NotFoundError,
+  ConflictError,
+  UnprocessableEntityError,
+  RateLimitError,
+  InternalServerError,
+  APIConnectionError,
+  APIConnectionTimeoutError,
+  APIUserAbortError,
+  APIDecodeError,
+} from "./apiErrors.js";
+import { ApiErrorBodySerializer } from "./models/apiErrorBody.js";
+
+export {
+  HyperfluidError,
+  APIError,
+  BadRequestError,
+  AuthenticationError,
+  PermissionDeniedError,
+  NotFoundError,
+  ConflictError,
+  UnprocessableEntityError,
+  RateLimitError,
+  InternalServerError,
+  APIConnectionError,
+  APIConnectionTimeoutError,
+  APIUserAbortError,
+  APIDecodeError,
+} from "./apiErrors.js";
+/** The error bodies the API declares, `APIError.error` once parsed. */
+export type HyperfluidErrorBody = import("./models/apiErrorBody.js").ApiErrorBody;
+export type { Middleware } from "./middleware.js";
+export { parseJson, stringifyJson } from "./json.js";
+export { expandableId } from "./unions.js";
+export { LIB_VERSION, type RequestOptions } from "./request.js";
+export { APIPromise } from "./apiPromise.js";
+export { Page, PagePromise } from "./pagination.js";
+export { EventStream, Stream } from "./streaming.js";
+export type { WithResponse } from "./apiPromise.js";
+export * from "./models/index.js";
+export type { SseEvent, Upload, UploadBody } from "./streaming.js";
+
+export { AcceptInvitation } from "./api/acceptInvitation.js";
+export { AiAgents } from "./api/aiAgents.js";
+export { AirflowConnections } from "./api/airflowConnections.js";
+export { Airflows } from "./api/airflows.js";
+export type { AirflowsListLogsOptions } from "./api/airflows.js";
+export type { AirflowsListPodLogsOptions } from "./api/airflows.js";
+export { AlertRules } from "./api/alertRules.js";
+export { AlertingSettings } from "./api/alertingSettings.js";
+export type { AlertingSettingsListOrganizationAlertingEventsOptions } from "./api/alertingSettings.js";
+export { ApiKeys } from "./api/apiKeys.js";
+export { AppInstances } from "./api/appInstances.js";
+export { AppTemplates } from "./api/appTemplates.js";
+export { Atlas } from "./api/atlas.js";
+export type { AtlasRetrieveOrganizationDocArticleOptions } from "./api/atlas.js";
+export type { AtlasDeleteOrganizationDocEntryOptions } from "./api/atlas.js";
+export type { AtlasListOrganizationDocEntryHistoryOptions } from "./api/atlas.js";
+export type { AtlasRetrieveOrganizationDocsManifestOptions } from "./api/atlas.js";
+export { AuditLogs } from "./api/auditLogs.js";
+export type { AuditLogsGetAuditLogsHandlerOptions } from "./api/auditLogs.js";
+export type { AuditLogsGetAuditLogHandlerOptions } from "./api/auditLogs.js";
+export type { AuditLogsRetrieveLiveOptions } from "./api/auditLogs.js";
+export type { AuditLogsListSecurityDecisionsOptions } from "./api/auditLogs.js";
+export type { AuditLogsRetrieveSecurityDecisionsSummaryOptions } from "./api/auditLogs.js";
+export { Authorization } from "./api/authorization.js";
+export type { AuthorizationListOrganizationAccessOptions } from "./api/authorization.js";
+export type { AuthorizationUpdateOrganizationGroupRoleOptions } from "./api/authorization.js";
+export type { AuthorizationDeleteOrganizationGroupRoleOptions } from "./api/authorization.js";
+export type { AuthorizationUpdateOrganizationServiceAccountRoleOptions } from "./api/authorization.js";
+export type { AuthorizationDeleteOrganizationServiceAccountRoleOptions } from "./api/authorization.js";
+export { BackupTargets } from "./api/backupTargets.js";
+export { Bifrost } from "./api/bifrost.js";
+export { Buckets } from "./api/buckets.js";
+export type { BucketsListOptions } from "./api/buckets.js";
+export type { BucketsArchiveOperationsOptions } from "./api/buckets.js";
+export type { BucketsDownloadArchiveOperationOptions } from "./api/buckets.js";
+export type { BucketsListObjectsOptions } from "./api/buckets.js";
+export type { BucketsDeleteObjectsOptions } from "./api/buckets.js";
+export type { BucketsDownloadObjectOptions } from "./api/buckets.js";
+export type { BucketsUploadObjectOptions } from "./api/buckets.js";
+export { Changelogs } from "./api/changelogs.js";
+export { CheckNameAvailability } from "./api/checkNameAvailability.js";
+export { CiRunners } from "./api/ciRunners.js";
+export { Cli } from "./api/cli.js";
+export { ComputeDocks } from "./api/computeDocks.js";
+export { ConsoleConfig } from "./api/consoleConfig.js";
+export { ContainerApps } from "./api/containerApps.js";
+export type { ContainerAppsListPodLogsOptions } from "./api/containerApps.js";
+export type { ContainerAppsCheckCustomDomainAvailabilityOptions } from "./api/containerApps.js";
+export type { ContainerAppsRetrievePlatformUrlOptions } from "./api/containerApps.js";
+export { Converters } from "./api/converters.js";
+export type { ConvertersFilePreviewBody } from "./api/converters.js";
+export type { ConvertersFileToTableBody } from "./api/converters.js";
+export { CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable } from "./api/crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable.js";
+export { CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers } from "./api/crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers.js";
+export type { CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlersListDataDockDataContainersOptions } from "./api/crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers.js";
+export { CreateInvitation } from "./api/createInvitation.js";
+export { CreateSignupRequest } from "./api/createSignupRequest.js";
+export { Dagsters } from "./api/dagsters.js";
+export { Dashboards } from "./api/dashboards.js";
+export type { DashboardsListOptions } from "./api/dashboards.js";
+export { DataDocks } from "./api/dataDocks.js";
+export { DeclineInvitation } from "./api/declineInvitation.js";
+export { DevWorkstations } from "./api/devWorkstations.js";
+export { DevWorkstationsAgentChat } from "./api/devWorkstationsAgentChat.js";
+export type { DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions } from "./api/devWorkstationsAgentChat.js";
+export type { DevWorkstationsAgentChatListDevWorkstationAgentWorkspacesOptions } from "./api/devWorkstationsAgentChat.js";
+export { DevWorkstationsAi } from "./api/devWorkstationsAi.js";
+export { DevWorkstationsAudit } from "./api/devWorkstationsAudit.js";
+export type { DevWorkstationsAuditListDevWorkstationAuditTranscriptOptions } from "./api/devWorkstationsAudit.js";
+export { DevWorkstationsEgressAllowlists } from "./api/devWorkstationsEgressAllowlists.js";
+export { DevWorkstationsEgressFlows } from "./api/devWorkstationsEgressFlows.js";
+export type { DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions } from "./api/devWorkstationsEgressFlows.js";
+export { DevWorkstationsFiles } from "./api/devWorkstationsFiles.js";
+export type { DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions } from "./api/devWorkstationsFiles.js";
+export { DevWorkstationsForgejo } from "./api/devWorkstationsForgejo.js";
+export type { DevWorkstationsForgejoListDevForgejoRepositoriesOptions } from "./api/devWorkstationsForgejo.js";
+export { DevWorkstationsGitOps } from "./api/devWorkstationsGitOps.js";
+export type { DevWorkstationsGitOpsListDevWorkstationAgentGitBranchesOptions } from "./api/devWorkstationsGitOps.js";
+export type { DevWorkstationsGitOpsAgentGitCheckoutDevWorkstationOptions } from "./api/devWorkstationsGitOps.js";
+export type { DevWorkstationsGitOpsAgentGitCommitDevWorkstationOptions } from "./api/devWorkstationsGitOps.js";
+export type { DevWorkstationsGitOpsRetrieveDevWorkstationAgentGitDiffOptions } from "./api/devWorkstationsGitOps.js";
+export type { DevWorkstationsGitOpsAgentGitDiscardDevWorkstationOptions } from "./api/devWorkstationsGitOps.js";
+export type { DevWorkstationsGitOpsAgentGitDevWorkstationOptions } from "./api/devWorkstationsGitOps.js";
+export type { DevWorkstationsGitOpsListDevWorkstationAgentGitPrsOptions } from "./api/devWorkstationsGitOps.js";
+export { DevWorkstationsMetrics } from "./api/devWorkstationsMetrics.js";
+export { DevWorkstationsPreviewPorts } from "./api/devWorkstationsPreviewPorts.js";
+export { DevWorkstationsPreviewProxy } from "./api/devWorkstationsPreviewProxy.js";
+export { DevWorkstationsRepositories } from "./api/devWorkstationsRepositories.js";
+export { DevWorkstationsScm } from "./api/devWorkstationsScm.js";
+export type { DevWorkstationsScmListDevScmBranchesOptions } from "./api/devWorkstationsScm.js";
+export type { DevWorkstationsScmListDevScmRepositoriesOptions } from "./api/devWorkstationsScm.js";
+export { DevWorkstationsSkillRegistries } from "./api/devWorkstationsSkillRegistries.js";
+export { DomainVerifications } from "./api/domainVerifications.js";
+export { FakerCreateSchema } from "./api/fakerCreateSchema.js";
+export { FakerCreateTable } from "./api/fakerCreateTable.js";
+export { FakerCreateTableStructured } from "./api/fakerCreateTableStructured.js";
+export { FakerDeleteSchema } from "./api/fakerDeleteSchema.js";
+export { FakerDeleteSchemaPreview } from "./api/fakerDeleteSchemaPreview.js";
+export { FakerDeleteTable } from "./api/fakerDeleteTable.js";
+export { FakerDeleteTablePreview } from "./api/fakerDeleteTablePreview.js";
+export { FakerGetFieldTypes } from "./api/fakerGetFieldTypes.js";
+export { FakerGetSchemas } from "./api/fakerGetSchemas.js";
+export { FakerGetTable } from "./api/fakerGetTable.js";
+export { FakerGetTables } from "./api/fakerGetTables.js";
+export { FakerUpdateTable } from "./api/fakerUpdateTable.js";
+export { ForgejoRunners } from "./api/forgejoRunners.js";
+export { GetDataContainer } from "./api/getDataContainer.js";
+export { GetInvitationPreview } from "./api/getInvitationPreview.js";
+export { GetSignupPageCopy } from "./api/getSignupPageCopy.js";
+export { GitHubRunners } from "./api/gitHubRunners.js";
+export { Handlers } from "./api/handlers.js";
+export { Harbors } from "./api/harbors.js";
+export type { HarborsListDataDocksOptions } from "./api/harbors.js";
+export type { HarborsListOptions } from "./api/harbors.js";
+export { HfKeyValueCaches } from "./api/hfKeyValueCaches.js";
+export { IcebergCreateIcebergDataContainer } from "./api/icebergCreateIcebergDataContainer.js";
+export { IcebergCreateSchema } from "./api/icebergCreateSchema.js";
+export { IcebergCreateTable } from "./api/icebergCreateTable.js";
+export { IcebergDeleteSchema } from "./api/icebergDeleteSchema.js";
+export { IcebergDeleteTable } from "./api/icebergDeleteTable.js";
+export { IcebergGetIcebergDataContainer } from "./api/icebergGetIcebergDataContainer.js";
+export { IcebergGetSchemas } from "./api/icebergGetSchemas.js";
+export { IcebergGetTableColumns } from "./api/icebergGetTableColumns.js";
+export { IcebergGetTables } from "./api/icebergGetTables.js";
+export { IcebergHealth } from "./api/icebergHealth.js";
+export { IcebergOptimize } from "./api/icebergOptimize.js";
+export type { IcebergOptimizeListDataContainerOptimizeHistoryOptions } from "./api/icebergOptimize.js";
+export type { IcebergOptimizeListDataContainerOptimizeRunLogsOptions } from "./api/icebergOptimize.js";
+export { IdentityProviders } from "./api/identityProviders.js";
+export { KafkaServices } from "./api/kafkaServices.js";
+export type { KafkaServicesListOptions } from "./api/kafkaServices.js";
+export { KafkaTopics } from "./api/kafkaTopics.js";
+export type { KafkaTopicsListKafkaServiceTopicsOptions } from "./api/kafkaTopics.js";
+export { ListIdentityProviders } from "./api/listIdentityProviders.js";
+export { ListInvitations } from "./api/listInvitations.js";
+export { LlmCredits } from "./api/llmCredits.js";
+export type { LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions } from "./api/llmCredits.js";
+export { ManagedPostgreSqLs } from "./api/managedPostgreSqLs.js";
+export type { ManagedPostgreSqLsListOrganizationManagedPostgresqlLogsOptions } from "./api/managedPostgreSqLs.js";
+export { ManagedPostgreSqlUsers } from "./api/managedPostgreSqlUsers.js";
+export { ManagedPostgresqlBackups } from "./api/managedPostgresqlBackups.js";
+export type { ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions } from "./api/managedPostgresqlBackups.js";
+export { ManagedPostgresqlImports } from "./api/managedPostgresqlImports.js";
+export type { ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions } from "./api/managedPostgresqlImports.js";
+export type { ManagedPostgresqlImportsUploadOptions } from "./api/managedPostgresqlImports.js";
+export { ModelCatalog } from "./api/modelCatalog.js";
+export type { ModelCatalogRetrieveOptions } from "./api/modelCatalog.js";
+export { ModelServing } from "./api/modelServing.js";
+export { Monitoring } from "./api/monitoring.js";
+export type { MonitoringListAiAgentMetricsOptions } from "./api/monitoring.js";
+export type { MonitoringListAirflowLogsOptions } from "./api/monitoring.js";
+export type { MonitoringListBifrostEventsOptions } from "./api/monitoring.js";
+export type { MonitoringRetrieveBifrostOverviewOptions } from "./api/monitoring.js";
+export type { MonitoringListBifrostTimeseriesOptions } from "./api/monitoring.js";
+export type { MonitoringRetrieveBifrostTopOptions } from "./api/monitoring.js";
+export type { MonitoringListComputeDockLogsOptions } from "./api/monitoring.js";
+export type { MonitoringListComputeDockMetricsOptions } from "./api/monitoring.js";
+export type { MonitoringListContainerAppCustomMetricsNamesOptions } from "./api/monitoring.js";
+export type { MonitoringListContainerAppLogsOptions } from "./api/monitoring.js";
+export type { MonitoringListContainerAppMetricsOptions } from "./api/monitoring.js";
+export type { MonitoringListDataDockLogsOptions } from "./api/monitoring.js";
+export type { MonitoringListDataDockMetricsOptions } from "./api/monitoring.js";
+export type { MonitoringListDevWorkstationLogsOptions } from "./api/monitoring.js";
+export type { MonitoringListDevWorkstationMetricsOptions } from "./api/monitoring.js";
+export type { MonitoringListHarborGithubRunnerEgressFlowsOptions } from "./api/monitoring.js";
+export type { MonitoringListHarborGithubRunnerLogsOptions } from "./api/monitoring.js";
+export type { MonitoringListHarborGithubRunnerMetricsOptions } from "./api/monitoring.js";
+export type { MonitoringListHfKeyValueCachLogsOptions } from "./api/monitoring.js";
+export type { MonitoringListHfKeyValueCachMetricsOptions } from "./api/monitoring.js";
+export type { MonitoringListKafkaServiceLogsOptions } from "./api/monitoring.js";
+export type { MonitoringListKafkaServiceMetricsOptions } from "./api/monitoring.js";
+export type { MonitoringListLogsOptions } from "./api/monitoring.js";
+export type { MonitoringListManagedPostgresqlLogsOptions } from "./api/monitoring.js";
+export type { MonitoringListManagedPostgresqlMetricsOptions } from "./api/monitoring.js";
+export type { MonitoringListModelServingLogsOptions } from "./api/monitoring.js";
+export type { MonitoringListModelServingMetricsOptions } from "./api/monitoring.js";
+export type { MonitoringListNextflowRunLogsOptions } from "./api/monitoring.js";
+export type { MonitoringRetrieveOverviewOptions } from "./api/monitoring.js";
+export { Newsletter } from "./api/newsletter.js";
+export { Nextflow } from "./api/nextflow.js";
+export type { NextflowListRunLogsOptions } from "./api/nextflow.js";
+export type { NextflowListRunTaskLogsOptions } from "./api/nextflow.js";
+export { Ontology } from "./api/ontology.js";
+export type { OntologyListObjectTypeInstancesOptions } from "./api/ontology.js";
+export type { OntologyRetrieveObjectTypeInstanceLinkOptions } from "./api/ontology.js";
+export { OpenData } from "./api/openData.js";
+export { OrgStorage } from "./api/orgStorage.js";
+export { OrganizationFeatures } from "./api/organizationFeatures.js";
+export { Organizations } from "./api/organizations.js";
+export type { OrganizationsListOptions } from "./api/organizations.js";
+export type { OrganizationsCheckNameAvailabilityOptions } from "./api/organizations.js";
+export { Orgs } from "./api/orgs.js";
+export type { OrgsListDataDocksOptions } from "./api/orgs.js";
+export { PetiteRequete } from "./api/petiteRequete.js";
+export type { PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions } from "./api/petiteRequete.js";
+export type { PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions } from "./api/petiteRequete.js";
+export type { PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions } from "./api/petiteRequete.js";
+export type { PetiteRequeteListHarborTinyQueryHistoryOptions } from "./api/petiteRequete.js";
+export type { PetiteRequeteListHarborTinyQueryQueriesOptions } from "./api/petiteRequete.js";
+export type { PetiteRequeteCancelQueryHandlerOptions } from "./api/petiteRequete.js";
+export type { PetiteRequeteRetrieveTinyQueryResultOptions } from "./api/petiteRequete.js";
+export type { PetiteRequeteRetrieveTinyQuerySchemaOptions } from "./api/petiteRequete.js";
+export { Pipelines } from "./api/pipelines.js";
+export type { PipelinesListOptions } from "./api/pipelines.js";
+export type { PipelinesGetPipelinesStatsOptions } from "./api/pipelines.js";
+export type { PipelinesCountPipelineRefsOptions } from "./api/pipelines.js";
+export type { PipelinesListRunLogsOptions } from "./api/pipelines.js";
+export type { PipelinesListRefsListOptions } from "./api/pipelines.js";
+export { PostgresqlCreatePostgresqlDataContainer } from "./api/postgresqlCreatePostgresqlDataContainer.js";
+export { PostgresqlGetPostgresqlDataContainer } from "./api/postgresqlGetPostgresqlDataContainer.js";
+export { Quotas } from "./api/quotas.js";
+export { RedeemInvitation } from "./api/redeemInvitation.js";
+export { RegisterInvitation } from "./api/registerInvitation.js";
+export { Registries } from "./api/registries.js";
+export { Registry } from "./api/registry.js";
+export type { RegistryRetrieveTokenOptions } from "./api/registry.js";
+export { RegistryProjects } from "./api/registryProjects.js";
+export { RegistryViews } from "./api/registryViews.js";
+export type { RegistryViewsRetrieveOrganizationHarborRegistryProjectImageScanOptions } from "./api/registryViews.js";
+export type { RegistryViewsScanOrganizationHarborRegistryProjectImageOptions } from "./api/registryViews.js";
+export { ResendInvitation } from "./api/resendInvitation.js";
+export { RevokeInvitation } from "./api/revokeInvitation.js";
+export { S3LongLivedKeys } from "./api/s3LongLivedKeys.js";
+export type { S3LongLivedKeysListHarborS3KeysOptions } from "./api/s3LongLivedKeys.js";
+export type { S3LongLivedKeysRevokeS3KeyOptions } from "./api/s3LongLivedKeys.js";
+export { S3Sessions } from "./api/s3Sessions.js";
+export type { S3SessionsCreateOptions } from "./api/s3Sessions.js";
+export { SapienceResources } from "./api/sapienceResources.js";
+export { Secrets } from "./api/secrets.js";
+export type { SecretsListOptions } from "./api/secrets.js";
+export type { SecretsCountOptions } from "./api/secrets.js";
+export type { SecretsDeleteDirectoryOptions } from "./api/secrets.js";
+export { SecurityApi } from "./api/securityApi.js";
+export type { SecurityApiListOrgContextualRestrictionsOptions } from "./api/securityApi.js";
+export type { SecurityApiCreateOrgContextualRestrictionOptions } from "./api/securityApi.js";
+export { ServiceAccounts } from "./api/serviceAccounts.js";
+export type { ServiceAccountsListOptions } from "./api/serviceAccounts.js";
+export { ServiceLinks } from "./api/serviceLinks.js";
+export { SharedModels } from "./api/sharedModels.js";
+export { SuperCatalogExposureHandlers } from "./api/superCatalogExposureHandlers.js";
+export { SuperCatalogHandlers } from "./api/superCatalogHandlers.js";
+export { SuperInternetExposureHandlers } from "./api/superInternetExposureHandlers.js";
+export { SuperOrganizationsListUsers } from "./api/superOrganizationsListUsers.js";
+export { SuperResourceGroupsHandlers } from "./api/superResourceGroupsHandlers.js";
+export { SuperSearchHandlers } from "./api/superSearchHandlers.js";
+export { Support } from "./api/support.js";
+export type { SupportListTicketsOptions } from "./api/support.js";
+export { TableClassifications } from "./api/tableClassifications.js";
+export { TerraformRegistry } from "./api/terraformRegistry.js";
+export { TokenUsage } from "./api/tokenUsage.js";
+export type { TokenUsageListByModelOptions } from "./api/tokenUsage.js";
+export type { TokenUsageListByPrincipalOptions } from "./api/tokenUsage.js";
+export type { TokenUsageRetrieveReportOptions } from "./api/tokenUsage.js";
+export type { TokenUsageRetrieveSummaryOptions } from "./api/tokenUsage.js";
+export type { TokenUsageListTimeseriesByModelOptions } from "./api/tokenUsage.js";
+export type { TokenUsageListTimeseriesByPrincipalOptions } from "./api/tokenUsage.js";
+export { TrinoConnectors } from "./api/trinoConnectors.js";
+export { UnifiedCatalog } from "./api/unifiedCatalog.js";
+export type { UnifiedCatalogRetrieveOptions } from "./api/unifiedCatalog.js";
+export { UserAttributes } from "./api/userAttributes.js";
+export { VerifySignupRequest } from "./api/verifySignupRequest.js";
+export { WorkloadSecurity } from "./api/workloadSecurity.js";
+export type { WorkloadSecurityListRestartsOptions } from "./api/workloadSecurity.js";
+export { WorkstationTemplates } from "./api/workstationTemplates.js";
+
+export type HyperfluidOptions = {
+  /**
+   * The API key or bearer token sent with every request. Defaults to the `HYPERFLUID_API_KEY` environment variable.
+   */
+  apiKey?: string | null | undefined;
+  /**
+   * The API server URL. Defaults to the `HYPERFLUID_BASE_URL` environment variable; one of them is required.
+   */
+  baseURL?: string | null | undefined;
+  /**
+   * Time in milliseconds to wait for each attempt to get a response. Default:
+   * 60000 (60 seconds); `Infinity` waits forever.
+   */
+  timeout?: number | undefined;
+  /**
+   * How many times a failed request is retried: connection errors, timeouts, 408, 429
+   * and 5xx responses. Default: 2, or the length of `retryScheduleInMs`.
+   */
+  maxRetries?: number | undefined;
+  /** Headers sent with every request; `null` removes a header the SDK sets. */
+  defaultHeaders?: Record<string, string | null | undefined> | undefined;
+  /** Query parameters sent with every request. */
+  defaultQuery?: Record<string, string | undefined> | undefined;
+  /** Custom fetch implementation, for tests or non-standard runtimes. */
+  fetch?: typeof fetch | undefined;
+  /** Wraps every HTTP attempt: caching, logging, custom headers. */
+  middleware?: Middleware[] | undefined;
+  /** Write a one-line summary of every request and response to stderr. */
+  debug?: boolean | undefined;
+  /** Delays in milliseconds before each retry, instead of the default backoff. */
+  retryScheduleInMs?: number[] | undefined;
+  /**
+   * Called before each request for a fresh bearer token, e.g. an OAuth2 access
+   * token. Takes precedence over `apiKey`.
+   */
+  tokenProvider?: (() => string | Promise<string>) | undefined;
+};
+
+const DEFAULT_TIMEOUT_MS = 60000;
+
+const AUTH: { schemes: Record<string, SecurityScheme>; security: Security } = {
+  schemes: {
+    bearer: { kind: "bearer" },
+  },
+  security: [["bearer"]],
+};
+
+/**
+ * Hyperfluid API client.
+ *
+ * @example
+ * ```typescript
+ * const hyperfluid = new Hyperfluid({ apiKey: "your-api-key", baseURL: "https://api.example.com" });
+ *
+ * // Access the generated resources through the client.
+ * ```
+ */
+export class Hyperfluid {
+  static readonly HyperfluidError = HyperfluidError;
+  static readonly APIError = APIError;
+  static readonly BadRequestError = BadRequestError;
+  static readonly AuthenticationError = AuthenticationError;
+  static readonly PermissionDeniedError = PermissionDeniedError;
+  static readonly NotFoundError = NotFoundError;
+  static readonly ConflictError = ConflictError;
+  static readonly UnprocessableEntityError = UnprocessableEntityError;
+  static readonly RateLimitError = RateLimitError;
+  static readonly InternalServerError = InternalServerError;
+  static readonly APIConnectionError = APIConnectionError;
+  static readonly APIConnectionTimeoutError = APIConnectionTimeoutError;
+  static readonly APIUserAbortError = APIUserAbortError;
+  static readonly APIDecodeError = APIDecodeError;
+
+  private readonly requestCtx: HyperfluidRequestContext;
+  private _acceptInvitation?: AcceptInvitation;
+  private _aiAgents?: AiAgents;
+  private _airflowConnections?: AirflowConnections;
+  private _airflows?: Airflows;
+  private _alertRules?: AlertRules;
+  private _alertingSettings?: AlertingSettings;
+  private _apiKeys?: ApiKeys;
+  private _appInstances?: AppInstances;
+  private _appTemplates?: AppTemplates;
+  private _atlas?: Atlas;
+  private _auditLogs?: AuditLogs;
+  private _authorization?: Authorization;
+  private _backupTargets?: BackupTargets;
+  private _bifrost?: Bifrost;
+  private _buckets?: Buckets;
+  private _changelogs?: Changelogs;
+  private _checkNameAvailability?: CheckNameAvailability;
+  private _ciRunners?: CiRunners;
+  private _cli?: Cli;
+  private _computeDocks?: ComputeDocks;
+  private _consoleConfig?: ConsoleConfig;
+  private _containerApps?: ContainerApps;
+  private _converters?: Converters;
+  private _crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable?: CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable;
+  private _crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers?: CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers;
+  private _createInvitation?: CreateInvitation;
+  private _createSignupRequest?: CreateSignupRequest;
+  private _dagsters?: Dagsters;
+  private _dashboards?: Dashboards;
+  private _dataDocks?: DataDocks;
+  private _declineInvitation?: DeclineInvitation;
+  private _devWorkstations?: DevWorkstations;
+  private _devWorkstationsAgentChat?: DevWorkstationsAgentChat;
+  private _devWorkstationsAi?: DevWorkstationsAi;
+  private _devWorkstationsAudit?: DevWorkstationsAudit;
+  private _devWorkstationsEgressAllowlists?: DevWorkstationsEgressAllowlists;
+  private _devWorkstationsEgressFlows?: DevWorkstationsEgressFlows;
+  private _devWorkstationsFiles?: DevWorkstationsFiles;
+  private _devWorkstationsForgejo?: DevWorkstationsForgejo;
+  private _devWorkstationsGitOps?: DevWorkstationsGitOps;
+  private _devWorkstationsMetrics?: DevWorkstationsMetrics;
+  private _devWorkstationsPreviewPorts?: DevWorkstationsPreviewPorts;
+  private _devWorkstationsPreviewProxy?: DevWorkstationsPreviewProxy;
+  private _devWorkstationsRepositories?: DevWorkstationsRepositories;
+  private _devWorkstationsScm?: DevWorkstationsScm;
+  private _devWorkstationsSkillRegistries?: DevWorkstationsSkillRegistries;
+  private _domainVerifications?: DomainVerifications;
+  private _fakerCreateSchema?: FakerCreateSchema;
+  private _fakerCreateTable?: FakerCreateTable;
+  private _fakerCreateTableStructured?: FakerCreateTableStructured;
+  private _fakerDeleteSchema?: FakerDeleteSchema;
+  private _fakerDeleteSchemaPreview?: FakerDeleteSchemaPreview;
+  private _fakerDeleteTable?: FakerDeleteTable;
+  private _fakerDeleteTablePreview?: FakerDeleteTablePreview;
+  private _fakerGetFieldTypes?: FakerGetFieldTypes;
+  private _fakerGetSchemas?: FakerGetSchemas;
+  private _fakerGetTable?: FakerGetTable;
+  private _fakerGetTables?: FakerGetTables;
+  private _fakerUpdateTable?: FakerUpdateTable;
+  private _forgejoRunners?: ForgejoRunners;
+  private _getDataContainer?: GetDataContainer;
+  private _getInvitationPreview?: GetInvitationPreview;
+  private _getSignupPageCopy?: GetSignupPageCopy;
+  private _gitHubRunners?: GitHubRunners;
+  private _handlers?: Handlers;
+  private _harbors?: Harbors;
+  private _hfKeyValueCaches?: HfKeyValueCaches;
+  private _icebergCreateIcebergDataContainer?: IcebergCreateIcebergDataContainer;
+  private _icebergCreateSchema?: IcebergCreateSchema;
+  private _icebergCreateTable?: IcebergCreateTable;
+  private _icebergDeleteSchema?: IcebergDeleteSchema;
+  private _icebergDeleteTable?: IcebergDeleteTable;
+  private _icebergGetIcebergDataContainer?: IcebergGetIcebergDataContainer;
+  private _icebergGetSchemas?: IcebergGetSchemas;
+  private _icebergGetTableColumns?: IcebergGetTableColumns;
+  private _icebergGetTables?: IcebergGetTables;
+  private _icebergHealth?: IcebergHealth;
+  private _icebergOptimize?: IcebergOptimize;
+  private _identityProviders?: IdentityProviders;
+  private _kafkaServices?: KafkaServices;
+  private _kafkaTopics?: KafkaTopics;
+  private _listIdentityProviders?: ListIdentityProviders;
+  private _listInvitations?: ListInvitations;
+  private _llmCredits?: LlmCredits;
+  private _managedPostgreSqLs?: ManagedPostgreSqLs;
+  private _managedPostgreSqlUsers?: ManagedPostgreSqlUsers;
+  private _managedPostgresqlBackups?: ManagedPostgresqlBackups;
+  private _managedPostgresqlImports?: ManagedPostgresqlImports;
+  private _modelCatalog?: ModelCatalog;
+  private _modelServing?: ModelServing;
+  private _monitoring?: Monitoring;
+  private _newsletter?: Newsletter;
+  private _nextflow?: Nextflow;
+  private _ontology?: Ontology;
+  private _openData?: OpenData;
+  private _orgStorage?: OrgStorage;
+  private _organizationFeatures?: OrganizationFeatures;
+  private _organizations?: Organizations;
+  private _orgs?: Orgs;
+  private _petiteRequete?: PetiteRequete;
+  private _pipelines?: Pipelines;
+  private _postgresqlCreatePostgresqlDataContainer?: PostgresqlCreatePostgresqlDataContainer;
+  private _postgresqlGetPostgresqlDataContainer?: PostgresqlGetPostgresqlDataContainer;
+  private _quotas?: Quotas;
+  private _redeemInvitation?: RedeemInvitation;
+  private _registerInvitation?: RegisterInvitation;
+  private _registries?: Registries;
+  private _registry?: Registry;
+  private _registryProjects?: RegistryProjects;
+  private _registryViews?: RegistryViews;
+  private _resendInvitation?: ResendInvitation;
+  private _revokeInvitation?: RevokeInvitation;
+  private _s3LongLivedKeys?: S3LongLivedKeys;
+  private _s3Sessions?: S3Sessions;
+  private _sapienceResources?: SapienceResources;
+  private _secrets?: Secrets;
+  private _securityApi?: SecurityApi;
+  private _serviceAccounts?: ServiceAccounts;
+  private _serviceLinks?: ServiceLinks;
+  private _sharedModels?: SharedModels;
+  private _superCatalogExposureHandlers?: SuperCatalogExposureHandlers;
+  private _superCatalogHandlers?: SuperCatalogHandlers;
+  private _superInternetExposureHandlers?: SuperInternetExposureHandlers;
+  private _superOrganizationsListUsers?: SuperOrganizationsListUsers;
+  private _superResourceGroupsHandlers?: SuperResourceGroupsHandlers;
+  private _superSearchHandlers?: SuperSearchHandlers;
+  private _support?: Support;
+  private _tableClassifications?: TableClassifications;
+  private _terraformRegistry?: TerraformRegistry;
+  private _tokenUsage?: TokenUsage;
+  private _trinoConnectors?: TrinoConnectors;
+  private _unifiedCatalog?: UnifiedCatalog;
+  private _userAttributes?: UserAttributes;
+  private _verifySignupRequest?: VerifySignupRequest;
+  private _workloadSecurity?: WorkloadSecurity;
+  private _workstationTemplates?: WorkstationTemplates;
+
+  /**
+   * Reads the API key from `HYPERFLUID_API_KEY` and the base URL from `HYPERFLUID_BASE_URL`
+   * unless `options` sets them.
+   */
+  public constructor(options: HyperfluidOptions = {}) {
+    const token = options.apiKey ?? readEnv("HYPERFLUID_API_KEY");
+    const baseUrl = options.baseURL ?? readEnv("HYPERFLUID_BASE_URL");
+    if (baseUrl === undefined) {
+      throw new HyperfluidError(
+        "No base URL: pass the `baseURL` option or set the `HYPERFLUID_BASE_URL` environment variable."
+      );
+    }
+    this.requestCtx = {
+      auth: AUTH,
+      token,
+      tokenProvider: options.tokenProvider,
+
+      baseUrl: baseUrl.replace(/\/+$/, ""),
+      timeout: options.timeout ?? DEFAULT_TIMEOUT_MS,
+      parseError: ApiErrorBodySerializer.parse,
+      debug: options.debug,
+      fetch: options.fetch,
+      middleware: options.middleware,
+      retryScheduleInMs: options.retryScheduleInMs,
+      maxRetries: options.maxRetries,
+      defaultHeaders: options.defaultHeaders,
+      defaultQuery: options.defaultQuery,
+    };
+  }
+
+  /** The accept invitation API. */
+  public get acceptInvitation(): AcceptInvitation {
+    this._acceptInvitation ??= new AcceptInvitation(this.requestCtx);
+    return this._acceptInvitation;
+  }
+
+  /** The ai agents API. */
+  public get aiAgents(): AiAgents {
+    this._aiAgents ??= new AiAgents(this.requestCtx);
+    return this._aiAgents;
+  }
+
+  /** The airflow connections API. */
+  public get airflowConnections(): AirflowConnections {
+    this._airflowConnections ??= new AirflowConnections(this.requestCtx);
+    return this._airflowConnections;
+  }
+
+  /** The airflows API. */
+  public get airflows(): Airflows {
+    this._airflows ??= new Airflows(this.requestCtx);
+    return this._airflows;
+  }
+
+  /** The alert rules API. */
+  public get alertRules(): AlertRules {
+    this._alertRules ??= new AlertRules(this.requestCtx);
+    return this._alertRules;
+  }
+
+  /** The alerting settings API. */
+  public get alertingSettings(): AlertingSettings {
+    this._alertingSettings ??= new AlertingSettings(this.requestCtx);
+    return this._alertingSettings;
+  }
+
+  /** The api keys API. */
+  public get apiKeys(): ApiKeys {
+    this._apiKeys ??= new ApiKeys(this.requestCtx);
+    return this._apiKeys;
+  }
+
+  /** The app instances API. */
+  public get appInstances(): AppInstances {
+    this._appInstances ??= new AppInstances(this.requestCtx);
+    return this._appInstances;
+  }
+
+  /** The app templates API. */
+  public get appTemplates(): AppTemplates {
+    this._appTemplates ??= new AppTemplates(this.requestCtx);
+    return this._appTemplates;
+  }
+
+  /** The atlas API. */
+  public get atlas(): Atlas {
+    this._atlas ??= new Atlas(this.requestCtx);
+    return this._atlas;
+  }
+
+  /** The audit logs API. */
+  public get auditLogs(): AuditLogs {
+    this._auditLogs ??= new AuditLogs(this.requestCtx);
+    return this._auditLogs;
+  }
+
+  /** The authorization API. */
+  public get authorization(): Authorization {
+    this._authorization ??= new Authorization(this.requestCtx);
+    return this._authorization;
+  }
+
+  /** The backup targets API. */
+  public get backupTargets(): BackupTargets {
+    this._backupTargets ??= new BackupTargets(this.requestCtx);
+    return this._backupTargets;
+  }
+
+  /** The bifrost API. */
+  public get bifrost(): Bifrost {
+    this._bifrost ??= new Bifrost(this.requestCtx);
+    return this._bifrost;
+  }
+
+  /** The buckets API. */
+  public get buckets(): Buckets {
+    this._buckets ??= new Buckets(this.requestCtx);
+    return this._buckets;
+  }
+
+  /** The changelogs API. */
+  public get changelogs(): Changelogs {
+    this._changelogs ??= new Changelogs(this.requestCtx);
+    return this._changelogs;
+  }
+
+  /** The check name availability API. */
+  public get checkNameAvailability(): CheckNameAvailability {
+    this._checkNameAvailability ??= new CheckNameAvailability(this.requestCtx);
+    return this._checkNameAvailability;
+  }
+
+  /** The ci runners API. */
+  public get ciRunners(): CiRunners {
+    this._ciRunners ??= new CiRunners(this.requestCtx);
+    return this._ciRunners;
+  }
+
+  /** The cli API. */
+  public get cli(): Cli {
+    this._cli ??= new Cli(this.requestCtx);
+    return this._cli;
+  }
+
+  /** The compute docks API. */
+  public get computeDocks(): ComputeDocks {
+    this._computeDocks ??= new ComputeDocks(this.requestCtx);
+    return this._computeDocks;
+  }
+
+  /** The console config API. */
+  public get consoleConfig(): ConsoleConfig {
+    this._consoleConfig ??= new ConsoleConfig(this.requestCtx);
+    return this._consoleConfig;
+  }
+
+  /** The container apps API. */
+  public get containerApps(): ContainerApps {
+    this._containerApps ??= new ContainerApps(this.requestCtx);
+    return this._containerApps;
+  }
+
+  /** The converters API. */
+  public get converters(): Converters {
+    this._converters ??= new Converters(this.requestCtx);
+    return this._converters;
+  }
+
+  /** The crate hf console inbound http handlers data containers iceberg clone table API. */
+  public get crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable(): CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable {
+    this._crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable ??=
+      new CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable(
+        this.requestCtx
+      );
+    return this._crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable;
+  }
+
+  /** The crate hf console inbound http handlers data docks data containers handlers API. */
+  public get crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers(): CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers {
+    this._crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers ??=
+      new CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers(
+        this.requestCtx
+      );
+    return this._crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers;
+  }
+
+  /** The create invitation API. */
+  public get createInvitation(): CreateInvitation {
+    this._createInvitation ??= new CreateInvitation(this.requestCtx);
+    return this._createInvitation;
+  }
+
+  /** The create signup request API. */
+  public get createSignupRequest(): CreateSignupRequest {
+    this._createSignupRequest ??= new CreateSignupRequest(this.requestCtx);
+    return this._createSignupRequest;
+  }
+
+  /** The dagsters API. */
+  public get dagsters(): Dagsters {
+    this._dagsters ??= new Dagsters(this.requestCtx);
+    return this._dagsters;
+  }
+
+  /** The dashboards API. */
+  public get dashboards(): Dashboards {
+    this._dashboards ??= new Dashboards(this.requestCtx);
+    return this._dashboards;
+  }
+
+  /** The data docks API. */
+  public get dataDocks(): DataDocks {
+    this._dataDocks ??= new DataDocks(this.requestCtx);
+    return this._dataDocks;
+  }
+
+  /** The decline invitation API. */
+  public get declineInvitation(): DeclineInvitation {
+    this._declineInvitation ??= new DeclineInvitation(this.requestCtx);
+    return this._declineInvitation;
+  }
+
+  /** The dev workstations API. */
+  public get devWorkstations(): DevWorkstations {
+    this._devWorkstations ??= new DevWorkstations(this.requestCtx);
+    return this._devWorkstations;
+  }
+
+  /** The dev workstations agent chat API. */
+  public get devWorkstationsAgentChat(): DevWorkstationsAgentChat {
+    this._devWorkstationsAgentChat ??= new DevWorkstationsAgentChat(this.requestCtx);
+    return this._devWorkstationsAgentChat;
+  }
+
+  /** The dev workstations ai API. */
+  public get devWorkstationsAi(): DevWorkstationsAi {
+    this._devWorkstationsAi ??= new DevWorkstationsAi(this.requestCtx);
+    return this._devWorkstationsAi;
+  }
+
+  /** The dev workstations audit API. */
+  public get devWorkstationsAudit(): DevWorkstationsAudit {
+    this._devWorkstationsAudit ??= new DevWorkstationsAudit(this.requestCtx);
+    return this._devWorkstationsAudit;
+  }
+
+  /** The dev workstations egress allowlists API. */
+  public get devWorkstationsEgressAllowlists(): DevWorkstationsEgressAllowlists {
+    this._devWorkstationsEgressAllowlists ??= new DevWorkstationsEgressAllowlists(
+      this.requestCtx
+    );
+    return this._devWorkstationsEgressAllowlists;
+  }
+
+  /** The dev workstations egress flows API. */
+  public get devWorkstationsEgressFlows(): DevWorkstationsEgressFlows {
+    this._devWorkstationsEgressFlows ??= new DevWorkstationsEgressFlows(this.requestCtx);
+    return this._devWorkstationsEgressFlows;
+  }
+
+  /** The dev workstations files API. */
+  public get devWorkstationsFiles(): DevWorkstationsFiles {
+    this._devWorkstationsFiles ??= new DevWorkstationsFiles(this.requestCtx);
+    return this._devWorkstationsFiles;
+  }
+
+  /** The dev workstations forgejo API. */
+  public get devWorkstationsForgejo(): DevWorkstationsForgejo {
+    this._devWorkstationsForgejo ??= new DevWorkstationsForgejo(this.requestCtx);
+    return this._devWorkstationsForgejo;
+  }
+
+  /** The dev workstations git ops API. */
+  public get devWorkstationsGitOps(): DevWorkstationsGitOps {
+    this._devWorkstationsGitOps ??= new DevWorkstationsGitOps(this.requestCtx);
+    return this._devWorkstationsGitOps;
+  }
+
+  /** The dev workstations metrics API. */
+  public get devWorkstationsMetrics(): DevWorkstationsMetrics {
+    this._devWorkstationsMetrics ??= new DevWorkstationsMetrics(this.requestCtx);
+    return this._devWorkstationsMetrics;
+  }
+
+  /** The dev workstations preview ports API. */
+  public get devWorkstationsPreviewPorts(): DevWorkstationsPreviewPorts {
+    this._devWorkstationsPreviewPorts ??= new DevWorkstationsPreviewPorts(
+      this.requestCtx
+    );
+    return this._devWorkstationsPreviewPorts;
+  }
+
+  /** The dev workstations preview proxy API. */
+  public get devWorkstationsPreviewProxy(): DevWorkstationsPreviewProxy {
+    this._devWorkstationsPreviewProxy ??= new DevWorkstationsPreviewProxy(
+      this.requestCtx
+    );
+    return this._devWorkstationsPreviewProxy;
+  }
+
+  /** The dev workstations repositories API. */
+  public get devWorkstationsRepositories(): DevWorkstationsRepositories {
+    this._devWorkstationsRepositories ??= new DevWorkstationsRepositories(
+      this.requestCtx
+    );
+    return this._devWorkstationsRepositories;
+  }
+
+  /** The dev workstations scm API. */
+  public get devWorkstationsScm(): DevWorkstationsScm {
+    this._devWorkstationsScm ??= new DevWorkstationsScm(this.requestCtx);
+    return this._devWorkstationsScm;
+  }
+
+  /** The dev workstations skill registries API. */
+  public get devWorkstationsSkillRegistries(): DevWorkstationsSkillRegistries {
+    this._devWorkstationsSkillRegistries ??= new DevWorkstationsSkillRegistries(
+      this.requestCtx
+    );
+    return this._devWorkstationsSkillRegistries;
+  }
+
+  /** The domain verifications API. */
+  public get domainVerifications(): DomainVerifications {
+    this._domainVerifications ??= new DomainVerifications(this.requestCtx);
+    return this._domainVerifications;
+  }
+
+  /** The faker create schema API. */
+  public get fakerCreateSchema(): FakerCreateSchema {
+    this._fakerCreateSchema ??= new FakerCreateSchema(this.requestCtx);
+    return this._fakerCreateSchema;
+  }
+
+  /** The faker create table API. */
+  public get fakerCreateTable(): FakerCreateTable {
+    this._fakerCreateTable ??= new FakerCreateTable(this.requestCtx);
+    return this._fakerCreateTable;
+  }
+
+  /** The faker create table structured API. */
+  public get fakerCreateTableStructured(): FakerCreateTableStructured {
+    this._fakerCreateTableStructured ??= new FakerCreateTableStructured(this.requestCtx);
+    return this._fakerCreateTableStructured;
+  }
+
+  /** The faker delete schema API. */
+  public get fakerDeleteSchema(): FakerDeleteSchema {
+    this._fakerDeleteSchema ??= new FakerDeleteSchema(this.requestCtx);
+    return this._fakerDeleteSchema;
+  }
+
+  /** The faker delete schema preview API. */
+  public get fakerDeleteSchemaPreview(): FakerDeleteSchemaPreview {
+    this._fakerDeleteSchemaPreview ??= new FakerDeleteSchemaPreview(this.requestCtx);
+    return this._fakerDeleteSchemaPreview;
+  }
+
+  /** The faker delete table API. */
+  public get fakerDeleteTable(): FakerDeleteTable {
+    this._fakerDeleteTable ??= new FakerDeleteTable(this.requestCtx);
+    return this._fakerDeleteTable;
+  }
+
+  /** The faker delete table preview API. */
+  public get fakerDeleteTablePreview(): FakerDeleteTablePreview {
+    this._fakerDeleteTablePreview ??= new FakerDeleteTablePreview(this.requestCtx);
+    return this._fakerDeleteTablePreview;
+  }
+
+  /** The faker get field types API. */
+  public get fakerGetFieldTypes(): FakerGetFieldTypes {
+    this._fakerGetFieldTypes ??= new FakerGetFieldTypes(this.requestCtx);
+    return this._fakerGetFieldTypes;
+  }
+
+  /** The faker get schemas API. */
+  public get fakerGetSchemas(): FakerGetSchemas {
+    this._fakerGetSchemas ??= new FakerGetSchemas(this.requestCtx);
+    return this._fakerGetSchemas;
+  }
+
+  /** The faker get table API. */
+  public get fakerGetTable(): FakerGetTable {
+    this._fakerGetTable ??= new FakerGetTable(this.requestCtx);
+    return this._fakerGetTable;
+  }
+
+  /** The faker get tables API. */
+  public get fakerGetTables(): FakerGetTables {
+    this._fakerGetTables ??= new FakerGetTables(this.requestCtx);
+    return this._fakerGetTables;
+  }
+
+  /** The faker update table API. */
+  public get fakerUpdateTable(): FakerUpdateTable {
+    this._fakerUpdateTable ??= new FakerUpdateTable(this.requestCtx);
+    return this._fakerUpdateTable;
+  }
+
+  /** The forgejo runners API. */
+  public get forgejoRunners(): ForgejoRunners {
+    this._forgejoRunners ??= new ForgejoRunners(this.requestCtx);
+    return this._forgejoRunners;
+  }
+
+  /** The get data container API. */
+  public get getDataContainer(): GetDataContainer {
+    this._getDataContainer ??= new GetDataContainer(this.requestCtx);
+    return this._getDataContainer;
+  }
+
+  /** The get invitation preview API. */
+  public get getInvitationPreview(): GetInvitationPreview {
+    this._getInvitationPreview ??= new GetInvitationPreview(this.requestCtx);
+    return this._getInvitationPreview;
+  }
+
+  /** The get signup page copy API. */
+  public get getSignupPageCopy(): GetSignupPageCopy {
+    this._getSignupPageCopy ??= new GetSignupPageCopy(this.requestCtx);
+    return this._getSignupPageCopy;
+  }
+
+  /** The git hub runners API. */
+  public get gitHubRunners(): GitHubRunners {
+    this._gitHubRunners ??= new GitHubRunners(this.requestCtx);
+    return this._gitHubRunners;
+  }
+
+  /** The handlers API. */
+  public get handlers(): Handlers {
+    this._handlers ??= new Handlers(this.requestCtx);
+    return this._handlers;
+  }
+
+  /** The harbors API. */
+  public get harbors(): Harbors {
+    this._harbors ??= new Harbors(this.requestCtx);
+    return this._harbors;
+  }
+
+  /** The hf key value caches API. */
+  public get hfKeyValueCaches(): HfKeyValueCaches {
+    this._hfKeyValueCaches ??= new HfKeyValueCaches(this.requestCtx);
+    return this._hfKeyValueCaches;
+  }
+
+  /** The iceberg create iceberg data container API. */
+  public get icebergCreateIcebergDataContainer(): IcebergCreateIcebergDataContainer {
+    this._icebergCreateIcebergDataContainer ??= new IcebergCreateIcebergDataContainer(
+      this.requestCtx
+    );
+    return this._icebergCreateIcebergDataContainer;
+  }
+
+  /** The iceberg create schema API. */
+  public get icebergCreateSchema(): IcebergCreateSchema {
+    this._icebergCreateSchema ??= new IcebergCreateSchema(this.requestCtx);
+    return this._icebergCreateSchema;
+  }
+
+  /** The iceberg create table API. */
+  public get icebergCreateTable(): IcebergCreateTable {
+    this._icebergCreateTable ??= new IcebergCreateTable(this.requestCtx);
+    return this._icebergCreateTable;
+  }
+
+  /** The iceberg delete schema API. */
+  public get icebergDeleteSchema(): IcebergDeleteSchema {
+    this._icebergDeleteSchema ??= new IcebergDeleteSchema(this.requestCtx);
+    return this._icebergDeleteSchema;
+  }
+
+  /** The iceberg delete table API. */
+  public get icebergDeleteTable(): IcebergDeleteTable {
+    this._icebergDeleteTable ??= new IcebergDeleteTable(this.requestCtx);
+    return this._icebergDeleteTable;
+  }
+
+  /** The iceberg get iceberg data container API. */
+  public get icebergGetIcebergDataContainer(): IcebergGetIcebergDataContainer {
+    this._icebergGetIcebergDataContainer ??= new IcebergGetIcebergDataContainer(
+      this.requestCtx
+    );
+    return this._icebergGetIcebergDataContainer;
+  }
+
+  /** The iceberg get schemas API. */
+  public get icebergGetSchemas(): IcebergGetSchemas {
+    this._icebergGetSchemas ??= new IcebergGetSchemas(this.requestCtx);
+    return this._icebergGetSchemas;
+  }
+
+  /** The iceberg get table columns API. */
+  public get icebergGetTableColumns(): IcebergGetTableColumns {
+    this._icebergGetTableColumns ??= new IcebergGetTableColumns(this.requestCtx);
+    return this._icebergGetTableColumns;
+  }
+
+  /** The iceberg get tables API. */
+  public get icebergGetTables(): IcebergGetTables {
+    this._icebergGetTables ??= new IcebergGetTables(this.requestCtx);
+    return this._icebergGetTables;
+  }
+
+  /** The iceberg health API. */
+  public get icebergHealth(): IcebergHealth {
+    this._icebergHealth ??= new IcebergHealth(this.requestCtx);
+    return this._icebergHealth;
+  }
+
+  /** The iceberg optimize API. */
+  public get icebergOptimize(): IcebergOptimize {
+    this._icebergOptimize ??= new IcebergOptimize(this.requestCtx);
+    return this._icebergOptimize;
+  }
+
+  /** The identity providers API. */
+  public get identityProviders(): IdentityProviders {
+    this._identityProviders ??= new IdentityProviders(this.requestCtx);
+    return this._identityProviders;
+  }
+
+  /** The kafka services API. */
+  public get kafkaServices(): KafkaServices {
+    this._kafkaServices ??= new KafkaServices(this.requestCtx);
+    return this._kafkaServices;
+  }
+
+  /** The kafka topics API. */
+  public get kafkaTopics(): KafkaTopics {
+    this._kafkaTopics ??= new KafkaTopics(this.requestCtx);
+    return this._kafkaTopics;
+  }
+
+  /** The list identity providers API. */
+  public get listIdentityProviders(): ListIdentityProviders {
+    this._listIdentityProviders ??= new ListIdentityProviders(this.requestCtx);
+    return this._listIdentityProviders;
+  }
+
+  /** The list invitations API. */
+  public get listInvitations(): ListInvitations {
+    this._listInvitations ??= new ListInvitations(this.requestCtx);
+    return this._listInvitations;
+  }
+
+  /** The llm credits API. */
+  public get llmCredits(): LlmCredits {
+    this._llmCredits ??= new LlmCredits(this.requestCtx);
+    return this._llmCredits;
+  }
+
+  /** The managed postgre sq ls API. */
+  public get managedPostgreSqLs(): ManagedPostgreSqLs {
+    this._managedPostgreSqLs ??= new ManagedPostgreSqLs(this.requestCtx);
+    return this._managedPostgreSqLs;
+  }
+
+  /** The managed postgre sql users API. */
+  public get managedPostgreSqlUsers(): ManagedPostgreSqlUsers {
+    this._managedPostgreSqlUsers ??= new ManagedPostgreSqlUsers(this.requestCtx);
+    return this._managedPostgreSqlUsers;
+  }
+
+  /** The managed postgresql backups API. */
+  public get managedPostgresqlBackups(): ManagedPostgresqlBackups {
+    this._managedPostgresqlBackups ??= new ManagedPostgresqlBackups(this.requestCtx);
+    return this._managedPostgresqlBackups;
+  }
+
+  /** The managed postgresql imports API. */
+  public get managedPostgresqlImports(): ManagedPostgresqlImports {
+    this._managedPostgresqlImports ??= new ManagedPostgresqlImports(this.requestCtx);
+    return this._managedPostgresqlImports;
+  }
+
+  /** The model catalog API. */
+  public get modelCatalog(): ModelCatalog {
+    this._modelCatalog ??= new ModelCatalog(this.requestCtx);
+    return this._modelCatalog;
+  }
+
+  /** The model serving API. */
+  public get modelServing(): ModelServing {
+    this._modelServing ??= new ModelServing(this.requestCtx);
+    return this._modelServing;
+  }
+
+  /** The monitoring API. */
+  public get monitoring(): Monitoring {
+    this._monitoring ??= new Monitoring(this.requestCtx);
+    return this._monitoring;
+  }
+
+  /** The newsletter API. */
+  public get newsletter(): Newsletter {
+    this._newsletter ??= new Newsletter(this.requestCtx);
+    return this._newsletter;
+  }
+
+  /** The nextflow API. */
+  public get nextflow(): Nextflow {
+    this._nextflow ??= new Nextflow(this.requestCtx);
+    return this._nextflow;
+  }
+
+  /** The ontology API. */
+  public get ontology(): Ontology {
+    this._ontology ??= new Ontology(this.requestCtx);
+    return this._ontology;
+  }
+
+  /** The open data API. */
+  public get openData(): OpenData {
+    this._openData ??= new OpenData(this.requestCtx);
+    return this._openData;
+  }
+
+  /** The org storage API. */
+  public get orgStorage(): OrgStorage {
+    this._orgStorage ??= new OrgStorage(this.requestCtx);
+    return this._orgStorage;
+  }
+
+  /** The organization features API. */
+  public get organizationFeatures(): OrganizationFeatures {
+    this._organizationFeatures ??= new OrganizationFeatures(this.requestCtx);
+    return this._organizationFeatures;
+  }
+
+  /** The organizations API. */
+  public get organizations(): Organizations {
+    this._organizations ??= new Organizations(this.requestCtx);
+    return this._organizations;
+  }
+
+  /** The orgs API. */
+  public get orgs(): Orgs {
+    this._orgs ??= new Orgs(this.requestCtx);
+    return this._orgs;
+  }
+
+  /** The petite requete API. */
+  public get petiteRequete(): PetiteRequete {
+    this._petiteRequete ??= new PetiteRequete(this.requestCtx);
+    return this._petiteRequete;
+  }
+
+  /** The pipelines API. */
+  public get pipelines(): Pipelines {
+    this._pipelines ??= new Pipelines(this.requestCtx);
+    return this._pipelines;
+  }
+
+  /** The postgresql create postgresql data container API. */
+  public get postgresqlCreatePostgresqlDataContainer(): PostgresqlCreatePostgresqlDataContainer {
+    this._postgresqlCreatePostgresqlDataContainer ??=
+      new PostgresqlCreatePostgresqlDataContainer(this.requestCtx);
+    return this._postgresqlCreatePostgresqlDataContainer;
+  }
+
+  /** The postgresql get postgresql data container API. */
+  public get postgresqlGetPostgresqlDataContainer(): PostgresqlGetPostgresqlDataContainer {
+    this._postgresqlGetPostgresqlDataContainer ??=
+      new PostgresqlGetPostgresqlDataContainer(this.requestCtx);
+    return this._postgresqlGetPostgresqlDataContainer;
+  }
+
+  /** The quotas API. */
+  public get quotas(): Quotas {
+    this._quotas ??= new Quotas(this.requestCtx);
+    return this._quotas;
+  }
+
+  /** The redeem invitation API. */
+  public get redeemInvitation(): RedeemInvitation {
+    this._redeemInvitation ??= new RedeemInvitation(this.requestCtx);
+    return this._redeemInvitation;
+  }
+
+  /** The register invitation API. */
+  public get registerInvitation(): RegisterInvitation {
+    this._registerInvitation ??= new RegisterInvitation(this.requestCtx);
+    return this._registerInvitation;
+  }
+
+  /** The registries API. */
+  public get registries(): Registries {
+    this._registries ??= new Registries(this.requestCtx);
+    return this._registries;
+  }
+
+  /** The registry API. */
+  public get registry(): Registry {
+    this._registry ??= new Registry(this.requestCtx);
+    return this._registry;
+  }
+
+  /** The registry projects API. */
+  public get registryProjects(): RegistryProjects {
+    this._registryProjects ??= new RegistryProjects(this.requestCtx);
+    return this._registryProjects;
+  }
+
+  /** The registry views API. */
+  public get registryViews(): RegistryViews {
+    this._registryViews ??= new RegistryViews(this.requestCtx);
+    return this._registryViews;
+  }
+
+  /** The resend invitation API. */
+  public get resendInvitation(): ResendInvitation {
+    this._resendInvitation ??= new ResendInvitation(this.requestCtx);
+    return this._resendInvitation;
+  }
+
+  /** The revoke invitation API. */
+  public get revokeInvitation(): RevokeInvitation {
+    this._revokeInvitation ??= new RevokeInvitation(this.requestCtx);
+    return this._revokeInvitation;
+  }
+
+  /** The s3 long lived keys API. */
+  public get s3LongLivedKeys(): S3LongLivedKeys {
+    this._s3LongLivedKeys ??= new S3LongLivedKeys(this.requestCtx);
+    return this._s3LongLivedKeys;
+  }
+
+  /** The s3 sessions API. */
+  public get s3Sessions(): S3Sessions {
+    this._s3Sessions ??= new S3Sessions(this.requestCtx);
+    return this._s3Sessions;
+  }
+
+  /** The sapience resources API. */
+  public get sapienceResources(): SapienceResources {
+    this._sapienceResources ??= new SapienceResources(this.requestCtx);
+    return this._sapienceResources;
+  }
+
+  /** The secrets API. */
+  public get secrets(): Secrets {
+    this._secrets ??= new Secrets(this.requestCtx);
+    return this._secrets;
+  }
+
+  /** The security API. */
+  public get securityApi(): SecurityApi {
+    this._securityApi ??= new SecurityApi(this.requestCtx);
+    return this._securityApi;
+  }
+
+  /** The service accounts API. */
+  public get serviceAccounts(): ServiceAccounts {
+    this._serviceAccounts ??= new ServiceAccounts(this.requestCtx);
+    return this._serviceAccounts;
+  }
+
+  /** The service links API. */
+  public get serviceLinks(): ServiceLinks {
+    this._serviceLinks ??= new ServiceLinks(this.requestCtx);
+    return this._serviceLinks;
+  }
+
+  /** The shared models API. */
+  public get sharedModels(): SharedModels {
+    this._sharedModels ??= new SharedModels(this.requestCtx);
+    return this._sharedModels;
+  }
+
+  /** The super catalog exposure handlers API. */
+  public get superCatalogExposureHandlers(): SuperCatalogExposureHandlers {
+    this._superCatalogExposureHandlers ??= new SuperCatalogExposureHandlers(
+      this.requestCtx
+    );
+    return this._superCatalogExposureHandlers;
+  }
+
+  /** The super catalog handlers API. */
+  public get superCatalogHandlers(): SuperCatalogHandlers {
+    this._superCatalogHandlers ??= new SuperCatalogHandlers(this.requestCtx);
+    return this._superCatalogHandlers;
+  }
+
+  /** The super internet exposure handlers API. */
+  public get superInternetExposureHandlers(): SuperInternetExposureHandlers {
+    this._superInternetExposureHandlers ??= new SuperInternetExposureHandlers(
+      this.requestCtx
+    );
+    return this._superInternetExposureHandlers;
+  }
+
+  /** The super organizations list users API. */
+  public get superOrganizationsListUsers(): SuperOrganizationsListUsers {
+    this._superOrganizationsListUsers ??= new SuperOrganizationsListUsers(
+      this.requestCtx
+    );
+    return this._superOrganizationsListUsers;
+  }
+
+  /** The super resource groups handlers API. */
+  public get superResourceGroupsHandlers(): SuperResourceGroupsHandlers {
+    this._superResourceGroupsHandlers ??= new SuperResourceGroupsHandlers(
+      this.requestCtx
+    );
+    return this._superResourceGroupsHandlers;
+  }
+
+  /** The super search handlers API. */
+  public get superSearchHandlers(): SuperSearchHandlers {
+    this._superSearchHandlers ??= new SuperSearchHandlers(this.requestCtx);
+    return this._superSearchHandlers;
+  }
+
+  /** The support API. */
+  public get support(): Support {
+    this._support ??= new Support(this.requestCtx);
+    return this._support;
+  }
+
+  /** The table classifications API. */
+  public get tableClassifications(): TableClassifications {
+    this._tableClassifications ??= new TableClassifications(this.requestCtx);
+    return this._tableClassifications;
+  }
+
+  /** The terraform registry API. */
+  public get terraformRegistry(): TerraformRegistry {
+    this._terraformRegistry ??= new TerraformRegistry(this.requestCtx);
+    return this._terraformRegistry;
+  }
+
+  /** The token usage API. */
+  public get tokenUsage(): TokenUsage {
+    this._tokenUsage ??= new TokenUsage(this.requestCtx);
+    return this._tokenUsage;
+  }
+
+  /** The trino connectors API. */
+  public get trinoConnectors(): TrinoConnectors {
+    this._trinoConnectors ??= new TrinoConnectors(this.requestCtx);
+    return this._trinoConnectors;
+  }
+
+  /** The unified catalog API. */
+  public get unifiedCatalog(): UnifiedCatalog {
+    this._unifiedCatalog ??= new UnifiedCatalog(this.requestCtx);
+    return this._unifiedCatalog;
+  }
+
+  /** The user attributes API. */
+  public get userAttributes(): UserAttributes {
+    this._userAttributes ??= new UserAttributes(this.requestCtx);
+    return this._userAttributes;
+  }
+
+  /** The verify signup request API. */
+  public get verifySignupRequest(): VerifySignupRequest {
+    this._verifySignupRequest ??= new VerifySignupRequest(this.requestCtx);
+    return this._verifySignupRequest;
+  }
+
+  /** The workload security API. */
+  public get workloadSecurity(): WorkloadSecurity {
+    this._workloadSecurity ??= new WorkloadSecurity(this.requestCtx);
+    return this._workloadSecurity;
+  }
+
+  /** The workstation templates API. */
+  public get workstationTemplates(): WorkstationTemplates {
+    this._workstationTemplates ??= new WorkstationTemplates(this.requestCtx);
+    return this._workstationTemplates;
+  }
+}

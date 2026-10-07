@@ -1,0 +1,211 @@
+// This file is @generated
+package cloud.hyperfluid.models;
+
+import cloud.hyperfluid.internal.JsonField;
+import cloud.hyperfluid.internal.Utils;
+
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.JsonNode;
+
+import java.time.OffsetDateTime;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+
+/**
+ * How far the durable audit log has been rolled up. Platform-wide, not per org: the rollup advances
+ * one watermark for every tenant.
+ *
+ * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
+ */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonAutoDetect(
+        getterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public final class AuditLogFreshness {
+    @JsonProperty("complete_as_of")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffsetDateTime> completeAsOf = JsonField.missing();
+
+    private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+    private AuditLogFreshness() {}
+
+    private AuditLogFreshness(Builder builder) {
+        this.completeAsOf = builder.completeAsOf;
+        this.additionalProperties.putAll(builder.additionalProperties);
+    }
+
+    /**
+     * A builder of {@code AuditLogFreshness}.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * A builder starting from this value.
+     *
+     * @return a new builder
+     */
+    public Builder toBuilder() {
+        Builder builder = new Builder();
+        builder.completeAsOf = completeAsOf;
+        builder.additionalProperties.putAll(additionalProperties);
+        return builder;
+    }
+
+    /**
+     * Every decision ingested up to this instant has been rolled up into the durable log; <code>
+     * None</code> until the first rollup has run (or with no audit warehouse configured).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffsetDateTime> completeAsOf() {
+        return completeAsOf.asOptional();
+    }
+
+    /**
+     * Properties this version of the SDK does not know, kept as received and sent back.
+     *
+     * @return the properties by name, unmodifiable
+     */
+    public Map<String, JsonNode> additionalProperties() {
+        return Collections.unmodifiableMap(additionalProperties);
+    }
+
+    @JsonAnyGetter
+    private Map<String, JsonNode> anyProperties() {
+        return additionalProperties;
+    }
+
+    @JsonAnySetter
+    private void putAnyProperty(String name, JsonNode value) {
+        additionalProperties.put(name, value);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        AuditLogFreshness that = (AuditLogFreshness) o;
+        return Objects.equals(completeAsOf, that.completeAsOf)
+                && Objects.equals(additionalProperties, that.additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(completeAsOf, additionalProperties);
+    }
+
+    @Override
+    public String toString() {
+        return "AuditLogFreshness{"
+                + "completeAsOf="
+                + completeAsOf
+                + ", additionalProperties="
+                + additionalProperties
+                + "}";
+    }
+
+    /** Builds {@link AuditLogFreshness}. */
+    public static final class Builder {
+        private JsonField<OffsetDateTime> completeAsOf = JsonField.missing();
+        private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+        private Builder() {}
+
+        /**
+         * Every decision ingested up to this instant has been rolled up into the durable log;
+         * <code>None</code> until the first rollup has run (or with no audit warehouse configured).
+         *
+         * @param completeAsOf the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder completeAsOf(OffsetDateTime completeAsOf) {
+            this.completeAsOf = JsonField.ofNullable(completeAsOf);
+            return this;
+        }
+
+        /**
+         * A property the SDK does not know, sent along.
+         *
+         * @param name the property name
+         * @param value the JSON value
+         * @return this builder
+         */
+        public Builder putAdditionalProperty(String name, JsonNode value) {
+            additionalProperties.put(name, value);
+            return this;
+        }
+
+        /**
+         * Properties the SDK does not know, sent along.
+         *
+         * @param additionalProperties the properties by name
+         * @return this builder
+         */
+        public Builder putAllAdditionalProperties(Map<String, JsonNode> additionalProperties) {
+            this.additionalProperties.putAll(additionalProperties);
+            return this;
+        }
+
+        /**
+         * Leaves out a property the SDK does not know.
+         *
+         * @param name the property name
+         * @return this builder
+         */
+        public Builder removeAdditionalProperty(String name) {
+            additionalProperties.remove(name);
+            return this;
+        }
+
+        /**
+         * The {@code AuditLogFreshness}.
+         *
+         * @return the immutable value
+         * @throws IllegalStateException when a required property is not set
+         */
+        public AuditLogFreshness build() {
+            return new AuditLogFreshness(this);
+        }
+    }
+
+    /**
+     * Parse {@code json} as {@code AuditLogFreshness}.
+     *
+     * @param json the JSON text
+     * @return the value
+     * @throws cloud.hyperfluid.exceptions.InvalidDataException if it is not valid JSON of this
+     *     shape
+     */
+    public static AuditLogFreshness fromJson(String json) {
+        return Utils.parse(json, AuditLogFreshness.class);
+    }
+
+    /**
+     * This value as JSON.
+     *
+     * @return the JSON text
+     */
+    public String toJson() {
+        return Utils.json(this);
+    }
+}

@@ -1,0 +1,36 @@
+// this file is @generated
+
+import {
+  type IcebergTableResponseData,
+  IcebergTableResponseDataSerializer,
+} from "../models/icebergTableResponseData.js";
+import type { APIPromise } from "../apiPromise.js";
+import {
+  HyperfluidRequest,
+  type HyperfluidRequestContext,
+  type RequestOptions,
+} from "../request.js";
+
+/** The iceberg get tables operations, reached through the client's `icebergGetTables`. */
+export class IcebergGetTables {
+  /** @internal */
+  public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** `GET /api/v1/data-containers/iceberg/{data_container_id}/tables`. */
+  public listDataContainerIcebergTables(
+    dataContainerId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<IcebergTableResponseData[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/data-containers/iceberg/{data_container_id}/tables"
+    );
+
+    request.setStyledPathParam("data_container_id", dataContainerId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => IcebergTableResponseDataSerializer.parse(item)),
+      requestOptions
+    );
+  }
+}

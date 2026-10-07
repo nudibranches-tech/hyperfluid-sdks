@@ -1,0 +1,1746 @@
+// this file is @generated
+//! The schemas of the API. Structs keep the properties they do not declare in `extra`.
+#![allow(
+    clippy::too_many_arguments,
+    clippy::too_many_lines,
+    clippy::default_trait_access,
+    clippy::doc_markdown
+)]
+
+#[path = "../codec.rs"]
+pub(crate) mod codec;
+#[path = "../unions.rs"]
+pub(crate) mod union_rules;
+
+pub mod abort_managed_postgresql_import_upload_request_body;
+pub mod abort_multipart_upload_request;
+pub mod accept_invitation_body;
+pub mod access_binding;
+pub mod access_check_item;
+pub mod access_check_request_body;
+pub mod access_check_result;
+pub mod action_parameter;
+pub mod action_result;
+pub mod action_type;
+pub mod add_group_member_request_body;
+pub mod add_service_account_attribute_request;
+pub mod add_user;
+pub mod add_user_attribute_request;
+pub mod add_workstation_repository_response;
+pub mod agent_mode;
+pub mod agent_request_kind;
+pub mod agent_workspaces;
+pub mod agent_worktree;
+pub mod ai_agent_budgets_dto;
+pub mod ai_agent_capabilities_response;
+pub mod ai_agent_capability_response;
+pub mod ai_agent_data_source_dto;
+pub mod ai_agent_desired_state_dto;
+pub mod ai_agent_inference_dto;
+pub mod ai_agent_mail_dto;
+pub mod ai_agent_mail_mode_dto;
+pub mod ai_agent_mail_stats_response;
+pub mod ai_agent_mail_status_dto;
+pub mod ai_agent_mailbox_phase_dto;
+pub mod ai_agent_memory_response;
+pub mod ai_agent_response;
+pub mod ai_agent_session_summary;
+pub mod ai_agent_session_turn;
+pub mod ai_agent_session_turns_response;
+pub mod ai_agent_sessions_response;
+pub mod ai_agent_status_response;
+pub mod ai_classification_result_response;
+pub mod ai_classify_request_body;
+pub mod ai_classify_response_body;
+pub mod ai_edit_request;
+pub mod ai_edit_response;
+pub mod airflow_connection_condition_response;
+pub mod airflow_connection_response;
+pub mod airflow_connection_s3_session;
+pub mod airflow_crd_spec_response;
+pub mod airflow_crd_status_response;
+pub mod airflow_egress_request;
+pub mod airflow_in_cluster_link_request;
+pub mod airflow_link_kind;
+pub mod airflow_node_tier;
+pub mod airflow_pod_response;
+pub mod airflow_response;
+pub mod alert_event_dto;
+pub mod alert_rule_body;
+pub mod alert_rule_dto;
+pub mod alertable_panel_dto;
+pub mod analytics_summary;
+pub mod analytics_trend_point;
+pub mod analytics_trends;
+pub mod antivirus_config;
+pub mod api_error_body;
+pub mod api_key_response;
+pub mod app_instance_response;
+pub mod app_protocol;
+pub mod app_template_response;
+pub mod app_usage_ref;
+pub mod applied_proposal;
+pub mod apply_ontology_proposal_request;
+pub mod archive_download_response;
+pub mod archive_export_request;
+pub mod archive_file_type;
+pub mod archive_import_request;
+pub mod archive_operation_status;
+pub mod archive_operation_type;
+pub mod ask_ai_agent_request;
+pub mod ask_ai_agent_response;
+pub mod assistant_answer;
+pub mod assistant_request;
+pub mod atlas_article;
+pub mod atlas_article_summary;
+pub mod atlas_assistant_request;
+pub mod atlas_assistant_response;
+pub mod atlas_assistant_source;
+pub mod atlas_assistant_status;
+pub mod atlas_entry;
+pub mod atlas_entry_kind;
+pub mod atlas_localized_text;
+pub mod atlas_manifest;
+pub mod atlas_persona;
+pub mod atlas_procedure_revision;
+pub mod atlas_save_entry;
+pub mod atlas_search_request;
+pub mod atlas_search_response;
+pub mod atlas_search_result;
+pub mod atlas_status;
+pub mod atlas_verification;
+pub mod atlas_visibility;
+pub mod atlas_workspace;
+pub mod audit_actor_kind;
+pub mod audit_entry_kind;
+pub mod audit_log_event;
+pub mod audit_log_event_authz_break_glass_used_variant;
+pub mod audit_log_event_authz_organization_policy_revoked_variant;
+pub mod audit_log_event_console_authz_decision_variant;
+pub mod audit_log_event_data_dock_opa_evaluation_variant;
+pub mod audit_log_event_managed_postgresql_import_created_variant;
+pub mod audit_log_event_platform_admin_action_variant;
+pub mod audit_log_event_runtime_security_alert_variant;
+pub mod audit_log_event_s3_gateway_decision_variant;
+pub mod audit_log_event_s3_gateway_gate_denied_variant;
+pub mod audit_log_event_s3_gateway_session_issued_variant;
+pub mod audit_log_event_security_decision_variant;
+pub mod audit_log_event_trino_query_completed_variant;
+pub mod audit_log_event_type;
+pub mod audit_log_event_workstation_agent_request_variant;
+pub mod audit_log_event_workstation_preview_session_variant;
+pub mod audit_log_event_workstation_terminal_command_variant;
+pub mod audit_log_freshness;
+pub mod authorize_preview_response;
+pub mod authz_break_glass_used_log;
+pub mod authz_organization_policy_revoked_log;
+pub mod auto_suspend_input;
+pub mod backup_origin;
+pub mod backup_policy;
+pub mod backup_target_crd_spec_response;
+pub mod backup_target_instance;
+pub mod backup_target_response;
+pub mod backup_target_source_request;
+pub mod backup_target_source_request_external_variant;
+pub mod backup_target_source_request_internal_variant;
+pub mod bifrost_event_dto;
+pub mod bifrost_event_status;
+pub mod bifrost_events_response;
+pub mod bifrost_feature_status_response;
+pub mod bifrost_info_response;
+pub mod bifrost_overview_response;
+pub mod bifrost_protocol;
+pub mod bifrost_timeseries_point_dto;
+pub mod bifrost_timeseries_response;
+pub mod bifrost_top_response;
+pub mod bifrost_top_row_dto;
+pub mod branch_list;
+pub mod bucket_archive_operation;
+pub mod bucket_credentials;
+pub mod bucket_field;
+pub mod bucket_object;
+pub mod bucket_object_listing;
+pub mod bucket_ref_spec_response;
+pub mod budget_author;
+pub mod capacity_usage_item_response;
+pub mod catalog_exposure_response;
+pub mod catalog_exposure_table_entry;
+pub mod catalog_failure_kind;
+pub mod catalog_introspection_failure;
+pub mod catalog_item;
+pub mod catalog_model;
+pub mod catalog_repository_response;
+pub mod catalog_response;
+pub mod ceph_zone_response;
+pub mod changelog_entry_response;
+pub mod channel_body;
+pub mod channel_kind;
+pub mod chart_encodings;
+pub mod chart_options;
+pub mod chart_type;
+pub mod check_name_availability_response_data;
+pub mod check_organization_name_availability_response_data;
+pub mod checkout_request;
+pub mod classification_config;
+pub mod classification_stats_response;
+pub mod cli_version_response;
+pub mod clone_iceberg_table_request_body;
+pub mod commit_request;
+pub mod commit_response;
+pub mod comparator;
+pub mod complete_managed_postgresql_import_upload_request_body;
+pub mod complete_multipart_upload_request;
+pub mod completed_part_info;
+pub mod compute_dock_crd_partition;
+pub mod compute_dock_crd_spec_response;
+pub mod compute_dock_partition_status;
+pub mod compute_dock_response;
+pub mod compute_engine_input;
+pub mod condition;
+pub mod condition_principal_attribute_equals_variant;
+pub mod condition_request_attribute_equals_variant;
+pub mod condition_view;
+pub mod configuration_model;
+pub mod connector_descriptor_response;
+pub mod console_authz_decision_log;
+pub mod console_config_feature_flag;
+pub mod container_app_crd_spec_response;
+pub mod container_app_metrics;
+pub mod container_app_platform_url_response;
+pub mod container_app_pod_info;
+pub mod container_app_port_input;
+pub mod container_app_port_response;
+pub mod container_app_response;
+pub mod container_app_volume_usage_dto;
+pub mod container_app_volumes_response;
+pub mod container_row;
+pub mod context_provider_response;
+pub mod contextual_restriction_response;
+pub mod copilot_generate_request;
+pub mod copilot_generate_response;
+pub mod copilot_repair_context;
+pub mod copilot_turn;
+pub mod copilot_widget_proposal;
+pub mod copy_destination_config;
+pub mod copy_destination_config_data_container_variant;
+pub mod copy_destination_config_harbor_bucket_variant;
+pub mod copy_s3_source_config;
+pub mod copy_s3_source_config_data_container_variant;
+pub mod copy_s3_source_config_harbor_bucket_variant;
+pub mod copy_source_config;
+pub mod count_ref_request;
+pub mod count_secrets_response;
+pub mod crd_owner;
+pub mod crd_owner_gitops_variant;
+pub mod crd_owner_pipeline_variant;
+pub mod crd_owner_ui_variant;
+pub mod crd_owner_unknown_variant;
+pub mod crd_status_snapshot;
+pub mod create_action_type_request;
+pub mod create_ai_agent_request;
+pub mod create_airflow_connection_request;
+pub mod create_airflow_crd_request_body;
+pub mod create_api_key_request;
+pub mod create_api_key_response;
+pub mod create_app_instance_crd_request_body;
+pub mod create_backup_target_crd_request_body;
+pub mod create_compute_dock_crd_request_body;
+pub mod create_connector_ingest_request;
+pub mod create_container_app_crd_request_body;
+pub mod create_context_enricher_pipeline_request;
+pub mod create_context_provider_body;
+pub mod create_contextual_restriction_body;
+pub mod create_copy_pipeline_request;
+pub mod create_dagster_crd_request_body;
+pub mod create_dashboard_request;
+pub mod create_data_dock_catalog_request;
+pub mod create_data_dock_catalog_response;
+pub mod create_data_dock_request_body;
+pub mod create_dev_workstation_request;
+pub mod create_domain_verification_request_body;
+pub mod create_faker_schema_request;
+pub mod create_faker_table_request;
+pub mod create_faker_table_structured_request;
+pub mod create_file_router_pipeline_request;
+pub mod create_file_sorter_request;
+pub mod create_forgejo_runner_request;
+pub mod create_g_drive_pipeline_request;
+pub mod create_github_connection_request;
+pub mod create_github_runner_request;
+pub mod create_grant_request_body;
+pub mod create_group_request_body;
+pub mod create_harbor_crd_request_body;
+pub mod create_hf_bucket_request;
+pub mod create_hf_key_value_cache_crd_request_body;
+pub mod create_iceberg_data_container_request_body;
+pub mod create_iceberg_table_metadata_request;
+pub mod create_identity_provider_request;
+pub mod create_inbound_email_pipeline_request;
+pub mod create_invitation_request;
+pub mod create_kafka_hf_service_request;
+pub mod create_kafka_hf_topic_request;
+pub mod create_link_type_request;
+pub mod create_managed_postgresql_backup_crd_request_body;
+pub mod create_managed_postgresql_crd_request_body;
+pub mod create_managed_postgresql_import_crd_request_body;
+pub mod create_managed_postgresql_user_crd_request_body;
+pub mod create_medallion_schema_request;
+pub mod create_model_serving_request;
+pub mod create_nextflow_crd_request_body;
+pub mod create_object_type_request;
+pub mod create_open_data_pipeline_request;
+pub mod create_or_update_egress_allowlist_request;
+pub mod create_organization_policy_request_body;
+pub mod create_organization_request_body;
+pub mod create_page_splitter_pipeline_request;
+pub mod create_pipeline_request_v2;
+pub mod create_pipeline_request_v2_context_enricher_variant;
+pub mod create_pipeline_request_v2_copy_variant;
+pub mod create_pipeline_request_v2_file_router_variant;
+pub mod create_pipeline_request_v2_file_sorter_variant;
+pub mod create_pipeline_request_v2_inbound_email_variant;
+pub mod create_pipeline_request_v2_open_data_variant;
+pub mod create_pipeline_request_v2_page_splitter_variant;
+pub mod create_pipeline_request_v2_share_point_variant;
+pub mod create_pipeline_request_v2_trino_variant;
+pub mod create_pipeline_request_v2g_drive_variant;
+pub mod create_pipeline_request_v2s3_copy_variant;
+pub mod create_postgresql_data_container_request_body;
+pub mod create_property_definition_request;
+pub mod create_ref_request;
+pub mod create_registry_project_request_body;
+pub mod create_s3_copy_pipeline_request;
+pub mod create_saved_query_request;
+pub mod create_secret_request_body;
+pub mod create_service_account_crd_request_body;
+pub mod create_service_link_request_body;
+pub mod create_session_request;
+pub mod create_session_response;
+pub mod create_share_point_pipeline_request;
+pub mod create_signup_request_body;
+pub mod create_signup_request_response;
+pub mod create_skill_registry_request;
+pub mod create_skill_request;
+pub mod create_support_message_request;
+pub mod create_support_ticket_request;
+pub mod create_table_classification_body;
+pub mod create_trino_pipeline_request;
+pub mod create_user;
+pub mod create_workstation_template_request;
+pub mod credential_location;
+pub mod credit_balance;
+pub mod credit_budgets_response;
+pub mod credit_ledger_line;
+pub mod credit_ledger_response;
+pub mod credit_spend_by_model;
+pub mod credit_spend_by_model_response;
+pub mod custom_domain_availability_response;
+pub mod custom_domain_dns_record;
+pub mod custom_domain_holder;
+pub mod custom_domain_input;
+pub mod custom_domain_response;
+pub mod custom_domain_target_response;
+pub mod custom_domain_tls_mode_input;
+pub mod custom_flavor_bounds_dto;
+pub mod custom_metric_names_response;
+pub mod custom_metric_series_dto;
+pub mod custom_metrics_query_request;
+pub mod custom_metrics_query_response;
+pub mod custom_resource_input;
+pub mod dagster_crd_spec_response;
+pub mod dagster_response;
+pub mod dashboard;
+pub mod dashboard_status;
+pub mod dashboard_summary;
+pub mod dashboard_variable;
+pub mod dashboard_version_summary;
+pub mod dashboard_widget;
+pub mod data_container_overview;
+pub mod data_dock;
+pub mod data_dock_catalog_info;
+pub mod data_dock_catalog_kind;
+pub mod data_dock_external_response_data;
+pub mod data_dock_internet_exposure_response;
+pub mod data_dock_kind;
+pub mod data_dock_kind_external_response;
+pub mod data_dock_kind_external_response_trino_internal_variant;
+pub mod data_dock_kind_request;
+pub mod data_dock_kind_request_trino_internal_variant;
+pub mod data_dock_kind_trino_internal_variant;
+pub mod data_dock_resource_groups_response;
+pub mod data_dock_search_request;
+pub mod data_dock_search_response;
+pub mod data_dock_search_result_item;
+pub mod data_dock_security_settings_response;
+pub mod data_dock_status;
+pub mod data_dock_type;
+pub mod declared_link;
+pub mod declared_network;
+pub mod deduping_strategy;
+pub mod delete_directory_response;
+pub mod delete_preview_downstream;
+pub mod delete_preview_response;
+pub mod delete_warning;
+pub mod destination_config;
+pub mod dev_workstation_audit_status;
+pub mod dev_workstation_egress_flows_response;
+pub mod dev_workstation_egress_response;
+pub mod dev_workstation_metrics;
+pub mod dev_workstation_network_response;
+pub mod dev_workstation_response;
+pub mod dev_workstation_setup_report_response;
+pub mod dev_workstation_status_response;
+pub mod dev_workstation_transcript_entry;
+pub mod discard_request;
+pub mod discovery_response;
+pub mod domain_verification_response;
+pub mod domain_verification_state_dto;
+pub mod download_response;
+pub mod download_service_account_response;
+pub mod duplicate_dashboard_request;
+pub mod dynamic_label;
+pub mod dynamic_label_placeholder;
+pub mod effect;
+pub mod effective_security_settings_response;
+pub mod egress_allowlist_response;
+pub mod egress_destination_kind_dto;
+pub mod egress_flow_summary_dto;
+pub mod egress_verdict_dto;
+pub mod email_auth_policy;
+pub mod enable_sql_engine_request;
+pub mod enable_sql_engine_response;
+pub mod engine;
+pub mod env_var_input;
+pub mod env_var_spec_response;
+pub mod environment_map_node;
+pub mod environment_map_response;
+pub mod execute_action_request;
+pub mod execute_request;
+pub mod exposed_table_ref;
+pub mod exposure_mode;
+pub mod faker_field_type;
+pub mod faker_schema_overview;
+pub mod faker_table_field_options;
+pub mod faker_table_fields;
+pub mod faker_table_overview;
+pub mod faker_table_template;
+pub mod file_content;
+pub mod file_import_result;
+pub mod file_mount_input;
+pub mod file_mount_response;
+pub mod file_mount_source_input;
+pub mod file_mount_source_input_inline_variant;
+pub mod file_mount_source_input_secret_manager_variant;
+pub mod file_mount_source_response;
+pub mod file_mount_source_response_inline_variant;
+pub mod file_mount_source_response_secret_manager_variant;
+pub mod file_preview;
+pub mod file_sorter_destination_config;
+pub mod file_sorter_routing_config;
+pub mod file_sorter_source_config;
+pub mod file_sorter_source_config_data_container_variant;
+pub mod file_sorter_source_config_harbor_bucket_variant;
+pub mod finding;
+pub mod fixable_counts;
+pub mod flow_direction;
+pub mod flow_verdict;
+pub mod forgejo_repo_entry;
+pub mod forgejo_runner_response;
+pub mod forgejo_runner_status_response;
+pub mod g_drive_extraction_config;
+pub mod g_drive_extraction_type;
+pub mod g_drive_source_config;
+pub mod gc_status_response;
+pub mod generate_ontology_request;
+pub mod get_console_config_response;
+pub mod get_faker_field_types_response;
+pub mod get_faker_schema_response;
+pub mod get_faker_table_response;
+pub mod get_faker_tables_response;
+pub mod get_run_response;
+pub mod git_diff;
+pub mod git_file_status;
+pub mod git_repo_status;
+pub mod github_connection_credential_dto;
+pub mod github_connection_credential_dto_github_app_variant;
+pub mod github_connection_credential_dto_pat_variant;
+pub mod github_connection_response;
+pub mod github_connection_target;
+pub mod github_connection_target_kind;
+pub mod github_runner_egress_mode_dto;
+pub mod github_runner_pool_egress_flows_response;
+pub mod github_runner_response;
+pub mod github_runner_scope;
+pub mod github_runner_scope_org_variant;
+pub mod github_runner_scope_repo_variant;
+pub mod github_runner_status_response;
+pub mod gpg_public_key;
+pub mod gpu_availability_response;
+pub mod gpu_consumer_view;
+pub mod gpu_fleet_summary;
+pub mod gpu_node_view;
+pub mod gpu_resources_response;
+pub mod grant;
+pub mod group;
+pub mod group_member;
+pub mod harbor;
+pub mod harbor_network_isolation_response;
+pub mod harbor_posture;
+pub mod harbor_ref;
+pub mod harbor_storage_binding_view;
+pub mod health_thresholds;
+pub mod hf_bucket_detail;
+pub mod hf_bucket_view;
+pub mod hf_collumn;
+pub mod hf_data_type;
+pub mod hf_key_value_cache_crd_spec_response;
+pub mod hf_key_value_cache_response;
+pub mod hf_table;
+pub mod histogram_bucket_dto;
+pub mod iceberg_column_definition;
+pub mod iceberg_connector_data_container;
+pub mod iceberg_health_report;
+pub mod iceberg_health_scan;
+pub mod iceberg_health_summary;
+pub mod iceberg_optimize_config;
+pub mod iceberg_optimize_run;
+pub mod iceberg_optimize_summary;
+pub mod iceberg_schema_metadata;
+pub mod iceberg_table_health;
+pub mod iceberg_table_metadata;
+pub mod iceberg_table_response_data;
+pub mod identity_provider;
+pub mod identity_provider_kind;
+pub mod image_posture;
+pub mod image_ref;
+pub mod image_scan;
+pub mod image_scan_detail;
+pub mod imap_transport_config;
+pub mod import_api_extra_filter;
+pub mod import_column_type;
+pub mod import_file_format;
+pub mod imported_column;
+pub mod inbound_email_destination_config;
+pub mod inbound_email_destination_config_data_container_variant;
+pub mod inbound_email_destination_config_harbor_bucket_variant;
+pub mod inbound_email_extraction_config;
+pub mod inbound_email_security_config;
+pub mod inbound_email_source_config;
+pub mod inbound_email_source_config_imap_variant;
+pub mod instance_page;
+pub mod intended_use;
+pub mod internet_exposure_state;
+pub mod invitation_identity_provider;
+pub mod invitation_preview;
+pub mod issue_s3_key_request;
+pub mod issue_scoped_s3_key_request;
+pub mod issued_s3_key;
+pub mod issued_scoped_s3_key;
+pub mod kafka_consumer_group;
+pub mod kafka_hf_service_response;
+pub mod kafka_hf_topic_response;
+pub mod kafka_metadata;
+pub mod kafka_topic_info;
+pub mod kpi_threshold;
+pub mod label;
+pub mod label_type_dynamic_variant;
+pub mod label_type_static_variant;
+pub mod launch_nextflow_run_request_body;
+pub mod link_type;
+pub mod list_audit_log_item;
+pub mod list_changelogs_response;
+pub mod list_connectors_response;
+pub mod list_context_providers_response;
+pub mod list_contextual_restrictions_response;
+pub mod list_quota_profiles_response;
+pub mod list_runs_response;
+pub mod list_secrets_response;
+pub mod list_security_decisions_response;
+pub mod list_service_accounts_response_data;
+pub mod list_table_classifications_response;
+pub mod list_user_attributes_response;
+pub mod live_audit_log;
+pub mod log_entry_dto;
+pub mod log_level;
+pub mod log_source_dto;
+pub mod log_stream;
+pub mod managed_mail_config_response;
+pub mod managed_postgresql_backup_crd_response;
+pub mod managed_postgresql_backup_response;
+pub mod managed_postgresql_backups_page;
+pub mod managed_postgresql_crd_spec_response;
+pub mod managed_postgresql_import_compression;
+pub mod managed_postgresql_import_condition;
+pub mod managed_postgresql_import_crd_response;
+pub mod managed_postgresql_import_created_log;
+pub mod managed_postgresql_import_format;
+pub mod managed_postgresql_import_phase;
+pub mod managed_postgresql_import_response;
+pub mod managed_postgresql_import_upload;
+pub mod managed_postgresql_import_upload_multipart_variant;
+pub mod managed_postgresql_import_upload_simple_variant;
+pub mod managed_postgresql_imports_page;
+pub mod managed_postgresql_response;
+pub mod managed_postgresql_user_crd_spec_response;
+pub mod managed_postgresql_user_response;
+pub mod map_badge;
+pub mod medallion_tier;
+pub mod message_attachment;
+pub mod message_author_kind;
+pub mod message_part;
+pub mod message_part_file_variant;
+pub mod message_part_patch_variant;
+pub mod message_part_reasoning_variant;
+pub mod message_part_text_variant;
+pub mod message_part_tool_variant;
+pub mod message_role;
+pub mod metadata_storage_config;
+pub mod metric_panel_dto;
+pub mod metric_point_dto;
+pub mod metric_series_dto;
+pub mod metrics_range;
+pub mod model_catalog_response;
+pub mod model_config;
+pub mod model_option;
+pub mod model_protocol;
+pub mod model_resources;
+pub mod model_runtime;
+pub mod model_serving_phase;
+pub mod model_serving_response;
+pub mod model_type;
+pub mod model_usage;
+pub mod model_usage_time_point;
+pub mod multipart_part_url;
+pub mod network_isolation_view;
+pub mod nextflow_crd_response;
+pub mod nextflow_crd_status_response;
+pub mod nextflow_defaults_response;
+pub mod nextflow_egress_request;
+pub mod nextflow_head_request;
+pub mod nextflow_pod_role;
+pub mod nextflow_response;
+pub mod nextflow_run_counts_response;
+pub mod nextflow_run_detail_response;
+pub mod nextflow_run_response;
+pub mod nextflow_run_task_response;
+pub mod nextflow_scm_platform;
+pub mod nextflow_scm_request;
+pub mod nextflow_storage_request;
+pub mod nextflow_task_quota_request;
+pub mod node_tier;
+pub mod normalized_message;
+pub mod notification_channel_dto;
+pub mod object_instance;
+pub mod object_type;
+pub mod object_type_with_properties;
+pub mod observed_flow;
+pub mod observed_flows;
+pub mod oci_registry_auth;
+pub mod oci_registry_config_value;
+pub mod ocr_provider_config;
+pub mod ocr_provider_config_local_variant;
+pub mod ocr_provider_config_mistral_variant;
+pub mod ontology_proposal;
+pub mod opa_decision_log;
+pub mod open_data_catalog_response;
+pub mod open_data_column_response;
+pub mod open_data_dataset_response;
+pub mod open_data_source_config;
+pub mod optimize_operation_result;
+pub mod optimize_run_metrics;
+pub mod optimize_status_ack;
+pub mod optimize_table_result;
+pub mod org;
+pub mod org_feature;
+pub mod org_feature_state;
+pub mod org_features_response;
+pub mod org_posture;
+pub mod org_ref;
+pub mod org_rescan_request_body;
+pub mod org_security_settings_response;
+pub mod org_storage_view;
+pub mod org_user_attributes_response;
+pub mod org_workload_scan_settings_response;
+pub mod organization_invitation;
+pub mod organization_overview_response;
+pub mod organization_policy;
+pub mod organization_quota_response;
+pub mod organization_workload_view;
+pub mod paginated_response_audit_entry;
+pub mod paginated_response_audit_entry_data_item;
+pub mod paginated_response_list_audit_log_item;
+pub mod paginated_response_list_audit_log_item_data_item;
+pub mod pagination_meta;
+pub mod panel_kind;
+pub mod partition_input;
+pub mod patch_airflow_connection_request;
+pub mod patch_airflow_crd_request_body;
+pub mod patch_app_instance_request_body;
+pub mod patch_backup_target_crd_request_body;
+pub mod patch_compute_dock_crd_request_body;
+pub mod patch_compute_dock_crd_response;
+pub mod patch_container_app_crd_request_body;
+pub mod patch_container_app_request_body;
+pub mod patch_dagster_crd_request_body;
+pub mod patch_harbor_storage_binding_request;
+pub mod patch_hf_bucket_request;
+pub mod patch_hf_key_value_cache_crd_request_body;
+pub mod patch_managed_postgresql_crd_request_body;
+pub mod patch_managed_postgresql_user_crd_request_body;
+pub mod patch_model_serving_request;
+pub mod patch_nextflow_crd_request_body;
+pub mod patch_org_storage_request;
+pub mod pending_permission;
+pub mod pending_question;
+pub mod permission_action;
+pub mod permission_catalog_entry;
+pub mod permission_key;
+pub mod permission_level;
+pub mod permission_policy_view;
+pub mod permission_reply;
+pub mod permission_reply_request;
+pub mod persistence_input;
+pub mod persistence_response;
+pub mod pipeline_detail_field;
+pub mod pipeline_detail_group;
+pub mod pipeline_detail_response;
+pub mod pipeline_field_reference;
+pub mod pipeline_field_reference_bucket_variant;
+pub mod pipeline_field_reference_credential_variant;
+pub mod pipeline_field_reference_shared_model_variant;
+pub mod pipeline_field_reference_table_variant;
+pub mod pipeline_metadata;
+pub mod pipeline_response_data;
+pub mod pipeline_run;
+pub mod pipeline_run_status;
+pub mod pipeline_stats;
+pub mod pipeline_status_filter;
+pub mod pipeline_type;
+pub mod pipeline_type_count;
+pub mod pipelines_page;
+pub mod pipelines_stats;
+pub mod pitr_request;
+pub mod platform;
+pub mod platform_admin_action_log;
+pub mod policy_preset;
+pub mod port_protocol;
+pub mod post_message_request;
+pub mod postgresql_connector_detail;
+pub mod pr_checks;
+pub mod pr_request;
+pub mod pr_response;
+pub mod pr_summary;
+pub mod prepare_archive_import_request;
+pub mod prepare_archive_import_response;
+pub mod prepare_archive_import_response_multipart_variant;
+pub mod prepare_archive_import_response_simple_variant;
+pub mod prepare_managed_postgresql_import_upload_request_body;
+pub mod prepare_managed_postgresql_import_upload_response;
+pub mod preview_port;
+pub mod preview_ports_response;
+pub mod preview_posture;
+pub mod principal_usage;
+pub mod principal_usage_time_point;
+pub mod property_definition;
+pub mod proposed_link_type;
+pub mod proposed_object_type;
+pub mod proposed_property;
+pub mod public_signup_page_copy;
+pub mod query_history_entry;
+pub mod query_history_page;
+pub mod query_result;
+pub mod query_result_column;
+pub mod question_info;
+pub mod question_option;
+pub mod question_reply_request;
+pub mod quota_capacity_dimension;
+pub mod quota_profile_response;
+pub mod quota_resource_type;
+pub mod quota_status;
+pub mod quota_usage_item_response;
+pub mod r#ref;
+pub mod ref_status;
+pub mod refresh_credentials_summary;
+pub mod refresh_data_docks_response;
+pub mod register_invitation_request;
+pub mod register_optimize_run_request;
+pub mod register_optimize_run_response;
+pub mod registry_project_response;
+pub mod registry_project_usage_response;
+pub mod registry_response;
+pub mod registry_token_response;
+pub mod registry_usage_response;
+pub mod rename_terminal_request;
+pub mod requested_size;
+pub mod requester_kind;
+pub mod rescan_response;
+pub mod rescan_scope;
+pub mod resolved_grant;
+pub mod resource_denial_count;
+pub mod resource_family;
+pub mod resource_kind;
+pub mod resource_logs_response;
+pub mod resource_metrics_response;
+pub mod resource_mode;
+pub mod resource_origin;
+pub mod resource_overview_response;
+pub mod resource_requirements_spec;
+pub mod resource_source;
+pub mod resource_spec;
+pub mod resource_tier;
+pub mod resource_tier_catalog_entry;
+pub mod resource_tier_catalog_response;
+pub mod restart_row;
+pub mod restore_from_backup;
+pub mod restriction_evaluation_result;
+pub mod results_page;
+pub mod revoked_s3_key;
+pub mod rightsizing_direction;
+pub mod rightsizing_suggestion_response;
+pub mod role;
+pub mod runner_flavor_catalog_entry;
+pub mod runner_flavor_catalog_response;
+pub mod runner_flavor_dto;
+pub mod runner_flavor_dto_c2_variant;
+pub mod runner_flavor_dto_c3_variant;
+pub mod runner_flavor_dto_c4_variant;
+pub mod runner_flavor_dto_c8_variant;
+pub mod runner_flavor_dto_custom_variant;
+pub mod runner_flavor_dto_l_variant;
+pub mod runner_flavor_dto_m_variant;
+pub mod runner_flavor_dto_s_variant;
+pub mod runner_flavor_dto_xl_variant;
+pub mod runner_flavor_name;
+pub mod runner_resources_dto;
+pub mod runtime_alert_priority;
+pub mod runtime_security_alert_log;
+pub mod s3_gateway_decision_log;
+pub mod s3_gateway_gate_denied_log;
+pub mod s3_gateway_session_issued_log;
+pub mod s3_key_list_entry;
+pub mod s3_session_credentials;
+pub mod saved_queries_page;
+pub mod saved_query;
+pub mod saved_query_sort;
+pub mod scan_pipeline_health;
+pub mod scan_state;
+pub mod scan_status;
+pub mod scan_summary;
+pub mod scan_trigger;
+pub mod schedule_state;
+pub mod scheduled_run_status;
+pub mod scm_branch;
+pub mod scm_repository;
+pub mod scoped_bucket_request;
+pub mod search_mode;
+pub mod secret_metadata_response;
+pub mod secret_ref;
+pub mod secret_ref_input;
+pub mod secret_ref_spec_response;
+pub mod secret_scope;
+pub mod secret_type;
+pub mod secret_value;
+pub mod secret_value_json_variant;
+pub mod secret_value_oci_registry_config_variant;
+pub mod secret_value_plaintext_variant;
+pub mod secret_value_response;
+pub mod security_decision;
+pub mod security_decision_log;
+pub mod security_decision_log_response;
+pub mod security_resource_type;
+pub mod security_summary_response;
+pub mod sender_pattern;
+pub mod sensitivity_level;
+pub mod service_account;
+pub mod service_account_attributes_response;
+pub mod service_account_crd_config;
+pub mod service_link_kind;
+pub mod service_link_port;
+pub mod service_link_response;
+pub mod service_ref;
+pub mod session_summary;
+pub mod session_workspace;
+pub mod session_workspace_request;
+pub mod set_api_key_rate_limits_request;
+pub mod set_bindings_body;
+pub mod set_key_budget_body;
+pub mod set_org_settings_body;
+pub mod set_organization_logs_retention_request_body;
+pub mod set_role_permissions_request_body;
+pub mod set_service_account_attributes_request;
+pub mod set_thresholds_body;
+pub mod set_user_attributes_request;
+pub mod setup_outcome;
+pub mod sha256_hash_deduping_strategy;
+pub mod share_point_source_config;
+pub mod shared_model_response;
+pub mod sheet_preview;
+pub mod sign_compute_dock_ssh_key_request;
+pub mod sign_compute_dock_ssh_key_response;
+pub mod signal_bindings_dto;
+pub mod signal_thresholds_dto;
+pub mod signing_keys;
+pub mod skill_registry_catalog_entry;
+pub mod skill_registry_ref_dto;
+pub mod skill_registry_response;
+pub mod skill_registry_scope_dto;
+pub mod skill_response;
+pub mod skipped_preview_port;
+pub mod sort_dir;
+pub mod spend_budget;
+pub mod spend_window;
+pub mod sql_copilot_repair_context;
+pub mod sql_copilot_request;
+pub mod sql_copilot_response;
+pub mod start_health_scan_response;
+pub mod storage_zone_view;
+pub mod support_ticket_event_response;
+pub mod support_ticket_message_response;
+pub mod support_ticket_response;
+pub mod table_classification_response;
+pub mod table_column_response;
+pub mod table_data_product_response;
+pub mod table_health_finding;
+pub mod table_health_finding_kind;
+pub mod table_health_severity;
+pub mod tag_response;
+pub mod tags_response;
+pub mod template_faker_field;
+pub mod test_image_pull_failure;
+pub mod test_image_pull_failure_reason;
+pub mod test_image_pull_request_body;
+pub mod test_image_pull_response;
+pub mod test_imap_connection_request;
+pub mod test_imap_connection_response;
+pub mod test_oci_login_failure;
+pub mod test_oci_login_failure_reason;
+pub mod test_oci_login_request_body;
+pub mod test_oci_login_response;
+pub mod test_oci_login_verdict;
+pub mod ticket_category;
+pub mod ticket_priority;
+pub mod ticket_status;
+pub mod timeseries_metric;
+pub mod tool_permission;
+pub mod top_dimension;
+pub mod transfer_dashboard_request;
+pub mod trino_catalog;
+pub mod trino_connector_descriptor_response;
+pub mod trino_internal_config;
+pub mod trino_internal_config_response;
+pub mod trino_metadata;
+pub mod trino_query_completed_log;
+pub mod trino_resource_group;
+pub mod trino_resource_group_selector;
+pub mod trino_resource_groups;
+pub mod trino_schema;
+pub mod unified_catalog_response;
+pub mod unit;
+pub mod update_action_type_request;
+pub mod update_ai_agent_request;
+pub mod update_catalog_exposure_request_body;
+pub mod update_context_provider_body;
+pub mod update_contextual_restriction_body;
+pub mod update_dashboard_request;
+pub mod update_data_dock_internet_exposure_request_body;
+pub mod update_data_dock_request;
+pub mod update_data_dock_request_kind;
+pub mod update_data_dock_request_kind_trino_internal_variant;
+pub mod update_data_dock_resource_groups_request_body;
+pub mod update_data_dock_security_settings_body;
+pub mod update_dev_workstation_network_request;
+pub mod update_dev_workstation_request;
+pub mod update_faker_table_request;
+pub mod update_forgejo_runner_request;
+pub mod update_g_drive_pipeline_request;
+pub mod update_g_drive_source_config;
+pub mod update_github_connection_request;
+pub mod update_github_runner_request;
+pub mod update_group_request_body;
+pub mod update_identity_provider_request;
+pub mod update_kafka_hf_service_request;
+pub mod update_kafka_hf_topic_request;
+pub mod update_link_type_request;
+pub mod update_object_type_request;
+pub mod update_optimize_run_status_request;
+pub mod update_org_security_settings_body;
+pub mod update_permission_policy_request;
+pub mod update_pipeline_config_request;
+pub mod update_pipeline_config_request_g_drive_variant;
+pub mod update_pipeline_config_request_share_point_variant;
+pub mod update_pipeline_request;
+pub mod update_property_definition_request;
+pub mod update_ref_request;
+pub mod update_saved_query_request;
+pub mod update_secret_request_body;
+pub mod update_service_account_crd_request_body;
+pub mod update_share_point_pipeline_request;
+pub mod update_share_point_source_config;
+pub mod update_skill_registry_request;
+pub mod update_skill_request;
+pub mod update_table_classification_body;
+pub mod update_ticket_status_request;
+pub mod update_workstation_skill_registries_request;
+pub mod update_workstation_template_request;
+pub mod upload_managed_postgresql_import_response;
+pub mod upsert_optimize_config_request;
+pub mod usage_source;
+pub mod usage_summary;
+pub mod user;
+pub mod user_attributes_entry;
+pub mod user_context_response;
+pub mod user_denial_count;
+pub mod user_with_roles;
+pub mod value;
+pub mod value_format;
+pub mod verify_signup_request_body;
+pub mod version_entry;
+pub mod versions_response;
+pub mod vetted_base_response;
+pub mod vulnerability_counts;
+pub mod warning_severity;
+pub mod widget_chart;
+pub mod widget_health;
+pub mod widget_layout;
+pub mod worker_auto_scaling;
+pub mod worker_auto_scaling_response;
+pub mod workload_detail;
+pub mod workload_kind;
+pub mod workload_ref;
+pub mod workload_row;
+pub mod workload_scan_trigger;
+pub mod workspace_mode;
+pub mod workstation_agent_request_log;
+pub mod workstation_file;
+pub mod workstation_preview_session_log;
+pub mod workstation_repository_input;
+pub mod workstation_repository_response;
+pub mod workstation_skill_registries_response;
+pub mod workstation_template_response;
+pub mod workstation_template_scope_dto;
+pub mod workstation_terminal_command_log;
+pub mod workstation_tool_dto;
+pub mod write_file_request;
+pub mod write_file_response;
+pub use self::{
+    abort_managed_postgresql_import_upload_request_body::AbortManagedPostgresqlImportUploadRequestBody,
+    abort_multipart_upload_request::AbortMultipartUploadRequest,
+    accept_invitation_body::AcceptInvitationBody, access_binding::AccessBinding,
+    access_check_item::AccessCheckItem, access_check_request_body::AccessCheckRequestBody,
+    access_check_result::AccessCheckResult, action_parameter::ActionParameter,
+    action_result::ActionResult, action_type::ActionType,
+    add_group_member_request_body::AddGroupMemberRequestBody,
+    add_service_account_attribute_request::AddServiceAccountAttributeRequest, add_user::AddUser,
+    add_user_attribute_request::AddUserAttributeRequest,
+    add_workstation_repository_response::AddWorkstationRepositoryResponse, agent_mode::AgentMode,
+    agent_request_kind::AgentRequestKind, agent_workspaces::AgentWorkspaces,
+    agent_worktree::AgentWorktree, ai_agent_budgets_dto::AiAgentBudgetsDto,
+    ai_agent_capabilities_response::AiAgentCapabilitiesResponse,
+    ai_agent_capability_response::AiAgentCapabilityResponse,
+    ai_agent_data_source_dto::AiAgentDataSourceDto,
+    ai_agent_desired_state_dto::AiAgentDesiredStateDto,
+    ai_agent_inference_dto::AiAgentInferenceDto, ai_agent_mail_dto::AiAgentMailDto,
+    ai_agent_mail_mode_dto::AiAgentMailModeDto,
+    ai_agent_mail_stats_response::AiAgentMailStatsResponse,
+    ai_agent_mail_status_dto::AiAgentMailStatusDto,
+    ai_agent_mailbox_phase_dto::AiAgentMailboxPhaseDto,
+    ai_agent_memory_response::AiAgentMemoryResponse, ai_agent_response::AiAgentResponse,
+    ai_agent_session_summary::AiAgentSessionSummary, ai_agent_session_turn::AiAgentSessionTurn,
+    ai_agent_session_turns_response::AiAgentSessionTurnsResponse,
+    ai_agent_sessions_response::AiAgentSessionsResponse,
+    ai_agent_status_response::AiAgentStatusResponse,
+    ai_classification_result_response::AiClassificationResultResponse,
+    ai_classify_request_body::AiClassifyRequestBody,
+    ai_classify_response_body::AiClassifyResponseBody, ai_edit_request::AiEditRequest,
+    ai_edit_response::AiEditResponse,
+    airflow_connection_condition_response::AirflowConnectionConditionResponse,
+    airflow_connection_response::AirflowConnectionResponse,
+    airflow_connection_s3_session::AirflowConnectionS3Session,
+    airflow_crd_spec_response::AirflowCrdSpecResponse,
+    airflow_crd_status_response::AirflowCrdStatusResponse,
+    airflow_egress_request::AirflowEgressRequest,
+    airflow_in_cluster_link_request::AirflowInClusterLinkRequest,
+    airflow_link_kind::AirflowLinkKind, airflow_node_tier::AirflowNodeTier,
+    airflow_pod_response::AirflowPodResponse, airflow_response::AirflowResponse,
+    alert_event_dto::AlertEventDto, alert_rule_body::AlertRuleBody, alert_rule_dto::AlertRuleDto,
+    alertable_panel_dto::AlertablePanelDto, analytics_summary::AnalyticsSummary,
+    analytics_trend_point::AnalyticsTrendPoint, analytics_trends::AnalyticsTrends,
+    antivirus_config::AntivirusConfig, api_error_body::ApiErrorBody,
+    api_key_response::ApiKeyResponse, app_instance_response::AppInstanceResponse,
+    app_protocol::AppProtocol, app_template_response::AppTemplateResponse,
+    app_usage_ref::AppUsageRef, applied_proposal::AppliedProposal,
+    apply_ontology_proposal_request::ApplyOntologyProposalRequest,
+    archive_download_response::ArchiveDownloadResponse,
+    archive_export_request::ArchiveExportRequest, archive_file_type::ArchiveFileType,
+    archive_import_request::ArchiveImportRequest, archive_operation_status::ArchiveOperationStatus,
+    archive_operation_type::ArchiveOperationType, ask_ai_agent_request::AskAiAgentRequest,
+    ask_ai_agent_response::AskAiAgentResponse, assistant_answer::AssistantAnswer,
+    assistant_request::AssistantRequest, atlas_article::AtlasArticle,
+    atlas_article_summary::AtlasArticleSummary, atlas_assistant_request::AtlasAssistantRequest,
+    atlas_assistant_response::AtlasAssistantResponse, atlas_assistant_source::AtlasAssistantSource,
+    atlas_assistant_status::AtlasAssistantStatus, atlas_entry::AtlasEntry,
+    atlas_entry_kind::AtlasEntryKind, atlas_localized_text::AtlasLocalizedText,
+    atlas_manifest::AtlasManifest, atlas_persona::AtlasPersona,
+    atlas_procedure_revision::AtlasProcedureRevision, atlas_save_entry::AtlasSaveEntry,
+    atlas_search_request::AtlasSearchRequest, atlas_search_response::AtlasSearchResponse,
+    atlas_search_result::AtlasSearchResult, atlas_status::AtlasStatus,
+    atlas_verification::AtlasVerification, atlas_visibility::AtlasVisibility,
+    atlas_workspace::AtlasWorkspace, audit_actor_kind::AuditActorKind,
+    audit_entry_kind::AuditEntryKind, audit_log_event::AuditLogEvent,
+    audit_log_event_authz_break_glass_used_variant::AuditLogEventAuthzBreakGlassUsedVariant,
+    audit_log_event_authz_organization_policy_revoked_variant::AuditLogEventAuthzOrganizationPolicyRevokedVariant,
+    audit_log_event_console_authz_decision_variant::AuditLogEventConsoleAuthzDecisionVariant,
+    audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
+    audit_log_event_managed_postgresql_import_created_variant::AuditLogEventManagedPostgresqlImportCreatedVariant,
+    audit_log_event_platform_admin_action_variant::AuditLogEventPlatformAdminActionVariant,
+    audit_log_event_runtime_security_alert_variant::AuditLogEventRuntimeSecurityAlertVariant,
+    audit_log_event_s3_gateway_decision_variant::AuditLogEventS3GatewayDecisionVariant,
+    audit_log_event_s3_gateway_gate_denied_variant::AuditLogEventS3GatewayGateDeniedVariant,
+    audit_log_event_s3_gateway_session_issued_variant::AuditLogEventS3GatewaySessionIssuedVariant,
+    audit_log_event_security_decision_variant::AuditLogEventSecurityDecisionVariant,
+    audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
+    audit_log_event_type::AuditLogEventType,
+    audit_log_event_workstation_agent_request_variant::AuditLogEventWorkstationAgentRequestVariant,
+    audit_log_event_workstation_preview_session_variant::AuditLogEventWorkstationPreviewSessionVariant,
+    audit_log_event_workstation_terminal_command_variant::AuditLogEventWorkstationTerminalCommandVariant,
+    audit_log_freshness::AuditLogFreshness, authorize_preview_response::AuthorizePreviewResponse,
+    authz_break_glass_used_log::AuthzBreakGlassUsedLog,
+    authz_organization_policy_revoked_log::AuthzOrganizationPolicyRevokedLog,
+    auto_suspend_input::AutoSuspendInput, backup_origin::BackupOrigin, backup_policy::BackupPolicy,
+    backup_target_crd_spec_response::BackupTargetCrdSpecResponse,
+    backup_target_instance::BackupTargetInstance, backup_target_response::BackupTargetResponse,
+    backup_target_source_request::BackupTargetSourceRequest,
+    backup_target_source_request_external_variant::BackupTargetSourceRequestExternalVariant,
+    backup_target_source_request_internal_variant::BackupTargetSourceRequestInternalVariant,
+    bifrost_event_dto::BifrostEventDto, bifrost_event_status::BifrostEventStatus,
+    bifrost_events_response::BifrostEventsResponse,
+    bifrost_feature_status_response::BifrostFeatureStatusResponse,
+    bifrost_info_response::BifrostInfoResponse, bifrost_overview_response::BifrostOverviewResponse,
+    bifrost_protocol::BifrostProtocol, bifrost_timeseries_point_dto::BifrostTimeseriesPointDto,
+    bifrost_timeseries_response::BifrostTimeseriesResponse,
+    bifrost_top_response::BifrostTopResponse, bifrost_top_row_dto::BifrostTopRowDto,
+    branch_list::BranchList, bucket_archive_operation::BucketArchiveOperation,
+    bucket_credentials::BucketCredentials, bucket_field::BucketField, bucket_object::BucketObject,
+    bucket_object_listing::BucketObjectListing, bucket_ref_spec_response::BucketRefSpecResponse,
+    budget_author::BudgetAuthor, capacity_usage_item_response::CapacityUsageItemResponse,
+    catalog_exposure_response::CatalogExposureResponse,
+    catalog_exposure_table_entry::CatalogExposureTableEntry,
+    catalog_failure_kind::CatalogFailureKind,
+    catalog_introspection_failure::CatalogIntrospectionFailure, catalog_item::CatalogItem,
+    catalog_model::CatalogModel, catalog_repository_response::CatalogRepositoryResponse,
+    catalog_response::CatalogResponse, ceph_zone_response::CephZoneResponse,
+    changelog_entry_response::ChangelogEntryResponse, channel_body::ChannelBody,
+    channel_kind::ChannelKind, chart_encodings::ChartEncodings, chart_options::ChartOptions,
+    chart_type::ChartType,
+    check_name_availability_response_data::CheckNameAvailabilityResponseData,
+    check_organization_name_availability_response_data::CheckOrganizationNameAvailabilityResponseData,
+    checkout_request::CheckoutRequest, classification_config::ClassificationConfig,
+    classification_stats_response::ClassificationStatsResponse,
+    cli_version_response::CliVersionResponse,
+    clone_iceberg_table_request_body::CloneIcebergTableRequestBody, commit_request::CommitRequest,
+    commit_response::CommitResponse, comparator::Comparator,
+    complete_managed_postgresql_import_upload_request_body::CompleteManagedPostgresqlImportUploadRequestBody,
+    complete_multipart_upload_request::CompleteMultipartUploadRequest,
+    completed_part_info::CompletedPartInfo, compute_dock_crd_partition::ComputeDockCrdPartition,
+    compute_dock_crd_spec_response::ComputeDockCrdSpecResponse,
+    compute_dock_partition_status::ComputeDockPartitionStatus,
+    compute_dock_response::ComputeDockResponse, compute_engine_input::ComputeEngineInput,
+    condition::Condition,
+    condition_principal_attribute_equals_variant::ConditionPrincipalAttributeEqualsVariant,
+    condition_request_attribute_equals_variant::ConditionRequestAttributeEqualsVariant,
+    condition_view::ConditionView, configuration_model::ConfigurationModel,
+    connector_descriptor_response::ConnectorDescriptorResponse,
+    console_authz_decision_log::ConsoleAuthzDecisionLog,
+    console_config_feature_flag::ConsoleConfigFeatureFlag,
+    container_app_crd_spec_response::ContainerAppCrdSpecResponse,
+    container_app_metrics::ContainerAppMetrics,
+    container_app_platform_url_response::ContainerAppPlatformUrlResponse,
+    container_app_pod_info::ContainerAppPodInfo, container_app_port_input::ContainerAppPortInput,
+    container_app_port_response::ContainerAppPortResponse,
+    container_app_response::ContainerAppResponse,
+    container_app_volume_usage_dto::ContainerAppVolumeUsageDto,
+    container_app_volumes_response::ContainerAppVolumesResponse, container_row::ContainerRow,
+    context_provider_response::ContextProviderResponse,
+    contextual_restriction_response::ContextualRestrictionResponse,
+    copilot_generate_request::CopilotGenerateRequest,
+    copilot_generate_response::CopilotGenerateResponse,
+    copilot_repair_context::CopilotRepairContext, copilot_turn::CopilotTurn,
+    copilot_widget_proposal::CopilotWidgetProposal, copy_destination_config::CopyDestinationConfig,
+    copy_destination_config_data_container_variant::CopyDestinationConfigDataContainerVariant,
+    copy_destination_config_harbor_bucket_variant::CopyDestinationConfigHarborBucketVariant,
+    copy_s3_source_config::CopyS3SourceConfig,
+    copy_s3_source_config_data_container_variant::CopyS3SourceConfigDataContainerVariant,
+    copy_s3_source_config_harbor_bucket_variant::CopyS3SourceConfigHarborBucketVariant,
+    copy_source_config::CopySourceConfig, count_ref_request::CountRefRequest,
+    count_secrets_response::CountSecretsResponse, crd_owner::CrdOwner,
+    crd_owner_gitops_variant::CrdOwnerGitopsVariant,
+    crd_owner_pipeline_variant::CrdOwnerPipelineVariant, crd_owner_ui_variant::CrdOwnerUiVariant,
+    crd_owner_unknown_variant::CrdOwnerUnknownVariant, crd_status_snapshot::CrdStatusSnapshot,
+    create_action_type_request::CreateActionTypeRequest,
+    create_ai_agent_request::CreateAiAgentRequest,
+    create_airflow_connection_request::CreateAirflowConnectionRequest,
+    create_airflow_crd_request_body::CreateAirflowCrdRequestBody,
+    create_api_key_request::CreateApiKeyRequest, create_api_key_response::CreateApiKeyResponse,
+    create_app_instance_crd_request_body::CreateAppInstanceCrdRequestBody,
+    create_backup_target_crd_request_body::CreateBackupTargetCrdRequestBody,
+    create_compute_dock_crd_request_body::CreateComputeDockCrdRequestBody,
+    create_connector_ingest_request::CreateConnectorIngestRequest,
+    create_container_app_crd_request_body::CreateContainerAppCrdRequestBody,
+    create_context_enricher_pipeline_request::CreateContextEnricherPipelineRequest,
+    create_context_provider_body::CreateContextProviderBody,
+    create_contextual_restriction_body::CreateContextualRestrictionBody,
+    create_copy_pipeline_request::CreateCopyPipelineRequest,
+    create_dagster_crd_request_body::CreateDagsterCrdRequestBody,
+    create_dashboard_request::CreateDashboardRequest,
+    create_data_dock_catalog_request::CreateDataDockCatalogRequest,
+    create_data_dock_catalog_response::CreateDataDockCatalogResponse,
+    create_data_dock_request_body::CreateDataDockRequestBody,
+    create_dev_workstation_request::CreateDevWorkstationRequest,
+    create_domain_verification_request_body::CreateDomainVerificationRequestBody,
+    create_faker_schema_request::CreateFakerSchemaRequest,
+    create_faker_table_request::CreateFakerTableRequest,
+    create_faker_table_structured_request::CreateFakerTableStructuredRequest,
+    create_file_router_pipeline_request::CreateFileRouterPipelineRequest,
+    create_file_sorter_request::CreateFileSorterRequest,
+    create_forgejo_runner_request::CreateForgejoRunnerRequest,
+    create_g_drive_pipeline_request::CreateGDrivePipelineRequest,
+    create_github_connection_request::CreateGithubConnectionRequest,
+    create_github_runner_request::CreateGithubRunnerRequest,
+    create_grant_request_body::CreateGrantRequestBody,
+    create_group_request_body::CreateGroupRequestBody,
+    create_harbor_crd_request_body::CreateHarborCrdRequestBody,
+    create_hf_bucket_request::CreateHfBucketRequest,
+    create_hf_key_value_cache_crd_request_body::CreateHfKeyValueCacheCrdRequestBody,
+    create_iceberg_data_container_request_body::CreateIcebergDataContainerRequestBody,
+    create_iceberg_table_metadata_request::CreateIcebergTableMetadataRequest,
+    create_identity_provider_request::CreateIdentityProviderRequest,
+    create_inbound_email_pipeline_request::CreateInboundEmailPipelineRequest,
+    create_invitation_request::CreateInvitationRequest,
+    create_kafka_hf_service_request::CreateKafkaHfServiceRequest,
+    create_kafka_hf_topic_request::CreateKafkaHfTopicRequest,
+    create_link_type_request::CreateLinkTypeRequest,
+    create_managed_postgresql_backup_crd_request_body::CreateManagedPostgresqlBackupCrdRequestBody,
+    create_managed_postgresql_crd_request_body::CreateManagedPostgresqlCrdRequestBody,
+    create_managed_postgresql_import_crd_request_body::CreateManagedPostgresqlImportCrdRequestBody,
+    create_managed_postgresql_user_crd_request_body::CreateManagedPostgresqlUserCrdRequestBody,
+    create_medallion_schema_request::CreateMedallionSchemaRequest,
+    create_model_serving_request::CreateModelServingRequest,
+    create_nextflow_crd_request_body::CreateNextflowCrdRequestBody,
+    create_object_type_request::CreateObjectTypeRequest,
+    create_open_data_pipeline_request::CreateOpenDataPipelineRequest,
+    create_or_update_egress_allowlist_request::CreateOrUpdateEgressAllowlistRequest,
+    create_organization_policy_request_body::CreateOrganizationPolicyRequestBody,
+    create_organization_request_body::CreateOrganizationRequestBody,
+    create_page_splitter_pipeline_request::CreatePageSplitterPipelineRequest,
+    create_pipeline_request_v2::CreatePipelineRequestV2,
+    create_pipeline_request_v2_context_enricher_variant::CreatePipelineRequestV2ContextEnricherVariant,
+    create_pipeline_request_v2_copy_variant::CreatePipelineRequestV2CopyVariant,
+    create_pipeline_request_v2_file_router_variant::CreatePipelineRequestV2FileRouterVariant,
+    create_pipeline_request_v2_file_sorter_variant::CreatePipelineRequestV2FileSorterVariant,
+    create_pipeline_request_v2_inbound_email_variant::CreatePipelineRequestV2InboundEmailVariant,
+    create_pipeline_request_v2_open_data_variant::CreatePipelineRequestV2OpenDataVariant,
+    create_pipeline_request_v2_page_splitter_variant::CreatePipelineRequestV2PageSplitterVariant,
+    create_pipeline_request_v2_share_point_variant::CreatePipelineRequestV2SharePointVariant,
+    create_pipeline_request_v2_trino_variant::CreatePipelineRequestV2TrinoVariant,
+    create_pipeline_request_v2g_drive_variant::CreatePipelineRequestV2gDriveVariant,
+    create_pipeline_request_v2s3_copy_variant::CreatePipelineRequestV2s3CopyVariant,
+    create_postgresql_data_container_request_body::CreatePostgresqlDataContainerRequestBody,
+    create_property_definition_request::CreatePropertyDefinitionRequest,
+    create_ref_request::CreateRefRequest,
+    create_registry_project_request_body::CreateRegistryProjectRequestBody,
+    create_s3_copy_pipeline_request::CreateS3CopyPipelineRequest,
+    create_saved_query_request::CreateSavedQueryRequest,
+    create_secret_request_body::CreateSecretRequestBody,
+    create_service_account_crd_request_body::CreateServiceAccountCrdRequestBody,
+    create_service_link_request_body::CreateServiceLinkRequestBody,
+    create_session_request::CreateSessionRequest, create_session_response::CreateSessionResponse,
+    create_share_point_pipeline_request::CreateSharePointPipelineRequest,
+    create_signup_request_body::CreateSignupRequestBody,
+    create_signup_request_response::CreateSignupRequestResponse,
+    create_skill_registry_request::CreateSkillRegistryRequest,
+    create_skill_request::CreateSkillRequest,
+    create_support_message_request::CreateSupportMessageRequest,
+    create_support_ticket_request::CreateSupportTicketRequest,
+    create_table_classification_body::CreateTableClassificationBody,
+    create_trino_pipeline_request::CreateTrinoPipelineRequest, create_user::CreateUser,
+    create_workstation_template_request::CreateWorkstationTemplateRequest,
+    credential_location::CredentialLocation, credit_balance::CreditBalance,
+    credit_budgets_response::CreditBudgetsResponse, credit_ledger_line::CreditLedgerLine,
+    credit_ledger_response::CreditLedgerResponse, credit_spend_by_model::CreditSpendByModel,
+    credit_spend_by_model_response::CreditSpendByModelResponse,
+    custom_domain_availability_response::CustomDomainAvailabilityResponse,
+    custom_domain_dns_record::CustomDomainDnsRecord, custom_domain_holder::CustomDomainHolder,
+    custom_domain_input::CustomDomainInput, custom_domain_response::CustomDomainResponse,
+    custom_domain_target_response::CustomDomainTargetResponse,
+    custom_domain_tls_mode_input::CustomDomainTlsModeInput,
+    custom_flavor_bounds_dto::CustomFlavorBoundsDto,
+    custom_metric_names_response::CustomMetricNamesResponse,
+    custom_metric_series_dto::CustomMetricSeriesDto,
+    custom_metrics_query_request::CustomMetricsQueryRequest,
+    custom_metrics_query_response::CustomMetricsQueryResponse,
+    custom_resource_input::CustomResourceInput, dagster_crd_spec_response::DagsterCrdSpecResponse,
+    dagster_response::DagsterResponse, dashboard::Dashboard, dashboard_status::DashboardStatus,
+    dashboard_summary::DashboardSummary, dashboard_variable::DashboardVariable,
+    dashboard_version_summary::DashboardVersionSummary, dashboard_widget::DashboardWidget,
+    data_container_overview::DataContainerOverview, data_dock::DataDock,
+    data_dock_catalog_info::DataDockCatalogInfo, data_dock_catalog_kind::DataDockCatalogKind,
+    data_dock_external_response_data::DataDockExternalResponseData,
+    data_dock_internet_exposure_response::DataDockInternetExposureResponse,
+    data_dock_kind::DataDockKind, data_dock_kind_external_response::DataDockKindExternalResponse,
+    data_dock_kind_external_response_trino_internal_variant::DataDockKindExternalResponseTrinoInternalVariant,
+    data_dock_kind_request::DataDockKindRequest,
+    data_dock_kind_request_trino_internal_variant::DataDockKindRequestTrinoInternalVariant,
+    data_dock_kind_trino_internal_variant::DataDockKindTrinoInternalVariant,
+    data_dock_resource_groups_response::DataDockResourceGroupsResponse,
+    data_dock_search_request::DataDockSearchRequest,
+    data_dock_search_response::DataDockSearchResponse,
+    data_dock_search_result_item::DataDockSearchResultItem,
+    data_dock_security_settings_response::DataDockSecuritySettingsResponse,
+    data_dock_status::DataDockStatus, data_dock_type::DataDockType, declared_link::DeclaredLink,
+    declared_network::DeclaredNetwork, deduping_strategy::DedupingStrategy,
+    delete_directory_response::DeleteDirectoryResponse,
+    delete_preview_downstream::DeletePreviewDownstream,
+    delete_preview_response::DeletePreviewResponse, delete_warning::DeleteWarning,
+    destination_config::DestinationConfig, dev_workstation_audit_status::DevWorkstationAuditStatus,
+    dev_workstation_egress_flows_response::DevWorkstationEgressFlowsResponse,
+    dev_workstation_egress_response::DevWorkstationEgressResponse,
+    dev_workstation_metrics::DevWorkstationMetrics,
+    dev_workstation_network_response::DevWorkstationNetworkResponse,
+    dev_workstation_response::DevWorkstationResponse,
+    dev_workstation_setup_report_response::DevWorkstationSetupReportResponse,
+    dev_workstation_status_response::DevWorkstationStatusResponse,
+    dev_workstation_transcript_entry::DevWorkstationTranscriptEntry,
+    discard_request::DiscardRequest, discovery_response::DiscoveryResponse,
+    domain_verification_response::DomainVerificationResponse,
+    domain_verification_state_dto::DomainVerificationStateDto, download_response::DownloadResponse,
+    download_service_account_response::DownloadServiceAccountResponse,
+    duplicate_dashboard_request::DuplicateDashboardRequest, dynamic_label::DynamicLabel,
+    dynamic_label_placeholder::DynamicLabelPlaceholder, effect::Effect,
+    effective_security_settings_response::EffectiveSecuritySettingsResponse,
+    egress_allowlist_response::EgressAllowlistResponse,
+    egress_destination_kind_dto::EgressDestinationKindDto,
+    egress_flow_summary_dto::EgressFlowSummaryDto, egress_verdict_dto::EgressVerdictDto,
+    email_auth_policy::EmailAuthPolicy, enable_sql_engine_request::EnableSqlEngineRequest,
+    enable_sql_engine_response::EnableSqlEngineResponse, engine::Engine,
+    env_var_input::EnvVarInput, env_var_spec_response::EnvVarSpecResponse,
+    environment_map_node::EnvironmentMapNode, environment_map_response::EnvironmentMapResponse,
+    execute_action_request::ExecuteActionRequest, execute_request::ExecuteRequest,
+    exposed_table_ref::ExposedTableRef, exposure_mode::ExposureMode,
+    faker_field_type::FakerFieldType, faker_schema_overview::FakerSchemaOverview,
+    faker_table_field_options::FakerTableFieldOptions, faker_table_fields::FakerTableFields,
+    faker_table_overview::FakerTableOverview, faker_table_template::FakerTableTemplate,
+    file_content::FileContent, file_import_result::FileImportResult,
+    file_mount_input::FileMountInput, file_mount_response::FileMountResponse,
+    file_mount_source_input::FileMountSourceInput,
+    file_mount_source_input_inline_variant::FileMountSourceInputInlineVariant,
+    file_mount_source_input_secret_manager_variant::FileMountSourceInputSecretManagerVariant,
+    file_mount_source_response::FileMountSourceResponse,
+    file_mount_source_response_inline_variant::FileMountSourceResponseInlineVariant,
+    file_mount_source_response_secret_manager_variant::FileMountSourceResponseSecretManagerVariant,
+    file_preview::FilePreview, file_sorter_destination_config::FileSorterDestinationConfig,
+    file_sorter_routing_config::FileSorterRoutingConfig,
+    file_sorter_source_config::FileSorterSourceConfig,
+    file_sorter_source_config_data_container_variant::FileSorterSourceConfigDataContainerVariant,
+    file_sorter_source_config_harbor_bucket_variant::FileSorterSourceConfigHarborBucketVariant,
+    finding::Finding, fixable_counts::FixableCounts, flow_direction::FlowDirection,
+    flow_verdict::FlowVerdict, forgejo_repo_entry::ForgejoRepoEntry,
+    forgejo_runner_response::ForgejoRunnerResponse,
+    forgejo_runner_status_response::ForgejoRunnerStatusResponse,
+    g_drive_extraction_config::GDriveExtractionConfig,
+    g_drive_extraction_type::GDriveExtractionType, g_drive_source_config::GDriveSourceConfig,
+    gc_status_response::GcStatusResponse, generate_ontology_request::GenerateOntologyRequest,
+    get_console_config_response::GetConsoleConfigResponse,
+    get_faker_field_types_response::GetFakerFieldTypesResponse,
+    get_faker_schema_response::GetFakerSchemaResponse,
+    get_faker_table_response::GetFakerTableResponse,
+    get_faker_tables_response::GetFakerTablesResponse, get_run_response::GetRunResponse,
+    git_diff::GitDiff, git_file_status::GitFileStatus, git_repo_status::GitRepoStatus,
+    github_connection_credential_dto::GithubConnectionCredentialDto,
+    github_connection_credential_dto_github_app_variant::GithubConnectionCredentialDtoGithubAppVariant,
+    github_connection_credential_dto_pat_variant::GithubConnectionCredentialDtoPatVariant,
+    github_connection_response::GithubConnectionResponse,
+    github_connection_target::GithubConnectionTarget,
+    github_connection_target_kind::GithubConnectionTargetKind,
+    github_runner_egress_mode_dto::GithubRunnerEgressModeDto,
+    github_runner_pool_egress_flows_response::GithubRunnerPoolEgressFlowsResponse,
+    github_runner_response::GithubRunnerResponse, github_runner_scope::GithubRunnerScope,
+    github_runner_scope_org_variant::GithubRunnerScopeOrgVariant,
+    github_runner_scope_repo_variant::GithubRunnerScopeRepoVariant,
+    github_runner_status_response::GithubRunnerStatusResponse, gpg_public_key::GpgPublicKey,
+    gpu_availability_response::GpuAvailabilityResponse, gpu_consumer_view::GpuConsumerView,
+    gpu_fleet_summary::GpuFleetSummary, gpu_node_view::GpuNodeView,
+    gpu_resources_response::GpuResourcesResponse, grant::Grant, group::Group,
+    group_member::GroupMember, harbor::Harbor,
+    harbor_network_isolation_response::HarborNetworkIsolationResponse,
+    harbor_posture::HarborPosture, harbor_ref::HarborRef,
+    harbor_storage_binding_view::HarborStorageBindingView, health_thresholds::HealthThresholds,
+    hf_bucket_detail::HfBucketDetail, hf_bucket_view::HfBucketView, hf_collumn::HfCollumn,
+    hf_data_type::HfDataType, hf_key_value_cache_crd_spec_response::HfKeyValueCacheCrdSpecResponse,
+    hf_key_value_cache_response::HfKeyValueCacheResponse, hf_table::HfTable,
+    histogram_bucket_dto::HistogramBucketDto, iceberg_column_definition::IcebergColumnDefinition,
+    iceberg_connector_data_container::IcebergConnectorDataContainer,
+    iceberg_health_report::IcebergHealthReport, iceberg_health_scan::IcebergHealthScan,
+    iceberg_health_summary::IcebergHealthSummary, iceberg_optimize_config::IcebergOptimizeConfig,
+    iceberg_optimize_run::IcebergOptimizeRun, iceberg_optimize_summary::IcebergOptimizeSummary,
+    iceberg_schema_metadata::IcebergSchemaMetadata, iceberg_table_health::IcebergTableHealth,
+    iceberg_table_metadata::IcebergTableMetadata,
+    iceberg_table_response_data::IcebergTableResponseData, identity_provider::IdentityProvider,
+    identity_provider_kind::IdentityProviderKind, image_posture::ImagePosture, image_ref::ImageRef,
+    image_scan::ImageScan, image_scan_detail::ImageScanDetail,
+    imap_transport_config::ImapTransportConfig, import_api_extra_filter::ImportApiExtraFilter,
+    import_column_type::ImportColumnType, import_file_format::ImportFileFormat,
+    imported_column::ImportedColumn,
+    inbound_email_destination_config::InboundEmailDestinationConfig,
+    inbound_email_destination_config_data_container_variant::InboundEmailDestinationConfigDataContainerVariant,
+    inbound_email_destination_config_harbor_bucket_variant::InboundEmailDestinationConfigHarborBucketVariant,
+    inbound_email_extraction_config::InboundEmailExtractionConfig,
+    inbound_email_security_config::InboundEmailSecurityConfig,
+    inbound_email_source_config::InboundEmailSourceConfig,
+    inbound_email_source_config_imap_variant::InboundEmailSourceConfigImapVariant,
+    instance_page::InstancePage, intended_use::IntendedUse,
+    internet_exposure_state::InternetExposureState,
+    invitation_identity_provider::InvitationIdentityProvider,
+    invitation_preview::InvitationPreview, issue_s3_key_request::IssueS3KeyRequest,
+    issue_scoped_s3_key_request::IssueScopedS3KeyRequest, issued_s3_key::IssuedS3Key,
+    issued_scoped_s3_key::IssuedScopedS3Key, kafka_consumer_group::KafkaConsumerGroup,
+    kafka_hf_service_response::KafkaHfServiceResponse,
+    kafka_hf_topic_response::KafkaHfTopicResponse, kafka_metadata::KafkaMetadata,
+    kafka_topic_info::KafkaTopicInfo, kpi_threshold::KpiThreshold, label::Label,
+    label_type_dynamic_variant::LabelTypeDynamicVariant,
+    label_type_static_variant::LabelTypeStaticVariant,
+    launch_nextflow_run_request_body::LaunchNextflowRunRequestBody, link_type::LinkType,
+    list_audit_log_item::ListAuditLogItem, list_changelogs_response::ListChangelogsResponse,
+    list_connectors_response::ListConnectorsResponse,
+    list_context_providers_response::ListContextProvidersResponse,
+    list_contextual_restrictions_response::ListContextualRestrictionsResponse,
+    list_quota_profiles_response::ListQuotaProfilesResponse, list_runs_response::ListRunsResponse,
+    list_secrets_response::ListSecretsResponse,
+    list_security_decisions_response::ListSecurityDecisionsResponse,
+    list_service_accounts_response_data::ListServiceAccountsResponseData,
+    list_table_classifications_response::ListTableClassificationsResponse,
+    list_user_attributes_response::ListUserAttributesResponse, live_audit_log::LiveAuditLog,
+    log_entry_dto::LogEntryDto, log_level::LogLevel, log_source_dto::LogSourceDto,
+    log_stream::LogStream, managed_mail_config_response::ManagedMailConfigResponse,
+    managed_postgresql_backup_crd_response::ManagedPostgresqlBackupCrdResponse,
+    managed_postgresql_backup_response::ManagedPostgresqlBackupResponse,
+    managed_postgresql_backups_page::ManagedPostgresqlBackupsPage,
+    managed_postgresql_crd_spec_response::ManagedPostgresqlCrdSpecResponse,
+    managed_postgresql_import_compression::ManagedPostgresqlImportCompression,
+    managed_postgresql_import_condition::ManagedPostgresqlImportCondition,
+    managed_postgresql_import_crd_response::ManagedPostgresqlImportCrdResponse,
+    managed_postgresql_import_created_log::ManagedPostgresqlImportCreatedLog,
+    managed_postgresql_import_format::ManagedPostgresqlImportFormat,
+    managed_postgresql_import_phase::ManagedPostgresqlImportPhase,
+    managed_postgresql_import_response::ManagedPostgresqlImportResponse,
+    managed_postgresql_import_upload::ManagedPostgresqlImportUpload,
+    managed_postgresql_import_upload_multipart_variant::ManagedPostgresqlImportUploadMultipartVariant,
+    managed_postgresql_import_upload_simple_variant::ManagedPostgresqlImportUploadSimpleVariant,
+    managed_postgresql_imports_page::ManagedPostgresqlImportsPage,
+    managed_postgresql_response::ManagedPostgresqlResponse,
+    managed_postgresql_user_crd_spec_response::ManagedPostgresqlUserCrdSpecResponse,
+    managed_postgresql_user_response::ManagedPostgresqlUserResponse, map_badge::MapBadge,
+    medallion_tier::MedallionTier, message_attachment::MessageAttachment,
+    message_author_kind::MessageAuthorKind, message_part::MessagePart,
+    message_part_file_variant::MessagePartFileVariant,
+    message_part_patch_variant::MessagePartPatchVariant,
+    message_part_reasoning_variant::MessagePartReasoningVariant,
+    message_part_text_variant::MessagePartTextVariant,
+    message_part_tool_variant::MessagePartToolVariant, message_role::MessageRole,
+    metadata_storage_config::MetadataStorageConfig, metric_panel_dto::MetricPanelDto,
+    metric_point_dto::MetricPointDto, metric_series_dto::MetricSeriesDto,
+    metrics_range::MetricsRange, model_catalog_response::ModelCatalogResponse,
+    model_config::ModelConfig, model_option::ModelOption, model_protocol::ModelProtocol,
+    model_resources::ModelResources, model_runtime::ModelRuntime,
+    model_serving_phase::ModelServingPhase, model_serving_response::ModelServingResponse,
+    model_type::ModelType, model_usage::ModelUsage, model_usage_time_point::ModelUsageTimePoint,
+    multipart_part_url::MultipartPartUrl, network_isolation_view::NetworkIsolationView,
+    nextflow_crd_response::NextflowCrdResponse,
+    nextflow_crd_status_response::NextflowCrdStatusResponse,
+    nextflow_defaults_response::NextflowDefaultsResponse,
+    nextflow_egress_request::NextflowEgressRequest, nextflow_head_request::NextflowHeadRequest,
+    nextflow_pod_role::NextflowPodRole, nextflow_response::NextflowResponse,
+    nextflow_run_counts_response::NextflowRunCountsResponse,
+    nextflow_run_detail_response::NextflowRunDetailResponse,
+    nextflow_run_response::NextflowRunResponse,
+    nextflow_run_task_response::NextflowRunTaskResponse,
+    nextflow_scm_platform::NextflowScmPlatform, nextflow_scm_request::NextflowScmRequest,
+    nextflow_storage_request::NextflowStorageRequest,
+    nextflow_task_quota_request::NextflowTaskQuotaRequest, node_tier::NodeTier,
+    normalized_message::NormalizedMessage, notification_channel_dto::NotificationChannelDto,
+    object_instance::ObjectInstance, object_type::ObjectType,
+    object_type_with_properties::ObjectTypeWithProperties, observed_flow::ObservedFlow,
+    observed_flows::ObservedFlows, oci_registry_auth::OciRegistryAuth,
+    oci_registry_config_value::OciRegistryConfigValue, ocr_provider_config::OcrProviderConfig,
+    ocr_provider_config_local_variant::OcrProviderConfigLocalVariant,
+    ocr_provider_config_mistral_variant::OcrProviderConfigMistralVariant,
+    ontology_proposal::OntologyProposal, opa_decision_log::OpaDecisionLog,
+    open_data_catalog_response::OpenDataCatalogResponse,
+    open_data_column_response::OpenDataColumnResponse,
+    open_data_dataset_response::OpenDataDatasetResponse,
+    open_data_source_config::OpenDataSourceConfig,
+    optimize_operation_result::OptimizeOperationResult, optimize_run_metrics::OptimizeRunMetrics,
+    optimize_status_ack::OptimizeStatusAck, optimize_table_result::OptimizeTableResult, org::Org,
+    org_feature::OrgFeature, org_feature_state::OrgFeatureState,
+    org_features_response::OrgFeaturesResponse, org_posture::OrgPosture, org_ref::OrgRef,
+    org_rescan_request_body::OrgRescanRequestBody,
+    org_security_settings_response::OrgSecuritySettingsResponse, org_storage_view::OrgStorageView,
+    org_user_attributes_response::OrgUserAttributesResponse,
+    org_workload_scan_settings_response::OrgWorkloadScanSettingsResponse,
+    organization_invitation::OrganizationInvitation,
+    organization_overview_response::OrganizationOverviewResponse,
+    organization_policy::OrganizationPolicy,
+    organization_quota_response::OrganizationQuotaResponse,
+    organization_workload_view::OrganizationWorkloadView,
+    paginated_response_audit_entry::PaginatedResponseAuditEntry,
+    paginated_response_audit_entry_data_item::PaginatedResponseAuditEntryDataItem,
+    paginated_response_list_audit_log_item::PaginatedResponseListAuditLogItem,
+    paginated_response_list_audit_log_item_data_item::PaginatedResponseListAuditLogItemDataItem,
+    pagination_meta::PaginationMeta, panel_kind::PanelKind, partition_input::PartitionInput,
+    patch_airflow_connection_request::PatchAirflowConnectionRequest,
+    patch_airflow_crd_request_body::PatchAirflowCrdRequestBody,
+    patch_app_instance_request_body::PatchAppInstanceRequestBody,
+    patch_backup_target_crd_request_body::PatchBackupTargetCrdRequestBody,
+    patch_compute_dock_crd_request_body::PatchComputeDockCrdRequestBody,
+    patch_compute_dock_crd_response::PatchComputeDockCrdResponse,
+    patch_container_app_crd_request_body::PatchContainerAppCrdRequestBody,
+    patch_container_app_request_body::PatchContainerAppRequestBody,
+    patch_dagster_crd_request_body::PatchDagsterCrdRequestBody,
+    patch_harbor_storage_binding_request::PatchHarborStorageBindingRequest,
+    patch_hf_bucket_request::PatchHfBucketRequest,
+    patch_hf_key_value_cache_crd_request_body::PatchHfKeyValueCacheCrdRequestBody,
+    patch_managed_postgresql_crd_request_body::PatchManagedPostgresqlCrdRequestBody,
+    patch_managed_postgresql_user_crd_request_body::PatchManagedPostgresqlUserCrdRequestBody,
+    patch_model_serving_request::PatchModelServingRequest,
+    patch_nextflow_crd_request_body::PatchNextflowCrdRequestBody,
+    patch_org_storage_request::PatchOrgStorageRequest, pending_permission::PendingPermission,
+    pending_question::PendingQuestion, permission_action::PermissionAction,
+    permission_catalog_entry::PermissionCatalogEntry, permission_key::PermissionKey,
+    permission_level::PermissionLevel, permission_policy_view::PermissionPolicyView,
+    permission_reply::PermissionReply, permission_reply_request::PermissionReplyRequest,
+    persistence_input::PersistenceInput, persistence_response::PersistenceResponse,
+    pipeline_detail_field::PipelineDetailField, pipeline_detail_group::PipelineDetailGroup,
+    pipeline_detail_response::PipelineDetailResponse,
+    pipeline_field_reference::PipelineFieldReference,
+    pipeline_field_reference_bucket_variant::PipelineFieldReferenceBucketVariant,
+    pipeline_field_reference_credential_variant::PipelineFieldReferenceCredentialVariant,
+    pipeline_field_reference_shared_model_variant::PipelineFieldReferenceSharedModelVariant,
+    pipeline_field_reference_table_variant::PipelineFieldReferenceTableVariant,
+    pipeline_metadata::PipelineMetadata, pipeline_response_data::PipelineResponseData,
+    pipeline_run::PipelineRun, pipeline_run_status::PipelineRunStatus,
+    pipeline_stats::PipelineStats, pipeline_status_filter::PipelineStatusFilter,
+    pipeline_type::PipelineType, pipeline_type_count::PipelineTypeCount,
+    pipelines_page::PipelinesPage, pipelines_stats::PipelinesStats, pitr_request::PitrRequest,
+    platform::Platform, platform_admin_action_log::PlatformAdminActionLog,
+    policy_preset::PolicyPreset, port_protocol::PortProtocol,
+    post_message_request::PostMessageRequest,
+    postgresql_connector_detail::PostgresqlConnectorDetail, pr_checks::PrChecks,
+    pr_request::PrRequest, pr_response::PrResponse, pr_summary::PrSummary,
+    prepare_archive_import_request::PrepareArchiveImportRequest,
+    prepare_archive_import_response::PrepareArchiveImportResponse,
+    prepare_archive_import_response_multipart_variant::PrepareArchiveImportResponseMultipartVariant,
+    prepare_archive_import_response_simple_variant::PrepareArchiveImportResponseSimpleVariant,
+    prepare_managed_postgresql_import_upload_request_body::PrepareManagedPostgresqlImportUploadRequestBody,
+    prepare_managed_postgresql_import_upload_response::PrepareManagedPostgresqlImportUploadResponse,
+    preview_port::PreviewPort, preview_ports_response::PreviewPortsResponse,
+    preview_posture::PreviewPosture, principal_usage::PrincipalUsage,
+    principal_usage_time_point::PrincipalUsageTimePoint, property_definition::PropertyDefinition,
+    proposed_link_type::ProposedLinkType, proposed_object_type::ProposedObjectType,
+    proposed_property::ProposedProperty, public_signup_page_copy::PublicSignupPageCopy,
+    query_history_entry::QueryHistoryEntry, query_history_page::QueryHistoryPage,
+    query_result::QueryResult, query_result_column::QueryResultColumn, question_info::QuestionInfo,
+    question_option::QuestionOption, question_reply_request::QuestionReplyRequest,
+    quota_capacity_dimension::QuotaCapacityDimension, quota_profile_response::QuotaProfileResponse,
+    quota_resource_type::QuotaResourceType, quota_status::QuotaStatus,
+    quota_usage_item_response::QuotaUsageItemResponse, r#ref::Ref, ref_status::RefStatus,
+    refresh_credentials_summary::RefreshCredentialsSummary,
+    refresh_data_docks_response::RefreshDataDocksResponse,
+    register_invitation_request::RegisterInvitationRequest,
+    register_optimize_run_request::RegisterOptimizeRunRequest,
+    register_optimize_run_response::RegisterOptimizeRunResponse,
+    registry_project_response::RegistryProjectResponse,
+    registry_project_usage_response::RegistryProjectUsageResponse,
+    registry_response::RegistryResponse, registry_token_response::RegistryTokenResponse,
+    registry_usage_response::RegistryUsageResponse, rename_terminal_request::RenameTerminalRequest,
+    requested_size::RequestedSize, requester_kind::RequesterKind, rescan_response::RescanResponse,
+    rescan_scope::RescanScope, resolved_grant::ResolvedGrant,
+    resource_denial_count::ResourceDenialCount, resource_family::ResourceFamily,
+    resource_kind::ResourceKind, resource_logs_response::ResourceLogsResponse,
+    resource_metrics_response::ResourceMetricsResponse, resource_mode::ResourceMode,
+    resource_origin::ResourceOrigin, resource_overview_response::ResourceOverviewResponse,
+    resource_requirements_spec::ResourceRequirementsSpec, resource_source::ResourceSource,
+    resource_spec::ResourceSpec, resource_tier::ResourceTier,
+    resource_tier_catalog_entry::ResourceTierCatalogEntry,
+    resource_tier_catalog_response::ResourceTierCatalogResponse, restart_row::RestartRow,
+    restore_from_backup::RestoreFromBackup,
+    restriction_evaluation_result::RestrictionEvaluationResult, results_page::ResultsPage,
+    revoked_s3_key::RevokedS3Key, rightsizing_direction::RightsizingDirection,
+    rightsizing_suggestion_response::RightsizingSuggestionResponse, role::Role,
+    runner_flavor_catalog_entry::RunnerFlavorCatalogEntry,
+    runner_flavor_catalog_response::RunnerFlavorCatalogResponse,
+    runner_flavor_dto::RunnerFlavorDto, runner_flavor_dto_c2_variant::RunnerFlavorDtoC2Variant,
+    runner_flavor_dto_c3_variant::RunnerFlavorDtoC3Variant,
+    runner_flavor_dto_c4_variant::RunnerFlavorDtoC4Variant,
+    runner_flavor_dto_c8_variant::RunnerFlavorDtoC8Variant,
+    runner_flavor_dto_custom_variant::RunnerFlavorDtoCustomVariant,
+    runner_flavor_dto_l_variant::RunnerFlavorDtoLVariant,
+    runner_flavor_dto_m_variant::RunnerFlavorDtoMVariant,
+    runner_flavor_dto_s_variant::RunnerFlavorDtoSVariant,
+    runner_flavor_dto_xl_variant::RunnerFlavorDtoXlVariant, runner_flavor_name::RunnerFlavorName,
+    runner_resources_dto::RunnerResourcesDto, runtime_alert_priority::RuntimeAlertPriority,
+    runtime_security_alert_log::RuntimeSecurityAlertLog,
+    s3_gateway_decision_log::S3GatewayDecisionLog,
+    s3_gateway_gate_denied_log::S3GatewayGateDeniedLog,
+    s3_gateway_session_issued_log::S3GatewaySessionIssuedLog, s3_key_list_entry::S3KeyListEntry,
+    s3_session_credentials::S3SessionCredentials, saved_queries_page::SavedQueriesPage,
+    saved_query::SavedQuery, saved_query_sort::SavedQuerySort,
+    scan_pipeline_health::ScanPipelineHealth, scan_state::ScanState, scan_status::ScanStatus,
+    scan_summary::ScanSummary, scan_trigger::ScanTrigger, schedule_state::ScheduleState,
+    scheduled_run_status::ScheduledRunStatus, scm_branch::ScmBranch, scm_repository::ScmRepository,
+    scoped_bucket_request::ScopedBucketRequest, search_mode::SearchMode,
+    secret_metadata_response::SecretMetadataResponse, secret_ref::SecretRef,
+    secret_ref_input::SecretRefInput, secret_ref_spec_response::SecretRefSpecResponse,
+    secret_scope::SecretScope, secret_type::SecretType, secret_value::SecretValue,
+    secret_value_json_variant::SecretValueJsonVariant,
+    secret_value_oci_registry_config_variant::SecretValueOciRegistryConfigVariant,
+    secret_value_plaintext_variant::SecretValuePlaintextVariant,
+    secret_value_response::SecretValueResponse, security_decision::SecurityDecision,
+    security_decision_log::SecurityDecisionLog,
+    security_decision_log_response::SecurityDecisionLogResponse,
+    security_resource_type::SecurityResourceType,
+    security_summary_response::SecuritySummaryResponse, sender_pattern::SenderPattern,
+    sensitivity_level::SensitivityLevel, service_account::ServiceAccount,
+    service_account_attributes_response::ServiceAccountAttributesResponse,
+    service_account_crd_config::ServiceAccountCrdConfig, service_link_kind::ServiceLinkKind,
+    service_link_port::ServiceLinkPort, service_link_response::ServiceLinkResponse,
+    service_ref::ServiceRef, session_summary::SessionSummary, session_workspace::SessionWorkspace,
+    session_workspace_request::SessionWorkspaceRequest,
+    set_api_key_rate_limits_request::SetApiKeyRateLimitsRequest,
+    set_bindings_body::SetBindingsBody, set_key_budget_body::SetKeyBudgetBody,
+    set_org_settings_body::SetOrgSettingsBody,
+    set_organization_logs_retention_request_body::SetOrganizationLogsRetentionRequestBody,
+    set_role_permissions_request_body::SetRolePermissionsRequestBody,
+    set_service_account_attributes_request::SetServiceAccountAttributesRequest,
+    set_thresholds_body::SetThresholdsBody, set_user_attributes_request::SetUserAttributesRequest,
+    setup_outcome::SetupOutcome, sha256_hash_deduping_strategy::Sha256HashDedupingStrategy,
+    share_point_source_config::SharePointSourceConfig, shared_model_response::SharedModelResponse,
+    sheet_preview::SheetPreview, sign_compute_dock_ssh_key_request::SignComputeDockSshKeyRequest,
+    sign_compute_dock_ssh_key_response::SignComputeDockSshKeyResponse,
+    signal_bindings_dto::SignalBindingsDto, signal_thresholds_dto::SignalThresholdsDto,
+    signing_keys::SigningKeys, skill_registry_catalog_entry::SkillRegistryCatalogEntry,
+    skill_registry_ref_dto::SkillRegistryRefDto, skill_registry_response::SkillRegistryResponse,
+    skill_registry_scope_dto::SkillRegistryScopeDto, skill_response::SkillResponse,
+    skipped_preview_port::SkippedPreviewPort, sort_dir::SortDir, spend_budget::SpendBudget,
+    spend_window::SpendWindow, sql_copilot_repair_context::SqlCopilotRepairContext,
+    sql_copilot_request::SqlCopilotRequest, sql_copilot_response::SqlCopilotResponse,
+    start_health_scan_response::StartHealthScanResponse, storage_zone_view::StorageZoneView,
+    support_ticket_event_response::SupportTicketEventResponse,
+    support_ticket_message_response::SupportTicketMessageResponse,
+    support_ticket_response::SupportTicketResponse,
+    table_classification_response::TableClassificationResponse,
+    table_column_response::TableColumnResponse,
+    table_data_product_response::TableDataProductResponse,
+    table_health_finding::TableHealthFinding, table_health_finding_kind::TableHealthFindingKind,
+    table_health_severity::TableHealthSeverity, tag_response::TagResponse,
+    tags_response::TagsResponse, template_faker_field::TemplateFakerField,
+    test_image_pull_failure::TestImagePullFailure,
+    test_image_pull_failure_reason::TestImagePullFailureReason,
+    test_image_pull_request_body::TestImagePullRequestBody,
+    test_image_pull_response::TestImagePullResponse,
+    test_imap_connection_request::TestImapConnectionRequest,
+    test_imap_connection_response::TestImapConnectionResponse,
+    test_oci_login_failure::TestOciLoginFailure,
+    test_oci_login_failure_reason::TestOciLoginFailureReason,
+    test_oci_login_request_body::TestOciLoginRequestBody,
+    test_oci_login_response::TestOciLoginResponse, test_oci_login_verdict::TestOciLoginVerdict,
+    ticket_category::TicketCategory, ticket_priority::TicketPriority, ticket_status::TicketStatus,
+    timeseries_metric::TimeseriesMetric, tool_permission::ToolPermission,
+    top_dimension::TopDimension, transfer_dashboard_request::TransferDashboardRequest,
+    trino_catalog::TrinoCatalog,
+    trino_connector_descriptor_response::TrinoConnectorDescriptorResponse,
+    trino_internal_config::TrinoInternalConfig,
+    trino_internal_config_response::TrinoInternalConfigResponse, trino_metadata::TrinoMetadata,
+    trino_query_completed_log::TrinoQueryCompletedLog, trino_resource_group::TrinoResourceGroup,
+    trino_resource_group_selector::TrinoResourceGroupSelector,
+    trino_resource_groups::TrinoResourceGroups, trino_schema::TrinoSchema,
+    unified_catalog_response::UnifiedCatalogResponse, unit::Unit,
+    update_action_type_request::UpdateActionTypeRequest,
+    update_ai_agent_request::UpdateAiAgentRequest,
+    update_catalog_exposure_request_body::UpdateCatalogExposureRequestBody,
+    update_context_provider_body::UpdateContextProviderBody,
+    update_contextual_restriction_body::UpdateContextualRestrictionBody,
+    update_dashboard_request::UpdateDashboardRequest,
+    update_data_dock_internet_exposure_request_body::UpdateDataDockInternetExposureRequestBody,
+    update_data_dock_request::UpdateDataDockRequest,
+    update_data_dock_request_kind::UpdateDataDockRequestKind,
+    update_data_dock_request_kind_trino_internal_variant::UpdateDataDockRequestKindTrinoInternalVariant,
+    update_data_dock_resource_groups_request_body::UpdateDataDockResourceGroupsRequestBody,
+    update_data_dock_security_settings_body::UpdateDataDockSecuritySettingsBody,
+    update_dev_workstation_network_request::UpdateDevWorkstationNetworkRequest,
+    update_dev_workstation_request::UpdateDevWorkstationRequest,
+    update_faker_table_request::UpdateFakerTableRequest,
+    update_forgejo_runner_request::UpdateForgejoRunnerRequest,
+    update_g_drive_pipeline_request::UpdateGDrivePipelineRequest,
+    update_g_drive_source_config::UpdateGDriveSourceConfig,
+    update_github_connection_request::UpdateGithubConnectionRequest,
+    update_github_runner_request::UpdateGithubRunnerRequest,
+    update_group_request_body::UpdateGroupRequestBody,
+    update_identity_provider_request::UpdateIdentityProviderRequest,
+    update_kafka_hf_service_request::UpdateKafkaHfServiceRequest,
+    update_kafka_hf_topic_request::UpdateKafkaHfTopicRequest,
+    update_link_type_request::UpdateLinkTypeRequest,
+    update_object_type_request::UpdateObjectTypeRequest,
+    update_optimize_run_status_request::UpdateOptimizeRunStatusRequest,
+    update_org_security_settings_body::UpdateOrgSecuritySettingsBody,
+    update_permission_policy_request::UpdatePermissionPolicyRequest,
+    update_pipeline_config_request::UpdatePipelineConfigRequest,
+    update_pipeline_config_request_g_drive_variant::UpdatePipelineConfigRequestGDriveVariant,
+    update_pipeline_config_request_share_point_variant::UpdatePipelineConfigRequestSharePointVariant,
+    update_pipeline_request::UpdatePipelineRequest,
+    update_property_definition_request::UpdatePropertyDefinitionRequest,
+    update_ref_request::UpdateRefRequest, update_saved_query_request::UpdateSavedQueryRequest,
+    update_secret_request_body::UpdateSecretRequestBody,
+    update_service_account_crd_request_body::UpdateServiceAccountCrdRequestBody,
+    update_share_point_pipeline_request::UpdateSharePointPipelineRequest,
+    update_share_point_source_config::UpdateSharePointSourceConfig,
+    update_skill_registry_request::UpdateSkillRegistryRequest,
+    update_skill_request::UpdateSkillRequest,
+    update_table_classification_body::UpdateTableClassificationBody,
+    update_ticket_status_request::UpdateTicketStatusRequest,
+    update_workstation_skill_registries_request::UpdateWorkstationSkillRegistriesRequest,
+    update_workstation_template_request::UpdateWorkstationTemplateRequest,
+    upload_managed_postgresql_import_response::UploadManagedPostgresqlImportResponse,
+    upsert_optimize_config_request::UpsertOptimizeConfigRequest, usage_source::UsageSource,
+    usage_summary::UsageSummary, user::User, user_attributes_entry::UserAttributesEntry,
+    user_context_response::UserContextResponse, user_denial_count::UserDenialCount,
+    user_with_roles::UserWithRoles, value::Value, value_format::ValueFormat,
+    verify_signup_request_body::VerifySignupRequestBody, version_entry::VersionEntry,
+    versions_response::VersionsResponse, vetted_base_response::VettedBaseResponse,
+    vulnerability_counts::VulnerabilityCounts, warning_severity::WarningSeverity,
+    widget_chart::WidgetChart, widget_health::WidgetHealth, widget_layout::WidgetLayout,
+    worker_auto_scaling::WorkerAutoScaling,
+    worker_auto_scaling_response::WorkerAutoScalingResponse, workload_detail::WorkloadDetail,
+    workload_kind::WorkloadKind, workload_ref::WorkloadRef, workload_row::WorkloadRow,
+    workload_scan_trigger::WorkloadScanTrigger, workspace_mode::WorkspaceMode,
+    workstation_agent_request_log::WorkstationAgentRequestLog, workstation_file::WorkstationFile,
+    workstation_preview_session_log::WorkstationPreviewSessionLog,
+    workstation_repository_input::WorkstationRepositoryInput,
+    workstation_repository_response::WorkstationRepositoryResponse,
+    workstation_skill_registries_response::WorkstationSkillRegistriesResponse,
+    workstation_template_response::WorkstationTemplateResponse,
+    workstation_template_scope_dto::WorkstationTemplateScopeDto,
+    workstation_terminal_command_log::WorkstationTerminalCommandLog,
+    workstation_tool_dto::WorkstationToolDto, write_file_request::WriteFileRequest,
+    write_file_response::WriteFileResponse,
+};
+
+impl crate::request::QueryParamValue for chrono::DateTime<chrono::Utc> {
+    fn encode(&self) -> String {
+        self.to_rfc3339_opts(chrono::SecondsFormat::AutoSi, true)
+    }
+}
+
+impl crate::request::QueryParamValue for chrono::NaiveDate {
+    fn encode(&self) -> String {
+        self.to_string()
+    }
+}

@@ -1,0 +1,31 @@
+// this file is @generated
+use crate::mock;
+
+#[tokio::test]
+async fn list() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"capacity":[{"current":-9007199254740993,"dimension":"gpu","limit":9007199254740993,"percentage":12345.6789012345,"requested":-9007199254740993,"status":"exceeded","unit":"sample"}],"profile":{"id":"00000000-0000-0000-0000-000000000000","max_api_calls_daily":-9007199254740993,"max_api_keys":123456789,"max_data_docks":2147483647,"max_gpus":123456789,"max_harbors":123456789,"max_kafka_services":2147483647,"max_llm_rpm":2147483647,"max_llm_tokens_monthly":9007199254740993,"max_llm_tpm":-9007199254740993,"max_model_servings":2147483647,"max_nextflow_environments":-123456789,"max_pipeline_runs_monthly":-2147483648,"max_pipelines":123456789,"max_ram_gb":2147483647,"max_service_accounts":123456789,"max_storage_gb":-2147483648,"max_users":123456789,"max_vcpu":-123456789,"name":"sample","slug":"sample"},"usage":[{"current":9007199254740993,"limit":-9007199254740993,"percentage":-0.000123456789,"resource_type":"kafka_service","status":"ok"}]}"#,
+    );
+    client
+        .quotas()
+        .list("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
+        .await
+        .unwrap();
+    assert_eq!(
+        *requests.lock().unwrap(),
+        ["GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/quotas"]
+    );
+}
+
+#[tokio::test]
+async fn list_quota_profiles() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"profiles":[{"id":"00000000-0000-0000-0000-000000000000","max_api_calls_daily":9007199254740993,"max_api_keys":2147483647,"max_data_docks":-2147483648,"max_gpus":123456789,"max_harbors":2147483647,"max_kafka_services":-123456789,"max_llm_rpm":-2147483648,"max_llm_tokens_monthly":-9007199254740993,"max_llm_tpm":-9007199254740993,"max_model_servings":-2147483648,"max_nextflow_environments":-2147483648,"max_pipeline_runs_monthly":-2147483648,"max_pipelines":-123456789,"max_ram_gb":2147483647,"max_service_accounts":123456789,"max_storage_gb":-2147483648,"max_users":-2147483648,"max_vcpu":123456789,"name":"sample","slug":"sample"}]}"#,
+    );
+    client.quotas().list_quota_profiles().await.unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/quota-profiles"]);
+}

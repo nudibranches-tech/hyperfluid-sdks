@@ -1,0 +1,151 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+import { type AutoSuspendInput, AutoSuspendInputSerializer } from "./autoSuspendInput.js";
+import {
+  type ComputeEngineInput,
+  ComputeEngineInputSerializer,
+} from "./computeEngineInput.js";
+import { type PartitionInput, PartitionInputSerializer } from "./partitionInput.js";
+
+export interface CreateComputeDockCrdRequestBody {
+  /**
+   * Whether to run `slurmdbd` accounting (`sacct` history). Off by default,
+   * and only honoured on a cluster whose operator is configured with an
+   * accounting database (ADR-0040).
+   */
+  accountingEnabled?: boolean | undefined;
+  autoSuspend?: AutoSuspendInput | null | undefined;
+  /** Optional description (DB-only, not stored in the CRD). */
+  description?: string | null | undefined;
+  /** When false, the operator suspends the cluster. Defaults to true. */
+  enabled?: boolean | undefined;
+  engine?: ComputeEngineInput | undefined;
+  /** Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`). */
+  homeSize?: string | undefined;
+  /** RWX StorageClass for `/home`. Falls back to the operator default. */
+  homeStorageClass?: string | null | undefined;
+  /** Whether to run an SSH login node. Defaults to true. */
+  loginEnabled?: boolean | undefined;
+  /** Number of load-balanced login replicas. */
+  loginReplicas?: number | undefined;
+  /**
+   * Must be a valid slug: lowercase letters, digits, and hyphens only; cannot
+   * start or end with a hyphen.
+   */
+  name: string;
+  /**
+   * Let jobs run inside their own OCI image via Pyxis/enroot
+   * (`srun --container-image=...`). Off by default (ADR-0041).
+   */
+  ociJobs?: boolean | undefined;
+  /** Compute partitions. At least one is required. */
+  partitions: PartitionInput[];
+  /** Whether to run `slurmrestd` (REST submission). Defaults to true. */
+  restApiEnabled?: boolean | undefined;
+  /** Number of `slurmrestd` replicas. */
+  restApiReplicas?: number | undefined;
+  /** User-defined tags (DB-only, not stored in the CRD). */
+  tags?: string[] | undefined;
+  /**
+   * Slinky image tag shared by all Slurm components. When omitted the
+   * operator uses its configured default.
+   */
+  version?: string | null | undefined;
+}
+
+/** Converts `CreateComputeDockCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
+export const CreateComputeDockCrdRequestBodySerializer = {
+  parse(json: any): CreateComputeDockCrdRequestBody {
+    return {
+      ...extraProperties(json, [
+        "accounting_enabled",
+        "auto_suspend",
+        "description",
+        "enabled",
+        "engine",
+        "home_size",
+        "home_storage_class",
+        "login_enabled",
+        "login_replicas",
+        "name",
+        "oci_jobs",
+        "partitions",
+        "rest_api_enabled",
+        "rest_api_replicas",
+        "tags",
+        "version",
+      ]),
+      accountingEnabled: json["accounting_enabled"],
+      autoSuspend:
+        json["auto_suspend"] != null
+          ? AutoSuspendInputSerializer.parse(json["auto_suspend"])
+          : json["auto_suspend"],
+      description: json["description"],
+      enabled: json["enabled"],
+      engine:
+        json["engine"] != null
+          ? ComputeEngineInputSerializer.parse(json["engine"])
+          : undefined,
+      homeSize: json["home_size"],
+      homeStorageClass: json["home_storage_class"],
+      loginEnabled: json["login_enabled"],
+      loginReplicas: json["login_replicas"],
+      name: json["name"],
+      ociJobs: json["oci_jobs"],
+      partitions: json["partitions"].map((item: any) =>
+        PartitionInputSerializer.parse(item)
+      ),
+      restApiEnabled: json["rest_api_enabled"],
+      restApiReplicas: json["rest_api_replicas"],
+      tags: json["tags"],
+      version: json["version"],
+    };
+  },
+
+  serialize(value: CreateComputeDockCrdRequestBody): any {
+    return {
+      ...extraProperties(value, [
+        "accountingEnabled",
+        "autoSuspend",
+        "description",
+        "enabled",
+        "engine",
+        "homeSize",
+        "homeStorageClass",
+        "loginEnabled",
+        "loginReplicas",
+        "name",
+        "ociJobs",
+        "partitions",
+        "restApiEnabled",
+        "restApiReplicas",
+        "tags",
+        "version",
+      ]),
+      accounting_enabled: value.accountingEnabled,
+      auto_suspend:
+        value.autoSuspend != null
+          ? AutoSuspendInputSerializer.serialize(value.autoSuspend)
+          : value.autoSuspend,
+      description: value.description,
+      enabled: value.enabled,
+      engine:
+        value.engine != null
+          ? ComputeEngineInputSerializer.serialize(value.engine)
+          : undefined,
+      home_size: value.homeSize,
+      home_storage_class: value.homeStorageClass,
+      login_enabled: value.loginEnabled,
+      login_replicas: value.loginReplicas,
+      name: value.name,
+      oci_jobs: value.ociJobs,
+      partitions: value.partitions.map((item: any) =>
+        PartitionInputSerializer.serialize(item)
+      ),
+      rest_api_enabled: value.restApiEnabled,
+      rest_api_replicas: value.restApiReplicas,
+      tags: value.tags,
+      version: value.version,
+    };
+  },
+};

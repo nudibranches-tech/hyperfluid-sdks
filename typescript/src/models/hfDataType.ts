@@ -1,0 +1,24 @@
+// this file is @generated
+
+export const HfDataType = {
+  Int: "Int",
+  String: "String",
+  Float: "Float",
+  Double: "Double",
+  Boolean: "Boolean",
+  Date: "Date",
+  Timestamp: "Timestamp",
+  StringArray: "StringArray",
+} as const;
+export type HfDataType = (typeof HfDataType)[keyof typeof HfDataType] | (string & {});
+
+/** Converts `HfDataType` values from (`parse`) and to (`serialize`) their JSON form. */
+export const HfDataTypeSerializer = {
+  parse(json: any): HfDataType {
+    return json;
+  },
+
+  serialize(value: HfDataType): any {
+    return value;
+  },
+};

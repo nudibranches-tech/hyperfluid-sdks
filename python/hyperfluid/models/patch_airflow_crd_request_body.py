@@ -1,0 +1,44 @@
+# this file is @generated
+from __future__ import annotations
+
+import dataclasses
+import typing as t
+
+from ..serialization import UNSET, BaseModel, Unset
+
+if t.TYPE_CHECKING:
+    from .airflow_egress_request import AirflowEgressRequest
+    from .airflow_node_tier import AirflowNodeTier
+
+
+@dataclasses.dataclass(kw_only=True)
+class PatchAirflowCrdRequestBody(BaseModel):
+    """The `PatchAirflowCrdRequestBody` object."""
+
+    config: dict[str, str] | None | Unset = UNSET
+    """Replace the `airflow.cfg` overrides. Omitted = unchanged; an empty map
+    clears them. Platform-owned keys are refused with a 400 listing them."""
+
+    description: str | None | Unset = UNSET
+    """Optional description (DB-only, not stored in the CRD)."""
+
+    egress: AirflowEgressRequest | None | Unset = UNSET
+
+    node_tier: AirflowNodeTier | None | Unset = UNSET
+
+    runtime_image: str | None | Unset = UNSET
+    """Override the platform Airflow runtime image. Omitted = unchanged;
+    `null` (or an empty string) clears the pin back to the platform default."""
+
+    sleep_mode: bool | None | Unset = UNSET
+    """Sleep mode: scale all components to 0."""
+
+    tags: list[str] | None | Unset = UNSET
+    """User-defined tags (DB-only, not stored in the CRD)."""
+
+    task_quota_max_pods: int | None | Unset = UNSET
+    """Replace the task namespace's `count/pods` ceiling. Omitted = unchanged;
+    `0` clears it back to the platform default."""
+
+    triggerer_enabled: bool | None | Unset = UNSET
+    """Deferrable-operator (triggerer) support."""

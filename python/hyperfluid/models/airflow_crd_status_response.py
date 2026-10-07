@@ -1,0 +1,47 @@
+# this file is @generated
+from __future__ import annotations
+
+import dataclasses
+
+from ..serialization import BaseModel
+
+
+@dataclasses.dataclass(kw_only=True)
+class AirflowCrdStatusResponse(BaseModel):
+    """Operator-owned runtime state read straight off the `Airflow` CR status —
+    the fields the console DB does not cache (task namespace, network mode,
+    public host) travel through here."""
+
+    phase: str
+    """`Pending` | `Provisioning` | `Running` | `Sleeping` | `Error` | `Unknown`."""
+
+    spec_observed: bool
+    """`status.observedGeneration == metadata.generation`. Without it a spec
+    the operator has not looked at yet and one it has looked at and cannot
+    satisfy render identically, and a `waitReady`-style poller cannot tell
+    a pre-patch read of `phase`/`message` from a converged one — mirrors
+    `AirflowConnectionResponse::spec_observed` for the same reason."""
+
+    unresolved_allowlists: list[str]
+    """Names from `egress.allowlists` the operator's last reconcile could not
+    resolve to an `EgressAllowlist` of this Harbor. Empty is the healthy
+    case; a name here reaches the task policy as nothing at all."""
+
+    dag_bucket: str | None = None
+
+    message: str | None = None
+
+    network_mode: str | None = None
+    """`ingress` or `httproute`."""
+
+    public_host: str | None = None
+    """Composed public hostname (`<label>.af.<base>`), identical in both
+    network modes."""
+
+    service_account: str | None = None
+
+    task_namespace: str | None = None
+    """Dedicated namespace the environment's task pods run in."""
+
+    web_url: str | None = None
+    """Public https URL of the UI; absent until the route is actually serving."""

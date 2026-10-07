@@ -1,0 +1,35 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+/**
+ * Configuration for a FileRouter destination
+ * Allows routing to different Data Docks with specific prefixes
+ */
+export interface DestinationConfig {
+  /** UUID of the bucket Data Container within the destination data dock */
+  bucketId: string;
+  /** UUID of the destination Data Dock (S3) */
+  dataDockId: string;
+  /** Prefix path within the destination bucket (e.g., "invoices/processed/") */
+  prefix: string;
+}
+
+/** Converts `DestinationConfig` values from (`parse`) and to (`serialize`) their JSON form. */
+export const DestinationConfigSerializer = {
+  parse(json: any): DestinationConfig {
+    return {
+      ...extraProperties(json, ["bucket_id", "data_dock_id", "prefix"]),
+      bucketId: json["bucket_id"],
+      dataDockId: json["data_dock_id"],
+      prefix: json["prefix"],
+    };
+  },
+
+  serialize(value: DestinationConfig): any {
+    return {
+      ...extraProperties(value, ["bucketId", "dataDockId", "prefix"]),
+      bucket_id: value.bucketId,
+      data_dock_id: value.dataDockId,
+      prefix: value.prefix,
+    };
+  },
+};

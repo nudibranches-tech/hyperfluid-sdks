@@ -1,0 +1,101 @@
+// this file is @generated
+#pragma warning disable CS0612, CS0618 // generated code may use deprecated API
+#pragma warning disable CA1707, CA1711, CA1716, CA1720 // identifiers follow the API's own names
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+
+namespace Hyperfluid.Models;
+
+/// <remarks>
+/// Match on the nested variant records. <see cref="Unrecognized"/> holds variants added to the API
+/// after this SDK version, as raw JSON.
+/// </remarks>
+[JsonConverter(typeof(PrepareArchiveImportResponseConverter))]
+public abstract partial record PrepareArchiveImportResponse
+{
+    private PrepareArchiveImportResponse() { }
+
+    /// <summary>The <c>upload_type</c> tag of this variant.</summary>
+    public abstract string UploadType { get; }
+
+    /// <summary>The <c>simple</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record Simple(PrepareArchiveImportResponseSimpleVariant Value) : PrepareArchiveImportResponse
+    {
+        /// <inheritdoc/>
+        public override string UploadType => "simple";
+    }
+
+    /// <summary>The <c>multipart</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record Multipart(PrepareArchiveImportResponseMultipartVariant Value) : PrepareArchiveImportResponse
+    {
+        /// <inheritdoc/>
+        public override string UploadType => "multipart";
+    }
+
+    /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
+    /// <param name="Tag">The <c>upload_type</c> of the variant.</param>
+    /// <param name="Raw">The whole JSON object.</param>
+    public sealed record Unrecognized(string Tag, JsonElement Raw) : PrepareArchiveImportResponse
+    {
+        /// <inheritdoc/>
+        public override string UploadType => Tag;
+
+        /// <inheritdoc/>
+        public bool Equals(Unrecognized? other) =>
+            other is not null
+            && base.Equals(other)
+            && Tag == other.Tag
+            && global::Hyperfluid.Equality.Equal(Raw, other.Raw);
+
+        /// <inheritdoc/>
+        public override int GetHashCode() => HashCode.Combine(base.GetHashCode(), Tag);
+    }
+}
+
+internal sealed class PrepareArchiveImportResponseConverter : JsonConverter<PrepareArchiveImportResponse>
+{
+    public override PrepareArchiveImportResponse Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        using var document = JsonDocument.ParseValue(ref reader);
+        var root = document.RootElement;
+        return Json.Tag(root, "upload_type") switch
+        {
+            "simple" => new PrepareArchiveImportResponse.Simple(
+                Json.Deserialize<PrepareArchiveImportResponseSimpleVariant>(root, options)
+            ),
+            "multipart" => new PrepareArchiveImportResponse.Multipart(
+                Json.Deserialize<PrepareArchiveImportResponseMultipartVariant>(root, options)
+            ),
+            var tag => new PrepareArchiveImportResponse.Unrecognized(tag ?? string.Empty, root.Clone()),
+        };
+    }
+
+    public override void Write(Utf8JsonWriter writer, PrepareArchiveImportResponse value, JsonSerializerOptions options)
+    {
+        if (value is PrepareArchiveImportResponse.Unrecognized unrecognized)
+        {
+            unrecognized.Raw.WriteTo(writer);
+            return;
+        }
+        var fields = new List<KeyValuePair<string, JsonNode?>>();
+        switch (value)
+        {
+            case PrepareArchiveImportResponse.Simple variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case PrepareArchiveImportResponse.Multipart variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+        }
+        Json.WriteTagged(writer, "upload_type", value.UploadType, fields, options);
+    }
+}

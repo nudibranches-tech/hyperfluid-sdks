@@ -1,0 +1,119 @@
+// this file is @generated
+#pragma warning disable CS0612, CS0618 // generated code may use deprecated API
+#pragma warning disable CA1707, CA1711, CA1716, CA1720 // identifiers follow the API's own names
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+
+namespace Hyperfluid.Models;
+
+/// <summary>The <c>ApiKeyResponse</c> object.</summary>
+public sealed partial record ApiKeyResponse
+{
+    /// <summary>The <c>created_at</c> property.</summary>
+    [JsonPropertyName("created_at")]
+    public required DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
+    /// What the gateway enforces: the tighter of the two above, per axis.
+    /// </summary>
+    [JsonPropertyName("effective_max_llm_rpm")]
+    public int? EffectiveMaxLlmRpm { get; init; }
+
+    /// <summary>The <c>effective_max_llm_tpm</c> property.</summary>
+    [JsonPropertyName("effective_max_llm_tpm")]
+    public long? EffectiveMaxLlmTpm { get; init; }
+
+    /// <summary>The <c>expires_at</c> property.</summary>
+    [JsonPropertyName("expires_at")]
+    public DateTimeOffset? ExpiresAt { get; init; }
+
+    /// <summary>The <c>id</c> property.</summary>
+    [JsonPropertyName("id")]
+    public required Guid Id { get; init; }
+
+    /// <summary>The <c>key_prefix</c> property.</summary>
+    [JsonPropertyName("key_prefix")]
+    public required string KeyPrefix { get; init; }
+
+    /// <summary>The <c>last_used_at</c> property.</summary>
+    [JsonPropertyName("last_used_at")]
+    public DateTimeOffset? LastUsedAt { get; init; }
+
+    /// <summary>
+    /// This organization's own ceilings for this key (ADR-0040), editable here.
+    /// </summary>
+    [JsonPropertyName("max_llm_rpm")]
+    public int? MaxLlmRpm { get; init; }
+
+    /// <summary>The <c>max_llm_tpm</c> property.</summary>
+    [JsonPropertyName("max_llm_tpm")]
+    public long? MaxLlmTpm { get; init; }
+
+    /// <summary>The <c>name</c> property.</summary>
+    [JsonPropertyName("name")]
+    public required string Name { get; init; }
+
+    /// <summary>
+    /// The platform admin's cap on this key. Read-only for the tenant, and
+    /// shown rather than hidden: a key silently capped below what its owner
+    /// set would produce refusals nobody in the org could explain.
+    /// </summary>
+    [JsonPropertyName("platform_max_llm_rpm")]
+    public int? PlatformMaxLlmRpm { get; init; }
+
+    /// <summary>The <c>platform_max_llm_tpm</c> property.</summary>
+    [JsonPropertyName("platform_max_llm_tpm")]
+    public long? PlatformMaxLlmTpm { get; init; }
+
+    /// <summary>The <c>scopes</c> property.</summary>
+    [JsonPropertyName("scopes")]
+    public required IReadOnlyList<string> Scopes { get; init; }
+
+    /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
+    [JsonExtensionData]
+    public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
+
+    /// <summary>Whether <paramref name="other"/> holds the same values, collections and JSON compared by content.</summary>
+    /// <param name="other">The record to compare with.</param>
+    /// <returns>Whether the records are equal.</returns>
+    public bool Equals(ApiKeyResponse? other) =>
+        other is not null
+        && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
+        && global::Hyperfluid.Equality.Equal(EffectiveMaxLlmRpm, other.EffectiveMaxLlmRpm)
+        && global::Hyperfluid.Equality.Equal(EffectiveMaxLlmTpm, other.EffectiveMaxLlmTpm)
+        && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
+        && global::Hyperfluid.Equality.Equal(Id, other.Id)
+        && global::Hyperfluid.Equality.Equal(KeyPrefix, other.KeyPrefix)
+        && global::Hyperfluid.Equality.Equal(LastUsedAt, other.LastUsedAt)
+        && global::Hyperfluid.Equality.Equal(MaxLlmRpm, other.MaxLlmRpm)
+        && global::Hyperfluid.Equality.Equal(MaxLlmTpm, other.MaxLlmTpm)
+        && global::Hyperfluid.Equality.Equal(Name, other.Name)
+        && global::Hyperfluid.Equality.Equal(PlatformMaxLlmRpm, other.PlatformMaxLlmRpm)
+        && global::Hyperfluid.Equality.Equal(PlatformMaxLlmTpm, other.PlatformMaxLlmTpm)
+        && global::Hyperfluid.Equality.Equal(Scopes, other.Scopes)
+        && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(EffectiveMaxLlmRpm));
+        hash.Add(global::Hyperfluid.Equality.Hash(EffectiveMaxLlmTpm));
+        hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(Id));
+        hash.Add(global::Hyperfluid.Equality.Hash(KeyPrefix));
+        hash.Add(global::Hyperfluid.Equality.Hash(LastUsedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(MaxLlmRpm));
+        hash.Add(global::Hyperfluid.Equality.Hash(MaxLlmTpm));
+        hash.Add(global::Hyperfluid.Equality.Hash(Name));
+        hash.Add(global::Hyperfluid.Equality.Hash(PlatformMaxLlmRpm));
+        hash.Add(global::Hyperfluid.Equality.Hash(PlatformMaxLlmTpm));
+        hash.Add(global::Hyperfluid.Equality.Hash(Scopes));
+        hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
+        return hash.ToHashCode();
+    }
+}

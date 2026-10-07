@@ -1,0 +1,86 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+import { type AutoSuspendInput, AutoSuspendInputSerializer } from "./autoSuspendInput.js";
+import { type PartitionInput, PartitionInputSerializer } from "./partitionInput.js";
+
+export interface PatchComputeDockCrdRequestBody {
+  autoSuspend?: AutoSuspendInput | null | undefined;
+  /** Optional description (DB-only, not stored in CRD). */
+  description?: string | null | undefined;
+  /** Suspend (`false`) or resume (`true`) the cluster. `None` leaves it as-is. */
+  enabled?: boolean | null | undefined;
+  /** Replace the shared `/home` size (K8s `Quantity`). `None` leaves it as-is. */
+  homeSize?: string | null | undefined;
+  /**
+   * Replace the partition set (full replace). `None` leaves it as-is; an
+   * empty array is rejected — a dock must keep at least one partition.
+   *
+   * Note: dropping a name does NOT delete its NodeSet — the compute nodes
+   * keep running (and billing) until the operator prunes the now-
+   * unreferenced NodeSet on its own schedule. The response's
+   * `orphaned_partitions` lists every name this call dropped so the caller
+   * never mistakes "removed from spec" for "torn down".
+   */
+  partitions?: PartitionInput[] | null | undefined;
+  /** User-defined tags (DB-only, not stored in CRD). */
+  tags?: string[] | null | undefined;
+  /** Replace the Slinky image tag. `None` leaves it as-is. */
+  version?: string | null | undefined;
+}
+
+/** Converts `PatchComputeDockCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
+export const PatchComputeDockCrdRequestBodySerializer = {
+  parse(json: any): PatchComputeDockCrdRequestBody {
+    return {
+      ...extraProperties(json, [
+        "auto_suspend",
+        "description",
+        "enabled",
+        "home_size",
+        "partitions",
+        "tags",
+        "version",
+      ]),
+      autoSuspend:
+        json["auto_suspend"] != null
+          ? AutoSuspendInputSerializer.parse(json["auto_suspend"])
+          : json["auto_suspend"],
+      description: json["description"],
+      enabled: json["enabled"],
+      homeSize: json["home_size"],
+      partitions:
+        json["partitions"] != null
+          ? json["partitions"].map((item: any) => PartitionInputSerializer.parse(item))
+          : json["partitions"],
+      tags: json["tags"],
+      version: json["version"],
+    };
+  },
+
+  serialize(value: PatchComputeDockCrdRequestBody): any {
+    return {
+      ...extraProperties(value, [
+        "autoSuspend",
+        "description",
+        "enabled",
+        "homeSize",
+        "partitions",
+        "tags",
+        "version",
+      ]),
+      auto_suspend:
+        value.autoSuspend != null
+          ? AutoSuspendInputSerializer.serialize(value.autoSuspend)
+          : value.autoSuspend,
+      description: value.description,
+      enabled: value.enabled,
+      home_size: value.homeSize,
+      partitions:
+        value.partitions != null
+          ? value.partitions.map((item: any) => PartitionInputSerializer.serialize(item))
+          : value.partitions,
+      tags: value.tags,
+      version: value.version,
+    };
+  },
+};

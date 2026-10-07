@@ -1,0 +1,30 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+import { type PermissionKey, PermissionKeySerializer } from "./permissionKey.js";
+/** The verdict for one checked pair (echoed back so the client can map results). */
+export interface AccessCheckResult {
+  action: PermissionKey;
+  allowed: boolean;
+  resourceId: string;
+}
+
+/** Converts `AccessCheckResult` values from (`parse`) and to (`serialize`) their JSON form. */
+export const AccessCheckResultSerializer = {
+  parse(json: any): AccessCheckResult {
+    return {
+      ...extraProperties(json, ["action", "allowed", "resource_id"]),
+      action: PermissionKeySerializer.parse(json["action"]),
+      allowed: json["allowed"],
+      resourceId: json["resource_id"],
+    };
+  },
+
+  serialize(value: AccessCheckResult): any {
+    return {
+      ...extraProperties(value, ["action", "allowed", "resourceId"]),
+      action: PermissionKeySerializer.serialize(value.action),
+      allowed: value.allowed,
+      resource_id: value.resourceId,
+    };
+  },
+};

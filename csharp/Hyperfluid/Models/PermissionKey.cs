@@ -1,0 +1,1276 @@
+// this file is @generated
+#pragma warning disable CA1707, CA1711, CA1716, CA1720 // identifiers follow the API's own names
+using System.Text.Json.Serialization;
+
+namespace Hyperfluid.Models;
+
+/// <summary>
+/// A control-plane permission key, <c>&lt;resource_type&gt;:&lt;action&gt;</c>.
+/// </summary>
+/// <param name="Value">The JSON value.</param>
+[JsonConverter(typeof(StringEnumConverter<PermissionKey>))]
+public readonly partial record struct PermissionKey(string Value) : IStringEnum<PermissionKey>
+{
+    /// <summary><c>organization:read</c></summary>
+    public static PermissionKey OrganizationRead { get; } = new("organization:read");
+
+    /// <summary><c>organization:update</c></summary>
+    public static PermissionKey OrganizationUpdate { get; } = new("organization:update");
+
+    /// <summary><c>organization:delete</c></summary>
+    public static PermissionKey OrganizationDelete { get; } = new("organization:delete");
+
+    /// <summary><c>harbor:create</c></summary>
+    public static PermissionKey HarborCreate { get; } = new("harbor:create");
+
+    /// <summary><c>harbor:read</c></summary>
+    public static PermissionKey HarborRead { get; } = new("harbor:read");
+
+    /// <summary><c>harbor:delete</c></summary>
+    public static PermissionKey HarborDelete { get; } = new("harbor:delete");
+
+    /// <summary><c>data_dock:create</c></summary>
+    public static PermissionKey DataDockCreate { get; } = new("data_dock:create");
+
+    /// <summary><c>data_dock:read</c></summary>
+    public static PermissionKey DataDockRead { get; } = new("data_dock:read");
+
+    /// <summary><c>data_dock:update</c></summary>
+    public static PermissionKey DataDockUpdate { get; } = new("data_dock:update");
+
+    /// <summary><c>data_dock:delete</c></summary>
+    public static PermissionKey DataDockDelete { get; } = new("data_dock:delete");
+
+    /// <summary><c>data_container:create</c></summary>
+    public static PermissionKey DataContainerCreate { get; } = new("data_container:create");
+
+    /// <summary><c>data_container:read</c></summary>
+    public static PermissionKey DataContainerRead { get; } = new("data_container:read");
+
+    /// <summary><c>data_container:update</c></summary>
+    public static PermissionKey DataContainerUpdate { get; } = new("data_container:update");
+
+    /// <summary><c>data_container:delete</c></summary>
+    public static PermissionKey DataContainerDelete { get; } = new("data_container:delete");
+
+    /// <summary><c>query:read</c></summary>
+    public static PermissionKey QueryRead { get; } = new("query:read");
+
+    /// <summary><c>query:execute</c></summary>
+    public static PermissionKey QueryExecute { get; } = new("query:execute");
+
+    /// <summary><c>query:cancel</c></summary>
+    public static PermissionKey QueryCancel { get; } = new("query:cancel");
+
+    /// <summary><c>query:create</c></summary>
+    public static PermissionKey QueryCreate { get; } = new("query:create");
+
+    /// <summary><c>query:update</c></summary>
+    public static PermissionKey QueryUpdate { get; } = new("query:update");
+
+    /// <summary><c>query:delete</c></summary>
+    public static PermissionKey QueryDelete { get; } = new("query:delete");
+
+    /// <summary><c>pipeline:create</c></summary>
+    public static PermissionKey PipelineCreate { get; } = new("pipeline:create");
+
+    /// <summary><c>pipeline:read</c></summary>
+    public static PermissionKey PipelineRead { get; } = new("pipeline:read");
+
+    /// <summary><c>pipeline:update</c></summary>
+    public static PermissionKey PipelineUpdate { get; } = new("pipeline:update");
+
+    /// <summary><c>pipeline:delete</c></summary>
+    public static PermissionKey PipelineDelete { get; } = new("pipeline:delete");
+
+    /// <summary><c>pipeline:run</c></summary>
+    public static PermissionKey PipelineRun { get; } = new("pipeline:run");
+
+    /// <summary><c>secret:create</c></summary>
+    public static PermissionKey SecretCreate { get; } = new("secret:create");
+
+    /// <summary><c>secret:read</c></summary>
+    public static PermissionKey SecretRead { get; } = new("secret:read");
+
+    /// <summary><c>secret:access</c></summary>
+    public static PermissionKey SecretAccess { get; } = new("secret:access");
+
+    /// <summary><c>secret:update</c></summary>
+    public static PermissionKey SecretUpdate { get; } = new("secret:update");
+
+    /// <summary><c>secret:delete</c></summary>
+    public static PermissionKey SecretDelete { get; } = new("secret:delete");
+
+    /// <summary><c>inference_service:create</c></summary>
+    public static PermissionKey InferenceServiceCreate { get; } = new("inference_service:create");
+
+    /// <summary><c>inference_service:read</c></summary>
+    public static PermissionKey InferenceServiceRead { get; } = new("inference_service:read");
+
+    /// <summary><c>inference_service:update</c></summary>
+    public static PermissionKey InferenceServiceUpdate { get; } = new("inference_service:update");
+
+    /// <summary><c>inference_service:delete</c></summary>
+    public static PermissionKey InferenceServiceDelete { get; } = new("inference_service:delete");
+
+    /// <summary><c>inference_service:invoke</c></summary>
+    public static PermissionKey InferenceServiceInvoke { get; } = new("inference_service:invoke");
+
+    /// <summary><c>bucket:create</c></summary>
+    public static PermissionKey BucketCreate { get; } = new("bucket:create");
+
+    /// <summary><c>bucket:read</c></summary>
+    public static PermissionKey BucketRead { get; } = new("bucket:read");
+
+    /// <summary><c>bucket:update</c></summary>
+    public static PermissionKey BucketUpdate { get; } = new("bucket:update");
+
+    /// <summary><c>bucket:delete</c></summary>
+    public static PermissionKey BucketDelete { get; } = new("bucket:delete");
+
+    /// <summary><c>bucket:credentials_read</c></summary>
+    public static PermissionKey BucketCredentialsRead { get; } = new("bucket:credentials_read");
+
+    /// <summary><c>bucket:read_objects</c></summary>
+    public static PermissionKey BucketReadObjects { get; } = new("bucket:read_objects");
+
+    /// <summary><c>bucket:list_objects</c></summary>
+    public static PermissionKey BucketListObjects { get; } = new("bucket:list_objects");
+
+    /// <summary><c>bucket:write_objects</c></summary>
+    public static PermissionKey BucketWriteObjects { get; } = new("bucket:write_objects");
+
+    /// <summary><c>bucket:delete_objects</c></summary>
+    public static PermissionKey BucketDeleteObjects { get; } = new("bucket:delete_objects");
+
+    /// <summary><c>bucket:write_object_tags</c></summary>
+    public static PermissionKey BucketWriteObjectTags { get; } = new("bucket:write_object_tags");
+
+    /// <summary><c>org_storage:read</c></summary>
+    public static PermissionKey OrgStorageRead { get; } = new("org_storage:read");
+
+    /// <summary><c>org_storage:update</c></summary>
+    public static PermissionKey OrgStorageUpdate { get; } = new("org_storage:update");
+
+    /// <summary><c>backup_target:create</c></summary>
+    public static PermissionKey BackupTargetCreate { get; } = new("backup_target:create");
+
+    /// <summary><c>backup_target:read</c></summary>
+    public static PermissionKey BackupTargetRead { get; } = new("backup_target:read");
+
+    /// <summary><c>backup_target:update</c></summary>
+    public static PermissionKey BackupTargetUpdate { get; } = new("backup_target:update");
+
+    /// <summary><c>backup_target:delete</c></summary>
+    public static PermissionKey BackupTargetDelete { get; } = new("backup_target:delete");
+
+    /// <summary><c>kafka_hf_service:create</c></summary>
+    public static PermissionKey KafkaHfServiceCreate { get; } = new("kafka_hf_service:create");
+
+    /// <summary><c>kafka_hf_service:read</c></summary>
+    public static PermissionKey KafkaHfServiceRead { get; } = new("kafka_hf_service:read");
+
+    /// <summary><c>kafka_hf_service:update</c></summary>
+    public static PermissionKey KafkaHfServiceUpdate { get; } = new("kafka_hf_service:update");
+
+    /// <summary><c>kafka_hf_service:delete</c></summary>
+    public static PermissionKey KafkaHfServiceDelete { get; } = new("kafka_hf_service:delete");
+
+    /// <summary><c>managed_postgresql:create</c></summary>
+    public static PermissionKey ManagedPostgresqlCreate { get; } = new("managed_postgresql:create");
+
+    /// <summary><c>managed_postgresql:read</c></summary>
+    public static PermissionKey ManagedPostgresqlRead { get; } = new("managed_postgresql:read");
+
+    /// <summary><c>managed_postgresql:update</c></summary>
+    public static PermissionKey ManagedPostgresqlUpdate { get; } = new("managed_postgresql:update");
+
+    /// <summary><c>managed_postgresql:delete</c></summary>
+    public static PermissionKey ManagedPostgresqlDelete { get; } = new("managed_postgresql:delete");
+
+    /// <summary><c>managed_postgresql_user:create</c></summary>
+    public static PermissionKey ManagedPostgresqlUserCreate { get; } = new("managed_postgresql_user:create");
+
+    /// <summary><c>managed_postgresql_user:read</c></summary>
+    public static PermissionKey ManagedPostgresqlUserRead { get; } = new("managed_postgresql_user:read");
+
+    /// <summary><c>managed_postgresql_user:update</c></summary>
+    public static PermissionKey ManagedPostgresqlUserUpdate { get; } = new("managed_postgresql_user:update");
+
+    /// <summary><c>managed_postgresql_user:delete</c></summary>
+    public static PermissionKey ManagedPostgresqlUserDelete { get; } = new("managed_postgresql_user:delete");
+
+    /// <summary><c>managed_postgresql_backup:create</c></summary>
+    public static PermissionKey ManagedPostgresqlBackupCreate { get; } = new("managed_postgresql_backup:create");
+
+    /// <summary><c>managed_postgresql_backup:read</c></summary>
+    public static PermissionKey ManagedPostgresqlBackupRead { get; } = new("managed_postgresql_backup:read");
+
+    /// <summary><c>managed_postgresql_backup:delete</c></summary>
+    public static PermissionKey ManagedPostgresqlBackupDelete { get; } = new("managed_postgresql_backup:delete");
+
+    /// <summary><c>managed_postgresql_import:create</c></summary>
+    public static PermissionKey ManagedPostgresqlImportCreate { get; } = new("managed_postgresql_import:create");
+
+    /// <summary><c>managed_postgresql_import:read</c></summary>
+    public static PermissionKey ManagedPostgresqlImportRead { get; } = new("managed_postgresql_import:read");
+
+    /// <summary><c>managed_postgresql_import:delete</c></summary>
+    public static PermissionKey ManagedPostgresqlImportDelete { get; } = new("managed_postgresql_import:delete");
+
+    /// <summary><c>dagster:create</c></summary>
+    public static PermissionKey DagsterCreate { get; } = new("dagster:create");
+
+    /// <summary><c>dagster:read</c></summary>
+    public static PermissionKey DagsterRead { get; } = new("dagster:read");
+
+    /// <summary><c>dagster:update</c></summary>
+    public static PermissionKey DagsterUpdate { get; } = new("dagster:update");
+
+    /// <summary><c>dagster:delete</c></summary>
+    public static PermissionKey DagsterDelete { get; } = new("dagster:delete");
+
+    /// <summary><c>airflow:create</c></summary>
+    public static PermissionKey AirflowCreate { get; } = new("airflow:create");
+
+    /// <summary><c>airflow:read</c></summary>
+    public static PermissionKey AirflowRead { get; } = new("airflow:read");
+
+    /// <summary><c>airflow:update</c></summary>
+    public static PermissionKey AirflowUpdate { get; } = new("airflow:update");
+
+    /// <summary><c>airflow:delete</c></summary>
+    public static PermissionKey AirflowDelete { get; } = new("airflow:delete");
+
+    /// <summary><c>container_app:create</c></summary>
+    public static PermissionKey ContainerAppCreate { get; } = new("container_app:create");
+
+    /// <summary><c>container_app:read</c></summary>
+    public static PermissionKey ContainerAppRead { get; } = new("container_app:read");
+
+    /// <summary><c>container_app:update</c></summary>
+    public static PermissionKey ContainerAppUpdate { get; } = new("container_app:update");
+
+    /// <summary><c>container_app:restart</c></summary>
+    public static PermissionKey ContainerAppRestart { get; } = new("container_app:restart");
+
+    /// <summary><c>container_app:delete</c></summary>
+    public static PermissionKey ContainerAppDelete { get; } = new("container_app:delete");
+
+    /// <summary><c>compute_dock:create</c></summary>
+    public static PermissionKey ComputeDockCreate { get; } = new("compute_dock:create");
+
+    /// <summary><c>compute_dock:read</c></summary>
+    public static PermissionKey ComputeDockRead { get; } = new("compute_dock:read");
+
+    /// <summary><c>compute_dock:update</c></summary>
+    public static PermissionKey ComputeDockUpdate { get; } = new("compute_dock:update");
+
+    /// <summary><c>compute_dock:delete</c></summary>
+    public static PermissionKey ComputeDockDelete { get; } = new("compute_dock:delete");
+
+    /// <summary><c>nextflow:create</c></summary>
+    public static PermissionKey NextflowCreate { get; } = new("nextflow:create");
+
+    /// <summary><c>nextflow:read</c></summary>
+    public static PermissionKey NextflowRead { get; } = new("nextflow:read");
+
+    /// <summary><c>nextflow:update</c></summary>
+    public static PermissionKey NextflowUpdate { get; } = new("nextflow:update");
+
+    /// <summary><c>nextflow:delete</c></summary>
+    public static PermissionKey NextflowDelete { get; } = new("nextflow:delete");
+
+    /// <summary><c>nextflow:run</c></summary>
+    public static PermissionKey NextflowRun { get; } = new("nextflow:run");
+
+    /// <summary><c>app_instance:create</c></summary>
+    public static PermissionKey AppInstanceCreate { get; } = new("app_instance:create");
+
+    /// <summary><c>app_instance:read</c></summary>
+    public static PermissionKey AppInstanceRead { get; } = new("app_instance:read");
+
+    /// <summary><c>app_instance:update</c></summary>
+    public static PermissionKey AppInstanceUpdate { get; } = new("app_instance:update");
+
+    /// <summary><c>app_instance:delete</c></summary>
+    public static PermissionKey AppInstanceDelete { get; } = new("app_instance:delete");
+
+    /// <summary><c>domain_verification:create</c></summary>
+    public static PermissionKey DomainVerificationCreate { get; } = new("domain_verification:create");
+
+    /// <summary><c>domain_verification:read</c></summary>
+    public static PermissionKey DomainVerificationRead { get; } = new("domain_verification:read");
+
+    /// <summary><c>domain_verification:update</c></summary>
+    public static PermissionKey DomainVerificationUpdate { get; } = new("domain_verification:update");
+
+    /// <summary><c>domain_verification:delete</c></summary>
+    public static PermissionKey DomainVerificationDelete { get; } = new("domain_verification:delete");
+
+    /// <summary><c>workstation_template:create</c></summary>
+    public static PermissionKey WorkstationTemplateCreate { get; } = new("workstation_template:create");
+
+    /// <summary><c>workstation_template:update</c></summary>
+    public static PermissionKey WorkstationTemplateUpdate { get; } = new("workstation_template:update");
+
+    /// <summary><c>workstation_template:delete</c></summary>
+    public static PermissionKey WorkstationTemplateDelete { get; } = new("workstation_template:delete");
+
+    /// <summary><c>dev_workstation:create</c></summary>
+    public static PermissionKey DevWorkstationCreate { get; } = new("dev_workstation:create");
+
+    /// <summary><c>dev_workstation:read</c></summary>
+    public static PermissionKey DevWorkstationRead { get; } = new("dev_workstation:read");
+
+    /// <summary><c>dev_workstation:update</c></summary>
+    public static PermissionKey DevWorkstationUpdate { get; } = new("dev_workstation:update");
+
+    /// <summary><c>dev_workstation:delete</c></summary>
+    public static PermissionKey DevWorkstationDelete { get; } = new("dev_workstation:delete");
+
+    /// <summary><c>dev_workstation:audit_read</c></summary>
+    public static PermissionKey DevWorkstationAuditRead { get; } = new("dev_workstation:audit_read");
+
+    /// <summary><c>ai_agent:create</c></summary>
+    public static PermissionKey AiAgentCreate { get; } = new("ai_agent:create");
+
+    /// <summary><c>ai_agent:read</c></summary>
+    public static PermissionKey AiAgentRead { get; } = new("ai_agent:read");
+
+    /// <summary><c>ai_agent:update</c></summary>
+    public static PermissionKey AiAgentUpdate { get; } = new("ai_agent:update");
+
+    /// <summary><c>ai_agent:delete</c></summary>
+    public static PermissionKey AiAgentDelete { get; } = new("ai_agent:delete");
+
+    /// <summary><c>api_key:create</c></summary>
+    public static PermissionKey ApiKeyCreate { get; } = new("api_key:create");
+
+    /// <summary><c>api_key:read</c></summary>
+    public static PermissionKey ApiKeyRead { get; } = new("api_key:read");
+
+    /// <summary><c>api_key:delete</c></summary>
+    public static PermissionKey ApiKeyDelete { get; } = new("api_key:delete");
+
+    /// <summary><c>user:invite</c></summary>
+    public static PermissionKey UserInvite { get; } = new("user:invite");
+
+    /// <summary><c>user:read</c></summary>
+    public static PermissionKey UserRead { get; } = new("user:read");
+
+    /// <summary><c>user:update</c></summary>
+    public static PermissionKey UserUpdate { get; } = new("user:update");
+
+    /// <summary><c>user:remove</c></summary>
+    public static PermissionKey UserRemove { get; } = new("user:remove");
+
+    /// <summary><c>service_account:create</c></summary>
+    public static PermissionKey ServiceAccountCreate { get; } = new("service_account:create");
+
+    /// <summary><c>service_account:read</c></summary>
+    public static PermissionKey ServiceAccountRead { get; } = new("service_account:read");
+
+    /// <summary><c>service_account:update</c></summary>
+    public static PermissionKey ServiceAccountUpdate { get; } = new("service_account:update");
+
+    /// <summary><c>service_account:delete</c></summary>
+    public static PermissionKey ServiceAccountDelete { get; } = new("service_account:delete");
+
+    /// <summary><c>service_account:issue_s3_key</c></summary>
+    public static PermissionKey ServiceAccountIssueS3Key { get; } = new("service_account:issue_s3_key");
+
+    /// <summary><c>service_account:manage_credentials</c></summary>
+    public static PermissionKey ServiceAccountManageCredentials { get; } = new("service_account:manage_credentials");
+
+    /// <summary><c>group:create</c></summary>
+    public static PermissionKey GroupCreate { get; } = new("group:create");
+
+    /// <summary><c>group:read</c></summary>
+    public static PermissionKey GroupRead { get; } = new("group:read");
+
+    /// <summary><c>group:update</c></summary>
+    public static PermissionKey GroupUpdate { get; } = new("group:update");
+
+    /// <summary><c>group:delete</c></summary>
+    public static PermissionKey GroupDelete { get; } = new("group:delete");
+
+    /// <summary><c>role:create</c></summary>
+    public static PermissionKey RoleCreate { get; } = new("role:create");
+
+    /// <summary><c>role:read</c></summary>
+    public static PermissionKey RoleRead { get; } = new("role:read");
+
+    /// <summary><c>role:update</c></summary>
+    public static PermissionKey RoleUpdate { get; } = new("role:update");
+
+    /// <summary><c>role:delete</c></summary>
+    public static PermissionKey RoleDelete { get; } = new("role:delete");
+
+    /// <summary><c>grant:read</c></summary>
+    public static PermissionKey GrantRead { get; } = new("grant:read");
+
+    /// <summary><c>grant:create</c></summary>
+    public static PermissionKey GrantCreate { get; } = new("grant:create");
+
+    /// <summary><c>grant:delete</c></summary>
+    public static PermissionKey GrantDelete { get; } = new("grant:delete");
+
+    /// <summary><c>organization_policy:read</c></summary>
+    public static PermissionKey OrganizationPolicyRead { get; } = new("organization_policy:read");
+
+    /// <summary><c>organization_policy:create</c></summary>
+    public static PermissionKey OrganizationPolicyCreate { get; } = new("organization_policy:create");
+
+    /// <summary><c>organization_policy:delete</c></summary>
+    public static PermissionKey OrganizationPolicyDelete { get; } = new("organization_policy:delete");
+
+    /// <summary><c>user_attribute:read</c></summary>
+    public static PermissionKey UserAttributeRead { get; } = new("user_attribute:read");
+
+    /// <summary><c>user_attribute:assign</c></summary>
+    public static PermissionKey UserAttributeAssign { get; } = new("user_attribute:assign");
+
+    /// <summary><c>audit_log:read</c></summary>
+    public static PermissionKey AuditLogRead { get; } = new("audit_log:read");
+
+    /// <summary><c>vauban_rule:create</c></summary>
+    public static PermissionKey VaubanRuleCreate { get; } = new("vauban_rule:create");
+
+    /// <summary><c>vauban_rule:read</c></summary>
+    public static PermissionKey VaubanRuleRead { get; } = new("vauban_rule:read");
+
+    /// <summary><c>vauban_rule:update</c></summary>
+    public static PermissionKey VaubanRuleUpdate { get; } = new("vauban_rule:update");
+
+    /// <summary><c>vauban_rule:delete</c></summary>
+    public static PermissionKey VaubanRuleDelete { get; } = new("vauban_rule:delete");
+
+    /// <summary><c>label:create</c></summary>
+    public static PermissionKey LabelCreate { get; } = new("label:create");
+
+    /// <summary><c>label:read</c></summary>
+    public static PermissionKey LabelRead { get; } = new("label:read");
+
+    /// <summary><c>label:update</c></summary>
+    public static PermissionKey LabelUpdate { get; } = new("label:update");
+
+    /// <summary><c>label:delete</c></summary>
+    public static PermissionKey LabelDelete { get; } = new("label:delete");
+
+    /// <summary><c>monitoring:read</c></summary>
+    public static PermissionKey MonitoringRead { get; } = new("monitoring:read");
+
+    /// <summary><c>alerting:read</c></summary>
+    public static PermissionKey AlertingRead { get; } = new("alerting:read");
+
+    /// <summary><c>alerting:manage</c></summary>
+    public static PermissionKey AlertingManage { get; } = new("alerting:manage");
+
+    /// <summary><c>support:read</c></summary>
+    public static PermissionKey SupportRead { get; } = new("support:read");
+
+    /// <summary><c>support:read_all</c></summary>
+    public static PermissionKey SupportReadAll { get; } = new("support:read_all");
+
+    /// <summary><c>support:write</c></summary>
+    public static PermissionKey SupportWrite { get; } = new("support:write");
+
+    /// <summary><c>docs:read</c></summary>
+    public static PermissionKey DocsRead { get; } = new("docs:read");
+
+    /// <summary><c>docs:manage</c></summary>
+    public static PermissionKey DocsManage { get; } = new("docs:manage");
+
+    /// <summary><c>registry:pull</c></summary>
+    public static PermissionKey RegistryPull { get; } = new("registry:pull");
+
+    /// <summary><c>registry:push</c></summary>
+    public static PermissionKey RegistryPush { get; } = new("registry:push");
+
+    /// <summary><c>registry:delete</c></summary>
+    public static PermissionKey RegistryDelete { get; } = new("registry:delete");
+
+    /// <summary><c>registry:read</c></summary>
+    public static PermissionKey RegistryRead { get; } = new("registry:read");
+
+    /// <summary><c>registry:manage</c></summary>
+    public static PermissionKey RegistryManage { get; } = new("registry:manage");
+
+    /// <summary><c>registry:admin</c></summary>
+    public static PermissionKey RegistryAdmin { get; } = new("registry:admin");
+
+    /// <summary><c>forgejo_runner:read</c></summary>
+    public static PermissionKey ForgejoRunnerRead { get; } = new("forgejo_runner:read");
+
+    /// <summary><c>forgejo_runner:manage</c></summary>
+    public static PermissionKey ForgejoRunnerManage { get; } = new("forgejo_runner:manage");
+
+    /// <summary><c>hf_key_value_cache:read</c></summary>
+    public static PermissionKey HfKeyValueCacheRead { get; } = new("hf_key_value_cache:read");
+
+    /// <summary><c>hf_key_value_cache:manage</c></summary>
+    public static PermissionKey HfKeyValueCacheManage { get; } = new("hf_key_value_cache:manage");
+
+    /// <summary><c>service_link:read</c></summary>
+    public static PermissionKey ServiceLinkRead { get; } = new("service_link:read");
+
+    /// <summary><c>service_link:manage</c></summary>
+    public static PermissionKey ServiceLinkManage { get; } = new("service_link:manage");
+
+    /// <summary><c>dashboard:read</c></summary>
+    public static PermissionKey DashboardRead { get; } = new("dashboard:read");
+
+    /// <summary><c>dashboard:write</c></summary>
+    public static PermissionKey DashboardWrite { get; } = new("dashboard:write");
+
+    /// <summary><c>ontology:create</c></summary>
+    public static PermissionKey OntologyCreate { get; } = new("ontology:create");
+
+    /// <summary><c>ontology:read</c></summary>
+    public static PermissionKey OntologyRead { get; } = new("ontology:read");
+
+    /// <summary><c>ontology:update</c></summary>
+    public static PermissionKey OntologyUpdate { get; } = new("ontology:update");
+
+    /// <summary><c>ontology:delete</c></summary>
+    public static PermissionKey OntologyDelete { get; } = new("ontology:delete");
+
+    /// <summary><c>ontology:execute</c></summary>
+    public static PermissionKey OntologyExecute { get; } = new("ontology:execute");
+
+    /// <summary><c>workload_security:read</c></summary>
+    public static PermissionKey WorkloadSecurityRead { get; } = new("workload_security:read");
+
+    /// <summary><c>workload_security:scan</c></summary>
+    public static PermissionKey WorkloadSecurityScan { get; } = new("workload_security:scan");
+
+    /// <summary>Whether this SDK version knows the value.</summary>
+    public bool IsKnown =>
+        Value
+            is "organization:read"
+                or "organization:update"
+                or "organization:delete"
+                or "harbor:create"
+                or "harbor:read"
+                or "harbor:delete"
+                or "data_dock:create"
+                or "data_dock:read"
+                or "data_dock:update"
+                or "data_dock:delete"
+                or "data_container:create"
+                or "data_container:read"
+                or "data_container:update"
+                or "data_container:delete"
+                or "query:read"
+                or "query:execute"
+                or "query:cancel"
+                or "query:create"
+                or "query:update"
+                or "query:delete"
+                or "pipeline:create"
+                or "pipeline:read"
+                or "pipeline:update"
+                or "pipeline:delete"
+                or "pipeline:run"
+                or "secret:create"
+                or "secret:read"
+                or "secret:access"
+                or "secret:update"
+                or "secret:delete"
+                or "inference_service:create"
+                or "inference_service:read"
+                or "inference_service:update"
+                or "inference_service:delete"
+                or "inference_service:invoke"
+                or "bucket:create"
+                or "bucket:read"
+                or "bucket:update"
+                or "bucket:delete"
+                or "bucket:credentials_read"
+                or "bucket:read_objects"
+                or "bucket:list_objects"
+                or "bucket:write_objects"
+                or "bucket:delete_objects"
+                or "bucket:write_object_tags"
+                or "org_storage:read"
+                or "org_storage:update"
+                or "backup_target:create"
+                or "backup_target:read"
+                or "backup_target:update"
+                or "backup_target:delete"
+                or "kafka_hf_service:create"
+                or "kafka_hf_service:read"
+                or "kafka_hf_service:update"
+                or "kafka_hf_service:delete"
+                or "managed_postgresql:create"
+                or "managed_postgresql:read"
+                or "managed_postgresql:update"
+                or "managed_postgresql:delete"
+                or "managed_postgresql_user:create"
+                or "managed_postgresql_user:read"
+                or "managed_postgresql_user:update"
+                or "managed_postgresql_user:delete"
+                or "managed_postgresql_backup:create"
+                or "managed_postgresql_backup:read"
+                or "managed_postgresql_backup:delete"
+                or "managed_postgresql_import:create"
+                or "managed_postgresql_import:read"
+                or "managed_postgresql_import:delete"
+                or "dagster:create"
+                or "dagster:read"
+                or "dagster:update"
+                or "dagster:delete"
+                or "airflow:create"
+                or "airflow:read"
+                or "airflow:update"
+                or "airflow:delete"
+                or "container_app:create"
+                or "container_app:read"
+                or "container_app:update"
+                or "container_app:restart"
+                or "container_app:delete"
+                or "compute_dock:create"
+                or "compute_dock:read"
+                or "compute_dock:update"
+                or "compute_dock:delete"
+                or "nextflow:create"
+                or "nextflow:read"
+                or "nextflow:update"
+                or "nextflow:delete"
+                or "nextflow:run"
+                or "app_instance:create"
+                or "app_instance:read"
+                or "app_instance:update"
+                or "app_instance:delete"
+                or "domain_verification:create"
+                or "domain_verification:read"
+                or "domain_verification:update"
+                or "domain_verification:delete"
+                or "workstation_template:create"
+                or "workstation_template:update"
+                or "workstation_template:delete"
+                or "dev_workstation:create"
+                or "dev_workstation:read"
+                or "dev_workstation:update"
+                or "dev_workstation:delete"
+                or "dev_workstation:audit_read"
+                or "ai_agent:create"
+                or "ai_agent:read"
+                or "ai_agent:update"
+                or "ai_agent:delete"
+                or "api_key:create"
+                or "api_key:read"
+                or "api_key:delete"
+                or "user:invite"
+                or "user:read"
+                or "user:update"
+                or "user:remove"
+                or "service_account:create"
+                or "service_account:read"
+                or "service_account:update"
+                or "service_account:delete"
+                or "service_account:issue_s3_key"
+                or "service_account:manage_credentials"
+                or "group:create"
+                or "group:read"
+                or "group:update"
+                or "group:delete"
+                or "role:create"
+                or "role:read"
+                or "role:update"
+                or "role:delete"
+                or "grant:read"
+                or "grant:create"
+                or "grant:delete"
+                or "organization_policy:read"
+                or "organization_policy:create"
+                or "organization_policy:delete"
+                or "user_attribute:read"
+                or "user_attribute:assign"
+                or "audit_log:read"
+                or "vauban_rule:create"
+                or "vauban_rule:read"
+                or "vauban_rule:update"
+                or "vauban_rule:delete"
+                or "label:create"
+                or "label:read"
+                or "label:update"
+                or "label:delete"
+                or "monitoring:read"
+                or "alerting:read"
+                or "alerting:manage"
+                or "support:read"
+                or "support:read_all"
+                or "support:write"
+                or "docs:read"
+                or "docs:manage"
+                or "registry:pull"
+                or "registry:push"
+                or "registry:delete"
+                or "registry:read"
+                or "registry:manage"
+                or "registry:admin"
+                or "forgejo_runner:read"
+                or "forgejo_runner:manage"
+                or "hf_key_value_cache:read"
+                or "hf_key_value_cache:manage"
+                or "service_link:read"
+                or "service_link:manage"
+                or "dashboard:read"
+                or "dashboard:write"
+                or "ontology:create"
+                or "ontology:read"
+                or "ontology:update"
+                or "ontology:delete"
+                or "ontology:execute"
+                or "workload_security:read"
+                or "workload_security:scan";
+
+    /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
+    public static class Values
+    {
+        /// <summary><c>organization:read</c></summary>
+        public const string OrganizationRead = "organization:read";
+
+        /// <summary><c>organization:update</c></summary>
+        public const string OrganizationUpdate = "organization:update";
+
+        /// <summary><c>organization:delete</c></summary>
+        public const string OrganizationDelete = "organization:delete";
+
+        /// <summary><c>harbor:create</c></summary>
+        public const string HarborCreate = "harbor:create";
+
+        /// <summary><c>harbor:read</c></summary>
+        public const string HarborRead = "harbor:read";
+
+        /// <summary><c>harbor:delete</c></summary>
+        public const string HarborDelete = "harbor:delete";
+
+        /// <summary><c>data_dock:create</c></summary>
+        public const string DataDockCreate = "data_dock:create";
+
+        /// <summary><c>data_dock:read</c></summary>
+        public const string DataDockRead = "data_dock:read";
+
+        /// <summary><c>data_dock:update</c></summary>
+        public const string DataDockUpdate = "data_dock:update";
+
+        /// <summary><c>data_dock:delete</c></summary>
+        public const string DataDockDelete = "data_dock:delete";
+
+        /// <summary><c>data_container:create</c></summary>
+        public const string DataContainerCreate = "data_container:create";
+
+        /// <summary><c>data_container:read</c></summary>
+        public const string DataContainerRead = "data_container:read";
+
+        /// <summary><c>data_container:update</c></summary>
+        public const string DataContainerUpdate = "data_container:update";
+
+        /// <summary><c>data_container:delete</c></summary>
+        public const string DataContainerDelete = "data_container:delete";
+
+        /// <summary><c>query:read</c></summary>
+        public const string QueryRead = "query:read";
+
+        /// <summary><c>query:execute</c></summary>
+        public const string QueryExecute = "query:execute";
+
+        /// <summary><c>query:cancel</c></summary>
+        public const string QueryCancel = "query:cancel";
+
+        /// <summary><c>query:create</c></summary>
+        public const string QueryCreate = "query:create";
+
+        /// <summary><c>query:update</c></summary>
+        public const string QueryUpdate = "query:update";
+
+        /// <summary><c>query:delete</c></summary>
+        public const string QueryDelete = "query:delete";
+
+        /// <summary><c>pipeline:create</c></summary>
+        public const string PipelineCreate = "pipeline:create";
+
+        /// <summary><c>pipeline:read</c></summary>
+        public const string PipelineRead = "pipeline:read";
+
+        /// <summary><c>pipeline:update</c></summary>
+        public const string PipelineUpdate = "pipeline:update";
+
+        /// <summary><c>pipeline:delete</c></summary>
+        public const string PipelineDelete = "pipeline:delete";
+
+        /// <summary><c>pipeline:run</c></summary>
+        public const string PipelineRun = "pipeline:run";
+
+        /// <summary><c>secret:create</c></summary>
+        public const string SecretCreate = "secret:create";
+
+        /// <summary><c>secret:read</c></summary>
+        public const string SecretRead = "secret:read";
+
+        /// <summary><c>secret:access</c></summary>
+        public const string SecretAccess = "secret:access";
+
+        /// <summary><c>secret:update</c></summary>
+        public const string SecretUpdate = "secret:update";
+
+        /// <summary><c>secret:delete</c></summary>
+        public const string SecretDelete = "secret:delete";
+
+        /// <summary><c>inference_service:create</c></summary>
+        public const string InferenceServiceCreate = "inference_service:create";
+
+        /// <summary><c>inference_service:read</c></summary>
+        public const string InferenceServiceRead = "inference_service:read";
+
+        /// <summary><c>inference_service:update</c></summary>
+        public const string InferenceServiceUpdate = "inference_service:update";
+
+        /// <summary><c>inference_service:delete</c></summary>
+        public const string InferenceServiceDelete = "inference_service:delete";
+
+        /// <summary><c>inference_service:invoke</c></summary>
+        public const string InferenceServiceInvoke = "inference_service:invoke";
+
+        /// <summary><c>bucket:create</c></summary>
+        public const string BucketCreate = "bucket:create";
+
+        /// <summary><c>bucket:read</c></summary>
+        public const string BucketRead = "bucket:read";
+
+        /// <summary><c>bucket:update</c></summary>
+        public const string BucketUpdate = "bucket:update";
+
+        /// <summary><c>bucket:delete</c></summary>
+        public const string BucketDelete = "bucket:delete";
+
+        /// <summary><c>bucket:credentials_read</c></summary>
+        public const string BucketCredentialsRead = "bucket:credentials_read";
+
+        /// <summary><c>bucket:read_objects</c></summary>
+        public const string BucketReadObjects = "bucket:read_objects";
+
+        /// <summary><c>bucket:list_objects</c></summary>
+        public const string BucketListObjects = "bucket:list_objects";
+
+        /// <summary><c>bucket:write_objects</c></summary>
+        public const string BucketWriteObjects = "bucket:write_objects";
+
+        /// <summary><c>bucket:delete_objects</c></summary>
+        public const string BucketDeleteObjects = "bucket:delete_objects";
+
+        /// <summary><c>bucket:write_object_tags</c></summary>
+        public const string BucketWriteObjectTags = "bucket:write_object_tags";
+
+        /// <summary><c>org_storage:read</c></summary>
+        public const string OrgStorageRead = "org_storage:read";
+
+        /// <summary><c>org_storage:update</c></summary>
+        public const string OrgStorageUpdate = "org_storage:update";
+
+        /// <summary><c>backup_target:create</c></summary>
+        public const string BackupTargetCreate = "backup_target:create";
+
+        /// <summary><c>backup_target:read</c></summary>
+        public const string BackupTargetRead = "backup_target:read";
+
+        /// <summary><c>backup_target:update</c></summary>
+        public const string BackupTargetUpdate = "backup_target:update";
+
+        /// <summary><c>backup_target:delete</c></summary>
+        public const string BackupTargetDelete = "backup_target:delete";
+
+        /// <summary><c>kafka_hf_service:create</c></summary>
+        public const string KafkaHfServiceCreate = "kafka_hf_service:create";
+
+        /// <summary><c>kafka_hf_service:read</c></summary>
+        public const string KafkaHfServiceRead = "kafka_hf_service:read";
+
+        /// <summary><c>kafka_hf_service:update</c></summary>
+        public const string KafkaHfServiceUpdate = "kafka_hf_service:update";
+
+        /// <summary><c>kafka_hf_service:delete</c></summary>
+        public const string KafkaHfServiceDelete = "kafka_hf_service:delete";
+
+        /// <summary><c>managed_postgresql:create</c></summary>
+        public const string ManagedPostgresqlCreate = "managed_postgresql:create";
+
+        /// <summary><c>managed_postgresql:read</c></summary>
+        public const string ManagedPostgresqlRead = "managed_postgresql:read";
+
+        /// <summary><c>managed_postgresql:update</c></summary>
+        public const string ManagedPostgresqlUpdate = "managed_postgresql:update";
+
+        /// <summary><c>managed_postgresql:delete</c></summary>
+        public const string ManagedPostgresqlDelete = "managed_postgresql:delete";
+
+        /// <summary><c>managed_postgresql_user:create</c></summary>
+        public const string ManagedPostgresqlUserCreate = "managed_postgresql_user:create";
+
+        /// <summary><c>managed_postgresql_user:read</c></summary>
+        public const string ManagedPostgresqlUserRead = "managed_postgresql_user:read";
+
+        /// <summary><c>managed_postgresql_user:update</c></summary>
+        public const string ManagedPostgresqlUserUpdate = "managed_postgresql_user:update";
+
+        /// <summary><c>managed_postgresql_user:delete</c></summary>
+        public const string ManagedPostgresqlUserDelete = "managed_postgresql_user:delete";
+
+        /// <summary><c>managed_postgresql_backup:create</c></summary>
+        public const string ManagedPostgresqlBackupCreate = "managed_postgresql_backup:create";
+
+        /// <summary><c>managed_postgresql_backup:read</c></summary>
+        public const string ManagedPostgresqlBackupRead = "managed_postgresql_backup:read";
+
+        /// <summary><c>managed_postgresql_backup:delete</c></summary>
+        public const string ManagedPostgresqlBackupDelete = "managed_postgresql_backup:delete";
+
+        /// <summary><c>managed_postgresql_import:create</c></summary>
+        public const string ManagedPostgresqlImportCreate = "managed_postgresql_import:create";
+
+        /// <summary><c>managed_postgresql_import:read</c></summary>
+        public const string ManagedPostgresqlImportRead = "managed_postgresql_import:read";
+
+        /// <summary><c>managed_postgresql_import:delete</c></summary>
+        public const string ManagedPostgresqlImportDelete = "managed_postgresql_import:delete";
+
+        /// <summary><c>dagster:create</c></summary>
+        public const string DagsterCreate = "dagster:create";
+
+        /// <summary><c>dagster:read</c></summary>
+        public const string DagsterRead = "dagster:read";
+
+        /// <summary><c>dagster:update</c></summary>
+        public const string DagsterUpdate = "dagster:update";
+
+        /// <summary><c>dagster:delete</c></summary>
+        public const string DagsterDelete = "dagster:delete";
+
+        /// <summary><c>airflow:create</c></summary>
+        public const string AirflowCreate = "airflow:create";
+
+        /// <summary><c>airflow:read</c></summary>
+        public const string AirflowRead = "airflow:read";
+
+        /// <summary><c>airflow:update</c></summary>
+        public const string AirflowUpdate = "airflow:update";
+
+        /// <summary><c>airflow:delete</c></summary>
+        public const string AirflowDelete = "airflow:delete";
+
+        /// <summary><c>container_app:create</c></summary>
+        public const string ContainerAppCreate = "container_app:create";
+
+        /// <summary><c>container_app:read</c></summary>
+        public const string ContainerAppRead = "container_app:read";
+
+        /// <summary><c>container_app:update</c></summary>
+        public const string ContainerAppUpdate = "container_app:update";
+
+        /// <summary><c>container_app:restart</c></summary>
+        public const string ContainerAppRestart = "container_app:restart";
+
+        /// <summary><c>container_app:delete</c></summary>
+        public const string ContainerAppDelete = "container_app:delete";
+
+        /// <summary><c>compute_dock:create</c></summary>
+        public const string ComputeDockCreate = "compute_dock:create";
+
+        /// <summary><c>compute_dock:read</c></summary>
+        public const string ComputeDockRead = "compute_dock:read";
+
+        /// <summary><c>compute_dock:update</c></summary>
+        public const string ComputeDockUpdate = "compute_dock:update";
+
+        /// <summary><c>compute_dock:delete</c></summary>
+        public const string ComputeDockDelete = "compute_dock:delete";
+
+        /// <summary><c>nextflow:create</c></summary>
+        public const string NextflowCreate = "nextflow:create";
+
+        /// <summary><c>nextflow:read</c></summary>
+        public const string NextflowRead = "nextflow:read";
+
+        /// <summary><c>nextflow:update</c></summary>
+        public const string NextflowUpdate = "nextflow:update";
+
+        /// <summary><c>nextflow:delete</c></summary>
+        public const string NextflowDelete = "nextflow:delete";
+
+        /// <summary><c>nextflow:run</c></summary>
+        public const string NextflowRun = "nextflow:run";
+
+        /// <summary><c>app_instance:create</c></summary>
+        public const string AppInstanceCreate = "app_instance:create";
+
+        /// <summary><c>app_instance:read</c></summary>
+        public const string AppInstanceRead = "app_instance:read";
+
+        /// <summary><c>app_instance:update</c></summary>
+        public const string AppInstanceUpdate = "app_instance:update";
+
+        /// <summary><c>app_instance:delete</c></summary>
+        public const string AppInstanceDelete = "app_instance:delete";
+
+        /// <summary><c>domain_verification:create</c></summary>
+        public const string DomainVerificationCreate = "domain_verification:create";
+
+        /// <summary><c>domain_verification:read</c></summary>
+        public const string DomainVerificationRead = "domain_verification:read";
+
+        /// <summary><c>domain_verification:update</c></summary>
+        public const string DomainVerificationUpdate = "domain_verification:update";
+
+        /// <summary><c>domain_verification:delete</c></summary>
+        public const string DomainVerificationDelete = "domain_verification:delete";
+
+        /// <summary><c>workstation_template:create</c></summary>
+        public const string WorkstationTemplateCreate = "workstation_template:create";
+
+        /// <summary><c>workstation_template:update</c></summary>
+        public const string WorkstationTemplateUpdate = "workstation_template:update";
+
+        /// <summary><c>workstation_template:delete</c></summary>
+        public const string WorkstationTemplateDelete = "workstation_template:delete";
+
+        /// <summary><c>dev_workstation:create</c></summary>
+        public const string DevWorkstationCreate = "dev_workstation:create";
+
+        /// <summary><c>dev_workstation:read</c></summary>
+        public const string DevWorkstationRead = "dev_workstation:read";
+
+        /// <summary><c>dev_workstation:update</c></summary>
+        public const string DevWorkstationUpdate = "dev_workstation:update";
+
+        /// <summary><c>dev_workstation:delete</c></summary>
+        public const string DevWorkstationDelete = "dev_workstation:delete";
+
+        /// <summary><c>dev_workstation:audit_read</c></summary>
+        public const string DevWorkstationAuditRead = "dev_workstation:audit_read";
+
+        /// <summary><c>ai_agent:create</c></summary>
+        public const string AiAgentCreate = "ai_agent:create";
+
+        /// <summary><c>ai_agent:read</c></summary>
+        public const string AiAgentRead = "ai_agent:read";
+
+        /// <summary><c>ai_agent:update</c></summary>
+        public const string AiAgentUpdate = "ai_agent:update";
+
+        /// <summary><c>ai_agent:delete</c></summary>
+        public const string AiAgentDelete = "ai_agent:delete";
+
+        /// <summary><c>api_key:create</c></summary>
+        public const string ApiKeyCreate = "api_key:create";
+
+        /// <summary><c>api_key:read</c></summary>
+        public const string ApiKeyRead = "api_key:read";
+
+        /// <summary><c>api_key:delete</c></summary>
+        public const string ApiKeyDelete = "api_key:delete";
+
+        /// <summary><c>user:invite</c></summary>
+        public const string UserInvite = "user:invite";
+
+        /// <summary><c>user:read</c></summary>
+        public const string UserRead = "user:read";
+
+        /// <summary><c>user:update</c></summary>
+        public const string UserUpdate = "user:update";
+
+        /// <summary><c>user:remove</c></summary>
+        public const string UserRemove = "user:remove";
+
+        /// <summary><c>service_account:create</c></summary>
+        public const string ServiceAccountCreate = "service_account:create";
+
+        /// <summary><c>service_account:read</c></summary>
+        public const string ServiceAccountRead = "service_account:read";
+
+        /// <summary><c>service_account:update</c></summary>
+        public const string ServiceAccountUpdate = "service_account:update";
+
+        /// <summary><c>service_account:delete</c></summary>
+        public const string ServiceAccountDelete = "service_account:delete";
+
+        /// <summary><c>service_account:issue_s3_key</c></summary>
+        public const string ServiceAccountIssueS3Key = "service_account:issue_s3_key";
+
+        /// <summary><c>service_account:manage_credentials</c></summary>
+        public const string ServiceAccountManageCredentials = "service_account:manage_credentials";
+
+        /// <summary><c>group:create</c></summary>
+        public const string GroupCreate = "group:create";
+
+        /// <summary><c>group:read</c></summary>
+        public const string GroupRead = "group:read";
+
+        /// <summary><c>group:update</c></summary>
+        public const string GroupUpdate = "group:update";
+
+        /// <summary><c>group:delete</c></summary>
+        public const string GroupDelete = "group:delete";
+
+        /// <summary><c>role:create</c></summary>
+        public const string RoleCreate = "role:create";
+
+        /// <summary><c>role:read</c></summary>
+        public const string RoleRead = "role:read";
+
+        /// <summary><c>role:update</c></summary>
+        public const string RoleUpdate = "role:update";
+
+        /// <summary><c>role:delete</c></summary>
+        public const string RoleDelete = "role:delete";
+
+        /// <summary><c>grant:read</c></summary>
+        public const string GrantRead = "grant:read";
+
+        /// <summary><c>grant:create</c></summary>
+        public const string GrantCreate = "grant:create";
+
+        /// <summary><c>grant:delete</c></summary>
+        public const string GrantDelete = "grant:delete";
+
+        /// <summary><c>organization_policy:read</c></summary>
+        public const string OrganizationPolicyRead = "organization_policy:read";
+
+        /// <summary><c>organization_policy:create</c></summary>
+        public const string OrganizationPolicyCreate = "organization_policy:create";
+
+        /// <summary><c>organization_policy:delete</c></summary>
+        public const string OrganizationPolicyDelete = "organization_policy:delete";
+
+        /// <summary><c>user_attribute:read</c></summary>
+        public const string UserAttributeRead = "user_attribute:read";
+
+        /// <summary><c>user_attribute:assign</c></summary>
+        public const string UserAttributeAssign = "user_attribute:assign";
+
+        /// <summary><c>audit_log:read</c></summary>
+        public const string AuditLogRead = "audit_log:read";
+
+        /// <summary><c>vauban_rule:create</c></summary>
+        public const string VaubanRuleCreate = "vauban_rule:create";
+
+        /// <summary><c>vauban_rule:read</c></summary>
+        public const string VaubanRuleRead = "vauban_rule:read";
+
+        /// <summary><c>vauban_rule:update</c></summary>
+        public const string VaubanRuleUpdate = "vauban_rule:update";
+
+        /// <summary><c>vauban_rule:delete</c></summary>
+        public const string VaubanRuleDelete = "vauban_rule:delete";
+
+        /// <summary><c>label:create</c></summary>
+        public const string LabelCreate = "label:create";
+
+        /// <summary><c>label:read</c></summary>
+        public const string LabelRead = "label:read";
+
+        /// <summary><c>label:update</c></summary>
+        public const string LabelUpdate = "label:update";
+
+        /// <summary><c>label:delete</c></summary>
+        public const string LabelDelete = "label:delete";
+
+        /// <summary><c>monitoring:read</c></summary>
+        public const string MonitoringRead = "monitoring:read";
+
+        /// <summary><c>alerting:read</c></summary>
+        public const string AlertingRead = "alerting:read";
+
+        /// <summary><c>alerting:manage</c></summary>
+        public const string AlertingManage = "alerting:manage";
+
+        /// <summary><c>support:read</c></summary>
+        public const string SupportRead = "support:read";
+
+        /// <summary><c>support:read_all</c></summary>
+        public const string SupportReadAll = "support:read_all";
+
+        /// <summary><c>support:write</c></summary>
+        public const string SupportWrite = "support:write";
+
+        /// <summary><c>docs:read</c></summary>
+        public const string DocsRead = "docs:read";
+
+        /// <summary><c>docs:manage</c></summary>
+        public const string DocsManage = "docs:manage";
+
+        /// <summary><c>registry:pull</c></summary>
+        public const string RegistryPull = "registry:pull";
+
+        /// <summary><c>registry:push</c></summary>
+        public const string RegistryPush = "registry:push";
+
+        /// <summary><c>registry:delete</c></summary>
+        public const string RegistryDelete = "registry:delete";
+
+        /// <summary><c>registry:read</c></summary>
+        public const string RegistryRead = "registry:read";
+
+        /// <summary><c>registry:manage</c></summary>
+        public const string RegistryManage = "registry:manage";
+
+        /// <summary><c>registry:admin</c></summary>
+        public const string RegistryAdmin = "registry:admin";
+
+        /// <summary><c>forgejo_runner:read</c></summary>
+        public const string ForgejoRunnerRead = "forgejo_runner:read";
+
+        /// <summary><c>forgejo_runner:manage</c></summary>
+        public const string ForgejoRunnerManage = "forgejo_runner:manage";
+
+        /// <summary><c>hf_key_value_cache:read</c></summary>
+        public const string HfKeyValueCacheRead = "hf_key_value_cache:read";
+
+        /// <summary><c>hf_key_value_cache:manage</c></summary>
+        public const string HfKeyValueCacheManage = "hf_key_value_cache:manage";
+
+        /// <summary><c>service_link:read</c></summary>
+        public const string ServiceLinkRead = "service_link:read";
+
+        /// <summary><c>service_link:manage</c></summary>
+        public const string ServiceLinkManage = "service_link:manage";
+
+        /// <summary><c>dashboard:read</c></summary>
+        public const string DashboardRead = "dashboard:read";
+
+        /// <summary><c>dashboard:write</c></summary>
+        public const string DashboardWrite = "dashboard:write";
+
+        /// <summary><c>ontology:create</c></summary>
+        public const string OntologyCreate = "ontology:create";
+
+        /// <summary><c>ontology:read</c></summary>
+        public const string OntologyRead = "ontology:read";
+
+        /// <summary><c>ontology:update</c></summary>
+        public const string OntologyUpdate = "ontology:update";
+
+        /// <summary><c>ontology:delete</c></summary>
+        public const string OntologyDelete = "ontology:delete";
+
+        /// <summary><c>ontology:execute</c></summary>
+        public const string OntologyExecute = "ontology:execute";
+
+        /// <summary><c>workload_security:read</c></summary>
+        public const string WorkloadSecurityRead = "workload_security:read";
+
+        /// <summary><c>workload_security:scan</c></summary>
+        public const string WorkloadSecurityScan = "workload_security:scan";
+    }
+
+    static PermissionKey IStringEnum<PermissionKey>.FromValue(string value) => new(value);
+
+    /// <summary>The value <paramref name="value"/>, known or not.</summary>
+    /// <param name="value">The JSON value.</param>
+    public static implicit operator PermissionKey(string value) => new(value);
+
+    /// <inheritdoc/>
+    public override string ToString() => Value ?? string.Empty;
+}

@@ -1,0 +1,59 @@
+// this file is @generated
+use std::fmt;
+
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[non_exhaustive]
+pub enum ConfigurationModel {
+    Standalone,
+    HighAvailability,
+    /// A value this version of the SDK does not know yet.
+    Unknown(String),
+}
+
+impl ConfigurationModel {
+    /// The value as sent on the wire.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Standalone => "standalone",
+            Self::HighAvailability => "high-availability",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl From<&str> for ConfigurationModel {
+    fn from(value: &str) -> Self {
+        match value {
+            "standalone" => Self::Standalone,
+            "high-availability" => Self::HighAvailability,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+impl fmt::Display for ConfigurationModel {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl Serialize for ConfigurationModel {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for ConfigurationModel {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        String::deserialize(deserializer).map(|value| Self::from(value.as_str()))
+    }
+}
+
+impl crate::request::QueryParamValue for ConfigurationModel {
+    fn encode(&self) -> String {
+        self.to_string()
+    }
+}

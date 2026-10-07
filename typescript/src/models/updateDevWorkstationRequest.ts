@@ -1,0 +1,54 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+/**
+ * Partial update of a workstation's inference settings. Every field is
+ * optional; only present fields are applied to the CR `spec.inference`.
+ */
+export interface UpdateDevWorkstationRequest {
+  /**
+   * Provider-qualified opencode model id to default to. When present (even
+   * empty), replaces the workstation's default model; an empty string clears
+   * it so the entrypoint's curated default applies again.
+   */
+  inferenceModel?: string | null | undefined;
+  /**
+   * Inference provider: `sapience` (in-cluster LLMaaS), `openrouter`
+   * (external), or `claude` (Claude Code as the workstation agent). When
+   * present, replaces the workstation's provider.
+   */
+  inferenceProvider?: string | null | undefined;
+  /**
+   * Id of a Passe Partout secret of type `plaintext` holding the OpenRouter
+   * API key. When present, replaces the workstation's key secret reference.
+   */
+  openrouterKeySecretId?: string | null | undefined;
+}
+
+/** Converts `UpdateDevWorkstationRequest` values from (`parse`) and to (`serialize`) their JSON form. */
+export const UpdateDevWorkstationRequestSerializer = {
+  parse(json: any): UpdateDevWorkstationRequest {
+    return {
+      ...extraProperties(json, [
+        "inference_model",
+        "inference_provider",
+        "openrouter_key_secret_id",
+      ]),
+      inferenceModel: json["inference_model"],
+      inferenceProvider: json["inference_provider"],
+      openrouterKeySecretId: json["openrouter_key_secret_id"],
+    };
+  },
+
+  serialize(value: UpdateDevWorkstationRequest): any {
+    return {
+      ...extraProperties(value, [
+        "inferenceModel",
+        "inferenceProvider",
+        "openrouterKeySecretId",
+      ]),
+      inference_model: value.inferenceModel,
+      inference_provider: value.inferenceProvider,
+      openrouter_key_secret_id: value.openrouterKeySecretId,
+    };
+  },
+};

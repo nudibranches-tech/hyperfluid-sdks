@@ -1,0 +1,73 @@
+// this file is @generated
+use std::fmt;
+
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+/// What a ceiling is measured over.
+///
+/// Three of the four are rolling. A calendar window lets a caller spend its
+/// whole day in the last minute of one and again in the first minute of the
+/// next, which is exactly the burst a ceiling exists to prevent. `Monthly` is
+/// the calendar month anyway, because that is what an invoice is and a monthly
+/// ceiling that straddles two invoices explains nothing to the person reading
+/// them.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[non_exhaustive]
+pub enum SpendWindow {
+    Rolling4h,
+    Daily,
+    Weekly,
+    Monthly,
+    /// A value this version of the SDK does not know yet.
+    Unknown(String),
+}
+
+impl SpendWindow {
+    /// The value as sent on the wire.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Rolling4h => "rolling4h",
+            Self::Daily => "daily",
+            Self::Weekly => "weekly",
+            Self::Monthly => "monthly",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl From<&str> for SpendWindow {
+    fn from(value: &str) -> Self {
+        match value {
+            "rolling4h" => Self::Rolling4h,
+            "daily" => Self::Daily,
+            "weekly" => Self::Weekly,
+            "monthly" => Self::Monthly,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+impl fmt::Display for SpendWindow {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl Serialize for SpendWindow {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for SpendWindow {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        String::deserialize(deserializer).map(|value| Self::from(value.as_str()))
+    }
+}
+
+impl crate::request::QueryParamValue for SpendWindow {
+    fn encode(&self) -> String {
+        self.to_string()
+    }
+}

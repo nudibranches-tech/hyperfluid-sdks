@@ -1,0 +1,80 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+import {
+  type GDriveExtractionConfig,
+  GDriveExtractionConfigSerializer,
+} from "./gDriveExtractionConfig.js";
+import { type PipelineMetadata, PipelineMetadataSerializer } from "./pipelineMetadata.js";
+import {
+  type SharePointSourceConfig,
+  SharePointSourceConfigSerializer,
+} from "./sharePointSourceConfig.js";
+/**
+ * Create a SharePoint connector: copy files from a SharePoint document library
+ * into an S3 bucket, optionally extracting their text into an Iceberg table.
+ *
+ * The extraction block is [`GDriveExtractionConfig`], reused rather than
+ * copied. Nothing in it is specific to Google Drive — it is "the extraction
+ * step a file connector appends", with the same two variants and the same OCR
+ * configuration — and the name lags for the reason [`api_key::ApiKey`]'s does:
+ * renaming it would churn the OpenAPI schema, the generated console client and
+ * the CLI's progenitor types for no behavioural gain.
+ */
+export interface CreateSharePointPipelineRequest {
+  /** HFBucket CRD name (must be Ready) */
+  bucketName: string;
+  /** Optional prefix path within the destination bucket */
+  destinationPrefix?: string | null | undefined;
+  extraction?: GDriveExtractionConfig | null | undefined;
+  /** Harbor UUID that owns the destination bucket */
+  harborId: string;
+  pipeline: PipelineMetadata;
+  source: SharePointSourceConfig;
+}
+
+/** Converts `CreateSharePointPipelineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
+export const CreateSharePointPipelineRequestSerializer = {
+  parse(json: any): CreateSharePointPipelineRequest {
+    return {
+      ...extraProperties(json, [
+        "bucket_name",
+        "destination_prefix",
+        "extraction",
+        "harbor_id",
+        "pipeline",
+        "source",
+      ]),
+      bucketName: json["bucket_name"],
+      destinationPrefix: json["destination_prefix"],
+      extraction:
+        json["extraction"] != null
+          ? GDriveExtractionConfigSerializer.parse(json["extraction"])
+          : json["extraction"],
+      harborId: json["harbor_id"],
+      pipeline: PipelineMetadataSerializer.parse(json["pipeline"]),
+      source: SharePointSourceConfigSerializer.parse(json["source"]),
+    };
+  },
+
+  serialize(value: CreateSharePointPipelineRequest): any {
+    return {
+      ...extraProperties(value, [
+        "bucketName",
+        "destinationPrefix",
+        "extraction",
+        "harborId",
+        "pipeline",
+        "source",
+      ]),
+      bucket_name: value.bucketName,
+      destination_prefix: value.destinationPrefix,
+      extraction:
+        value.extraction != null
+          ? GDriveExtractionConfigSerializer.serialize(value.extraction)
+          : value.extraction,
+      harbor_id: value.harborId,
+      pipeline: PipelineMetadataSerializer.serialize(value.pipeline),
+      source: SharePointSourceConfigSerializer.serialize(value.source),
+    };
+  },
+};

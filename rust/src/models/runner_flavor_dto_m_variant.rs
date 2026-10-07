@@ -1,0 +1,32 @@
+// this file is @generated
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+pub struct RunnerFlavorDtoMVariant {
+    pub kind: String,
+
+    /// Properties this version of the SDK does not know, sent back as received.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+impl RunnerFlavorDtoMVariant {
+    /// Creates a value with every field unset.
+    #[must_use]
+    pub fn new() -> Self {
+        Self {
+            kind: "m".into(),
+            extra: serde_json::Map::new(),
+        }
+    }
+}
+
+/// Sets `kind` to `m`.
+impl Default for RunnerFlavorDtoMVariant {
+    fn default() -> Self {
+        Self {
+            kind: "m".into(),
+            extra: serde_json::Map::new(),
+        }
+    }
+}

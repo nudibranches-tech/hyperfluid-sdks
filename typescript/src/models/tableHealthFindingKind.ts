@@ -1,0 +1,21 @@
+// this file is @generated
+/** The kinds of trouble a layout measurement can reveal. */
+export const TableHealthFindingKind = {
+  SmallFiles: "small_files",
+  DeleteDebt: "delete_debt",
+  HistoryBloat: "history_bloat",
+} as const;
+export type TableHealthFindingKind =
+  | (typeof TableHealthFindingKind)[keyof typeof TableHealthFindingKind]
+  | (string & {});
+
+/** Converts `TableHealthFindingKind` values from (`parse`) and to (`serialize`) their JSON form. */
+export const TableHealthFindingKindSerializer = {
+  parse(json: any): TableHealthFindingKind {
+    return json;
+  },
+
+  serialize(value: TableHealthFindingKind): any {
+    return value;
+  },
+};

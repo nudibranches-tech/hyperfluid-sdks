@@ -1,0 +1,22 @@
+// this file is @generated
+/** Verdict on the LATEST template-setup run of the workstation's pod. */
+export const SetupOutcome = {
+  Succeeded: "succeeded",
+  Failed: "failed",
+  Running: "running",
+  Unknown: "unknown",
+} as const;
+export type SetupOutcome =
+  | (typeof SetupOutcome)[keyof typeof SetupOutcome]
+  | (string & {});
+
+/** Converts `SetupOutcome` values from (`parse`) and to (`serialize`) their JSON form. */
+export const SetupOutcomeSerializer = {
+  parse(json: any): SetupOutcome {
+    return json;
+  },
+
+  serialize(value: SetupOutcome): any {
+    return value;
+  },
+};

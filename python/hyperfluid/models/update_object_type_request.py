@@ -1,0 +1,38 @@
+# this file is @generated
+from __future__ import annotations
+
+import dataclasses
+from uuid import UUID
+
+from ..serialization import UNSET, BaseModel, Unset
+
+
+@dataclasses.dataclass(kw_only=True)
+class UpdateObjectTypeRequest(BaseModel):
+    """`api_name` is deliberately absent — see [`ObjectType::api_name`].
+
+    PATCH semantics are COALESCE-based: a field that is absent (or `null`) in
+    the request body is left unchanged, and a nullable column can therefore
+    NOT be cleared back to `NULL` via PATCH — grounding
+    (`data_dock_id`/`backing_*`/`primary_key_column`) is effectively one-way
+    for now (ungrounding would be delete+recreate)."""
+
+    backing_catalog: str | None | Unset = UNSET
+
+    backing_schema: str | None | Unset = UNSET
+
+    backing_table: str | None | Unset = UNSET
+
+    color: str | None | Unset = UNSET
+
+    data_dock_id: UUID | None | Unset = UNSET
+
+    description: str | None | Unset = UNSET
+
+    display_name: str | None | Unset = UNSET
+
+    icon: str | None | Unset = UNSET
+
+    plural_display_name: str | None | Unset = UNSET
+
+    primary_key_column: str | None | Unset = UNSET

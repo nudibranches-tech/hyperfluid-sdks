@@ -1,0 +1,34 @@
+// this file is @generated
+/**
+ * The kind of a service participating in a link. Constrained to the kinds the
+ * ServiceLink controller knows how to resolve into a pod selector + port.
+ *
+ * Object storage (shared Ceph/RGW) and the Hyperfluid platform control plane
+ * are deliberately NOT link kinds: both are effectively always-reachable
+ * (object storage is internet-exposed; the platform is a hard runtime
+ * dependency), so their egress lives unconditionally in every workload's
+ * baseline policy rather than being declared per-link (ADR-0021 §6–§7).
+ */
+export const ServiceLinkKind = {
+  Airflow: "Airflow",
+  ContainerApp: "ContainerApp",
+  HfKeyValueCache: "HfKeyValueCache",
+  ManagedPostgreSql: "ManagedPostgreSQL",
+  Trino: "Trino",
+  Kafka: "Kafka",
+  Pipeline: "Pipeline",
+} as const;
+export type ServiceLinkKind =
+  | (typeof ServiceLinkKind)[keyof typeof ServiceLinkKind]
+  | (string & {});
+
+/** Converts `ServiceLinkKind` values from (`parse`) and to (`serialize`) their JSON form. */
+export const ServiceLinkKindSerializer = {
+  parse(json: any): ServiceLinkKind {
+    return json;
+  },
+
+  serialize(value: ServiceLinkKind): any {
+    return value;
+  },
+};

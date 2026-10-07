@@ -1,0 +1,31 @@
+# this file is @generated
+from __future__ import annotations
+
+import dataclasses
+
+from ..serialization import UNSET, BaseModel, Unset
+
+
+@dataclasses.dataclass(kw_only=True)
+class CreateServiceAccountCrdRequestBody(BaseModel):
+    """The Keycloak client settings that can be chosen up front.
+
+    All of them are optional and fall back to the confidential-machine-account
+    defaults this endpoint has always applied, so a caller that only sends
+    `client_id` gets exactly the account it used to get.
+
+    `public_client` is worth setting here rather than editing afterwards:
+    switching a confidential client to public later destroys its stored secret
+    and there is no way to recover the old one."""
+
+    client_id: str
+
+    description: str | None | Unset = UNSET
+
+    enabled: bool | None | Unset = UNSET
+
+    public_client: bool | None | Unset = UNSET
+
+    redirect_uris: list[str] | None | Unset = UNSET
+
+    web_origins: list[str] | None | Unset = UNSET

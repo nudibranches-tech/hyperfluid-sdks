@@ -1,0 +1,1298 @@
+// This file is @generated
+package cloud.hyperfluid.models;
+
+import cloud.hyperfluid.internal.JsonField;
+import cloud.hyperfluid.internal.Utils;
+
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.JsonNode;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+
+/** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonAutoDetect(
+        getterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public final class ContainerAppCrdSpecResponse {
+    @JsonProperty("bonus_cpu_millis")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> bonusCpuMillis = JsonField.missing();
+
+    @JsonProperty("bucket_refs")
+    private List<BucketRefSpecResponse> bucketRefs;
+
+    @JsonProperty("cpu_limit")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> cpuLimit = JsonField.missing();
+
+    @JsonProperty("cpu_request")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> cpuRequest = JsonField.missing();
+
+    @JsonProperty("custom_domains")
+    private List<CustomDomainResponse> customDomains;
+
+    @JsonProperty("enabled")
+    private Boolean enabled;
+
+    @JsonProperty("entitlement_cpu_millis")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> entitlementCpuMillis = JsonField.missing();
+
+    @JsonProperty("env")
+    private List<EnvVarSpecResponse> env;
+
+    @JsonProperty("expose_to_internet")
+    private Boolean exposeToInternet;
+
+    @JsonProperty("file_mounts")
+    private List<FileMountResponse> fileMounts;
+
+    @JsonProperty("health_check_path")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> healthCheckPath = JsonField.missing();
+
+    @JsonProperty("health_check_port")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Integer> healthCheckPort = JsonField.missing();
+
+    @JsonProperty("image_pull_secrets")
+    private List<String> imagePullSecrets;
+
+    @JsonProperty("image_repository")
+    private String imageRepository;
+
+    @JsonProperty("image_tag")
+    private String imageTag;
+
+    @JsonProperty("memory_limit")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> memoryLimit = JsonField.missing();
+
+    @JsonProperty("memory_limit_bytes")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> memoryLimitBytes = JsonField.missing();
+
+    @JsonProperty("memory_request")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> memoryRequest = JsonField.missing();
+
+    @JsonProperty("memory_request_bytes")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> memoryRequestBytes = JsonField.missing();
+
+    @JsonProperty("metrics")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ContainerAppMetrics> metrics = JsonField.missing();
+
+    @JsonProperty("persistence")
+    private List<PersistenceResponse> persistence;
+
+    @JsonProperty("port")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Integer> port = JsonField.missing();
+
+    @JsonProperty("ports")
+    private List<ContainerAppPortResponse> ports;
+
+    @JsonProperty("replicas")
+    private Integer replicas;
+
+    @JsonProperty("resource_mode")
+    private ResourceMode resourceMode;
+
+    @JsonProperty("resource_tier")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ResourceTier> resourceTier = JsonField.missing();
+
+    @JsonProperty("resource_version")
+    private String resourceVersion;
+
+    @JsonProperty("rightsizing")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<RightsizingSuggestionResponse> rightsizing = JsonField.missing();
+
+    @JsonProperty("secret_refs")
+    private List<SecretRefSpecResponse> secretRefs;
+
+    @JsonProperty("tag_is_floating")
+    private Boolean tagIsFloating;
+
+    private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+    private ContainerAppCrdSpecResponse() {}
+
+    private ContainerAppCrdSpecResponse(Builder builder) {
+        this.bonusCpuMillis = builder.bonusCpuMillis;
+        this.bucketRefs = Utils.copyList(builder.bucketRefs);
+        this.cpuLimit = builder.cpuLimit;
+        this.cpuRequest = builder.cpuRequest;
+        this.customDomains = Utils.copyList(builder.customDomains);
+        this.enabled = builder.enabled;
+        this.entitlementCpuMillis = builder.entitlementCpuMillis;
+        this.env = Utils.copyList(builder.env);
+        this.exposeToInternet = builder.exposeToInternet;
+        this.fileMounts = Utils.copyList(builder.fileMounts);
+        this.healthCheckPath = builder.healthCheckPath;
+        this.healthCheckPort = builder.healthCheckPort;
+        this.imagePullSecrets = Utils.copyList(builder.imagePullSecrets);
+        this.imageRepository = builder.imageRepository;
+        this.imageTag = builder.imageTag;
+        this.memoryLimit = builder.memoryLimit;
+        this.memoryLimitBytes = builder.memoryLimitBytes;
+        this.memoryRequest = builder.memoryRequest;
+        this.memoryRequestBytes = builder.memoryRequestBytes;
+        this.metrics = builder.metrics;
+        this.persistence = Utils.copyList(builder.persistence);
+        this.port = builder.port;
+        this.ports = Utils.copyList(builder.ports);
+        this.replicas = builder.replicas;
+        this.resourceMode = builder.resourceMode;
+        this.resourceTier = builder.resourceTier;
+        this.resourceVersion = builder.resourceVersion;
+        this.rightsizing = builder.rightsizing;
+        this.secretRefs = Utils.copyList(builder.secretRefs);
+        this.tagIsFloating = builder.tagIsFloating;
+        this.additionalProperties.putAll(builder.additionalProperties);
+    }
+
+    /**
+     * A builder of {@code ContainerAppCrdSpecResponse}.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * A builder starting from this value.
+     *
+     * @return a new builder
+     */
+    public Builder toBuilder() {
+        Builder builder = new Builder();
+        builder.bonusCpuMillis = bonusCpuMillis;
+        builder.bucketRefs = Utils.mutableList(bucketRefs);
+        builder.cpuLimit = cpuLimit;
+        builder.cpuRequest = cpuRequest;
+        builder.customDomains = Utils.mutableList(customDomains);
+        builder.enabled = enabled;
+        builder.entitlementCpuMillis = entitlementCpuMillis;
+        builder.env = Utils.mutableList(env);
+        builder.exposeToInternet = exposeToInternet;
+        builder.fileMounts = Utils.mutableList(fileMounts);
+        builder.healthCheckPath = healthCheckPath;
+        builder.healthCheckPort = healthCheckPort;
+        builder.imagePullSecrets = Utils.mutableList(imagePullSecrets);
+        builder.imageRepository = imageRepository;
+        builder.imageTag = imageTag;
+        builder.memoryLimit = memoryLimit;
+        builder.memoryLimitBytes = memoryLimitBytes;
+        builder.memoryRequest = memoryRequest;
+        builder.memoryRequestBytes = memoryRequestBytes;
+        builder.metrics = metrics;
+        builder.persistence = Utils.mutableList(persistence);
+        builder.port = port;
+        builder.ports = Utils.mutableList(ports);
+        builder.replicas = replicas;
+        builder.resourceMode = resourceMode;
+        builder.resourceTier = resourceTier;
+        builder.resourceVersion = resourceVersion;
+        builder.rightsizing = rightsizing;
+        builder.secretRefs = Utils.mutableList(secretRefs);
+        builder.tagIsFloating = tagIsFloating;
+        builder.additionalProperties.putAll(additionalProperties);
+        return builder;
+    }
+
+    /**
+     * The free burst above the sold envelope, in millicores (<code>
+     * cpu_limit millis - entitlement_cpu_millis</code>), read directly off the live <code>cpu_limit
+     * </code>/entitlement — not re-derived from <code>CaasTierConfig</code> ratios, which would be
+     * undefined for a <code>resource_tier: null</code> app. <code>None</code> when the spec renders
+     * no explicit CPU limit (nothing to compute a ceiling from) or failed to parse.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> bonusCpuMillis() {
+        return bonusCpuMillis.asOptional();
+    }
+
+    /**
+     * The {@code bucket_refs} property.
+     *
+     * @return the value, never null
+     */
+    public List<BucketRefSpecResponse> bucketRefs() {
+        return Utils.required(bucketRefs, "bucket_refs");
+    }
+
+    /**
+     * The {@code cpu_limit} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> cpuLimit() {
+        return cpuLimit.asOptional();
+    }
+
+    /**
+     * The {@code cpu_request} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> cpuRequest() {
+        return cpuRequest.asOptional();
+    }
+
+    /**
+     * The {@code custom_domains} property.
+     *
+     * @return the value, never null
+     */
+    public List<CustomDomainResponse> customDomains() {
+        return Utils.required(customDomains, "custom_domains");
+    }
+
+    /**
+     * The {@code enabled} property.
+     *
+     * @return the value, never null
+     */
+    public Boolean enabled() {
+        return Utils.required(enabled, "enabled");
+    }
+
+    /**
+     * What this app's live CRD spec sells, in millicores — <code>resources.entitlement.cpu</code>
+     * via <code>footprint_from_spec</code> (ADR-0012 <code>× replicas</code>), with the same
+     * pre-#3628 fallback to <code>resources.requests.cpu</code> <code>footprint_from_spec</code>
+     * applies. Populated even when <code>resource_tier</code> is <code>None</code> (a legacy CRD or
+     * a custom entitlement that doesn't match any tier on the table exactly) — self-sufficient for
+     * the detail screen so it never has to invent a sold number from the catalog (#3631). <code>
+     * None</code> only when the live spec itself failed to parse.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> entitlementCpuMillis() {
+        return entitlementCpuMillis.asOptional();
+    }
+
+    /**
+     * The {@code env} property.
+     *
+     * @return the value, never null
+     */
+    public List<EnvVarSpecResponse> env() {
+        return Utils.required(env, "env");
+    }
+
+    /**
+     * Whether internet-facing routes are enabled for this app. Reflects the live CRD value so the
+     * edit dialog can prefill the current state.
+     *
+     * @return the value, never null
+     */
+    public Boolean exposeToInternet() {
+        return Utils.required(exposeToInternet, "expose_to_internet");
+    }
+
+    /**
+     * The {@code file_mounts} property.
+     *
+     * @return the value, never null
+     */
+    public List<FileMountResponse> fileMounts() {
+        return Utils.required(fileMounts, "file_mounts");
+    }
+
+    /**
+     * The {@code health_check_path} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> healthCheckPath() {
+        return healthCheckPath.asOptional();
+    }
+
+    /**
+     * The {@code health_check_port} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Integer> healthCheckPort() {
+        return healthCheckPort.asOptional();
+    }
+
+    /**
+     * The {@code image_pull_secrets} property.
+     *
+     * @return the value, never null
+     */
+    public List<String> imagePullSecrets() {
+        return Utils.required(imagePullSecrets, "image_pull_secrets");
+    }
+
+    /**
+     * The {@code image_repository} property.
+     *
+     * @return the value, never null
+     */
+    public String imageRepository() {
+        return Utils.required(imageRepository, "image_repository");
+    }
+
+    /**
+     * The {@code image_tag} property.
+     *
+     * @return the value, never null
+     */
+    public String imageTag() {
+        return Utils.required(imageTag, "image_tag");
+    }
+
+    /**
+     * The {@code memory_limit} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> memoryLimit() {
+        return memoryLimit.asOptional();
+    }
+
+    /**
+     * <code>memory_limit</code> as exact bytes — the ceiling a replica is killed at. Equal to
+     * <code>memory_request_bytes</code> for every tier (RAM gets no burst headroom: it is
+     * incompressible, so headroom above the reservation would only make the pod evictable under
+     * pressure); reported separately so a spec where the two do differ is shown as it is. <code>
+     * None</code> when the spec declares no memory limit or the quantity failed to parse.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> memoryLimitBytes() {
+        return memoryLimitBytes.asOptional();
+    }
+
+    /**
+     * The {@code memory_request} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> memoryRequest() {
+        return memoryRequest.asOptional();
+    }
+
+    /**
+     * <code>memory_request</code> as exact bytes — what this replica is guaranteed, and (under the
+     * tier model, where memory <code>limit == request</code>) what was sold. Same rationale as
+     * <code>entitlement_cpu_millis</code>: the detail screen draws live working-set bytes against
+     * this figure, so it is handed over in the metric's own unit instead of as a <code>"256Mi"
+     * </code> string the frontend would have to parse. <code>None</code> when the spec declares no
+     * memory request or the quantity failed to parse.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> memoryRequestBytes() {
+        return memoryRequestBytes.asOptional();
+    }
+
+    /**
+     * The {@code metrics} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ContainerAppMetrics> metrics() {
+        return metrics.asOptional();
+    }
+
+    /**
+     * The {@code persistence} property.
+     *
+     * @return the value, never null
+     */
+    public List<PersistenceResponse> persistence() {
+        return Utils.required(persistence, "persistence");
+    }
+
+    /**
+     * **Deprecated — read <code>ports</code>.** The primary port, or the raw <code>network.port
+     * </code> for an app that predates <code>ports</code>. <code>null</code> once neither exists —
+     * a raw TCP/UDP app has no port to single out.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Integer> port() {
+        return port.asOptional();
+    }
+
+    /**
+     * Every port the app publishes, with the deprecated single-<code>port</code> form already
+     * folded in — an app that has never been edited since <code>ports</code> landed still reports
+     * one entry here.
+     *
+     * @return the value, never null
+     */
+    public List<ContainerAppPortResponse> ports() {
+        return Utils.required(ports, "ports");
+    }
+
+    /**
+     * The {@code replicas} property.
+     *
+     * @return the value, never null
+     */
+    public Integer replicas() {
+        return Utils.required(replicas, "replicas");
+    }
+
+    /**
+     * The {@code resource_mode} property.
+     *
+     * @return the value, never null
+     */
+    public ResourceMode resourceMode() {
+        return Utils.required(resourceMode, "resource_mode");
+    }
+
+    /**
+     * The {@code resource_tier} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ResourceTier> resourceTier() {
+        return resourceTier.asOptional();
+    }
+
+    /**
+     * Opaque concurrency token for this object's **spec**, to be round-tripped verbatim as <code>
+     * resource_version</code> in PATCH requests; the server returns 409 Conflict when someone else
+     * has edited the spec in the meantime.
+     *
+     * <p>It carries <code>metadata.generation</code>, not <code>metadata.resourceVersion</code>,
+     * and the difference is the whole point: the operator writes <code>.status</code> on every
+     * reconcile, which bumps <code>resourceVersion</code> without touching the spec. Keying the
+     * check on <code>resourceVersion</code> meant a busy app — a crashlooping one reconciles every
+     * few seconds — invalidated the token between the read and the user pressing Save, so the edit
+     * was rejected as a conflict with a change that had never happened. <code>generation</code>
+     * advances only when <code>.spec</code> does, which is exactly the thing two editors can race
+     * on. The field name is kept for wire compatibility; treat the value as opaque.
+     *
+     * @return the value, never null
+     */
+    public String resourceVersion() {
+        return Utils.required(resourceVersion, "resource_version");
+    }
+
+    /**
+     * The {@code rightsizing} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<RightsizingSuggestionResponse> rightsizing() {
+        return rightsizing.asOptional();
+    }
+
+    /**
+     * The {@code secret_refs} property.
+     *
+     * @return the value, never null
+     */
+    public List<SecretRefSpecResponse> secretRefs() {
+        return Utils.required(secretRefs, "secret_refs");
+    }
+
+    /**
+     * Whether <code>image_tag</code> is a floating tag (<code>latest</code>, or a bare major or
+     * major.minor tag like <code>15</code>/<code>15.0</code>) that the upstream image can re-push
+     * under the same name. A tag like that never really pins a build: later patches, security fixes
+     * included, can land under it silently. Computed on the server, so clients never need their own
+     * copy of this check.
+     *
+     * @return the value, never null
+     */
+    public Boolean tagIsFloating() {
+        return Utils.required(tagIsFloating, "tag_is_floating");
+    }
+
+    /**
+     * Properties this version of the SDK does not know, kept as received and sent back.
+     *
+     * @return the properties by name, unmodifiable
+     */
+    public Map<String, JsonNode> additionalProperties() {
+        return Collections.unmodifiableMap(additionalProperties);
+    }
+
+    @JsonAnyGetter
+    private Map<String, JsonNode> anyProperties() {
+        return additionalProperties;
+    }
+
+    @JsonAnySetter
+    private void putAnyProperty(String name, JsonNode value) {
+        additionalProperties.put(name, value);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        ContainerAppCrdSpecResponse that = (ContainerAppCrdSpecResponse) o;
+        return Objects.equals(bonusCpuMillis, that.bonusCpuMillis)
+                && Objects.equals(bucketRefs, that.bucketRefs)
+                && Objects.equals(cpuLimit, that.cpuLimit)
+                && Objects.equals(cpuRequest, that.cpuRequest)
+                && Objects.equals(customDomains, that.customDomains)
+                && Objects.equals(enabled, that.enabled)
+                && Objects.equals(entitlementCpuMillis, that.entitlementCpuMillis)
+                && Objects.equals(env, that.env)
+                && Objects.equals(exposeToInternet, that.exposeToInternet)
+                && Objects.equals(fileMounts, that.fileMounts)
+                && Objects.equals(healthCheckPath, that.healthCheckPath)
+                && Objects.equals(healthCheckPort, that.healthCheckPort)
+                && Objects.equals(imagePullSecrets, that.imagePullSecrets)
+                && Objects.equals(imageRepository, that.imageRepository)
+                && Objects.equals(imageTag, that.imageTag)
+                && Objects.equals(memoryLimit, that.memoryLimit)
+                && Objects.equals(memoryLimitBytes, that.memoryLimitBytes)
+                && Objects.equals(memoryRequest, that.memoryRequest)
+                && Objects.equals(memoryRequestBytes, that.memoryRequestBytes)
+                && Objects.equals(metrics, that.metrics)
+                && Objects.equals(persistence, that.persistence)
+                && Objects.equals(port, that.port)
+                && Objects.equals(ports, that.ports)
+                && Objects.equals(replicas, that.replicas)
+                && Objects.equals(resourceMode, that.resourceMode)
+                && Objects.equals(resourceTier, that.resourceTier)
+                && Objects.equals(resourceVersion, that.resourceVersion)
+                && Objects.equals(rightsizing, that.rightsizing)
+                && Objects.equals(secretRefs, that.secretRefs)
+                && Objects.equals(tagIsFloating, that.tagIsFloating)
+                && Objects.equals(additionalProperties, that.additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                bonusCpuMillis,
+                bucketRefs,
+                cpuLimit,
+                cpuRequest,
+                customDomains,
+                enabled,
+                entitlementCpuMillis,
+                env,
+                exposeToInternet,
+                fileMounts,
+                healthCheckPath,
+                healthCheckPort,
+                imagePullSecrets,
+                imageRepository,
+                imageTag,
+                memoryLimit,
+                memoryLimitBytes,
+                memoryRequest,
+                memoryRequestBytes,
+                metrics,
+                persistence,
+                port,
+                ports,
+                replicas,
+                resourceMode,
+                resourceTier,
+                resourceVersion,
+                rightsizing,
+                secretRefs,
+                tagIsFloating,
+                additionalProperties);
+    }
+
+    @Override
+    public String toString() {
+        return "ContainerAppCrdSpecResponse{"
+                + "bonusCpuMillis="
+                + bonusCpuMillis
+                + ", bucketRefs="
+                + bucketRefs
+                + ", cpuLimit="
+                + cpuLimit
+                + ", cpuRequest="
+                + cpuRequest
+                + ", customDomains="
+                + customDomains
+                + ", enabled="
+                + enabled
+                + ", entitlementCpuMillis="
+                + entitlementCpuMillis
+                + ", env="
+                + env
+                + ", exposeToInternet="
+                + exposeToInternet
+                + ", fileMounts="
+                + fileMounts
+                + ", healthCheckPath="
+                + healthCheckPath
+                + ", healthCheckPort="
+                + healthCheckPort
+                + ", imagePullSecrets="
+                + imagePullSecrets
+                + ", imageRepository="
+                + imageRepository
+                + ", imageTag="
+                + imageTag
+                + ", memoryLimit="
+                + memoryLimit
+                + ", memoryLimitBytes="
+                + memoryLimitBytes
+                + ", memoryRequest="
+                + memoryRequest
+                + ", memoryRequestBytes="
+                + memoryRequestBytes
+                + ", metrics="
+                + metrics
+                + ", persistence="
+                + persistence
+                + ", port="
+                + port
+                + ", ports="
+                + ports
+                + ", replicas="
+                + replicas
+                + ", resourceMode="
+                + resourceMode
+                + ", resourceTier="
+                + resourceTier
+                + ", resourceVersion="
+                + resourceVersion
+                + ", rightsizing="
+                + rightsizing
+                + ", secretRefs="
+                + secretRefs
+                + ", tagIsFloating="
+                + tagIsFloating
+                + ", additionalProperties="
+                + additionalProperties
+                + "}";
+    }
+
+    /** Builds {@link ContainerAppCrdSpecResponse}. */
+    public static final class Builder {
+        private JsonField<Long> bonusCpuMillis = JsonField.missing();
+        private List<BucketRefSpecResponse> bucketRefs;
+        private JsonField<String> cpuLimit = JsonField.missing();
+        private JsonField<String> cpuRequest = JsonField.missing();
+        private List<CustomDomainResponse> customDomains;
+        private Boolean enabled;
+        private JsonField<Long> entitlementCpuMillis = JsonField.missing();
+        private List<EnvVarSpecResponse> env;
+        private Boolean exposeToInternet;
+        private List<FileMountResponse> fileMounts;
+        private JsonField<String> healthCheckPath = JsonField.missing();
+        private JsonField<Integer> healthCheckPort = JsonField.missing();
+        private List<String> imagePullSecrets;
+        private String imageRepository;
+        private String imageTag;
+        private JsonField<String> memoryLimit = JsonField.missing();
+        private JsonField<Long> memoryLimitBytes = JsonField.missing();
+        private JsonField<String> memoryRequest = JsonField.missing();
+        private JsonField<Long> memoryRequestBytes = JsonField.missing();
+        private JsonField<ContainerAppMetrics> metrics = JsonField.missing();
+        private List<PersistenceResponse> persistence;
+        private JsonField<Integer> port = JsonField.missing();
+        private List<ContainerAppPortResponse> ports;
+        private Integer replicas;
+        private ResourceMode resourceMode;
+        private JsonField<ResourceTier> resourceTier = JsonField.missing();
+        private String resourceVersion;
+        private JsonField<RightsizingSuggestionResponse> rightsizing = JsonField.missing();
+        private List<SecretRefSpecResponse> secretRefs;
+        private Boolean tagIsFloating;
+        private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+        private Builder() {}
+
+        /**
+         * The free burst above the sold envelope, in millicores (<code>
+         * cpu_limit millis - entitlement_cpu_millis</code>), read directly off the live <code>
+         * cpu_limit</code>/entitlement — not re-derived from <code>CaasTierConfig</code> ratios,
+         * which would be undefined for a <code>resource_tier: null</code> app. <code>None</code>
+         * when the spec renders no explicit CPU limit (nothing to compute a ceiling from) or failed
+         * to parse.
+         *
+         * @param bonusCpuMillis the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder bonusCpuMillis(Long bonusCpuMillis) {
+            this.bonusCpuMillis = JsonField.ofNullable(bonusCpuMillis);
+            return this;
+        }
+
+        /**
+         * The {@code bucket_refs} property.
+         *
+         * @param bucketRefs the value
+         * @return this builder
+         */
+        public Builder bucketRefs(List<BucketRefSpecResponse> bucketRefs) {
+            this.bucketRefs = Utils.mutableList(bucketRefs);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code bucket_refs}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addBucketRefsItem(BucketRefSpecResponse item) {
+            if (this.bucketRefs == null) {
+                this.bucketRefs = new ArrayList<>();
+            }
+            this.bucketRefs.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code cpu_limit} property.
+         *
+         * @param cpuLimit the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cpuLimit(String cpuLimit) {
+            this.cpuLimit = JsonField.ofNullable(cpuLimit);
+            return this;
+        }
+
+        /**
+         * The {@code cpu_request} property.
+         *
+         * @param cpuRequest the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cpuRequest(String cpuRequest) {
+            this.cpuRequest = JsonField.ofNullable(cpuRequest);
+            return this;
+        }
+
+        /**
+         * The {@code custom_domains} property.
+         *
+         * @param customDomains the value
+         * @return this builder
+         */
+        public Builder customDomains(List<CustomDomainResponse> customDomains) {
+            this.customDomains = Utils.mutableList(customDomains);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code custom_domains}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addCustomDomainsItem(CustomDomainResponse item) {
+            if (this.customDomains == null) {
+                this.customDomains = new ArrayList<>();
+            }
+            this.customDomains.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code enabled} property.
+         *
+         * @param enabled the value
+         * @return this builder
+         */
+        public Builder enabled(Boolean enabled) {
+            this.enabled = enabled;
+            return this;
+        }
+
+        /**
+         * What this app's live CRD spec sells, in millicores — <code>resources.entitlement.cpu
+         * </code> via <code>footprint_from_spec</code> (ADR-0012 <code>× replicas</code>), with the
+         * same pre-#3628 fallback to <code>resources.requests.cpu</code> <code>footprint_from_spec
+         * </code> applies. Populated even when <code>resource_tier</code> is <code>None</code> (a
+         * legacy CRD or a custom entitlement that doesn't match any tier on the table exactly) —
+         * self-sufficient for the detail screen so it never has to invent a sold number from the
+         * catalog (#3631). <code>None</code> only when the live spec itself failed to parse.
+         *
+         * @param entitlementCpuMillis the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder entitlementCpuMillis(Long entitlementCpuMillis) {
+            this.entitlementCpuMillis = JsonField.ofNullable(entitlementCpuMillis);
+            return this;
+        }
+
+        /**
+         * The {@code env} property.
+         *
+         * @param env the value
+         * @return this builder
+         */
+        public Builder env(List<EnvVarSpecResponse> env) {
+            this.env = Utils.mutableList(env);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code env}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addEnvItem(EnvVarSpecResponse item) {
+            if (this.env == null) {
+                this.env = new ArrayList<>();
+            }
+            this.env.add(item);
+            return this;
+        }
+
+        /**
+         * Whether internet-facing routes are enabled for this app. Reflects the live CRD value so
+         * the edit dialog can prefill the current state.
+         *
+         * @param exposeToInternet the value
+         * @return this builder
+         */
+        public Builder exposeToInternet(Boolean exposeToInternet) {
+            this.exposeToInternet = exposeToInternet;
+            return this;
+        }
+
+        /**
+         * The {@code file_mounts} property.
+         *
+         * @param fileMounts the value
+         * @return this builder
+         */
+        public Builder fileMounts(List<FileMountResponse> fileMounts) {
+            this.fileMounts = Utils.mutableList(fileMounts);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code file_mounts}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addFileMountsItem(FileMountResponse item) {
+            if (this.fileMounts == null) {
+                this.fileMounts = new ArrayList<>();
+            }
+            this.fileMounts.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code health_check_path} property.
+         *
+         * @param healthCheckPath the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder healthCheckPath(String healthCheckPath) {
+            this.healthCheckPath = JsonField.ofNullable(healthCheckPath);
+            return this;
+        }
+
+        /**
+         * The {@code health_check_port} property.
+         *
+         * @param healthCheckPort the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder healthCheckPort(Integer healthCheckPort) {
+            this.healthCheckPort = JsonField.ofNullable(healthCheckPort);
+            return this;
+        }
+
+        /**
+         * The {@code image_pull_secrets} property.
+         *
+         * @param imagePullSecrets the value
+         * @return this builder
+         */
+        public Builder imagePullSecrets(List<String> imagePullSecrets) {
+            this.imagePullSecrets = Utils.mutableList(imagePullSecrets);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code image_pull_secrets}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addImagePullSecretsItem(String item) {
+            if (this.imagePullSecrets == null) {
+                this.imagePullSecrets = new ArrayList<>();
+            }
+            this.imagePullSecrets.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code image_repository} property.
+         *
+         * @param imageRepository the value
+         * @return this builder
+         */
+        public Builder imageRepository(String imageRepository) {
+            this.imageRepository = imageRepository;
+            return this;
+        }
+
+        /**
+         * The {@code image_tag} property.
+         *
+         * @param imageTag the value
+         * @return this builder
+         */
+        public Builder imageTag(String imageTag) {
+            this.imageTag = imageTag;
+            return this;
+        }
+
+        /**
+         * The {@code memory_limit} property.
+         *
+         * @param memoryLimit the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder memoryLimit(String memoryLimit) {
+            this.memoryLimit = JsonField.ofNullable(memoryLimit);
+            return this;
+        }
+
+        /**
+         * <code>memory_limit</code> as exact bytes — the ceiling a replica is killed at. Equal to
+         * <code>memory_request_bytes</code> for every tier (RAM gets no burst headroom: it is
+         * incompressible, so headroom above the reservation would only make the pod evictable under
+         * pressure); reported separately so a spec where the two do differ is shown as it is.
+         * <code>None</code> when the spec declares no memory limit or the quantity failed to parse.
+         *
+         * @param memoryLimitBytes the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder memoryLimitBytes(Long memoryLimitBytes) {
+            this.memoryLimitBytes = JsonField.ofNullable(memoryLimitBytes);
+            return this;
+        }
+
+        /**
+         * The {@code memory_request} property.
+         *
+         * @param memoryRequest the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder memoryRequest(String memoryRequest) {
+            this.memoryRequest = JsonField.ofNullable(memoryRequest);
+            return this;
+        }
+
+        /**
+         * <code>memory_request</code> as exact bytes — what this replica is guaranteed, and (under
+         * the tier model, where memory <code>limit == request</code>) what was sold. Same rationale
+         * as <code>entitlement_cpu_millis</code>: the detail screen draws live working-set bytes
+         * against this figure, so it is handed over in the metric's own unit instead of as a <code>
+         * "256Mi"</code> string the frontend would have to parse. <code>None</code> when the spec
+         * declares no memory request or the quantity failed to parse.
+         *
+         * @param memoryRequestBytes the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder memoryRequestBytes(Long memoryRequestBytes) {
+            this.memoryRequestBytes = JsonField.ofNullable(memoryRequestBytes);
+            return this;
+        }
+
+        /**
+         * The {@code metrics} property.
+         *
+         * @param metrics the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder metrics(ContainerAppMetrics metrics) {
+            this.metrics = JsonField.ofNullable(metrics);
+            return this;
+        }
+
+        /**
+         * The {@code persistence} property.
+         *
+         * @param persistence the value
+         * @return this builder
+         */
+        public Builder persistence(List<PersistenceResponse> persistence) {
+            this.persistence = Utils.mutableList(persistence);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code persistence}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addPersistenceItem(PersistenceResponse item) {
+            if (this.persistence == null) {
+                this.persistence = new ArrayList<>();
+            }
+            this.persistence.add(item);
+            return this;
+        }
+
+        /**
+         * **Deprecated — read <code>ports</code>.** The primary port, or the raw <code>network.port
+         * </code> for an app that predates <code>ports</code>. <code>null</code> once neither
+         * exists — a raw TCP/UDP app has no port to single out.
+         *
+         * @param port the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder port(Integer port) {
+            this.port = JsonField.ofNullable(port);
+            return this;
+        }
+
+        /**
+         * Every port the app publishes, with the deprecated single-<code>port</code> form already
+         * folded in — an app that has never been edited since <code>ports</code> landed still
+         * reports one entry here.
+         *
+         * @param ports the value
+         * @return this builder
+         */
+        public Builder ports(List<ContainerAppPortResponse> ports) {
+            this.ports = Utils.mutableList(ports);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code ports}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addPortsItem(ContainerAppPortResponse item) {
+            if (this.ports == null) {
+                this.ports = new ArrayList<>();
+            }
+            this.ports.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code replicas} property.
+         *
+         * @param replicas the value
+         * @return this builder
+         */
+        public Builder replicas(Integer replicas) {
+            this.replicas = replicas;
+            return this;
+        }
+
+        /**
+         * The {@code resource_mode} property.
+         *
+         * @param resourceMode the value
+         * @return this builder
+         */
+        public Builder resourceMode(ResourceMode resourceMode) {
+            this.resourceMode = resourceMode;
+            return this;
+        }
+
+        /**
+         * The {@code resource_tier} property.
+         *
+         * @param resourceTier the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder resourceTier(ResourceTier resourceTier) {
+            this.resourceTier = JsonField.ofNullable(resourceTier);
+            return this;
+        }
+
+        /**
+         * Opaque concurrency token for this object's **spec**, to be round-tripped verbatim as
+         * <code>resource_version</code> in PATCH requests; the server returns 409 Conflict when
+         * someone else has edited the spec in the meantime.
+         *
+         * <p>It carries <code>metadata.generation</code>, not <code>metadata.resourceVersion</code>
+         * , and the difference is the whole point: the operator writes <code>.status</code> on
+         * every reconcile, which bumps <code>resourceVersion</code> without touching the spec.
+         * Keying the check on <code>resourceVersion</code> meant a busy app — a crashlooping one
+         * reconciles every few seconds — invalidated the token between the read and the user
+         * pressing Save, so the edit was rejected as a conflict with a change that had never
+         * happened. <code>generation</code> advances only when <code>.spec</code> does, which is
+         * exactly the thing two editors can race on. The field name is kept for wire compatibility;
+         * treat the value as opaque.
+         *
+         * @param resourceVersion the value
+         * @return this builder
+         */
+        public Builder resourceVersion(String resourceVersion) {
+            this.resourceVersion = resourceVersion;
+            return this;
+        }
+
+        /**
+         * The {@code rightsizing} property.
+         *
+         * @param rightsizing the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder rightsizing(RightsizingSuggestionResponse rightsizing) {
+            this.rightsizing = JsonField.ofNullable(rightsizing);
+            return this;
+        }
+
+        /**
+         * The {@code secret_refs} property.
+         *
+         * @param secretRefs the value
+         * @return this builder
+         */
+        public Builder secretRefs(List<SecretRefSpecResponse> secretRefs) {
+            this.secretRefs = Utils.mutableList(secretRefs);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code secret_refs}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addSecretRefsItem(SecretRefSpecResponse item) {
+            if (this.secretRefs == null) {
+                this.secretRefs = new ArrayList<>();
+            }
+            this.secretRefs.add(item);
+            return this;
+        }
+
+        /**
+         * Whether <code>image_tag</code> is a floating tag (<code>latest</code>, or a bare major or
+         * major.minor tag like <code>15</code>/<code>15.0</code>) that the upstream image can
+         * re-push under the same name. A tag like that never really pins a build: later patches,
+         * security fixes included, can land under it silently. Computed on the server, so clients
+         * never need their own copy of this check.
+         *
+         * @param tagIsFloating the value
+         * @return this builder
+         */
+        public Builder tagIsFloating(Boolean tagIsFloating) {
+            this.tagIsFloating = tagIsFloating;
+            return this;
+        }
+
+        /**
+         * A property the SDK does not know, sent along.
+         *
+         * @param name the property name
+         * @param value the JSON value
+         * @return this builder
+         */
+        public Builder putAdditionalProperty(String name, JsonNode value) {
+            additionalProperties.put(name, value);
+            return this;
+        }
+
+        /**
+         * Properties the SDK does not know, sent along.
+         *
+         * @param additionalProperties the properties by name
+         * @return this builder
+         */
+        public Builder putAllAdditionalProperties(Map<String, JsonNode> additionalProperties) {
+            this.additionalProperties.putAll(additionalProperties);
+            return this;
+        }
+
+        /**
+         * Leaves out a property the SDK does not know.
+         *
+         * @param name the property name
+         * @return this builder
+         */
+        public Builder removeAdditionalProperty(String name) {
+            additionalProperties.remove(name);
+            return this;
+        }
+
+        /**
+         * The {@code ContainerAppCrdSpecResponse}.
+         *
+         * @return the immutable value
+         * @throws IllegalStateException when a required property is not set
+         */
+        public ContainerAppCrdSpecResponse build() {
+            Utils.checkRequired(bucketRefs, "bucket_refs");
+            Utils.checkRequired(customDomains, "custom_domains");
+            Utils.checkRequired(enabled, "enabled");
+            Utils.checkRequired(env, "env");
+            Utils.checkRequired(exposeToInternet, "expose_to_internet");
+            Utils.checkRequired(fileMounts, "file_mounts");
+            Utils.checkRequired(imagePullSecrets, "image_pull_secrets");
+            Utils.checkRequired(imageRepository, "image_repository");
+            Utils.checkRequired(imageTag, "image_tag");
+            Utils.checkRequired(persistence, "persistence");
+            Utils.checkRequired(ports, "ports");
+            Utils.checkRequired(replicas, "replicas");
+            Utils.checkRequired(resourceMode, "resource_mode");
+            Utils.checkRequired(resourceVersion, "resource_version");
+            Utils.checkRequired(secretRefs, "secret_refs");
+            Utils.checkRequired(tagIsFloating, "tag_is_floating");
+            return new ContainerAppCrdSpecResponse(this);
+        }
+    }
+
+    /**
+     * Parse {@code json} as {@code ContainerAppCrdSpecResponse}.
+     *
+     * @param json the JSON text
+     * @return the value
+     * @throws cloud.hyperfluid.exceptions.InvalidDataException if it is not valid JSON of this
+     *     shape
+     */
+    public static ContainerAppCrdSpecResponse fromJson(String json) {
+        return Utils.parse(json, ContainerAppCrdSpecResponse.class);
+    }
+
+    /**
+     * This value as JSON.
+     *
+     * @return the JSON text
+     */
+    public String toJson() {
+        return Utils.json(this);
+    }
+}

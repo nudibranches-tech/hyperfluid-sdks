@@ -1,0 +1,24 @@
+// this file is @generated
+/**
+ * Where a credential a detail row describes actually lives — the three forms
+ * `hf_lib_domain_pipeline::models::api_key::ApiKey` can take in the document.
+ */
+export const CredentialLocation = {
+  Secret: "secret",
+  Env: "env",
+  Literal: "literal",
+} as const;
+export type CredentialLocation =
+  | (typeof CredentialLocation)[keyof typeof CredentialLocation]
+  | (string & {});
+
+/** Converts `CredentialLocation` values from (`parse`) and to (`serialize`) their JSON form. */
+export const CredentialLocationSerializer = {
+  parse(json: any): CredentialLocation {
+    return json;
+  },
+
+  serialize(value: CredentialLocation): any {
+    return value;
+  },
+};

@@ -1,0 +1,28 @@
+// this file is @generated
+/**
+ * Which kind of principal an audited `oauth_id` resolved to. `Platform` is a
+ * client the operator provisioned for the platform's own components in the
+ * org's realm (Bifrost, the dock's Trino OAuth client, object-storage STS —
+ * see `platform_identities`). `Unknown` covers both a human with no
+ * `user_identities` row yet and a subject nobody owns.
+ */
+export const AuditActorKind = {
+  User: "user",
+  ServiceAccount: "service_account",
+  Platform: "platform",
+  Unknown: "unknown",
+} as const;
+export type AuditActorKind =
+  | (typeof AuditActorKind)[keyof typeof AuditActorKind]
+  | (string & {});
+
+/** Converts `AuditActorKind` values from (`parse`) and to (`serialize`) their JSON form. */
+export const AuditActorKindSerializer = {
+  parse(json: any): AuditActorKind {
+    return json;
+  },
+
+  serialize(value: AuditActorKind): any {
+    return value;
+  },
+};

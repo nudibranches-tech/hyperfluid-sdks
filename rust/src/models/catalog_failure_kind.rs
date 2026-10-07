@@ -1,0 +1,68 @@
+// this file is @generated
+use std::fmt;
+
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+/// What class of failure hit a catalog.
+///
+/// Carried separately from the message so the console can enrich the ones it
+/// has something to say about (a trust failure earns the Data Dock's attached
+/// CA bundles) without parsing engine text back out of a string, and so the UI
+/// can tell "this connector is misconfigured" from "this connector is slow".
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[non_exhaustive]
+pub enum CatalogFailureKind {
+    CertificateTrust,
+    Timeout,
+    Other,
+    /// A value this version of the SDK does not know yet.
+    Unknown(String),
+}
+
+impl CatalogFailureKind {
+    /// The value as sent on the wire.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::CertificateTrust => "certificate_trust",
+            Self::Timeout => "timeout",
+            Self::Other => "other",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl From<&str> for CatalogFailureKind {
+    fn from(value: &str) -> Self {
+        match value {
+            "certificate_trust" => Self::CertificateTrust,
+            "timeout" => Self::Timeout,
+            "other" => Self::Other,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+impl fmt::Display for CatalogFailureKind {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl Serialize for CatalogFailureKind {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for CatalogFailureKind {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        String::deserialize(deserializer).map(|value| Self::from(value.as_str()))
+    }
+}
+
+impl crate::request::QueryParamValue for CatalogFailureKind {
+    fn encode(&self) -> String {
+        self.to_string()
+    }
+}

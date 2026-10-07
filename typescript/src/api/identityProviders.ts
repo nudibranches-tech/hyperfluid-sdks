@@ -1,0 +1,126 @@
+// this file is @generated
+
+import {
+  type CreateIdentityProviderRequest,
+  CreateIdentityProviderRequestSerializer,
+} from "../models/createIdentityProviderRequest.js";
+import {
+  type IdentityProvider,
+  IdentityProviderSerializer,
+} from "../models/identityProvider.js";
+import {
+  type UpdateIdentityProviderRequest,
+  UpdateIdentityProviderRequestSerializer,
+} from "../models/updateIdentityProviderRequest.js";
+import type { APIPromise } from "../apiPromise.js";
+import {
+  HyperfluidRequest,
+  type HyperfluidRequestContext,
+  type RequestOptions,
+} from "../request.js";
+
+/** The identity providers operations, reached through the client's `identityProviders`. */
+export class IdentityProviders {
+  /** @internal */
+  public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** `GET /api/v1/organizations/{organization_id}/identity-providers`. */
+  public list(
+    organizationId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<IdentityProvider[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/identity-providers"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => IdentityProviderSerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/identity-providers`. */
+  public create(
+    organizationId: string,
+    createIdentityProviderRequest: CreateIdentityProviderRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<IdentityProvider> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/identity-providers"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setBody(
+      CreateIdentityProviderRequestSerializer.serialize(createIdentityProviderRequest)
+    );
+    return request.send(
+      this.requestCtx,
+      IdentityProviderSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/identity-providers/{alias}`. */
+  public retrieve(
+    organizationId: string,
+    alias: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<IdentityProvider> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/identity-providers/{alias}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setPathParam("alias", alias);
+    return request.send(
+      this.requestCtx,
+      IdentityProviderSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `PUT /api/v1/organizations/{organization_id}/identity-providers/{alias}`. */
+  public update(
+    organizationId: string,
+    alias: string,
+    updateIdentityProviderRequest: UpdateIdentityProviderRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<IdentityProvider> {
+    const request = new HyperfluidRequest(
+      "PUT",
+      "/api/v1/organizations/{organization_id}/identity-providers/{alias}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setPathParam("alias", alias);
+    request.setBody(
+      UpdateIdentityProviderRequestSerializer.serialize(updateIdentityProviderRequest)
+    );
+    return request.send(
+      this.requestCtx,
+      IdentityProviderSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `DELETE /api/v1/organizations/{organization_id}/identity-providers/{alias}`. */
+  public delete(
+    organizationId: string,
+    alias: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/organizations/{organization_id}/identity-providers/{alias}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setPathParam("alias", alias);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+}

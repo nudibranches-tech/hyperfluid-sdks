@@ -1,0 +1,47 @@
+# this file is @generated
+from __future__ import annotations
+
+import dataclasses
+import typing as t
+from uuid import UUID
+
+from ..serialization import BaseModel
+
+
+@dataclasses.dataclass(kw_only=True)
+class Grant(BaseModel):
+    """A persisted authorization grant. Exactly one of `role_id` / `permission_id`
+    is set (role-bundle grant vs fine-grained grant). The resource *type* is not
+    stored: it is derived from each permission's family at projection time, so a
+    grant can't drift from the permission it gates."""
+
+    effect: str
+    """`"allow"` | `"deny"`."""
+
+    id: UUID
+
+    organization_id: UUID
+
+    principal_id: UUID
+
+    principal_type: str
+    """`"user"` | `"service_account"`."""
+
+    condition: t.Any = None
+    """Optional principal-attribute condition (JSONB), echoed verbatim."""
+
+    permission_id: UUID | None = None
+
+    resource_uuid: UUID | None = None
+    """Two-tier key. `Some` = ATTACHED tier: bound to one concrete resource by
+    its immutable DB id, so it survives a slug rename and is cascade-GC'd by
+    exact uuid match on that resource's delete (and `scope_path` is that
+    resource's exact path, never a wildcard). `None` = PATTERN tier: keyed
+    only by `scope_path`. Never enters the OPA projection — GC/identity only."""
+
+    role_id: UUID | None = None
+
+    scope_path: str | None = None
+    """A path in the org's resource tree the grant is scoped to: exact, an
+    ancestor folder (matches descendants), or a `*`-suffixed wildcard. `None`
+    = org-wide. The enforcement key the OPA projection composes into an HRN."""

@@ -1,0 +1,19 @@
+# this file is @generated
+from __future__ import annotations
+
+import dataclasses
+import typing as t
+
+from ..serialization import BaseModel
+
+if t.TYPE_CHECKING:
+    from .trino_internal_config import TrinoInternalConfig
+
+
+@dataclasses.dataclass(kw_only=True)
+class DataDockKindRequestTrinoInternalVariant(BaseModel):
+    """The `DataDockKindRequestTrinoInternalVariant` object."""
+
+    content: TrinoInternalConfig
+
+    type: t.Literal["TrinoInternal"] = "TrinoInternal"

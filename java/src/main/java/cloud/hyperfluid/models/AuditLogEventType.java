@@ -1,0 +1,254 @@
+// This file is @generated
+package cloud.hyperfluid.models;
+
+import cloud.hyperfluid.internal.Utils.ToQueryParam;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonValue;
+
+import java.util.Map;
+import java.util.Objects;
+
+/**
+ * Values this version of the SDK does not know are kept, and sent back unchanged: {@link #value()}
+ * is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on them.
+ */
+public final class AuditLogEventType implements ToQueryParam {
+    /** The value {@code "data_dock_opa_evaluation"}. */
+    public static final AuditLogEventType DATA_DOCK_OPA_EVALUATION =
+            new AuditLogEventType("data_dock_opa_evaluation", Value.DATA_DOCK_OPA_EVALUATION);
+
+    /** The value {@code "security_decision"}. */
+    public static final AuditLogEventType SECURITY_DECISION =
+            new AuditLogEventType("security_decision", Value.SECURITY_DECISION);
+
+    /** The value {@code "console_authz_decision"}. */
+    public static final AuditLogEventType CONSOLE_AUTHZ_DECISION =
+            new AuditLogEventType("console_authz_decision", Value.CONSOLE_AUTHZ_DECISION);
+
+    /** The value {@code "s3_gateway_decision"}. */
+    public static final AuditLogEventType S3_GATEWAY_DECISION =
+            new AuditLogEventType("s3_gateway_decision", Value.S3_GATEWAY_DECISION);
+
+    /** The value {@code "authz_organization_policy_revoked"}. */
+    public static final AuditLogEventType AUTHZ_ORGANIZATION_POLICY_REVOKED =
+            new AuditLogEventType(
+                    "authz_organization_policy_revoked", Value.AUTHZ_ORGANIZATION_POLICY_REVOKED);
+
+    /** The value {@code "authz_break_glass_used"}. */
+    public static final AuditLogEventType AUTHZ_BREAK_GLASS_USED =
+            new AuditLogEventType("authz_break_glass_used", Value.AUTHZ_BREAK_GLASS_USED);
+
+    /** The value {@code "s3_gateway_session_issued"}. */
+    public static final AuditLogEventType S3_GATEWAY_SESSION_ISSUED =
+            new AuditLogEventType("s3_gateway_session_issued", Value.S3_GATEWAY_SESSION_ISSUED);
+
+    /** The value {@code "s3_gateway_gate_denied"}. */
+    public static final AuditLogEventType S3_GATEWAY_GATE_DENIED =
+            new AuditLogEventType("s3_gateway_gate_denied", Value.S3_GATEWAY_GATE_DENIED);
+
+    /** The value {@code "platform_admin_action"}. */
+    public static final AuditLogEventType PLATFORM_ADMIN_ACTION =
+            new AuditLogEventType("platform_admin_action", Value.PLATFORM_ADMIN_ACTION);
+
+    /** The value {@code "runtime_security_alert"}. */
+    public static final AuditLogEventType RUNTIME_SECURITY_ALERT =
+            new AuditLogEventType("runtime_security_alert", Value.RUNTIME_SECURITY_ALERT);
+
+    /** The value {@code "trino_query_completed"}. */
+    public static final AuditLogEventType TRINO_QUERY_COMPLETED =
+            new AuditLogEventType("trino_query_completed", Value.TRINO_QUERY_COMPLETED);
+
+    /** The value {@code "workstation_agent_request"}. */
+    public static final AuditLogEventType WORKSTATION_AGENT_REQUEST =
+            new AuditLogEventType("workstation_agent_request", Value.WORKSTATION_AGENT_REQUEST);
+
+    /** The value {@code "workstation_terminal_command"}. */
+    public static final AuditLogEventType WORKSTATION_TERMINAL_COMMAND =
+            new AuditLogEventType(
+                    "workstation_terminal_command", Value.WORKSTATION_TERMINAL_COMMAND);
+
+    /** The value {@code "workstation_preview_session"}. */
+    public static final AuditLogEventType WORKSTATION_PREVIEW_SESSION =
+            new AuditLogEventType("workstation_preview_session", Value.WORKSTATION_PREVIEW_SESSION);
+
+    /** The value {@code "managed_postgresql_import_created"}. */
+    public static final AuditLogEventType MANAGED_POSTGRESQL_IMPORT_CREATED =
+            new AuditLogEventType(
+                    "managed_postgresql_import_created", Value.MANAGED_POSTGRESQL_IMPORT_CREATED);
+
+    private static final Map<String, AuditLogEventType> constants =
+            Map.ofEntries(
+                    Map.entry("data_dock_opa_evaluation", DATA_DOCK_OPA_EVALUATION),
+                    Map.entry("security_decision", SECURITY_DECISION),
+                    Map.entry("console_authz_decision", CONSOLE_AUTHZ_DECISION),
+                    Map.entry("s3_gateway_decision", S3_GATEWAY_DECISION),
+                    Map.entry(
+                            "authz_organization_policy_revoked", AUTHZ_ORGANIZATION_POLICY_REVOKED),
+                    Map.entry("authz_break_glass_used", AUTHZ_BREAK_GLASS_USED),
+                    Map.entry("s3_gateway_session_issued", S3_GATEWAY_SESSION_ISSUED),
+                    Map.entry("s3_gateway_gate_denied", S3_GATEWAY_GATE_DENIED),
+                    Map.entry("platform_admin_action", PLATFORM_ADMIN_ACTION),
+                    Map.entry("runtime_security_alert", RUNTIME_SECURITY_ALERT),
+                    Map.entry("trino_query_completed", TRINO_QUERY_COMPLETED),
+                    Map.entry("workstation_agent_request", WORKSTATION_AGENT_REQUEST),
+                    Map.entry("workstation_terminal_command", WORKSTATION_TERMINAL_COMMAND),
+                    Map.entry("workstation_preview_session", WORKSTATION_PREVIEW_SESSION),
+                    Map.entry(
+                            "managed_postgresql_import_created",
+                            MANAGED_POSTGRESQL_IMPORT_CREATED));
+
+    private final String value;
+    private final Value variant;
+
+    private AuditLogEventType(String value, Value variant) {
+        this.value = value;
+        this.variant = variant;
+    }
+
+    /**
+     * The constant for {@code value}, or an unknown AuditLogEventType holding it.
+     *
+     * @param value the value
+     * @return the constant
+     */
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    public static AuditLogEventType of(String value) {
+        AuditLogEventType constant = constants.get(Objects.requireNonNull(value, "value"));
+        return constant != null ? constant : new AuditLogEventType(value, Value._UNKNOWN);
+    }
+
+    /**
+     * The value as sent.
+     *
+     * @return the value
+     */
+    @JsonValue
+    public String asString() {
+        return value;
+    }
+
+    /**
+     * Whether this version of the SDK knows the value.
+     *
+     * @return whether it is known
+     */
+    public boolean isKnown() {
+        return variant != Value._UNKNOWN;
+    }
+
+    /**
+     * The value as an enum to switch on, unknown values included.
+     *
+     * @return the enum, {@code _UNKNOWN} when unknown
+     */
+    public Value value() {
+        return variant;
+    }
+
+    /**
+     * The value as an enum of the known values only.
+     *
+     * @return the enum
+     * @throws cloud.hyperfluid.exceptions.InvalidDataException when this version of the SDK does
+     *     not know the value
+     */
+    public Known known() {
+        if (!isKnown()) {
+            throw new cloud.hyperfluid.exceptions.InvalidDataException(
+                    "unknown AuditLogEventType: " + value);
+        }
+        return Known.valueOf(variant.name());
+    }
+
+    @Override
+    public String toQueryParam() {
+        return String.valueOf(value);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof AuditLogEventType
+                && Objects.equals(value, ((AuditLogEventType) o).value);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(value);
+    }
+
+    @Override
+    public String toString() {
+        return String.valueOf(value);
+    }
+
+    /** The values this version of the SDK knows. */
+    public enum Known {
+        /** The {@code DATA_DOCK_OPA_EVALUATION} constant. */
+        DATA_DOCK_OPA_EVALUATION,
+        /** The {@code SECURITY_DECISION} constant. */
+        SECURITY_DECISION,
+        /** The {@code CONSOLE_AUTHZ_DECISION} constant. */
+        CONSOLE_AUTHZ_DECISION,
+        /** The {@code S3_GATEWAY_DECISION} constant. */
+        S3_GATEWAY_DECISION,
+        /** The {@code AUTHZ_ORGANIZATION_POLICY_REVOKED} constant. */
+        AUTHZ_ORGANIZATION_POLICY_REVOKED,
+        /** The {@code AUTHZ_BREAK_GLASS_USED} constant. */
+        AUTHZ_BREAK_GLASS_USED,
+        /** The {@code S3_GATEWAY_SESSION_ISSUED} constant. */
+        S3_GATEWAY_SESSION_ISSUED,
+        /** The {@code S3_GATEWAY_GATE_DENIED} constant. */
+        S3_GATEWAY_GATE_DENIED,
+        /** The {@code PLATFORM_ADMIN_ACTION} constant. */
+        PLATFORM_ADMIN_ACTION,
+        /** The {@code RUNTIME_SECURITY_ALERT} constant. */
+        RUNTIME_SECURITY_ALERT,
+        /** The {@code TRINO_QUERY_COMPLETED} constant. */
+        TRINO_QUERY_COMPLETED,
+        /** The {@code WORKSTATION_AGENT_REQUEST} constant. */
+        WORKSTATION_AGENT_REQUEST,
+        /** The {@code WORKSTATION_TERMINAL_COMMAND} constant. */
+        WORKSTATION_TERMINAL_COMMAND,
+        /** The {@code WORKSTATION_PREVIEW_SESSION} constant. */
+        WORKSTATION_PREVIEW_SESSION,
+        /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATED} constant. */
+        MANAGED_POSTGRESQL_IMPORT_CREATED
+    }
+
+    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
+    public enum Value {
+        /** The {@code DATA_DOCK_OPA_EVALUATION} constant. */
+        DATA_DOCK_OPA_EVALUATION,
+        /** The {@code SECURITY_DECISION} constant. */
+        SECURITY_DECISION,
+        /** The {@code CONSOLE_AUTHZ_DECISION} constant. */
+        CONSOLE_AUTHZ_DECISION,
+        /** The {@code S3_GATEWAY_DECISION} constant. */
+        S3_GATEWAY_DECISION,
+        /** The {@code AUTHZ_ORGANIZATION_POLICY_REVOKED} constant. */
+        AUTHZ_ORGANIZATION_POLICY_REVOKED,
+        /** The {@code AUTHZ_BREAK_GLASS_USED} constant. */
+        AUTHZ_BREAK_GLASS_USED,
+        /** The {@code S3_GATEWAY_SESSION_ISSUED} constant. */
+        S3_GATEWAY_SESSION_ISSUED,
+        /** The {@code S3_GATEWAY_GATE_DENIED} constant. */
+        S3_GATEWAY_GATE_DENIED,
+        /** The {@code PLATFORM_ADMIN_ACTION} constant. */
+        PLATFORM_ADMIN_ACTION,
+        /** The {@code RUNTIME_SECURITY_ALERT} constant. */
+        RUNTIME_SECURITY_ALERT,
+        /** The {@code TRINO_QUERY_COMPLETED} constant. */
+        TRINO_QUERY_COMPLETED,
+        /** The {@code WORKSTATION_AGENT_REQUEST} constant. */
+        WORKSTATION_AGENT_REQUEST,
+        /** The {@code WORKSTATION_TERMINAL_COMMAND} constant. */
+        WORKSTATION_TERMINAL_COMMAND,
+        /** The {@code WORKSTATION_PREVIEW_SESSION} constant. */
+        WORKSTATION_PREVIEW_SESSION,
+        /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATED} constant. */
+        MANAGED_POSTGRESQL_IMPORT_CREATED,
+        /** A value this version of the SDK does not know. */
+        _UNKNOWN
+    }
+}

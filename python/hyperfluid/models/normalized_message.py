@@ -1,0 +1,55 @@
+# this file is @generated
+from __future__ import annotations
+
+import dataclasses
+import typing as t
+
+from ..serialization import BaseModel
+
+if t.TYPE_CHECKING:
+    from .message_part import MessagePart
+    from .message_role import MessageRole
+
+
+@dataclasses.dataclass(kw_only=True)
+class NormalizedMessage(BaseModel):
+    """A chat message in the stable shape the React panel renders. The BFF
+    normalizes opencode's `{ info, parts }` envelope into this so the frontend
+    never has to know opencode's wire schema (and so an opencode upgrade can't
+    silently reshape the chat). `content` stays for a quick text-only render;
+    `parts` carries the full ordered agentic stream."""
+
+    completed: bool
+    """Whether opencode marked the message finished (`info.time.completed`).
+    `false` on the assistant message of a turn still streaming — the UI
+    uses this to decide which message hosts the live thinking indicator,
+    so a follow-up send can't briefly animate the PREVIOUS turn's message."""
+
+    content: str
+    """Concatenated text of every `text` part, in order."""
+
+    created_at: str
+    """ISO-8601 timestamp derived from opencode's `info.time.created` (epoch ms)."""
+
+    id: str
+    """Opencode message id (`msg_...`)."""
+
+    parts: list[MessagePart]
+    """Ordered agentic parts: prose, reasoning, tool calls, patches."""
+
+    role: MessageRole
+
+    session_id: str
+
+    cost: float | None = None
+    """Cost in USD for the turn, if reported."""
+
+    error: str | None = None
+    """Human-readable failure of the turn, when opencode aborted it
+    (`info.error`, e.g. a provider rejecting the API key). The UI renders it
+    as an error callout in the assistant bubble — without this, a failed
+    turn shows as an EMPTY assistant message and looks like a mystery
+    instead of an actionable error."""
+
+    tokens: int | None = None
+    """Total tokens for the turn, if opencode reported a step-finish."""

@@ -1,0 +1,91 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+import {
+  type ClassificationConfig,
+  ClassificationConfigSerializer,
+} from "./classificationConfig.js";
+import {
+  type FileSorterSourceConfig,
+  FileSorterSourceConfigSerializer,
+} from "./fileSorterSourceConfig.js";
+import {
+  type MetadataStorageConfig,
+  MetadataStorageConfigSerializer,
+} from "./metadataStorageConfig.js";
+import {
+  type OcrProviderConfig,
+  OcrProviderConfigSerializer,
+} from "./ocrProviderConfig.js";
+import { type PipelineMetadata, PipelineMetadataSerializer } from "./pipelineMetadata.js";
+import { type PipelineType, PipelineTypeSerializer } from "./pipelineType.js";
+/** Trino-based pipeline request (Markitdown, HephaistosPdfeed, Labelizer, Omnifeed) */
+export interface CreateTrinoPipelineRequest {
+  classification?: ClassificationConfig | null | undefined;
+  metadataStorage: MetadataStorageConfig;
+  ocrProvider?: OcrProviderConfig | null | undefined;
+  pipeline: PipelineMetadata;
+  pipelineType: PipelineType;
+  source: FileSorterSourceConfig;
+  /**
+   * When true, adds a PageSplitter step after OCR to split documents by page markers.
+   * The split pages are written to a table named `{table_name}_split_pages` in the same schema.
+   */
+  splitByPage?: boolean | undefined;
+}
+
+/** Converts `CreateTrinoPipelineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
+export const CreateTrinoPipelineRequestSerializer = {
+  parse(json: any): CreateTrinoPipelineRequest {
+    return {
+      ...extraProperties(json, [
+        "classification",
+        "metadata_storage",
+        "ocr_provider",
+        "pipeline",
+        "pipeline_type",
+        "source",
+        "split_by_page",
+      ]),
+      classification:
+        json["classification"] != null
+          ? ClassificationConfigSerializer.parse(json["classification"])
+          : json["classification"],
+      metadataStorage: MetadataStorageConfigSerializer.parse(json["metadata_storage"]),
+      ocrProvider:
+        json["ocr_provider"] != null
+          ? OcrProviderConfigSerializer.parse(json["ocr_provider"])
+          : json["ocr_provider"],
+      pipeline: PipelineMetadataSerializer.parse(json["pipeline"]),
+      pipelineType: PipelineTypeSerializer.parse(json["pipeline_type"]),
+      source: FileSorterSourceConfigSerializer.parse(json["source"]),
+      splitByPage: json["split_by_page"],
+    };
+  },
+
+  serialize(value: CreateTrinoPipelineRequest): any {
+    return {
+      ...extraProperties(value, [
+        "classification",
+        "metadataStorage",
+        "ocrProvider",
+        "pipeline",
+        "pipelineType",
+        "source",
+        "splitByPage",
+      ]),
+      classification:
+        value.classification != null
+          ? ClassificationConfigSerializer.serialize(value.classification)
+          : value.classification,
+      metadata_storage: MetadataStorageConfigSerializer.serialize(value.metadataStorage),
+      ocr_provider:
+        value.ocrProvider != null
+          ? OcrProviderConfigSerializer.serialize(value.ocrProvider)
+          : value.ocrProvider,
+      pipeline: PipelineMetadataSerializer.serialize(value.pipeline),
+      pipeline_type: PipelineTypeSerializer.serialize(value.pipelineType),
+      source: FileSorterSourceConfigSerializer.serialize(value.source),
+      split_by_page: value.splitByPage,
+    };
+  },
+};

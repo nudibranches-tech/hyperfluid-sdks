@@ -1,0 +1,35 @@
+// this file is @generated
+
+import {
+  type ListChangelogsResponse,
+  ListChangelogsResponseSerializer,
+} from "../models/listChangelogsResponse.js";
+import type { APIPromise } from "../apiPromise.js";
+import {
+  HyperfluidRequest,
+  type HyperfluidRequestContext,
+  type RequestOptions,
+} from "../request.js";
+
+/** The changelogs operations, reached through the client's `changelogs`. */
+export class Changelogs {
+  /** @internal */
+  public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /**
+   * Published release notes, newest first.
+   *
+   * Platform-wide, so there is no organization in the path and no membership to
+   * check: every authenticated user of the deployment sees the same list.
+   * Drafts never appear — the repository selects on `published` server-side.
+   */
+  public list(requestOptions?: RequestOptions): APIPromise<ListChangelogsResponse> {
+    const request = new HyperfluidRequest("GET", "/api/v1/changelogs");
+
+    return request.send(
+      this.requestCtx,
+      ListChangelogsResponseSerializer.parse,
+      requestOptions
+    );
+  }
+}

@@ -1,0 +1,22 @@
+// this file is @generated
+/**
+ * Role of a normalized chat message. Opencode emits `user` / `assistant`;
+ * anything else (system, tool) is collapsed to `assistant` for the MVP
+ * rendering, which only distinguishes the two bubbles.
+ */
+export const MessageRole = {
+  User: "user",
+  Assistant: "assistant",
+} as const;
+export type MessageRole = (typeof MessageRole)[keyof typeof MessageRole] | (string & {});
+
+/** Converts `MessageRole` values from (`parse`) and to (`serialize`) their JSON form. */
+export const MessageRoleSerializer = {
+  parse(json: any): MessageRole {
+    return json;
+  },
+
+  serialize(value: MessageRole): any {
+    return value;
+  },
+};
