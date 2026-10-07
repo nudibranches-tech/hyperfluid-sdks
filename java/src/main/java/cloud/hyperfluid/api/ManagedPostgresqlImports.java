@@ -2,6 +2,8 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.Page;
+import cloud.hyperfluid.Paginator;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
@@ -18,6 +20,7 @@ import cloud.hyperfluid.streaming.Upload;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -327,6 +330,122 @@ public final class ManagedPostgresqlImports {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
                 .returning(ManagedPostgresqlImportsPage.class);
+    }
+
+    /**
+     * Iterates over every item of {@link #listOrganizationManagedPostgresqlImports}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
+     * @return every item, across pages
+     */
+    public Paginator<ManagedPostgresqlImportResponse> listOrganizationManagedPostgresqlImportsIter(
+            final UUID organizationId, final UUID managedPostgresqlId) {
+        return listOrganizationManagedPostgresqlImportsIter(
+                organizationId,
+                managedPostgresqlId,
+                ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listOrganizationManagedPostgresqlImports}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public Paginator<ManagedPostgresqlImportResponse> listOrganizationManagedPostgresqlImportsIter(
+            final UUID organizationId,
+            final UUID managedPostgresqlId,
+            final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions options) {
+        return listOrganizationManagedPostgresqlImportsIter(
+                organizationId, managedPostgresqlId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listOrganizationManagedPostgresqlImports}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<ManagedPostgresqlImportResponse> listOrganizationManagedPostgresqlImportsIter(
+            final UUID organizationId,
+            final UUID managedPostgresqlId,
+            final RequestOptions requestOptions) {
+        return listOrganizationManagedPostgresqlImportsIter(
+                organizationId,
+                managedPostgresqlId,
+                ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #listOrganizationManagedPostgresqlImports}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<ManagedPostgresqlImportResponse> listOrganizationManagedPostgresqlImportsIter(
+            final UUID organizationId,
+            final UUID managedPostgresqlId,
+            final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions options,
+            final RequestOptions requestOptions) {
+        return new Paginator<>(
+                () ->
+                        pageOfListOrganizationManagedPostgresqlImports(
+                                organizationId, managedPostgresqlId, options, requestOptions));
+    }
+
+    private Page<ManagedPostgresqlImportResponse> pageOfListOrganizationManagedPostgresqlImports(
+            final UUID organizationId,
+            final UUID managedPostgresqlId,
+            final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions options,
+            final RequestOptions requestOptions) {
+        ManagedPostgresqlImportsPage response =
+                listOrganizationManagedPostgresqlImports(
+                        organizationId, managedPostgresqlId, options, requestOptions);
+        List<ManagedPostgresqlImportResponse> items =
+                itemsOfListOrganizationManagedPostgresqlImports(response);
+        Long next =
+                nextOfListOrganizationManagedPostgresqlImports(
+                        response, items, options.page().orElse(0L));
+        return Page.of(
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                pageOfListOrganizationManagedPostgresqlImports(
+                                        organizationId,
+                                        managedPostgresqlId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
+    }
+
+    static List<ManagedPostgresqlImportResponse> itemsOfListOrganizationManagedPostgresqlImports(
+            ManagedPostgresqlImportsPage response) {
+        return Utils.optional(response.data()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfListOrganizationManagedPostgresqlImports(
+            ManagedPostgresqlImportsPage response,
+            List<ManagedPostgresqlImportResponse> items,
+            Long current) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        return current + 1;
     }
 
     /**

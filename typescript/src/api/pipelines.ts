@@ -66,6 +66,7 @@ import {
   UpdateRefRequestSerializer,
 } from "../models/updateRefRequest.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -184,8 +185,30 @@ export class Pipelines {
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
-  /** `GET /api/v1/organizations/{organization_id}/pipelines`. */
+  /**
+   * `GET /api/v1/organizations/{organization_id}/pipelines`.
+   *
+   * Await it for the first page, or iterate it with `for await` over every item of every
+   * page, fetched on demand.
+   */
   public list(
+    organizationId: string,
+    options?: PipelinesListOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<PipelinesPage, PipelineResponseData> {
+    return new PagePromise<PipelinesPage, PipelineResponseData>(
+      {
+        style: "page",
+        items: (page) => page.data,
+        firstPage: 0,
+        fetch: (page) =>
+          this.#list(organizationId, { ...options, page: page }, requestOptions),
+      },
+      options?.page
+    );
+  }
+
+  #list(
     organizationId: string,
     options?: PipelinesListOptions,
     requestOptions?: RequestOptions

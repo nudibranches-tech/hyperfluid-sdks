@@ -78,6 +78,7 @@ import {
   UpdatePropertyDefinitionRequestSerializer,
 } from "../models/updatePropertyDefinitionRequest.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -453,8 +454,36 @@ export class Ontology {
     return request.send(this.requestCtx, ObjectTypeSerializer.parse, requestOptions);
   }
 
-  /** A page of an object type's instances (real rows of its backing table). */
+  /**
+   * A page of an object type's instances (real rows of its backing table).
+   *
+   * Await it for the first page, or iterate it with `for await` over every item of every
+   * page, fetched on demand.
+   */
   public listObjectTypeInstances(
+    organizationId: string,
+    objectTypeId: string,
+    options?: OntologyListObjectTypeInstancesOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<InstancePage, ObjectInstance> {
+    return new PagePromise<InstancePage, ObjectInstance>(
+      {
+        style: "offset",
+        items: (page) => page.instances,
+        hasMore: (page) => page.hasMore,
+        fetch: (offset) =>
+          this.#listObjectTypeInstances(
+            organizationId,
+            objectTypeId,
+            { ...options, offset: offset },
+            requestOptions
+          ),
+      },
+      options?.offset
+    );
+  }
+
+  #listObjectTypeInstances(
     organizationId: string,
     objectTypeId: string,
     options?: OntologyListObjectTypeInstancesOptions,
@@ -494,8 +523,38 @@ export class Ontology {
    * Instances reachable from one instance across a link type — the graph
    * traversal (e.g. a patient's encounters). Resolves the link direction, reads
    * the join value off the source instance, then queries the other side.
+   *
+   * Await it for the first page, or iterate it with `for await` over every item of every
+   * page, fetched on demand.
    */
   public retrieveObjectTypeInstanceLink(
+    organizationId: string,
+    objectTypeId: string,
+    primaryKey: string,
+    linkTypeId: string,
+    options?: OntologyRetrieveObjectTypeInstanceLinkOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<InstancePage, ObjectInstance> {
+    return new PagePromise<InstancePage, ObjectInstance>(
+      {
+        style: "offset",
+        items: (page) => page.instances,
+        hasMore: (page) => page.hasMore,
+        fetch: (offset) =>
+          this.#retrieveObjectTypeInstanceLink(
+            organizationId,
+            objectTypeId,
+            primaryKey,
+            linkTypeId,
+            { ...options, offset: offset },
+            requestOptions
+          ),
+      },
+      options?.offset
+    );
+  }
+
+  #retrieveObjectTypeInstanceLink(
     organizationId: string,
     objectTypeId: string,
     primaryKey: string,

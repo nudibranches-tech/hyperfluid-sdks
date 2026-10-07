@@ -70,6 +70,17 @@ public interface IPetiteRequeteApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Every item of <see cref="ListHarborTinyQueryHistoryAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<QueryHistoryPage, QueryHistoryEntry> ListHarborTinyQueryHistoryAutoPagingAsync(
+        Guid harborId,
+        PetiteRequeteListHarborTinyQueryHistoryOptions? options = null,
+        RequestOptions? requestOptions = null
+    );
+
     /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/tiny-query/queries</c>.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -81,6 +92,17 @@ public interface IPetiteRequeteApi
         PetiteRequeteListHarborTinyQueryQueriesOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Every item of <see cref="ListHarborTinyQueryQueriesAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<SavedQueriesPage, SavedQuery> ListHarborTinyQueryQueriesAutoPagingAsync(
+        Guid harborId,
+        PetiteRequeteListHarborTinyQueryQueriesOptions? options = null,
+        RequestOptions? requestOptions = null
     );
 
     /// <summary>Calls <c>POST /api/v1/tiny-query/cancel/{trino_query_id}</c>.</summary>
@@ -504,6 +526,33 @@ public sealed partial class PetiteRequeteApi : IPetiteRequeteApi
     }
 
     /// <inheritdoc/>
+    public AsyncPager<QueryHistoryPage, QueryHistoryEntry> ListHarborTinyQueryHistoryAutoPagingAsync(
+        Guid harborId,
+        PetiteRequeteListHarborTinyQueryHistoryOptions? options = null,
+        RequestOptions? requestOptions = null
+    )
+    {
+        return Paging.Numbered<QueryHistoryPage, QueryHistoryEntry>(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                ListHarborTinyQueryHistoryAsync(
+                    harborId,
+                    (options ?? new()) with
+                    {
+                        Page = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            page => page.Data,
+            null,
+            null
+        );
+    }
+
+    /// <inheritdoc/>
     public async Task<SavedQueriesPage> ListHarborTinyQueryQueriesAsync(
         Guid harborId,
         PetiteRequeteListHarborTinyQueryQueriesOptions? options = null,
@@ -515,6 +564,33 @@ public sealed partial class PetiteRequeteApi : IPetiteRequeteApi
             .ListHarborTinyQueryQueriesAsync(harborId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public AsyncPager<SavedQueriesPage, SavedQuery> ListHarborTinyQueryQueriesAutoPagingAsync(
+        Guid harborId,
+        PetiteRequeteListHarborTinyQueryQueriesOptions? options = null,
+        RequestOptions? requestOptions = null
+    )
+    {
+        return Paging.Numbered<SavedQueriesPage, SavedQuery>(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                ListHarborTinyQueryQueriesAsync(
+                    harborId,
+                    (options ?? new()) with
+                    {
+                        Page = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            page => page.Data,
+            null,
+            null
+        );
     }
 
     /// <inheritdoc/>

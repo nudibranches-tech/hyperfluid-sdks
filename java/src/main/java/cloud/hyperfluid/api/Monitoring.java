@@ -2,9 +2,12 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.Page;
+import cloud.hyperfluid.Paginator;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
+import cloud.hyperfluid.models.BifrostEventDto;
 import cloud.hyperfluid.models.BifrostEventStatus;
 import cloud.hyperfluid.models.BifrostEventsResponse;
 import cloud.hyperfluid.models.BifrostOverviewResponse;
@@ -29,6 +32,7 @@ import cloud.hyperfluid.models.TopDimension;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -445,6 +449,90 @@ public final class Monitoring {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
                 .options(requestOptions)
                 .returning(BifrostEventsResponse.class);
+    }
+
+    /**
+     * Iterates over every item of {@link #listBifrostEvents}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return every item, across pages
+     */
+    public Paginator<BifrostEventDto> listBifrostEventsIter(final UUID organizationId) {
+        return listBifrostEventsIter(
+                organizationId, MonitoringListBifrostEventsOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listBifrostEvents}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public Paginator<BifrostEventDto> listBifrostEventsIter(
+            final UUID organizationId, final MonitoringListBifrostEventsOptions options) {
+        return listBifrostEventsIter(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listBifrostEvents}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<BifrostEventDto> listBifrostEventsIter(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return listBifrostEventsIter(
+                organizationId, MonitoringListBifrostEventsOptions.none(), requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #listBifrostEvents}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<BifrostEventDto> listBifrostEventsIter(
+            final UUID organizationId,
+            final MonitoringListBifrostEventsOptions options,
+            final RequestOptions requestOptions) {
+        return new Paginator<>(
+                () -> pageOfListBifrostEvents(organizationId, options, requestOptions));
+    }
+
+    private Page<BifrostEventDto> pageOfListBifrostEvents(
+            final UUID organizationId,
+            final MonitoringListBifrostEventsOptions options,
+            final RequestOptions requestOptions) {
+        BifrostEventsResponse response = listBifrostEvents(organizationId, options, requestOptions);
+        List<BifrostEventDto> items = itemsOfListBifrostEvents(response);
+        String next = nextOfListBifrostEvents(response, items, options.cursor().orElse(null));
+        return Page.of(
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                pageOfListBifrostEvents(
+                                        organizationId,
+                                        options.toBuilder().cursor(next).build(),
+                                        requestOptions));
+    }
+
+    static List<BifrostEventDto> itemsOfListBifrostEvents(BifrostEventsResponse response) {
+        return Utils.optional(response.events()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static String nextOfListBifrostEvents(
+            BifrostEventsResponse response, List<BifrostEventDto> items, String current) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        String next = Utils.optional(response.nextCursor()).map(Object::toString).orElse(null);
+        return next == null || next.isEmpty() || next.equals(current) ? null : next;
     }
 
     /**

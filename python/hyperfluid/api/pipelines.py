@@ -37,6 +37,13 @@ from ..models import (
     UpdateRefRequest,
 )
 from ..serialization import UNSET, Unset, to_json_value
+from ._pagination import (
+    AsyncPaginator,
+    PagePaging,
+    SyncPage,
+    async_first_page,
+    first_page,
+)
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from .common import (
     ApiBaseAsync,
@@ -57,7 +64,7 @@ class AsyncPipelines(ApiBaseAsync):
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncPipelinesWithRawResponse(self)
 
-    async def list(
+    def list(
         self,
         organization_id: UUID,
         *,
@@ -71,43 +78,51 @@ class AsyncPipelines(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> PipelinesPage:
-        """`GET /api/v1/organizations/{organization_id}/pipelines`.
+    ) -> AsyncPaginator[PipelineResponseData, PipelinesPage]:
+        """`GET /api/v1/organizations/{organization_id}/pipelines`: the first page, iterate it for every item.
 
         :param page: Zero-based page index. Absent or omitted defaults to the first page.
         :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
         :param search: Case-insensitive substring match on the pipeline name. Absent matches every name.
         :param status: Filter by suspend state. Absent behaves like `all`.
         :param harbor_id: Restrict to one harbor of this organization (exact match). Absent matches every pipeline in the org."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "page": page,
-                        "limit": limit,
-                        "search": search,
-                        "status": status,
-                        "harbor_id": harbor_id,
+
+        async def fetch(page_param: int | None) -> PipelinesPage:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/pipelines",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "page": page_param,
+                            "limit": limit,
+                            "search": search,
+                            "status": status,
+                            "harbor_id": harbor_id,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, PipelinesPage)
+
+        paging = PagePaging[PipelinesPage, PipelineResponseData](
+            items=lambda body: body.data,
+            first_page=0,
         )
-        return decode_response(response, PipelinesPage)
+        return AsyncPaginator(lambda: async_first_page(fetch, page, paging))
 
     async def get_pipelines_stats(
         self,
@@ -1006,43 +1021,51 @@ class Pipelines(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> PipelinesPage:
-        """`GET /api/v1/organizations/{organization_id}/pipelines`.
+    ) -> SyncPage[PipelineResponseData, PipelinesPage]:
+        """`GET /api/v1/organizations/{organization_id}/pipelines`: the first page, iterate it for every item.
 
         :param page: Zero-based page index. Absent or omitted defaults to the first page.
         :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
         :param search: Case-insensitive substring match on the pipeline name. Absent matches every name.
         :param status: Filter by suspend state. Absent behaves like `all`.
         :param harbor_id: Restrict to one harbor of this organization (exact match). Absent matches every pipeline in the org."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "page": page,
-                        "limit": limit,
-                        "search": search,
-                        "status": status,
-                        "harbor_id": harbor_id,
+
+        def fetch(page_param: int | None) -> PipelinesPage:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/pipelines",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "page": page_param,
+                            "limit": limit,
+                            "search": search,
+                            "status": status,
+                            "harbor_id": harbor_id,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, PipelinesPage)
+
+        paging = PagePaging[PipelinesPage, PipelineResponseData](
+            items=lambda body: body.data,
+            first_page=0,
         )
-        return decode_response(response, PipelinesPage)
+        return first_page(fetch, page, paging)
 
     def get_pipelines_stats(
         self,

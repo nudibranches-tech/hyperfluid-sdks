@@ -33,6 +33,17 @@ public interface IPipelinesApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Every item of <see cref="ListAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<PipelinesPage, PipelineResponseData> ListAutoPagingAsync(
+        Guid organizationId,
+        PipelinesListOptions? options = null,
+        RequestOptions? requestOptions = null
+    );
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/pipelines/stats</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -667,6 +678,25 @@ public sealed partial class PipelinesApi : IPipelinesApi
             .ListAsync(organizationId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public AsyncPager<PipelinesPage, PipelineResponseData> ListAutoPagingAsync(
+        Guid organizationId,
+        PipelinesListOptions? options = null,
+        RequestOptions? requestOptions = null
+    )
+    {
+        return Paging.Numbered<PipelinesPage, PipelineResponseData>(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                ListAsync(organizationId, (options ?? new()) with { Page = (long)param }, requestOptions, ct),
+            page => page.Data,
+            null,
+            null
+        );
     }
 
     /// <inheritdoc/>

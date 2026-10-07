@@ -2,6 +2,8 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.Page;
+import cloud.hyperfluid.Paginator;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
@@ -1246,6 +1248,116 @@ public final class Ontology {
     }
 
     /**
+     * Iterates over every item of {@link #listObjectTypeInstances}, fetching further pages on
+     * demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param objectTypeId the {@code object_type_id} path parameter
+     * @return every item, across pages
+     */
+    public Paginator<ObjectInstance> listObjectTypeInstancesIter(
+            final UUID organizationId, final UUID objectTypeId) {
+        return listObjectTypeInstancesIter(
+                organizationId,
+                objectTypeId,
+                OntologyListObjectTypeInstancesOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listObjectTypeInstances}, fetching further pages on
+     * demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param objectTypeId the {@code object_type_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public Paginator<ObjectInstance> listObjectTypeInstancesIter(
+            final UUID organizationId,
+            final UUID objectTypeId,
+            final OntologyListObjectTypeInstancesOptions options) {
+        return listObjectTypeInstancesIter(
+                organizationId, objectTypeId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listObjectTypeInstances}, fetching further pages on
+     * demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param objectTypeId the {@code object_type_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<ObjectInstance> listObjectTypeInstancesIter(
+            final UUID organizationId,
+            final UUID objectTypeId,
+            final RequestOptions requestOptions) {
+        return listObjectTypeInstancesIter(
+                organizationId,
+                objectTypeId,
+                OntologyListObjectTypeInstancesOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #listObjectTypeInstances}, fetching further pages on
+     * demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param objectTypeId the {@code object_type_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<ObjectInstance> listObjectTypeInstancesIter(
+            final UUID organizationId,
+            final UUID objectTypeId,
+            final OntologyListObjectTypeInstancesOptions options,
+            final RequestOptions requestOptions) {
+        return new Paginator<>(
+                () ->
+                        pageOfListObjectTypeInstances(
+                                organizationId, objectTypeId, options, requestOptions));
+    }
+
+    private Page<ObjectInstance> pageOfListObjectTypeInstances(
+            final UUID organizationId,
+            final UUID objectTypeId,
+            final OntologyListObjectTypeInstancesOptions options,
+            final RequestOptions requestOptions) {
+        InstancePage response =
+                listObjectTypeInstances(organizationId, objectTypeId, options, requestOptions);
+        List<ObjectInstance> items = itemsOfListObjectTypeInstances(response);
+        Long next = nextOfListObjectTypeInstances(response, items, options.offset().orElse(0L));
+        return Page.of(
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                pageOfListObjectTypeInstances(
+                                        organizationId,
+                                        objectTypeId,
+                                        options.toBuilder().offset(next).build(),
+                                        requestOptions));
+    }
+
+    static List<ObjectInstance> itemsOfListObjectTypeInstances(InstancePage response) {
+        return Utils.optional(response.instances()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfListObjectTypeInstances(
+            InstancePage response, List<ObjectInstance> items, Long current) {
+        if (items.isEmpty() || !Utils.optional(response.hasMore()).orElse(true)) {
+            return null;
+        }
+        Long next = current + items.size();
+        return next;
+    }
+
+    /**
      * One instance by its primary-key value.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -1470,6 +1582,158 @@ public final class Ontology {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
                 .options(requestOptions)
                 .returning(InstancePage.class);
+    }
+
+    /**
+     * Iterates over every item of {@link #retrieveObjectTypeInstanceLink}, fetching further pages
+     * on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param objectTypeId the {@code object_type_id} path parameter
+     * @param primaryKey the {@code primary_key} path parameter
+     * @param linkTypeId the {@code link_type_id} path parameter
+     * @return every item, across pages
+     */
+    public Paginator<ObjectInstance> retrieveObjectTypeInstanceLinkIter(
+            final UUID organizationId,
+            final UUID objectTypeId,
+            final String primaryKey,
+            final UUID linkTypeId) {
+        return retrieveObjectTypeInstanceLinkIter(
+                organizationId,
+                objectTypeId,
+                primaryKey,
+                linkTypeId,
+                OntologyRetrieveObjectTypeInstanceLinkOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #retrieveObjectTypeInstanceLink}, fetching further pages
+     * on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param objectTypeId the {@code object_type_id} path parameter
+     * @param primaryKey the {@code primary_key} path parameter
+     * @param linkTypeId the {@code link_type_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public Paginator<ObjectInstance> retrieveObjectTypeInstanceLinkIter(
+            final UUID organizationId,
+            final UUID objectTypeId,
+            final String primaryKey,
+            final UUID linkTypeId,
+            final OntologyRetrieveObjectTypeInstanceLinkOptions options) {
+        return retrieveObjectTypeInstanceLinkIter(
+                organizationId,
+                objectTypeId,
+                primaryKey,
+                linkTypeId,
+                options,
+                RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #retrieveObjectTypeInstanceLink}, fetching further pages
+     * on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param objectTypeId the {@code object_type_id} path parameter
+     * @param primaryKey the {@code primary_key} path parameter
+     * @param linkTypeId the {@code link_type_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<ObjectInstance> retrieveObjectTypeInstanceLinkIter(
+            final UUID organizationId,
+            final UUID objectTypeId,
+            final String primaryKey,
+            final UUID linkTypeId,
+            final RequestOptions requestOptions) {
+        return retrieveObjectTypeInstanceLinkIter(
+                organizationId,
+                objectTypeId,
+                primaryKey,
+                linkTypeId,
+                OntologyRetrieveObjectTypeInstanceLinkOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #retrieveObjectTypeInstanceLink}, fetching further pages
+     * on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param objectTypeId the {@code object_type_id} path parameter
+     * @param primaryKey the {@code primary_key} path parameter
+     * @param linkTypeId the {@code link_type_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<ObjectInstance> retrieveObjectTypeInstanceLinkIter(
+            final UUID organizationId,
+            final UUID objectTypeId,
+            final String primaryKey,
+            final UUID linkTypeId,
+            final OntologyRetrieveObjectTypeInstanceLinkOptions options,
+            final RequestOptions requestOptions) {
+        return new Paginator<>(
+                () ->
+                        pageOfRetrieveObjectTypeInstanceLink(
+                                organizationId,
+                                objectTypeId,
+                                primaryKey,
+                                linkTypeId,
+                                options,
+                                requestOptions));
+    }
+
+    private Page<ObjectInstance> pageOfRetrieveObjectTypeInstanceLink(
+            final UUID organizationId,
+            final UUID objectTypeId,
+            final String primaryKey,
+            final UUID linkTypeId,
+            final OntologyRetrieveObjectTypeInstanceLinkOptions options,
+            final RequestOptions requestOptions) {
+        InstancePage response =
+                retrieveObjectTypeInstanceLink(
+                        organizationId,
+                        objectTypeId,
+                        primaryKey,
+                        linkTypeId,
+                        options,
+                        requestOptions);
+        List<ObjectInstance> items = itemsOfRetrieveObjectTypeInstanceLink(response);
+        Long next =
+                nextOfRetrieveObjectTypeInstanceLink(response, items, options.offset().orElse(0L));
+        return Page.of(
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                pageOfRetrieveObjectTypeInstanceLink(
+                                        organizationId,
+                                        objectTypeId,
+                                        primaryKey,
+                                        linkTypeId,
+                                        options.toBuilder().offset(next).build(),
+                                        requestOptions));
+    }
+
+    static List<ObjectInstance> itemsOfRetrieveObjectTypeInstanceLink(InstancePage response) {
+        return Utils.optional(response.instances()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfRetrieveObjectTypeInstanceLink(
+            InstancePage response, List<ObjectInstance> items, Long current) {
+        if (items.isEmpty() || !Utils.optional(response.hasMore()).orElse(true)) {
+            return null;
+        }
+        Long next = current + items.size();
+        return next;
     }
 
     /**

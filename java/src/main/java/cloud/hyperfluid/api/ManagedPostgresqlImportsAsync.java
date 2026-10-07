@@ -2,6 +2,8 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.AsyncPage;
+import cloud.hyperfluid.AsyncPaginator;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.AbortManagedPostgresqlImportUploadRequestBody;
 import cloud.hyperfluid.models.CompleteManagedPostgresqlImportUploadRequestBody;
@@ -14,6 +16,7 @@ import cloud.hyperfluid.models.PrepareManagedPostgresqlImportUploadResponse;
 import cloud.hyperfluid.models.UploadManagedPostgresqlImportResponse;
 import cloud.hyperfluid.streaming.Upload;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -194,6 +197,119 @@ public final class ManagedPostgresqlImportsAsync {
         return sync.exchangeListOrganizationManagedPostgresqlImports(
                         organizationId, managedPostgresqlId, options, requestOptions)
                 .sendAsync();
+    }
+
+    /**
+     * Iterates over every item of {@link #listOrganizationManagedPostgresqlImports}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
+     * @return every item, across pages
+     */
+    public AsyncPaginator<ManagedPostgresqlImportResponse>
+            listOrganizationManagedPostgresqlImportsIter(
+                    final UUID organizationId, final UUID managedPostgresqlId) {
+        return listOrganizationManagedPostgresqlImportsIter(
+                organizationId,
+                managedPostgresqlId,
+                ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listOrganizationManagedPostgresqlImports}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public AsyncPaginator<ManagedPostgresqlImportResponse>
+            listOrganizationManagedPostgresqlImportsIter(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
+                            options) {
+        return listOrganizationManagedPostgresqlImportsIter(
+                organizationId, managedPostgresqlId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listOrganizationManagedPostgresqlImports}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<ManagedPostgresqlImportResponse>
+            listOrganizationManagedPostgresqlImportsIter(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final RequestOptions requestOptions) {
+        return listOrganizationManagedPostgresqlImportsIter(
+                organizationId,
+                managedPostgresqlId,
+                ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #listOrganizationManagedPostgresqlImports}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<ManagedPostgresqlImportResponse>
+            listOrganizationManagedPostgresqlImportsIter(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
+                            options,
+                    final RequestOptions requestOptions) {
+        return new AsyncPaginator<>(
+                () ->
+                        pageOfListOrganizationManagedPostgresqlImports(
+                                organizationId, managedPostgresqlId, options, requestOptions));
+    }
+
+    private CompletableFuture<AsyncPage<ManagedPostgresqlImportResponse>>
+            pageOfListOrganizationManagedPostgresqlImports(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
+                            options,
+                    final RequestOptions requestOptions) {
+        return listOrganizationManagedPostgresqlImports(
+                        organizationId, managedPostgresqlId, options, requestOptions)
+                .thenApply(
+                        response -> {
+                            List<ManagedPostgresqlImportResponse> items =
+                                    ManagedPostgresqlImports
+                                            .itemsOfListOrganizationManagedPostgresqlImports(
+                                                    response);
+                            Long next =
+                                    ManagedPostgresqlImports
+                                            .nextOfListOrganizationManagedPostgresqlImports(
+                                                    response, items, options.page().orElse(0L));
+                            return AsyncPage.of(
+                                    items,
+                                    next == null
+                                            ? null
+                                            : () ->
+                                                    pageOfListOrganizationManagedPostgresqlImports(
+                                                            organizationId,
+                                                            managedPostgresqlId,
+                                                            options.toBuilder().page(next).build(),
+                                                            requestOptions));
+                        });
     }
 
     /**

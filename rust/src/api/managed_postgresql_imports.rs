@@ -187,6 +187,42 @@ impl ManagedPostgresqlImports {
         .json(&self.cfg)
     }
 
+    /// Every item of [`Self::list_organization_managed_postgresql_imports`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn list_organization_managed_postgresql_imports_iter(
+        &self,
+        organization_id: uuid::Uuid,
+        managed_postgresql_id: uuid::Uuid,
+        options: impl Into<
+            Option<ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions>,
+        >,
+    ) -> crate::api::Paginator<
+        crate::models::ManagedPostgresqlImportsPage,
+        crate::models::ManagedPostgresqlImportResponse,
+    > {
+        static WALK: crate::api::pagination::Walk<
+            ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions,
+        > = crate::api::pagination::Walk::Page {
+            first: 0,
+            get: |options| options.page,
+            set: |options, position| options.page = Some(position),
+        };
+        let this = self.clone();
+        let call = move |options: ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions| {
+            this.list_organization_managed_postgresql_imports(
+                organization_id.clone(), managed_postgresql_id.clone(),
+
+                options,
+            )
+        };
+        crate::api::Paginator::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::MANAGED_POSTGRESQL_IMPORTS_LIST_ORGANIZATION_MANAGED_POSTGRESQL_IMPORTS,
+            call,
+        )
+    }
+
     /// `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/abort-multipart`.
     ///
     /// # Errors

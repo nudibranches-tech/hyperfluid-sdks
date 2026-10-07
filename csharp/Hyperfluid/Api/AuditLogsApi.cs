@@ -31,6 +31,18 @@ public interface IAuditLogsApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Every item of <see cref="GetAuditLogsHandlerAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<
+        PaginatedResponseListAuditLogItem,
+        PaginatedResponseListAuditLogItemDataItem
+    > GetAuditLogsHandlerAutoPagingAsync(
+        AuditLogsGetAuditLogsHandlerOptions options,
+        RequestOptions? requestOptions = null
+    );
+
     /// <summary>
     /// List the unified audit log for an organization.
     /// </summary>
@@ -45,6 +57,17 @@ public interface IAuditLogsApi
         AuditLogsGetAuditLogHandlerOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Every item of <see cref="GetAuditLogHandlerAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<PaginatedResponseAuditEntry, PaginatedResponseAuditEntryDataItem> GetAuditLogHandlerAutoPagingAsync(
+        Guid organizationId,
+        AuditLogsGetAuditLogHandlerOptions? options = null,
+        RequestOptions? requestOptions = null
     );
 
     /// <summary>
@@ -89,6 +112,17 @@ public interface IAuditLogsApi
         AuditLogsListSecurityDecisionsOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Every item of <see cref="ListSecurityDecisionsAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<ListSecurityDecisionsResponse, SecurityDecisionLogResponse> ListSecurityDecisionsAutoPagingAsync(
+        Guid organizationId,
+        AuditLogsListSecurityDecisionsOptions? options = null,
+        RequestOptions? requestOptions = null
     );
 
     /// <summary>
@@ -206,6 +240,27 @@ public sealed partial class AuditLogsApi : IAuditLogsApi
     }
 
     /// <inheritdoc/>
+    public AsyncPager<
+        PaginatedResponseListAuditLogItem,
+        PaginatedResponseListAuditLogItemDataItem
+    > GetAuditLogsHandlerAutoPagingAsync(
+        AuditLogsGetAuditLogsHandlerOptions options,
+        RequestOptions? requestOptions = null
+    )
+    {
+        ArgumentNullException.ThrowIfNull(options);
+        return Paging.Numbered<PaginatedResponseListAuditLogItem, PaginatedResponseListAuditLogItemDataItem>(
+            options.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) => GetAuditLogsHandlerAsync(options with { Page = (long)param }, requestOptions, ct),
+            page => page.Data,
+            null,
+            null
+        );
+    }
+
+    /// <inheritdoc/>
     public async Task<PaginatedResponseAuditEntry> GetAuditLogHandlerAsync(
         Guid organizationId,
         AuditLogsGetAuditLogHandlerOptions? options = null,
@@ -217,6 +272,36 @@ public sealed partial class AuditLogsApi : IAuditLogsApi
             .GetAuditLogHandlerAsync(organizationId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public AsyncPager<
+        PaginatedResponseAuditEntry,
+        PaginatedResponseAuditEntryDataItem
+    > GetAuditLogHandlerAutoPagingAsync(
+        Guid organizationId,
+        AuditLogsGetAuditLogHandlerOptions? options = null,
+        RequestOptions? requestOptions = null
+    )
+    {
+        return Paging.Numbered<PaginatedResponseAuditEntry, PaginatedResponseAuditEntryDataItem>(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                GetAuditLogHandlerAsync(
+                    organizationId,
+                    (options ?? new()) with
+                    {
+                        Page = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            page => page.Data,
+            null,
+            null
+        );
     }
 
     /// <inheritdoc/>
@@ -258,6 +343,33 @@ public sealed partial class AuditLogsApi : IAuditLogsApi
             .ListSecurityDecisionsAsync(organizationId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public AsyncPager<ListSecurityDecisionsResponse, SecurityDecisionLogResponse> ListSecurityDecisionsAutoPagingAsync(
+        Guid organizationId,
+        AuditLogsListSecurityDecisionsOptions? options = null,
+        RequestOptions? requestOptions = null
+    )
+    {
+        return Paging.Numbered<ListSecurityDecisionsResponse, SecurityDecisionLogResponse>(
+            options?.Offset ?? 0,
+            1,
+            pages: false,
+            (param, ct) =>
+                ListSecurityDecisionsAsync(
+                    organizationId,
+                    (options ?? new()) with
+                    {
+                        Offset = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            page => page.Logs,
+            null,
+            null
+        );
     }
 
     /// <inheritdoc/>

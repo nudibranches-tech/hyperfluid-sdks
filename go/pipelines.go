@@ -131,8 +131,8 @@ type Pipelines struct {
 	client *Client
 }
 
-// List sends GET /api/v1/organizations/{organization_id}/pipelines.
-func (a *Pipelines) List(ctx context.Context, organizationID uuid.UUID, options *PipelinesListOptions, opts ...RequestOption) (*PipelinesPage, error) {
+// fetchList sends GET /api/v1/organizations/{organization_id}/pipelines and decodes the response, for [Pipelines.List].
+func (a *Pipelines) fetchList(ctx context.Context, organizationID uuid.UUID, options *PipelinesListOptions, opts ...RequestOption) (*PipelinesPage, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/pipelines", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
@@ -160,6 +160,45 @@ func (a *Pipelines) List(ctx context.Context, organizationID uuid.UUID, options 
 		return nil, err
 	}
 	return &out, nil
+}
+
+// PipelinesListPage is a page of [Pipelines.List], whose Body is the whole response.
+type PipelinesListPage = Page[PipelineResponseData, *PipelinesPage]
+
+// List sends GET /api/v1/organizations/{organization_id}/pipelines and returns the first page of results.
+//
+// [Pipelines.ListAutoPaging] iterates over every item instead.
+func (a *Pipelines) List(ctx context.Context, organizationID uuid.UUID, options *PipelinesListOptions, opts ...RequestOption) (*PipelinesListPage, error) {
+	var params PipelinesListOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchList(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &PipelinesListPage{Items: resp.Data, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	current := int64(0)
+	if params.Page != nil {
+		current = *params.Page
+	}
+	next := current + 1
+	params.Page = &next
+	page.next = func(ctx context.Context) (*PipelinesListPage, error) {
+		return a.List(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListAutoPaging iterates over every item of [Pipelines.List], fetching
+// further pages on demand.
+func (a *Pipelines) ListAutoPaging(ctx context.Context, organizationID uuid.UUID, options *PipelinesListOptions, opts ...RequestOption) *AutoPager[PipelineResponseData] {
+	return newAutoPager(ctx, func(ctx context.Context) (*PipelinesListPage, error) {
+		return a.List(ctx, organizationID, options, opts...)
+	})
 }
 
 // GetPipelinesStats sends GET /api/v1/organizations/{organization_id}/pipelines/stats.

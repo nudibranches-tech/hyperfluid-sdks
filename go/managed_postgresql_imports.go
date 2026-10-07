@@ -72,8 +72,8 @@ func (a *ManagedPostgresqlImports) DeleteCrd(ctx context.Context, organizationID
 	return a.client.execute(ctx, req, nil)
 }
 
-// ListOrganizationManagedPostgresqlImports sends GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports.
-func (a *ManagedPostgresqlImports) ListOrganizationManagedPostgresqlImports(ctx context.Context, organizationID uuid.UUID, managedPostgresqlID uuid.UUID, options *ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions, opts ...RequestOption) (*ManagedPostgresqlImportsPage, error) {
+// fetchListOrganizationManagedPostgresqlImports sends GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports and decodes the response, for [ManagedPostgresqlImports.ListOrganizationManagedPostgresqlImports].
+func (a *ManagedPostgresqlImports) fetchListOrganizationManagedPostgresqlImports(ctx context.Context, organizationID uuid.UUID, managedPostgresqlID uuid.UUID, options *ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions, opts ...RequestOption) (*ManagedPostgresqlImportsPage, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("managed_postgresql_id", managedPostgresqlID, "simple", false)
@@ -93,6 +93,45 @@ func (a *ManagedPostgresqlImports) ListOrganizationManagedPostgresqlImports(ctx 
 		return nil, err
 	}
 	return &out, nil
+}
+
+// ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage is a page of [ManagedPostgresqlImports.ListOrganizationManagedPostgresqlImports], whose Body is the whole response.
+type ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage = Page[ManagedPostgresqlImportResponse, *ManagedPostgresqlImportsPage]
+
+// ListOrganizationManagedPostgresqlImports sends GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports and returns the first page of results.
+//
+// [ManagedPostgresqlImports.ListOrganizationManagedPostgresqlImportsAutoPaging] iterates over every item instead.
+func (a *ManagedPostgresqlImports) ListOrganizationManagedPostgresqlImports(ctx context.Context, organizationID uuid.UUID, managedPostgresqlID uuid.UUID, options *ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions, opts ...RequestOption) (*ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage, error) {
+	var params ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchListOrganizationManagedPostgresqlImports(ctx, organizationID, managedPostgresqlID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage{Items: resp.Data, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	current := int64(0)
+	if params.Page != nil {
+		current = *params.Page
+	}
+	next := current + 1
+	params.Page = &next
+	page.next = func(ctx context.Context) (*ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage, error) {
+		return a.ListOrganizationManagedPostgresqlImports(ctx, organizationID, managedPostgresqlID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListOrganizationManagedPostgresqlImportsAutoPaging iterates over every item of [ManagedPostgresqlImports.ListOrganizationManagedPostgresqlImports], fetching
+// further pages on demand.
+func (a *ManagedPostgresqlImports) ListOrganizationManagedPostgresqlImportsAutoPaging(ctx context.Context, organizationID uuid.UUID, managedPostgresqlID uuid.UUID, options *ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions, opts ...RequestOption) *AutoPager[ManagedPostgresqlImportResponse] {
+	return newAutoPager(ctx, func(ctx context.Context) (*ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage, error) {
+		return a.ListOrganizationManagedPostgresqlImports(ctx, organizationID, managedPostgresqlID, options, opts...)
+	})
 }
 
 // ImportsAbortMultipartOrganizationManagedPostgresql sends POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/abort-multipart.

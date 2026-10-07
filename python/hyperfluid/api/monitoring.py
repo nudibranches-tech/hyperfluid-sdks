@@ -8,6 +8,7 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
+    BifrostEventDto,
     BifrostEventsResponse,
     BifrostEventStatus,
     BifrostOverviewResponse,
@@ -32,6 +33,13 @@ from ..models import (
     TopDimension,
 )
 from ..serialization import UNSET, Unset, to_json_value
+from ._pagination import (
+    AsyncPaginator,
+    CursorPaging,
+    SyncPage,
+    async_first_page,
+    first_page,
+)
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from .common import (
     ApiBaseAsync,
@@ -175,7 +183,7 @@ class AsyncMonitoring(ApiBaseAsync):
         )
         return decode_response(response, ResourceLogsResponse)
 
-    async def list_bifrost_events(
+    def list_bifrost_events(
         self,
         organization_id: UUID,
         *,
@@ -190,7 +198,7 @@ class AsyncMonitoring(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> BifrostEventsResponse:
+    ) -> AsyncPaginator[BifrostEventDto, BifrostEventsResponse]:
         """Get the Bifrost data-consumption audit event feed (paginated, newest
         first). Restricted to organization editors/admins — the per-event feed
         names who touched sensitive data (mirrors `get_monitoring_logs`'s gate).
@@ -198,36 +206,44 @@ class AsyncMonitoring(ApiBaseAsync):
         :param search: Free-text search, matched case-insensitively as a substring against the raw event line (fingerprint/table/principal — whichever field the term appears in).
         :param cursor: Opaque pagination cursor from a previous page's `next_cursor`. Absent for the first page.
         :param limit: Page size, clamped to 1..=500 (default 100)."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/monitoring/bifrost/events",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "range": range,
-                        "search": search,
-                        "protocol": protocol,
-                        "status": status,
-                        "cursor": cursor,
-                        "limit": limit,
+
+        async def fetch(page_param: str | None) -> BifrostEventsResponse:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/monitoring/bifrost/events",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "range": range,
+                            "search": search,
+                            "protocol": protocol,
+                            "status": status,
+                            "cursor": page_param,
+                            "limit": limit,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, BifrostEventsResponse)
+
+        paging = CursorPaging[BifrostEventsResponse, BifrostEventDto](
+            items=lambda body: body.events,
+            next_cursor=lambda body: body.next_cursor,
         )
-        return decode_response(response, BifrostEventsResponse)
+        return AsyncPaginator(lambda: async_first_page(fetch, cursor, paging))
 
     async def retrieve_bifrost_overview(
         self,
@@ -2057,7 +2073,7 @@ class Monitoring(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> BifrostEventsResponse:
+    ) -> SyncPage[BifrostEventDto, BifrostEventsResponse]:
         """Get the Bifrost data-consumption audit event feed (paginated, newest
         first). Restricted to organization editors/admins — the per-event feed
         names who touched sensitive data (mirrors `get_monitoring_logs`'s gate).
@@ -2065,36 +2081,44 @@ class Monitoring(ApiBaseSync):
         :param search: Free-text search, matched case-insensitively as a substring against the raw event line (fingerprint/table/principal — whichever field the term appears in).
         :param cursor: Opaque pagination cursor from a previous page's `next_cursor`. Absent for the first page.
         :param limit: Page size, clamped to 1..=500 (default 100)."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/monitoring/bifrost/events",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "range": range,
-                        "search": search,
-                        "protocol": protocol,
-                        "status": status,
-                        "cursor": cursor,
-                        "limit": limit,
+
+        def fetch(page_param: str | None) -> BifrostEventsResponse:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/monitoring/bifrost/events",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "range": range,
+                            "search": search,
+                            "protocol": protocol,
+                            "status": status,
+                            "cursor": page_param,
+                            "limit": limit,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, BifrostEventsResponse)
+
+        paging = CursorPaging[BifrostEventsResponse, BifrostEventDto](
+            items=lambda body: body.events,
+            next_cursor=lambda body: body.next_cursor,
         )
-        return decode_response(response, BifrostEventsResponse)
+        return first_page(fetch, cursor, paging)
 
     def retrieve_bifrost_overview(
         self,

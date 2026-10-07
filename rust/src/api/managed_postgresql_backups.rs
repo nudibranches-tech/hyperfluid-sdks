@@ -156,6 +156,42 @@ impl ManagedPostgresqlBackups {
         .json(&self.cfg)
     }
 
+    /// Every item of [`Self::list_organization_managed_postgresql_backups`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn list_organization_managed_postgresql_backups_iter(
+        &self,
+        organization_id: uuid::Uuid,
+        managed_postgresql_id: uuid::Uuid,
+        options: impl Into<
+            Option<ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions>,
+        >,
+    ) -> crate::api::Paginator<
+        crate::models::ManagedPostgresqlBackupsPage,
+        crate::models::ManagedPostgresqlBackupResponse,
+    > {
+        static WALK: crate::api::pagination::Walk<
+            ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions,
+        > = crate::api::pagination::Walk::Page {
+            first: 0,
+            get: |options| options.page,
+            set: |options, position| options.page = Some(position),
+        };
+        let this = self.clone();
+        let call = move |options: ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions| {
+            this.list_organization_managed_postgresql_backups(
+                organization_id.clone(), managed_postgresql_id.clone(),
+
+                options,
+            )
+        };
+        crate::api::Paginator::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::MANAGED_POSTGRESQL_BACKUPS_LIST_ORGANIZATION_MANAGED_POSTGRESQL_BACKUPS,
+            call,
+        )
+    }
+
     /// `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups/crd`.
     ///
     /// # Errors

@@ -5,6 +5,7 @@ import {
   type CreditBudgetsResponse,
   CreditBudgetsResponseSerializer,
 } from "../models/creditBudgetsResponse.js";
+import type { CreditLedgerLine } from "../models/creditLedgerLine.js";
 import {
   type CreditLedgerResponse,
   CreditLedgerResponseSerializer,
@@ -19,6 +20,7 @@ import {
 } from "../models/setKeyBudgetBody.js";
 import { type SpendBudget, SpendBudgetSerializer } from "../models/spendBudget.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -134,8 +136,34 @@ export class LlmCredits {
     );
   }
 
-  /** The statement, newest first. */
+  /**
+   * The statement, newest first.
+   *
+   * Await it for the first page, or iterate it with `for await` over every item of every
+   * page, fetched on demand.
+   */
   public retrieveOrganizationSapienceCreditsLedger(
+    organizationId: string,
+    options?: LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<CreditLedgerResponse, CreditLedgerLine> {
+    return new PagePromise<CreditLedgerResponse, CreditLedgerLine>(
+      {
+        style: "offset",
+        items: (page) => page.lines,
+        total: (page) => page.total,
+        fetch: (offset) =>
+          this.#retrieveOrganizationSapienceCreditsLedger(
+            organizationId,
+            { ...options, offset: offset },
+            requestOptions
+          ),
+      },
+      options?.offset
+    );
+  }
+
+  #retrieveOrganizationSapienceCreditsLedger(
     organizationId: string,
     options?: LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions,
     requestOptions?: RequestOptions

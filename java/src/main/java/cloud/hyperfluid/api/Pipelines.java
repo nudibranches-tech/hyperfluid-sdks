@@ -2,6 +2,8 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.Page;
+import cloud.hyperfluid.Paginator;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
@@ -154,6 +156,85 @@ public final class Pipelines {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
                 .returning(PipelinesPage.class);
+    }
+
+    /**
+     * Iterates over every item of {@link #list}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return every item, across pages
+     */
+    public Paginator<PipelineResponseData> listIter(final UUID organizationId) {
+        return listIter(organizationId, PipelinesListOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #list}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public Paginator<PipelineResponseData> listIter(
+            final UUID organizationId, final PipelinesListOptions options) {
+        return listIter(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #list}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<PipelineResponseData> listIter(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return listIter(organizationId, PipelinesListOptions.none(), requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #list}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<PipelineResponseData> listIter(
+            final UUID organizationId,
+            final PipelinesListOptions options,
+            final RequestOptions requestOptions) {
+        return new Paginator<>(() -> pageOfList(organizationId, options, requestOptions));
+    }
+
+    private Page<PipelineResponseData> pageOfList(
+            final UUID organizationId,
+            final PipelinesListOptions options,
+            final RequestOptions requestOptions) {
+        PipelinesPage response = list(organizationId, options, requestOptions);
+        List<PipelineResponseData> items = itemsOfList(response);
+        Long next = nextOfList(response, items, options.page().orElse(0L));
+        return Page.of(
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                pageOfList(
+                                        organizationId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
+    }
+
+    static List<PipelineResponseData> itemsOfList(PipelinesPage response) {
+        return Utils.optional(response.data()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfList(PipelinesPage response, List<PipelineResponseData> items, Long current) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        return current + 1;
     }
 
     /**

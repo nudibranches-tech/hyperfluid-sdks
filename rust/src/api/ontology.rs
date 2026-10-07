@@ -535,6 +535,35 @@ impl Ontology {
         .json(&self.cfg)
     }
 
+    /// Every item of [`Self::list_object_type_instances`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn list_object_type_instances_iter(
+        &self,
+        organization_id: uuid::Uuid,
+        object_type_id: uuid::Uuid,
+        options: impl Into<Option<OntologyListObjectTypeInstancesOptions>>,
+    ) -> crate::api::Paginator<crate::models::InstancePage, crate::models::ObjectInstance> {
+        static WALK: crate::api::pagination::Walk<OntologyListObjectTypeInstancesOptions> =
+            crate::api::pagination::Walk::Offset {
+                get: |options| options.offset,
+                set: |options, position| options.offset = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: OntologyListObjectTypeInstancesOptions| {
+            this.list_object_type_instances(
+                organization_id.clone(),
+                object_type_id.clone(),
+                options,
+            )
+        };
+        crate::api::Paginator::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::ONTOLOGY_LIST_OBJECT_TYPE_INSTANCES,
+            call,
+        )
+    }
+
     /// One instance by its primary-key value.
     ///
     /// `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}`.
@@ -587,6 +616,40 @@ impl Ontology {
             .with_optional_query_param("offset", offset)
             .with_options(&self.options)
         .json(&self.cfg)
+    }
+
+    /// Every item of [`Self::retrieve_object_type_instance_link`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn retrieve_object_type_instance_link_iter(
+        &self,
+        organization_id: uuid::Uuid,
+        object_type_id: uuid::Uuid,
+        primary_key: &str,
+        link_type_id: uuid::Uuid,
+        options: impl Into<Option<OntologyRetrieveObjectTypeInstanceLinkOptions>>,
+    ) -> crate::api::Paginator<crate::models::InstancePage, crate::models::ObjectInstance> {
+        static WALK: crate::api::pagination::Walk<OntologyRetrieveObjectTypeInstanceLinkOptions> =
+            crate::api::pagination::Walk::Offset {
+                get: |options| options.offset,
+                set: |options, position| options.offset = Some(position),
+            };
+        let primary_key = primary_key.to_string();
+        let this = self.clone();
+        let call = move |options: OntologyRetrieveObjectTypeInstanceLinkOptions| {
+            this.retrieve_object_type_instance_link(
+                organization_id.clone(),
+                object_type_id.clone(),
+                &primary_key,
+                link_type_id.clone(),
+                options,
+            )
+        };
+        crate::api::Paginator::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::ONTOLOGY_RETRIEVE_OBJECT_TYPE_INSTANCE_LINK,
+            call,
+        )
     }
 
     /// `POST /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/properties`.

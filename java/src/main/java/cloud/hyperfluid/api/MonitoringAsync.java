@@ -2,7 +2,10 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.AsyncPage;
+import cloud.hyperfluid.AsyncPaginator;
 import cloud.hyperfluid.RequestOptions;
+import cloud.hyperfluid.models.BifrostEventDto;
 import cloud.hyperfluid.models.BifrostEventsResponse;
 import cloud.hyperfluid.models.BifrostOverviewResponse;
 import cloud.hyperfluid.models.BifrostTimeseriesResponse;
@@ -18,6 +21,7 @@ import cloud.hyperfluid.models.ResourceMetricsResponse;
 import cloud.hyperfluid.models.TimeseriesMetric;
 import cloud.hyperfluid.models.TopDimension;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -281,6 +285,84 @@ public final class MonitoringAsync {
             final MonitoringListBifrostEventsOptions options,
             final RequestOptions requestOptions) {
         return sync.exchangeListBifrostEvents(organizationId, options, requestOptions).sendAsync();
+    }
+
+    /**
+     * Iterates over every item of {@link #listBifrostEvents}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return every item, across pages
+     */
+    public AsyncPaginator<BifrostEventDto> listBifrostEventsIter(final UUID organizationId) {
+        return listBifrostEventsIter(
+                organizationId, MonitoringListBifrostEventsOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listBifrostEvents}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public AsyncPaginator<BifrostEventDto> listBifrostEventsIter(
+            final UUID organizationId, final MonitoringListBifrostEventsOptions options) {
+        return listBifrostEventsIter(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listBifrostEvents}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<BifrostEventDto> listBifrostEventsIter(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return listBifrostEventsIter(
+                organizationId, MonitoringListBifrostEventsOptions.none(), requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #listBifrostEvents}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<BifrostEventDto> listBifrostEventsIter(
+            final UUID organizationId,
+            final MonitoringListBifrostEventsOptions options,
+            final RequestOptions requestOptions) {
+        return new AsyncPaginator<>(
+                () -> pageOfListBifrostEvents(organizationId, options, requestOptions));
+    }
+
+    private CompletableFuture<AsyncPage<BifrostEventDto>> pageOfListBifrostEvents(
+            final UUID organizationId,
+            final MonitoringListBifrostEventsOptions options,
+            final RequestOptions requestOptions) {
+        return listBifrostEvents(organizationId, options, requestOptions)
+                .thenApply(
+                        response -> {
+                            List<BifrostEventDto> items =
+                                    Monitoring.itemsOfListBifrostEvents(response);
+                            String next =
+                                    Monitoring.nextOfListBifrostEvents(
+                                            response, items, options.cursor().orElse(null));
+                            return AsyncPage.of(
+                                    items,
+                                    next == null
+                                            ? null
+                                            : () ->
+                                                    pageOfListBifrostEvents(
+                                                            organizationId,
+                                                            options.toBuilder()
+                                                                    .cursor(next)
+                                                                    .build(),
+                                                            requestOptions));
+                        });
     }
 
     /**

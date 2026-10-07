@@ -578,6 +578,32 @@ impl PetiteRequete {
         .json(&self.cfg)
     }
 
+    /// Every item of [`Self::list_harbor_tiny_query_history`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn list_harbor_tiny_query_history_iter(
+        &self,
+        harbor_id: uuid::Uuid,
+        options: impl Into<Option<PetiteRequeteListHarborTinyQueryHistoryOptions>>,
+    ) -> crate::api::Paginator<crate::models::QueryHistoryPage, crate::models::QueryHistoryEntry>
+    {
+        static WALK: crate::api::pagination::Walk<PetiteRequeteListHarborTinyQueryHistoryOptions> =
+            crate::api::pagination::Walk::Page {
+                first: 0,
+                get: |options| options.page,
+                set: |options, position| options.page = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: PetiteRequeteListHarborTinyQueryHistoryOptions| {
+            this.list_harbor_tiny_query_history(harbor_id.clone(), options)
+        };
+        crate::api::Paginator::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::PETITE_REQUETE_LIST_HARBOR_TINY_QUERY_HISTORY,
+            call,
+        )
+    }
+
     /// `GET /api/v1/harbors/{harbor_id}/tiny-query/queries`.
     ///
     /// # Errors
@@ -622,6 +648,31 @@ impl PetiteRequete {
         .with_optional_query_param("limit", limit)
         .with_options(&self.options)
         .json(&self.cfg)
+    }
+
+    /// Every item of [`Self::list_harbor_tiny_query_queries`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn list_harbor_tiny_query_queries_iter(
+        &self,
+        harbor_id: uuid::Uuid,
+        options: impl Into<Option<PetiteRequeteListHarborTinyQueryQueriesOptions>>,
+    ) -> crate::api::Paginator<crate::models::SavedQueriesPage, crate::models::SavedQuery> {
+        static WALK: crate::api::pagination::Walk<PetiteRequeteListHarborTinyQueryQueriesOptions> =
+            crate::api::pagination::Walk::Page {
+                first: 0,
+                get: |options| options.page,
+                set: |options, position| options.page = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: PetiteRequeteListHarborTinyQueryQueriesOptions| {
+            this.list_harbor_tiny_query_queries(harbor_id.clone(), options)
+        };
+        crate::api::Paginator::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::PETITE_REQUETE_LIST_HARBOR_TINY_QUERY_QUERIES,
+            call,
+        )
     }
 
     /// `POST /api/v1/tiny-query/cancel/{trino_query_id}`.

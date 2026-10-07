@@ -47,6 +47,7 @@ import {
   UpdateSavedQueryRequestSerializer,
 } from "../models/updateSavedQueryRequest.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -218,8 +219,34 @@ export class PetiteRequete {
     return request.send(this.requestCtx, AnalyticsTrendsSerializer.parse, requestOptions);
   }
 
-  /** `GET /api/v1/harbors/{harbor_id}/tiny-query/history`. */
+  /**
+   * `GET /api/v1/harbors/{harbor_id}/tiny-query/history`.
+   *
+   * Await it for the first page, or iterate it with `for await` over every item of every
+   * page, fetched on demand.
+   */
   public listHarborTinyQueryHistory(
+    harborId: string,
+    options?: PetiteRequeteListHarborTinyQueryHistoryOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<QueryHistoryPage, QueryHistoryEntry> {
+    return new PagePromise<QueryHistoryPage, QueryHistoryEntry>(
+      {
+        style: "page",
+        items: (page) => page.data,
+        firstPage: 0,
+        fetch: (page) =>
+          this.#listHarborTinyQueryHistory(
+            harborId,
+            { ...options, page: page },
+            requestOptions
+          ),
+      },
+      options?.page
+    );
+  }
+
+  #listHarborTinyQueryHistory(
     harborId: string,
     options?: PetiteRequeteListHarborTinyQueryHistoryOptions,
     requestOptions?: RequestOptions
@@ -244,8 +271,34 @@ export class PetiteRequete {
     );
   }
 
-  /** `GET /api/v1/harbors/{harbor_id}/tiny-query/queries`. */
+  /**
+   * `GET /api/v1/harbors/{harbor_id}/tiny-query/queries`.
+   *
+   * Await it for the first page, or iterate it with `for await` over every item of every
+   * page, fetched on demand.
+   */
   public listHarborTinyQueryQueries(
+    harborId: string,
+    options?: PetiteRequeteListHarborTinyQueryQueriesOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<SavedQueriesPage, SavedQuery> {
+    return new PagePromise<SavedQueriesPage, SavedQuery>(
+      {
+        style: "page",
+        items: (page) => page.data,
+        firstPage: 0,
+        fetch: (page) =>
+          this.#listHarborTinyQueryQueries(
+            harborId,
+            { ...options, page: page },
+            requestOptions
+          ),
+      },
+      options?.page
+    );
+  }
+
+  #listHarborTinyQueryQueries(
     harborId: string,
     options?: PetiteRequeteListHarborTinyQueryQueriesOptions,
     requestOptions?: RequestOptions

@@ -32,6 +32,17 @@ public interface ISecretsApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Every item of <see cref="ListAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<ListSecretsResponse, SecretMetadataResponse> ListAutoPagingAsync(
+        Guid organizationId,
+        SecretsListOptions? options = null,
+        RequestOptions? requestOptions = null
+    );
+
     /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/secrets</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="createSecretRequestBody">The request body.</param>
@@ -269,6 +280,25 @@ public sealed partial class SecretsApi : ISecretsApi
             .ListAsync(organizationId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public AsyncPager<ListSecretsResponse, SecretMetadataResponse> ListAutoPagingAsync(
+        Guid organizationId,
+        SecretsListOptions? options = null,
+        RequestOptions? requestOptions = null
+    )
+    {
+        return Paging.Numbered<ListSecretsResponse, SecretMetadataResponse>(
+            options?.Offset ?? 0,
+            1,
+            pages: false,
+            (param, ct) =>
+                ListAsync(organizationId, (options ?? new()) with { Offset = (long)param }, requestOptions, ct),
+            page => page.Secrets,
+            null,
+            page => (long?)page.Total
+        );
     }
 
     /// <inheritdoc/>

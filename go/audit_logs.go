@@ -126,10 +126,8 @@ type AuditLogs struct {
 	client *Client
 }
 
-// GetAuditLogsHandler sends GET /api/v1/audit-logs.
-//
-// List audit-log entries for an organization.
-func (a *AuditLogs) GetAuditLogsHandler(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogsHandlerOptions, opts ...RequestOption) (*PaginatedResponseListAuditLogItem, error) {
+// fetchGetAuditLogsHandler sends GET /api/v1/audit-logs and decodes the response, for [AuditLogs.GetAuditLogsHandler].
+func (a *AuditLogs) fetchGetAuditLogsHandler(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogsHandlerOptions, opts ...RequestOption) (*PaginatedResponseListAuditLogItem, error) {
 	req := newRequest(http.MethodGet, "/api/v1/audit-logs", opts)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
@@ -172,10 +170,49 @@ func (a *AuditLogs) GetAuditLogsHandler(ctx context.Context, organizationID uuid
 	return &out, nil
 }
 
-// GetAuditLogHandler sends GET /api/v1/orgs/{organization_id}/audit-log.
+// AuditLogsGetAuditLogsHandlerPage is a page of [AuditLogs.GetAuditLogsHandler], whose Body is the whole response.
+type AuditLogsGetAuditLogsHandlerPage = Page[PaginatedResponseListAuditLogItemDataItem, *PaginatedResponseListAuditLogItem]
+
+// GetAuditLogsHandler sends GET /api/v1/audit-logs and returns the first page of results.
 //
-// List the unified audit log for an organization.
-func (a *AuditLogs) GetAuditLogHandler(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogHandlerOptions, opts ...RequestOption) (*PaginatedResponseAuditEntry, error) {
+// List audit-log entries for an organization.
+//
+// [AuditLogs.GetAuditLogsHandlerAutoPaging] iterates over every item instead.
+func (a *AuditLogs) GetAuditLogsHandler(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogsHandlerOptions, opts ...RequestOption) (*AuditLogsGetAuditLogsHandlerPage, error) {
+	var params AuditLogsGetAuditLogsHandlerOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchGetAuditLogsHandler(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &AuditLogsGetAuditLogsHandlerPage{Items: resp.Data, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	current := int64(0)
+	if params.Page != nil {
+		current = *params.Page
+	}
+	next := current + 1
+	params.Page = &next
+	page.next = func(ctx context.Context) (*AuditLogsGetAuditLogsHandlerPage, error) {
+		return a.GetAuditLogsHandler(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// GetAuditLogsHandlerAutoPaging iterates over every item of [AuditLogs.GetAuditLogsHandler], fetching
+// further pages on demand.
+func (a *AuditLogs) GetAuditLogsHandlerAutoPaging(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogsHandlerOptions, opts ...RequestOption) *AutoPager[PaginatedResponseListAuditLogItemDataItem] {
+	return newAutoPager(ctx, func(ctx context.Context) (*AuditLogsGetAuditLogsHandlerPage, error) {
+		return a.GetAuditLogsHandler(ctx, organizationID, options, opts...)
+	})
+}
+
+// fetchGetAuditLogHandler sends GET /api/v1/orgs/{organization_id}/audit-log and decodes the response, for [AuditLogs.GetAuditLogHandler].
+func (a *AuditLogs) fetchGetAuditLogHandler(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogHandlerOptions, opts ...RequestOption) (*PaginatedResponseAuditEntry, error) {
 	req := newRequest(http.MethodGet, "/api/v1/orgs/{organization_id}/audit-log", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
@@ -214,6 +251,47 @@ func (a *AuditLogs) GetAuditLogHandler(ctx context.Context, organizationID uuid.
 		return nil, err
 	}
 	return &out, nil
+}
+
+// AuditLogsGetAuditLogHandlerPage is a page of [AuditLogs.GetAuditLogHandler], whose Body is the whole response.
+type AuditLogsGetAuditLogHandlerPage = Page[PaginatedResponseAuditEntryDataItem, *PaginatedResponseAuditEntry]
+
+// GetAuditLogHandler sends GET /api/v1/orgs/{organization_id}/audit-log and returns the first page of results.
+//
+// List the unified audit log for an organization.
+//
+// [AuditLogs.GetAuditLogHandlerAutoPaging] iterates over every item instead.
+func (a *AuditLogs) GetAuditLogHandler(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogHandlerOptions, opts ...RequestOption) (*AuditLogsGetAuditLogHandlerPage, error) {
+	var params AuditLogsGetAuditLogHandlerOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchGetAuditLogHandler(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &AuditLogsGetAuditLogHandlerPage{Items: resp.Data, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	current := int64(0)
+	if params.Page != nil {
+		current = *params.Page
+	}
+	next := current + 1
+	params.Page = &next
+	page.next = func(ctx context.Context) (*AuditLogsGetAuditLogHandlerPage, error) {
+		return a.GetAuditLogHandler(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// GetAuditLogHandlerAutoPaging iterates over every item of [AuditLogs.GetAuditLogHandler], fetching
+// further pages on demand.
+func (a *AuditLogs) GetAuditLogHandlerAutoPaging(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogHandlerOptions, opts ...RequestOption) *AutoPager[PaginatedResponseAuditEntryDataItem] {
+	return newAutoPager(ctx, func(ctx context.Context) (*AuditLogsGetAuditLogHandlerPage, error) {
+		return a.GetAuditLogHandler(ctx, organizationID, options, opts...)
+	})
 }
 
 // RetrieveFreshness sends GET /api/v1/orgs/{organization_id}/audit-log/freshness.
@@ -264,10 +342,8 @@ func (a *AuditLogs) RetrieveLive(ctx context.Context, organizationID uuid.UUID, 
 	return &out, nil
 }
 
-// ListSecurityDecisions sends GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions.
-//
-// Query security decision audit logs.
-func (a *AuditLogs) ListSecurityDecisions(ctx context.Context, organizationID uuid.UUID, options *AuditLogsListSecurityDecisionsOptions, opts ...RequestOption) (*ListSecurityDecisionsResponse, error) {
+// fetchListSecurityDecisions sends GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions and decodes the response, for [AuditLogs.ListSecurityDecisions].
+func (a *AuditLogs) fetchListSecurityDecisions(ctx context.Context, organizationID uuid.UUID, options *AuditLogsListSecurityDecisionsOptions, opts ...RequestOption) (*ListSecurityDecisionsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/orgs/{organization_id}/audit-logs/security-decisions", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
@@ -302,6 +378,47 @@ func (a *AuditLogs) ListSecurityDecisions(ctx context.Context, organizationID uu
 		return nil, err
 	}
 	return &out, nil
+}
+
+// AuditLogsListSecurityDecisionsPage is a page of [AuditLogs.ListSecurityDecisions], whose Body is the whole response.
+type AuditLogsListSecurityDecisionsPage = Page[SecurityDecisionLogResponse, *ListSecurityDecisionsResponse]
+
+// ListSecurityDecisions sends GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions and returns the first page of results.
+//
+// Query security decision audit logs.
+//
+// [AuditLogs.ListSecurityDecisionsAutoPaging] iterates over every item instead.
+func (a *AuditLogs) ListSecurityDecisions(ctx context.Context, organizationID uuid.UUID, options *AuditLogsListSecurityDecisionsOptions, opts ...RequestOption) (*AuditLogsListSecurityDecisionsPage, error) {
+	var params AuditLogsListSecurityDecisionsOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchListSecurityDecisions(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &AuditLogsListSecurityDecisionsPage{Items: resp.Logs, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	var next int64
+	if params.Offset != nil {
+		next = *params.Offset
+	}
+	next += int64(len(page.Items))
+	params.Offset = &next
+	page.next = func(ctx context.Context) (*AuditLogsListSecurityDecisionsPage, error) {
+		return a.ListSecurityDecisions(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListSecurityDecisionsAutoPaging iterates over every item of [AuditLogs.ListSecurityDecisions], fetching
+// further pages on demand.
+func (a *AuditLogs) ListSecurityDecisionsAutoPaging(ctx context.Context, organizationID uuid.UUID, options *AuditLogsListSecurityDecisionsOptions, opts ...RequestOption) *AutoPager[SecurityDecisionLogResponse] {
+	return newAutoPager(ctx, func(ctx context.Context) (*AuditLogsListSecurityDecisionsPage, error) {
+		return a.ListSecurityDecisions(ctx, organizationID, options, opts...)
+	})
 }
 
 // RetrieveSecurityDecisionsSummary sends GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary.

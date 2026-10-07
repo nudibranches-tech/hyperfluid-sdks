@@ -354,10 +354,8 @@ func (a *Ontology) UpdateObjectType(ctx context.Context, organizationID uuid.UUI
 	return &out, nil
 }
 
-// ListObjectTypeInstances sends GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances.
-//
-// A page of an object type's instances (real rows of its backing table).
-func (a *Ontology) ListObjectTypeInstances(ctx context.Context, organizationID uuid.UUID, objectTypeID uuid.UUID, options *OntologyListObjectTypeInstancesOptions, opts ...RequestOption) (*InstancePage, error) {
+// fetchListObjectTypeInstances sends GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances and decodes the response, for [Ontology.ListObjectTypeInstances].
+func (a *Ontology) fetchListObjectTypeInstances(ctx context.Context, organizationID uuid.UUID, objectTypeID uuid.UUID, options *OntologyListObjectTypeInstancesOptions, opts ...RequestOption) (*InstancePage, error) {
 	req := newRequest(http.MethodGet, "/api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("object_type_id", objectTypeID, "simple", false)
@@ -377,6 +375,50 @@ func (a *Ontology) ListObjectTypeInstances(ctx context.Context, organizationID u
 		return nil, err
 	}
 	return &out, nil
+}
+
+// OntologyListObjectTypeInstancesPage is a page of [Ontology.ListObjectTypeInstances], whose Body is the whole response.
+type OntologyListObjectTypeInstancesPage = Page[ObjectInstance, *InstancePage]
+
+// ListObjectTypeInstances sends GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances and returns the first page of results.
+//
+// A page of an object type's instances (real rows of its backing table).
+//
+// [Ontology.ListObjectTypeInstancesAutoPaging] iterates over every item instead.
+func (a *Ontology) ListObjectTypeInstances(ctx context.Context, organizationID uuid.UUID, objectTypeID uuid.UUID, options *OntologyListObjectTypeInstancesOptions, opts ...RequestOption) (*OntologyListObjectTypeInstancesPage, error) {
+	var params OntologyListObjectTypeInstancesOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchListObjectTypeInstances(ctx, organizationID, objectTypeID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &OntologyListObjectTypeInstancesPage{Items: resp.Instances, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	if !resp.HasMore {
+		return page, nil
+	}
+	var next int64
+	if params.Offset != nil {
+		next = *params.Offset
+	}
+	next += int64(len(page.Items))
+	params.Offset = &next
+	page.next = func(ctx context.Context) (*OntologyListObjectTypeInstancesPage, error) {
+		return a.ListObjectTypeInstances(ctx, organizationID, objectTypeID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListObjectTypeInstancesAutoPaging iterates over every item of [Ontology.ListObjectTypeInstances], fetching
+// further pages on demand.
+func (a *Ontology) ListObjectTypeInstancesAutoPaging(ctx context.Context, organizationID uuid.UUID, objectTypeID uuid.UUID, options *OntologyListObjectTypeInstancesOptions, opts ...RequestOption) *AutoPager[ObjectInstance] {
+	return newAutoPager(ctx, func(ctx context.Context) (*OntologyListObjectTypeInstancesPage, error) {
+		return a.ListObjectTypeInstances(ctx, organizationID, objectTypeID, options, opts...)
+	})
 }
 
 // RetrieveObjectTypeInstance sends GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}.
@@ -399,12 +441,8 @@ func (a *Ontology) RetrieveObjectTypeInstance(ctx context.Context, organizationI
 	return &out, nil
 }
 
-// RetrieveObjectTypeInstanceLink sends GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}/links/{link_type_id}.
-//
-// Instances reachable from one instance across a link type — the graph
-// traversal (e.g. a patient's encounters). Resolves the link direction, reads
-// the join value off the source instance, then queries the other side.
-func (a *Ontology) RetrieveObjectTypeInstanceLink(ctx context.Context, organizationID uuid.UUID, objectTypeID uuid.UUID, primaryKey string, linkTypeID uuid.UUID, options *OntologyRetrieveObjectTypeInstanceLinkOptions, opts ...RequestOption) (*InstancePage, error) {
+// fetchRetrieveObjectTypeInstanceLink sends GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}/links/{link_type_id} and decodes the response, for [Ontology.RetrieveObjectTypeInstanceLink].
+func (a *Ontology) fetchRetrieveObjectTypeInstanceLink(ctx context.Context, organizationID uuid.UUID, objectTypeID uuid.UUID, primaryKey string, linkTypeID uuid.UUID, options *OntologyRetrieveObjectTypeInstanceLinkOptions, opts ...RequestOption) (*InstancePage, error) {
 	req := newRequest(http.MethodGet, "/api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}/links/{link_type_id}", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("object_type_id", objectTypeID, "simple", false)
@@ -426,6 +464,52 @@ func (a *Ontology) RetrieveObjectTypeInstanceLink(ctx context.Context, organizat
 		return nil, err
 	}
 	return &out, nil
+}
+
+// OntologyRetrieveObjectTypeInstanceLinkPage is a page of [Ontology.RetrieveObjectTypeInstanceLink], whose Body is the whole response.
+type OntologyRetrieveObjectTypeInstanceLinkPage = Page[ObjectInstance, *InstancePage]
+
+// RetrieveObjectTypeInstanceLink sends GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}/links/{link_type_id} and returns the first page of results.
+//
+// Instances reachable from one instance across a link type — the graph
+// traversal (e.g. a patient's encounters). Resolves the link direction, reads
+// the join value off the source instance, then queries the other side.
+//
+// [Ontology.RetrieveObjectTypeInstanceLinkAutoPaging] iterates over every item instead.
+func (a *Ontology) RetrieveObjectTypeInstanceLink(ctx context.Context, organizationID uuid.UUID, objectTypeID uuid.UUID, primaryKey string, linkTypeID uuid.UUID, options *OntologyRetrieveObjectTypeInstanceLinkOptions, opts ...RequestOption) (*OntologyRetrieveObjectTypeInstanceLinkPage, error) {
+	var params OntologyRetrieveObjectTypeInstanceLinkOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchRetrieveObjectTypeInstanceLink(ctx, organizationID, objectTypeID, primaryKey, linkTypeID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &OntologyRetrieveObjectTypeInstanceLinkPage{Items: resp.Instances, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	if !resp.HasMore {
+		return page, nil
+	}
+	var next int64
+	if params.Offset != nil {
+		next = *params.Offset
+	}
+	next += int64(len(page.Items))
+	params.Offset = &next
+	page.next = func(ctx context.Context) (*OntologyRetrieveObjectTypeInstanceLinkPage, error) {
+		return a.RetrieveObjectTypeInstanceLink(ctx, organizationID, objectTypeID, primaryKey, linkTypeID, &params, opts...)
+	}
+	return page, nil
+}
+
+// RetrieveObjectTypeInstanceLinkAutoPaging iterates over every item of [Ontology.RetrieveObjectTypeInstanceLink], fetching
+// further pages on demand.
+func (a *Ontology) RetrieveObjectTypeInstanceLinkAutoPaging(ctx context.Context, organizationID uuid.UUID, objectTypeID uuid.UUID, primaryKey string, linkTypeID uuid.UUID, options *OntologyRetrieveObjectTypeInstanceLinkOptions, opts ...RequestOption) *AutoPager[ObjectInstance] {
+	return newAutoPager(ctx, func(ctx context.Context) (*OntologyRetrieveObjectTypeInstanceLinkPage, error) {
+		return a.RetrieveObjectTypeInstanceLink(ctx, organizationID, objectTypeID, primaryKey, linkTypeID, options, opts...)
+	})
 }
 
 // CreateObjectTypeProperty sends POST /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/properties.

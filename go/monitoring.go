@@ -799,12 +799,8 @@ func (a *Monitoring) ListAirflowLogs(ctx context.Context, organizationID uuid.UU
 	return &out, nil
 }
 
-// ListBifrostEvents sends GET /api/v1/organizations/{organization_id}/monitoring/bifrost/events.
-//
-// Get the Bifrost data-consumption audit event feed (paginated, newest
-// first). Restricted to organization editors/admins — the per-event feed
-// names who touched sensitive data (mirrors `get_monitoring_logs`'s gate).
-func (a *Monitoring) ListBifrostEvents(ctx context.Context, organizationID uuid.UUID, options *MonitoringListBifrostEventsOptions, opts ...RequestOption) (*BifrostEventsResponse, error) {
+// fetchListBifrostEvents sends GET /api/v1/organizations/{organization_id}/monitoring/bifrost/events and decodes the response, for [Monitoring.ListBifrostEvents].
+func (a *Monitoring) fetchListBifrostEvents(ctx context.Context, organizationID uuid.UUID, options *MonitoringListBifrostEventsOptions, opts ...RequestOption) (*BifrostEventsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/monitoring/bifrost/events", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
@@ -835,6 +831,51 @@ func (a *Monitoring) ListBifrostEvents(ctx context.Context, organizationID uuid.
 		return nil, err
 	}
 	return &out, nil
+}
+
+// MonitoringListBifrostEventsPage is a page of [Monitoring.ListBifrostEvents], whose Body is the whole response.
+type MonitoringListBifrostEventsPage = Page[BifrostEventDto, *BifrostEventsResponse]
+
+// ListBifrostEvents sends GET /api/v1/organizations/{organization_id}/monitoring/bifrost/events and returns the first page of results.
+//
+// Get the Bifrost data-consumption audit event feed (paginated, newest
+// first). Restricted to organization editors/admins — the per-event feed
+// names who touched sensitive data (mirrors `get_monitoring_logs`'s gate).
+//
+// [Monitoring.ListBifrostEventsAutoPaging] iterates over every item instead.
+func (a *Monitoring) ListBifrostEvents(ctx context.Context, organizationID uuid.UUID, options *MonitoringListBifrostEventsOptions, opts ...RequestOption) (*MonitoringListBifrostEventsPage, error) {
+	var params MonitoringListBifrostEventsOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchListBifrostEvents(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &MonitoringListBifrostEventsPage{Items: resp.Events, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	if resp.NextCursor == nil {
+		return page, nil
+	}
+	next := *resp.NextCursor
+	if next == "" || (params.Cursor != nil && *params.Cursor == next) {
+		return page, nil
+	}
+	params.Cursor = &next
+	page.next = func(ctx context.Context) (*MonitoringListBifrostEventsPage, error) {
+		return a.ListBifrostEvents(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListBifrostEventsAutoPaging iterates over every item of [Monitoring.ListBifrostEvents], fetching
+// further pages on demand.
+func (a *Monitoring) ListBifrostEventsAutoPaging(ctx context.Context, organizationID uuid.UUID, options *MonitoringListBifrostEventsOptions, opts ...RequestOption) *AutoPager[BifrostEventDto] {
+	return newAutoPager(ctx, func(ctx context.Context) (*MonitoringListBifrostEventsPage, error) {
+		return a.ListBifrostEvents(ctx, organizationID, options, opts...)
+	})
 }
 
 // RetrieveBifrostOverview sends GET /api/v1/organizations/{organization_id}/monitoring/bifrost/overview.

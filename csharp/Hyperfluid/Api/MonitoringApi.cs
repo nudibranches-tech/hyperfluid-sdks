@@ -90,6 +90,17 @@ public interface IMonitoringApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Every item of <see cref="ListBifrostEventsAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<BifrostEventsResponse, BifrostEventDto> ListBifrostEventsAutoPagingAsync(
+        Guid organizationId,
+        MonitoringListBifrostEventsOptions? options = null,
+        RequestOptions? requestOptions = null
+    );
+
     /// <summary>
     /// Get Bifrost data-consumption KPI aggregates for an organization.
     /// </summary>
@@ -1238,6 +1249,23 @@ public sealed partial class MonitoringApi : IMonitoringApi
             .ListBifrostEventsAsync(organizationId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public AsyncPager<BifrostEventsResponse, BifrostEventDto> ListBifrostEventsAutoPagingAsync(
+        Guid organizationId,
+        MonitoringListBifrostEventsOptions? options = null,
+        RequestOptions? requestOptions = null
+    )
+    {
+        return Paging.Cursor<BifrostEventsResponse, BifrostEventDto>(
+            options?.Cursor,
+            (cursor, ct) =>
+                ListBifrostEventsAsync(organizationId, (options ?? new()) with { Cursor = cursor }, requestOptions, ct),
+            page => page.Events,
+            null,
+            (page, _) => page.NextCursor
+        );
     }
 
     /// <inheritdoc/>

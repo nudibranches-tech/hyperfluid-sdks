@@ -22,6 +22,13 @@ from ..models import (
     UpdateSecretRequestBody,
 )
 from ..serialization import UNSET, Unset, to_json_value
+from ._pagination import (
+    AsyncPaginator,
+    OffsetPaging,
+    SyncPage,
+    async_first_page,
+    first_page,
+)
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from .common import (
     ApiBaseAsync,
@@ -42,7 +49,7 @@ class AsyncSecrets(ApiBaseAsync):
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncSecretsWithRawResponse(self)
 
-    async def list(
+    def list(
         self,
         organization_id: UUID,
         *,
@@ -57,40 +64,48 @@ class AsyncSecrets(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> ListSecretsResponse:
-        """`GET /api/v1/organizations/{organization_id}/secrets`.
+    ) -> AsyncPaginator[SecretMetadataResponse, ListSecretsResponse]:
+        """`GET /api/v1/organizations/{organization_id}/secrets`: the first page, iterate it for every item.
 
         :param prefix: Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`)."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/secrets",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "name": name,
-                        "tag": tag,
-                        "prefix": prefix,
-                        "secret_type": secret_type,
-                        "limit": limit,
-                        "offset": offset,
+
+        async def fetch(page_param: int | None) -> ListSecretsResponse:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/secrets",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "name": name,
+                            "tag": tag,
+                            "prefix": prefix,
+                            "secret_type": secret_type,
+                            "limit": limit,
+                            "offset": page_param,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, ListSecretsResponse)
+
+        paging = OffsetPaging[ListSecretsResponse, SecretMetadataResponse](
+            items=lambda body: body.secrets,
+            total=lambda body: body.total,
         )
-        return decode_response(response, ListSecretsResponse)
+        return AsyncPaginator(lambda: async_first_page(fetch, offset, paging))
 
     async def create(
         self,
@@ -421,40 +436,48 @@ class Secrets(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> ListSecretsResponse:
-        """`GET /api/v1/organizations/{organization_id}/secrets`.
+    ) -> SyncPage[SecretMetadataResponse, ListSecretsResponse]:
+        """`GET /api/v1/organizations/{organization_id}/secrets`: the first page, iterate it for every item.
 
         :param prefix: Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`)."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/secrets",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "name": name,
-                        "tag": tag,
-                        "prefix": prefix,
-                        "secret_type": secret_type,
-                        "limit": limit,
-                        "offset": offset,
+
+        def fetch(page_param: int | None) -> ListSecretsResponse:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/secrets",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "name": name,
+                            "tag": tag,
+                            "prefix": prefix,
+                            "secret_type": secret_type,
+                            "limit": limit,
+                            "offset": page_param,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, ListSecretsResponse)
+
+        paging = OffsetPaging[ListSecretsResponse, SecretMetadataResponse](
+            items=lambda body: body.secrets,
+            total=lambda body: body.total,
         )
-        return decode_response(response, ListSecretsResponse)
+        return first_page(fetch, offset, paging)
 
     def create(
         self,

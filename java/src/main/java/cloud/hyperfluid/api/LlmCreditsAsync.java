@@ -2,14 +2,18 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.AsyncPage;
+import cloud.hyperfluid.AsyncPaginator;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreditBalance;
 import cloud.hyperfluid.models.CreditBudgetsResponse;
+import cloud.hyperfluid.models.CreditLedgerLine;
 import cloud.hyperfluid.models.CreditLedgerResponse;
 import cloud.hyperfluid.models.CreditSpendByModelResponse;
 import cloud.hyperfluid.models.SetKeyBudgetBody;
 import cloud.hyperfluid.models.SpendBudget;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -247,6 +251,99 @@ public final class LlmCreditsAsync {
         return sync.exchangeRetrieveOrganizationSapienceCreditsLedger(
                         organizationId, options, requestOptions)
                 .sendAsync();
+    }
+
+    /**
+     * Iterates over every item of {@link #retrieveOrganizationSapienceCreditsLedger}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return every item, across pages
+     */
+    public AsyncPaginator<CreditLedgerLine> retrieveOrganizationSapienceCreditsLedgerIter(
+            final UUID organizationId) {
+        return retrieveOrganizationSapienceCreditsLedgerIter(
+                organizationId,
+                LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #retrieveOrganizationSapienceCreditsLedger}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public AsyncPaginator<CreditLedgerLine> retrieveOrganizationSapienceCreditsLedgerIter(
+            final UUID organizationId,
+            final LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions options) {
+        return retrieveOrganizationSapienceCreditsLedgerIter(
+                organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #retrieveOrganizationSapienceCreditsLedger}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<CreditLedgerLine> retrieveOrganizationSapienceCreditsLedgerIter(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return retrieveOrganizationSapienceCreditsLedgerIter(
+                organizationId,
+                LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #retrieveOrganizationSapienceCreditsLedger}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<CreditLedgerLine> retrieveOrganizationSapienceCreditsLedgerIter(
+            final UUID organizationId,
+            final LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions options,
+            final RequestOptions requestOptions) {
+        return new AsyncPaginator<>(
+                () ->
+                        pageOfRetrieveOrganizationSapienceCreditsLedger(
+                                organizationId, options, requestOptions));
+    }
+
+    private CompletableFuture<AsyncPage<CreditLedgerLine>>
+            pageOfRetrieveOrganizationSapienceCreditsLedger(
+                    final UUID organizationId,
+                    final LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions options,
+                    final RequestOptions requestOptions) {
+        return retrieveOrganizationSapienceCreditsLedger(organizationId, options, requestOptions)
+                .thenApply(
+                        response -> {
+                            List<CreditLedgerLine> items =
+                                    LlmCredits.itemsOfRetrieveOrganizationSapienceCreditsLedger(
+                                            response);
+                            Long next =
+                                    LlmCredits.nextOfRetrieveOrganizationSapienceCreditsLedger(
+                                            response, items, options.offset().orElse(0L));
+                            return AsyncPage.of(
+                                    items,
+                                    next == null
+                                            ? null
+                                            : () ->
+                                                    pageOfRetrieveOrganizationSapienceCreditsLedger(
+                                                            organizationId,
+                                                            options.toBuilder()
+                                                                    .offset(next)
+                                                                    .build(),
+                                                            requestOptions));
+                        });
     }
 
     /** The operations, returning the status and headers along with the body. */

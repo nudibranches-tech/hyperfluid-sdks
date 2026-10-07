@@ -1,5 +1,6 @@
 // this file is @generated
 
+import type { BifrostEventDto } from "../models/bifrostEventDto.js";
 import type { BifrostEventStatus } from "../models/bifrostEventStatus.js";
 import {
   type BifrostEventsResponse,
@@ -58,6 +59,7 @@ import type { SearchMode } from "../models/searchMode.js";
 import type { TimeseriesMetric } from "../models/timeseriesMetric.js";
 import type { TopDimension } from "../models/topDimension.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -902,8 +904,32 @@ export class Monitoring {
    * Get the Bifrost data-consumption audit event feed (paginated, newest
    * first). Restricted to organization editors/admins — the per-event feed
    * names who touched sensitive data (mirrors `get_monitoring_logs`'s gate).
+   *
+   * Await it for the first page, or iterate it with `for await` over every item of every
+   * page, fetched on demand.
    */
   public listBifrostEvents(
+    organizationId: string,
+    options?: MonitoringListBifrostEventsOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<BifrostEventsResponse, BifrostEventDto> {
+    return new PagePromise<BifrostEventsResponse, BifrostEventDto>(
+      {
+        style: "cursor",
+        items: (page) => page.events,
+        nextCursor: (page) => page.nextCursor,
+        fetch: (cursor) =>
+          this.#listBifrostEvents(
+            organizationId,
+            cursor === undefined ? options : { ...options, cursor: cursor },
+            requestOptions
+          ),
+      },
+      options?.cursor
+    );
+  }
+
+  #listBifrostEvents(
     organizationId: string,
     options?: MonitoringListBifrostEventsOptions,
     requestOptions?: RequestOptions

@@ -2,6 +2,8 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.Page;
+import cloud.hyperfluid.Paginator;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
@@ -426,6 +428,95 @@ public final class PetiteRequete {
     }
 
     /**
+     * Iterates over every item of {@link #listHarborTinyQueryHistory}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @return every item, across pages
+     */
+    public Paginator<QueryHistoryEntry> listHarborTinyQueryHistoryIter(final UUID harborId) {
+        return listHarborTinyQueryHistoryIter(
+                harborId,
+                PetiteRequeteListHarborTinyQueryHistoryOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryHistory}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public Paginator<QueryHistoryEntry> listHarborTinyQueryHistoryIter(
+            final UUID harborId, final PetiteRequeteListHarborTinyQueryHistoryOptions options) {
+        return listHarborTinyQueryHistoryIter(harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryHistory}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<QueryHistoryEntry> listHarborTinyQueryHistoryIter(
+            final UUID harborId, final RequestOptions requestOptions) {
+        return listHarborTinyQueryHistoryIter(
+                harborId, PetiteRequeteListHarborTinyQueryHistoryOptions.none(), requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryHistory}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<QueryHistoryEntry> listHarborTinyQueryHistoryIter(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryHistoryOptions options,
+            final RequestOptions requestOptions) {
+        return new Paginator<>(
+                () -> pageOfListHarborTinyQueryHistory(harborId, options, requestOptions));
+    }
+
+    private Page<QueryHistoryEntry> pageOfListHarborTinyQueryHistory(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryHistoryOptions options,
+            final RequestOptions requestOptions) {
+        QueryHistoryPage response = listHarborTinyQueryHistory(harborId, options, requestOptions);
+        List<QueryHistoryEntry> items = itemsOfListHarborTinyQueryHistory(response);
+        Long next = nextOfListHarborTinyQueryHistory(response, items, options.page().orElse(0L));
+        return Page.of(
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                pageOfListHarborTinyQueryHistory(
+                                        harborId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
+    }
+
+    static List<QueryHistoryEntry> itemsOfListHarborTinyQueryHistory(QueryHistoryPage response) {
+        return Utils.optional(response.data()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfListHarborTinyQueryHistory(
+            QueryHistoryPage response, List<QueryHistoryEntry> items, Long current) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        return current + 1;
+    }
+
+    /**
      * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries}.
      *
      * @param harborId the {@code harbor_id} path parameter
@@ -545,6 +636,95 @@ public final class PetiteRequete {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)
                 .returning(SavedQueriesPage.class);
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryQueries}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @return every item, across pages
+     */
+    public Paginator<SavedQuery> listHarborTinyQueryQueriesIter(final UUID harborId) {
+        return listHarborTinyQueryQueriesIter(
+                harborId,
+                PetiteRequeteListHarborTinyQueryQueriesOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryQueries}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public Paginator<SavedQuery> listHarborTinyQueryQueriesIter(
+            final UUID harborId, final PetiteRequeteListHarborTinyQueryQueriesOptions options) {
+        return listHarborTinyQueryQueriesIter(harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryQueries}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<SavedQuery> listHarborTinyQueryQueriesIter(
+            final UUID harborId, final RequestOptions requestOptions) {
+        return listHarborTinyQueryQueriesIter(
+                harborId, PetiteRequeteListHarborTinyQueryQueriesOptions.none(), requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryQueries}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<SavedQuery> listHarborTinyQueryQueriesIter(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryQueriesOptions options,
+            final RequestOptions requestOptions) {
+        return new Paginator<>(
+                () -> pageOfListHarborTinyQueryQueries(harborId, options, requestOptions));
+    }
+
+    private Page<SavedQuery> pageOfListHarborTinyQueryQueries(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryQueriesOptions options,
+            final RequestOptions requestOptions) {
+        SavedQueriesPage response = listHarborTinyQueryQueries(harborId, options, requestOptions);
+        List<SavedQuery> items = itemsOfListHarborTinyQueryQueries(response);
+        Long next = nextOfListHarborTinyQueryQueries(response, items, options.page().orElse(0L));
+        return Page.of(
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                pageOfListHarborTinyQueryQueries(
+                                        harborId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
+    }
+
+    static List<SavedQuery> itemsOfListHarborTinyQueryQueries(SavedQueriesPage response) {
+        return Utils.optional(response.data()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfListHarborTinyQueryQueries(
+            SavedQueriesPage response, List<SavedQuery> items, Long current) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        return current + 1;
     }
 
     /**

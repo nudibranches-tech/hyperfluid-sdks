@@ -79,6 +79,22 @@ public interface IManagedPostgresqlBackupsApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Every item of <see cref="ListOrganizationManagedPostgresqlBackupsAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="managedPostgresqlId">The <c>managed_postgresql_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<
+        ManagedPostgresqlBackupsPage,
+        ManagedPostgresqlBackupResponse
+    > ListOrganizationManagedPostgresqlBackupsAutoPagingAsync(
+        Guid organizationId,
+        Guid managedPostgresqlId,
+        ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions? options = null,
+        RequestOptions? requestOptions = null
+    );
+
     /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups/crd</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="managedPostgresqlId">The <c>managed_postgresql_id</c> path parameter.</param>
@@ -235,6 +251,38 @@ public sealed partial class ManagedPostgresqlBackupsApi : IManagedPostgresqlBack
             )
             .ConfigureAwait(false);
         return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public AsyncPager<
+        ManagedPostgresqlBackupsPage,
+        ManagedPostgresqlBackupResponse
+    > ListOrganizationManagedPostgresqlBackupsAutoPagingAsync(
+        Guid organizationId,
+        Guid managedPostgresqlId,
+        ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions? options = null,
+        RequestOptions? requestOptions = null
+    )
+    {
+        return Paging.Numbered<ManagedPostgresqlBackupsPage, ManagedPostgresqlBackupResponse>(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                ListOrganizationManagedPostgresqlBackupsAsync(
+                    organizationId,
+                    managedPostgresqlId,
+                    (options ?? new()) with
+                    {
+                        Page = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            page => page.Data,
+            null,
+            null
+        );
     }
 
     /// <inheritdoc/>

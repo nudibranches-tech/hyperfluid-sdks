@@ -80,6 +80,22 @@ public interface IManagedPostgresqlImportsApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Every item of <see cref="ListOrganizationManagedPostgresqlImportsAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="managedPostgresqlId">The <c>managed_postgresql_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<
+        ManagedPostgresqlImportsPage,
+        ManagedPostgresqlImportResponse
+    > ListOrganizationManagedPostgresqlImportsAutoPagingAsync(
+        Guid organizationId,
+        Guid managedPostgresqlId,
+        ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions? options = null,
+        RequestOptions? requestOptions = null
+    );
+
     /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/abort-multipart</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="managedPostgresqlId">The <c>managed_postgresql_id</c> path parameter.</param>
@@ -370,6 +386,38 @@ public sealed partial class ManagedPostgresqlImportsApi : IManagedPostgresqlImpo
             )
             .ConfigureAwait(false);
         return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public AsyncPager<
+        ManagedPostgresqlImportsPage,
+        ManagedPostgresqlImportResponse
+    > ListOrganizationManagedPostgresqlImportsAutoPagingAsync(
+        Guid organizationId,
+        Guid managedPostgresqlId,
+        ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions? options = null,
+        RequestOptions? requestOptions = null
+    )
+    {
+        return Paging.Numbered<ManagedPostgresqlImportsPage, ManagedPostgresqlImportResponse>(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                ListOrganizationManagedPostgresqlImportsAsync(
+                    organizationId,
+                    managedPostgresqlId,
+                    (options ?? new()) with
+                    {
+                        Page = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            page => page.Data,
+            null,
+            null
+        );
     }
 
     /// <inheritdoc/>

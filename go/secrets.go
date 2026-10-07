@@ -42,8 +42,8 @@ type Secrets struct {
 	client *Client
 }
 
-// List sends GET /api/v1/organizations/{organization_id}/secrets.
-func (a *Secrets) List(ctx context.Context, organizationID uuid.UUID, options *SecretsListOptions, opts ...RequestOption) (*ListSecretsResponse, error) {
+// fetchList sends GET /api/v1/organizations/{organization_id}/secrets and decodes the response, for [Secrets.List].
+func (a *Secrets) fetchList(ctx context.Context, organizationID uuid.UUID, options *SecretsListOptions, opts ...RequestOption) (*ListSecretsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/secrets", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
@@ -73,6 +73,48 @@ func (a *Secrets) List(ctx context.Context, organizationID uuid.UUID, options *S
 		return nil, err
 	}
 	return &out, nil
+}
+
+// SecretsListPage is a page of [Secrets.List], whose Body is the whole response.
+type SecretsListPage = Page[SecretMetadataResponse, *ListSecretsResponse]
+
+// List sends GET /api/v1/organizations/{organization_id}/secrets and returns the first page of results.
+//
+// [Secrets.ListAutoPaging] iterates over every item instead.
+func (a *Secrets) List(ctx context.Context, organizationID uuid.UUID, options *SecretsListOptions, opts ...RequestOption) (*SecretsListPage, error) {
+	var params SecretsListOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchList(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &SecretsListPage{Items: resp.Secrets, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	var next int64
+	if params.Offset != nil {
+		next = *params.Offset
+	}
+	next += int64(len(page.Items))
+	if reached(next, resp.Total) {
+		return page, nil
+	}
+	params.Offset = &next
+	page.next = func(ctx context.Context) (*SecretsListPage, error) {
+		return a.List(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListAutoPaging iterates over every item of [Secrets.List], fetching
+// further pages on demand.
+func (a *Secrets) ListAutoPaging(ctx context.Context, organizationID uuid.UUID, options *SecretsListOptions, opts ...RequestOption) *AutoPager[SecretMetadataResponse] {
+	return newAutoPager(ctx, func(ctx context.Context) (*SecretsListPage, error) {
+		return a.List(ctx, organizationID, options, opts...)
+	})
 }
 
 // Create sends POST /api/v1/organizations/{organization_id}/secrets.

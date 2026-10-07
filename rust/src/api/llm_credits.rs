@@ -209,4 +209,30 @@ impl LlmCredits {
         .with_options(&self.options)
         .json(&self.cfg)
     }
+
+    /// Every item of [`Self::retrieve_organization_sapience_credits_ledger`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn retrieve_organization_sapience_credits_ledger_iter(
+        &self,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions>>,
+    ) -> crate::api::Paginator<crate::models::CreditLedgerResponse, crate::models::CreditLedgerLine>
+    {
+        static WALK: crate::api::pagination::Walk<
+            LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions,
+        > = crate::api::pagination::Walk::Offset {
+            get: |options| options.offset,
+            set: |options, position| options.offset = Some(position),
+        };
+        let this = self.clone();
+        let call = move |options: LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions| {
+            this.retrieve_organization_sapience_credits_ledger(organization_id.clone(), options)
+        };
+        crate::api::Paginator::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::LLM_CREDITS_RETRIEVE_ORGANIZATION_SAPIENCE_CREDITS_LEDGER,
+            call,
+        )
+    }
 }

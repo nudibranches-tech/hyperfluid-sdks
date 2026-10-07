@@ -2,14 +2,20 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.AsyncPage;
+import cloud.hyperfluid.AsyncPaginator;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.AuditLogFreshness;
 import cloud.hyperfluid.models.ListSecurityDecisionsResponse;
 import cloud.hyperfluid.models.LiveAuditLog;
 import cloud.hyperfluid.models.PaginatedResponseAuditEntry;
+import cloud.hyperfluid.models.PaginatedResponseAuditEntryDataItem;
 import cloud.hyperfluid.models.PaginatedResponseListAuditLogItem;
+import cloud.hyperfluid.models.PaginatedResponseListAuditLogItemDataItem;
+import cloud.hyperfluid.models.SecurityDecisionLogResponse;
 import cloud.hyperfluid.models.SecuritySummaryResponse;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -94,6 +100,84 @@ public final class AuditLogsAsync {
     }
 
     /**
+     * Iterates over every item of {@link #getAuditLogsHandler}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} required parameter
+     * @return every item, across pages
+     */
+    public AsyncPaginator<PaginatedResponseListAuditLogItemDataItem> getAuditLogsHandlerIter(
+            final UUID organizationId) {
+        return getAuditLogsHandlerIter(
+                organizationId, AuditLogsGetAuditLogsHandlerOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #getAuditLogsHandler}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} required parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public AsyncPaginator<PaginatedResponseListAuditLogItemDataItem> getAuditLogsHandlerIter(
+            final UUID organizationId, final AuditLogsGetAuditLogsHandlerOptions options) {
+        return getAuditLogsHandlerIter(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #getAuditLogsHandler}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} required parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<PaginatedResponseListAuditLogItemDataItem> getAuditLogsHandlerIter(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return getAuditLogsHandlerIter(
+                organizationId, AuditLogsGetAuditLogsHandlerOptions.none(), requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #getAuditLogsHandler}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} required parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<PaginatedResponseListAuditLogItemDataItem> getAuditLogsHandlerIter(
+            final UUID organizationId,
+            final AuditLogsGetAuditLogsHandlerOptions options,
+            final RequestOptions requestOptions) {
+        return new AsyncPaginator<>(
+                () -> pageOfGetAuditLogsHandler(organizationId, options, requestOptions));
+    }
+
+    private CompletableFuture<AsyncPage<PaginatedResponseListAuditLogItemDataItem>>
+            pageOfGetAuditLogsHandler(
+                    final UUID organizationId,
+                    final AuditLogsGetAuditLogsHandlerOptions options,
+                    final RequestOptions requestOptions) {
+        return getAuditLogsHandler(organizationId, options, requestOptions)
+                .thenApply(
+                        response -> {
+                            List<PaginatedResponseListAuditLogItemDataItem> items =
+                                    AuditLogs.itemsOfGetAuditLogsHandler(response);
+                            Long next =
+                                    AuditLogs.nextOfGetAuditLogsHandler(
+                                            response, items, options.page().orElse(0L));
+                            return AsyncPage.of(
+                                    items,
+                                    next == null
+                                            ? null
+                                            : () ->
+                                                    pageOfGetAuditLogsHandler(
+                                                            organizationId,
+                                                            options.toBuilder().page(next).build(),
+                                                            requestOptions));
+                        });
+    }
+
+    /**
      * List the unified audit log for an organization.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -143,6 +227,84 @@ public final class AuditLogsAsync {
             final AuditLogsGetAuditLogHandlerOptions options,
             final RequestOptions requestOptions) {
         return sync.exchangeGetAuditLogHandler(organizationId, options, requestOptions).sendAsync();
+    }
+
+    /**
+     * Iterates over every item of {@link #getAuditLogHandler}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return every item, across pages
+     */
+    public AsyncPaginator<PaginatedResponseAuditEntryDataItem> getAuditLogHandlerIter(
+            final UUID organizationId) {
+        return getAuditLogHandlerIter(
+                organizationId, AuditLogsGetAuditLogHandlerOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #getAuditLogHandler}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public AsyncPaginator<PaginatedResponseAuditEntryDataItem> getAuditLogHandlerIter(
+            final UUID organizationId, final AuditLogsGetAuditLogHandlerOptions options) {
+        return getAuditLogHandlerIter(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #getAuditLogHandler}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<PaginatedResponseAuditEntryDataItem> getAuditLogHandlerIter(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return getAuditLogHandlerIter(
+                organizationId, AuditLogsGetAuditLogHandlerOptions.none(), requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #getAuditLogHandler}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<PaginatedResponseAuditEntryDataItem> getAuditLogHandlerIter(
+            final UUID organizationId,
+            final AuditLogsGetAuditLogHandlerOptions options,
+            final RequestOptions requestOptions) {
+        return new AsyncPaginator<>(
+                () -> pageOfGetAuditLogHandler(organizationId, options, requestOptions));
+    }
+
+    private CompletableFuture<AsyncPage<PaginatedResponseAuditEntryDataItem>>
+            pageOfGetAuditLogHandler(
+                    final UUID organizationId,
+                    final AuditLogsGetAuditLogHandlerOptions options,
+                    final RequestOptions requestOptions) {
+        return getAuditLogHandler(organizationId, options, requestOptions)
+                .thenApply(
+                        response -> {
+                            List<PaginatedResponseAuditEntryDataItem> items =
+                                    AuditLogs.itemsOfGetAuditLogHandler(response);
+                            Long next =
+                                    AuditLogs.nextOfGetAuditLogHandler(
+                                            response, items, options.page().orElse(0L));
+                            return AsyncPage.of(
+                                    items,
+                                    next == null
+                                            ? null
+                                            : () ->
+                                                    pageOfGetAuditLogHandler(
+                                                            organizationId,
+                                                            options.toBuilder().page(next).build(),
+                                                            requestOptions));
+                        });
     }
 
     /**
@@ -270,6 +432,87 @@ public final class AuditLogsAsync {
             final RequestOptions requestOptions) {
         return sync.exchangeListSecurityDecisions(organizationId, options, requestOptions)
                 .sendAsync();
+    }
+
+    /**
+     * Iterates over every item of {@link #listSecurityDecisions}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return every item, across pages
+     */
+    public AsyncPaginator<SecurityDecisionLogResponse> listSecurityDecisionsIter(
+            final UUID organizationId) {
+        return listSecurityDecisionsIter(
+                organizationId,
+                AuditLogsListSecurityDecisionsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listSecurityDecisions}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public AsyncPaginator<SecurityDecisionLogResponse> listSecurityDecisionsIter(
+            final UUID organizationId, final AuditLogsListSecurityDecisionsOptions options) {
+        return listSecurityDecisionsIter(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listSecurityDecisions}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<SecurityDecisionLogResponse> listSecurityDecisionsIter(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return listSecurityDecisionsIter(
+                organizationId, AuditLogsListSecurityDecisionsOptions.none(), requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #listSecurityDecisions}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<SecurityDecisionLogResponse> listSecurityDecisionsIter(
+            final UUID organizationId,
+            final AuditLogsListSecurityDecisionsOptions options,
+            final RequestOptions requestOptions) {
+        return new AsyncPaginator<>(
+                () -> pageOfListSecurityDecisions(organizationId, options, requestOptions));
+    }
+
+    private CompletableFuture<AsyncPage<SecurityDecisionLogResponse>> pageOfListSecurityDecisions(
+            final UUID organizationId,
+            final AuditLogsListSecurityDecisionsOptions options,
+            final RequestOptions requestOptions) {
+        return listSecurityDecisions(organizationId, options, requestOptions)
+                .thenApply(
+                        response -> {
+                            List<SecurityDecisionLogResponse> items =
+                                    AuditLogs.itemsOfListSecurityDecisions(response);
+                            Long next =
+                                    AuditLogs.nextOfListSecurityDecisions(
+                                            response, items, options.offset().orElse(0L));
+                            return AsyncPage.of(
+                                    items,
+                                    next == null
+                                            ? null
+                                            : () ->
+                                                    pageOfListSecurityDecisions(
+                                                            organizationId,
+                                                            options.toBuilder()
+                                                                    .offset(next)
+                                                                    .build(),
+                                                            requestOptions));
+                        });
     }
 
     /**

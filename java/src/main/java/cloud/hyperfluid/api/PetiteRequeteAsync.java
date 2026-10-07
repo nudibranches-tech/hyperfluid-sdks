@@ -2,6 +2,8 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.AsyncPage;
+import cloud.hyperfluid.AsyncPaginator;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.AnalyticsSummary;
 import cloud.hyperfluid.models.AnalyticsTrends;
@@ -280,6 +282,88 @@ public final class PetiteRequeteAsync {
     }
 
     /**
+     * Iterates over every item of {@link #listHarborTinyQueryHistory}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @return every item, across pages
+     */
+    public AsyncPaginator<QueryHistoryEntry> listHarborTinyQueryHistoryIter(final UUID harborId) {
+        return listHarborTinyQueryHistoryIter(
+                harborId,
+                PetiteRequeteListHarborTinyQueryHistoryOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryHistory}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public AsyncPaginator<QueryHistoryEntry> listHarborTinyQueryHistoryIter(
+            final UUID harborId, final PetiteRequeteListHarborTinyQueryHistoryOptions options) {
+        return listHarborTinyQueryHistoryIter(harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryHistory}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<QueryHistoryEntry> listHarborTinyQueryHistoryIter(
+            final UUID harborId, final RequestOptions requestOptions) {
+        return listHarborTinyQueryHistoryIter(
+                harborId, PetiteRequeteListHarborTinyQueryHistoryOptions.none(), requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryHistory}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<QueryHistoryEntry> listHarborTinyQueryHistoryIter(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryHistoryOptions options,
+            final RequestOptions requestOptions) {
+        return new AsyncPaginator<>(
+                () -> pageOfListHarborTinyQueryHistory(harborId, options, requestOptions));
+    }
+
+    private CompletableFuture<AsyncPage<QueryHistoryEntry>> pageOfListHarborTinyQueryHistory(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryHistoryOptions options,
+            final RequestOptions requestOptions) {
+        return listHarborTinyQueryHistory(harborId, options, requestOptions)
+                .thenApply(
+                        response -> {
+                            List<QueryHistoryEntry> items =
+                                    PetiteRequete.itemsOfListHarborTinyQueryHistory(response);
+                            Long next =
+                                    PetiteRequete.nextOfListHarborTinyQueryHistory(
+                                            response, items, options.page().orElse(0L));
+                            return AsyncPage.of(
+                                    items,
+                                    next == null
+                                            ? null
+                                            : () ->
+                                                    pageOfListHarborTinyQueryHistory(
+                                                            harborId,
+                                                            options.toBuilder().page(next).build(),
+                                                            requestOptions));
+                        });
+    }
+
+    /**
      * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries}.
      *
      * @param harborId the {@code harbor_id} path parameter
@@ -331,6 +415,88 @@ public final class PetiteRequeteAsync {
             final RequestOptions requestOptions) {
         return sync.exchangeListHarborTinyQueryQueries(harborId, options, requestOptions)
                 .sendAsync();
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryQueries}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @return every item, across pages
+     */
+    public AsyncPaginator<SavedQuery> listHarborTinyQueryQueriesIter(final UUID harborId) {
+        return listHarborTinyQueryQueriesIter(
+                harborId,
+                PetiteRequeteListHarborTinyQueryQueriesOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryQueries}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public AsyncPaginator<SavedQuery> listHarborTinyQueryQueriesIter(
+            final UUID harborId, final PetiteRequeteListHarborTinyQueryQueriesOptions options) {
+        return listHarborTinyQueryQueriesIter(harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryQueries}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<SavedQuery> listHarborTinyQueryQueriesIter(
+            final UUID harborId, final RequestOptions requestOptions) {
+        return listHarborTinyQueryQueriesIter(
+                harborId, PetiteRequeteListHarborTinyQueryQueriesOptions.none(), requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #listHarborTinyQueryQueries}, fetching further pages on
+     * demand.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<SavedQuery> listHarborTinyQueryQueriesIter(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryQueriesOptions options,
+            final RequestOptions requestOptions) {
+        return new AsyncPaginator<>(
+                () -> pageOfListHarborTinyQueryQueries(harborId, options, requestOptions));
+    }
+
+    private CompletableFuture<AsyncPage<SavedQuery>> pageOfListHarborTinyQueryQueries(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryQueriesOptions options,
+            final RequestOptions requestOptions) {
+        return listHarborTinyQueryQueries(harborId, options, requestOptions)
+                .thenApply(
+                        response -> {
+                            List<SavedQuery> items =
+                                    PetiteRequete.itemsOfListHarborTinyQueryQueries(response);
+                            Long next =
+                                    PetiteRequete.nextOfListHarborTinyQueryQueries(
+                                            response, items, options.page().orElse(0L));
+                            return AsyncPage.of(
+                                    items,
+                                    next == null
+                                            ? null
+                                            : () ->
+                                                    pageOfListHarborTinyQueryQueries(
+                                                            harborId,
+                                                            options.toBuilder().page(next).build(),
+                                                            requestOptions));
+                        });
     }
 
     /**

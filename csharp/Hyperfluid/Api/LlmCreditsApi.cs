@@ -116,6 +116,17 @@ public interface ILlmCreditsApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>Every item of <see cref="RetrieveOrganizationSapienceCreditsLedgerAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<CreditLedgerResponse, CreditLedgerLine> RetrieveOrganizationSapienceCreditsLedgerAutoPagingAsync(
+        Guid organizationId,
+        LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions? options = null,
+        RequestOptions? requestOptions = null
+    );
 }
 
 /// <summary>The <c>llm_credits</c> operations, returning the status and headers of the response with its body.</summary>
@@ -285,6 +296,33 @@ public sealed partial class LlmCreditsApi : ILlmCreditsApi
             .RetrieveOrganizationSapienceCreditsLedgerAsync(organizationId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public AsyncPager<CreditLedgerResponse, CreditLedgerLine> RetrieveOrganizationSapienceCreditsLedgerAutoPagingAsync(
+        Guid organizationId,
+        LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions? options = null,
+        RequestOptions? requestOptions = null
+    )
+    {
+        return Paging.Numbered<CreditLedgerResponse, CreditLedgerLine>(
+            options?.Offset ?? 0,
+            1,
+            pages: false,
+            (param, ct) =>
+                RetrieveOrganizationSapienceCreditsLedgerAsync(
+                    organizationId,
+                    (options ?? new()) with
+                    {
+                        Offset = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            page => page.Lines,
+            null,
+            page => (long?)page.Total
+        );
     }
 }
 

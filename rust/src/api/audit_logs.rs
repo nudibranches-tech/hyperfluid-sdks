@@ -482,6 +482,33 @@ impl AuditLogs {
             .json(&self.cfg)
     }
 
+    /// Every item of [`Self::get_audit_logs_handler`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn get_audit_logs_handler_iter(
+        &self,
+        options: AuditLogsGetAuditLogsHandlerOptions,
+    ) -> crate::api::Paginator<
+        crate::models::PaginatedResponseListAuditLogItem,
+        crate::models::PaginatedResponseListAuditLogItemDataItem,
+    > {
+        static WALK: crate::api::pagination::Walk<AuditLogsGetAuditLogsHandlerOptions> =
+            crate::api::pagination::Walk::Page {
+                first: 0,
+                get: |options| options.page,
+                set: |options, position| options.page = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: AuditLogsGetAuditLogsHandlerOptions| {
+            this.get_audit_logs_handler(options)
+        };
+        crate::api::Paginator::new(
+            options,
+            WALK,
+            crate::api::pages::AUDIT_LOGS_GET_AUDIT_LOGS_HANDLER,
+            call,
+        )
+    }
+
     /// List the unified audit log for an organization.
     ///
     /// `GET /api/v1/orgs/{organization_id}/audit-log`.
@@ -522,6 +549,34 @@ impl AuditLogs {
         .with_optional_query_param("limit", limit)
         .with_options(&self.options)
         .json(&self.cfg)
+    }
+
+    /// Every item of [`Self::get_audit_log_handler`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn get_audit_log_handler_iter(
+        &self,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<AuditLogsGetAuditLogHandlerOptions>>,
+    ) -> crate::api::Paginator<
+        crate::models::PaginatedResponseAuditEntry,
+        crate::models::PaginatedResponseAuditEntryDataItem,
+    > {
+        static WALK: crate::api::pagination::Walk<AuditLogsGetAuditLogHandlerOptions> =
+            crate::api::pagination::Walk::Page {
+                first: 0,
+                get: |options| options.page,
+                set: |options, position| options.page = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: AuditLogsGetAuditLogHandlerOptions| {
+            this.get_audit_log_handler(organization_id.clone(), options)
+        };
+        crate::api::Paginator::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::AUDIT_LOGS_GET_AUDIT_LOG_HANDLER,
+            call,
+        )
     }
 
     /// How far the durable audit log has been rolled up.
@@ -616,6 +671,33 @@ impl AuditLogs {
         .with_optional_query_param("offset", offset)
         .with_options(&self.options)
         .json(&self.cfg)
+    }
+
+    /// Every item of [`Self::list_security_decisions`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn list_security_decisions_iter(
+        &self,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<AuditLogsListSecurityDecisionsOptions>>,
+    ) -> crate::api::Paginator<
+        crate::models::ListSecurityDecisionsResponse,
+        crate::models::SecurityDecisionLogResponse,
+    > {
+        static WALK: crate::api::pagination::Walk<AuditLogsListSecurityDecisionsOptions> =
+            crate::api::pagination::Walk::Offset {
+                get: |options| options.offset,
+                set: |options, position| options.offset = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: AuditLogsListSecurityDecisionsOptions| {
+            this.list_security_decisions(organization_id.clone(), options)
+        };
+        crate::api::Paginator::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::AUDIT_LOGS_LIST_SECURITY_DECISIONS,
+            call,
+        )
     }
 
     /// Get security decision summary statistics.

@@ -27,6 +27,13 @@ from ..models import (
     UpdateSavedQueryRequest,
 )
 from ..serialization import UNSET, Unset, to_json_value
+from ._pagination import (
+    AsyncPaginator,
+    PagePaging,
+    SyncPage,
+    async_first_page,
+    first_page,
+)
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from .common import (
     ApiBaseAsync,
@@ -182,7 +189,7 @@ class AsyncPetiteRequete(ApiBaseAsync):
         )
         return decode_response(response, AnalyticsTrends)
 
-    async def list_harbor_tiny_query_history(
+    def list_harbor_tiny_query_history(
         self,
         harbor_id: UUID,
         *,
@@ -198,8 +205,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> QueryHistoryPage:
-        """`GET /api/v1/harbors/{harbor_id}/tiny-query/history`.
+    ) -> AsyncPaginator[QueryHistoryEntry, QueryHistoryPage]:
+        """`GET /api/v1/harbors/{harbor_id}/tiny-query/history`: the first page, iterate it for every item.
 
         :param data_dock_id: Filter by Data Dock
         :param status: Filter: running, completed, failed, cancelled
@@ -208,39 +215,47 @@ class AsyncPetiteRequete(ApiBaseAsync):
         :param scheduled_query_id: Scope to one scheduled query's run history (org-wide, not limited to the caller's own runs)
         :param page: Page number (default 0)
         :param per_page: Items per page (default 50, max 200)"""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/tiny-query/history",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "data_dock_id": data_dock_id,
-                        "status": status,
-                        "statement_type": statement_type,
-                        "search": search,
-                        "scheduled_query_id": scheduled_query_id,
-                        "page": page,
-                        "per_page": per_page,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, QueryHistoryPage)
 
-    async def list_harbor_tiny_query_queries(
+        async def fetch(page_param: int | None) -> QueryHistoryPage:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/harbors/{harbor_id}/tiny-query/history",
+                    path_params={
+                        "harbor_id": encode_path_param(
+                            "harbor_id", harbor_id, "simple", False
+                        ),
+                    },
+                    query_params=serialize_query_params(
+                        {
+                            "data_dock_id": data_dock_id,
+                            "status": status,
+                            "statement_type": statement_type,
+                            "search": search,
+                            "scheduled_query_id": scheduled_query_id,
+                            "page": page_param,
+                            "per_page": per_page,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
+            )
+            return decode_response(response, QueryHistoryPage)
+
+        paging = PagePaging[QueryHistoryPage, QueryHistoryEntry](
+            items=lambda body: body.data,
+            first_page=0,
+        )
+        return AsyncPaginator(lambda: async_first_page(fetch, page, paging))
+
+    def list_harbor_tiny_query_queries(
         self,
         harbor_id: UUID,
         *,
@@ -261,8 +276,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> SavedQueriesPage:
-        """`GET /api/v1/harbors/{harbor_id}/tiny-query/queries`.
+    ) -> AsyncPaginator[SavedQuery, SavedQueriesPage]:
+        """`GET /api/v1/harbors/{harbor_id}/tiny-query/queries`: the first page, iterate it for every item.
 
         :param data_dock_id: Filter by Data Dock
         :param visibility: Filter: private or team
@@ -276,42 +291,50 @@ class AsyncPetiteRequete(ApiBaseAsync):
         :param dir: Sort direction; ignored without `sort`. Defaults to asc.
         :param page: Zero-based page index. Absent defaults to the first page.
         :param limit: Page size, clamped to [1, 200]. Absent defaults to 50."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/tiny-query/queries",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "data_dock_id": data_dock_id,
-                        "visibility": visibility,
-                        "search": search,
-                        "mine": mine,
-                        "scheduled": scheduled,
-                        "failing": failing,
-                        "suspended": suspended,
-                        "never_run": never_run,
-                        "sort": sort,
-                        "dir": dir,
-                        "page": page,
-                        "limit": limit,
+
+        async def fetch(page_param: int | None) -> SavedQueriesPage:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/harbors/{harbor_id}/tiny-query/queries",
+                    path_params={
+                        "harbor_id": encode_path_param(
+                            "harbor_id", harbor_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "data_dock_id": data_dock_id,
+                            "visibility": visibility,
+                            "search": search,
+                            "mine": mine,
+                            "scheduled": scheduled,
+                            "failing": failing,
+                            "suspended": suspended,
+                            "never_run": never_run,
+                            "sort": sort,
+                            "dir": dir,
+                            "page": page_param,
+                            "limit": limit,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, SavedQueriesPage)
+
+        paging = PagePaging[SavedQueriesPage, SavedQuery](
+            items=lambda body: body.data,
+            first_page=0,
         )
-        return decode_response(response, SavedQueriesPage)
+        return AsyncPaginator(lambda: async_first_page(fetch, page, paging))
 
     async def cancel_query_handler(
         self,
@@ -985,8 +1008,8 @@ class PetiteRequete(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> QueryHistoryPage:
-        """`GET /api/v1/harbors/{harbor_id}/tiny-query/history`.
+    ) -> SyncPage[QueryHistoryEntry, QueryHistoryPage]:
+        """`GET /api/v1/harbors/{harbor_id}/tiny-query/history`: the first page, iterate it for every item.
 
         :param data_dock_id: Filter by Data Dock
         :param status: Filter: running, completed, failed, cancelled
@@ -995,37 +1018,45 @@ class PetiteRequete(ApiBaseSync):
         :param scheduled_query_id: Scope to one scheduled query's run history (org-wide, not limited to the caller's own runs)
         :param page: Page number (default 0)
         :param per_page: Items per page (default 50, max 200)"""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/tiny-query/history",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "data_dock_id": data_dock_id,
-                        "status": status,
-                        "statement_type": statement_type,
-                        "search": search,
-                        "scheduled_query_id": scheduled_query_id,
-                        "page": page,
-                        "per_page": per_page,
+
+        def fetch(page_param: int | None) -> QueryHistoryPage:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/harbors/{harbor_id}/tiny-query/history",
+                    path_params={
+                        "harbor_id": encode_path_param(
+                            "harbor_id", harbor_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "data_dock_id": data_dock_id,
+                            "status": status,
+                            "statement_type": statement_type,
+                            "search": search,
+                            "scheduled_query_id": scheduled_query_id,
+                            "page": page_param,
+                            "per_page": per_page,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, QueryHistoryPage)
+
+        paging = PagePaging[QueryHistoryPage, QueryHistoryEntry](
+            items=lambda body: body.data,
+            first_page=0,
         )
-        return decode_response(response, QueryHistoryPage)
+        return first_page(fetch, page, paging)
 
     def list_harbor_tiny_query_queries(
         self,
@@ -1048,8 +1079,8 @@ class PetiteRequete(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> SavedQueriesPage:
-        """`GET /api/v1/harbors/{harbor_id}/tiny-query/queries`.
+    ) -> SyncPage[SavedQuery, SavedQueriesPage]:
+        """`GET /api/v1/harbors/{harbor_id}/tiny-query/queries`: the first page, iterate it for every item.
 
         :param data_dock_id: Filter by Data Dock
         :param visibility: Filter: private or team
@@ -1063,42 +1094,50 @@ class PetiteRequete(ApiBaseSync):
         :param dir: Sort direction; ignored without `sort`. Defaults to asc.
         :param page: Zero-based page index. Absent defaults to the first page.
         :param limit: Page size, clamped to [1, 200]. Absent defaults to 50."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/tiny-query/queries",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "data_dock_id": data_dock_id,
-                        "visibility": visibility,
-                        "search": search,
-                        "mine": mine,
-                        "scheduled": scheduled,
-                        "failing": failing,
-                        "suspended": suspended,
-                        "never_run": never_run,
-                        "sort": sort,
-                        "dir": dir,
-                        "page": page,
-                        "limit": limit,
+
+        def fetch(page_param: int | None) -> SavedQueriesPage:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/harbors/{harbor_id}/tiny-query/queries",
+                    path_params={
+                        "harbor_id": encode_path_param(
+                            "harbor_id", harbor_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "data_dock_id": data_dock_id,
+                            "visibility": visibility,
+                            "search": search,
+                            "mine": mine,
+                            "scheduled": scheduled,
+                            "failing": failing,
+                            "suspended": suspended,
+                            "never_run": never_run,
+                            "sort": sort,
+                            "dir": dir,
+                            "page": page_param,
+                            "limit": limit,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, SavedQueriesPage)
+
+        paging = PagePaging[SavedQueriesPage, SavedQuery](
+            items=lambda body: body.data,
+            first_page=0,
         )
-        return decode_response(response, SavedQueriesPage)
+        return first_page(fetch, page, paging)
 
     def cancel_query_handler(
         self,

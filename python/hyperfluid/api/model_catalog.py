@@ -8,9 +8,17 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
+    CatalogModel,
     ModelCatalogResponse,
 )
 from ..serialization import UNSET, Unset
+from ._pagination import (
+    AsyncPaginator,
+    OffsetPaging,
+    SyncPage,
+    async_first_page,
+    first_page,
+)
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from .common import (
     ApiBaseAsync,
@@ -31,7 +39,7 @@ class AsyncModelCatalog(ApiBaseAsync):
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncModelCatalogWithRawResponse(self)
 
-    async def retrieve(
+    def retrieve(
         self,
         organization_id: UUID,
         *,
@@ -44,36 +52,44 @@ class AsyncModelCatalog(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> ModelCatalogResponse:
+    ) -> AsyncPaginator[CatalogModel, ModelCatalogResponse]:
         """The models this organization may add, cheapest first."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/sapience/model-catalog",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "search": search,
-                        "vendor": vendor,
-                        "limit": limit,
-                        "offset": offset,
+
+        async def fetch(page_param: int | None) -> ModelCatalogResponse:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/sapience/model-catalog",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "search": search,
+                            "vendor": vendor,
+                            "limit": limit,
+                            "offset": page_param,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, ModelCatalogResponse)
+
+        paging = OffsetPaging[ModelCatalogResponse, CatalogModel](
+            items=lambda body: body.models,
+            total=lambda body: body.total,
         )
-        return decode_response(response, ModelCatalogResponse)
+        return AsyncPaginator(lambda: async_first_page(fetch, offset, paging))
 
 
 class AsyncModelCatalogWithRawResponse:
@@ -104,36 +120,44 @@ class ModelCatalog(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> ModelCatalogResponse:
+    ) -> SyncPage[CatalogModel, ModelCatalogResponse]:
         """The models this organization may add, cheapest first."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/sapience/model-catalog",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "search": search,
-                        "vendor": vendor,
-                        "limit": limit,
-                        "offset": offset,
+
+        def fetch(page_param: int | None) -> ModelCatalogResponse:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/sapience/model-catalog",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "search": search,
+                            "vendor": vendor,
+                            "limit": limit,
+                            "offset": page_param,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, ModelCatalogResponse)
+
+        paging = OffsetPaging[ModelCatalogResponse, CatalogModel](
+            items=lambda body: body.models,
+            total=lambda body: body.total,
         )
-        return decode_response(response, ModelCatalogResponse)
+        return first_page(fetch, offset, paging)
 
 
 class ModelCatalogWithRawResponse:

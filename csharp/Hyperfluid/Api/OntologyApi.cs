@@ -332,6 +332,19 @@ public interface IOntologyApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Every item of <see cref="ListObjectTypeInstancesAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="objectTypeId">The <c>object_type_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<InstancePage, ObjectInstance> ListObjectTypeInstancesAutoPagingAsync(
+        Guid organizationId,
+        Guid objectTypeId,
+        OntologyListObjectTypeInstancesOptions? options = null,
+        RequestOptions? requestOptions = null
+    );
+
     /// <summary>
     /// One instance by its primary-key value.
     /// </summary>
@@ -374,6 +387,23 @@ public interface IOntologyApi
         OntologyRetrieveObjectTypeInstanceLinkOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Every item of <see cref="RetrieveObjectTypeInstanceLinkAsync"/>, fetched page by page as the enumeration goes:
+    /// <c>await foreach</c> over it, or over its <c>AsPagesAsync()</c>.</summary>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="objectTypeId">The <c>object_type_id</c> path parameter.</param>
+    /// <param name="primaryKey">The <c>primary_key</c> path parameter.</param>
+    /// <param name="linkTypeId">The <c>link_type_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    AsyncPager<InstancePage, ObjectInstance> RetrieveObjectTypeInstanceLinkAutoPagingAsync(
+        Guid organizationId,
+        Guid objectTypeId,
+        string primaryKey,
+        Guid linkTypeId,
+        OntologyRetrieveObjectTypeInstanceLinkOptions? options = null,
+        RequestOptions? requestOptions = null
     );
 
     /// <summary>Calls <c>POST /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/properties</c>.</summary>
@@ -1040,6 +1070,35 @@ public sealed partial class OntologyApi : IOntologyApi
     }
 
     /// <inheritdoc/>
+    public AsyncPager<InstancePage, ObjectInstance> ListObjectTypeInstancesAutoPagingAsync(
+        Guid organizationId,
+        Guid objectTypeId,
+        OntologyListObjectTypeInstancesOptions? options = null,
+        RequestOptions? requestOptions = null
+    )
+    {
+        return Paging.Numbered<InstancePage, ObjectInstance>(
+            options?.Offset ?? 0,
+            1,
+            pages: false,
+            (param, ct) =>
+                ListObjectTypeInstancesAsync(
+                    organizationId,
+                    objectTypeId,
+                    (options ?? new()) with
+                    {
+                        Offset = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            page => page.Instances,
+            page => page.HasMore,
+            null
+        );
+    }
+
+    /// <inheritdoc/>
     public async Task<ObjectInstance> RetrieveObjectTypeInstanceAsync(
         Guid organizationId,
         Guid objectTypeId,
@@ -1083,6 +1142,40 @@ public sealed partial class OntologyApi : IOntologyApi
             )
             .ConfigureAwait(false);
         return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public AsyncPager<InstancePage, ObjectInstance> RetrieveObjectTypeInstanceLinkAutoPagingAsync(
+        Guid organizationId,
+        Guid objectTypeId,
+        string primaryKey,
+        Guid linkTypeId,
+        OntologyRetrieveObjectTypeInstanceLinkOptions? options = null,
+        RequestOptions? requestOptions = null
+    )
+    {
+        ArgumentException.ThrowIfNullOrEmpty(primaryKey);
+        return Paging.Numbered<InstancePage, ObjectInstance>(
+            options?.Offset ?? 0,
+            1,
+            pages: false,
+            (param, ct) =>
+                RetrieveObjectTypeInstanceLinkAsync(
+                    organizationId,
+                    objectTypeId,
+                    primaryKey,
+                    linkTypeId,
+                    (options ?? new()) with
+                    {
+                        Offset = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            page => page.Instances,
+            page => page.HasMore,
+            null
+        );
     }
 
     /// <inheritdoc/>

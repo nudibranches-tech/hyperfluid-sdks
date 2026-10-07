@@ -480,6 +480,30 @@ impl Pipelines {
         .json(&self.cfg)
     }
 
+    /// Every item of [`Self::list`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn list_iter(
+        &self,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<PipelinesListOptions>>,
+    ) -> crate::api::Paginator<crate::models::PipelinesPage, crate::models::PipelineResponseData>
+    {
+        static WALK: crate::api::pagination::Walk<PipelinesListOptions> =
+            crate::api::pagination::Walk::Page {
+                first: 0,
+                get: |options| options.page,
+                set: |options, position| options.page = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: PipelinesListOptions| this.list(organization_id.clone(), options);
+        crate::api::Paginator::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::PIPELINES_LIST,
+            call,
+        )
+    }
+
     /// `GET /api/v1/organizations/{organization_id}/pipelines/stats`.
     ///
     /// # Errors

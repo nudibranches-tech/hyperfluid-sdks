@@ -11,6 +11,8 @@ import {
   ListSecurityDecisionsResponseSerializer,
 } from "../models/listSecurityDecisionsResponse.js";
 import { type LiveAuditLog, LiveAuditLogSerializer } from "../models/liveAuditLog.js";
+import type { PaginatedResponseAuditEntryDataItem } from "../models/paginatedResponseAuditEntryDataItem.js";
+import type { PaginatedResponseListAuditLogItemDataItem } from "../models/paginatedResponseListAuditLogItemDataItem.js";
 import {
   type PaginatedResponseAuditEntry,
   PaginatedResponseAuditEntrySerializer,
@@ -19,11 +21,13 @@ import {
   type PaginatedResponseListAuditLogItem,
   PaginatedResponseListAuditLogItemSerializer,
 } from "../models/paginatedResponseListAuditLogItem.js";
+import type { SecurityDecisionLogResponse } from "../models/securityDecisionLogResponse.js";
 import {
   type SecuritySummaryResponse,
   SecuritySummaryResponseSerializer,
 } from "../models/securitySummaryResponse.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -125,8 +129,35 @@ export class AuditLogs {
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
-  /** List audit-log entries for an organization. */
+  /**
+   * List audit-log entries for an organization.
+   *
+   * Await it for the first page, or iterate it with `for await` over every item of every
+   * page, fetched on demand.
+   */
   public getAuditLogsHandler(
+    options: AuditLogsGetAuditLogsHandlerOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<
+    PaginatedResponseListAuditLogItem,
+    PaginatedResponseListAuditLogItemDataItem
+  > {
+    return new PagePromise<
+      PaginatedResponseListAuditLogItem,
+      PaginatedResponseListAuditLogItemDataItem
+    >(
+      {
+        style: "page",
+        items: (page) => page.data,
+        firstPage: 0,
+        fetch: (page) =>
+          this.#getAuditLogsHandler({ ...options, page: page }, requestOptions),
+      },
+      options?.page
+    );
+  }
+
+  #getAuditLogsHandler(
     options: AuditLogsGetAuditLogsHandlerOptions,
     requestOptions?: RequestOptions
   ): APIPromise<PaginatedResponseListAuditLogItem> {
@@ -150,8 +181,37 @@ export class AuditLogs {
     );
   }
 
-  /** List the unified audit log for an organization. */
+  /**
+   * List the unified audit log for an organization.
+   *
+   * Await it for the first page, or iterate it with `for await` over every item of every
+   * page, fetched on demand.
+   */
   public getAuditLogHandler(
+    organizationId: string,
+    options?: AuditLogsGetAuditLogHandlerOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<PaginatedResponseAuditEntry, PaginatedResponseAuditEntryDataItem> {
+    return new PagePromise<
+      PaginatedResponseAuditEntry,
+      PaginatedResponseAuditEntryDataItem
+    >(
+      {
+        style: "page",
+        items: (page) => page.data,
+        firstPage: 0,
+        fetch: (page) =>
+          this.#getAuditLogHandler(
+            organizationId,
+            { ...options, page: page },
+            requestOptions
+          ),
+      },
+      options?.page
+    );
+  }
+
+  #getAuditLogHandler(
     organizationId: string,
     options?: AuditLogsGetAuditLogHandlerOptions,
     requestOptions?: RequestOptions
@@ -216,8 +276,33 @@ export class AuditLogs {
     return request.send(this.requestCtx, LiveAuditLogSerializer.parse, requestOptions);
   }
 
-  /** Query security decision audit logs. */
+  /**
+   * Query security decision audit logs.
+   *
+   * Await it for the first page, or iterate it with `for await` over every item of every
+   * page, fetched on demand.
+   */
   public listSecurityDecisions(
+    organizationId: string,
+    options?: AuditLogsListSecurityDecisionsOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<ListSecurityDecisionsResponse, SecurityDecisionLogResponse> {
+    return new PagePromise<ListSecurityDecisionsResponse, SecurityDecisionLogResponse>(
+      {
+        style: "offset",
+        items: (page) => page.logs,
+        fetch: (offset) =>
+          this.#listSecurityDecisions(
+            organizationId,
+            { ...options, offset: offset },
+            requestOptions
+          ),
+      },
+      options?.offset
+    );
+  }
+
+  #listSecurityDecisions(
     organizationId: string,
     options?: AuditLogsListSecurityDecisionsOptions,
     requestOptions?: RequestOptions

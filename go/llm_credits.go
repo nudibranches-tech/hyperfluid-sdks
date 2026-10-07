@@ -112,10 +112,8 @@ func (a *LlmCredits) RetrieveOrganizationSapienceCreditsByModel(ctx context.Cont
 	return &out, nil
 }
 
-// RetrieveOrganizationSapienceCreditsLedger sends GET /api/v1/organizations/{organization_id}/sapience/credits/ledger.
-//
-// The statement, newest first.
-func (a *LlmCredits) RetrieveOrganizationSapienceCreditsLedger(ctx context.Context, organizationID uuid.UUID, options *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions, opts ...RequestOption) (*CreditLedgerResponse, error) {
+// fetchRetrieveOrganizationSapienceCreditsLedger sends GET /api/v1/organizations/{organization_id}/sapience/credits/ledger and decodes the response, for [LlmCredits.RetrieveOrganizationSapienceCreditsLedger].
+func (a *LlmCredits) fetchRetrieveOrganizationSapienceCreditsLedger(ctx context.Context, organizationID uuid.UUID, options *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions, opts ...RequestOption) (*CreditLedgerResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/credits/ledger", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
@@ -132,4 +130,48 @@ func (a *LlmCredits) RetrieveOrganizationSapienceCreditsLedger(ctx context.Conte
 		return nil, err
 	}
 	return &out, nil
+}
+
+// LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage is a page of [LlmCredits.RetrieveOrganizationSapienceCreditsLedger], whose Body is the whole response.
+type LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage = Page[CreditLedgerLine, *CreditLedgerResponse]
+
+// RetrieveOrganizationSapienceCreditsLedger sends GET /api/v1/organizations/{organization_id}/sapience/credits/ledger and returns the first page of results.
+//
+// The statement, newest first.
+//
+// [LlmCredits.RetrieveOrganizationSapienceCreditsLedgerAutoPaging] iterates over every item instead.
+func (a *LlmCredits) RetrieveOrganizationSapienceCreditsLedger(ctx context.Context, organizationID uuid.UUID, options *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions, opts ...RequestOption) (*LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage, error) {
+	var params LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchRetrieveOrganizationSapienceCreditsLedger(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage{Items: resp.Lines, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	var next int64
+	if params.Offset != nil {
+		next = *params.Offset
+	}
+	next += int64(len(page.Items))
+	if reached(next, resp.Total) {
+		return page, nil
+	}
+	params.Offset = &next
+	page.next = func(ctx context.Context) (*LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage, error) {
+		return a.RetrieveOrganizationSapienceCreditsLedger(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// RetrieveOrganizationSapienceCreditsLedgerAutoPaging iterates over every item of [LlmCredits.RetrieveOrganizationSapienceCreditsLedger], fetching
+// further pages on demand.
+func (a *LlmCredits) RetrieveOrganizationSapienceCreditsLedgerAutoPaging(ctx context.Context, organizationID uuid.UUID, options *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions, opts ...RequestOption) *AutoPager[CreditLedgerLine] {
+	return newAutoPager(ctx, func(ctx context.Context) (*LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage, error) {
+		return a.RetrieveOrganizationSapienceCreditsLedger(ctx, organizationID, options, opts...)
+	})
 }

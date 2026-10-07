@@ -121,4 +121,29 @@ impl ModelCatalog {
         .with_options(&self.options)
         .json(&self.cfg)
     }
+
+    /// Every item of [`Self::retrieve`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn retrieve_iter(
+        &self,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<ModelCatalogRetrieveOptions>>,
+    ) -> crate::api::Paginator<crate::models::ModelCatalogResponse, crate::models::CatalogModel>
+    {
+        static WALK: crate::api::pagination::Walk<ModelCatalogRetrieveOptions> =
+            crate::api::pagination::Walk::Offset {
+                get: |options| options.offset,
+                set: |options, position| options.offset = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: ModelCatalogRetrieveOptions| {
+            this.retrieve(organization_id.clone(), options)
+        };
+        crate::api::Paginator::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::MODEL_CATALOG_RETRIEVE,
+            call,
+        )
+    }
 }

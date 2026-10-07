@@ -2198,6 +2198,31 @@ impl Monitoring {
         .json(&self.cfg)
     }
 
+    /// Every item of [`Self::list_bifrost_events`], fetching further pages on demand.
+    /// [`pages`](crate::api::Paginator::pages) walks the pages instead.
+    pub fn list_bifrost_events_iter(
+        &self,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<MonitoringListBifrostEventsOptions>>,
+    ) -> crate::api::Paginator<crate::models::BifrostEventsResponse, crate::models::BifrostEventDto>
+    {
+        static WALK: crate::api::pagination::Walk<MonitoringListBifrostEventsOptions> =
+            crate::api::pagination::Walk::Cursor {
+                get: |options| options.cursor.clone(),
+                set: |options, cursor| options.cursor = Some(cursor),
+            };
+        let this = self.clone();
+        let call = move |options: MonitoringListBifrostEventsOptions| {
+            this.list_bifrost_events(organization_id.clone(), options)
+        };
+        crate::api::Paginator::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::MONITORING_LIST_BIFROST_EVENTS,
+            call,
+        )
+    }
+
     /// Get Bifrost data-consumption KPI aggregates for an organization.
     ///
     /// `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/overview`.

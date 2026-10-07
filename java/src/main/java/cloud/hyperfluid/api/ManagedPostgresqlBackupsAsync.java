@@ -2,12 +2,15 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.AsyncPage;
+import cloud.hyperfluid.AsyncPaginator;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreateManagedPostgresqlBackupCrdRequestBody;
 import cloud.hyperfluid.models.ManagedPostgresqlBackupCrdResponse;
 import cloud.hyperfluid.models.ManagedPostgresqlBackupResponse;
 import cloud.hyperfluid.models.ManagedPostgresqlBackupsPage;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -188,6 +191,119 @@ public final class ManagedPostgresqlBackupsAsync {
         return sync.exchangeListOrganizationManagedPostgresqlBackups(
                         organizationId, managedPostgresqlId, options, requestOptions)
                 .sendAsync();
+    }
+
+    /**
+     * Iterates over every item of {@link #listOrganizationManagedPostgresqlBackups}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
+     * @return every item, across pages
+     */
+    public AsyncPaginator<ManagedPostgresqlBackupResponse>
+            listOrganizationManagedPostgresqlBackupsIter(
+                    final UUID organizationId, final UUID managedPostgresqlId) {
+        return listOrganizationManagedPostgresqlBackupsIter(
+                organizationId,
+                managedPostgresqlId,
+                ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listOrganizationManagedPostgresqlBackups}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public AsyncPaginator<ManagedPostgresqlBackupResponse>
+            listOrganizationManagedPostgresqlBackupsIter(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
+                            options) {
+        return listOrganizationManagedPostgresqlBackupsIter(
+                organizationId, managedPostgresqlId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #listOrganizationManagedPostgresqlBackups}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<ManagedPostgresqlBackupResponse>
+            listOrganizationManagedPostgresqlBackupsIter(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final RequestOptions requestOptions) {
+        return listOrganizationManagedPostgresqlBackupsIter(
+                organizationId,
+                managedPostgresqlId,
+                ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #listOrganizationManagedPostgresqlBackups}, fetching
+     * further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<ManagedPostgresqlBackupResponse>
+            listOrganizationManagedPostgresqlBackupsIter(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
+                            options,
+                    final RequestOptions requestOptions) {
+        return new AsyncPaginator<>(
+                () ->
+                        pageOfListOrganizationManagedPostgresqlBackups(
+                                organizationId, managedPostgresqlId, options, requestOptions));
+    }
+
+    private CompletableFuture<AsyncPage<ManagedPostgresqlBackupResponse>>
+            pageOfListOrganizationManagedPostgresqlBackups(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
+                            options,
+                    final RequestOptions requestOptions) {
+        return listOrganizationManagedPostgresqlBackups(
+                        organizationId, managedPostgresqlId, options, requestOptions)
+                .thenApply(
+                        response -> {
+                            List<ManagedPostgresqlBackupResponse> items =
+                                    ManagedPostgresqlBackups
+                                            .itemsOfListOrganizationManagedPostgresqlBackups(
+                                                    response);
+                            Long next =
+                                    ManagedPostgresqlBackups
+                                            .nextOfListOrganizationManagedPostgresqlBackups(
+                                                    response, items, options.page().orElse(0L));
+                            return AsyncPage.of(
+                                    items,
+                                    next == null
+                                            ? null
+                                            : () ->
+                                                    pageOfListOrganizationManagedPostgresqlBackups(
+                                                            organizationId,
+                                                            managedPostgresqlId,
+                                                            options.toBuilder().page(next).build(),
+                                                            requestOptions));
+                        });
     }
 
     /**

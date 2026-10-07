@@ -30,6 +30,7 @@ import {
   UpdateSecretRequestBodySerializer,
 } from "../models/updateSecretRequestBody.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -70,8 +71,30 @@ export class Secrets {
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
-  /** `GET /api/v1/organizations/{organization_id}/secrets`. */
+  /**
+   * `GET /api/v1/organizations/{organization_id}/secrets`.
+   *
+   * Await it for the first page, or iterate it with `for await` over every item of every
+   * page, fetched on demand.
+   */
   public list(
+    organizationId: string,
+    options?: SecretsListOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<ListSecretsResponse, SecretMetadataResponse> {
+    return new PagePromise<ListSecretsResponse, SecretMetadataResponse>(
+      {
+        style: "offset",
+        items: (page) => page.secrets,
+        total: (page) => page.total,
+        fetch: (offset) =>
+          this.#list(organizationId, { ...options, offset: offset }, requestOptions),
+      },
+      options?.offset
+    );
+  }
+
+  #list(
     organizationId: string,
     options?: SecretsListOptions,
     requestOptions?: RequestOptions

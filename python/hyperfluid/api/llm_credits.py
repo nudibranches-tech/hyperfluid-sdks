@@ -10,6 +10,7 @@ from .. import models as _models
 from ..models import (
     CreditBalance,
     CreditBudgetsResponse,
+    CreditLedgerLine,
     CreditLedgerResponse,
     CreditSpendByModelResponse,
     SetKeyBudgetBody,
@@ -18,6 +19,13 @@ from ..models import (
     SpendWindowLiteral,
 )
 from ..serialization import UNSET, Unset, to_json_value
+from ._pagination import (
+    AsyncPaginator,
+    OffsetPaging,
+    SyncPage,
+    async_first_page,
+    first_page,
+)
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from .common import (
     ApiBaseAsync,
@@ -224,7 +232,7 @@ class AsyncLlmCredits(ApiBaseAsync):
         )
         return decode_response(response, CreditSpendByModelResponse)
 
-    async def retrieve_organization_sapience_credits_ledger(
+    def retrieve_organization_sapience_credits_ledger(
         self,
         organization_id: UUID,
         *,
@@ -235,34 +243,42 @@ class AsyncLlmCredits(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> CreditLedgerResponse:
+    ) -> AsyncPaginator[CreditLedgerLine, CreditLedgerResponse]:
         """The statement, newest first."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/sapience/credits/ledger",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "limit": limit,
-                        "offset": offset,
+
+        async def fetch(page_param: int | None) -> CreditLedgerResponse:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/sapience/credits/ledger",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "limit": limit,
+                            "offset": page_param,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, CreditLedgerResponse)
+
+        paging = OffsetPaging[CreditLedgerResponse, CreditLedgerLine](
+            items=lambda body: body.lines,
+            total=lambda body: body.total,
         )
-        return decode_response(response, CreditLedgerResponse)
+        return AsyncPaginator(lambda: async_first_page(fetch, offset, paging))
 
 
 class AsyncLlmCreditsWithRawResponse:
@@ -500,34 +516,42 @@ class LlmCredits(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> CreditLedgerResponse:
+    ) -> SyncPage[CreditLedgerLine, CreditLedgerResponse]:
         """The statement, newest first."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/sapience/credits/ledger",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "limit": limit,
-                        "offset": offset,
+
+        def fetch(page_param: int | None) -> CreditLedgerResponse:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/sapience/credits/ledger",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "limit": limit,
+                            "offset": page_param,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, CreditLedgerResponse)
+
+        paging = OffsetPaging[CreditLedgerResponse, CreditLedgerLine](
+            items=lambda body: body.lines,
+            total=lambda body: body.total,
         )
-        return decode_response(response, CreditLedgerResponse)
+        return first_page(fetch, offset, paging)
 
 
 class LlmCreditsWithRawResponse:

@@ -201,8 +201,8 @@ func (a *PetiteRequete) ListHarborTinyQueryAnalyticsTrends(ctx context.Context, 
 	return &out, nil
 }
 
-// ListHarborTinyQueryHistory sends GET /api/v1/harbors/{harbor_id}/tiny-query/history.
-func (a *PetiteRequete) ListHarborTinyQueryHistory(ctx context.Context, harborID uuid.UUID, options *PetiteRequeteListHarborTinyQueryHistoryOptions, opts ...RequestOption) (*QueryHistoryPage, error) {
+// fetchListHarborTinyQueryHistory sends GET /api/v1/harbors/{harbor_id}/tiny-query/history and decodes the response, for [PetiteRequete.ListHarborTinyQueryHistory].
+func (a *PetiteRequete) fetchListHarborTinyQueryHistory(ctx context.Context, harborID uuid.UUID, options *PetiteRequeteListHarborTinyQueryHistoryOptions, opts ...RequestOption) (*QueryHistoryPage, error) {
 	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/tiny-query/history", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
@@ -236,8 +236,47 @@ func (a *PetiteRequete) ListHarborTinyQueryHistory(ctx context.Context, harborID
 	return &out, nil
 }
 
-// ListHarborTinyQueryQueries sends GET /api/v1/harbors/{harbor_id}/tiny-query/queries.
-func (a *PetiteRequete) ListHarborTinyQueryQueries(ctx context.Context, harborID uuid.UUID, options *PetiteRequeteListHarborTinyQueryQueriesOptions, opts ...RequestOption) (*SavedQueriesPage, error) {
+// PetiteRequeteListHarborTinyQueryHistoryPage is a page of [PetiteRequete.ListHarborTinyQueryHistory], whose Body is the whole response.
+type PetiteRequeteListHarborTinyQueryHistoryPage = Page[QueryHistoryEntry, *QueryHistoryPage]
+
+// ListHarborTinyQueryHistory sends GET /api/v1/harbors/{harbor_id}/tiny-query/history and returns the first page of results.
+//
+// [PetiteRequete.ListHarborTinyQueryHistoryAutoPaging] iterates over every item instead.
+func (a *PetiteRequete) ListHarborTinyQueryHistory(ctx context.Context, harborID uuid.UUID, options *PetiteRequeteListHarborTinyQueryHistoryOptions, opts ...RequestOption) (*PetiteRequeteListHarborTinyQueryHistoryPage, error) {
+	var params PetiteRequeteListHarborTinyQueryHistoryOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchListHarborTinyQueryHistory(ctx, harborID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &PetiteRequeteListHarborTinyQueryHistoryPage{Items: resp.Data, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	current := int64(0)
+	if params.Page != nil {
+		current = *params.Page
+	}
+	next := current + 1
+	params.Page = &next
+	page.next = func(ctx context.Context) (*PetiteRequeteListHarborTinyQueryHistoryPage, error) {
+		return a.ListHarborTinyQueryHistory(ctx, harborID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListHarborTinyQueryHistoryAutoPaging iterates over every item of [PetiteRequete.ListHarborTinyQueryHistory], fetching
+// further pages on demand.
+func (a *PetiteRequete) ListHarborTinyQueryHistoryAutoPaging(ctx context.Context, harborID uuid.UUID, options *PetiteRequeteListHarborTinyQueryHistoryOptions, opts ...RequestOption) *AutoPager[QueryHistoryEntry] {
+	return newAutoPager(ctx, func(ctx context.Context) (*PetiteRequeteListHarborTinyQueryHistoryPage, error) {
+		return a.ListHarborTinyQueryHistory(ctx, harborID, options, opts...)
+	})
+}
+
+// fetchListHarborTinyQueryQueries sends GET /api/v1/harbors/{harbor_id}/tiny-query/queries and decodes the response, for [PetiteRequete.ListHarborTinyQueryQueries].
+func (a *PetiteRequete) fetchListHarborTinyQueryQueries(ctx context.Context, harborID uuid.UUID, options *PetiteRequeteListHarborTinyQueryQueriesOptions, opts ...RequestOption) (*SavedQueriesPage, error) {
 	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/tiny-query/queries", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.errors = errorSchemas{
@@ -284,6 +323,45 @@ func (a *PetiteRequete) ListHarborTinyQueryQueries(ctx context.Context, harborID
 		return nil, err
 	}
 	return &out, nil
+}
+
+// PetiteRequeteListHarborTinyQueryQueriesPage is a page of [PetiteRequete.ListHarborTinyQueryQueries], whose Body is the whole response.
+type PetiteRequeteListHarborTinyQueryQueriesPage = Page[SavedQuery, *SavedQueriesPage]
+
+// ListHarborTinyQueryQueries sends GET /api/v1/harbors/{harbor_id}/tiny-query/queries and returns the first page of results.
+//
+// [PetiteRequete.ListHarborTinyQueryQueriesAutoPaging] iterates over every item instead.
+func (a *PetiteRequete) ListHarborTinyQueryQueries(ctx context.Context, harborID uuid.UUID, options *PetiteRequeteListHarborTinyQueryQueriesOptions, opts ...RequestOption) (*PetiteRequeteListHarborTinyQueryQueriesPage, error) {
+	var params PetiteRequeteListHarborTinyQueryQueriesOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchListHarborTinyQueryQueries(ctx, harborID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &PetiteRequeteListHarborTinyQueryQueriesPage{Items: resp.Data, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	current := int64(0)
+	if params.Page != nil {
+		current = *params.Page
+	}
+	next := current + 1
+	params.Page = &next
+	page.next = func(ctx context.Context) (*PetiteRequeteListHarborTinyQueryQueriesPage, error) {
+		return a.ListHarborTinyQueryQueries(ctx, harborID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListHarborTinyQueryQueriesAutoPaging iterates over every item of [PetiteRequete.ListHarborTinyQueryQueries], fetching
+// further pages on demand.
+func (a *PetiteRequete) ListHarborTinyQueryQueriesAutoPaging(ctx context.Context, harborID uuid.UUID, options *PetiteRequeteListHarborTinyQueryQueriesOptions, opts ...RequestOption) *AutoPager[SavedQuery] {
+	return newAutoPager(ctx, func(ctx context.Context) (*PetiteRequeteListHarborTinyQueryQueriesPage, error) {
+		return a.ListHarborTinyQueryQueries(ctx, harborID, options, opts...)
+	})
 }
 
 // CancelQueryHandler sends POST /api/v1/tiny-query/cancel/{trino_query_id}.

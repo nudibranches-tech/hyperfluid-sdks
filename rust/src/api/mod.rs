@@ -408,3 +408,159 @@ pub use self::{
     workload_security::{WorkloadSecurity, WorkloadSecurityListRestartsOptions},
     workstation_templates::WorkstationTemplates,
 };
+
+/// Typed accessors of the paging fields of each paginated operation's response.
+pub(crate) mod pages {
+    use super::pagination::Fields;
+    use crate::models;
+    pub(crate) static AUDIT_LOGS_GET_AUDIT_LOGS_HANDLER: Fields<
+        models::PaginatedResponseListAuditLogItem,
+        models::PaginatedResponseListAuditLogItemDataItem,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static AUDIT_LOGS_GET_AUDIT_LOG_HANDLER: Fields<
+        models::PaginatedResponseAuditEntry,
+        models::PaginatedResponseAuditEntryDataItem,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static AUDIT_LOGS_LIST_SECURITY_DECISIONS: Fields<
+        models::ListSecurityDecisionsResponse,
+        models::SecurityDecisionLogResponse,
+    > = Fields {
+        items: |page| Some(&page.logs),
+        items_mut: |page| Some(&mut page.logs),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static LLM_CREDITS_RETRIEVE_ORGANIZATION_SAPIENCE_CREDITS_LEDGER: Fields<
+        models::CreditLedgerResponse,
+        models::CreditLedgerLine,
+    > = Fields {
+        items: |page| Some(&page.lines),
+        items_mut: |page| Some(&mut page.lines),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: Some(|page| Some(page.total)),
+    };
+    pub(crate) static MANAGED_POSTGRESQL_BACKUPS_LIST_ORGANIZATION_MANAGED_POSTGRESQL_BACKUPS:
+        Fields<models::ManagedPostgresqlBackupsPage, models::ManagedPostgresqlBackupResponse> =
+        Fields {
+            items: |page| Some(&page.data),
+            items_mut: |page| Some(&mut page.data),
+            next_cursor: None,
+            item_cursor: None,
+            has_more: None,
+            total: None,
+        };
+    pub(crate) static MANAGED_POSTGRESQL_IMPORTS_LIST_ORGANIZATION_MANAGED_POSTGRESQL_IMPORTS:
+        Fields<models::ManagedPostgresqlImportsPage, models::ManagedPostgresqlImportResponse> =
+        Fields {
+            items: |page| Some(&page.data),
+            items_mut: |page| Some(&mut page.data),
+            next_cursor: None,
+            item_cursor: None,
+            has_more: None,
+            total: None,
+        };
+    pub(crate) static MODEL_CATALOG_RETRIEVE: Fields<
+        models::ModelCatalogResponse,
+        models::CatalogModel,
+    > = Fields {
+        items: |page| Some(&page.models),
+        items_mut: |page| Some(&mut page.models),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: Some(|page| Some(page.total)),
+    };
+    pub(crate) static MONITORING_LIST_BIFROST_EVENTS: Fields<
+        models::BifrostEventsResponse,
+        models::BifrostEventDto,
+    > = Fields {
+        items: |page| Some(&page.events),
+        items_mut: |page| Some(&mut page.events),
+        next_cursor: Some(|page| page.next_cursor.as_deref()),
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static ONTOLOGY_LIST_OBJECT_TYPE_INSTANCES: Fields<
+        models::InstancePage,
+        models::ObjectInstance,
+    > = Fields {
+        items: |page| Some(&page.instances),
+        items_mut: |page| Some(&mut page.instances),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: Some(|page| Some(page.has_more)),
+        total: None,
+    };
+    pub(crate) static ONTOLOGY_RETRIEVE_OBJECT_TYPE_INSTANCE_LINK: Fields<
+        models::InstancePage,
+        models::ObjectInstance,
+    > = Fields {
+        items: |page| Some(&page.instances),
+        items_mut: |page| Some(&mut page.instances),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: Some(|page| Some(page.has_more)),
+        total: None,
+    };
+    pub(crate) static PETITE_REQUETE_LIST_HARBOR_TINY_QUERY_HISTORY: Fields<
+        models::QueryHistoryPage,
+        models::QueryHistoryEntry,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static PETITE_REQUETE_LIST_HARBOR_TINY_QUERY_QUERIES: Fields<
+        models::SavedQueriesPage,
+        models::SavedQuery,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static PIPELINES_LIST: Fields<models::PipelinesPage, models::PipelineResponseData> =
+        Fields {
+            items: |page| Some(&page.data),
+            items_mut: |page| Some(&mut page.data),
+            next_cursor: None,
+            item_cursor: None,
+            has_more: None,
+            total: None,
+        };
+    pub(crate) static SECRETS_LIST: Fields<
+        models::ListSecretsResponse,
+        models::SecretMetadataResponse,
+    > = Fields {
+        items: |page| Some(&page.secrets),
+        items_mut: |page| Some(&mut page.secrets),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: Some(|page| Some(page.total)),
+    };
+}

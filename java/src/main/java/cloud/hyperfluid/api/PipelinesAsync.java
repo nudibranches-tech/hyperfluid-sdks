@@ -2,6 +2,8 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.AsyncPage;
+import cloud.hyperfluid.AsyncPaginator;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreatePipelineRequestV2;
 import cloud.hyperfluid.models.CreateRefRequest;
@@ -99,6 +101,78 @@ public final class PipelinesAsync {
             final PipelinesListOptions options,
             final RequestOptions requestOptions) {
         return sync.exchangeList(organizationId, options, requestOptions).sendAsync();
+    }
+
+    /**
+     * Iterates over every item of {@link #list}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return every item, across pages
+     */
+    public AsyncPaginator<PipelineResponseData> listIter(final UUID organizationId) {
+        return listIter(organizationId, PipelinesListOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #list}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public AsyncPaginator<PipelineResponseData> listIter(
+            final UUID organizationId, final PipelinesListOptions options) {
+        return listIter(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #list}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<PipelineResponseData> listIter(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return listIter(organizationId, PipelinesListOptions.none(), requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #list}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public AsyncPaginator<PipelineResponseData> listIter(
+            final UUID organizationId,
+            final PipelinesListOptions options,
+            final RequestOptions requestOptions) {
+        return new AsyncPaginator<>(() -> pageOfList(organizationId, options, requestOptions));
+    }
+
+    private CompletableFuture<AsyncPage<PipelineResponseData>> pageOfList(
+            final UUID organizationId,
+            final PipelinesListOptions options,
+            final RequestOptions requestOptions) {
+        return list(organizationId, options, requestOptions)
+                .thenApply(
+                        response -> {
+                            List<PipelineResponseData> items = Pipelines.itemsOfList(response);
+                            Long next =
+                                    Pipelines.nextOfList(
+                                            response, items, options.page().orElse(0L));
+                            return AsyncPage.of(
+                                    items,
+                                    next == null
+                                            ? null
+                                            : () ->
+                                                    pageOfList(
+                                                            organizationId,
+                                                            options.toBuilder().page(next).build(),
+                                                            requestOptions));
+                        });
     }
 
     /**

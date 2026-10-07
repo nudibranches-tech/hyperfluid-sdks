@@ -71,8 +71,8 @@ func (a *ManagedPostgresqlBackups) DeleteCrd(ctx context.Context, organizationID
 	return a.client.execute(ctx, req, nil)
 }
 
-// ListOrganizationManagedPostgresqlBackups sends GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups.
-func (a *ManagedPostgresqlBackups) ListOrganizationManagedPostgresqlBackups(ctx context.Context, organizationID uuid.UUID, managedPostgresqlID uuid.UUID, options *ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions, opts ...RequestOption) (*ManagedPostgresqlBackupsPage, error) {
+// fetchListOrganizationManagedPostgresqlBackups sends GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups and decodes the response, for [ManagedPostgresqlBackups.ListOrganizationManagedPostgresqlBackups].
+func (a *ManagedPostgresqlBackups) fetchListOrganizationManagedPostgresqlBackups(ctx context.Context, organizationID uuid.UUID, managedPostgresqlID uuid.UUID, options *ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions, opts ...RequestOption) (*ManagedPostgresqlBackupsPage, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("managed_postgresql_id", managedPostgresqlID, "simple", false)
@@ -91,6 +91,45 @@ func (a *ManagedPostgresqlBackups) ListOrganizationManagedPostgresqlBackups(ctx 
 		return nil, err
 	}
 	return &out, nil
+}
+
+// ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage is a page of [ManagedPostgresqlBackups.ListOrganizationManagedPostgresqlBackups], whose Body is the whole response.
+type ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage = Page[ManagedPostgresqlBackupResponse, *ManagedPostgresqlBackupsPage]
+
+// ListOrganizationManagedPostgresqlBackups sends GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups and returns the first page of results.
+//
+// [ManagedPostgresqlBackups.ListOrganizationManagedPostgresqlBackupsAutoPaging] iterates over every item instead.
+func (a *ManagedPostgresqlBackups) ListOrganizationManagedPostgresqlBackups(ctx context.Context, organizationID uuid.UUID, managedPostgresqlID uuid.UUID, options *ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions, opts ...RequestOption) (*ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage, error) {
+	var params ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchListOrganizationManagedPostgresqlBackups(ctx, organizationID, managedPostgresqlID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage{Items: resp.Data, Body: resp}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	current := int64(0)
+	if params.Page != nil {
+		current = *params.Page
+	}
+	next := current + 1
+	params.Page = &next
+	page.next = func(ctx context.Context) (*ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage, error) {
+		return a.ListOrganizationManagedPostgresqlBackups(ctx, organizationID, managedPostgresqlID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListOrganizationManagedPostgresqlBackupsAutoPaging iterates over every item of [ManagedPostgresqlBackups.ListOrganizationManagedPostgresqlBackups], fetching
+// further pages on demand.
+func (a *ManagedPostgresqlBackups) ListOrganizationManagedPostgresqlBackupsAutoPaging(ctx context.Context, organizationID uuid.UUID, managedPostgresqlID uuid.UUID, options *ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions, opts ...RequestOption) *AutoPager[ManagedPostgresqlBackupResponse] {
+	return newAutoPager(ctx, func(ctx context.Context) (*ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage, error) {
+		return a.ListOrganizationManagedPostgresqlBackups(ctx, organizationID, managedPostgresqlID, options, opts...)
+	})
 }
 
 // CreateCrd sends POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups/crd.

@@ -2,6 +2,8 @@
 package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.Page;
+import cloud.hyperfluid.Paginator;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
@@ -16,6 +18,7 @@ import cloud.hyperfluid.models.UpdateSecretRequestBody;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -140,6 +143,91 @@ public final class Secrets {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
                 .returning(ListSecretsResponse.class);
+    }
+
+    /**
+     * Iterates over every item of {@link #list}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return every item, across pages
+     */
+    public Paginator<SecretMetadataResponse> listIter(final UUID organizationId) {
+        return listIter(organizationId, SecretsListOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #list}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @return every item, across pages
+     */
+    public Paginator<SecretMetadataResponse> listIter(
+            final UUID organizationId, final SecretsListOptions options) {
+        return listIter(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * Iterates over every item of {@link #list}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<SecretMetadataResponse> listIter(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return listIter(organizationId, SecretsListOptions.none(), requestOptions);
+    }
+
+    /**
+     * Iterates over every item of {@link #list}, fetching further pages on demand.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters, the first page's included
+     * @param requestOptions headers, timeout and retries of each call
+     * @return every item, across pages
+     */
+    public Paginator<SecretMetadataResponse> listIter(
+            final UUID organizationId,
+            final SecretsListOptions options,
+            final RequestOptions requestOptions) {
+        return new Paginator<>(() -> pageOfList(organizationId, options, requestOptions));
+    }
+
+    private Page<SecretMetadataResponse> pageOfList(
+            final UUID organizationId,
+            final SecretsListOptions options,
+            final RequestOptions requestOptions) {
+        ListSecretsResponse response = list(organizationId, options, requestOptions);
+        List<SecretMetadataResponse> items = itemsOfList(response);
+        Long next = nextOfList(response, items, options.offset().orElse(0L));
+        return Page.of(
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                pageOfList(
+                                        organizationId,
+                                        options.toBuilder().offset(next).build(),
+                                        requestOptions));
+    }
+
+    static List<SecretMetadataResponse> itemsOfList(ListSecretsResponse response) {
+        return Utils.optional(response.secrets()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfList(
+            ListSecretsResponse response, List<SecretMetadataResponse> items, Long current) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        Long next = current + items.size();
+        long total = Utils.optional(response.total()).map(Number::longValue).orElse(Long.MAX_VALUE);
+        if (next >= total) {
+            return null;
+        }
+        return next;
     }
 
     /**
