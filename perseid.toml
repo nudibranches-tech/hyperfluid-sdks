@@ -2,3 +2,27 @@
 spec = "openapi.json"
 name = "Hyperfluid"
 sdks = ["rust", "typescript", "python", "go", "java", "csharp"]
+
+[metadata]
+description = "Hyperfluid API client"
+license = "Apache-2.0"
+homepage = "https://hyperfluid.cloud"
+authors = ["Nudibranches <contact@nudibranches.tech>"]
+
+[rust]
+package = "hyperfluid"
+
+[typescript]
+package = "hyperfluid"
+
+[python]
+package = "hyperfluid"
+
+[go]
+package = "hyperfluid"
+
+[java]
+package = "cloud.hyperfluid"
+
+[csharp]
+package = "Hyperfluid"

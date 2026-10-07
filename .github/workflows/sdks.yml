@@ -1,6 +1,4 @@
-# Written by `perseid init`: regenerates the SDKs when the spec changes and opens their pull
-# requests as the perseid App, else the GitHub App set up by `perseid app` or the SDK_GITHUB_TOKEN
-# secret.
+# Written by `perseid init`: regenerates the SDKs when the spec changes.
 name: SDKs
 
 on:
@@ -21,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - if: hashFiles('openapi.json') != ''
-        uses: meteroid-oss/perseid@v0.9
+        uses: meteroid-oss/perseid@v0.11
         with:
           token: ${{ secrets.SDK_GITHUB_TOKEN }}
           app-id: ${{ vars.SDK_APP_ID }}
