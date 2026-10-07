@@ -32302,6 +32302,85 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/container-apps/usage": {
+      "get": {
+        "tags": [
+          "Monitoring"
+        ],
+        "summary": "Resource usage of every container app of an environment.",
+        "operationId": "get_container_apps_usage",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/MetricsRange"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usage of every container app of the environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContainerAppsUsageResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/egress-flows": {
       "get": {
         "tags": [
@@ -52911,6 +52990,11 @@
             "type": "string",
             "format": "uuid"
           },
+          "image": {
+            "type": "string",
+            "description": "The `repository:tag` the app is configured to run, from its CRD.\nPopulated on list only. Absent when the CRD could not be read, and for\na freshly created app until the operator has written its console id\nback to the CRD status (that id is what the CRD is matched on).",
+            "nullable": true
+          },
           "name": {
             "type": "string"
           },
@@ -52962,6 +53046,61 @@
           "vcpu_millis": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "ContainerAppUsageDto": {
+        "type": "object",
+        "required": [
+          "app_id",
+          "cpu_millicores",
+          "memory_mib",
+          "cpu_allocation_millicores",
+          "memory_limit_mib",
+          "restarts",
+          "instances"
+        ],
+        "properties": {
+          "app_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cpu_allocation_millicores": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The vCPU sold per instance, in millicores: what a CPU percentage is\nread against. The instance may burst a little above it."
+          },
+          "cpu_millicores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetricPointDto"
+            },
+            "description": "CPU in use, in millicores, summed over the app's instances. Every\ncontainer of an instance counts, sidecars included, as on the app's\nown metrics panels."
+          },
+          "instances": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceUsageDto"
+            },
+            "description": "Instances running at the end of the range, with their latest figures."
+          },
+          "memory_limit_mib": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The memory limit of each instance, in MiB. An instance that reaches it\nis killed and restarted."
+          },
+          "memory_mib": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetricPointDto"
+            },
+            "description": "Memory working set, in MiB, summed over the app's instances (every\ncontainer, sidecars included). Read against `memory_limit_mib`, the\napp container's own limit, it slightly overstates how close the app\nis to being killed when it runs a sidecar."
+          },
+          "restarts": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Container restarts over the range, replaced instances included.",
+            "minimum": 0
           }
         }
       },
@@ -53034,6 +53173,32 @@
             "items": {
               "$ref": "#/components/schemas/ContainerAppVolumeUsageDto"
             }
+          }
+        }
+      },
+      "ContainerAppsUsageResponse": {
+        "type": "object",
+        "description": "Usage of every container app of an environment over a range.",
+        "required": [
+          "harbor_id",
+          "range",
+          "apps"
+        ],
+        "properties": {
+          "apps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContainerAppUsageDto"
+            },
+            "description": "One entry per app of the environment, in the order of the app list.\nAn app with no sample in the range (stopped, never started, or\nmetrics not collected yet) is present with empty series."
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "range": {
+            "type": "string",
+            "description": "Wire form of the range (`\"24h\"`, …)."
           }
         }
       },
@@ -62987,6 +63152,34 @@
           "offset": {
             "type": "integer",
             "format": "int64"
+          }
+        }
+      },
+      "InstanceUsageDto": {
+        "type": "object",
+        "required": [
+          "name",
+          "restarts"
+        ],
+        "properties": {
+          "cpu_millicores": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "memory_mib": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "restarts": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Container restarts of this instance over the range.",
+            "minimum": 0
           }
         }
       },
