@@ -97,6 +97,7 @@ public sealed class ListIdentityProvidersApiWithRawResponse : IListIdentityProvi
             $"/api/v1/invitations/{Uri.EscapeDataString(token)}/identity-providers",
             "list_identity_providers.list_invitation_identity_providers"
         );
+        request.Security = [];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),

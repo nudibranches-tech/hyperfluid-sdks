@@ -30,6 +30,14 @@ public sealed partial record ContainerRow
     [JsonPropertyName("init_container")]
     public required bool InitContainer { get; init; }
 
+    /// <summary>
+    /// Platform machinery rather than the organization's own container.
+    /// Always <c>false</c> in an organization-facing response (those rows are
+    /// filtered out, see [<c>Audience</c>]); the cockpit renders it as a badge.
+    /// </summary>
+    [JsonPropertyName("internal")]
+    public required bool Internal { get; init; }
+
     /// <summary>The <c>last_termination_exit_code</c> property.</summary>
     [JsonPropertyName("last_termination_exit_code")]
     public int? LastTerminationExitCode { get; init; }
@@ -83,6 +91,7 @@ public sealed partial record ContainerRow
         && global::Hyperfluid.Equality.Equal(ImageDigest, other.ImageDigest)
         && global::Hyperfluid.Equality.Equal(ImageRef, other.ImageRef)
         && global::Hyperfluid.Equality.Equal(InitContainer, other.InitContainer)
+        && global::Hyperfluid.Equality.Equal(Internal, other.Internal)
         && global::Hyperfluid.Equality.Equal(LastTerminationExitCode, other.LastTerminationExitCode)
         && global::Hyperfluid.Equality.Equal(LastTerminationReason, other.LastTerminationReason)
         && global::Hyperfluid.Equality.Equal(Node, other.Node)
@@ -103,6 +112,7 @@ public sealed partial record ContainerRow
         hash.Add(global::Hyperfluid.Equality.Hash(ImageDigest));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageRef));
         hash.Add(global::Hyperfluid.Equality.Hash(InitContainer));
+        hash.Add(global::Hyperfluid.Equality.Hash(Internal));
         hash.Add(global::Hyperfluid.Equality.Hash(LastTerminationExitCode));
         hash.Add(global::Hyperfluid.Equality.Hash(LastTerminationReason));
         hash.Add(global::Hyperfluid.Equality.Hash(Node));

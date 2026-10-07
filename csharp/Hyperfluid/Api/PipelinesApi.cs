@@ -23,10 +23,12 @@ public interface IPipelinesApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="PipelinesListPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<PipelinesPage> ListAsync(
+    AsyncPager<PipelinesListPage, PipelineResponseData> ListAsync(
         Guid organizationId,
         PipelinesListOptions? options = null,
         RequestOptions? requestOptions = null,
@@ -83,6 +85,7 @@ public interface IPipelinesApi
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task DeleteAsync(
         Guid organizationId,
@@ -98,6 +101,8 @@ public interface IPipelinesApi
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task UpdateAsync(
         Guid organizationId,
@@ -144,6 +149,8 @@ public interface IPipelinesApi
     /// - <c>404</c> if neither the DB row nor the CRD for the pipeline exists
     /// - <c>409</c> if the pipeline currently has a run in <c>Running</c> status — swapping
     ///    creds out from under a running task would corrupt the in-flight transfer
+    /// - <c>409</c> if the pipeline's CR runs outside its environment's namespace, where
+    ///    no refresh can reach it; deleting the pipeline and creating it again can
     /// </remarks>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
@@ -182,6 +189,8 @@ public interface IPipelinesApi
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task ResumeAsync(
         Guid organizationId,
@@ -271,6 +280,8 @@ public interface IPipelinesApi
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task SuspendAsync(
         Guid organizationId,
@@ -285,6 +296,7 @@ public interface IPipelinesApi
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task TriggerAsync(
@@ -294,7 +306,7 @@ public interface IPipelinesApi
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>Calls <c>GET /api/v1/refs/count</c>.</summary>
+    /// <summary>Calls <c>POST /api/v1/refs/count</c>.</summary>
     /// <param name="countRefRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -385,7 +397,7 @@ public interface IPipelinesApi
 /// <summary>The <c>pipelines</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IPipelinesApiWithRawResponse
 {
-    /// <summary><see cref="IPipelinesApi.ListAsync"/>, with the status and headers of the response.</summary>
+    /// <summary>The single request of a page of <see cref="IPipelinesApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -656,17 +668,33 @@ public sealed partial class PipelinesApi : IPipelinesApi
     IPipelinesApiWithRawResponse IPipelinesApi.WithRawResponse => WithRawResponse;
 
     /// <inheritdoc/>
-    public async Task<PipelinesPage> ListAsync(
+    public AsyncPager<PipelinesListPage, PipelineResponseData> ListAsync(
         Guid organizationId,
         PipelinesListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .ListAsync(organizationId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
+        return Paging.Numbered<PipelinesListPage, PipelinesPage, PipelineResponseData>(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                WithRawResponse.ListAsync(
+                    organizationId,
+                    (options ?? new()) with
+                    {
+                        Page = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            (body, items, next) => new(body, items, next),
+            body => body.Data,
+            null,
+            null,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
@@ -1121,6 +1149,7 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);
@@ -1159,6 +1188,8 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(updatePipelineRequest, HyperfluidJsonContext.Default.UpdatePipelineRequest);
@@ -1320,6 +1351,8 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);
@@ -1545,6 +1578,8 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);
@@ -1580,6 +1615,7 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
@@ -1595,7 +1631,7 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
     {
         ArgumentNullException.ThrowIfNull(countRefRequest);
 
-        var request = new ApiRequest(HttpMethod.Get, "/api/v1/refs/count", "pipelines.count_refs");
+        var request = new ApiRequest(HttpMethod.Post, "/api/v1/refs/count", "pipelines.count_refs");
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
@@ -1715,4 +1751,32 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
             cancellationToken
         );
     }
+}
+
+/// <summary>A page of <see cref="PipelinesApi.ListAsync"/>: its <see cref="PipelinesPage"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class PipelinesListPage : Page<PipelinesListPage, PipelinesPage, PipelineResponseData>
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public PipelinesListPage(
+        PipelinesPage body,
+        IReadOnlyList<PipelineResponseData> items,
+        Func<CancellationToken, Task<PipelinesListPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="PipelinesPage.Data"/>
+    public IReadOnlyList<PipelineResponseData> Data => Body.Data;
+
+    /// <inheritdoc cref="PipelinesPage.Limit"/>
+    public long Limit => Body.Limit;
+
+    /// <inheritdoc cref="PipelinesPage.Page"/>
+    public long Page => Body.Page;
+
+    /// <inheritdoc cref="PipelinesPage.Total"/>
+    public long Total => Body.Total;
 }

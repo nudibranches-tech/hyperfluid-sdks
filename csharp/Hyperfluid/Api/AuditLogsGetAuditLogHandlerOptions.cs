@@ -37,7 +37,7 @@ public sealed record AuditLogsGetAuditLogHandlerOptions
     public bool? Platform { get; init; }
 
     /// <summary>
-    /// Start of the time window (ISO 8601)
+    /// Start of the time window (ISO 8601). Defaults to 7 days before <c>to</c> (or now); the response's <c>window_start</c> says what was applied
     /// </summary>
     public string? From { get; init; }
 
@@ -47,9 +47,9 @@ public sealed record AuditLogsGetAuditLogHandlerOptions
     public string? To { get; init; }
 
     /// <summary>
-    /// Zero-based page index (default 0)
+    /// The <c>next_cursor</c> of the previous page, unchanged; omit for the newest page
     /// </summary>
-    public long? Page { get; init; }
+    public string? Cursor { get; init; }
 
     /// <summary>
     /// Page size (default 50, clamped to 1..=200)

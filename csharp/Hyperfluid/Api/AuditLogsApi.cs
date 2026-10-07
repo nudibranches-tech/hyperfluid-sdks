@@ -24,8 +24,11 @@ public interface IAuditLogsApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="AuditLogsGetAuditLogsHandlerPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<PaginatedResponseListAuditLogItem> GetAuditLogsHandlerAsync(
+    AsyncPager<AuditLogsGetAuditLogsHandlerPage, AuditLogPageListAuditLogItemDataItem> GetAuditLogsHandlerAsync(
         AuditLogsGetAuditLogsHandlerOptions options,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -38,9 +41,11 @@ public interface IAuditLogsApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="AuditLogsGetAuditLogHandlerPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<PaginatedResponseAuditEntry> GetAuditLogHandlerAsync(
+    AsyncPager<AuditLogsGetAuditLogHandlerPage, AuditLogPageAuditEntryDataItem> GetAuditLogHandlerAsync(
         Guid organizationId,
         AuditLogsGetAuditLogHandlerOptions? options = null,
         RequestOptions? requestOptions = null,
@@ -83,8 +88,10 @@ public interface IAuditLogsApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="AuditLogsListSecurityDecisionsPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<ListSecurityDecisionsResponse> ListSecurityDecisionsAsync(
+    AsyncPager<AuditLogsListSecurityDecisionsPage, SecurityDecisionLogResponse> ListSecurityDecisionsAsync(
         Guid organizationId,
         AuditLogsListSecurityDecisionsOptions? options = null,
         RequestOptions? requestOptions = null,
@@ -110,22 +117,22 @@ public interface IAuditLogsApi
 /// <summary>The <c>audit_logs</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IAuditLogsApiWithRawResponse
 {
-    /// <summary><see cref="IAuditLogsApi.GetAuditLogsHandlerAsync"/>, with the status and headers of the response.</summary>
+    /// <summary>The single request of a page of <see cref="IAuditLogsApi.GetAuditLogsHandlerAsync"/>, with the status and headers of the response.</summary>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<PaginatedResponseListAuditLogItem>> GetAuditLogsHandlerAsync(
+    Task<ApiResponse<AuditLogPageListAuditLogItem>> GetAuditLogsHandlerAsync(
         AuditLogsGetAuditLogsHandlerOptions options,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IAuditLogsApi.GetAuditLogHandlerAsync"/>, with the status and headers of the response.</summary>
+    /// <summary>The single request of a page of <see cref="IAuditLogsApi.GetAuditLogHandlerAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<PaginatedResponseAuditEntry>> GetAuditLogHandlerAsync(
+    Task<ApiResponse<AuditLogPageAuditEntry>> GetAuditLogHandlerAsync(
         Guid organizationId,
         AuditLogsGetAuditLogHandlerOptions? options = null,
         RequestOptions? requestOptions = null,
@@ -154,7 +161,7 @@ public interface IAuditLogsApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IAuditLogsApi.ListSecurityDecisionsAsync"/>, with the status and headers of the response.</summary>
+    /// <summary>The single request of a page of <see cref="IAuditLogsApi.ListSecurityDecisionsAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -193,30 +200,55 @@ public sealed partial class AuditLogsApi : IAuditLogsApi
     IAuditLogsApiWithRawResponse IAuditLogsApi.WithRawResponse => WithRawResponse;
 
     /// <inheritdoc/>
-    public async Task<PaginatedResponseListAuditLogItem> GetAuditLogsHandlerAsync(
+    public AsyncPager<AuditLogsGetAuditLogsHandlerPage, AuditLogPageListAuditLogItemDataItem> GetAuditLogsHandlerAsync(
         AuditLogsGetAuditLogsHandlerOptions options,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .GetAuditLogsHandlerAsync(options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
+        ArgumentNullException.ThrowIfNull(options);
+        return Paging.Cursor<
+            AuditLogsGetAuditLogsHandlerPage,
+            AuditLogPageListAuditLogItem,
+            AuditLogPageListAuditLogItemDataItem
+        >(
+            options.Cursor,
+            (cursor, ct) =>
+                WithRawResponse.GetAuditLogsHandlerAsync(options with { Cursor = cursor }, requestOptions, ct),
+            (body, items, next) => new(body, items, next),
+            body => body.Data,
+            null,
+            (body, _) => body.NextCursor,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
-    public async Task<PaginatedResponseAuditEntry> GetAuditLogHandlerAsync(
+    public AsyncPager<AuditLogsGetAuditLogHandlerPage, AuditLogPageAuditEntryDataItem> GetAuditLogHandlerAsync(
         Guid organizationId,
         AuditLogsGetAuditLogHandlerOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .GetAuditLogHandlerAsync(organizationId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
+        return Paging.Cursor<AuditLogsGetAuditLogHandlerPage, AuditLogPageAuditEntry, AuditLogPageAuditEntryDataItem>(
+            options?.Cursor,
+            (cursor, ct) =>
+                WithRawResponse.GetAuditLogHandlerAsync(
+                    organizationId,
+                    (options ?? new()) with
+                    {
+                        Cursor = cursor,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            (body, items, next) => new(body, items, next),
+            body => body.Data,
+            null,
+            (body, _) => body.NextCursor,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
@@ -247,17 +279,37 @@ public sealed partial class AuditLogsApi : IAuditLogsApi
     }
 
     /// <inheritdoc/>
-    public async Task<ListSecurityDecisionsResponse> ListSecurityDecisionsAsync(
+    public AsyncPager<AuditLogsListSecurityDecisionsPage, SecurityDecisionLogResponse> ListSecurityDecisionsAsync(
         Guid organizationId,
         AuditLogsListSecurityDecisionsOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .ListSecurityDecisionsAsync(organizationId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
+        return Paging.Numbered<
+            AuditLogsListSecurityDecisionsPage,
+            ListSecurityDecisionsResponse,
+            SecurityDecisionLogResponse
+        >(
+            options?.Offset ?? 0,
+            1,
+            pages: false,
+            (param, ct) =>
+                WithRawResponse.ListSecurityDecisionsAsync(
+                    organizationId,
+                    (options ?? new()) with
+                    {
+                        Offset = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            (body, items, next) => new(body, items, next),
+            body => body.Logs,
+            null,
+            null,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
@@ -286,7 +338,7 @@ public sealed class AuditLogsApiWithRawResponse : IAuditLogsApiWithRawResponse
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<PaginatedResponseListAuditLogItem>> GetAuditLogsHandlerAsync(
+    public Task<ApiResponse<AuditLogPageListAuditLogItem>> GetAuditLogsHandlerAsync(
         AuditLogsGetAuditLogsHandlerOptions options,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -297,6 +349,7 @@ public sealed class AuditLogsApiWithRawResponse : IAuditLogsApiWithRawResponse
         var request = new ApiRequest(HttpMethod.Get, "/api/v1/audit-logs", "audit_logs.get_audit_logs_handler");
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("organization_id", options.OrganizationId);
@@ -308,18 +361,18 @@ public sealed class AuditLogsApiWithRawResponse : IAuditLogsApiWithRawResponse
         request.AddQuery("end_date", options.EndDate);
         request.AddQuery("resource_id", options.ResourceId);
         request.AddQuery("query_id", options.QueryId);
-        request.AddQuery("page", options.Page);
+        request.AddQuery("cursor", options.Cursor);
         request.AddQuery("limit", options.Limit);
         return _transport.SendJsonAsync(
             request,
-            HyperfluidJsonContext.Default.PaginatedResponseListAuditLogItem,
+            HyperfluidJsonContext.Default.AuditLogPageListAuditLogItem,
             requestOptions,
             cancellationToken
         );
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<PaginatedResponseAuditEntry>> GetAuditLogHandlerAsync(
+    public Task<ApiResponse<AuditLogPageAuditEntry>> GetAuditLogHandlerAsync(
         Guid organizationId,
         AuditLogsGetAuditLogHandlerOptions? options = null,
         RequestOptions? requestOptions = null,
@@ -350,11 +403,11 @@ public sealed class AuditLogsApiWithRawResponse : IAuditLogsApiWithRawResponse
         request.AddQuery("platform", options?.Platform);
         request.AddQuery("from", options?.From);
         request.AddQuery("to", options?.To);
-        request.AddQuery("page", options?.Page);
+        request.AddQuery("cursor", options?.Cursor);
         request.AddQuery("limit", options?.Limit);
         return _transport.SendJsonAsync(
             request,
-            HyperfluidJsonContext.Default.PaginatedResponseAuditEntry,
+            HyperfluidJsonContext.Default.AuditLogPageAuditEntry,
             requestOptions,
             cancellationToken
         );
@@ -504,4 +557,82 @@ public sealed class AuditLogsApiWithRawResponse : IAuditLogsApiWithRawResponse
             cancellationToken
         );
     }
+}
+
+/// <summary>A page of <see cref="AuditLogsApi.GetAuditLogsHandlerAsync"/>: its <see cref="AuditLogPageListAuditLogItem"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class AuditLogsGetAuditLogsHandlerPage
+    : Page<AuditLogsGetAuditLogsHandlerPage, AuditLogPageListAuditLogItem, AuditLogPageListAuditLogItemDataItem>
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public AuditLogsGetAuditLogsHandlerPage(
+        AuditLogPageListAuditLogItem body,
+        IReadOnlyList<AuditLogPageListAuditLogItemDataItem> items,
+        Func<CancellationToken, Task<AuditLogsGetAuditLogsHandlerPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="AuditLogPageListAuditLogItem.Data"/>
+    public IReadOnlyList<AuditLogPageListAuditLogItemDataItem> Data => Body.Data;
+
+    /// <inheritdoc cref="AuditLogPageListAuditLogItem.HasMore"/>
+    public bool HasMore => Body.HasMore;
+
+    /// <inheritdoc cref="AuditLogPageListAuditLogItem.NextCursor"/>
+    public string? NextCursor => Body.NextCursor;
+
+    /// <inheritdoc cref="AuditLogPageListAuditLogItem.WindowStart"/>
+    public DateTimeOffset WindowStart => Body.WindowStart;
+}
+
+/// <summary>A page of <see cref="AuditLogsApi.GetAuditLogHandlerAsync"/>: its <see cref="AuditLogPageAuditEntry"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class AuditLogsGetAuditLogHandlerPage
+    : Page<AuditLogsGetAuditLogHandlerPage, AuditLogPageAuditEntry, AuditLogPageAuditEntryDataItem>
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public AuditLogsGetAuditLogHandlerPage(
+        AuditLogPageAuditEntry body,
+        IReadOnlyList<AuditLogPageAuditEntryDataItem> items,
+        Func<CancellationToken, Task<AuditLogsGetAuditLogHandlerPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="AuditLogPageAuditEntry.Data"/>
+    public IReadOnlyList<AuditLogPageAuditEntryDataItem> Data => Body.Data;
+
+    /// <inheritdoc cref="AuditLogPageAuditEntry.HasMore"/>
+    public bool HasMore => Body.HasMore;
+
+    /// <inheritdoc cref="AuditLogPageAuditEntry.NextCursor"/>
+    public string? NextCursor => Body.NextCursor;
+
+    /// <inheritdoc cref="AuditLogPageAuditEntry.WindowStart"/>
+    public DateTimeOffset WindowStart => Body.WindowStart;
+}
+
+/// <summary>A page of <see cref="AuditLogsApi.ListSecurityDecisionsAsync"/>: its <see cref="ListSecurityDecisionsResponse"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class AuditLogsListSecurityDecisionsPage
+    : Page<AuditLogsListSecurityDecisionsPage, ListSecurityDecisionsResponse, SecurityDecisionLogResponse>
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public AuditLogsListSecurityDecisionsPage(
+        ListSecurityDecisionsResponse body,
+        IReadOnlyList<SecurityDecisionLogResponse> items,
+        Func<CancellationToken, Task<AuditLogsListSecurityDecisionsPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="ListSecurityDecisionsResponse.Logs"/>
+    public IReadOnlyList<SecurityDecisionLogResponse> Logs => Body.Logs;
 }

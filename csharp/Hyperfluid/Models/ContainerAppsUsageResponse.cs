@@ -10,24 +10,27 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// What the runner needs back to do its job: which run it owns, and the
-/// snapshot each table was last left optimized at (the <c>skip_unchanged</c>
-/// comparison basis).
+/// Usage of every container app of an environment over a range.
 /// </summary>
-public sealed partial record RegisterOptimizeRunResponse
+public sealed partial record ContainerAppsUsageResponse
 {
     /// <summary>
-    /// Fully qualified table name (<c>catalog.schema.table</c>, exactly as the run
-    /// reports it in <c>table_results</c>) → the snapshot id the most recent run
-    /// that finished that table left it at. Empty when <c>skip_unchanged</c> is off,
-    /// or when no run has finished a table yet.
+    /// One entry per app of the environment, in the order of the app list.
+    /// An app with no sample in the range (stopped, never started, or
+    /// metrics not collected yet) is present with empty series.
     /// </summary>
-    [JsonPropertyName("previous_snapshots")]
-    public required IReadOnlyDictionary<string, string> PreviousSnapshots { get; init; }
+    [JsonPropertyName("apps")]
+    public required IReadOnlyList<ContainerAppUsageDto> Apps { get; init; }
 
-    /// <summary>The <c>run_id</c> property.</summary>
-    [JsonPropertyName("run_id")]
-    public required Guid RunId { get; init; }
+    /// <summary>The <c>harbor_id</c> property.</summary>
+    [JsonPropertyName("harbor_id")]
+    public required Guid HarborId { get; init; }
+
+    /// <summary>
+    /// Wire form of the range (<c>"24h"</c>, …).
+    /// </summary>
+    [JsonPropertyName("range")]
+    public required string Range { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
@@ -36,18 +39,20 @@ public sealed partial record RegisterOptimizeRunResponse
     /// <summary>Whether <paramref name="other"/> holds the same values, collections and JSON compared by content.</summary>
     /// <param name="other">The record to compare with.</param>
     /// <returns>Whether the records are equal.</returns>
-    public bool Equals(RegisterOptimizeRunResponse? other) =>
+    public bool Equals(ContainerAppsUsageResponse? other) =>
         other is not null
-        && global::Hyperfluid.Equality.Equal(PreviousSnapshots, other.PreviousSnapshots)
-        && global::Hyperfluid.Equality.Equal(RunId, other.RunId)
+        && global::Hyperfluid.Equality.Equal(Apps, other.Apps)
+        && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
+        && global::Hyperfluid.Equality.Equal(Range, other.Range)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
     public override int GetHashCode()
     {
         var hash = new HashCode();
-        hash.Add(global::Hyperfluid.Equality.Hash(PreviousSnapshots));
-        hash.Add(global::Hyperfluid.Equality.Hash(RunId));
+        hash.Add(global::Hyperfluid.Equality.Hash(Apps));
+        hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
+        hash.Add(global::Hyperfluid.Equality.Hash(Range));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

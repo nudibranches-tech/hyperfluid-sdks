@@ -13,7 +13,9 @@ public sealed record PipelinesGetPipelinesStatsOptions
 {
     /// <summary>
     /// Restrict the counts and <c>recent</c> rows to one harbor of this organization
-    /// (exact match). Absent covers the whole org.
+    /// (exact match). Absent covers the whole org. Authorized as the list route
+    /// is: against this harbor when given, against the whole organization when
+    /// not.
     /// </summary>
     public Guid? HarborId { get; init; }
 }

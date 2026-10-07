@@ -310,7 +310,7 @@ public class PipelinesTests
     {
         using var mock = new PerseidMock(200, "text/plain", "sample");
         await mock.Client.Pipelines.CountRefsAsync(PerseidMock.Decode<global::Hyperfluid.Models.CountRefRequest>("{}"));
-        Assert.Equal(new[] { "GET /api/v1/refs/count" }, mock.Requests);
+        Assert.Equal(new[] { "POST /api/v1/refs/count" }, mock.Requests);
     }
 
     [Fact]

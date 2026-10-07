@@ -100,6 +100,7 @@ public sealed class CreateSignupRequestApiWithRawResponse : ICreateSignupRequest
             "/api/v1/signup-requests",
             "create_signup_request.create_signup_request"
         );
+        request.Security = [];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),

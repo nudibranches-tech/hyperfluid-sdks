@@ -18,7 +18,8 @@ public sealed record SecretsListOptions
     public string? Tag { get; init; }
 
     /// <summary>
-    /// Filter secrets whose name starts with this prefix (e.g. <c>my-app/staging/</c>).
+    /// Folder to list (e.g. <c>my-app/staging</c>, trailing <c>/</c> optional): only the
+    /// secrets directly in it; its sub-folders come back as <c>common_prefixes</c>.
     /// </summary>
     public string? Prefix { get; init; }
 

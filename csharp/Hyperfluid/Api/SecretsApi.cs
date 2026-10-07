@@ -23,9 +23,11 @@ public interface ISecretsApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="SecretsListPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<ListSecretsResponse> ListAsync(
+    AsyncPager<SecretsListPage, SecretMetadataResponse> ListAsync(
         Guid organizationId,
         SecretsListOptions? options = null,
         RequestOptions? requestOptions = null,
@@ -145,7 +147,7 @@ public interface ISecretsApi
 /// <summary>The <c>secrets</c> operations, returning the status and headers of the response with its body.</summary>
 public interface ISecretsApiWithRawResponse
 {
-    /// <summary><see cref="ISecretsApi.ListAsync"/>, with the status and headers of the response.</summary>
+    /// <summary>The single request of a page of <see cref="ISecretsApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -258,17 +260,33 @@ public sealed partial class SecretsApi : ISecretsApi
     ISecretsApiWithRawResponse ISecretsApi.WithRawResponse => WithRawResponse;
 
     /// <inheritdoc/>
-    public async Task<ListSecretsResponse> ListAsync(
+    public AsyncPager<SecretsListPage, SecretMetadataResponse> ListAsync(
         Guid organizationId,
         SecretsListOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .ListAsync(organizationId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
+        return Paging.Numbered<SecretsListPage, ListSecretsResponse, SecretMetadataResponse>(
+            options?.Offset ?? 0,
+            1,
+            pages: false,
+            (param, ct) =>
+                WithRawResponse.ListAsync(
+                    organizationId,
+                    (options ?? new()) with
+                    {
+                        Offset = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            (body, items, next) => new(body, items, next),
+            body => body.Secrets,
+            null,
+            body => (long?)body.Total,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
@@ -689,4 +707,32 @@ public sealed class SecretsApiWithRawResponse : ISecretsApiWithRawResponse
             cancellationToken
         );
     }
+}
+
+/// <summary>A page of <see cref="SecretsApi.ListAsync"/>: its <see cref="ListSecretsResponse"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class SecretsListPage : Page<SecretsListPage, ListSecretsResponse, SecretMetadataResponse>
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public SecretsListPage(
+        ListSecretsResponse body,
+        IReadOnlyList<SecretMetadataResponse> items,
+        Func<CancellationToken, Task<SecretsListPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="ListSecretsResponse.CommonPrefixes"/>
+    public IReadOnlyList<string>? CommonPrefixes => Body.CommonPrefixes;
+
+    /// <inheritdoc cref="ListSecretsResponse.CurrentPath"/>
+    public string CurrentPath => Body.CurrentPath;
+
+    /// <inheritdoc cref="ListSecretsResponse.Secrets"/>
+    public IReadOnlyList<SecretMetadataResponse> Secrets => Body.Secrets;
+
+    /// <inheritdoc cref="ListSecretsResponse.Total"/>
+    public long Total => Body.Total;
 }

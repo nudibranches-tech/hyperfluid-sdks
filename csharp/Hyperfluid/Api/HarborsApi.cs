@@ -379,10 +379,6 @@ public sealed class HarborsApiWithRawResponse : IHarborsApiWithRawResponse
             $"/api/v1/organizations/{organizationIdSegment}/harbors",
             "harbors.list"
         );
-        request.Security =
-        [
-            ["shared_secret"],
-        ];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),

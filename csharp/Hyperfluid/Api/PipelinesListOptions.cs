@@ -34,7 +34,10 @@ public sealed record PipelinesListOptions
 
     /// <summary>
     /// Restrict to one harbor of this organization (exact match). Absent
-    /// matches every pipeline in the org.
+    /// matches every pipeline in the org. The request is authorized against
+    /// this harbor when it is given and against the whole organization when it
+    /// is not, so a grant scoped to one harbor admits only a request that names
+    /// that harbor.
     /// </summary>
     public Guid? HarborId { get; init; }
 }

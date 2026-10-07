@@ -9,8 +9,8 @@ using System.Text.Json.Serialization;
 
 namespace Hyperfluid.Models;
 
-/// <summary>The <c>PaginatedResponseListAuditLogItemDataItem</c> object.</summary>
-public sealed partial record PaginatedResponseListAuditLogItemDataItem
+/// <summary>The <c>AuditLogPageListAuditLogItemDataItem</c> object.</summary>
+public sealed partial record AuditLogPageListAuditLogItemDataItem
 {
     /// <summary>The <c>actor_kind</c> property.</summary>
     [JsonPropertyName("actor_kind")]
@@ -58,7 +58,7 @@ public sealed partial record PaginatedResponseListAuditLogItemDataItem
 
     /// <summary>The <c>user</c> property.</summary>
     [JsonPropertyName("user")]
-    public User? User { get; init; }
+    public AuditActor? User { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
@@ -67,7 +67,7 @@ public sealed partial record PaginatedResponseListAuditLogItemDataItem
     /// <summary>Whether <paramref name="other"/> holds the same values, collections and JSON compared by content.</summary>
     /// <param name="other">The record to compare with.</param>
     /// <returns>Whether the records are equal.</returns>
-    public bool Equals(PaginatedResponseListAuditLogItemDataItem? other) =>
+    public bool Equals(AuditLogPageListAuditLogItemDataItem? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(ActorKind, other.ActorKind)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)

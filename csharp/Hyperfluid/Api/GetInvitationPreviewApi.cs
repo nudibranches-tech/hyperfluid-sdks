@@ -97,6 +97,7 @@ public sealed class GetInvitationPreviewApiWithRawResponse : IGetInvitationPrevi
             $"/api/v1/invitations/{Uri.EscapeDataString(token)}/preview",
             "get_invitation_preview.preview_invitation"
         );
+        request.Security = [];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),

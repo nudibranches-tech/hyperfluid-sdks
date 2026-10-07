@@ -18,7 +18,8 @@ public sealed record SecretsCountOptions
     public string? Tag { get; init; }
 
     /// <summary>
-    /// Filter secrets whose name starts with this prefix (e.g. <c>my-app/staging/</c>).
+    /// Folder to count (e.g. <c>my-app/staging</c>, trailing <c>/</c> optional): only the
+    /// secrets directly in it, not those of its sub-folders.
     /// </summary>
     public string? Prefix { get; init; }
 }

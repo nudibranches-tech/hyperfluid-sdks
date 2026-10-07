@@ -69,10 +69,15 @@ public interface IManagedPostgresqlImportsApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<ManagedPostgresqlImportsPage> ListOrganizationManagedPostgresqlImportsAsync(
+    AsyncPager<
+        ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage,
+        ManagedPostgresqlImportResponse
+    > ListOrganizationManagedPostgresqlImportsAsync(
         Guid organizationId,
         Guid managedPostgresqlId,
         ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions? options = null,
@@ -213,7 +218,7 @@ public interface IManagedPostgresqlImportsApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IManagedPostgresqlImportsApi.ListOrganizationManagedPostgresqlImportsAsync"/>, with the status and headers of the response.</summary>
+    /// <summary>The single request of a page of <see cref="IManagedPostgresqlImportsApi.ListOrganizationManagedPostgresqlImportsAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="managedPostgresqlId">The <c>managed_postgresql_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -352,7 +357,10 @@ public sealed partial class ManagedPostgresqlImportsApi : IManagedPostgresqlImpo
     ) => WithRawResponse.DeleteCrdAsync(organizationId, importId, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
-    public async Task<ManagedPostgresqlImportsPage> ListOrganizationManagedPostgresqlImportsAsync(
+    public AsyncPager<
+        ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage,
+        ManagedPostgresqlImportResponse
+    > ListOrganizationManagedPostgresqlImportsAsync(
         Guid organizationId,
         Guid managedPostgresqlId,
         ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions? options = null,
@@ -360,16 +368,31 @@ public sealed partial class ManagedPostgresqlImportsApi : IManagedPostgresqlImpo
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .ListOrganizationManagedPostgresqlImportsAsync(
-                organizationId,
-                managedPostgresqlId,
-                options,
-                requestOptions,
-                cancellationToken
-            )
-            .ConfigureAwait(false);
-        return response.Value;
+        return Paging.Numbered<
+            ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage,
+            ManagedPostgresqlImportsPage,
+            ManagedPostgresqlImportResponse
+        >(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                WithRawResponse.ListOrganizationManagedPostgresqlImportsAsync(
+                    organizationId,
+                    managedPostgresqlId,
+                    (options ?? new()) with
+                    {
+                        Page = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            (body, items, next) => new(body, items, next),
+            body => body.Data,
+            null,
+            null,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
@@ -874,4 +897,37 @@ public sealed class ManagedPostgresqlImportsApiWithRawResponse : IManagedPostgre
             cancellationToken
         );
     }
+}
+
+/// <summary>A page of <see cref="ManagedPostgresqlImportsApi.ListOrganizationManagedPostgresqlImportsAsync"/>: its <see cref="ManagedPostgresqlImportsPage"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage
+    : Page<
+        ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage,
+        ManagedPostgresqlImportsPage,
+        ManagedPostgresqlImportResponse
+    >
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage(
+        ManagedPostgresqlImportsPage body,
+        IReadOnlyList<ManagedPostgresqlImportResponse> items,
+        Func<CancellationToken, Task<ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="ManagedPostgresqlImportsPage.Data"/>
+    public IReadOnlyList<ManagedPostgresqlImportResponse> Data => Body.Data;
+
+    /// <inheritdoc cref="ManagedPostgresqlImportsPage.Limit"/>
+    public long Limit => Body.Limit;
+
+    /// <inheritdoc cref="ManagedPostgresqlImportsPage.Page"/>
+    public long Page => Body.Page;
+
+    /// <inheritdoc cref="ManagedPostgresqlImportsPage.Total"/>
+    public long Total => Body.Total;
 }

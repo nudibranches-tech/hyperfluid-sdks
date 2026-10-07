@@ -109,8 +109,13 @@ public interface ILlmCreditsApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<CreditLedgerResponse> RetrieveOrganizationSapienceCreditsLedgerAsync(
+    AsyncPager<
+        LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage,
+        CreditLedgerLine
+    > RetrieveOrganizationSapienceCreditsLedgerAsync(
         Guid organizationId,
         LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions? options = null,
         RequestOptions? requestOptions = null,
@@ -175,7 +180,7 @@ public interface ILlmCreditsApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="ILlmCreditsApi.RetrieveOrganizationSapienceCreditsLedgerAsync"/>, with the status and headers of the response.</summary>
+    /// <summary>The single request of a page of <see cref="ILlmCreditsApi.RetrieveOrganizationSapienceCreditsLedgerAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -274,17 +279,40 @@ public sealed partial class LlmCreditsApi : ILlmCreditsApi
     }
 
     /// <inheritdoc/>
-    public async Task<CreditLedgerResponse> RetrieveOrganizationSapienceCreditsLedgerAsync(
+    public AsyncPager<
+        LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage,
+        CreditLedgerLine
+    > RetrieveOrganizationSapienceCreditsLedgerAsync(
         Guid organizationId,
         LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .RetrieveOrganizationSapienceCreditsLedgerAsync(organizationId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
+        return Paging.Numbered<
+            LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage,
+            CreditLedgerResponse,
+            CreditLedgerLine
+        >(
+            options?.Offset ?? 0,
+            1,
+            pages: false,
+            (param, ct) =>
+                WithRawResponse.RetrieveOrganizationSapienceCreditsLedgerAsync(
+                    organizationId,
+                    (options ?? new()) with
+                    {
+                        Offset = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            (body, items, next) => new(body, items, next),
+            body => body.Lines,
+            null,
+            body => (long?)body.Total,
+            cancellationToken
+        );
     }
 }
 
@@ -495,4 +523,27 @@ public sealed class LlmCreditsApiWithRawResponse : ILlmCreditsApiWithRawResponse
             cancellationToken
         );
     }
+}
+
+/// <summary>A page of <see cref="LlmCreditsApi.RetrieveOrganizationSapienceCreditsLedgerAsync"/>: its <see cref="CreditLedgerResponse"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage
+    : Page<LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage, CreditLedgerResponse, CreditLedgerLine>
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage(
+        CreditLedgerResponse body,
+        IReadOnlyList<CreditLedgerLine> items,
+        Func<CancellationToken, Task<LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="CreditLedgerResponse.Lines"/>
+    public IReadOnlyList<CreditLedgerLine> Lines => Body.Lines;
+
+    /// <inheritdoc cref="CreditLedgerResponse.Total"/>
+    public long Total => Body.Total;
 }

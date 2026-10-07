@@ -32,7 +32,7 @@ public sealed record AuditLogsListSecurityDecisionsOptions
     public string? Decision { get; init; }
 
     /// <summary>
-    /// Start timestamp (ISO 8601)
+    /// Start timestamp (ISO 8601). Defaults to 7 days before <c>to</c> (or now)
     /// </summary>
     public string? From { get; init; }
 

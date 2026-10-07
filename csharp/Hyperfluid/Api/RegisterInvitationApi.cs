@@ -100,6 +100,7 @@ public sealed class RegisterInvitationApiWithRawResponse : IRegisterInvitationAp
             $"/api/v1/invitations/{Uri.EscapeDataString(token)}/register",
             "register_invitation.register_invitation"
         );
+        request.Security = [];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),

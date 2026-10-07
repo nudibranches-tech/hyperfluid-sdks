@@ -106,6 +106,7 @@ public sealed class GetSignupPageCopyApiWithRawResponse : IGetSignupPageCopyApiW
             $"/api/v1/signup-page-copy/{Uri.EscapeDataString(locale)}",
             "get_signup_page_copy.retrieve_signup_page_copy"
         );
+        request.Security = [];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),

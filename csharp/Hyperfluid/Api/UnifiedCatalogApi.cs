@@ -91,10 +91,6 @@ public sealed class UnifiedCatalogApiWithRawResponse : IUnifiedCatalogApiWithRaw
     )
     {
         var request = new ApiRequest(HttpMethod.Get, "/api/v1/unified-catalog", "unified_catalog.retrieve");
-        request.Security =
-        [
-            ["api_key"],
-        ];
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),

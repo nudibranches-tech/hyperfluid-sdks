@@ -5,7 +5,8 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// One of the known values below, or any other string a newer API version sends.
+/// What an organization-scoped rescan may target. Every scope is bounded by
+/// the caller's organization.
 /// </summary>
 /// <param name="Value">The JSON value.</param>
 [JsonConverter(typeof(StringEnumConverter<RescanScope>))]
