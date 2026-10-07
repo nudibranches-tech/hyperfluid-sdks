@@ -1,0 +1,25 @@
+// this file is @generated
+/**
+ * How urgent the reporter (or the triaging admin) says it is. Advisory: it
+ * orders the queue, it does not gate anything.
+ */
+export const TicketPriority = {
+  Low: "low",
+  Normal: "normal",
+  High: "high",
+  Urgent: "urgent",
+} as const;
+export type TicketPriority =
+  | (typeof TicketPriority)[keyof typeof TicketPriority]
+  | (string & {});
+
+/** Converts `TicketPriority` values from (`parse`) and to (`serialize`) their JSON form. */
+export const TicketPrioritySerializer = {
+  parse(json: any): TicketPriority {
+    return json;
+  },
+
+  serialize(value: TicketPriority): any {
+    return value;
+  },
+};

@@ -1,0 +1,525 @@
+// This file is @generated
+package cloud.hyperfluid.models;
+
+import cloud.hyperfluid.internal.JsonField;
+import cloud.hyperfluid.internal.Utils;
+
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.JsonNode;
+
+import java.time.OffsetDateTime;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * A typed attribute of an Object Type, optionally mapped to a physical column of the backing table.
+ * <code>data_type</code> is a free-form semantic type
+ * (string/integer/double/boolean/date/timestamp/geo/array/struct/...), intentionally not a Rust
+ * enum — same posture as the migration's own comment: the vocabulary must evolve without a schema
+ * migration.
+ *
+ * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
+ */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonAutoDetect(
+        getterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public final class PropertyDefinition {
+    @JsonProperty("api_name")
+    private String apiName;
+
+    @JsonProperty("created_at")
+    private OffsetDateTime createdAt;
+
+    @JsonProperty("data_type")
+    private String dataType;
+
+    @JsonProperty("description")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> description = JsonField.missing();
+
+    @JsonProperty("display_name")
+    private String displayName;
+
+    @JsonProperty("id")
+    private UUID id;
+
+    @JsonProperty("is_primary_key")
+    private Boolean isPrimaryKey;
+
+    @JsonProperty("is_title")
+    private Boolean isTitle;
+
+    @JsonProperty("object_type_id")
+    private UUID objectTypeId;
+
+    @JsonProperty("source_column")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> sourceColumn = JsonField.missing();
+
+    @JsonProperty("updated_at")
+    private OffsetDateTime updatedAt;
+
+    private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+    private PropertyDefinition() {}
+
+    private PropertyDefinition(Builder builder) {
+        this.apiName = builder.apiName;
+        this.createdAt = builder.createdAt;
+        this.dataType = builder.dataType;
+        this.description = builder.description;
+        this.displayName = builder.displayName;
+        this.id = builder.id;
+        this.isPrimaryKey = builder.isPrimaryKey;
+        this.isTitle = builder.isTitle;
+        this.objectTypeId = builder.objectTypeId;
+        this.sourceColumn = builder.sourceColumn;
+        this.updatedAt = builder.updatedAt;
+        this.additionalProperties.putAll(builder.additionalProperties);
+    }
+
+    /**
+     * A builder of {@code PropertyDefinition}.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * A builder starting from this value.
+     *
+     * @return a new builder
+     */
+    public Builder toBuilder() {
+        Builder builder = new Builder();
+        builder.apiName = apiName;
+        builder.createdAt = createdAt;
+        builder.dataType = dataType;
+        builder.description = description;
+        builder.displayName = displayName;
+        builder.id = id;
+        builder.isPrimaryKey = isPrimaryKey;
+        builder.isTitle = isTitle;
+        builder.objectTypeId = objectTypeId;
+        builder.sourceColumn = sourceColumn;
+        builder.updatedAt = updatedAt;
+        builder.additionalProperties.putAll(additionalProperties);
+        return builder;
+    }
+
+    /**
+     * The {@code api_name} property.
+     *
+     * @return the value, never null
+     */
+    public String apiName() {
+        return Utils.required(apiName, "api_name");
+    }
+
+    /**
+     * The {@code created_at} property.
+     *
+     * @return the value, never null
+     */
+    public OffsetDateTime createdAt() {
+        return Utils.required(createdAt, "created_at");
+    }
+
+    /**
+     * The {@code data_type} property.
+     *
+     * @return the value, never null
+     */
+    public String dataType() {
+        return Utils.required(dataType, "data_type");
+    }
+
+    /**
+     * The {@code description} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> description() {
+        return description.asOptional();
+    }
+
+    /**
+     * The {@code display_name} property.
+     *
+     * @return the value, never null
+     */
+    public String displayName() {
+        return Utils.required(displayName, "display_name");
+    }
+
+    /**
+     * The {@code id} property.
+     *
+     * @return the value, never null
+     */
+    public UUID id() {
+        return Utils.required(id, "id");
+    }
+
+    /**
+     * The {@code is_primary_key} property.
+     *
+     * @return the value, never null
+     */
+    public Boolean isPrimaryKey() {
+        return Utils.required(isPrimaryKey, "is_primary_key");
+    }
+
+    /**
+     * The {@code is_title} property.
+     *
+     * @return the value, never null
+     */
+    public Boolean isTitle() {
+        return Utils.required(isTitle, "is_title");
+    }
+
+    /**
+     * The {@code object_type_id} property.
+     *
+     * @return the value, never null
+     */
+    public UUID objectTypeId() {
+        return Utils.required(objectTypeId, "object_type_id");
+    }
+
+    /**
+     * The {@code source_column} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> sourceColumn() {
+        return sourceColumn.asOptional();
+    }
+
+    /**
+     * The {@code updated_at} property.
+     *
+     * @return the value, never null
+     */
+    public OffsetDateTime updatedAt() {
+        return Utils.required(updatedAt, "updated_at");
+    }
+
+    /**
+     * Properties this version of the SDK does not know, kept as received and sent back.
+     *
+     * @return the properties by name, unmodifiable
+     */
+    public Map<String, JsonNode> additionalProperties() {
+        return Collections.unmodifiableMap(additionalProperties);
+    }
+
+    @JsonAnyGetter
+    private Map<String, JsonNode> anyProperties() {
+        return additionalProperties;
+    }
+
+    @JsonAnySetter
+    private void putAnyProperty(String name, JsonNode value) {
+        additionalProperties.put(name, value);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        PropertyDefinition that = (PropertyDefinition) o;
+        return Objects.equals(apiName, that.apiName)
+                && Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(dataType, that.dataType)
+                && Objects.equals(description, that.description)
+                && Objects.equals(displayName, that.displayName)
+                && Objects.equals(id, that.id)
+                && Objects.equals(isPrimaryKey, that.isPrimaryKey)
+                && Objects.equals(isTitle, that.isTitle)
+                && Objects.equals(objectTypeId, that.objectTypeId)
+                && Objects.equals(sourceColumn, that.sourceColumn)
+                && Objects.equals(updatedAt, that.updatedAt)
+                && Objects.equals(additionalProperties, that.additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                apiName,
+                createdAt,
+                dataType,
+                description,
+                displayName,
+                id,
+                isPrimaryKey,
+                isTitle,
+                objectTypeId,
+                sourceColumn,
+                updatedAt,
+                additionalProperties);
+    }
+
+    @Override
+    public String toString() {
+        return "PropertyDefinition{"
+                + "apiName="
+                + apiName
+                + ", createdAt="
+                + createdAt
+                + ", dataType="
+                + dataType
+                + ", description="
+                + description
+                + ", displayName="
+                + displayName
+                + ", id="
+                + id
+                + ", isPrimaryKey="
+                + isPrimaryKey
+                + ", isTitle="
+                + isTitle
+                + ", objectTypeId="
+                + objectTypeId
+                + ", sourceColumn="
+                + sourceColumn
+                + ", updatedAt="
+                + updatedAt
+                + ", additionalProperties="
+                + additionalProperties
+                + "}";
+    }
+
+    /** Builds {@link PropertyDefinition}. */
+    public static final class Builder {
+        private String apiName;
+        private OffsetDateTime createdAt;
+        private String dataType;
+        private JsonField<String> description = JsonField.missing();
+        private String displayName;
+        private UUID id;
+        private Boolean isPrimaryKey;
+        private Boolean isTitle;
+        private UUID objectTypeId;
+        private JsonField<String> sourceColumn = JsonField.missing();
+        private OffsetDateTime updatedAt;
+        private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+        private Builder() {}
+
+        /**
+         * The {@code api_name} property.
+         *
+         * @param apiName the value
+         * @return this builder
+         */
+        public Builder apiName(String apiName) {
+            this.apiName = apiName;
+            return this;
+        }
+
+        /**
+         * The {@code created_at} property.
+         *
+         * @param createdAt the value
+         * @return this builder
+         */
+        public Builder createdAt(OffsetDateTime createdAt) {
+            this.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * The {@code data_type} property.
+         *
+         * @param dataType the value
+         * @return this builder
+         */
+        public Builder dataType(String dataType) {
+            this.dataType = dataType;
+            return this;
+        }
+
+        /**
+         * The {@code description} property.
+         *
+         * @param description the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder description(String description) {
+            this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * The {@code display_name} property.
+         *
+         * @param displayName the value
+         * @return this builder
+         */
+        public Builder displayName(String displayName) {
+            this.displayName = displayName;
+            return this;
+        }
+
+        /**
+         * The {@code id} property.
+         *
+         * @param id the value
+         * @return this builder
+         */
+        public Builder id(UUID id) {
+            this.id = id;
+            return this;
+        }
+
+        /**
+         * The {@code is_primary_key} property.
+         *
+         * @param isPrimaryKey the value
+         * @return this builder
+         */
+        public Builder isPrimaryKey(Boolean isPrimaryKey) {
+            this.isPrimaryKey = isPrimaryKey;
+            return this;
+        }
+
+        /**
+         * The {@code is_title} property.
+         *
+         * @param isTitle the value
+         * @return this builder
+         */
+        public Builder isTitle(Boolean isTitle) {
+            this.isTitle = isTitle;
+            return this;
+        }
+
+        /**
+         * The {@code object_type_id} property.
+         *
+         * @param objectTypeId the value
+         * @return this builder
+         */
+        public Builder objectTypeId(UUID objectTypeId) {
+            this.objectTypeId = objectTypeId;
+            return this;
+        }
+
+        /**
+         * The {@code source_column} property.
+         *
+         * @param sourceColumn the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder sourceColumn(String sourceColumn) {
+            this.sourceColumn = JsonField.ofNullable(sourceColumn);
+            return this;
+        }
+
+        /**
+         * The {@code updated_at} property.
+         *
+         * @param updatedAt the value
+         * @return this builder
+         */
+        public Builder updatedAt(OffsetDateTime updatedAt) {
+            this.updatedAt = updatedAt;
+            return this;
+        }
+
+        /**
+         * A property the SDK does not know, sent along.
+         *
+         * @param name the property name
+         * @param value the JSON value
+         * @return this builder
+         */
+        public Builder putAdditionalProperty(String name, JsonNode value) {
+            additionalProperties.put(name, value);
+            return this;
+        }
+
+        /**
+         * Properties the SDK does not know, sent along.
+         *
+         * @param additionalProperties the properties by name
+         * @return this builder
+         */
+        public Builder putAllAdditionalProperties(Map<String, JsonNode> additionalProperties) {
+            this.additionalProperties.putAll(additionalProperties);
+            return this;
+        }
+
+        /**
+         * Leaves out a property the SDK does not know.
+         *
+         * @param name the property name
+         * @return this builder
+         */
+        public Builder removeAdditionalProperty(String name) {
+            additionalProperties.remove(name);
+            return this;
+        }
+
+        /**
+         * The {@code PropertyDefinition}.
+         *
+         * @return the immutable value
+         * @throws IllegalStateException when a required property is not set
+         */
+        public PropertyDefinition build() {
+            Utils.checkRequired(apiName, "api_name");
+            Utils.checkRequired(createdAt, "created_at");
+            Utils.checkRequired(dataType, "data_type");
+            Utils.checkRequired(displayName, "display_name");
+            Utils.checkRequired(id, "id");
+            Utils.checkRequired(isPrimaryKey, "is_primary_key");
+            Utils.checkRequired(isTitle, "is_title");
+            Utils.checkRequired(objectTypeId, "object_type_id");
+            Utils.checkRequired(updatedAt, "updated_at");
+            return new PropertyDefinition(this);
+        }
+    }
+
+    /**
+     * Parse {@code json} as {@code PropertyDefinition}.
+     *
+     * @param json the JSON text
+     * @return the value
+     * @throws cloud.hyperfluid.exceptions.InvalidDataException if it is not valid JSON of this
+     *     shape
+     */
+    public static PropertyDefinition fromJson(String json) {
+        return Utils.parse(json, PropertyDefinition.class);
+    }
+
+    /**
+     * This value as JSON.
+     *
+     * @return the JSON text
+     */
+    public String toJson() {
+        return Utils.json(this);
+    }
+}

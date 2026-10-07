@@ -1,0 +1,79 @@
+// this file is @generated
+use std::fmt;
+
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+/// Governs what happens with the CPU rightsizing recommendation (#3635)
+/// computed for this app every 6h from its measured p95 CPU usage.
+///
+/// This is a display/action policy read by the console — the operator never
+/// reads it, and it changes nothing about what gets rendered into the
+/// Deployment. `workload.resources` (request/limit/entitlement) remains the
+/// only spec the scheduler and the operator act on.
+///
+/// - `Manual` — the recommendation is measured (see
+///   `container_app_rightsizing_recommendations`) but never surfaced.
+/// - `Advisory` (default) — the console shows a banner with the measured
+///   value and, for an under-sized app, a one-click path to the next tier;
+///   the customer decides whether to apply it.
+/// - `Managed` — reserved for #3637 (the platform applies the
+///   recommendation automatically). Not implemented yet: the console
+///   currently treats `Managed` the same as `Manual` (no surface) rather
+///   than pretending to manage something no job acts on.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[non_exhaustive]
+pub enum ResourceMode {
+    Manual,
+    Advisory,
+    Managed,
+    /// A value this version of the SDK does not know yet.
+    Unknown(String),
+}
+
+impl ResourceMode {
+    /// The value as sent on the wire.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Manual => "manual",
+            Self::Advisory => "advisory",
+            Self::Managed => "managed",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl From<&str> for ResourceMode {
+    fn from(value: &str) -> Self {
+        match value {
+            "manual" => Self::Manual,
+            "advisory" => Self::Advisory,
+            "managed" => Self::Managed,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+impl fmt::Display for ResourceMode {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl Serialize for ResourceMode {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for ResourceMode {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        String::deserialize(deserializer).map(|value| Self::from(value.as_str()))
+    }
+}
+
+impl crate::request::QueryParamValue for ResourceMode {
+    fn encode(&self) -> String {
+        self.to_string()
+    }
+}

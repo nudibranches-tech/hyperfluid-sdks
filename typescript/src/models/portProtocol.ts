@@ -1,0 +1,21 @@
+// this file is @generated
+/** L4 protocol of a `ContainerApp` port, mapping 1:1 to `ServicePort.protocol`. */
+export const PortProtocol = {
+  Tcp: "TCP",
+  Udp: "UDP",
+  Sctp: "SCTP",
+} as const;
+export type PortProtocol =
+  | (typeof PortProtocol)[keyof typeof PortProtocol]
+  | (string & {});
+
+/** Converts `PortProtocol` values from (`parse`) and to (`serialize`) their JSON form. */
+export const PortProtocolSerializer = {
+  parse(json: any): PortProtocol {
+    return json;
+  },
+
+  serialize(value: PortProtocol): any {
+    return value;
+  },
+};

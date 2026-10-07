@@ -1,0 +1,465 @@
+// This file is @generated
+package cloud.hyperfluid.models;
+
+import cloud.hyperfluid.internal.JsonField;
+import cloud.hyperfluid.internal.Utils;
+
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.JsonNode;
+
+import java.time.OffsetDateTime;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * An invitation row as returned to API callers.
+ *
+ * <p>The token itself is deliberately absent: only its SHA-256 hash is persisted (<code>token_hash
+ * </code>), and the raw token is delivered to the invitee by email. This keeps the org-viewer-gated
+ * list endpoint from ever exposing a usable token.
+ *
+ * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
+ */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonAutoDetect(
+        getterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public final class OrganizationInvitation {
+    @JsonProperty("created_at")
+    private OffsetDateTime createdAt;
+
+    @JsonProperty("email")
+    private String email;
+
+    @JsonProperty("expires_at")
+    private OffsetDateTime expiresAt;
+
+    @JsonProperty("id")
+    private UUID id;
+
+    @JsonProperty("invited_by")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> invitedBy = JsonField.missing();
+
+    @JsonProperty("organization_id")
+    private UUID organizationId;
+
+    @JsonProperty("responded_at")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffsetDateTime> respondedAt = JsonField.missing();
+
+    @JsonProperty("role_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> roleId = JsonField.missing();
+
+    @JsonProperty("status")
+    private String status;
+
+    private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+    private OrganizationInvitation() {}
+
+    private OrganizationInvitation(Builder builder) {
+        this.createdAt = builder.createdAt;
+        this.email = builder.email;
+        this.expiresAt = builder.expiresAt;
+        this.id = builder.id;
+        this.invitedBy = builder.invitedBy;
+        this.organizationId = builder.organizationId;
+        this.respondedAt = builder.respondedAt;
+        this.roleId = builder.roleId;
+        this.status = builder.status;
+        this.additionalProperties.putAll(builder.additionalProperties);
+    }
+
+    /**
+     * A builder of {@code OrganizationInvitation}.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * A builder starting from this value.
+     *
+     * @return a new builder
+     */
+    public Builder toBuilder() {
+        Builder builder = new Builder();
+        builder.createdAt = createdAt;
+        builder.email = email;
+        builder.expiresAt = expiresAt;
+        builder.id = id;
+        builder.invitedBy = invitedBy;
+        builder.organizationId = organizationId;
+        builder.respondedAt = respondedAt;
+        builder.roleId = roleId;
+        builder.status = status;
+        builder.additionalProperties.putAll(additionalProperties);
+        return builder;
+    }
+
+    /**
+     * The {@code created_at} property.
+     *
+     * @return the value, never null
+     */
+    public OffsetDateTime createdAt() {
+        return Utils.required(createdAt, "created_at");
+    }
+
+    /**
+     * The {@code email} property.
+     *
+     * @return the value, never null
+     */
+    public String email() {
+        return Utils.required(email, "email");
+    }
+
+    /**
+     * The {@code expires_at} property.
+     *
+     * @return the value, never null
+     */
+    public OffsetDateTime expiresAt() {
+        return Utils.required(expiresAt, "expires_at");
+    }
+
+    /**
+     * The {@code id} property.
+     *
+     * @return the value, never null
+     */
+    public UUID id() {
+        return Utils.required(id, "id");
+    }
+
+    /**
+     * <code>None</code> for owner-bootstrap invitations sent by the platform cockpit, whose admins
+     * are not console users.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> invitedBy() {
+        return invitedBy.asOptional();
+    }
+
+    /**
+     * The {@code organization_id} property.
+     *
+     * @return the value, never null
+     */
+    public UUID organizationId() {
+        return Utils.required(organizationId, "organization_id");
+    }
+
+    /**
+     * The {@code responded_at} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffsetDateTime> respondedAt() {
+        return respondedAt.asOptional();
+    }
+
+    /**
+     * The {@code role_id} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> roleId() {
+        return roleId.asOptional();
+    }
+
+    /**
+     * The {@code status} property.
+     *
+     * @return the value, never null
+     */
+    public String status() {
+        return Utils.required(status, "status");
+    }
+
+    /**
+     * Properties this version of the SDK does not know, kept as received and sent back.
+     *
+     * @return the properties by name, unmodifiable
+     */
+    public Map<String, JsonNode> additionalProperties() {
+        return Collections.unmodifiableMap(additionalProperties);
+    }
+
+    @JsonAnyGetter
+    private Map<String, JsonNode> anyProperties() {
+        return additionalProperties;
+    }
+
+    @JsonAnySetter
+    private void putAnyProperty(String name, JsonNode value) {
+        additionalProperties.put(name, value);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        OrganizationInvitation that = (OrganizationInvitation) o;
+        return Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(email, that.email)
+                && Objects.equals(expiresAt, that.expiresAt)
+                && Objects.equals(id, that.id)
+                && Objects.equals(invitedBy, that.invitedBy)
+                && Objects.equals(organizationId, that.organizationId)
+                && Objects.equals(respondedAt, that.respondedAt)
+                && Objects.equals(roleId, that.roleId)
+                && Objects.equals(status, that.status)
+                && Objects.equals(additionalProperties, that.additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                createdAt,
+                email,
+                expiresAt,
+                id,
+                invitedBy,
+                organizationId,
+                respondedAt,
+                roleId,
+                status,
+                additionalProperties);
+    }
+
+    @Override
+    public String toString() {
+        return "OrganizationInvitation{"
+                + "createdAt="
+                + createdAt
+                + ", email="
+                + email
+                + ", expiresAt="
+                + expiresAt
+                + ", id="
+                + id
+                + ", invitedBy="
+                + invitedBy
+                + ", organizationId="
+                + organizationId
+                + ", respondedAt="
+                + respondedAt
+                + ", roleId="
+                + roleId
+                + ", status="
+                + status
+                + ", additionalProperties="
+                + additionalProperties
+                + "}";
+    }
+
+    /** Builds {@link OrganizationInvitation}. */
+    public static final class Builder {
+        private OffsetDateTime createdAt;
+        private String email;
+        private OffsetDateTime expiresAt;
+        private UUID id;
+        private JsonField<UUID> invitedBy = JsonField.missing();
+        private UUID organizationId;
+        private JsonField<OffsetDateTime> respondedAt = JsonField.missing();
+        private JsonField<UUID> roleId = JsonField.missing();
+        private String status;
+        private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+        private Builder() {}
+
+        /**
+         * The {@code created_at} property.
+         *
+         * @param createdAt the value
+         * @return this builder
+         */
+        public Builder createdAt(OffsetDateTime createdAt) {
+            this.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * The {@code email} property.
+         *
+         * @param email the value
+         * @return this builder
+         */
+        public Builder email(String email) {
+            this.email = email;
+            return this;
+        }
+
+        /**
+         * The {@code expires_at} property.
+         *
+         * @param expiresAt the value
+         * @return this builder
+         */
+        public Builder expiresAt(OffsetDateTime expiresAt) {
+            this.expiresAt = expiresAt;
+            return this;
+        }
+
+        /**
+         * The {@code id} property.
+         *
+         * @param id the value
+         * @return this builder
+         */
+        public Builder id(UUID id) {
+            this.id = id;
+            return this;
+        }
+
+        /**
+         * <code>None</code> for owner-bootstrap invitations sent by the platform cockpit, whose
+         * admins are not console users.
+         *
+         * @param invitedBy the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder invitedBy(UUID invitedBy) {
+            this.invitedBy = JsonField.ofNullable(invitedBy);
+            return this;
+        }
+
+        /**
+         * The {@code organization_id} property.
+         *
+         * @param organizationId the value
+         * @return this builder
+         */
+        public Builder organizationId(UUID organizationId) {
+            this.organizationId = organizationId;
+            return this;
+        }
+
+        /**
+         * The {@code responded_at} property.
+         *
+         * @param respondedAt the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder respondedAt(OffsetDateTime respondedAt) {
+            this.respondedAt = JsonField.ofNullable(respondedAt);
+            return this;
+        }
+
+        /**
+         * The {@code role_id} property.
+         *
+         * @param roleId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder roleId(UUID roleId) {
+            this.roleId = JsonField.ofNullable(roleId);
+            return this;
+        }
+
+        /**
+         * The {@code status} property.
+         *
+         * @param status the value
+         * @return this builder
+         */
+        public Builder status(String status) {
+            this.status = status;
+            return this;
+        }
+
+        /**
+         * A property the SDK does not know, sent along.
+         *
+         * @param name the property name
+         * @param value the JSON value
+         * @return this builder
+         */
+        public Builder putAdditionalProperty(String name, JsonNode value) {
+            additionalProperties.put(name, value);
+            return this;
+        }
+
+        /**
+         * Properties the SDK does not know, sent along.
+         *
+         * @param additionalProperties the properties by name
+         * @return this builder
+         */
+        public Builder putAllAdditionalProperties(Map<String, JsonNode> additionalProperties) {
+            this.additionalProperties.putAll(additionalProperties);
+            return this;
+        }
+
+        /**
+         * Leaves out a property the SDK does not know.
+         *
+         * @param name the property name
+         * @return this builder
+         */
+        public Builder removeAdditionalProperty(String name) {
+            additionalProperties.remove(name);
+            return this;
+        }
+
+        /**
+         * The {@code OrganizationInvitation}.
+         *
+         * @return the immutable value
+         * @throws IllegalStateException when a required property is not set
+         */
+        public OrganizationInvitation build() {
+            Utils.checkRequired(createdAt, "created_at");
+            Utils.checkRequired(email, "email");
+            Utils.checkRequired(expiresAt, "expires_at");
+            Utils.checkRequired(id, "id");
+            Utils.checkRequired(organizationId, "organization_id");
+            Utils.checkRequired(status, "status");
+            return new OrganizationInvitation(this);
+        }
+    }
+
+    /**
+     * Parse {@code json} as {@code OrganizationInvitation}.
+     *
+     * @param json the JSON text
+     * @return the value
+     * @throws cloud.hyperfluid.exceptions.InvalidDataException if it is not valid JSON of this
+     *     shape
+     */
+    public static OrganizationInvitation fromJson(String json) {
+        return Utils.parse(json, OrganizationInvitation.class);
+    }
+
+    /**
+     * This value as JSON.
+     *
+     * @return the JSON text
+     */
+    public String toJson() {
+        return Utils.json(this);
+    }
+}

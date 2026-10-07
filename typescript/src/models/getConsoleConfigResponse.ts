@@ -1,0 +1,160 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+import { type CephZoneResponse, CephZoneResponseSerializer } from "./cephZoneResponse.js";
+import {
+  type ConsoleConfigFeatureFlag,
+  ConsoleConfigFeatureFlagSerializer,
+} from "./consoleConfigFeatureFlag.js";
+import {
+  type CustomDomainTargetResponse,
+  CustomDomainTargetResponseSerializer,
+} from "./customDomainTargetResponse.js";
+import {
+  type ManagedMailConfigResponse,
+  ManagedMailConfigResponseSerializer,
+} from "./managedMailConfigResponse.js";
+
+export interface GetConsoleConfigResponse {
+  appVersion: string;
+  /**
+   * Base domain under which ContainerApp workloads are served
+   * (e.g. `"apps.192.168.121.100.nip.io"` in dev). `None` when the platform
+   * has not configured a CaaS apps domain.
+   *
+   * Platform information only: a client cannot derive a ContainerApp URL
+   * from it, because the operator scopes the app's bare `network.host` label
+   * with the org and harbor per a platform-wide host naming mode the client
+   * never sees. The serving URL is `ContainerApp.status.endpoint`, or
+   * `status.customDomains[]` for a bring-your-own domain.
+   */
+  appsBaseDomain?: string | null | undefined;
+  bifrostApiUrl: string;
+  bifrostSqlEndpoint: string;
+  /** Available Ceph zones for DataDock creation. */
+  cephZones: CephZoneResponse[];
+  /** The base domain for the console (e.g., "localhost" for dev, "hyperfluid.app" for prod). */
+  consoleBaseDomain: string;
+  /**
+   * Full canonical public URL of the console (e.g. "https://console.hyperfluid.cloud").
+   * Lets the frontend show canonical URLs (e.g. the CLI install command) instead
+   * of the org-subdomain origin the user happens to be browsing.
+   */
+  consolePublicUrl: string;
+  consoleServiceAccountClientId: string;
+  customDomainTarget?: CustomDomainTargetResponse | null | undefined;
+  featureFlags: ConsoleConfigFeatureFlag[];
+  /**
+   * Public ingress URL of the LLMaaS gateway, shown in copy-paste endpoint
+   * snippets on model detail pages. Empty when the gateway has no public
+   * ingress; the console then falls back to its own origin.
+   */
+  llmGatewayPublicUrl: string;
+  managedMail: ManagedMailConfigResponse;
+  oidcBaseUrl: string;
+  oidcExpectedAudiences: string[];
+  /**
+   * Fixed DNS parent workstation previews are served under, e.g.
+   * `"ws-preview.example.com"` — a preview is then
+   * `p-{workstation_id}-{port}.<suffix>`. `null` means previews live one
+   * label under the console host the browser is on, which is what a
+   * single-host console uses; the frontend falls back to
+   * `window.location.host` there.
+   */
+  previewHostSuffix?: string | null | undefined;
+  sapienceApiUrl: string;
+}
+
+/** Converts `GetConsoleConfigResponse` values from (`parse`) and to (`serialize`) their JSON form. */
+export const GetConsoleConfigResponseSerializer = {
+  parse(json: any): GetConsoleConfigResponse {
+    return {
+      ...extraProperties(json, [
+        "app_version",
+        "apps_base_domain",
+        "bifrost_api_url",
+        "bifrost_sql_endpoint",
+        "ceph_zones",
+        "console_base_domain",
+        "console_public_url",
+        "console_service_account_client_id",
+        "custom_domain_target",
+        "feature_flags",
+        "llm_gateway_public_url",
+        "managed_mail",
+        "oidc_base_url",
+        "oidc_expected_audiences",
+        "preview_host_suffix",
+        "sapience_api_url",
+      ]),
+      appVersion: json["app_version"],
+      appsBaseDomain: json["apps_base_domain"],
+      bifrostApiUrl: json["bifrost_api_url"],
+      bifrostSqlEndpoint: json["bifrost_sql_endpoint"],
+      cephZones: json["ceph_zones"].map((item: any) =>
+        CephZoneResponseSerializer.parse(item)
+      ),
+      consoleBaseDomain: json["console_base_domain"],
+      consolePublicUrl: json["console_public_url"],
+      consoleServiceAccountClientId: json["console_service_account_client_id"],
+      customDomainTarget:
+        json["custom_domain_target"] != null
+          ? CustomDomainTargetResponseSerializer.parse(json["custom_domain_target"])
+          : json["custom_domain_target"],
+      featureFlags: json["feature_flags"].map((item: any) =>
+        ConsoleConfigFeatureFlagSerializer.parse(item)
+      ),
+      llmGatewayPublicUrl: json["llm_gateway_public_url"],
+      managedMail: ManagedMailConfigResponseSerializer.parse(json["managed_mail"]),
+      oidcBaseUrl: json["oidc_base_url"],
+      oidcExpectedAudiences: json["oidc_expected_audiences"],
+      previewHostSuffix: json["preview_host_suffix"],
+      sapienceApiUrl: json["sapience_api_url"],
+    };
+  },
+
+  serialize(value: GetConsoleConfigResponse): any {
+    return {
+      ...extraProperties(value, [
+        "appVersion",
+        "appsBaseDomain",
+        "bifrostApiUrl",
+        "bifrostSqlEndpoint",
+        "cephZones",
+        "consoleBaseDomain",
+        "consolePublicUrl",
+        "consoleServiceAccountClientId",
+        "customDomainTarget",
+        "featureFlags",
+        "llmGatewayPublicUrl",
+        "managedMail",
+        "oidcBaseUrl",
+        "oidcExpectedAudiences",
+        "previewHostSuffix",
+        "sapienceApiUrl",
+      ]),
+      app_version: value.appVersion,
+      apps_base_domain: value.appsBaseDomain,
+      bifrost_api_url: value.bifrostApiUrl,
+      bifrost_sql_endpoint: value.bifrostSqlEndpoint,
+      ceph_zones: value.cephZones.map((item: any) =>
+        CephZoneResponseSerializer.serialize(item)
+      ),
+      console_base_domain: value.consoleBaseDomain,
+      console_public_url: value.consolePublicUrl,
+      console_service_account_client_id: value.consoleServiceAccountClientId,
+      custom_domain_target:
+        value.customDomainTarget != null
+          ? CustomDomainTargetResponseSerializer.serialize(value.customDomainTarget)
+          : value.customDomainTarget,
+      feature_flags: value.featureFlags.map((item: any) =>
+        ConsoleConfigFeatureFlagSerializer.serialize(item)
+      ),
+      llm_gateway_public_url: value.llmGatewayPublicUrl,
+      managed_mail: ManagedMailConfigResponseSerializer.serialize(value.managedMail),
+      oidc_base_url: value.oidcBaseUrl,
+      oidc_expected_audiences: value.oidcExpectedAudiences,
+      preview_host_suffix: value.previewHostSuffix,
+      sapience_api_url: value.sapienceApiUrl,
+    };
+  },
+};

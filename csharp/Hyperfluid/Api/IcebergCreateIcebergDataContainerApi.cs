@@ -1,0 +1,117 @@
+// this file is @generated
+#pragma warning disable CS0612, CS0618 // generated code may use deprecated API
+#pragma warning disable CA1707, CA1711, CA1716, CA1720 // identifiers follow the API's own names
+using System;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization.Metadata;
+using System.Threading;
+using System.Threading.Tasks;
+using Hyperfluid.Models;
+
+namespace Hyperfluid;
+
+/// <summary>The <c>iceberg_create_iceberg_data_container</c> operations, as <see cref="IHyperfluidClient.IcebergCreateIcebergDataContainer"/> exposes them; mock it in tests.</summary>
+public interface IIcebergCreateIcebergDataContainerApi
+{
+    /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
+    IIcebergCreateIcebergDataContainerApiWithRawResponse WithRawResponse { get; }
+
+    /// <summary>Calls <c>POST /api/v1/data-containers/iceberg</c>.</summary>
+    /// <param name="createIcebergDataContainerRequestBody">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<DataContainerOverview> CreateIcebergDataContainerAsync(
+        CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+}
+
+/// <summary>The <c>iceberg_create_iceberg_data_container</c> operations, returning the status and headers of the response with its body.</summary>
+public interface IIcebergCreateIcebergDataContainerApiWithRawResponse
+{
+    /// <summary><see cref="IIcebergCreateIcebergDataContainerApi.CreateIcebergDataContainerAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="createIcebergDataContainerRequestBody">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<DataContainerOverview>> CreateIcebergDataContainerAsync(
+        CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+}
+
+/// <summary>The <c>iceberg_create_iceberg_data_container</c> operations. Get it from <see cref="HyperfluidClient.IcebergCreateIcebergDataContainer"/>.</summary>
+public sealed partial class IcebergCreateIcebergDataContainerApi : IIcebergCreateIcebergDataContainerApi
+{
+    internal IcebergCreateIcebergDataContainerApi(ApiTransport transport)
+    {
+        WithRawResponse = new(transport);
+    }
+
+    /// <inheritdoc cref="IIcebergCreateIcebergDataContainerApi.WithRawResponse"/>
+    public IcebergCreateIcebergDataContainerApiWithRawResponse WithRawResponse { get; }
+
+    IIcebergCreateIcebergDataContainerApiWithRawResponse IIcebergCreateIcebergDataContainerApi.WithRawResponse =>
+        WithRawResponse;
+
+    /// <inheritdoc/>
+    public async Task<DataContainerOverview> CreateIcebergDataContainerAsync(
+        CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .CreateIcebergDataContainerAsync(createIcebergDataContainerRequestBody, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+}
+
+/// <summary>The <c>iceberg_create_iceberg_data_container</c> operations, returning the status and headers of the response with its body.</summary>
+public sealed class IcebergCreateIcebergDataContainerApiWithRawResponse
+    : IIcebergCreateIcebergDataContainerApiWithRawResponse
+{
+    private readonly ApiTransport _transport;
+
+    internal IcebergCreateIcebergDataContainerApiWithRawResponse(ApiTransport transport)
+    {
+        _transport = transport;
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<DataContainerOverview>> CreateIcebergDataContainerAsync(
+        CreateIcebergDataContainerRequestBody createIcebergDataContainerRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(createIcebergDataContainerRequestBody);
+
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            "/api/v1/data-containers/iceberg",
+            "iceberg_create_iceberg_data_container.create_iceberg_data_container"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(
+            createIcebergDataContainerRequestBody,
+            HyperfluidJsonContext.Default.CreateIcebergDataContainerRequestBody
+        );
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.DataContainerOverview,
+            requestOptions,
+            cancellationToken
+        );
+    }
+}

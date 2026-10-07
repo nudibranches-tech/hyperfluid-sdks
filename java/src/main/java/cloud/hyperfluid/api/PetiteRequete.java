@@ -1,0 +1,1748 @@
+// this file is @generated
+package cloud.hyperfluid.api;
+
+import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.RequestOptions;
+import cloud.hyperfluid.internal.HyperfluidHttpClient;
+import cloud.hyperfluid.internal.Utils;
+import cloud.hyperfluid.models.AnalyticsSummary;
+import cloud.hyperfluid.models.AnalyticsTrends;
+import cloud.hyperfluid.models.CreateSavedQueryRequest;
+import cloud.hyperfluid.models.ExecuteRequest;
+import cloud.hyperfluid.models.QueryHistoryEntry;
+import cloud.hyperfluid.models.QueryHistoryPage;
+import cloud.hyperfluid.models.QueryResult;
+import cloud.hyperfluid.models.ResultsPage;
+import cloud.hyperfluid.models.SavedQueriesPage;
+import cloud.hyperfluid.models.SavedQuery;
+import cloud.hyperfluid.models.SavedQuerySort;
+import cloud.hyperfluid.models.SortDir;
+import cloud.hyperfluid.models.SqlCopilotRequest;
+import cloud.hyperfluid.models.SqlCopilotResponse;
+import cloud.hyperfluid.models.TrinoMetadata;
+import cloud.hyperfluid.models.UpdateSavedQueryRequest;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+
+import okhttp3.HttpUrl;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * The {@code petite_requete} operations, blocking. {@link #withRawResponse()} has the same methods
+ * returning the status and headers along with the body.
+ */
+public final class PetiteRequete {
+    private final HyperfluidHttpClient client;
+    private final WithRawResponse withRawResponse;
+
+    /**
+     * The operations, sending through {@code client}.
+     *
+     * @param client the HTTP client of the SDK
+     */
+    public PetiteRequete(HyperfluidHttpClient client) {
+        this.client = client;
+        this.withRawResponse = new WithRawResponse();
+    }
+
+    /**
+     * The same operations, returning the status and headers along with the body.
+     *
+     * @return the operations
+     */
+    public WithRawResponse withRawResponse() {
+        return withRawResponse;
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body
+     */
+    public List<QueryHistoryEntry> listHarborTinyQueryAnalyticsSlowQueries(final UUID harborId) {
+        return listHarborTinyQueryAnalyticsSlowQueries(
+                harborId,
+                PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public List<QueryHistoryEntry> listHarborTinyQueryAnalyticsSlowQueries(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions options) {
+        return listHarborTinyQueryAnalyticsSlowQueries(harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<QueryHistoryEntry> listHarborTinyQueryAnalyticsSlowQueries(
+            final UUID harborId, final RequestOptions requestOptions) {
+        return listHarborTinyQueryAnalyticsSlowQueries(
+                harborId,
+                PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<QueryHistoryEntry> listHarborTinyQueryAnalyticsSlowQueries(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeListHarborTinyQueryAnalyticsSlowQueries(harborId, options, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<List<QueryHistoryEntry>>
+            exchangeListHarborTinyQueryAnalyticsSlowQueries(
+                    final UUID harborId,
+                    final PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions options,
+                    final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("tiny-query/analytics/slow-queries");
+        String value1 = options.timeRange().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("time_range", value1);
+        }
+        UUID value2 = options.dataDockId().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("data_dock_id", Utils.serializeQueryParam(value2));
+        }
+        Long value3 = options.limit().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("limit", Utils.serializeQueryParam(value3));
+        }
+        String value4 = options.sortBy().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("sort_by", value4);
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .options(requestOptions)
+                .returning(new TypeReference<List<QueryHistoryEntry>>() {});
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body
+     */
+    public AnalyticsSummary retrieveHarborTinyQueryAnalyticsSummary(final UUID harborId) {
+        return retrieveHarborTinyQueryAnalyticsSummary(
+                harborId,
+                PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public AnalyticsSummary retrieveHarborTinyQueryAnalyticsSummary(
+            final UUID harborId,
+            final PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions options) {
+        return retrieveHarborTinyQueryAnalyticsSummary(harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public AnalyticsSummary retrieveHarborTinyQueryAnalyticsSummary(
+            final UUID harborId, final RequestOptions requestOptions) {
+        return retrieveHarborTinyQueryAnalyticsSummary(
+                harborId,
+                PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public AnalyticsSummary retrieveHarborTinyQueryAnalyticsSummary(
+            final UUID harborId,
+            final PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeRetrieveHarborTinyQueryAnalyticsSummary(harborId, options, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<AnalyticsSummary> exchangeRetrieveHarborTinyQueryAnalyticsSummary(
+            final UUID harborId,
+            final PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("tiny-query/analytics/summary");
+        String value1 = options.timeRange().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("time_range", value1);
+        }
+        UUID value2 = options.dataDockId().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("data_dock_id", Utils.serializeQueryParam(value2));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .options(requestOptions)
+                .returning(AnalyticsSummary.class);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body
+     */
+    public AnalyticsTrends listHarborTinyQueryAnalyticsTrends(final UUID harborId) {
+        return listHarborTinyQueryAnalyticsTrends(
+                harborId,
+                PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public AnalyticsTrends listHarborTinyQueryAnalyticsTrends(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions options) {
+        return listHarborTinyQueryAnalyticsTrends(harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public AnalyticsTrends listHarborTinyQueryAnalyticsTrends(
+            final UUID harborId, final RequestOptions requestOptions) {
+        return listHarborTinyQueryAnalyticsTrends(
+                harborId,
+                PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public AnalyticsTrends listHarborTinyQueryAnalyticsTrends(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeListHarborTinyQueryAnalyticsTrends(harborId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<AnalyticsTrends> exchangeListHarborTinyQueryAnalyticsTrends(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("tiny-query/analytics/trends");
+        String value1 = options.timeRange().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("time_range", value1);
+        }
+        UUID value2 = options.dataDockId().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("data_dock_id", Utils.serializeQueryParam(value2));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .options(requestOptions)
+                .returning(AnalyticsTrends.class);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/history}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body
+     */
+    public QueryHistoryPage listHarborTinyQueryHistory(final UUID harborId) {
+        return listHarborTinyQueryHistory(
+                harborId,
+                PetiteRequeteListHarborTinyQueryHistoryOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/history}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public QueryHistoryPage listHarborTinyQueryHistory(
+            final UUID harborId, final PetiteRequeteListHarborTinyQueryHistoryOptions options) {
+        return listHarborTinyQueryHistory(harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/history}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public QueryHistoryPage listHarborTinyQueryHistory(
+            final UUID harborId, final RequestOptions requestOptions) {
+        return listHarborTinyQueryHistory(
+                harborId, PetiteRequeteListHarborTinyQueryHistoryOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/history}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public QueryHistoryPage listHarborTinyQueryHistory(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryHistoryOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeListHarborTinyQueryHistory(harborId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<QueryHistoryPage> exchangeListHarborTinyQueryHistory(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryHistoryOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("tiny-query/history");
+        UUID value1 = options.dataDockId().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("data_dock_id", Utils.serializeQueryParam(value1));
+        }
+        String value2 = options.status().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("status", value2);
+        }
+        String value3 = options.statementType().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("statement_type", value3);
+        }
+        String value4 = options.search().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("search", value4);
+        }
+        UUID value5 = options.scheduledQueryId().orElse(null);
+        if (value5 != null) {
+            url.addQueryParameter("scheduled_query_id", Utils.serializeQueryParam(value5));
+        }
+        Long value6 = options.page().orElse(null);
+        if (value6 != null) {
+            url.addQueryParameter("page", Utils.serializeQueryParam(value6));
+        }
+        Long value7 = options.perPage().orElse(null);
+        if (value7 != null) {
+            url.addQueryParameter("per_page", Utils.serializeQueryParam(value7));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .options(requestOptions)
+                .returning(QueryHistoryPage.class);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body
+     */
+    public SavedQueriesPage listHarborTinyQueryQueries(final UUID harborId) {
+        return listHarborTinyQueryQueries(
+                harborId,
+                PetiteRequeteListHarborTinyQueryQueriesOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public SavedQueriesPage listHarborTinyQueryQueries(
+            final UUID harborId, final PetiteRequeteListHarborTinyQueryQueriesOptions options) {
+        return listHarborTinyQueryQueries(harborId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public SavedQueriesPage listHarborTinyQueryQueries(
+            final UUID harborId, final RequestOptions requestOptions) {
+        return listHarborTinyQueryQueries(
+                harborId, PetiteRequeteListHarborTinyQueryQueriesOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public SavedQueriesPage listHarborTinyQueryQueries(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryQueriesOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeListHarborTinyQueryQueries(harborId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<SavedQueriesPage> exchangeListHarborTinyQueryQueries(
+            final UUID harborId,
+            final PetiteRequeteListHarborTinyQueryQueriesOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(harborId, "harbor_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/harbors")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "harbor_id",
+                                        Utils.encodePathParam(
+                                                "harbor_id", harborId, "simple", false)))
+                        .addPathSegments("tiny-query/queries");
+        UUID value1 = options.dataDockId().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("data_dock_id", Utils.serializeQueryParam(value1));
+        }
+        String value2 = options.visibility().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("visibility", value2);
+        }
+        String value3 = options.search().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("search", value3);
+        }
+        Boolean value4 = options.mine().orElse(null);
+        if (value4 != null) {
+            url.addQueryParameter("mine", Utils.serializeQueryParam(value4));
+        }
+        Boolean value5 = options.scheduled().orElse(null);
+        if (value5 != null) {
+            url.addQueryParameter("scheduled", Utils.serializeQueryParam(value5));
+        }
+        Boolean value6 = options.failing().orElse(null);
+        if (value6 != null) {
+            url.addQueryParameter("failing", Utils.serializeQueryParam(value6));
+        }
+        Boolean value7 = options.suspended().orElse(null);
+        if (value7 != null) {
+            url.addQueryParameter("suspended", Utils.serializeQueryParam(value7));
+        }
+        Boolean value8 = options.neverRun().orElse(null);
+        if (value8 != null) {
+            url.addQueryParameter("never_run", Utils.serializeQueryParam(value8));
+        }
+        SavedQuerySort value9 = options.sort().orElse(null);
+        if (value9 != null) {
+            url.addQueryParameter("sort", Utils.serializeQueryParam(value9));
+        }
+        SortDir value10 = options.dir().orElse(null);
+        if (value10 != null) {
+            url.addQueryParameter("dir", Utils.serializeQueryParam(value10));
+        }
+        Long value11 = options.page().orElse(null);
+        if (value11 != null) {
+            url.addQueryParameter("page", Utils.serializeQueryParam(value11));
+        }
+        Long value12 = options.limit().orElse(null);
+        if (value12 != null) {
+            url.addQueryParameter("limit", Utils.serializeQueryParam(value12));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .options(requestOptions)
+                .returning(SavedQueriesPage.class);
+    }
+
+    /**
+     * {@code POST /api/v1/tiny-query/cancel/{trino_query_id}}.
+     *
+     * @param trinoQueryId the {@code trino_query_id} path parameter
+     * @param dataDockId the {@code data_dock_id} required parameter
+     */
+    public void cancelQueryHandler(final String trinoQueryId, final UUID dataDockId) {
+        cancelQueryHandler(trinoQueryId, dataDockId, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/tiny-query/cancel/{trino_query_id}}.
+     *
+     * @param trinoQueryId the {@code trino_query_id} path parameter
+     * @param dataDockId the {@code data_dock_id} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void cancelQueryHandler(
+            final String trinoQueryId, final UUID dataDockId, final RequestOptions requestOptions) {
+        exchangeCancelQueryHandler(trinoQueryId, dataDockId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<Void> exchangeCancelQueryHandler(
+            final String trinoQueryId, final UUID dataDockId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(trinoQueryId, "trino_query_id");
+        Objects.requireNonNull(dataDockId, "data_dock_id");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/tiny-query/cancel")
+                        .addPathSegment(Utils.pathSegment("trino_query_id", trinoQueryId));
+        url.addQueryParameter("data_dock_id", Utils.serializeQueryParam(dataDockId));
+        return client.call("POST", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returningNothing();
+    }
+
+    /**
+     * NL → SQL. The schema grounding is fetched with the *caller's* JWT (same trust boundary as the
+     * SQL editor and <code>execute_query_handler</code>). Unlike the dashboards copilot, the result
+     * is not restricted to SELECT — Tiny Query is a general SQL IDE — and it lands in the editor as
+     * a draft; running it is still a separate, explicit action. One repair round if the generated
+     * SQL fails schema validation (<code>TinyQueryService::validate_sql</code>, a non-executing
+     * <code>EXPLAIN (TYPE VALIDATE)</code>), so a hallucinated table/column name is corrected — or
+     * clearly still wrong — before the caller sees it, rather than silently returned.
+     *
+     * @param sqlCopilotRequest the request body
+     * @return the response body
+     */
+    public SqlCopilotResponse tinyQueryCopilotGenerate(final SqlCopilotRequest sqlCopilotRequest) {
+        return tinyQueryCopilotGenerate(sqlCopilotRequest, RequestOptions.none());
+    }
+
+    /**
+     * NL → SQL. The schema grounding is fetched with the *caller's* JWT (same trust boundary as the
+     * SQL editor and <code>execute_query_handler</code>). Unlike the dashboards copilot, the result
+     * is not restricted to SELECT — Tiny Query is a general SQL IDE — and it lands in the editor as
+     * a draft; running it is still a separate, explicit action. One repair round if the generated
+     * SQL fails schema validation (<code>TinyQueryService::validate_sql</code>, a non-executing
+     * <code>EXPLAIN (TYPE VALIDATE)</code>), so a hallucinated table/column name is corrected — or
+     * clearly still wrong — before the caller sees it, rather than silently returned.
+     *
+     * @param sqlCopilotRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public SqlCopilotResponse tinyQueryCopilotGenerate(
+            final SqlCopilotRequest sqlCopilotRequest, final RequestOptions requestOptions) {
+        return exchangeTinyQueryCopilotGenerate(sqlCopilotRequest, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<SqlCopilotResponse> exchangeTinyQueryCopilotGenerate(
+            final SqlCopilotRequest sqlCopilotRequest, final RequestOptions requestOptions) {
+        Objects.requireNonNull(sqlCopilotRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/tiny-query/copilot/generate")
+                        .build();
+        return client.call("POST", url)
+                .json(sqlCopilotRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "500")
+                .options(requestOptions)
+                .returning(SqlCopilotResponse.class);
+    }
+
+    /**
+     * {@code POST /api/v1/tiny-query/execute}.
+     *
+     * @param executeRequest the request body
+     * @return the response body
+     */
+    public QueryResult tinyQueryExecute(final ExecuteRequest executeRequest) {
+        return tinyQueryExecute(executeRequest, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/tiny-query/execute}.
+     *
+     * @param executeRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public QueryResult tinyQueryExecute(
+            final ExecuteRequest executeRequest, final RequestOptions requestOptions) {
+        return exchangeTinyQueryExecute(executeRequest, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<QueryResult> exchangeTinyQueryExecute(
+            final ExecuteRequest executeRequest, final RequestOptions requestOptions) {
+        Objects.requireNonNull(executeRequest, "body");
+        HttpUrl url = client.newUrlBuilder().addPathSegments("api/v1/tiny-query/execute").build();
+        return client.call("POST", url)
+                .json(executeRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "500")
+                .options(requestOptions)
+                .returning(QueryResult.class);
+    }
+
+    /**
+     * A single run's full detail, including its (possibly truncated) output — unlike the list
+     * endpoint, which never selects <code>result_data</code> to stay light for the interactive
+     * History tab. Org-scoped, not restricted to the entry's own <code>user_id</code>: a scheduled
+     * run executes under the schedule's owner, not necessarily the viewer, and anyone who can see
+     * the scheduled query on the Data Engineering list can already see that it ran.
+     *
+     * @param historyId the {@code history_id} path parameter
+     * @return the response body
+     */
+    public QueryHistoryEntry retrieveTinyQueryHistory(final UUID historyId) {
+        return retrieveTinyQueryHistory(historyId, RequestOptions.none());
+    }
+
+    /**
+     * A single run's full detail, including its (possibly truncated) output — unlike the list
+     * endpoint, which never selects <code>result_data</code> to stay light for the interactive
+     * History tab. Org-scoped, not restricted to the entry's own <code>user_id</code>: a scheduled
+     * run executes under the schedule's owner, not necessarily the viewer, and anyone who can see
+     * the scheduled query on the Data Engineering list can already see that it ran.
+     *
+     * @param historyId the {@code history_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public QueryHistoryEntry retrieveTinyQueryHistory(
+            final UUID historyId, final RequestOptions requestOptions) {
+        return exchangeRetrieveTinyQueryHistory(historyId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<QueryHistoryEntry> exchangeRetrieveTinyQueryHistory(
+            final UUID historyId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(historyId, "history_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/tiny-query/history")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "history_id",
+                                        Utils.encodePathParam(
+                                                "history_id", historyId, "simple", false)))
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(QueryHistoryEntry.class);
+    }
+
+    /**
+     * {@code POST /api/v1/tiny-query/queries}.
+     *
+     * @param createSavedQueryRequest the request body
+     * @return the response body
+     */
+    public SavedQuery createTinyQueryQuery(final CreateSavedQueryRequest createSavedQueryRequest) {
+        return createTinyQueryQuery(createSavedQueryRequest, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/tiny-query/queries}.
+     *
+     * @param createSavedQueryRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public SavedQuery createTinyQueryQuery(
+            final CreateSavedQueryRequest createSavedQueryRequest,
+            final RequestOptions requestOptions) {
+        return exchangeCreateTinyQueryQuery(createSavedQueryRequest, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<SavedQuery> exchangeCreateTinyQueryQuery(
+            final CreateSavedQueryRequest createSavedQueryRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(createSavedQueryRequest, "body");
+        HttpUrl url = client.newUrlBuilder().addPathSegments("api/v1/tiny-query/queries").build();
+        return client.call("POST", url)
+                .json(createSavedQueryRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403")
+                .options(requestOptions)
+                .returning(SavedQuery.class);
+    }
+
+    /**
+     * {@code GET /api/v1/tiny-query/queries/{query_id}}.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @return the response body
+     */
+    public SavedQuery retrieveTinyQueryQuery(final UUID queryId) {
+        return retrieveTinyQueryQuery(queryId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/tiny-query/queries/{query_id}}.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public SavedQuery retrieveTinyQueryQuery(
+            final UUID queryId, final RequestOptions requestOptions) {
+        return exchangeRetrieveTinyQueryQuery(queryId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<SavedQuery> exchangeRetrieveTinyQueryQuery(
+            final UUID queryId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(queryId, "query_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/tiny-query/queries")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "query_id",
+                                        Utils.encodePathParam(
+                                                "query_id", queryId, "simple", false)))
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(SavedQuery.class);
+    }
+
+    /**
+     * {@code PUT /api/v1/tiny-query/queries/{query_id}}.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @param updateSavedQueryRequest the request body
+     * @return the response body
+     */
+    public SavedQuery updateTinyQueryQuery(
+            final UUID queryId, final UpdateSavedQueryRequest updateSavedQueryRequest) {
+        return updateTinyQueryQuery(queryId, updateSavedQueryRequest, RequestOptions.none());
+    }
+
+    /**
+     * {@code PUT /api/v1/tiny-query/queries/{query_id}}.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @param updateSavedQueryRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public SavedQuery updateTinyQueryQuery(
+            final UUID queryId,
+            final UpdateSavedQueryRequest updateSavedQueryRequest,
+            final RequestOptions requestOptions) {
+        return exchangeUpdateTinyQueryQuery(queryId, updateSavedQueryRequest, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<SavedQuery> exchangeUpdateTinyQueryQuery(
+            final UUID queryId,
+            final UpdateSavedQueryRequest updateSavedQueryRequest,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(queryId, "query_id");
+        Objects.requireNonNull(updateSavedQueryRequest, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/tiny-query/queries")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "query_id",
+                                        Utils.encodePathParam(
+                                                "query_id", queryId, "simple", false)))
+                        .build();
+        return client.call("PUT", url)
+                .json(updateSavedQueryRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
+                .options(requestOptions)
+                .returning(SavedQuery.class);
+    }
+
+    /**
+     * {@code DELETE /api/v1/tiny-query/queries/{query_id}}.
+     *
+     * @param queryId the {@code query_id} path parameter
+     */
+    public void deleteTinyQueryQuery(final UUID queryId) {
+        deleteTinyQueryQuery(queryId, RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/v1/tiny-query/queries/{query_id}}.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void deleteTinyQueryQuery(final UUID queryId, final RequestOptions requestOptions) {
+        exchangeDeleteTinyQueryQuery(queryId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<Void> exchangeDeleteTinyQueryQuery(
+            final UUID queryId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(queryId, "query_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/tiny-query/queries")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "query_id",
+                                        Utils.encodePathParam(
+                                                "query_id", queryId, "simple", false)))
+                        .build();
+        return client.call("DELETE", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returningNothing();
+    }
+
+    /**
+     * Executes a scheduled query's SQL on demand, under the *caller's* own session (same trust
+     * boundary as <code>execute_query_handler</code>) — not the schedule owner's identity, so this
+     * never depends on the owner having granted background execution. Writes to <code>query_history
+     * </code> like any run (visible in the run-history detail view, output included) but never
+     * updates the schedule's own tracked health.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @return the response body
+     */
+    public QueryResult runTinyQueryQuery(final UUID queryId) {
+        return runTinyQueryQuery(queryId, RequestOptions.none());
+    }
+
+    /**
+     * Executes a scheduled query's SQL on demand, under the *caller's* own session (same trust
+     * boundary as <code>execute_query_handler</code>) — not the schedule owner's identity, so this
+     * never depends on the owner having granted background execution. Writes to <code>query_history
+     * </code> like any run (visible in the run-history detail view, output included) but never
+     * updates the schedule's own tracked health.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public QueryResult runTinyQueryQuery(final UUID queryId, final RequestOptions requestOptions) {
+        return exchangeRunTinyQueryQuery(queryId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<QueryResult> exchangeRunTinyQueryQuery(
+            final UUID queryId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(queryId, "query_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/tiny-query/queries")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "query_id",
+                                        Utils.encodePathParam(
+                                                "query_id", queryId, "simple", false)))
+                        .addPathSegments("run")
+                        .build();
+        return client.call("POST", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
+                .options(requestOptions)
+                .returning(QueryResult.class);
+    }
+
+    /**
+     * {@code GET /api/v1/tiny-query/results/{query_id}}.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @return the response body
+     */
+    public ResultsPage retrieveTinyQueryResult(final UUID queryId) {
+        return retrieveTinyQueryResult(
+                queryId, PetiteRequeteRetrieveTinyQueryResultOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/tiny-query/results/{query_id}}.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public ResultsPage retrieveTinyQueryResult(
+            final UUID queryId, final PetiteRequeteRetrieveTinyQueryResultOptions options) {
+        return retrieveTinyQueryResult(queryId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/tiny-query/results/{query_id}}.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ResultsPage retrieveTinyQueryResult(
+            final UUID queryId, final RequestOptions requestOptions) {
+        return retrieveTinyQueryResult(
+                queryId, PetiteRequeteRetrieveTinyQueryResultOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/tiny-query/results/{query_id}}.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ResultsPage retrieveTinyQueryResult(
+            final UUID queryId,
+            final PetiteRequeteRetrieveTinyQueryResultOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeRetrieveTinyQueryResult(queryId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<ResultsPage> exchangeRetrieveTinyQueryResult(
+            final UUID queryId,
+            final PetiteRequeteRetrieveTinyQueryResultOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(queryId, "query_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/tiny-query/results")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "query_id",
+                                        Utils.encodePathParam(
+                                                "query_id", queryId, "simple", false)));
+        Long value1 = options.offset().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("offset", Utils.serializeQueryParam(value1));
+        }
+        Long value2 = options.limit().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("limit", Utils.serializeQueryParam(value2));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(ResultsPage.class);
+    }
+
+    /**
+     * {@code GET /api/v1/tiny-query/schema/{data_dock_id}}.
+     *
+     * @param dataDockId the {@code data_dock_id} path parameter
+     * @return the response body
+     */
+    public TrinoMetadata retrieveTinyQuerySchema(final UUID dataDockId) {
+        return retrieveTinyQuerySchema(
+                dataDockId,
+                PetiteRequeteRetrieveTinyQuerySchemaOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/tiny-query/schema/{data_dock_id}}.
+     *
+     * @param dataDockId the {@code data_dock_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public TrinoMetadata retrieveTinyQuerySchema(
+            final UUID dataDockId, final PetiteRequeteRetrieveTinyQuerySchemaOptions options) {
+        return retrieveTinyQuerySchema(dataDockId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/tiny-query/schema/{data_dock_id}}.
+     *
+     * @param dataDockId the {@code data_dock_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public TrinoMetadata retrieveTinyQuerySchema(
+            final UUID dataDockId, final RequestOptions requestOptions) {
+        return retrieveTinyQuerySchema(
+                dataDockId, PetiteRequeteRetrieveTinyQuerySchemaOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/tiny-query/schema/{data_dock_id}}.
+     *
+     * @param dataDockId the {@code data_dock_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public TrinoMetadata retrieveTinyQuerySchema(
+            final UUID dataDockId,
+            final PetiteRequeteRetrieveTinyQuerySchemaOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeRetrieveTinyQuerySchema(dataDockId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<TrinoMetadata> exchangeRetrieveTinyQuerySchema(
+            final UUID dataDockId,
+            final PetiteRequeteRetrieveTinyQuerySchemaOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(dataDockId, "data_dock_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/tiny-query/schema")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "data_dock_id",
+                                        Utils.encodePathParam(
+                                                "data_dock_id", dataDockId, "simple", false)));
+        Boolean value1 = options.refresh().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("refresh", Utils.serializeQueryParam(value1));
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(TrinoMetadata.class);
+    }
+
+    /** The operations, returning the status and headers along with the body. */
+    public final class WithRawResponse {
+        private WithRawResponse() {}
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<QueryHistoryEntry>> listHarborTinyQueryAnalyticsSlowQueries(
+                final UUID harborId) {
+            return listHarborTinyQueryAnalyticsSlowQueries(
+                    harborId,
+                    PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<QueryHistoryEntry>> listHarborTinyQueryAnalyticsSlowQueries(
+                final UUID harborId,
+                final PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions options) {
+            return listHarborTinyQueryAnalyticsSlowQueries(
+                    harborId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<QueryHistoryEntry>> listHarborTinyQueryAnalyticsSlowQueries(
+                final UUID harborId, final RequestOptions requestOptions) {
+            return listHarborTinyQueryAnalyticsSlowQueries(
+                    harborId,
+                    PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<QueryHistoryEntry>> listHarborTinyQueryAnalyticsSlowQueries(
+                final UUID harborId,
+                final PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions options,
+                final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeListHarborTinyQueryAnalyticsSlowQueries(
+                            harborId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<AnalyticsSummary> retrieveHarborTinyQueryAnalyticsSummary(
+                final UUID harborId) {
+            return retrieveHarborTinyQueryAnalyticsSummary(
+                    harborId,
+                    PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<AnalyticsSummary> retrieveHarborTinyQueryAnalyticsSummary(
+                final UUID harborId,
+                final PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions options) {
+            return retrieveHarborTinyQueryAnalyticsSummary(
+                    harborId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<AnalyticsSummary> retrieveHarborTinyQueryAnalyticsSummary(
+                final UUID harborId, final RequestOptions requestOptions) {
+            return retrieveHarborTinyQueryAnalyticsSummary(
+                    harborId,
+                    PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<AnalyticsSummary> retrieveHarborTinyQueryAnalyticsSummary(
+                final UUID harborId,
+                final PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions options,
+                final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeRetrieveHarborTinyQueryAnalyticsSummary(
+                            harborId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<AnalyticsTrends> listHarborTinyQueryAnalyticsTrends(
+                final UUID harborId) {
+            return listHarborTinyQueryAnalyticsTrends(
+                    harborId,
+                    PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<AnalyticsTrends> listHarborTinyQueryAnalyticsTrends(
+                final UUID harborId,
+                final PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions options) {
+            return listHarborTinyQueryAnalyticsTrends(harborId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<AnalyticsTrends> listHarborTinyQueryAnalyticsTrends(
+                final UUID harborId, final RequestOptions requestOptions) {
+            return listHarborTinyQueryAnalyticsTrends(
+                    harborId,
+                    PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<AnalyticsTrends> listHarborTinyQueryAnalyticsTrends(
+                final UUID harborId,
+                final PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions options,
+                final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeListHarborTinyQueryAnalyticsTrends(harborId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/history}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<QueryHistoryPage> listHarborTinyQueryHistory(final UUID harborId) {
+            return listHarborTinyQueryHistory(
+                    harborId,
+                    PetiteRequeteListHarborTinyQueryHistoryOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/history}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<QueryHistoryPage> listHarborTinyQueryHistory(
+                final UUID harborId, final PetiteRequeteListHarborTinyQueryHistoryOptions options) {
+            return listHarborTinyQueryHistory(harborId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/history}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<QueryHistoryPage> listHarborTinyQueryHistory(
+                final UUID harborId, final RequestOptions requestOptions) {
+            return listHarborTinyQueryHistory(
+                    harborId,
+                    PetiteRequeteListHarborTinyQueryHistoryOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/history}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<QueryHistoryPage> listHarborTinyQueryHistory(
+                final UUID harborId,
+                final PetiteRequeteListHarborTinyQueryHistoryOptions options,
+                final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeListHarborTinyQueryHistory(harborId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<SavedQueriesPage> listHarborTinyQueryQueries(final UUID harborId) {
+            return listHarborTinyQueryQueries(
+                    harborId,
+                    PetiteRequeteListHarborTinyQueryQueriesOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<SavedQueriesPage> listHarborTinyQueryQueries(
+                final UUID harborId, final PetiteRequeteListHarborTinyQueryQueriesOptions options) {
+            return listHarborTinyQueryQueries(harborId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<SavedQueriesPage> listHarborTinyQueryQueries(
+                final UUID harborId, final RequestOptions requestOptions) {
+            return listHarborTinyQueryQueries(
+                    harborId,
+                    PetiteRequeteListHarborTinyQueryQueriesOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<SavedQueriesPage> listHarborTinyQueryQueries(
+                final UUID harborId,
+                final PetiteRequeteListHarborTinyQueryQueriesOptions options,
+                final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeListHarborTinyQueryQueries(harborId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code POST /api/v1/tiny-query/cancel/{trino_query_id}}.
+         *
+         * @param trinoQueryId the {@code trino_query_id} path parameter
+         * @param dataDockId the {@code data_dock_id} required parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> cancelQueryHandler(
+                final String trinoQueryId, final UUID dataDockId) {
+            return cancelQueryHandler(trinoQueryId, dataDockId, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/tiny-query/cancel/{trino_query_id}}.
+         *
+         * @param trinoQueryId the {@code trino_query_id} path parameter
+         * @param dataDockId the {@code data_dock_id} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> cancelQueryHandler(
+                final String trinoQueryId,
+                final UUID dataDockId,
+                final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeCancelQueryHandler(trinoQueryId, dataDockId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * NL → SQL. The schema grounding is fetched with the *caller's* JWT (same trust boundary as
+         * the SQL editor and <code>execute_query_handler</code>). Unlike the dashboards copilot,
+         * the result is not restricted to SELECT — Tiny Query is a general SQL IDE — and it lands
+         * in the editor as a draft; running it is still a separate, explicit action. One repair
+         * round if the generated SQL fails schema validation (<code>TinyQueryService::validate_sql
+         * </code>, a non-executing <code>EXPLAIN (TYPE VALIDATE)</code>), so a hallucinated
+         * table/column name is corrected — or clearly still wrong — before the caller sees it,
+         * rather than silently returned.
+         *
+         * @param sqlCopilotRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<SqlCopilotResponse> tinyQueryCopilotGenerate(
+                final SqlCopilotRequest sqlCopilotRequest) {
+            return tinyQueryCopilotGenerate(sqlCopilotRequest, RequestOptions.none());
+        }
+
+        /**
+         * NL → SQL. The schema grounding is fetched with the *caller's* JWT (same trust boundary as
+         * the SQL editor and <code>execute_query_handler</code>). Unlike the dashboards copilot,
+         * the result is not restricted to SELECT — Tiny Query is a general SQL IDE — and it lands
+         * in the editor as a draft; running it is still a separate, explicit action. One repair
+         * round if the generated SQL fails schema validation (<code>TinyQueryService::validate_sql
+         * </code>, a non-executing <code>EXPLAIN (TYPE VALIDATE)</code>), so a hallucinated
+         * table/column name is corrected — or clearly still wrong — before the caller sees it,
+         * rather than silently returned.
+         *
+         * @param sqlCopilotRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<SqlCopilotResponse> tinyQueryCopilotGenerate(
+                final SqlCopilotRequest sqlCopilotRequest, final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeTinyQueryCopilotGenerate(sqlCopilotRequest, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code POST /api/v1/tiny-query/execute}.
+         *
+         * @param executeRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<QueryResult> tinyQueryExecute(final ExecuteRequest executeRequest) {
+            return tinyQueryExecute(executeRequest, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/tiny-query/execute}.
+         *
+         * @param executeRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<QueryResult> tinyQueryExecute(
+                final ExecuteRequest executeRequest, final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeTinyQueryExecute(executeRequest, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * A single run's full detail, including its (possibly truncated) output — unlike the list
+         * endpoint, which never selects <code>result_data</code> to stay light for the interactive
+         * History tab. Org-scoped, not restricted to the entry's own <code>user_id</code>: a
+         * scheduled run executes under the schedule's owner, not necessarily the viewer, and anyone
+         * who can see the scheduled query on the Data Engineering list can already see that it ran.
+         *
+         * @param historyId the {@code history_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<QueryHistoryEntry> retrieveTinyQueryHistory(final UUID historyId) {
+            return retrieveTinyQueryHistory(historyId, RequestOptions.none());
+        }
+
+        /**
+         * A single run's full detail, including its (possibly truncated) output — unlike the list
+         * endpoint, which never selects <code>result_data</code> to stay light for the interactive
+         * History tab. Org-scoped, not restricted to the entry's own <code>user_id</code>: a
+         * scheduled run executes under the schedule's owner, not necessarily the viewer, and anyone
+         * who can see the scheduled query on the Data Engineering list can already see that it ran.
+         *
+         * @param historyId the {@code history_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<QueryHistoryEntry> retrieveTinyQueryHistory(
+                final UUID historyId, final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeRetrieveTinyQueryHistory(historyId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code POST /api/v1/tiny-query/queries}.
+         *
+         * @param createSavedQueryRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<SavedQuery> createTinyQueryQuery(
+                final CreateSavedQueryRequest createSavedQueryRequest) {
+            return createTinyQueryQuery(createSavedQueryRequest, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/tiny-query/queries}.
+         *
+         * @param createSavedQueryRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<SavedQuery> createTinyQueryQuery(
+                final CreateSavedQueryRequest createSavedQueryRequest,
+                final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeCreateTinyQueryQuery(createSavedQueryRequest, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/tiny-query/queries/{query_id}}.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<SavedQuery> retrieveTinyQueryQuery(final UUID queryId) {
+            return retrieveTinyQueryQuery(queryId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/tiny-query/queries/{query_id}}.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<SavedQuery> retrieveTinyQueryQuery(
+                final UUID queryId, final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeRetrieveTinyQueryQuery(queryId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code PUT /api/v1/tiny-query/queries/{query_id}}.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @param updateSavedQueryRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<SavedQuery> updateTinyQueryQuery(
+                final UUID queryId, final UpdateSavedQueryRequest updateSavedQueryRequest) {
+            return updateTinyQueryQuery(queryId, updateSavedQueryRequest, RequestOptions.none());
+        }
+
+        /**
+         * {@code PUT /api/v1/tiny-query/queries/{query_id}}.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @param updateSavedQueryRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<SavedQuery> updateTinyQueryQuery(
+                final UUID queryId,
+                final UpdateSavedQueryRequest updateSavedQueryRequest,
+                final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeUpdateTinyQueryQuery(queryId, updateSavedQueryRequest, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code DELETE /api/v1/tiny-query/queries/{query_id}}.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteTinyQueryQuery(final UUID queryId) {
+            return deleteTinyQueryQuery(queryId, RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/v1/tiny-query/queries/{query_id}}.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteTinyQueryQuery(
+                final UUID queryId, final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeDeleteTinyQueryQuery(queryId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * Executes a scheduled query's SQL on demand, under the *caller's* own session (same trust
+         * boundary as <code>execute_query_handler</code>) — not the schedule owner's identity, so
+         * this never depends on the owner having granted background execution. Writes to <code>
+         * query_history</code> like any run (visible in the run-history detail view, output
+         * included) but never updates the schedule's own tracked health.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<QueryResult> runTinyQueryQuery(final UUID queryId) {
+            return runTinyQueryQuery(queryId, RequestOptions.none());
+        }
+
+        /**
+         * Executes a scheduled query's SQL on demand, under the *caller's* own session (same trust
+         * boundary as <code>execute_query_handler</code>) — not the schedule owner's identity, so
+         * this never depends on the owner having granted background execution. Writes to <code>
+         * query_history</code> like any run (visible in the run-history detail view, output
+         * included) but never updates the schedule's own tracked health.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<QueryResult> runTinyQueryQuery(
+                final UUID queryId, final RequestOptions requestOptions) {
+            return PetiteRequete.this.exchangeRunTinyQueryQuery(queryId, requestOptions).sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/tiny-query/results/{query_id}}.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResultsPage> retrieveTinyQueryResult(final UUID queryId) {
+            return retrieveTinyQueryResult(
+                    queryId,
+                    PetiteRequeteRetrieveTinyQueryResultOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/tiny-query/results/{query_id}}.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResultsPage> retrieveTinyQueryResult(
+                final UUID queryId, final PetiteRequeteRetrieveTinyQueryResultOptions options) {
+            return retrieveTinyQueryResult(queryId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/tiny-query/results/{query_id}}.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResultsPage> retrieveTinyQueryResult(
+                final UUID queryId, final RequestOptions requestOptions) {
+            return retrieveTinyQueryResult(
+                    queryId, PetiteRequeteRetrieveTinyQueryResultOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/tiny-query/results/{query_id}}.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ResultsPage> retrieveTinyQueryResult(
+                final UUID queryId,
+                final PetiteRequeteRetrieveTinyQueryResultOptions options,
+                final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeRetrieveTinyQueryResult(queryId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/tiny-query/schema/{data_dock_id}}.
+         *
+         * @param dataDockId the {@code data_dock_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<TrinoMetadata> retrieveTinyQuerySchema(final UUID dataDockId) {
+            return retrieveTinyQuerySchema(
+                    dataDockId,
+                    PetiteRequeteRetrieveTinyQuerySchemaOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/tiny-query/schema/{data_dock_id}}.
+         *
+         * @param dataDockId the {@code data_dock_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<TrinoMetadata> retrieveTinyQuerySchema(
+                final UUID dataDockId, final PetiteRequeteRetrieveTinyQuerySchemaOptions options) {
+            return retrieveTinyQuerySchema(dataDockId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/tiny-query/schema/{data_dock_id}}.
+         *
+         * @param dataDockId the {@code data_dock_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<TrinoMetadata> retrieveTinyQuerySchema(
+                final UUID dataDockId, final RequestOptions requestOptions) {
+            return retrieveTinyQuerySchema(
+                    dataDockId, PetiteRequeteRetrieveTinyQuerySchemaOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/tiny-query/schema/{data_dock_id}}.
+         *
+         * @param dataDockId the {@code data_dock_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<TrinoMetadata> retrieveTinyQuerySchema(
+                final UUID dataDockId,
+                final PetiteRequeteRetrieveTinyQuerySchemaOptions options,
+                final RequestOptions requestOptions) {
+            return PetiteRequete.this
+                    .exchangeRetrieveTinyQuerySchema(dataDockId, options, requestOptions)
+                    .sendRaw();
+        }
+    }
+}

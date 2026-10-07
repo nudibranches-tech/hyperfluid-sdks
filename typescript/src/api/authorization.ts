@@ -1,0 +1,717 @@
+// this file is @generated
+
+import { type AccessBinding, AccessBindingSerializer } from "../models/accessBinding.js";
+import {
+  type AccessCheckRequestBody,
+  AccessCheckRequestBodySerializer,
+} from "../models/accessCheckRequestBody.js";
+import {
+  type AccessCheckResult,
+  AccessCheckResultSerializer,
+} from "../models/accessCheckResult.js";
+import {
+  type AddGroupMemberRequestBody,
+  AddGroupMemberRequestBodySerializer,
+} from "../models/addGroupMemberRequestBody.js";
+import {
+  type CreateGrantRequestBody,
+  CreateGrantRequestBodySerializer,
+} from "../models/createGrantRequestBody.js";
+import {
+  type CreateGroupRequestBody,
+  CreateGroupRequestBodySerializer,
+} from "../models/createGroupRequestBody.js";
+import {
+  type CreateOrganizationPolicyRequestBody,
+  CreateOrganizationPolicyRequestBodySerializer,
+} from "../models/createOrganizationPolicyRequestBody.js";
+import { type Grant, GrantSerializer } from "../models/grant.js";
+import { type Group, GroupSerializer } from "../models/group.js";
+import { type GroupMember, GroupMemberSerializer } from "../models/groupMember.js";
+import {
+  type OrganizationPolicy,
+  OrganizationPolicySerializer,
+} from "../models/organizationPolicy.js";
+import {
+  type PermissionCatalogEntry,
+  PermissionCatalogEntrySerializer,
+} from "../models/permissionCatalogEntry.js";
+import { type ResolvedGrant, ResolvedGrantSerializer } from "../models/resolvedGrant.js";
+import {
+  type ResourceFamily,
+  ResourceFamilySerializer,
+} from "../models/resourceFamily.js";
+import {
+  type SetRolePermissionsRequestBody,
+  SetRolePermissionsRequestBodySerializer,
+} from "../models/setRolePermissionsRequestBody.js";
+import {
+  type UpdateGroupRequestBody,
+  UpdateGroupRequestBodySerializer,
+} from "../models/updateGroupRequestBody.js";
+import type { APIPromise } from "../apiPromise.js";
+import {
+  HyperfluidRequest,
+  type HyperfluidRequestContext,
+  type RequestOptions,
+} from "../request.js";
+
+/** The query and header parameters of `listOrganizationAccess`. */
+export interface AuthorizationListOrganizationAccessOptions {
+  /** The resource's path in the org tree (e.g. a harbor slug `team-a`). */
+  scopePath: string;
+  /**
+   * When `true`, also return the bindings that reach this resource through
+   * inheritance (org-wide, ancestor folders, covering wildcards), each flagged
+   * `inherited` — the GCP/Azure "inherited from a parent" rows. Defaults to
+   * `false`, returning only the bindings attached to exactly this path.
+   */
+  includeInherited?: boolean | undefined;
+}
+
+/** The query and header parameters of `updateOrganizationGroupRole`. */
+export interface AuthorizationUpdateOrganizationGroupRoleOptions {
+  scopePath?: string | undefined;
+  resourceUuid?: string | undefined;
+  /**
+   * Resource family of the bound resource (e.g. `secret`). Filters the role
+   * bundle to that family so a scoped role grant applies only its same-family
+   * permissions. Only valid with an exact `scope_path`.
+   */
+  resourceType?: string | undefined;
+}
+
+/** The query and header parameters of `deleteOrganizationGroupRole`. */
+export interface AuthorizationDeleteOrganizationGroupRoleOptions {
+  scopePath?: string | undefined;
+  resourceUuid?: string | undefined;
+  /**
+   * Resource family of the bound resource (e.g. `secret`). Filters the role
+   * bundle to that family so a scoped role grant applies only its same-family
+   * permissions. Only valid with an exact `scope_path`.
+   */
+  resourceType?: string | undefined;
+}
+
+/** The query and header parameters of `updateOrganizationServiceAccountRole`. */
+export interface AuthorizationUpdateOrganizationServiceAccountRoleOptions {
+  scopePath?: string | undefined;
+  resourceUuid?: string | undefined;
+  /**
+   * Resource family of the bound resource (e.g. `secret`). Filters the role
+   * bundle to that family so a scoped role grant applies only its same-family
+   * permissions. Only valid with an exact `scope_path`.
+   */
+  resourceType?: string | undefined;
+}
+
+/** The query and header parameters of `deleteOrganizationServiceAccountRole`. */
+export interface AuthorizationDeleteOrganizationServiceAccountRoleOptions {
+  scopePath?: string | undefined;
+  resourceUuid?: string | undefined;
+  /**
+   * Resource family of the bound resource (e.g. `secret`). Filters the role
+   * bundle to that family so a scoped role grant applies only its same-family
+   * permissions. Only valid with an exact `scope_path`.
+   */
+  resourceType?: string | undefined;
+}
+
+/** The authorization operations, reached through the client's `authorization`. */
+export class Authorization {
+  /** @internal */
+  public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** `GET /api/v1/organizations/{organization_id}/access`. */
+  public listOrganizationAccess(
+    organizationId: string,
+    options: AuthorizationListOrganizationAccessOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<AccessBinding[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/access"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("scope_path", options.scopePath);
+    request.setQueryParam("include_inherited", options?.includeInherited);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => AccessBindingSerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/access/check`. */
+  public checkAccess(
+    organizationId: string,
+    accessCheckRequestBody: AccessCheckRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<AccessCheckResult[]> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/access/check"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setBody(AccessCheckRequestBodySerializer.serialize(accessCheckRequestBody));
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => AccessCheckResultSerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `DELETE /api/v1/organizations/{organization_id}/grants/{grant_id}`. */
+  public deleteOrganizationGrant(
+    organizationId: string,
+    grantId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/organizations/{organization_id}/grants/{grant_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("grant_id", grantId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/groups`. */
+  public listOrganizationGroups(
+    organizationId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<Group[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/groups"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => GroupSerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/groups`. */
+  public createOrganizationGroup(
+    organizationId: string,
+    createGroupRequestBody: CreateGroupRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<Group> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/groups"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setBody(CreateGroupRequestBodySerializer.serialize(createGroupRequestBody));
+    return request.send(this.requestCtx, GroupSerializer.parse, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/groups/{group_id}`. */
+  public retrieveOrganizationGroup(
+    organizationId: string,
+    groupId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<Group> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/groups/{group_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("group_id", groupId, "simple", false);
+    return request.send(this.requestCtx, GroupSerializer.parse, requestOptions);
+  }
+
+  /** `PUT /api/v1/organizations/{organization_id}/groups/{group_id}`. */
+  public updateOrganizationGroup(
+    organizationId: string,
+    groupId: string,
+    updateGroupRequestBody: UpdateGroupRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<Group> {
+    const request = new HyperfluidRequest(
+      "PUT",
+      "/api/v1/organizations/{organization_id}/groups/{group_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("group_id", groupId, "simple", false);
+    request.setBody(UpdateGroupRequestBodySerializer.serialize(updateGroupRequestBody));
+    return request.send(this.requestCtx, GroupSerializer.parse, requestOptions);
+  }
+
+  /** `DELETE /api/v1/organizations/{organization_id}/groups/{group_id}`. */
+  public deleteOrganizationGroup(
+    organizationId: string,
+    groupId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/organizations/{organization_id}/groups/{group_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("group_id", groupId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/groups/{group_id}/grants`. */
+  public listOrganizationGroupGrants(
+    organizationId: string,
+    groupId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<Grant[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/groups/{group_id}/grants"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("group_id", groupId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => GrantSerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/groups/{group_id}/grants`. */
+  public createOrganizationGroupGrant(
+    organizationId: string,
+    groupId: string,
+    createGrantRequestBody: CreateGrantRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<Grant> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/groups/{group_id}/grants"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("group_id", groupId, "simple", false);
+    request.setBody(CreateGrantRequestBodySerializer.serialize(createGrantRequestBody));
+    return request.send(this.requestCtx, GrantSerializer.parse, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/groups/{group_id}/members`. */
+  public listOrganizationGroupMembers(
+    organizationId: string,
+    groupId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<GroupMember[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/groups/{group_id}/members"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("group_id", groupId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => GroupMemberSerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/groups/{group_id}/members`. */
+  public createOrganizationGroupMember(
+    organizationId: string,
+    groupId: string,
+    addGroupMemberRequestBody: AddGroupMemberRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/groups/{group_id}/members"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("group_id", groupId, "simple", false);
+    request.setBody(
+      AddGroupMemberRequestBodySerializer.serialize(addGroupMemberRequestBody)
+    );
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `DELETE /api/v1/organizations/{organization_id}/groups/{group_id}/members/{principal_type}/{principal_id}`. */
+  public deleteOrganizationGroupMember(
+    organizationId: string,
+    groupId: string,
+    principalType: string,
+    principalId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/organizations/{organization_id}/groups/{group_id}/members/{principal_type}/{principal_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("group_id", groupId, "simple", false);
+    request.setPathParam("principal_type", principalType);
+    request.setStyledPathParam("principal_id", principalId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/groups/{group_id}/roles/{role_id}`. */
+  public updateOrganizationGroupRole(
+    organizationId: string,
+    groupId: string,
+    roleId: string,
+    options?: AuthorizationUpdateOrganizationGroupRoleOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/groups/{group_id}/roles/{role_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("group_id", groupId, "simple", false);
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    request.setQueryParam("scope_path", options?.scopePath);
+    request.setQueryParam("resource_uuid", options?.resourceUuid);
+    request.setQueryParam("resource_type", options?.resourceType);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `DELETE /api/v1/organizations/{organization_id}/groups/{group_id}/roles/{role_id}`. */
+  public deleteOrganizationGroupRole(
+    organizationId: string,
+    groupId: string,
+    roleId: string,
+    options?: AuthorizationDeleteOrganizationGroupRoleOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/organizations/{organization_id}/groups/{group_id}/roles/{role_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("group_id", groupId, "simple", false);
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    request.setQueryParam("scope_path", options?.scopePath);
+    request.setQueryParam("resource_uuid", options?.resourceUuid);
+    request.setQueryParam("resource_type", options?.resourceType);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/organization-policies`. */
+  public listOrganizationOrganizationPolicies(
+    organizationId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<OrganizationPolicy[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/organization-policies"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => OrganizationPolicySerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/organization-policies`. */
+  public createOrganizationOrganizationPolicy(
+    organizationId: string,
+    createOrganizationPolicyRequestBody: CreateOrganizationPolicyRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<OrganizationPolicy> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/organization-policies"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setBody(
+      CreateOrganizationPolicyRequestBodySerializer.serialize(
+        createOrganizationPolicyRequestBody
+      )
+    );
+    return request.send(
+      this.requestCtx,
+      OrganizationPolicySerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `DELETE /api/v1/organizations/{organization_id}/organization-policies/{policy_id}`. */
+  public deleteOrganizationOrganizationPolicy(
+    organizationId: string,
+    policyId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/organizations/{organization_id}/organization-policies/{policy_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("policy_id", policyId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/principals/{principal_type}/{principal_id}/groups`. */
+  public listOrganizationPrincipalGroups(
+    organizationId: string,
+    principalType: string,
+    principalId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<Group[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/principals/{principal_type}/{principal_id}/groups"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setPathParam("principal_type", principalType);
+    request.setStyledPathParam("principal_id", principalId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => GroupSerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/principals/{principal_type}/{principal_id}/resolved-access`. */
+  public listOrganizationPrincipalResolvedAccess(
+    organizationId: string,
+    principalType: string,
+    principalId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<ResolvedGrant[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/principals/{principal_type}/{principal_id}/resolved-access"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setPathParam("principal_type", principalType);
+    request.setStyledPathParam("principal_id", principalId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => ResolvedGrantSerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants`. */
+  public listOrganizationServiceAccountGrants(
+    organizationId: string,
+    serviceAccountId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<Grant[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("service_account_id", serviceAccountId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => GrantSerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants`. */
+  public createOrganizationServiceAccountGrant(
+    organizationId: string,
+    serviceAccountId: string,
+    createGrantRequestBody: CreateGrantRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<Grant> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("service_account_id", serviceAccountId, "simple", false);
+    request.setBody(CreateGrantRequestBodySerializer.serialize(createGrantRequestBody));
+    return request.send(this.requestCtx, GrantSerializer.parse, requestOptions);
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/roles/{role_id}`. */
+  public updateOrganizationServiceAccountRole(
+    organizationId: string,
+    serviceAccountId: string,
+    roleId: string,
+    options?: AuthorizationUpdateOrganizationServiceAccountRoleOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/roles/{role_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("service_account_id", serviceAccountId, "simple", false);
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    request.setQueryParam("scope_path", options?.scopePath);
+    request.setQueryParam("resource_uuid", options?.resourceUuid);
+    request.setQueryParam("resource_type", options?.resourceType);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `DELETE /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/roles/{role_id}`. */
+  public deleteOrganizationServiceAccountRole(
+    organizationId: string,
+    serviceAccountId: string,
+    roleId: string,
+    options?: AuthorizationDeleteOrganizationServiceAccountRoleOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/roles/{role_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("service_account_id", serviceAccountId, "simple", false);
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    request.setQueryParam("scope_path", options?.scopePath);
+    request.setQueryParam("resource_uuid", options?.resourceUuid);
+    request.setQueryParam("resource_type", options?.resourceType);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/users/{user_id}/grants`. */
+  public listOrganizationUserGrants(
+    organizationId: string,
+    userId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<Grant[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/users/{user_id}/grants"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("user_id", userId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => GrantSerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/users/{user_id}/grants`. */
+  public createOrganizationUserGrant(
+    organizationId: string,
+    userId: string,
+    createGrantRequestBody: CreateGrantRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<Grant> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/users/{user_id}/grants"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("user_id", userId, "simple", false);
+    request.setBody(CreateGrantRequestBodySerializer.serialize(createGrantRequestBody));
+    return request.send(this.requestCtx, GrantSerializer.parse, requestOptions);
+  }
+
+  /** `GET /api/v1/permissions`. */
+  public listPermissions(
+    requestOptions?: RequestOptions
+  ): APIPromise<PermissionCatalogEntry[]> {
+    const request = new HyperfluidRequest("GET", "/api/v1/permissions");
+
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => PermissionCatalogEntrySerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/resource-families`. */
+  public listResourceFamilies(
+    requestOptions?: RequestOptions
+  ): APIPromise<ResourceFamily[]> {
+    const request = new HyperfluidRequest("GET", "/api/v1/resource-families");
+
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => ResourceFamilySerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/roles/{role_id}/permissions`. */
+  public listRolePermissions(
+    roleId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<PermissionCatalogEntry[]> {
+    const request = new HyperfluidRequest("GET", "/api/v1/roles/{role_id}/permissions");
+
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => PermissionCatalogEntrySerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `PUT /api/v1/roles/{role_id}/permissions`. */
+  public updateRolePermissions(
+    roleId: string,
+    setRolePermissionsRequestBody: SetRolePermissionsRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest("PUT", "/api/v1/roles/{role_id}/permissions");
+
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    request.setBody(
+      SetRolePermissionsRequestBodySerializer.serialize(setRolePermissionsRequestBody)
+    );
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `POST /api/v1/roles/{role_id}/permissions/{permission_id}`. */
+  public updateRolePermission(
+    roleId: string,
+    permissionId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/roles/{role_id}/permissions/{permission_id}"
+    );
+
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    request.setStyledPathParam("permission_id", permissionId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `DELETE /api/v1/roles/{role_id}/permissions/{permission_id}`. */
+  public deleteRolePermission(
+    roleId: string,
+    permissionId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/roles/{role_id}/permissions/{permission_id}"
+    );
+
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    request.setStyledPathParam("permission_id", permissionId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+}

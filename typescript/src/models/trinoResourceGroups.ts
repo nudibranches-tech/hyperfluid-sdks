@@ -1,0 +1,58 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+import {
+  type TrinoResourceGroup,
+  TrinoResourceGroupSerializer,
+} from "./trinoResourceGroup.js";
+import {
+  type TrinoResourceGroupSelector,
+  TrinoResourceGroupSelectorSerializer,
+} from "./trinoResourceGroupSelector.js";
+/** Resource groups and the ordered selectors that assign queries to them. */
+export interface TrinoResourceGroups {
+  /**
+   * Groups, addressed by dotted path. A group whose name contains a dot
+   * declares its parent: `global.batch` is a sub-group of `global`.
+   */
+  groups?: TrinoResourceGroup[] | undefined;
+  /**
+   * Selectors, in evaluation order. Trino takes the first that matches, so
+   * this order is the configuration and must be preserved verbatim.
+   */
+  selectors?: TrinoResourceGroupSelector[] | undefined;
+}
+
+/** Converts `TrinoResourceGroups` values from (`parse`) and to (`serialize`) their JSON form. */
+export const TrinoResourceGroupsSerializer = {
+  parse(json: any): TrinoResourceGroups {
+    return {
+      ...extraProperties(json, ["groups", "selectors"]),
+      groups:
+        json["groups"] != null
+          ? json["groups"].map((item: any) => TrinoResourceGroupSerializer.parse(item))
+          : undefined,
+      selectors:
+        json["selectors"] != null
+          ? json["selectors"].map((item: any) =>
+              TrinoResourceGroupSelectorSerializer.parse(item)
+            )
+          : undefined,
+    };
+  },
+
+  serialize(value: TrinoResourceGroups): any {
+    return {
+      ...extraProperties(value, ["groups", "selectors"]),
+      groups:
+        value.groups != null
+          ? value.groups.map((item: any) => TrinoResourceGroupSerializer.serialize(item))
+          : undefined,
+      selectors:
+        value.selectors != null
+          ? value.selectors.map((item: any) =>
+              TrinoResourceGroupSelectorSerializer.serialize(item)
+            )
+          : undefined,
+    };
+  },
+};

@@ -1,0 +1,18 @@
+# this file is @generated
+import typing as t
+
+from ..serialization import StrEnum
+
+
+class ChannelKind(StrEnum):
+    """Delivery kinds, all three delivered end to end. The two webhook kinds share
+    one transport (an HTTPS POST to a capability URL) and differ only in payload
+    shape, so they differ here only by the host their URL must be on."""
+
+    EMAIL = "email"
+    SLACK_WEBHOOK = "slack_webhook"
+    DISCORD_WEBHOOK = "discord_webhook"
+
+
+ChannelKindLiteral: t.TypeAlias = t.Literal["email", "slack_webhook", "discord_webhook"]
+"""The values of :class:`ChannelKind`, which arguments take as plain strings too."""

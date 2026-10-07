@@ -1,0 +1,41 @@
+# this file is @generated
+from __future__ import annotations
+
+import dataclasses
+import typing as t
+from uuid import UUID
+
+from ..serialization import UNSET, BaseModel, Unset
+
+if t.TYPE_CHECKING:
+    from .g_drive_extraction_config import GDriveExtractionConfig
+    from .pipeline_metadata import PipelineMetadata
+    from .share_point_source_config import SharePointSourceConfig
+
+
+@dataclasses.dataclass(kw_only=True)
+class CreateSharePointPipelineRequest(BaseModel):
+    """Create a SharePoint connector: copy files from a SharePoint document library
+    into an S3 bucket, optionally extracting their text into an Iceberg table.
+
+    The extraction block is [`GDriveExtractionConfig`], reused rather than
+    copied. Nothing in it is specific to Google Drive — it is "the extraction
+    step a file connector appends", with the same two variants and the same OCR
+    configuration — and the name lags for the reason [`api_key::ApiKey`]'s does:
+    renaming it would churn the OpenAPI schema, the generated console client and
+    the CLI's progenitor types for no behavioural gain."""
+
+    bucket_name: str
+    """HFBucket CRD name (must be Ready)"""
+
+    harbor_id: UUID
+    """Harbor UUID that owns the destination bucket"""
+
+    pipeline: PipelineMetadata
+
+    source: SharePointSourceConfig
+
+    destination_prefix: str | None | Unset = UNSET
+    """Optional prefix path within the destination bucket"""
+
+    extraction: GDriveExtractionConfig | None | Unset = UNSET

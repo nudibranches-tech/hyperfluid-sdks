@@ -1,0 +1,26 @@
+// this file is @generated
+/** Time range selector for metrics and logs queries. */
+export const MetricsRange = {
+  Value5m: "5m",
+  Value15m: "15m",
+  Value30m: "30m",
+  Value1h: "1h",
+  Value6h: "6h",
+  Value24h: "24h",
+  Value7d: "7d",
+  Value30d: "30d",
+} as const;
+export type MetricsRange =
+  | (typeof MetricsRange)[keyof typeof MetricsRange]
+  | (string & {});
+
+/** Converts `MetricsRange` values from (`parse`) and to (`serialize`) their JSON form. */
+export const MetricsRangeSerializer = {
+  parse(json: any): MetricsRange {
+    return json;
+  },
+
+  serialize(value: MetricsRange): any {
+    return value;
+  },
+};

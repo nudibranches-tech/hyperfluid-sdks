@@ -1,0 +1,128 @@
+// this file is @generated
+package cloud.hyperfluid.api;
+
+import cloud.hyperfluid.models.MetricsRange;
+import cloud.hyperfluid.models.UsageSource;
+
+import java.util.Objects;
+import java.util.Optional;
+
+/** Optional parameters of {@code listByModel}, immutable: build them with {@link #builder()}. */
+public final class TokenUsageListByModelOptions {
+    private final MetricsRange range;
+    private final UsageSource source;
+
+    private TokenUsageListByModelOptions(Builder builder) {
+        this.range = builder.range;
+        this.source = builder.source;
+    }
+
+    /**
+     * A builder of parameters.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * No parameters.
+     *
+     * @return empty parameters
+     */
+    public static TokenUsageListByModelOptions none() {
+        return builder().build();
+    }
+
+    /**
+     * A builder starting from these parameters.
+     *
+     * @return a new builder
+     */
+    public Builder toBuilder() {
+        Builder builder = new Builder();
+        builder.range = range;
+        builder.source = source;
+        return builder;
+    }
+
+    /**
+     * The {@code range} parameter.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<MetricsRange> range() {
+        return Optional.ofNullable(range);
+    }
+
+    /**
+     * The {@code source} parameter.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<UsageSource> source() {
+        return Optional.ofNullable(source);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        TokenUsageListByModelOptions that = (TokenUsageListByModelOptions) o;
+        return Objects.equals(range, that.range) && Objects.equals(source, that.source);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(range, source);
+    }
+
+    @Override
+    public String toString() {
+        return "TokenUsageListByModelOptions{" + "range=" + range + ", source=" + source + "}";
+    }
+
+    /** Builds {@link TokenUsageListByModelOptions}. */
+    public static final class Builder {
+        private MetricsRange range;
+        private UsageSource source;
+
+        private Builder() {}
+
+        /**
+         * The {@code range} parameter.
+         *
+         * @param range the value, null to leave it out
+         * @return this builder
+         */
+        public Builder range(MetricsRange range) {
+            this.range = range;
+            return this;
+        }
+
+        /**
+         * The {@code source} parameter.
+         *
+         * @param source the value, null to leave it out
+         * @return this builder
+         */
+        public Builder source(UsageSource source) {
+            this.source = source;
+            return this;
+        }
+
+        /**
+         * The parameters.
+         *
+         * @return immutable parameters
+         */
+        public TokenUsageListByModelOptions build() {
+            return new TokenUsageListByModelOptions(this);
+        }
+    }
+}

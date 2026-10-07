@@ -1,0 +1,94 @@
+// this file is @generated
+use serde::{Deserialize, Serialize};
+
+use super::{
+    github_runner_egress_mode_dto::GithubRunnerEgressModeDto,
+    github_runner_scope::GithubRunnerScope, runner_flavor_dto::RunnerFlavorDto,
+};
+
+/// Request body for creating a `GithubRunner` pool CR.
+#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+pub struct CreateGithubRunnerRequest {
+    /// Name of the `GithubConnection` holding the credential (as returned by
+    /// the connections API — the leaf name, not the full secret path).
+    pub connection: String,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub egress_mode: Option<GithubRunnerEgressModeDto>,
+
+    /// Extra destinations the pool's network policy allows egress to, beyond
+    /// the built-in GitHub Actions preset. `host` opens 443/TCP; `host:port`
+    /// opens that port instead (`deb.debian.org:80`,
+    /// `registry.corp.example:5000`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extra_egress_fqdns: Option<Vec<String>>,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flavor: Option<RunnerFlavorDto>,
+
+    /// Ceiling on concurrent runners. Defaults to 3.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_runners: Option<i32>,
+
+    /// Warm runners kept idle. Defaults to 0 (scale-to-zero).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub min_runners: Option<i32>,
+
+    /// Pool name — must be a valid DNS-1123 label, at most 45 characters
+    /// (GitHub's runner scale-set name limit). The value workflows put in
+    /// `runs-on:` is the registered scale-set name the operator derives from
+    /// it and reports back as `status.runner_scale_set_name`.
+    pub name: String,
+
+    /// GitHub runner group (org scope only). Defaults to GitHub's default group.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub runner_group: Option<String>,
+
+    /// Runner container image override. Defaults to the platform-pinned
+    /// `ghcr.io/actions/actions-runner` release.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub runner_image: Option<String>,
+
+    /// The name this pool registers under with GitHub — **the value workflows
+    /// put in `runs-on:`**, and the only thing GitHub schedules a job on for a
+    /// runner scale set.
+    ///
+    /// Absent (or empty) keeps the name Hyperfluid derives, `<name>-<digest>`,
+    /// which is unique across the GitHub org by construction. Setting it
+    /// trades that for a name you choose (`ubuntu-latest`,
+    /// `hyperfluid-linux-l`, …); the request is rejected with a 409 if another
+    /// pool on the same GitHub target and runner group already claims it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub runs_on: Option<String>,
+
+    pub scope: GithubRunnerScope,
+
+    /// Properties this version of the SDK does not know, sent back as received.
+    #[serde(flatten)]
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+impl CreateGithubRunnerRequest {
+    /// Creates a value from its required fields.
+    #[must_use]
+    pub fn new(
+        connection: impl Into<String>,
+        name: impl Into<String>,
+        scope: GithubRunnerScope,
+    ) -> Self {
+        Self {
+            connection: connection.into(),
+            egress_mode: None,
+            extra_egress_fqdns: None,
+            flavor: None,
+            max_runners: None,
+            min_runners: None,
+            name: name.into(),
+            runner_group: None,
+            runner_image: None,
+            runs_on: None,
+            scope,
+            extra: serde_json::Map::new(),
+        }
+    }
+}

@@ -1,0 +1,154 @@
+// this file is @generated
+
+import {
+  type CreateHfKeyValueCacheCrdRequestBody,
+  CreateHfKeyValueCacheCrdRequestBodySerializer,
+} from "../models/createHfKeyValueCacheCrdRequestBody.js";
+import {
+  type HfKeyValueCacheCrdSpecResponse,
+  HfKeyValueCacheCrdSpecResponseSerializer,
+} from "../models/hfKeyValueCacheCrdSpecResponse.js";
+import {
+  type HfKeyValueCacheResponse,
+  HfKeyValueCacheResponseSerializer,
+} from "../models/hfKeyValueCacheResponse.js";
+import {
+  type PatchHfKeyValueCacheCrdRequestBody,
+  PatchHfKeyValueCacheCrdRequestBodySerializer,
+} from "../models/patchHfKeyValueCacheCrdRequestBody.js";
+import type { APIPromise } from "../apiPromise.js";
+import {
+  HyperfluidRequest,
+  type HyperfluidRequestContext,
+  type RequestOptions,
+} from "../request.js";
+
+/** The hf key value caches operations, reached through the client's `hfKeyValueCaches`. */
+export class HfKeyValueCaches {
+  /** @internal */
+  public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches`. */
+  public list(
+    organizationId: string,
+    harborId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<HfKeyValueCacheResponse[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => HfKeyValueCacheResponseSerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd`. */
+  public createHfKeyValueCacheCrd(
+    organizationId: string,
+    harborId: string,
+    createHfKeyValueCacheCrdRequestBody: CreateHfKeyValueCacheCrdRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<HfKeyValueCacheResponse> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setBody(
+      CreateHfKeyValueCacheCrdRequestBodySerializer.serialize(
+        createHfKeyValueCacheCrdRequestBody
+      )
+    );
+    return request.send(
+      this.requestCtx,
+      HfKeyValueCacheResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}`. */
+  public retrieve(
+    organizationId: string,
+    cacheId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<HfKeyValueCacheResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("cache_id", cacheId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      HfKeyValueCacheResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd`. */
+  public retrieveCrd(
+    organizationId: string,
+    cacheId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<HfKeyValueCacheCrdSpecResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("cache_id", cacheId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      HfKeyValueCacheCrdSpecResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `DELETE /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd`. */
+  public deleteCrd(
+    organizationId: string,
+    cacheId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("cache_id", cacheId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `PATCH /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd`. */
+  public updateCrd(
+    organizationId: string,
+    cacheId: string,
+    patchHfKeyValueCacheCrdRequestBody: PatchHfKeyValueCacheCrdRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "PATCH",
+      "/api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("cache_id", cacheId, "simple", false);
+    request.setBody(
+      PatchHfKeyValueCacheCrdRequestBodySerializer.serialize(
+        patchHfKeyValueCacheCrdRequestBody
+      )
+    );
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+}

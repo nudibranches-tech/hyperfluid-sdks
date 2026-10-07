@@ -1,0 +1,3017 @@
+// this file is @generated
+package cloud.hyperfluid;
+
+import cloud.hyperfluid.api.AcceptInvitation;
+import cloud.hyperfluid.api.AiAgents;
+import cloud.hyperfluid.api.AirflowConnections;
+import cloud.hyperfluid.api.Airflows;
+import cloud.hyperfluid.api.AlertRules;
+import cloud.hyperfluid.api.AlertingSettings;
+import cloud.hyperfluid.api.ApiKeys;
+import cloud.hyperfluid.api.AppInstances;
+import cloud.hyperfluid.api.AppTemplates;
+import cloud.hyperfluid.api.Atlas;
+import cloud.hyperfluid.api.AuditLogs;
+import cloud.hyperfluid.api.Authorization;
+import cloud.hyperfluid.api.BackupTargets;
+import cloud.hyperfluid.api.Bifrost;
+import cloud.hyperfluid.api.Buckets;
+import cloud.hyperfluid.api.Changelogs;
+import cloud.hyperfluid.api.CheckNameAvailability;
+import cloud.hyperfluid.api.CiRunners;
+import cloud.hyperfluid.api.Cli;
+import cloud.hyperfluid.api.ComputeDocks;
+import cloud.hyperfluid.api.ConsoleConfig;
+import cloud.hyperfluid.api.ContainerApps;
+import cloud.hyperfluid.api.Converters;
+import cloud.hyperfluid.api.CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable;
+import cloud.hyperfluid.api.CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers;
+import cloud.hyperfluid.api.CreateInvitation;
+import cloud.hyperfluid.api.CreateSignupRequest;
+import cloud.hyperfluid.api.Dagsters;
+import cloud.hyperfluid.api.Dashboards;
+import cloud.hyperfluid.api.DataDocks;
+import cloud.hyperfluid.api.DeclineInvitation;
+import cloud.hyperfluid.api.DevWorkstations;
+import cloud.hyperfluid.api.DevWorkstationsAgentChat;
+import cloud.hyperfluid.api.DevWorkstationsAi;
+import cloud.hyperfluid.api.DevWorkstationsAudit;
+import cloud.hyperfluid.api.DevWorkstationsEgressAllowlists;
+import cloud.hyperfluid.api.DevWorkstationsEgressFlows;
+import cloud.hyperfluid.api.DevWorkstationsFiles;
+import cloud.hyperfluid.api.DevWorkstationsForgejo;
+import cloud.hyperfluid.api.DevWorkstationsGitOps;
+import cloud.hyperfluid.api.DevWorkstationsMetrics;
+import cloud.hyperfluid.api.DevWorkstationsPreviewPorts;
+import cloud.hyperfluid.api.DevWorkstationsPreviewProxy;
+import cloud.hyperfluid.api.DevWorkstationsRepositories;
+import cloud.hyperfluid.api.DevWorkstationsScm;
+import cloud.hyperfluid.api.DevWorkstationsSkillRegistries;
+import cloud.hyperfluid.api.DomainVerifications;
+import cloud.hyperfluid.api.FakerCreateSchema;
+import cloud.hyperfluid.api.FakerCreateTable;
+import cloud.hyperfluid.api.FakerCreateTableStructured;
+import cloud.hyperfluid.api.FakerDeleteSchema;
+import cloud.hyperfluid.api.FakerDeleteSchemaPreview;
+import cloud.hyperfluid.api.FakerDeleteTable;
+import cloud.hyperfluid.api.FakerDeleteTablePreview;
+import cloud.hyperfluid.api.FakerGetFieldTypes;
+import cloud.hyperfluid.api.FakerGetSchemas;
+import cloud.hyperfluid.api.FakerGetTable;
+import cloud.hyperfluid.api.FakerGetTables;
+import cloud.hyperfluid.api.FakerUpdateTable;
+import cloud.hyperfluid.api.ForgejoRunners;
+import cloud.hyperfluid.api.GetDataContainer;
+import cloud.hyperfluid.api.GetInvitationPreview;
+import cloud.hyperfluid.api.GetSignupPageCopy;
+import cloud.hyperfluid.api.GitHubRunners;
+import cloud.hyperfluid.api.Handlers;
+import cloud.hyperfluid.api.Harbors;
+import cloud.hyperfluid.api.HfKeyValueCaches;
+import cloud.hyperfluid.api.IcebergCreateIcebergDataContainer;
+import cloud.hyperfluid.api.IcebergCreateSchema;
+import cloud.hyperfluid.api.IcebergCreateTable;
+import cloud.hyperfluid.api.IcebergDeleteSchema;
+import cloud.hyperfluid.api.IcebergDeleteTable;
+import cloud.hyperfluid.api.IcebergGetIcebergDataContainer;
+import cloud.hyperfluid.api.IcebergGetSchemas;
+import cloud.hyperfluid.api.IcebergGetTableColumns;
+import cloud.hyperfluid.api.IcebergGetTables;
+import cloud.hyperfluid.api.IcebergHealth;
+import cloud.hyperfluid.api.IcebergOptimize;
+import cloud.hyperfluid.api.IdentityProviders;
+import cloud.hyperfluid.api.KafkaServices;
+import cloud.hyperfluid.api.KafkaTopics;
+import cloud.hyperfluid.api.ListIdentityProviders;
+import cloud.hyperfluid.api.ListInvitations;
+import cloud.hyperfluid.api.LlmCredits;
+import cloud.hyperfluid.api.ManagedPostgreSqLs;
+import cloud.hyperfluid.api.ManagedPostgreSqlUsers;
+import cloud.hyperfluid.api.ManagedPostgresqlBackups;
+import cloud.hyperfluid.api.ManagedPostgresqlImports;
+import cloud.hyperfluid.api.ModelCatalog;
+import cloud.hyperfluid.api.ModelServing;
+import cloud.hyperfluid.api.Monitoring;
+import cloud.hyperfluid.api.Newsletter;
+import cloud.hyperfluid.api.Nextflow;
+import cloud.hyperfluid.api.Ontology;
+import cloud.hyperfluid.api.OpenData;
+import cloud.hyperfluid.api.OrgStorage;
+import cloud.hyperfluid.api.OrganizationFeatures;
+import cloud.hyperfluid.api.Organizations;
+import cloud.hyperfluid.api.Orgs;
+import cloud.hyperfluid.api.PetiteRequete;
+import cloud.hyperfluid.api.Pipelines;
+import cloud.hyperfluid.api.PostgresqlCreatePostgresqlDataContainer;
+import cloud.hyperfluid.api.PostgresqlGetPostgresqlDataContainer;
+import cloud.hyperfluid.api.Quotas;
+import cloud.hyperfluid.api.RedeemInvitation;
+import cloud.hyperfluid.api.RegisterInvitation;
+import cloud.hyperfluid.api.Registries;
+import cloud.hyperfluid.api.Registry;
+import cloud.hyperfluid.api.RegistryProjects;
+import cloud.hyperfluid.api.RegistryViews;
+import cloud.hyperfluid.api.ResendInvitation;
+import cloud.hyperfluid.api.RevokeInvitation;
+import cloud.hyperfluid.api.S3LongLivedKeys;
+import cloud.hyperfluid.api.S3Sessions;
+import cloud.hyperfluid.api.SapienceResources;
+import cloud.hyperfluid.api.Secrets;
+import cloud.hyperfluid.api.Security;
+import cloud.hyperfluid.api.ServiceAccounts;
+import cloud.hyperfluid.api.ServiceLinks;
+import cloud.hyperfluid.api.SharedModels;
+import cloud.hyperfluid.api.SuperCatalogExposureHandlers;
+import cloud.hyperfluid.api.SuperCatalogHandlers;
+import cloud.hyperfluid.api.SuperInternetExposureHandlers;
+import cloud.hyperfluid.api.SuperOrganizationsListUsers;
+import cloud.hyperfluid.api.SuperResourceGroupsHandlers;
+import cloud.hyperfluid.api.SuperSearchHandlers;
+import cloud.hyperfluid.api.Support;
+import cloud.hyperfluid.api.TableClassifications;
+import cloud.hyperfluid.api.TerraformRegistry;
+import cloud.hyperfluid.api.TokenUsage;
+import cloud.hyperfluid.api.TrinoConnectors;
+import cloud.hyperfluid.api.UnifiedCatalog;
+import cloud.hyperfluid.api.UserAttributes;
+import cloud.hyperfluid.api.VerifySignupRequest;
+import cloud.hyperfluid.api.WorkloadSecurity;
+import cloud.hyperfluid.api.WorkstationTemplates;
+import cloud.hyperfluid.internal.HyperfluidAuth;
+import cloud.hyperfluid.internal.HyperfluidHttpClient;
+
+import okhttp3.HttpUrl;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The Hyperfluid client, blocking: {@link #async()} has the same methods returning futures, and
+ * {@link #withRawResponse()} the same methods returning the status and headers along with the body.
+ * Close it to release its threads and connections.
+ *
+ * <pre>{@code
+ * try (Hyperfluid client = Hyperfluid.fromEnv()) {
+ *     // client.<resource>().<method>(...)
+ * }
+ * }</pre>
+ *
+ * <p>Without an API key, the client reads {@value HyperfluidOptions#API_KEY_ENV}, and {@value
+ * HyperfluidOptions#BASE_URL_ENV} overrides the base URL, which the API has no default for: one of
+ * them is required.
+ */
+public final class Hyperfluid implements AutoCloseable {
+    private static final Map<String, HyperfluidAuth.Scheme> SECURITY_SCHEMES =
+            Map.ofEntries(Map.entry("bearer", new HyperfluidAuth.Scheme("bearer", null, null)));
+
+    private final HyperfluidOptions options;
+    private final HyperfluidHttpClient httpClient;
+    private final WithRawResponse withRawResponse;
+    private final HyperfluidAsync async;
+    private final AcceptInvitation acceptInvitation;
+    private final AiAgents aiAgents;
+    private final AirflowConnections airflowConnections;
+    private final Airflows airflows;
+    private final AlertRules alertRules;
+    private final AlertingSettings alertingSettings;
+    private final ApiKeys apiKeys;
+    private final AppInstances appInstances;
+    private final AppTemplates appTemplates;
+    private final Atlas atlas;
+    private final AuditLogs auditLogs;
+    private final Authorization authorization;
+    private final BackupTargets backupTargets;
+    private final Bifrost bifrost;
+    private final Buckets buckets;
+    private final Changelogs changelogs;
+    private final CheckNameAvailability checkNameAvailability;
+    private final CiRunners ciRunners;
+    private final Cli cli;
+    private final ComputeDocks computeDocks;
+    private final ConsoleConfig consoleConfig;
+    private final ContainerApps containerApps;
+    private final Converters converters;
+    private final CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable
+            crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable;
+    private final CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers
+            crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers;
+    private final CreateInvitation createInvitation;
+    private final CreateSignupRequest createSignupRequest;
+    private final Dagsters dagsters;
+    private final Dashboards dashboards;
+    private final DataDocks dataDocks;
+    private final DeclineInvitation declineInvitation;
+    private final DevWorkstations devWorkstations;
+    private final DevWorkstationsAgentChat devWorkstationsAgentChat;
+    private final DevWorkstationsAi devWorkstationsAi;
+    private final DevWorkstationsAudit devWorkstationsAudit;
+    private final DevWorkstationsEgressAllowlists devWorkstationsEgressAllowlists;
+    private final DevWorkstationsEgressFlows devWorkstationsEgressFlows;
+    private final DevWorkstationsFiles devWorkstationsFiles;
+    private final DevWorkstationsForgejo devWorkstationsForgejo;
+    private final DevWorkstationsGitOps devWorkstationsGitOps;
+    private final DevWorkstationsMetrics devWorkstationsMetrics;
+    private final DevWorkstationsPreviewPorts devWorkstationsPreviewPorts;
+    private final DevWorkstationsPreviewProxy devWorkstationsPreviewProxy;
+    private final DevWorkstationsRepositories devWorkstationsRepositories;
+    private final DevWorkstationsScm devWorkstationsScm;
+    private final DevWorkstationsSkillRegistries devWorkstationsSkillRegistries;
+    private final DomainVerifications domainVerifications;
+    private final FakerCreateSchema fakerCreateSchema;
+    private final FakerCreateTable fakerCreateTable;
+    private final FakerCreateTableStructured fakerCreateTableStructured;
+    private final FakerDeleteSchema fakerDeleteSchema;
+    private final FakerDeleteSchemaPreview fakerDeleteSchemaPreview;
+    private final FakerDeleteTable fakerDeleteTable;
+    private final FakerDeleteTablePreview fakerDeleteTablePreview;
+    private final FakerGetFieldTypes fakerGetFieldTypes;
+    private final FakerGetSchemas fakerGetSchemas;
+    private final FakerGetTable fakerGetTable;
+    private final FakerGetTables fakerGetTables;
+    private final FakerUpdateTable fakerUpdateTable;
+    private final ForgejoRunners forgejoRunners;
+    private final GetDataContainer getDataContainer;
+    private final GetInvitationPreview getInvitationPreview;
+    private final GetSignupPageCopy getSignupPageCopy;
+    private final GitHubRunners gitHubRunners;
+    private final Handlers handlers;
+    private final Harbors harbors;
+    private final HfKeyValueCaches hfKeyValueCaches;
+    private final IcebergCreateIcebergDataContainer icebergCreateIcebergDataContainer;
+    private final IcebergCreateSchema icebergCreateSchema;
+    private final IcebergCreateTable icebergCreateTable;
+    private final IcebergDeleteSchema icebergDeleteSchema;
+    private final IcebergDeleteTable icebergDeleteTable;
+    private final IcebergGetIcebergDataContainer icebergGetIcebergDataContainer;
+    private final IcebergGetSchemas icebergGetSchemas;
+    private final IcebergGetTableColumns icebergGetTableColumns;
+    private final IcebergGetTables icebergGetTables;
+    private final IcebergHealth icebergHealth;
+    private final IcebergOptimize icebergOptimize;
+    private final IdentityProviders identityProviders;
+    private final KafkaServices kafkaServices;
+    private final KafkaTopics kafkaTopics;
+    private final ListIdentityProviders listIdentityProviders;
+    private final ListInvitations listInvitations;
+    private final LlmCredits llmCredits;
+    private final ManagedPostgreSqLs managedPostgreSqLs;
+    private final ManagedPostgreSqlUsers managedPostgreSqlUsers;
+    private final ManagedPostgresqlBackups managedPostgresqlBackups;
+    private final ManagedPostgresqlImports managedPostgresqlImports;
+    private final ModelCatalog modelCatalog;
+    private final ModelServing modelServing;
+    private final Monitoring monitoring;
+    private final Newsletter newsletter;
+    private final Nextflow nextflow;
+    private final Ontology ontology;
+    private final OpenData openData;
+    private final OrgStorage orgStorage;
+    private final OrganizationFeatures organizationFeatures;
+    private final Organizations organizations;
+    private final Orgs orgs;
+    private final PetiteRequete petiteRequete;
+    private final Pipelines pipelines;
+    private final PostgresqlCreatePostgresqlDataContainer postgresqlCreatePostgresqlDataContainer;
+    private final PostgresqlGetPostgresqlDataContainer postgresqlGetPostgresqlDataContainer;
+    private final Quotas quotas;
+    private final RedeemInvitation redeemInvitation;
+    private final RegisterInvitation registerInvitation;
+    private final Registries registries;
+    private final Registry registry;
+    private final RegistryProjects registryProjects;
+    private final RegistryViews registryViews;
+    private final ResendInvitation resendInvitation;
+    private final RevokeInvitation revokeInvitation;
+    private final S3LongLivedKeys s3LongLivedKeys;
+    private final S3Sessions s3Sessions;
+    private final SapienceResources sapienceResources;
+    private final Secrets secrets;
+    private final Security security;
+    private final ServiceAccounts serviceAccounts;
+    private final ServiceLinks serviceLinks;
+    private final SharedModels sharedModels;
+    private final SuperCatalogExposureHandlers superCatalogExposureHandlers;
+    private final SuperCatalogHandlers superCatalogHandlers;
+    private final SuperInternetExposureHandlers superInternetExposureHandlers;
+    private final SuperOrganizationsListUsers superOrganizationsListUsers;
+    private final SuperResourceGroupsHandlers superResourceGroupsHandlers;
+    private final SuperSearchHandlers superSearchHandlers;
+    private final Support support;
+    private final TableClassifications tableClassifications;
+    private final TerraformRegistry terraformRegistry;
+    private final TokenUsage tokenUsage;
+    private final TrinoConnectors trinoConnectors;
+    private final UnifiedCatalog unifiedCatalog;
+    private final UserAttributes userAttributes;
+    private final VerifySignupRequest verifySignupRequest;
+    private final WorkloadSecurity workloadSecurity;
+    private final WorkstationTemplates workstationTemplates;
+
+    /**
+     * A client with the default options, its API key and base URL read from the environment.
+     *
+     * @return the client
+     */
+    public static Hyperfluid fromEnv() {
+        return new Hyperfluid(HyperfluidOptions.builder().build());
+    }
+
+    /**
+     * A client with the default options.
+     *
+     * @param apiKey your API key, or null to read {@value HyperfluidOptions#API_KEY_ENV}
+     */
+    public Hyperfluid(String apiKey) {
+        this(apiKey, HyperfluidOptions.builder().build());
+    }
+
+    /**
+     * A client with custom options.
+     *
+     * @param apiKey your API key, or null for that of the options, else {@value
+     *     HyperfluidOptions#API_KEY_ENV}
+     * @param options the options
+     */
+    public Hyperfluid(String apiKey, HyperfluidOptions options) {
+        this(apiKey == null ? options : options.toBuilder().apiKey(apiKey).build());
+    }
+
+    /**
+     * A client with custom options.
+     *
+     * @param options the options; the environment supplies the API key and base URL they leave out
+     * @throws IllegalStateException when neither the options nor the environment set a base URL
+     */
+    public Hyperfluid(HyperfluidOptions options) {
+        this.options = options;
+        String baseUrl =
+                options.baseUrl().orElseGet(() -> env(HyperfluidOptions.BASE_URL_ENV, null));
+        if (baseUrl == null) {
+            throw new IllegalStateException(
+                    "no base URL: set HyperfluidOptions.builder().baseUrl(...) or the "
+                            + HyperfluidOptions.BASE_URL_ENV
+                            + " environment variable");
+        }
+        HttpUrl parsedUrl = HttpUrl.parse(baseUrl);
+        if (parsedUrl == null) {
+            throw new IllegalArgumentException("Invalid base URL: " + baseUrl);
+        }
+        String apiKey = options.apiKey().orElseGet(() -> env(HyperfluidOptions.API_KEY_ENV, null));
+        Map<String, String> defaultHeaders = new LinkedHashMap<>();
+        defaultHeaders.put("User-Agent", "hyperfluid-java/" + Version.VERSION);
+        defaultHeaders.putAll(options.headers());
+        HyperfluidAuth auth =
+                new HyperfluidAuth(SECURITY_SCHEMES, List.of(List.of("bearer")), apiKey, options);
+        this.httpClient = new HyperfluidHttpClient(parsedUrl, defaultHeaders, options, auth);
+        this.acceptInvitation = new AcceptInvitation(httpClient);
+        this.aiAgents = new AiAgents(httpClient);
+        this.airflowConnections = new AirflowConnections(httpClient);
+        this.airflows = new Airflows(httpClient);
+        this.alertRules = new AlertRules(httpClient);
+        this.alertingSettings = new AlertingSettings(httpClient);
+        this.apiKeys = new ApiKeys(httpClient);
+        this.appInstances = new AppInstances(httpClient);
+        this.appTemplates = new AppTemplates(httpClient);
+        this.atlas = new Atlas(httpClient);
+        this.auditLogs = new AuditLogs(httpClient);
+        this.authorization = new Authorization(httpClient);
+        this.backupTargets = new BackupTargets(httpClient);
+        this.bifrost = new Bifrost(httpClient);
+        this.buckets = new Buckets(httpClient);
+        this.changelogs = new Changelogs(httpClient);
+        this.checkNameAvailability = new CheckNameAvailability(httpClient);
+        this.ciRunners = new CiRunners(httpClient);
+        this.cli = new Cli(httpClient);
+        this.computeDocks = new ComputeDocks(httpClient);
+        this.consoleConfig = new ConsoleConfig(httpClient);
+        this.containerApps = new ContainerApps(httpClient);
+        this.converters = new Converters(httpClient);
+        this.crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable =
+                new CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable(httpClient);
+        this.crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers =
+                new CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers(httpClient);
+        this.createInvitation = new CreateInvitation(httpClient);
+        this.createSignupRequest = new CreateSignupRequest(httpClient);
+        this.dagsters = new Dagsters(httpClient);
+        this.dashboards = new Dashboards(httpClient);
+        this.dataDocks = new DataDocks(httpClient);
+        this.declineInvitation = new DeclineInvitation(httpClient);
+        this.devWorkstations = new DevWorkstations(httpClient);
+        this.devWorkstationsAgentChat = new DevWorkstationsAgentChat(httpClient);
+        this.devWorkstationsAi = new DevWorkstationsAi(httpClient);
+        this.devWorkstationsAudit = new DevWorkstationsAudit(httpClient);
+        this.devWorkstationsEgressAllowlists = new DevWorkstationsEgressAllowlists(httpClient);
+        this.devWorkstationsEgressFlows = new DevWorkstationsEgressFlows(httpClient);
+        this.devWorkstationsFiles = new DevWorkstationsFiles(httpClient);
+        this.devWorkstationsForgejo = new DevWorkstationsForgejo(httpClient);
+        this.devWorkstationsGitOps = new DevWorkstationsGitOps(httpClient);
+        this.devWorkstationsMetrics = new DevWorkstationsMetrics(httpClient);
+        this.devWorkstationsPreviewPorts = new DevWorkstationsPreviewPorts(httpClient);
+        this.devWorkstationsPreviewProxy = new DevWorkstationsPreviewProxy(httpClient);
+        this.devWorkstationsRepositories = new DevWorkstationsRepositories(httpClient);
+        this.devWorkstationsScm = new DevWorkstationsScm(httpClient);
+        this.devWorkstationsSkillRegistries = new DevWorkstationsSkillRegistries(httpClient);
+        this.domainVerifications = new DomainVerifications(httpClient);
+        this.fakerCreateSchema = new FakerCreateSchema(httpClient);
+        this.fakerCreateTable = new FakerCreateTable(httpClient);
+        this.fakerCreateTableStructured = new FakerCreateTableStructured(httpClient);
+        this.fakerDeleteSchema = new FakerDeleteSchema(httpClient);
+        this.fakerDeleteSchemaPreview = new FakerDeleteSchemaPreview(httpClient);
+        this.fakerDeleteTable = new FakerDeleteTable(httpClient);
+        this.fakerDeleteTablePreview = new FakerDeleteTablePreview(httpClient);
+        this.fakerGetFieldTypes = new FakerGetFieldTypes(httpClient);
+        this.fakerGetSchemas = new FakerGetSchemas(httpClient);
+        this.fakerGetTable = new FakerGetTable(httpClient);
+        this.fakerGetTables = new FakerGetTables(httpClient);
+        this.fakerUpdateTable = new FakerUpdateTable(httpClient);
+        this.forgejoRunners = new ForgejoRunners(httpClient);
+        this.getDataContainer = new GetDataContainer(httpClient);
+        this.getInvitationPreview = new GetInvitationPreview(httpClient);
+        this.getSignupPageCopy = new GetSignupPageCopy(httpClient);
+        this.gitHubRunners = new GitHubRunners(httpClient);
+        this.handlers = new Handlers(httpClient);
+        this.harbors = new Harbors(httpClient);
+        this.hfKeyValueCaches = new HfKeyValueCaches(httpClient);
+        this.icebergCreateIcebergDataContainer = new IcebergCreateIcebergDataContainer(httpClient);
+        this.icebergCreateSchema = new IcebergCreateSchema(httpClient);
+        this.icebergCreateTable = new IcebergCreateTable(httpClient);
+        this.icebergDeleteSchema = new IcebergDeleteSchema(httpClient);
+        this.icebergDeleteTable = new IcebergDeleteTable(httpClient);
+        this.icebergGetIcebergDataContainer = new IcebergGetIcebergDataContainer(httpClient);
+        this.icebergGetSchemas = new IcebergGetSchemas(httpClient);
+        this.icebergGetTableColumns = new IcebergGetTableColumns(httpClient);
+        this.icebergGetTables = new IcebergGetTables(httpClient);
+        this.icebergHealth = new IcebergHealth(httpClient);
+        this.icebergOptimize = new IcebergOptimize(httpClient);
+        this.identityProviders = new IdentityProviders(httpClient);
+        this.kafkaServices = new KafkaServices(httpClient);
+        this.kafkaTopics = new KafkaTopics(httpClient);
+        this.listIdentityProviders = new ListIdentityProviders(httpClient);
+        this.listInvitations = new ListInvitations(httpClient);
+        this.llmCredits = new LlmCredits(httpClient);
+        this.managedPostgreSqLs = new ManagedPostgreSqLs(httpClient);
+        this.managedPostgreSqlUsers = new ManagedPostgreSqlUsers(httpClient);
+        this.managedPostgresqlBackups = new ManagedPostgresqlBackups(httpClient);
+        this.managedPostgresqlImports = new ManagedPostgresqlImports(httpClient);
+        this.modelCatalog = new ModelCatalog(httpClient);
+        this.modelServing = new ModelServing(httpClient);
+        this.monitoring = new Monitoring(httpClient);
+        this.newsletter = new Newsletter(httpClient);
+        this.nextflow = new Nextflow(httpClient);
+        this.ontology = new Ontology(httpClient);
+        this.openData = new OpenData(httpClient);
+        this.orgStorage = new OrgStorage(httpClient);
+        this.organizationFeatures = new OrganizationFeatures(httpClient);
+        this.organizations = new Organizations(httpClient);
+        this.orgs = new Orgs(httpClient);
+        this.petiteRequete = new PetiteRequete(httpClient);
+        this.pipelines = new Pipelines(httpClient);
+        this.postgresqlCreatePostgresqlDataContainer =
+                new PostgresqlCreatePostgresqlDataContainer(httpClient);
+        this.postgresqlGetPostgresqlDataContainer =
+                new PostgresqlGetPostgresqlDataContainer(httpClient);
+        this.quotas = new Quotas(httpClient);
+        this.redeemInvitation = new RedeemInvitation(httpClient);
+        this.registerInvitation = new RegisterInvitation(httpClient);
+        this.registries = new Registries(httpClient);
+        this.registry = new Registry(httpClient);
+        this.registryProjects = new RegistryProjects(httpClient);
+        this.registryViews = new RegistryViews(httpClient);
+        this.resendInvitation = new ResendInvitation(httpClient);
+        this.revokeInvitation = new RevokeInvitation(httpClient);
+        this.s3LongLivedKeys = new S3LongLivedKeys(httpClient);
+        this.s3Sessions = new S3Sessions(httpClient);
+        this.sapienceResources = new SapienceResources(httpClient);
+        this.secrets = new Secrets(httpClient);
+        this.security = new Security(httpClient);
+        this.serviceAccounts = new ServiceAccounts(httpClient);
+        this.serviceLinks = new ServiceLinks(httpClient);
+        this.sharedModels = new SharedModels(httpClient);
+        this.superCatalogExposureHandlers = new SuperCatalogExposureHandlers(httpClient);
+        this.superCatalogHandlers = new SuperCatalogHandlers(httpClient);
+        this.superInternetExposureHandlers = new SuperInternetExposureHandlers(httpClient);
+        this.superOrganizationsListUsers = new SuperOrganizationsListUsers(httpClient);
+        this.superResourceGroupsHandlers = new SuperResourceGroupsHandlers(httpClient);
+        this.superSearchHandlers = new SuperSearchHandlers(httpClient);
+        this.support = new Support(httpClient);
+        this.tableClassifications = new TableClassifications(httpClient);
+        this.terraformRegistry = new TerraformRegistry(httpClient);
+        this.tokenUsage = new TokenUsage(httpClient);
+        this.trinoConnectors = new TrinoConnectors(httpClient);
+        this.unifiedCatalog = new UnifiedCatalog(httpClient);
+        this.userAttributes = new UserAttributes(httpClient);
+        this.verifySignupRequest = new VerifySignupRequest(httpClient);
+        this.workloadSecurity = new WorkloadSecurity(httpClient);
+        this.workstationTemplates = new WorkstationTemplates(httpClient);
+        this.withRawResponse = new WithRawResponse();
+        this.async = new HyperfluidAsync(this);
+    }
+
+    private static String env(String name, String fallback) {
+        String value = System.getenv(name);
+        return value == null || value.isEmpty() ? fallback : value;
+    }
+
+    /**
+     * The options of this client.
+     *
+     * @return the options
+     */
+    public HyperfluidOptions options() {
+        return options;
+    }
+
+    /**
+     * The same operations without blocking, sharing this client's connections.
+     *
+     * @return the async client
+     */
+    public HyperfluidAsync async() {
+        return async;
+    }
+
+    /**
+     * The same operations, returning the status and headers along with the body.
+     *
+     * @return the operations
+     */
+    public WithRawResponse withRawResponse() {
+        return withRawResponse;
+    }
+
+    /**
+     * Releases the threads and connections of the client, unless they belong to one given in the
+     * options.
+     */
+    @Override
+    public void close() {
+        httpClient.close();
+    }
+
+    /**
+     * The {@code accept_invitation} operations.
+     *
+     * @return the operations
+     */
+    public AcceptInvitation acceptInvitation() {
+        return acceptInvitation;
+    }
+
+    /**
+     * The {@code ai_agents} operations.
+     *
+     * @return the operations
+     */
+    public AiAgents aiAgents() {
+        return aiAgents;
+    }
+
+    /**
+     * The {@code airflow_connections} operations.
+     *
+     * @return the operations
+     */
+    public AirflowConnections airflowConnections() {
+        return airflowConnections;
+    }
+
+    /**
+     * The {@code airflows} operations.
+     *
+     * @return the operations
+     */
+    public Airflows airflows() {
+        return airflows;
+    }
+
+    /**
+     * The {@code alert_rules} operations.
+     *
+     * @return the operations
+     */
+    public AlertRules alertRules() {
+        return alertRules;
+    }
+
+    /**
+     * The {@code alerting_settings} operations.
+     *
+     * @return the operations
+     */
+    public AlertingSettings alertingSettings() {
+        return alertingSettings;
+    }
+
+    /**
+     * The {@code api_keys} operations.
+     *
+     * @return the operations
+     */
+    public ApiKeys apiKeys() {
+        return apiKeys;
+    }
+
+    /**
+     * The {@code app_instances} operations.
+     *
+     * @return the operations
+     */
+    public AppInstances appInstances() {
+        return appInstances;
+    }
+
+    /**
+     * The {@code app_templates} operations.
+     *
+     * @return the operations
+     */
+    public AppTemplates appTemplates() {
+        return appTemplates;
+    }
+
+    /**
+     * The {@code atlas} operations.
+     *
+     * @return the operations
+     */
+    public Atlas atlas() {
+        return atlas;
+    }
+
+    /**
+     * The {@code audit_logs} operations.
+     *
+     * @return the operations
+     */
+    public AuditLogs auditLogs() {
+        return auditLogs;
+    }
+
+    /**
+     * The {@code authorization} operations.
+     *
+     * @return the operations
+     */
+    public Authorization authorization() {
+        return authorization;
+    }
+
+    /**
+     * The {@code backup_targets} operations.
+     *
+     * @return the operations
+     */
+    public BackupTargets backupTargets() {
+        return backupTargets;
+    }
+
+    /**
+     * The {@code bifrost} operations.
+     *
+     * @return the operations
+     */
+    public Bifrost bifrost() {
+        return bifrost;
+    }
+
+    /**
+     * The {@code buckets} operations.
+     *
+     * @return the operations
+     */
+    public Buckets buckets() {
+        return buckets;
+    }
+
+    /**
+     * The {@code changelogs} operations.
+     *
+     * @return the operations
+     */
+    public Changelogs changelogs() {
+        return changelogs;
+    }
+
+    /**
+     * The {@code check_name_availability} operations.
+     *
+     * @return the operations
+     */
+    public CheckNameAvailability checkNameAvailability() {
+        return checkNameAvailability;
+    }
+
+    /**
+     * The {@code ci_runners} operations.
+     *
+     * @return the operations
+     */
+    public CiRunners ciRunners() {
+        return ciRunners;
+    }
+
+    /**
+     * The {@code cli} operations.
+     *
+     * @return the operations
+     */
+    public Cli cli() {
+        return cli;
+    }
+
+    /**
+     * The {@code compute_docks} operations.
+     *
+     * @return the operations
+     */
+    public ComputeDocks computeDocks() {
+        return computeDocks;
+    }
+
+    /**
+     * The {@code console_config} operations.
+     *
+     * @return the operations
+     */
+    public ConsoleConfig consoleConfig() {
+        return consoleConfig;
+    }
+
+    /**
+     * The {@code container_apps} operations.
+     *
+     * @return the operations
+     */
+    public ContainerApps containerApps() {
+        return containerApps;
+    }
+
+    /**
+     * The {@code converters} operations.
+     *
+     * @return the operations
+     */
+    public Converters converters() {
+        return converters;
+    }
+
+    /**
+     * The {@code crate_hf_console_inbound_http_handlers_data_containers_iceberg_clone_table}
+     * operations.
+     *
+     * @return the operations
+     */
+    public CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable
+            crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable() {
+        return crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable;
+    }
+
+    /**
+     * The {@code crate_hf_console_inbound_http_handlers_data_docks_data_containers_handlers}
+     * operations.
+     *
+     * @return the operations
+     */
+    public CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers
+            crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers() {
+        return crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers;
+    }
+
+    /**
+     * The {@code create_invitation} operations.
+     *
+     * @return the operations
+     */
+    public CreateInvitation createInvitation() {
+        return createInvitation;
+    }
+
+    /**
+     * The {@code create_signup_request} operations.
+     *
+     * @return the operations
+     */
+    public CreateSignupRequest createSignupRequest() {
+        return createSignupRequest;
+    }
+
+    /**
+     * The {@code dagsters} operations.
+     *
+     * @return the operations
+     */
+    public Dagsters dagsters() {
+        return dagsters;
+    }
+
+    /**
+     * The {@code dashboards} operations.
+     *
+     * @return the operations
+     */
+    public Dashboards dashboards() {
+        return dashboards;
+    }
+
+    /**
+     * The {@code data_docks} operations.
+     *
+     * @return the operations
+     */
+    public DataDocks dataDocks() {
+        return dataDocks;
+    }
+
+    /**
+     * The {@code decline_invitation} operations.
+     *
+     * @return the operations
+     */
+    public DeclineInvitation declineInvitation() {
+        return declineInvitation;
+    }
+
+    /**
+     * The {@code dev_workstations} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstations devWorkstations() {
+        return devWorkstations;
+    }
+
+    /**
+     * The {@code dev_workstations_agent_chat} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsAgentChat devWorkstationsAgentChat() {
+        return devWorkstationsAgentChat;
+    }
+
+    /**
+     * The {@code dev_workstations_ai} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsAi devWorkstationsAi() {
+        return devWorkstationsAi;
+    }
+
+    /**
+     * The {@code dev_workstations_audit} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsAudit devWorkstationsAudit() {
+        return devWorkstationsAudit;
+    }
+
+    /**
+     * The {@code dev_workstations_egress_allowlists} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsEgressAllowlists devWorkstationsEgressAllowlists() {
+        return devWorkstationsEgressAllowlists;
+    }
+
+    /**
+     * The {@code dev_workstations_egress_flows} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsEgressFlows devWorkstationsEgressFlows() {
+        return devWorkstationsEgressFlows;
+    }
+
+    /**
+     * The {@code dev_workstations_files} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsFiles devWorkstationsFiles() {
+        return devWorkstationsFiles;
+    }
+
+    /**
+     * The {@code dev_workstations_forgejo} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsForgejo devWorkstationsForgejo() {
+        return devWorkstationsForgejo;
+    }
+
+    /**
+     * The {@code dev_workstations_git_ops} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsGitOps devWorkstationsGitOps() {
+        return devWorkstationsGitOps;
+    }
+
+    /**
+     * The {@code dev_workstations_metrics} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsMetrics devWorkstationsMetrics() {
+        return devWorkstationsMetrics;
+    }
+
+    /**
+     * The {@code dev_workstations_preview_ports} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsPreviewPorts devWorkstationsPreviewPorts() {
+        return devWorkstationsPreviewPorts;
+    }
+
+    /**
+     * The {@code dev_workstations_preview_proxy} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsPreviewProxy devWorkstationsPreviewProxy() {
+        return devWorkstationsPreviewProxy;
+    }
+
+    /**
+     * The {@code dev_workstations_repositories} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsRepositories devWorkstationsRepositories() {
+        return devWorkstationsRepositories;
+    }
+
+    /**
+     * The {@code dev_workstations_scm} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsScm devWorkstationsScm() {
+        return devWorkstationsScm;
+    }
+
+    /**
+     * The {@code dev_workstations_skill_registries} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsSkillRegistries devWorkstationsSkillRegistries() {
+        return devWorkstationsSkillRegistries;
+    }
+
+    /**
+     * The {@code domain_verifications} operations.
+     *
+     * @return the operations
+     */
+    public DomainVerifications domainVerifications() {
+        return domainVerifications;
+    }
+
+    /**
+     * The {@code faker_create_schema} operations.
+     *
+     * @return the operations
+     */
+    public FakerCreateSchema fakerCreateSchema() {
+        return fakerCreateSchema;
+    }
+
+    /**
+     * The {@code faker_create_table} operations.
+     *
+     * @return the operations
+     */
+    public FakerCreateTable fakerCreateTable() {
+        return fakerCreateTable;
+    }
+
+    /**
+     * The {@code faker_create_table_structured} operations.
+     *
+     * @return the operations
+     */
+    public FakerCreateTableStructured fakerCreateTableStructured() {
+        return fakerCreateTableStructured;
+    }
+
+    /**
+     * The {@code faker_delete_schema} operations.
+     *
+     * @return the operations
+     */
+    public FakerDeleteSchema fakerDeleteSchema() {
+        return fakerDeleteSchema;
+    }
+
+    /**
+     * The {@code faker_delete_schema_preview} operations.
+     *
+     * @return the operations
+     */
+    public FakerDeleteSchemaPreview fakerDeleteSchemaPreview() {
+        return fakerDeleteSchemaPreview;
+    }
+
+    /**
+     * The {@code faker_delete_table} operations.
+     *
+     * @return the operations
+     */
+    public FakerDeleteTable fakerDeleteTable() {
+        return fakerDeleteTable;
+    }
+
+    /**
+     * The {@code faker_delete_table_preview} operations.
+     *
+     * @return the operations
+     */
+    public FakerDeleteTablePreview fakerDeleteTablePreview() {
+        return fakerDeleteTablePreview;
+    }
+
+    /**
+     * The {@code faker_get_field_types} operations.
+     *
+     * @return the operations
+     */
+    public FakerGetFieldTypes fakerGetFieldTypes() {
+        return fakerGetFieldTypes;
+    }
+
+    /**
+     * The {@code faker_get_schemas} operations.
+     *
+     * @return the operations
+     */
+    public FakerGetSchemas fakerGetSchemas() {
+        return fakerGetSchemas;
+    }
+
+    /**
+     * The {@code faker_get_table} operations.
+     *
+     * @return the operations
+     */
+    public FakerGetTable fakerGetTable() {
+        return fakerGetTable;
+    }
+
+    /**
+     * The {@code faker_get_tables} operations.
+     *
+     * @return the operations
+     */
+    public FakerGetTables fakerGetTables() {
+        return fakerGetTables;
+    }
+
+    /**
+     * The {@code faker_update_table} operations.
+     *
+     * @return the operations
+     */
+    public FakerUpdateTable fakerUpdateTable() {
+        return fakerUpdateTable;
+    }
+
+    /**
+     * The {@code forgejo_runners} operations.
+     *
+     * @return the operations
+     */
+    public ForgejoRunners forgejoRunners() {
+        return forgejoRunners;
+    }
+
+    /**
+     * The {@code get_data_container} operations.
+     *
+     * @return the operations
+     */
+    public GetDataContainer getDataContainer() {
+        return getDataContainer;
+    }
+
+    /**
+     * The {@code get_invitation_preview} operations.
+     *
+     * @return the operations
+     */
+    public GetInvitationPreview getInvitationPreview() {
+        return getInvitationPreview;
+    }
+
+    /**
+     * The {@code get_signup_page_copy} operations.
+     *
+     * @return the operations
+     */
+    public GetSignupPageCopy getSignupPageCopy() {
+        return getSignupPageCopy;
+    }
+
+    /**
+     * The {@code git_hub_runners} operations.
+     *
+     * @return the operations
+     */
+    public GitHubRunners gitHubRunners() {
+        return gitHubRunners;
+    }
+
+    /**
+     * The {@code handlers} operations.
+     *
+     * @return the operations
+     */
+    public Handlers handlers() {
+        return handlers;
+    }
+
+    /**
+     * The {@code harbors} operations.
+     *
+     * @return the operations
+     */
+    public Harbors harbors() {
+        return harbors;
+    }
+
+    /**
+     * The {@code hf_key_value_caches} operations.
+     *
+     * @return the operations
+     */
+    public HfKeyValueCaches hfKeyValueCaches() {
+        return hfKeyValueCaches;
+    }
+
+    /**
+     * The {@code iceberg_create_iceberg_data_container} operations.
+     *
+     * @return the operations
+     */
+    public IcebergCreateIcebergDataContainer icebergCreateIcebergDataContainer() {
+        return icebergCreateIcebergDataContainer;
+    }
+
+    /**
+     * The {@code iceberg_create_schema} operations.
+     *
+     * @return the operations
+     */
+    public IcebergCreateSchema icebergCreateSchema() {
+        return icebergCreateSchema;
+    }
+
+    /**
+     * The {@code iceberg_create_table} operations.
+     *
+     * @return the operations
+     */
+    public IcebergCreateTable icebergCreateTable() {
+        return icebergCreateTable;
+    }
+
+    /**
+     * The {@code iceberg_delete_schema} operations.
+     *
+     * @return the operations
+     */
+    public IcebergDeleteSchema icebergDeleteSchema() {
+        return icebergDeleteSchema;
+    }
+
+    /**
+     * The {@code iceberg_delete_table} operations.
+     *
+     * @return the operations
+     */
+    public IcebergDeleteTable icebergDeleteTable() {
+        return icebergDeleteTable;
+    }
+
+    /**
+     * The {@code iceberg_get_iceberg_data_container} operations.
+     *
+     * @return the operations
+     */
+    public IcebergGetIcebergDataContainer icebergGetIcebergDataContainer() {
+        return icebergGetIcebergDataContainer;
+    }
+
+    /**
+     * The {@code iceberg_get_schemas} operations.
+     *
+     * @return the operations
+     */
+    public IcebergGetSchemas icebergGetSchemas() {
+        return icebergGetSchemas;
+    }
+
+    /**
+     * The {@code iceberg_get_table_columns} operations.
+     *
+     * @return the operations
+     */
+    public IcebergGetTableColumns icebergGetTableColumns() {
+        return icebergGetTableColumns;
+    }
+
+    /**
+     * The {@code iceberg_get_tables} operations.
+     *
+     * @return the operations
+     */
+    public IcebergGetTables icebergGetTables() {
+        return icebergGetTables;
+    }
+
+    /**
+     * The {@code iceberg_health} operations.
+     *
+     * @return the operations
+     */
+    public IcebergHealth icebergHealth() {
+        return icebergHealth;
+    }
+
+    /**
+     * The {@code iceberg_optimize} operations.
+     *
+     * @return the operations
+     */
+    public IcebergOptimize icebergOptimize() {
+        return icebergOptimize;
+    }
+
+    /**
+     * The {@code identity_providers} operations.
+     *
+     * @return the operations
+     */
+    public IdentityProviders identityProviders() {
+        return identityProviders;
+    }
+
+    /**
+     * The {@code kafka_services} operations.
+     *
+     * @return the operations
+     */
+    public KafkaServices kafkaServices() {
+        return kafkaServices;
+    }
+
+    /**
+     * The {@code kafka_topics} operations.
+     *
+     * @return the operations
+     */
+    public KafkaTopics kafkaTopics() {
+        return kafkaTopics;
+    }
+
+    /**
+     * The {@code list_identity_providers} operations.
+     *
+     * @return the operations
+     */
+    public ListIdentityProviders listIdentityProviders() {
+        return listIdentityProviders;
+    }
+
+    /**
+     * The {@code list_invitations} operations.
+     *
+     * @return the operations
+     */
+    public ListInvitations listInvitations() {
+        return listInvitations;
+    }
+
+    /**
+     * The {@code llm_credits} operations.
+     *
+     * @return the operations
+     */
+    public LlmCredits llmCredits() {
+        return llmCredits;
+    }
+
+    /**
+     * The {@code managed_postgre_sq_ls} operations.
+     *
+     * @return the operations
+     */
+    public ManagedPostgreSqLs managedPostgreSqLs() {
+        return managedPostgreSqLs;
+    }
+
+    /**
+     * The {@code managed_postgre_sql_users} operations.
+     *
+     * @return the operations
+     */
+    public ManagedPostgreSqlUsers managedPostgreSqlUsers() {
+        return managedPostgreSqlUsers;
+    }
+
+    /**
+     * The {@code managed_postgresql_backups} operations.
+     *
+     * @return the operations
+     */
+    public ManagedPostgresqlBackups managedPostgresqlBackups() {
+        return managedPostgresqlBackups;
+    }
+
+    /**
+     * The {@code managed_postgresql_imports} operations.
+     *
+     * @return the operations
+     */
+    public ManagedPostgresqlImports managedPostgresqlImports() {
+        return managedPostgresqlImports;
+    }
+
+    /**
+     * The {@code model_catalog} operations.
+     *
+     * @return the operations
+     */
+    public ModelCatalog modelCatalog() {
+        return modelCatalog;
+    }
+
+    /**
+     * The {@code model_serving} operations.
+     *
+     * @return the operations
+     */
+    public ModelServing modelServing() {
+        return modelServing;
+    }
+
+    /**
+     * The {@code monitoring} operations.
+     *
+     * @return the operations
+     */
+    public Monitoring monitoring() {
+        return monitoring;
+    }
+
+    /**
+     * The {@code newsletter} operations.
+     *
+     * @return the operations
+     */
+    public Newsletter newsletter() {
+        return newsletter;
+    }
+
+    /**
+     * The {@code nextflow} operations.
+     *
+     * @return the operations
+     */
+    public Nextflow nextflow() {
+        return nextflow;
+    }
+
+    /**
+     * The {@code ontology} operations.
+     *
+     * @return the operations
+     */
+    public Ontology ontology() {
+        return ontology;
+    }
+
+    /**
+     * The {@code open_data} operations.
+     *
+     * @return the operations
+     */
+    public OpenData openData() {
+        return openData;
+    }
+
+    /**
+     * The {@code org_storage} operations.
+     *
+     * @return the operations
+     */
+    public OrgStorage orgStorage() {
+        return orgStorage;
+    }
+
+    /**
+     * The {@code organization_features} operations.
+     *
+     * @return the operations
+     */
+    public OrganizationFeatures organizationFeatures() {
+        return organizationFeatures;
+    }
+
+    /**
+     * The {@code organizations} operations.
+     *
+     * @return the operations
+     */
+    public Organizations organizations() {
+        return organizations;
+    }
+
+    /**
+     * The {@code orgs} operations.
+     *
+     * @return the operations
+     */
+    public Orgs orgs() {
+        return orgs;
+    }
+
+    /**
+     * The {@code petite_requete} operations.
+     *
+     * @return the operations
+     */
+    public PetiteRequete petiteRequete() {
+        return petiteRequete;
+    }
+
+    /**
+     * The {@code pipelines} operations.
+     *
+     * @return the operations
+     */
+    public Pipelines pipelines() {
+        return pipelines;
+    }
+
+    /**
+     * The {@code postgresql_create_postgresql_data_container} operations.
+     *
+     * @return the operations
+     */
+    public PostgresqlCreatePostgresqlDataContainer postgresqlCreatePostgresqlDataContainer() {
+        return postgresqlCreatePostgresqlDataContainer;
+    }
+
+    /**
+     * The {@code postgresql_get_postgresql_data_container} operations.
+     *
+     * @return the operations
+     */
+    public PostgresqlGetPostgresqlDataContainer postgresqlGetPostgresqlDataContainer() {
+        return postgresqlGetPostgresqlDataContainer;
+    }
+
+    /**
+     * The {@code quotas} operations.
+     *
+     * @return the operations
+     */
+    public Quotas quotas() {
+        return quotas;
+    }
+
+    /**
+     * The {@code redeem_invitation} operations.
+     *
+     * @return the operations
+     */
+    public RedeemInvitation redeemInvitation() {
+        return redeemInvitation;
+    }
+
+    /**
+     * The {@code register_invitation} operations.
+     *
+     * @return the operations
+     */
+    public RegisterInvitation registerInvitation() {
+        return registerInvitation;
+    }
+
+    /**
+     * The {@code registries} operations.
+     *
+     * @return the operations
+     */
+    public Registries registries() {
+        return registries;
+    }
+
+    /**
+     * The {@code registry} operations.
+     *
+     * @return the operations
+     */
+    public Registry registry() {
+        return registry;
+    }
+
+    /**
+     * The {@code registry_projects} operations.
+     *
+     * @return the operations
+     */
+    public RegistryProjects registryProjects() {
+        return registryProjects;
+    }
+
+    /**
+     * The {@code registry_views} operations.
+     *
+     * @return the operations
+     */
+    public RegistryViews registryViews() {
+        return registryViews;
+    }
+
+    /**
+     * The {@code resend_invitation} operations.
+     *
+     * @return the operations
+     */
+    public ResendInvitation resendInvitation() {
+        return resendInvitation;
+    }
+
+    /**
+     * The {@code revoke_invitation} operations.
+     *
+     * @return the operations
+     */
+    public RevokeInvitation revokeInvitation() {
+        return revokeInvitation;
+    }
+
+    /**
+     * The {@code s3_long_lived_keys} operations.
+     *
+     * @return the operations
+     */
+    public S3LongLivedKeys s3LongLivedKeys() {
+        return s3LongLivedKeys;
+    }
+
+    /**
+     * The {@code s3_sessions} operations.
+     *
+     * @return the operations
+     */
+    public S3Sessions s3Sessions() {
+        return s3Sessions;
+    }
+
+    /**
+     * The {@code sapience_resources} operations.
+     *
+     * @return the operations
+     */
+    public SapienceResources sapienceResources() {
+        return sapienceResources;
+    }
+
+    /**
+     * The {@code secrets} operations.
+     *
+     * @return the operations
+     */
+    public Secrets secrets() {
+        return secrets;
+    }
+
+    /**
+     * The {@code security} operations.
+     *
+     * @return the operations
+     */
+    public Security security() {
+        return security;
+    }
+
+    /**
+     * The {@code service_accounts} operations.
+     *
+     * @return the operations
+     */
+    public ServiceAccounts serviceAccounts() {
+        return serviceAccounts;
+    }
+
+    /**
+     * The {@code service_links} operations.
+     *
+     * @return the operations
+     */
+    public ServiceLinks serviceLinks() {
+        return serviceLinks;
+    }
+
+    /**
+     * The {@code shared_models} operations.
+     *
+     * @return the operations
+     */
+    public SharedModels sharedModels() {
+        return sharedModels;
+    }
+
+    /**
+     * The {@code super_catalog_exposure_handlers} operations.
+     *
+     * @return the operations
+     */
+    public SuperCatalogExposureHandlers superCatalogExposureHandlers() {
+        return superCatalogExposureHandlers;
+    }
+
+    /**
+     * The {@code super_catalog_handlers} operations.
+     *
+     * @return the operations
+     */
+    public SuperCatalogHandlers superCatalogHandlers() {
+        return superCatalogHandlers;
+    }
+
+    /**
+     * The {@code super_internet_exposure_handlers} operations.
+     *
+     * @return the operations
+     */
+    public SuperInternetExposureHandlers superInternetExposureHandlers() {
+        return superInternetExposureHandlers;
+    }
+
+    /**
+     * The {@code super_organizations_list_users} operations.
+     *
+     * @return the operations
+     */
+    public SuperOrganizationsListUsers superOrganizationsListUsers() {
+        return superOrganizationsListUsers;
+    }
+
+    /**
+     * The {@code super_resource_groups_handlers} operations.
+     *
+     * @return the operations
+     */
+    public SuperResourceGroupsHandlers superResourceGroupsHandlers() {
+        return superResourceGroupsHandlers;
+    }
+
+    /**
+     * The {@code super_search_handlers} operations.
+     *
+     * @return the operations
+     */
+    public SuperSearchHandlers superSearchHandlers() {
+        return superSearchHandlers;
+    }
+
+    /**
+     * The {@code support} operations.
+     *
+     * @return the operations
+     */
+    public Support support() {
+        return support;
+    }
+
+    /**
+     * The {@code table_classifications} operations.
+     *
+     * @return the operations
+     */
+    public TableClassifications tableClassifications() {
+        return tableClassifications;
+    }
+
+    /**
+     * The {@code terraform_registry} operations.
+     *
+     * @return the operations
+     */
+    public TerraformRegistry terraformRegistry() {
+        return terraformRegistry;
+    }
+
+    /**
+     * The {@code token_usage} operations.
+     *
+     * @return the operations
+     */
+    public TokenUsage tokenUsage() {
+        return tokenUsage;
+    }
+
+    /**
+     * The {@code trino_connectors} operations.
+     *
+     * @return the operations
+     */
+    public TrinoConnectors trinoConnectors() {
+        return trinoConnectors;
+    }
+
+    /**
+     * The {@code unified_catalog} operations.
+     *
+     * @return the operations
+     */
+    public UnifiedCatalog unifiedCatalog() {
+        return unifiedCatalog;
+    }
+
+    /**
+     * The {@code user_attributes} operations.
+     *
+     * @return the operations
+     */
+    public UserAttributes userAttributes() {
+        return userAttributes;
+    }
+
+    /**
+     * The {@code verify_signup_request} operations.
+     *
+     * @return the operations
+     */
+    public VerifySignupRequest verifySignupRequest() {
+        return verifySignupRequest;
+    }
+
+    /**
+     * The {@code workload_security} operations.
+     *
+     * @return the operations
+     */
+    public WorkloadSecurity workloadSecurity() {
+        return workloadSecurity;
+    }
+
+    /**
+     * The {@code workstation_templates} operations.
+     *
+     * @return the operations
+     */
+    public WorkstationTemplates workstationTemplates() {
+        return workstationTemplates;
+    }
+
+    /** The operations, returning the status and headers along with the body. */
+    public final class WithRawResponse {
+        private WithRawResponse() {}
+
+        /**
+         * The {@code accept_invitation} operations.
+         *
+         * @return the operations
+         */
+        public AcceptInvitation.WithRawResponse acceptInvitation() {
+            return acceptInvitation.withRawResponse();
+        }
+
+        /**
+         * The {@code ai_agents} operations.
+         *
+         * @return the operations
+         */
+        public AiAgents.WithRawResponse aiAgents() {
+            return aiAgents.withRawResponse();
+        }
+
+        /**
+         * The {@code airflow_connections} operations.
+         *
+         * @return the operations
+         */
+        public AirflowConnections.WithRawResponse airflowConnections() {
+            return airflowConnections.withRawResponse();
+        }
+
+        /**
+         * The {@code airflows} operations.
+         *
+         * @return the operations
+         */
+        public Airflows.WithRawResponse airflows() {
+            return airflows.withRawResponse();
+        }
+
+        /**
+         * The {@code alert_rules} operations.
+         *
+         * @return the operations
+         */
+        public AlertRules.WithRawResponse alertRules() {
+            return alertRules.withRawResponse();
+        }
+
+        /**
+         * The {@code alerting_settings} operations.
+         *
+         * @return the operations
+         */
+        public AlertingSettings.WithRawResponse alertingSettings() {
+            return alertingSettings.withRawResponse();
+        }
+
+        /**
+         * The {@code api_keys} operations.
+         *
+         * @return the operations
+         */
+        public ApiKeys.WithRawResponse apiKeys() {
+            return apiKeys.withRawResponse();
+        }
+
+        /**
+         * The {@code app_instances} operations.
+         *
+         * @return the operations
+         */
+        public AppInstances.WithRawResponse appInstances() {
+            return appInstances.withRawResponse();
+        }
+
+        /**
+         * The {@code app_templates} operations.
+         *
+         * @return the operations
+         */
+        public AppTemplates.WithRawResponse appTemplates() {
+            return appTemplates.withRawResponse();
+        }
+
+        /**
+         * The {@code atlas} operations.
+         *
+         * @return the operations
+         */
+        public Atlas.WithRawResponse atlas() {
+            return atlas.withRawResponse();
+        }
+
+        /**
+         * The {@code audit_logs} operations.
+         *
+         * @return the operations
+         */
+        public AuditLogs.WithRawResponse auditLogs() {
+            return auditLogs.withRawResponse();
+        }
+
+        /**
+         * The {@code authorization} operations.
+         *
+         * @return the operations
+         */
+        public Authorization.WithRawResponse authorization() {
+            return authorization.withRawResponse();
+        }
+
+        /**
+         * The {@code backup_targets} operations.
+         *
+         * @return the operations
+         */
+        public BackupTargets.WithRawResponse backupTargets() {
+            return backupTargets.withRawResponse();
+        }
+
+        /**
+         * The {@code bifrost} operations.
+         *
+         * @return the operations
+         */
+        public Bifrost.WithRawResponse bifrost() {
+            return bifrost.withRawResponse();
+        }
+
+        /**
+         * The {@code buckets} operations.
+         *
+         * @return the operations
+         */
+        public Buckets.WithRawResponse buckets() {
+            return buckets.withRawResponse();
+        }
+
+        /**
+         * The {@code changelogs} operations.
+         *
+         * @return the operations
+         */
+        public Changelogs.WithRawResponse changelogs() {
+            return changelogs.withRawResponse();
+        }
+
+        /**
+         * The {@code check_name_availability} operations.
+         *
+         * @return the operations
+         */
+        public CheckNameAvailability.WithRawResponse checkNameAvailability() {
+            return checkNameAvailability.withRawResponse();
+        }
+
+        /**
+         * The {@code ci_runners} operations.
+         *
+         * @return the operations
+         */
+        public CiRunners.WithRawResponse ciRunners() {
+            return ciRunners.withRawResponse();
+        }
+
+        /**
+         * The {@code cli} operations.
+         *
+         * @return the operations
+         */
+        public Cli.WithRawResponse cli() {
+            return cli.withRawResponse();
+        }
+
+        /**
+         * The {@code compute_docks} operations.
+         *
+         * @return the operations
+         */
+        public ComputeDocks.WithRawResponse computeDocks() {
+            return computeDocks.withRawResponse();
+        }
+
+        /**
+         * The {@code console_config} operations.
+         *
+         * @return the operations
+         */
+        public ConsoleConfig.WithRawResponse consoleConfig() {
+            return consoleConfig.withRawResponse();
+        }
+
+        /**
+         * The {@code container_apps} operations.
+         *
+         * @return the operations
+         */
+        public ContainerApps.WithRawResponse containerApps() {
+            return containerApps.withRawResponse();
+        }
+
+        /**
+         * The {@code converters} operations.
+         *
+         * @return the operations
+         */
+        public Converters.WithRawResponse converters() {
+            return converters.withRawResponse();
+        }
+
+        /**
+         * The {@code crate_hf_console_inbound_http_handlers_data_containers_iceberg_clone_table}
+         * operations.
+         *
+         * @return the operations
+         */
+        public CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable.WithRawResponse
+                crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable() {
+            return crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable
+                    .withRawResponse();
+        }
+
+        /**
+         * The {@code crate_hf_console_inbound_http_handlers_data_docks_data_containers_handlers}
+         * operations.
+         *
+         * @return the operations
+         */
+        public CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers.WithRawResponse
+                crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers() {
+            return crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers
+                    .withRawResponse();
+        }
+
+        /**
+         * The {@code create_invitation} operations.
+         *
+         * @return the operations
+         */
+        public CreateInvitation.WithRawResponse createInvitation() {
+            return createInvitation.withRawResponse();
+        }
+
+        /**
+         * The {@code create_signup_request} operations.
+         *
+         * @return the operations
+         */
+        public CreateSignupRequest.WithRawResponse createSignupRequest() {
+            return createSignupRequest.withRawResponse();
+        }
+
+        /**
+         * The {@code dagsters} operations.
+         *
+         * @return the operations
+         */
+        public Dagsters.WithRawResponse dagsters() {
+            return dagsters.withRawResponse();
+        }
+
+        /**
+         * The {@code dashboards} operations.
+         *
+         * @return the operations
+         */
+        public Dashboards.WithRawResponse dashboards() {
+            return dashboards.withRawResponse();
+        }
+
+        /**
+         * The {@code data_docks} operations.
+         *
+         * @return the operations
+         */
+        public DataDocks.WithRawResponse dataDocks() {
+            return dataDocks.withRawResponse();
+        }
+
+        /**
+         * The {@code decline_invitation} operations.
+         *
+         * @return the operations
+         */
+        public DeclineInvitation.WithRawResponse declineInvitation() {
+            return declineInvitation.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstations.WithRawResponse devWorkstations() {
+            return devWorkstations.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_agent_chat} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsAgentChat.WithRawResponse devWorkstationsAgentChat() {
+            return devWorkstationsAgentChat.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_ai} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsAi.WithRawResponse devWorkstationsAi() {
+            return devWorkstationsAi.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_audit} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsAudit.WithRawResponse devWorkstationsAudit() {
+            return devWorkstationsAudit.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_egress_allowlists} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsEgressAllowlists.WithRawResponse devWorkstationsEgressAllowlists() {
+            return devWorkstationsEgressAllowlists.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_egress_flows} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsEgressFlows.WithRawResponse devWorkstationsEgressFlows() {
+            return devWorkstationsEgressFlows.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_files} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsFiles.WithRawResponse devWorkstationsFiles() {
+            return devWorkstationsFiles.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_forgejo} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsForgejo.WithRawResponse devWorkstationsForgejo() {
+            return devWorkstationsForgejo.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_git_ops} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsGitOps.WithRawResponse devWorkstationsGitOps() {
+            return devWorkstationsGitOps.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_metrics} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsMetrics.WithRawResponse devWorkstationsMetrics() {
+            return devWorkstationsMetrics.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_preview_ports} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsPreviewPorts.WithRawResponse devWorkstationsPreviewPorts() {
+            return devWorkstationsPreviewPorts.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_preview_proxy} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsPreviewProxy.WithRawResponse devWorkstationsPreviewProxy() {
+            return devWorkstationsPreviewProxy.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_repositories} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsRepositories.WithRawResponse devWorkstationsRepositories() {
+            return devWorkstationsRepositories.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_scm} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsScm.WithRawResponse devWorkstationsScm() {
+            return devWorkstationsScm.withRawResponse();
+        }
+
+        /**
+         * The {@code dev_workstations_skill_registries} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsSkillRegistries.WithRawResponse devWorkstationsSkillRegistries() {
+            return devWorkstationsSkillRegistries.withRawResponse();
+        }
+
+        /**
+         * The {@code domain_verifications} operations.
+         *
+         * @return the operations
+         */
+        public DomainVerifications.WithRawResponse domainVerifications() {
+            return domainVerifications.withRawResponse();
+        }
+
+        /**
+         * The {@code faker_create_schema} operations.
+         *
+         * @return the operations
+         */
+        public FakerCreateSchema.WithRawResponse fakerCreateSchema() {
+            return fakerCreateSchema.withRawResponse();
+        }
+
+        /**
+         * The {@code faker_create_table} operations.
+         *
+         * @return the operations
+         */
+        public FakerCreateTable.WithRawResponse fakerCreateTable() {
+            return fakerCreateTable.withRawResponse();
+        }
+
+        /**
+         * The {@code faker_create_table_structured} operations.
+         *
+         * @return the operations
+         */
+        public FakerCreateTableStructured.WithRawResponse fakerCreateTableStructured() {
+            return fakerCreateTableStructured.withRawResponse();
+        }
+
+        /**
+         * The {@code faker_delete_schema} operations.
+         *
+         * @return the operations
+         */
+        public FakerDeleteSchema.WithRawResponse fakerDeleteSchema() {
+            return fakerDeleteSchema.withRawResponse();
+        }
+
+        /**
+         * The {@code faker_delete_schema_preview} operations.
+         *
+         * @return the operations
+         */
+        public FakerDeleteSchemaPreview.WithRawResponse fakerDeleteSchemaPreview() {
+            return fakerDeleteSchemaPreview.withRawResponse();
+        }
+
+        /**
+         * The {@code faker_delete_table} operations.
+         *
+         * @return the operations
+         */
+        public FakerDeleteTable.WithRawResponse fakerDeleteTable() {
+            return fakerDeleteTable.withRawResponse();
+        }
+
+        /**
+         * The {@code faker_delete_table_preview} operations.
+         *
+         * @return the operations
+         */
+        public FakerDeleteTablePreview.WithRawResponse fakerDeleteTablePreview() {
+            return fakerDeleteTablePreview.withRawResponse();
+        }
+
+        /**
+         * The {@code faker_get_field_types} operations.
+         *
+         * @return the operations
+         */
+        public FakerGetFieldTypes.WithRawResponse fakerGetFieldTypes() {
+            return fakerGetFieldTypes.withRawResponse();
+        }
+
+        /**
+         * The {@code faker_get_schemas} operations.
+         *
+         * @return the operations
+         */
+        public FakerGetSchemas.WithRawResponse fakerGetSchemas() {
+            return fakerGetSchemas.withRawResponse();
+        }
+
+        /**
+         * The {@code faker_get_table} operations.
+         *
+         * @return the operations
+         */
+        public FakerGetTable.WithRawResponse fakerGetTable() {
+            return fakerGetTable.withRawResponse();
+        }
+
+        /**
+         * The {@code faker_get_tables} operations.
+         *
+         * @return the operations
+         */
+        public FakerGetTables.WithRawResponse fakerGetTables() {
+            return fakerGetTables.withRawResponse();
+        }
+
+        /**
+         * The {@code faker_update_table} operations.
+         *
+         * @return the operations
+         */
+        public FakerUpdateTable.WithRawResponse fakerUpdateTable() {
+            return fakerUpdateTable.withRawResponse();
+        }
+
+        /**
+         * The {@code forgejo_runners} operations.
+         *
+         * @return the operations
+         */
+        public ForgejoRunners.WithRawResponse forgejoRunners() {
+            return forgejoRunners.withRawResponse();
+        }
+
+        /**
+         * The {@code get_data_container} operations.
+         *
+         * @return the operations
+         */
+        public GetDataContainer.WithRawResponse getDataContainer() {
+            return getDataContainer.withRawResponse();
+        }
+
+        /**
+         * The {@code get_invitation_preview} operations.
+         *
+         * @return the operations
+         */
+        public GetInvitationPreview.WithRawResponse getInvitationPreview() {
+            return getInvitationPreview.withRawResponse();
+        }
+
+        /**
+         * The {@code get_signup_page_copy} operations.
+         *
+         * @return the operations
+         */
+        public GetSignupPageCopy.WithRawResponse getSignupPageCopy() {
+            return getSignupPageCopy.withRawResponse();
+        }
+
+        /**
+         * The {@code git_hub_runners} operations.
+         *
+         * @return the operations
+         */
+        public GitHubRunners.WithRawResponse gitHubRunners() {
+            return gitHubRunners.withRawResponse();
+        }
+
+        /**
+         * The {@code handlers} operations.
+         *
+         * @return the operations
+         */
+        public Handlers.WithRawResponse handlers() {
+            return handlers.withRawResponse();
+        }
+
+        /**
+         * The {@code harbors} operations.
+         *
+         * @return the operations
+         */
+        public Harbors.WithRawResponse harbors() {
+            return harbors.withRawResponse();
+        }
+
+        /**
+         * The {@code hf_key_value_caches} operations.
+         *
+         * @return the operations
+         */
+        public HfKeyValueCaches.WithRawResponse hfKeyValueCaches() {
+            return hfKeyValueCaches.withRawResponse();
+        }
+
+        /**
+         * The {@code iceberg_create_iceberg_data_container} operations.
+         *
+         * @return the operations
+         */
+        public IcebergCreateIcebergDataContainer.WithRawResponse
+                icebergCreateIcebergDataContainer() {
+            return icebergCreateIcebergDataContainer.withRawResponse();
+        }
+
+        /**
+         * The {@code iceberg_create_schema} operations.
+         *
+         * @return the operations
+         */
+        public IcebergCreateSchema.WithRawResponse icebergCreateSchema() {
+            return icebergCreateSchema.withRawResponse();
+        }
+
+        /**
+         * The {@code iceberg_create_table} operations.
+         *
+         * @return the operations
+         */
+        public IcebergCreateTable.WithRawResponse icebergCreateTable() {
+            return icebergCreateTable.withRawResponse();
+        }
+
+        /**
+         * The {@code iceberg_delete_schema} operations.
+         *
+         * @return the operations
+         */
+        public IcebergDeleteSchema.WithRawResponse icebergDeleteSchema() {
+            return icebergDeleteSchema.withRawResponse();
+        }
+
+        /**
+         * The {@code iceberg_delete_table} operations.
+         *
+         * @return the operations
+         */
+        public IcebergDeleteTable.WithRawResponse icebergDeleteTable() {
+            return icebergDeleteTable.withRawResponse();
+        }
+
+        /**
+         * The {@code iceberg_get_iceberg_data_container} operations.
+         *
+         * @return the operations
+         */
+        public IcebergGetIcebergDataContainer.WithRawResponse icebergGetIcebergDataContainer() {
+            return icebergGetIcebergDataContainer.withRawResponse();
+        }
+
+        /**
+         * The {@code iceberg_get_schemas} operations.
+         *
+         * @return the operations
+         */
+        public IcebergGetSchemas.WithRawResponse icebergGetSchemas() {
+            return icebergGetSchemas.withRawResponse();
+        }
+
+        /**
+         * The {@code iceberg_get_table_columns} operations.
+         *
+         * @return the operations
+         */
+        public IcebergGetTableColumns.WithRawResponse icebergGetTableColumns() {
+            return icebergGetTableColumns.withRawResponse();
+        }
+
+        /**
+         * The {@code iceberg_get_tables} operations.
+         *
+         * @return the operations
+         */
+        public IcebergGetTables.WithRawResponse icebergGetTables() {
+            return icebergGetTables.withRawResponse();
+        }
+
+        /**
+         * The {@code iceberg_health} operations.
+         *
+         * @return the operations
+         */
+        public IcebergHealth.WithRawResponse icebergHealth() {
+            return icebergHealth.withRawResponse();
+        }
+
+        /**
+         * The {@code iceberg_optimize} operations.
+         *
+         * @return the operations
+         */
+        public IcebergOptimize.WithRawResponse icebergOptimize() {
+            return icebergOptimize.withRawResponse();
+        }
+
+        /**
+         * The {@code identity_providers} operations.
+         *
+         * @return the operations
+         */
+        public IdentityProviders.WithRawResponse identityProviders() {
+            return identityProviders.withRawResponse();
+        }
+
+        /**
+         * The {@code kafka_services} operations.
+         *
+         * @return the operations
+         */
+        public KafkaServices.WithRawResponse kafkaServices() {
+            return kafkaServices.withRawResponse();
+        }
+
+        /**
+         * The {@code kafka_topics} operations.
+         *
+         * @return the operations
+         */
+        public KafkaTopics.WithRawResponse kafkaTopics() {
+            return kafkaTopics.withRawResponse();
+        }
+
+        /**
+         * The {@code list_identity_providers} operations.
+         *
+         * @return the operations
+         */
+        public ListIdentityProviders.WithRawResponse listIdentityProviders() {
+            return listIdentityProviders.withRawResponse();
+        }
+
+        /**
+         * The {@code list_invitations} operations.
+         *
+         * @return the operations
+         */
+        public ListInvitations.WithRawResponse listInvitations() {
+            return listInvitations.withRawResponse();
+        }
+
+        /**
+         * The {@code llm_credits} operations.
+         *
+         * @return the operations
+         */
+        public LlmCredits.WithRawResponse llmCredits() {
+            return llmCredits.withRawResponse();
+        }
+
+        /**
+         * The {@code managed_postgre_sq_ls} operations.
+         *
+         * @return the operations
+         */
+        public ManagedPostgreSqLs.WithRawResponse managedPostgreSqLs() {
+            return managedPostgreSqLs.withRawResponse();
+        }
+
+        /**
+         * The {@code managed_postgre_sql_users} operations.
+         *
+         * @return the operations
+         */
+        public ManagedPostgreSqlUsers.WithRawResponse managedPostgreSqlUsers() {
+            return managedPostgreSqlUsers.withRawResponse();
+        }
+
+        /**
+         * The {@code managed_postgresql_backups} operations.
+         *
+         * @return the operations
+         */
+        public ManagedPostgresqlBackups.WithRawResponse managedPostgresqlBackups() {
+            return managedPostgresqlBackups.withRawResponse();
+        }
+
+        /**
+         * The {@code managed_postgresql_imports} operations.
+         *
+         * @return the operations
+         */
+        public ManagedPostgresqlImports.WithRawResponse managedPostgresqlImports() {
+            return managedPostgresqlImports.withRawResponse();
+        }
+
+        /**
+         * The {@code model_catalog} operations.
+         *
+         * @return the operations
+         */
+        public ModelCatalog.WithRawResponse modelCatalog() {
+            return modelCatalog.withRawResponse();
+        }
+
+        /**
+         * The {@code model_serving} operations.
+         *
+         * @return the operations
+         */
+        public ModelServing.WithRawResponse modelServing() {
+            return modelServing.withRawResponse();
+        }
+
+        /**
+         * The {@code monitoring} operations.
+         *
+         * @return the operations
+         */
+        public Monitoring.WithRawResponse monitoring() {
+            return monitoring.withRawResponse();
+        }
+
+        /**
+         * The {@code newsletter} operations.
+         *
+         * @return the operations
+         */
+        public Newsletter.WithRawResponse newsletter() {
+            return newsletter.withRawResponse();
+        }
+
+        /**
+         * The {@code nextflow} operations.
+         *
+         * @return the operations
+         */
+        public Nextflow.WithRawResponse nextflow() {
+            return nextflow.withRawResponse();
+        }
+
+        /**
+         * The {@code ontology} operations.
+         *
+         * @return the operations
+         */
+        public Ontology.WithRawResponse ontology() {
+            return ontology.withRawResponse();
+        }
+
+        /**
+         * The {@code open_data} operations.
+         *
+         * @return the operations
+         */
+        public OpenData.WithRawResponse openData() {
+            return openData.withRawResponse();
+        }
+
+        /**
+         * The {@code org_storage} operations.
+         *
+         * @return the operations
+         */
+        public OrgStorage.WithRawResponse orgStorage() {
+            return orgStorage.withRawResponse();
+        }
+
+        /**
+         * The {@code organization_features} operations.
+         *
+         * @return the operations
+         */
+        public OrganizationFeatures.WithRawResponse organizationFeatures() {
+            return organizationFeatures.withRawResponse();
+        }
+
+        /**
+         * The {@code organizations} operations.
+         *
+         * @return the operations
+         */
+        public Organizations.WithRawResponse organizations() {
+            return organizations.withRawResponse();
+        }
+
+        /**
+         * The {@code orgs} operations.
+         *
+         * @return the operations
+         */
+        public Orgs.WithRawResponse orgs() {
+            return orgs.withRawResponse();
+        }
+
+        /**
+         * The {@code petite_requete} operations.
+         *
+         * @return the operations
+         */
+        public PetiteRequete.WithRawResponse petiteRequete() {
+            return petiteRequete.withRawResponse();
+        }
+
+        /**
+         * The {@code pipelines} operations.
+         *
+         * @return the operations
+         */
+        public Pipelines.WithRawResponse pipelines() {
+            return pipelines.withRawResponse();
+        }
+
+        /**
+         * The {@code postgresql_create_postgresql_data_container} operations.
+         *
+         * @return the operations
+         */
+        public PostgresqlCreatePostgresqlDataContainer.WithRawResponse
+                postgresqlCreatePostgresqlDataContainer() {
+            return postgresqlCreatePostgresqlDataContainer.withRawResponse();
+        }
+
+        /**
+         * The {@code postgresql_get_postgresql_data_container} operations.
+         *
+         * @return the operations
+         */
+        public PostgresqlGetPostgresqlDataContainer.WithRawResponse
+                postgresqlGetPostgresqlDataContainer() {
+            return postgresqlGetPostgresqlDataContainer.withRawResponse();
+        }
+
+        /**
+         * The {@code quotas} operations.
+         *
+         * @return the operations
+         */
+        public Quotas.WithRawResponse quotas() {
+            return quotas.withRawResponse();
+        }
+
+        /**
+         * The {@code redeem_invitation} operations.
+         *
+         * @return the operations
+         */
+        public RedeemInvitation.WithRawResponse redeemInvitation() {
+            return redeemInvitation.withRawResponse();
+        }
+
+        /**
+         * The {@code register_invitation} operations.
+         *
+         * @return the operations
+         */
+        public RegisterInvitation.WithRawResponse registerInvitation() {
+            return registerInvitation.withRawResponse();
+        }
+
+        /**
+         * The {@code registries} operations.
+         *
+         * @return the operations
+         */
+        public Registries.WithRawResponse registries() {
+            return registries.withRawResponse();
+        }
+
+        /**
+         * The {@code registry} operations.
+         *
+         * @return the operations
+         */
+        public Registry.WithRawResponse registry() {
+            return registry.withRawResponse();
+        }
+
+        /**
+         * The {@code registry_projects} operations.
+         *
+         * @return the operations
+         */
+        public RegistryProjects.WithRawResponse registryProjects() {
+            return registryProjects.withRawResponse();
+        }
+
+        /**
+         * The {@code registry_views} operations.
+         *
+         * @return the operations
+         */
+        public RegistryViews.WithRawResponse registryViews() {
+            return registryViews.withRawResponse();
+        }
+
+        /**
+         * The {@code resend_invitation} operations.
+         *
+         * @return the operations
+         */
+        public ResendInvitation.WithRawResponse resendInvitation() {
+            return resendInvitation.withRawResponse();
+        }
+
+        /**
+         * The {@code revoke_invitation} operations.
+         *
+         * @return the operations
+         */
+        public RevokeInvitation.WithRawResponse revokeInvitation() {
+            return revokeInvitation.withRawResponse();
+        }
+
+        /**
+         * The {@code s3_long_lived_keys} operations.
+         *
+         * @return the operations
+         */
+        public S3LongLivedKeys.WithRawResponse s3LongLivedKeys() {
+            return s3LongLivedKeys.withRawResponse();
+        }
+
+        /**
+         * The {@code s3_sessions} operations.
+         *
+         * @return the operations
+         */
+        public S3Sessions.WithRawResponse s3Sessions() {
+            return s3Sessions.withRawResponse();
+        }
+
+        /**
+         * The {@code sapience_resources} operations.
+         *
+         * @return the operations
+         */
+        public SapienceResources.WithRawResponse sapienceResources() {
+            return sapienceResources.withRawResponse();
+        }
+
+        /**
+         * The {@code secrets} operations.
+         *
+         * @return the operations
+         */
+        public Secrets.WithRawResponse secrets() {
+            return secrets.withRawResponse();
+        }
+
+        /**
+         * The {@code security} operations.
+         *
+         * @return the operations
+         */
+        public Security.WithRawResponse security() {
+            return security.withRawResponse();
+        }
+
+        /**
+         * The {@code service_accounts} operations.
+         *
+         * @return the operations
+         */
+        public ServiceAccounts.WithRawResponse serviceAccounts() {
+            return serviceAccounts.withRawResponse();
+        }
+
+        /**
+         * The {@code service_links} operations.
+         *
+         * @return the operations
+         */
+        public ServiceLinks.WithRawResponse serviceLinks() {
+            return serviceLinks.withRawResponse();
+        }
+
+        /**
+         * The {@code shared_models} operations.
+         *
+         * @return the operations
+         */
+        public SharedModels.WithRawResponse sharedModels() {
+            return sharedModels.withRawResponse();
+        }
+
+        /**
+         * The {@code super_catalog_exposure_handlers} operations.
+         *
+         * @return the operations
+         */
+        public SuperCatalogExposureHandlers.WithRawResponse superCatalogExposureHandlers() {
+            return superCatalogExposureHandlers.withRawResponse();
+        }
+
+        /**
+         * The {@code super_catalog_handlers} operations.
+         *
+         * @return the operations
+         */
+        public SuperCatalogHandlers.WithRawResponse superCatalogHandlers() {
+            return superCatalogHandlers.withRawResponse();
+        }
+
+        /**
+         * The {@code super_internet_exposure_handlers} operations.
+         *
+         * @return the operations
+         */
+        public SuperInternetExposureHandlers.WithRawResponse superInternetExposureHandlers() {
+            return superInternetExposureHandlers.withRawResponse();
+        }
+
+        /**
+         * The {@code super_organizations_list_users} operations.
+         *
+         * @return the operations
+         */
+        public SuperOrganizationsListUsers.WithRawResponse superOrganizationsListUsers() {
+            return superOrganizationsListUsers.withRawResponse();
+        }
+
+        /**
+         * The {@code super_resource_groups_handlers} operations.
+         *
+         * @return the operations
+         */
+        public SuperResourceGroupsHandlers.WithRawResponse superResourceGroupsHandlers() {
+            return superResourceGroupsHandlers.withRawResponse();
+        }
+
+        /**
+         * The {@code super_search_handlers} operations.
+         *
+         * @return the operations
+         */
+        public SuperSearchHandlers.WithRawResponse superSearchHandlers() {
+            return superSearchHandlers.withRawResponse();
+        }
+
+        /**
+         * The {@code support} operations.
+         *
+         * @return the operations
+         */
+        public Support.WithRawResponse support() {
+            return support.withRawResponse();
+        }
+
+        /**
+         * The {@code table_classifications} operations.
+         *
+         * @return the operations
+         */
+        public TableClassifications.WithRawResponse tableClassifications() {
+            return tableClassifications.withRawResponse();
+        }
+
+        /**
+         * The {@code terraform_registry} operations.
+         *
+         * @return the operations
+         */
+        public TerraformRegistry.WithRawResponse terraformRegistry() {
+            return terraformRegistry.withRawResponse();
+        }
+
+        /**
+         * The {@code token_usage} operations.
+         *
+         * @return the operations
+         */
+        public TokenUsage.WithRawResponse tokenUsage() {
+            return tokenUsage.withRawResponse();
+        }
+
+        /**
+         * The {@code trino_connectors} operations.
+         *
+         * @return the operations
+         */
+        public TrinoConnectors.WithRawResponse trinoConnectors() {
+            return trinoConnectors.withRawResponse();
+        }
+
+        /**
+         * The {@code unified_catalog} operations.
+         *
+         * @return the operations
+         */
+        public UnifiedCatalog.WithRawResponse unifiedCatalog() {
+            return unifiedCatalog.withRawResponse();
+        }
+
+        /**
+         * The {@code user_attributes} operations.
+         *
+         * @return the operations
+         */
+        public UserAttributes.WithRawResponse userAttributes() {
+            return userAttributes.withRawResponse();
+        }
+
+        /**
+         * The {@code verify_signup_request} operations.
+         *
+         * @return the operations
+         */
+        public VerifySignupRequest.WithRawResponse verifySignupRequest() {
+            return verifySignupRequest.withRawResponse();
+        }
+
+        /**
+         * The {@code workload_security} operations.
+         *
+         * @return the operations
+         */
+        public WorkloadSecurity.WithRawResponse workloadSecurity() {
+            return workloadSecurity.withRawResponse();
+        }
+
+        /**
+         * The {@code workstation_templates} operations.
+         *
+         * @return the operations
+         */
+        public WorkstationTemplates.WithRawResponse workstationTemplates() {
+            return workstationTemplates.withRawResponse();
+        }
+    }
+}

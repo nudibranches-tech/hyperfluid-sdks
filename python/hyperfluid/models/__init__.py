@@ -1,0 +1,3613 @@
+# this file is @generated
+"""Models for the Hyperfluid API.
+
+Each model's module is imported the first time the model is used.
+"""
+
+from __future__ import annotations
+
+import importlib
+import typing as t
+
+from ..serialization import UNSET, UnknownVariant, Unset
+
+if t.TYPE_CHECKING:
+    from .abort_managed_postgresql_import_upload_request_body import (
+        AbortManagedPostgresqlImportUploadRequestBody,
+    )
+    from .abort_multipart_upload_request import AbortMultipartUploadRequest
+    from .accept_invitation_body import AcceptInvitationBody
+    from .access_binding import AccessBinding
+    from .access_check_item import AccessCheckItem
+    from .access_check_request_body import AccessCheckRequestBody
+    from .access_check_result import AccessCheckResult
+    from .action_parameter import ActionParameter
+    from .action_result import ActionResult
+    from .action_type import ActionType
+    from .add_group_member_request_body import AddGroupMemberRequestBody
+    from .add_service_account_attribute_request import AddServiceAccountAttributeRequest
+    from .add_user import AddUser
+    from .add_user_attribute_request import AddUserAttributeRequest
+    from .add_workstation_repository_response import AddWorkstationRepositoryResponse
+    from .agent_mode import AgentMode
+    from .agent_request_kind import AgentRequestKind, AgentRequestKindLiteral
+    from .agent_workspaces import AgentWorkspaces
+    from .agent_worktree import AgentWorktree
+    from .ai_agent_budgets_dto import AiAgentBudgetsDto
+    from .ai_agent_capabilities_response import AiAgentCapabilitiesResponse
+    from .ai_agent_capability_response import AiAgentCapabilityResponse
+    from .ai_agent_data_source_dto import AiAgentDataSourceDto
+    from .ai_agent_desired_state_dto import (
+        AiAgentDesiredStateDto,
+        AiAgentDesiredStateDtoLiteral,
+    )
+    from .ai_agent_inference_dto import AiAgentInferenceDto
+    from .ai_agent_mail_dto import AiAgentMailDto
+    from .ai_agent_mail_mode_dto import AiAgentMailModeDto, AiAgentMailModeDtoLiteral
+    from .ai_agent_mail_stats_response import AiAgentMailStatsResponse
+    from .ai_agent_mail_status_dto import AiAgentMailStatusDto
+    from .ai_agent_mailbox_phase_dto import (
+        AiAgentMailboxPhaseDto,
+        AiAgentMailboxPhaseDtoLiteral,
+    )
+    from .ai_agent_memory_response import AiAgentMemoryResponse
+    from .ai_agent_response import AiAgentResponse
+    from .ai_agent_session_summary import AiAgentSessionSummary
+    from .ai_agent_session_turn import AiAgentSessionTurn
+    from .ai_agent_session_turns_response import AiAgentSessionTurnsResponse
+    from .ai_agent_sessions_response import AiAgentSessionsResponse
+    from .ai_agent_status_response import AiAgentStatusResponse
+    from .ai_classification_result_response import AiClassificationResultResponse
+    from .ai_classify_request_body import AiClassifyRequestBody
+    from .ai_classify_response_body import AiClassifyResponseBody
+    from .ai_edit_request import AiEditRequest
+    from .ai_edit_response import AiEditResponse
+    from .airflow_connection_condition_response import (
+        AirflowConnectionConditionResponse,
+    )
+    from .airflow_connection_response import AirflowConnectionResponse
+    from .airflow_connection_s3_session import AirflowConnectionS3Session
+    from .airflow_crd_spec_response import AirflowCrdSpecResponse
+    from .airflow_crd_status_response import AirflowCrdStatusResponse
+    from .airflow_egress_request import AirflowEgressRequest
+    from .airflow_in_cluster_link_request import AirflowInClusterLinkRequest
+    from .airflow_link_kind import AirflowLinkKind, AirflowLinkKindLiteral
+    from .airflow_node_tier import AirflowNodeTier, AirflowNodeTierLiteral
+    from .airflow_pod_response import AirflowPodResponse
+    from .airflow_response import AirflowResponse
+    from .alert_event_dto import AlertEventDto
+    from .alert_rule_body import AlertRuleBody
+    from .alert_rule_dto import AlertRuleDto
+    from .alertable_panel_dto import AlertablePanelDto
+    from .analytics_summary import AnalyticsSummary
+    from .analytics_trend_point import AnalyticsTrendPoint
+    from .analytics_trends import AnalyticsTrends
+    from .antivirus_config import AntivirusConfig
+    from .api_error_body import ApiErrorBody
+    from .api_key_response import ApiKeyResponse
+    from .app_instance_response import AppInstanceResponse
+    from .app_protocol import AppProtocol, AppProtocolLiteral
+    from .app_template_response import AppTemplateResponse
+    from .app_usage_ref import AppUsageRef
+    from .applied_proposal import AppliedProposal
+    from .apply_ontology_proposal_request import ApplyOntologyProposalRequest
+    from .archive_download_response import ArchiveDownloadResponse
+    from .archive_export_request import ArchiveExportRequest
+    from .archive_file_type import ArchiveFileType, ArchiveFileTypeLiteral
+    from .archive_import_request import ArchiveImportRequest
+    from .archive_operation_status import (
+        ArchiveOperationStatus,
+        ArchiveOperationStatusLiteral,
+    )
+    from .archive_operation_type import (
+        ArchiveOperationType,
+        ArchiveOperationTypeLiteral,
+    )
+    from .ask_ai_agent_request import AskAiAgentRequest
+    from .ask_ai_agent_response import AskAiAgentResponse
+    from .assistant_answer import AssistantAnswer
+    from .assistant_request import AssistantRequest
+    from .atlas_article import AtlasArticle
+    from .atlas_article_summary import AtlasArticleSummary
+    from .atlas_assistant_request import AtlasAssistantRequest
+    from .atlas_assistant_response import AtlasAssistantResponse
+    from .atlas_assistant_source import AtlasAssistantSource
+    from .atlas_assistant_status import (
+        AtlasAssistantStatus,
+        AtlasAssistantStatusLiteral,
+    )
+    from .atlas_entry import AtlasEntry
+    from .atlas_entry_kind import AtlasEntryKind, AtlasEntryKindLiteral
+    from .atlas_localized_text import AtlasLocalizedText
+    from .atlas_manifest import AtlasManifest
+    from .atlas_persona import AtlasPersona
+    from .atlas_procedure_revision import AtlasProcedureRevision
+    from .atlas_save_entry import AtlasSaveEntry
+    from .atlas_search_request import AtlasSearchRequest
+    from .atlas_search_response import AtlasSearchResponse
+    from .atlas_search_result import AtlasSearchResult
+    from .atlas_status import AtlasStatus, AtlasStatusLiteral
+    from .atlas_verification import AtlasVerification
+    from .atlas_visibility import AtlasVisibility, AtlasVisibilityLiteral
+    from .atlas_workspace import AtlasWorkspace
+    from .audit_actor_kind import AuditActorKind, AuditActorKindLiteral
+    from .audit_entry_kind import AuditEntryKind, AuditEntryKindLiteral
+    from .audit_log_event import AuditLogEvent
+    from .audit_log_event_authz_break_glass_used_variant import (
+        AuditLogEventAuthzBreakGlassUsedVariant,
+    )
+    from .audit_log_event_authz_organization_policy_revoked_variant import (
+        AuditLogEventAuthzOrganizationPolicyRevokedVariant,
+    )
+    from .audit_log_event_console_authz_decision_variant import (
+        AuditLogEventConsoleAuthzDecisionVariant,
+    )
+    from .audit_log_event_data_dock_opa_evaluation_variant import (
+        AuditLogEventDataDockOpaEvaluationVariant,
+    )
+    from .audit_log_event_managed_postgresql_import_created_variant import (
+        AuditLogEventManagedPostgresqlImportCreatedVariant,
+    )
+    from .audit_log_event_platform_admin_action_variant import (
+        AuditLogEventPlatformAdminActionVariant,
+    )
+    from .audit_log_event_runtime_security_alert_variant import (
+        AuditLogEventRuntimeSecurityAlertVariant,
+    )
+    from .audit_log_event_s3_gateway_decision_variant import (
+        AuditLogEventS3GatewayDecisionVariant,
+    )
+    from .audit_log_event_s3_gateway_gate_denied_variant import (
+        AuditLogEventS3GatewayGateDeniedVariant,
+    )
+    from .audit_log_event_s3_gateway_session_issued_variant import (
+        AuditLogEventS3GatewaySessionIssuedVariant,
+    )
+    from .audit_log_event_security_decision_variant import (
+        AuditLogEventSecurityDecisionVariant,
+    )
+    from .audit_log_event_trino_query_completed_variant import (
+        AuditLogEventTrinoQueryCompletedVariant,
+    )
+    from .audit_log_event_type import AuditLogEventType, AuditLogEventTypeLiteral
+    from .audit_log_event_workstation_agent_request_variant import (
+        AuditLogEventWorkstationAgentRequestVariant,
+    )
+    from .audit_log_event_workstation_preview_session_variant import (
+        AuditLogEventWorkstationPreviewSessionVariant,
+    )
+    from .audit_log_event_workstation_terminal_command_variant import (
+        AuditLogEventWorkstationTerminalCommandVariant,
+    )
+    from .audit_log_freshness import AuditLogFreshness
+    from .authorize_preview_response import AuthorizePreviewResponse
+    from .authz_break_glass_used_log import AuthzBreakGlassUsedLog
+    from .authz_organization_policy_revoked_log import AuthzOrganizationPolicyRevokedLog
+    from .auto_suspend_input import AutoSuspendInput
+    from .backup_origin import BackupOrigin, BackupOriginLiteral
+    from .backup_policy import BackupPolicy, BackupPolicyLiteral
+    from .backup_target_crd_spec_response import BackupTargetCrdSpecResponse
+    from .backup_target_instance import (
+        BackupTargetInstance,
+        BackupTargetInstanceLiteral,
+    )
+    from .backup_target_response import BackupTargetResponse
+    from .backup_target_source_request import BackupTargetSourceRequest
+    from .backup_target_source_request_external_variant import (
+        BackupTargetSourceRequestExternalVariant,
+    )
+    from .backup_target_source_request_internal_variant import (
+        BackupTargetSourceRequestInternalVariant,
+    )
+    from .bifrost_event_dto import BifrostEventDto
+    from .bifrost_event_status import BifrostEventStatus, BifrostEventStatusLiteral
+    from .bifrost_events_response import BifrostEventsResponse
+    from .bifrost_feature_status_response import BifrostFeatureStatusResponse
+    from .bifrost_info_response import BifrostInfoResponse
+    from .bifrost_overview_response import BifrostOverviewResponse
+    from .bifrost_protocol import BifrostProtocol, BifrostProtocolLiteral
+    from .bifrost_timeseries_point_dto import BifrostTimeseriesPointDto
+    from .bifrost_timeseries_response import BifrostTimeseriesResponse
+    from .bifrost_top_response import BifrostTopResponse
+    from .bifrost_top_row_dto import BifrostTopRowDto
+    from .branch_list import BranchList
+    from .bucket_archive_operation import BucketArchiveOperation
+    from .bucket_credentials import BucketCredentials
+    from .bucket_field import BucketField, BucketFieldLiteral
+    from .bucket_object import BucketObject
+    from .bucket_object_listing import BucketObjectListing
+    from .bucket_ref_spec_response import BucketRefSpecResponse
+    from .budget_author import BudgetAuthor, BudgetAuthorLiteral
+    from .capacity_usage_item_response import CapacityUsageItemResponse
+    from .catalog_exposure_response import CatalogExposureResponse
+    from .catalog_exposure_table_entry import CatalogExposureTableEntry
+    from .catalog_failure_kind import CatalogFailureKind, CatalogFailureKindLiteral
+    from .catalog_introspection_failure import CatalogIntrospectionFailure
+    from .catalog_item import CatalogItem
+    from .catalog_model import CatalogModel
+    from .catalog_repository_response import CatalogRepositoryResponse
+    from .catalog_response import CatalogResponse
+    from .ceph_zone_response import CephZoneResponse
+    from .changelog_entry_response import ChangelogEntryResponse
+    from .channel_body import ChannelBody
+    from .channel_kind import ChannelKind, ChannelKindLiteral
+    from .chart_encodings import ChartEncodings
+    from .chart_options import ChartOptions
+    from .chart_type import ChartType, ChartTypeLiteral
+    from .check_name_availability_response_data import CheckNameAvailabilityResponseData
+    from .check_organization_name_availability_response_data import (
+        CheckOrganizationNameAvailabilityResponseData,
+    )
+    from .checkout_request import CheckoutRequest
+    from .classification_config import ClassificationConfig
+    from .classification_stats_response import ClassificationStatsResponse
+    from .cli_version_response import CliVersionResponse
+    from .clone_iceberg_table_request_body import CloneIcebergTableRequestBody
+    from .commit_request import CommitRequest
+    from .commit_response import CommitResponse
+    from .comparator import Comparator, ComparatorLiteral
+    from .complete_managed_postgresql_import_upload_request_body import (
+        CompleteManagedPostgresqlImportUploadRequestBody,
+    )
+    from .complete_multipart_upload_request import CompleteMultipartUploadRequest
+    from .completed_part_info import CompletedPartInfo
+    from .compute_dock_crd_partition import ComputeDockCrdPartition
+    from .compute_dock_crd_spec_response import ComputeDockCrdSpecResponse
+    from .compute_dock_partition_status import ComputeDockPartitionStatus
+    from .compute_dock_response import ComputeDockResponse
+    from .compute_engine_input import ComputeEngineInput, ComputeEngineInputLiteral
+    from .condition import Condition
+    from .condition_principal_attribute_equals_variant import (
+        ConditionPrincipalAttributeEqualsVariant,
+    )
+    from .condition_request_attribute_equals_variant import (
+        ConditionRequestAttributeEqualsVariant,
+    )
+    from .condition_view import ConditionView
+    from .configuration_model import ConfigurationModel, ConfigurationModelLiteral
+    from .connector_descriptor_response import ConnectorDescriptorResponse
+    from .console_authz_decision_log import ConsoleAuthzDecisionLog
+    from .console_config_feature_flag import (
+        ConsoleConfigFeatureFlag,
+        ConsoleConfigFeatureFlagLiteral,
+    )
+    from .container_app_crd_spec_response import ContainerAppCrdSpecResponse
+    from .container_app_metrics import ContainerAppMetrics
+    from .container_app_platform_url_response import ContainerAppPlatformUrlResponse
+    from .container_app_pod_info import ContainerAppPodInfo
+    from .container_app_port_input import ContainerAppPortInput
+    from .container_app_port_response import ContainerAppPortResponse
+    from .container_app_response import ContainerAppResponse
+    from .container_app_volume_usage_dto import ContainerAppVolumeUsageDto
+    from .container_app_volumes_response import ContainerAppVolumesResponse
+    from .container_row import ContainerRow
+    from .context_provider_response import ContextProviderResponse
+    from .contextual_restriction_response import ContextualRestrictionResponse
+    from .copilot_generate_request import CopilotGenerateRequest
+    from .copilot_generate_response import CopilotGenerateResponse
+    from .copilot_repair_context import CopilotRepairContext
+    from .copilot_turn import CopilotTurn
+    from .copilot_widget_proposal import CopilotWidgetProposal
+    from .copy_destination_config import CopyDestinationConfig
+    from .copy_destination_config_data_container_variant import (
+        CopyDestinationConfigDataContainerVariant,
+    )
+    from .copy_destination_config_harbor_bucket_variant import (
+        CopyDestinationConfigHarborBucketVariant,
+    )
+    from .copy_s3_source_config import CopyS3SourceConfig
+    from .copy_s3_source_config_data_container_variant import (
+        CopyS3SourceConfigDataContainerVariant,
+    )
+    from .copy_s3_source_config_harbor_bucket_variant import (
+        CopyS3SourceConfigHarborBucketVariant,
+    )
+    from .copy_source_config import CopySourceConfig
+    from .count_ref_request import CountRefRequest
+    from .count_secrets_response import CountSecretsResponse
+    from .crd_owner import CrdOwner
+    from .crd_owner_gitops_variant import CrdOwnerGitopsVariant
+    from .crd_owner_pipeline_variant import CrdOwnerPipelineVariant
+    from .crd_owner_ui_variant import CrdOwnerUiVariant
+    from .crd_owner_unknown_variant import CrdOwnerUnknownVariant
+    from .crd_status_snapshot import CrdStatusSnapshot
+    from .create_action_type_request import CreateActionTypeRequest
+    from .create_ai_agent_request import CreateAiAgentRequest
+    from .create_airflow_connection_request import CreateAirflowConnectionRequest
+    from .create_airflow_crd_request_body import CreateAirflowCrdRequestBody
+    from .create_api_key_request import CreateApiKeyRequest
+    from .create_api_key_response import CreateApiKeyResponse
+    from .create_app_instance_crd_request_body import CreateAppInstanceCrdRequestBody
+    from .create_backup_target_crd_request_body import CreateBackupTargetCrdRequestBody
+    from .create_compute_dock_crd_request_body import CreateComputeDockCrdRequestBody
+    from .create_connector_ingest_request import CreateConnectorIngestRequest
+    from .create_container_app_crd_request_body import CreateContainerAppCrdRequestBody
+    from .create_context_enricher_pipeline_request import (
+        CreateContextEnricherPipelineRequest,
+    )
+    from .create_context_provider_body import CreateContextProviderBody
+    from .create_contextual_restriction_body import CreateContextualRestrictionBody
+    from .create_copy_pipeline_request import CreateCopyPipelineRequest
+    from .create_dagster_crd_request_body import CreateDagsterCrdRequestBody
+    from .create_dashboard_request import CreateDashboardRequest
+    from .create_data_dock_catalog_request import CreateDataDockCatalogRequest
+    from .create_data_dock_catalog_response import CreateDataDockCatalogResponse
+    from .create_data_dock_request_body import CreateDataDockRequestBody
+    from .create_dev_workstation_request import CreateDevWorkstationRequest
+    from .create_domain_verification_request_body import (
+        CreateDomainVerificationRequestBody,
+    )
+    from .create_faker_schema_request import CreateFakerSchemaRequest
+    from .create_faker_table_request import CreateFakerTableRequest
+    from .create_faker_table_structured_request import CreateFakerTableStructuredRequest
+    from .create_file_router_pipeline_request import CreateFileRouterPipelineRequest
+    from .create_file_sorter_request import CreateFileSorterRequest
+    from .create_forgejo_runner_request import CreateForgejoRunnerRequest
+    from .create_g_drive_pipeline_request import CreateGDrivePipelineRequest
+    from .create_github_connection_request import CreateGithubConnectionRequest
+    from .create_github_runner_request import CreateGithubRunnerRequest
+    from .create_grant_request_body import CreateGrantRequestBody
+    from .create_group_request_body import CreateGroupRequestBody
+    from .create_harbor_crd_request_body import CreateHarborCrdRequestBody
+    from .create_hf_bucket_request import CreateHfBucketRequest
+    from .create_hf_key_value_cache_crd_request_body import (
+        CreateHfKeyValueCacheCrdRequestBody,
+    )
+    from .create_iceberg_data_container_request_body import (
+        CreateIcebergDataContainerRequestBody,
+    )
+    from .create_iceberg_table_metadata_request import CreateIcebergTableMetadataRequest
+    from .create_identity_provider_request import CreateIdentityProviderRequest
+    from .create_inbound_email_pipeline_request import CreateInboundEmailPipelineRequest
+    from .create_invitation_request import CreateInvitationRequest
+    from .create_kafka_hf_service_request import CreateKafkaHfServiceRequest
+    from .create_kafka_hf_topic_request import CreateKafkaHfTopicRequest
+    from .create_link_type_request import CreateLinkTypeRequest
+    from .create_managed_postgresql_backup_crd_request_body import (
+        CreateManagedPostgresqlBackupCrdRequestBody,
+    )
+    from .create_managed_postgresql_crd_request_body import (
+        CreateManagedPostgresqlCrdRequestBody,
+    )
+    from .create_managed_postgresql_import_crd_request_body import (
+        CreateManagedPostgresqlImportCrdRequestBody,
+    )
+    from .create_managed_postgresql_user_crd_request_body import (
+        CreateManagedPostgresqlUserCrdRequestBody,
+    )
+    from .create_medallion_schema_request import CreateMedallionSchemaRequest
+    from .create_model_serving_request import CreateModelServingRequest
+    from .create_nextflow_crd_request_body import CreateNextflowCrdRequestBody
+    from .create_object_type_request import CreateObjectTypeRequest
+    from .create_open_data_pipeline_request import CreateOpenDataPipelineRequest
+    from .create_or_update_egress_allowlist_request import (
+        CreateOrUpdateEgressAllowlistRequest,
+    )
+    from .create_organization_policy_request_body import (
+        CreateOrganizationPolicyRequestBody,
+    )
+    from .create_organization_request_body import CreateOrganizationRequestBody
+    from .create_page_splitter_pipeline_request import CreatePageSplitterPipelineRequest
+    from .create_pipeline_request_v2 import CreatePipelineRequestV2
+    from .create_pipeline_request_v2_context_enricher_variant import (
+        CreatePipelineRequestV2ContextEnricherVariant,
+    )
+    from .create_pipeline_request_v2_copy_variant import (
+        CreatePipelineRequestV2CopyVariant,
+    )
+    from .create_pipeline_request_v2_file_router_variant import (
+        CreatePipelineRequestV2FileRouterVariant,
+    )
+    from .create_pipeline_request_v2_file_sorter_variant import (
+        CreatePipelineRequestV2FileSorterVariant,
+    )
+    from .create_pipeline_request_v2_inbound_email_variant import (
+        CreatePipelineRequestV2InboundEmailVariant,
+    )
+    from .create_pipeline_request_v2_open_data_variant import (
+        CreatePipelineRequestV2OpenDataVariant,
+    )
+    from .create_pipeline_request_v2_page_splitter_variant import (
+        CreatePipelineRequestV2PageSplitterVariant,
+    )
+    from .create_pipeline_request_v2_share_point_variant import (
+        CreatePipelineRequestV2SharePointVariant,
+    )
+    from .create_pipeline_request_v2_trino_variant import (
+        CreatePipelineRequestV2TrinoVariant,
+    )
+    from .create_pipeline_request_v2g_drive_variant import (
+        CreatePipelineRequestV2gDriveVariant,
+    )
+    from .create_pipeline_request_v2s3_copy_variant import (
+        CreatePipelineRequestV2s3CopyVariant,
+    )
+    from .create_postgresql_data_container_request_body import (
+        CreatePostgresqlDataContainerRequestBody,
+    )
+    from .create_property_definition_request import CreatePropertyDefinitionRequest
+    from .create_ref_request import CreateRefRequest
+    from .create_registry_project_request_body import CreateRegistryProjectRequestBody
+    from .create_s3_copy_pipeline_request import CreateS3CopyPipelineRequest
+    from .create_saved_query_request import CreateSavedQueryRequest
+    from .create_secret_request_body import CreateSecretRequestBody
+    from .create_service_account_crd_request_body import (
+        CreateServiceAccountCrdRequestBody,
+    )
+    from .create_service_link_request_body import CreateServiceLinkRequestBody
+    from .create_session_request import CreateSessionRequest
+    from .create_session_response import CreateSessionResponse
+    from .create_share_point_pipeline_request import CreateSharePointPipelineRequest
+    from .create_signup_request_body import CreateSignupRequestBody
+    from .create_signup_request_response import CreateSignupRequestResponse
+    from .create_skill_registry_request import CreateSkillRegistryRequest
+    from .create_skill_request import CreateSkillRequest
+    from .create_support_message_request import CreateSupportMessageRequest
+    from .create_support_ticket_request import CreateSupportTicketRequest
+    from .create_table_classification_body import CreateTableClassificationBody
+    from .create_trino_pipeline_request import CreateTrinoPipelineRequest
+    from .create_user import CreateUser
+    from .create_workstation_template_request import CreateWorkstationTemplateRequest
+    from .credential_location import CredentialLocation, CredentialLocationLiteral
+    from .credit_balance import CreditBalance
+    from .credit_budgets_response import CreditBudgetsResponse
+    from .credit_ledger_line import CreditLedgerLine
+    from .credit_ledger_response import CreditLedgerResponse
+    from .credit_spend_by_model import CreditSpendByModel
+    from .credit_spend_by_model_response import CreditSpendByModelResponse
+    from .custom_domain_availability_response import CustomDomainAvailabilityResponse
+    from .custom_domain_dns_record import CustomDomainDnsRecord
+    from .custom_domain_holder import CustomDomainHolder
+    from .custom_domain_input import CustomDomainInput
+    from .custom_domain_response import CustomDomainResponse
+    from .custom_domain_target_response import CustomDomainTargetResponse
+    from .custom_domain_tls_mode_input import (
+        CustomDomainTlsModeInput,
+        CustomDomainTlsModeInputLiteral,
+    )
+    from .custom_flavor_bounds_dto import CustomFlavorBoundsDto
+    from .custom_metric_names_response import CustomMetricNamesResponse
+    from .custom_metric_series_dto import CustomMetricSeriesDto
+    from .custom_metrics_query_request import CustomMetricsQueryRequest
+    from .custom_metrics_query_response import CustomMetricsQueryResponse
+    from .custom_resource_input import CustomResourceInput
+    from .dagster_crd_spec_response import DagsterCrdSpecResponse
+    from .dagster_response import DagsterResponse
+    from .dashboard import Dashboard
+    from .dashboard_status import DashboardStatus, DashboardStatusLiteral
+    from .dashboard_summary import DashboardSummary
+    from .dashboard_variable import DashboardVariable
+    from .dashboard_version_summary import DashboardVersionSummary
+    from .dashboard_widget import DashboardWidget
+    from .data_container_overview import DataContainerOverview
+    from .data_dock import DataDock
+    from .data_dock_catalog_info import DataDockCatalogInfo
+    from .data_dock_catalog_kind import DataDockCatalogKind, DataDockCatalogKindLiteral
+    from .data_dock_external_response_data import DataDockExternalResponseData
+    from .data_dock_internet_exposure_response import DataDockInternetExposureResponse
+    from .data_dock_kind import DataDockKind
+    from .data_dock_kind_external_response import DataDockKindExternalResponse
+    from .data_dock_kind_external_response_trino_internal_variant import (
+        DataDockKindExternalResponseTrinoInternalVariant,
+    )
+    from .data_dock_kind_request import DataDockKindRequest
+    from .data_dock_kind_request_trino_internal_variant import (
+        DataDockKindRequestTrinoInternalVariant,
+    )
+    from .data_dock_kind_trino_internal_variant import DataDockKindTrinoInternalVariant
+    from .data_dock_resource_groups_response import DataDockResourceGroupsResponse
+    from .data_dock_search_request import DataDockSearchRequest
+    from .data_dock_search_response import DataDockSearchResponse
+    from .data_dock_search_result_item import DataDockSearchResultItem
+    from .data_dock_security_settings_response import DataDockSecuritySettingsResponse
+    from .data_dock_status import DataDockStatus, DataDockStatusLiteral
+    from .data_dock_type import DataDockType, DataDockTypeLiteral
+    from .declared_link import DeclaredLink
+    from .declared_network import DeclaredNetwork
+    from .deduping_strategy import DedupingStrategy
+    from .delete_directory_response import DeleteDirectoryResponse
+    from .delete_preview_downstream import DeletePreviewDownstream
+    from .delete_preview_response import DeletePreviewResponse
+    from .delete_warning import DeleteWarning
+    from .destination_config import DestinationConfig
+    from .dev_workstation_audit_status import DevWorkstationAuditStatus
+    from .dev_workstation_egress_flows_response import DevWorkstationEgressFlowsResponse
+    from .dev_workstation_egress_response import DevWorkstationEgressResponse
+    from .dev_workstation_metrics import DevWorkstationMetrics
+    from .dev_workstation_network_response import DevWorkstationNetworkResponse
+    from .dev_workstation_response import DevWorkstationResponse
+    from .dev_workstation_setup_report_response import DevWorkstationSetupReportResponse
+    from .dev_workstation_status_response import DevWorkstationStatusResponse
+    from .dev_workstation_transcript_entry import DevWorkstationTranscriptEntry
+    from .discard_request import DiscardRequest
+    from .discovery_response import DiscoveryResponse
+    from .domain_verification_response import DomainVerificationResponse
+    from .domain_verification_state_dto import (
+        DomainVerificationStateDto,
+        DomainVerificationStateDtoLiteral,
+    )
+    from .download_response import DownloadResponse
+    from .download_service_account_response import DownloadServiceAccountResponse
+    from .duplicate_dashboard_request import DuplicateDashboardRequest
+    from .dynamic_label import DynamicLabel
+    from .dynamic_label_placeholder import DynamicLabelPlaceholder
+    from .effect import Effect, EffectLiteral
+    from .effective_security_settings_response import EffectiveSecuritySettingsResponse
+    from .egress_allowlist_response import EgressAllowlistResponse
+    from .egress_destination_kind_dto import (
+        EgressDestinationKindDto,
+        EgressDestinationKindDtoLiteral,
+    )
+    from .egress_flow_summary_dto import EgressFlowSummaryDto
+    from .egress_verdict_dto import EgressVerdictDto, EgressVerdictDtoLiteral
+    from .email_auth_policy import EmailAuthPolicy, EmailAuthPolicyLiteral
+    from .enable_sql_engine_request import EnableSqlEngineRequest
+    from .enable_sql_engine_response import EnableSqlEngineResponse
+    from .engine import Engine, EngineLiteral
+    from .env_var_input import EnvVarInput
+    from .env_var_spec_response import EnvVarSpecResponse
+    from .environment_map_node import EnvironmentMapNode
+    from .environment_map_response import EnvironmentMapResponse
+    from .execute_action_request import ExecuteActionRequest
+    from .execute_request import ExecuteRequest
+    from .exposed_table_ref import ExposedTableRef
+    from .exposure_mode import ExposureMode, ExposureModeLiteral
+    from .faker_field_type import FakerFieldType
+    from .faker_schema_overview import FakerSchemaOverview
+    from .faker_table_field_options import FakerTableFieldOptions
+    from .faker_table_fields import FakerTableFields
+    from .faker_table_overview import FakerTableOverview
+    from .faker_table_template import FakerTableTemplate
+    from .file_content import FileContent
+    from .file_import_result import FileImportResult
+    from .file_mount_input import FileMountInput
+    from .file_mount_response import FileMountResponse
+    from .file_mount_source_input import FileMountSourceInput
+    from .file_mount_source_input_inline_variant import (
+        FileMountSourceInputInlineVariant,
+    )
+    from .file_mount_source_input_secret_manager_variant import (
+        FileMountSourceInputSecretManagerVariant,
+    )
+    from .file_mount_source_response import FileMountSourceResponse
+    from .file_mount_source_response_inline_variant import (
+        FileMountSourceResponseInlineVariant,
+    )
+    from .file_mount_source_response_secret_manager_variant import (
+        FileMountSourceResponseSecretManagerVariant,
+    )
+    from .file_preview import FilePreview
+    from .file_sorter_destination_config import FileSorterDestinationConfig
+    from .file_sorter_routing_config import FileSorterRoutingConfig
+    from .file_sorter_source_config import FileSorterSourceConfig
+    from .file_sorter_source_config_data_container_variant import (
+        FileSorterSourceConfigDataContainerVariant,
+    )
+    from .file_sorter_source_config_harbor_bucket_variant import (
+        FileSorterSourceConfigHarborBucketVariant,
+    )
+    from .finding import Finding
+    from .fixable_counts import FixableCounts
+    from .flow_direction import FlowDirection, FlowDirectionLiteral
+    from .flow_verdict import FlowVerdict, FlowVerdictLiteral
+    from .forgejo_repo_entry import ForgejoRepoEntry
+    from .forgejo_runner_response import ForgejoRunnerResponse
+    from .forgejo_runner_status_response import ForgejoRunnerStatusResponse
+    from .g_drive_extraction_config import GDriveExtractionConfig
+    from .g_drive_extraction_type import (
+        GDriveExtractionType,
+        GDriveExtractionTypeLiteral,
+    )
+    from .g_drive_source_config import GDriveSourceConfig
+    from .gc_status_response import GcStatusResponse
+    from .generate_ontology_request import GenerateOntologyRequest
+    from .get_console_config_response import GetConsoleConfigResponse
+    from .get_faker_field_types_response import GetFakerFieldTypesResponse
+    from .get_faker_schema_response import GetFakerSchemaResponse
+    from .get_faker_table_response import GetFakerTableResponse
+    from .get_faker_tables_response import GetFakerTablesResponse
+    from .get_run_response import GetRunResponse
+    from .git_diff import GitDiff
+    from .git_file_status import GitFileStatus
+    from .git_repo_status import GitRepoStatus
+    from .github_connection_credential_dto import GithubConnectionCredentialDto
+    from .github_connection_credential_dto_github_app_variant import (
+        GithubConnectionCredentialDtoGithubAppVariant,
+    )
+    from .github_connection_credential_dto_pat_variant import (
+        GithubConnectionCredentialDtoPatVariant,
+    )
+    from .github_connection_response import GithubConnectionResponse
+    from .github_connection_target import GithubConnectionTarget
+    from .github_connection_target_kind import (
+        GithubConnectionTargetKind,
+        GithubConnectionTargetKindLiteral,
+    )
+    from .github_runner_egress_mode_dto import (
+        GithubRunnerEgressModeDto,
+        GithubRunnerEgressModeDtoLiteral,
+    )
+    from .github_runner_pool_egress_flows_response import (
+        GithubRunnerPoolEgressFlowsResponse,
+    )
+    from .github_runner_response import GithubRunnerResponse
+    from .github_runner_scope import GithubRunnerScope
+    from .github_runner_scope_org_variant import GithubRunnerScopeOrgVariant
+    from .github_runner_scope_repo_variant import GithubRunnerScopeRepoVariant
+    from .github_runner_status_response import GithubRunnerStatusResponse
+    from .gpg_public_key import GpgPublicKey
+    from .gpu_availability_response import GpuAvailabilityResponse
+    from .gpu_consumer_view import GpuConsumerView
+    from .gpu_fleet_summary import GpuFleetSummary
+    from .gpu_node_view import GpuNodeView
+    from .gpu_resources_response import GpuResourcesResponse
+    from .grant import Grant
+    from .group import Group
+    from .group_member import GroupMember
+    from .harbor import Harbor
+    from .harbor_network_isolation_response import HarborNetworkIsolationResponse
+    from .harbor_posture import HarborPosture
+    from .harbor_ref import HarborRef
+    from .harbor_storage_binding_view import HarborStorageBindingView
+    from .health_thresholds import HealthThresholds
+    from .hf_bucket_detail import HfBucketDetail
+    from .hf_bucket_view import HfBucketView
+    from .hf_collumn import HfCollumn
+    from .hf_data_type import HfDataType, HfDataTypeLiteral
+    from .hf_key_value_cache_crd_spec_response import HfKeyValueCacheCrdSpecResponse
+    from .hf_key_value_cache_response import HfKeyValueCacheResponse
+    from .hf_table import HfTable
+    from .histogram_bucket_dto import HistogramBucketDto
+    from .iceberg_column_definition import IcebergColumnDefinition
+    from .iceberg_connector_data_container import IcebergConnectorDataContainer
+    from .iceberg_health_report import IcebergHealthReport
+    from .iceberg_health_scan import IcebergHealthScan
+    from .iceberg_health_summary import IcebergHealthSummary
+    from .iceberg_optimize_config import IcebergOptimizeConfig
+    from .iceberg_optimize_run import IcebergOptimizeRun
+    from .iceberg_optimize_summary import IcebergOptimizeSummary
+    from .iceberg_schema_metadata import IcebergSchemaMetadata
+    from .iceberg_table_health import IcebergTableHealth
+    from .iceberg_table_metadata import IcebergTableMetadata
+    from .iceberg_table_response_data import IcebergTableResponseData
+    from .identity_provider import IdentityProvider
+    from .identity_provider_kind import (
+        IdentityProviderKind,
+        IdentityProviderKindLiteral,
+    )
+    from .image_posture import ImagePosture
+    from .image_ref import ImageRef
+    from .image_scan import ImageScan
+    from .image_scan_detail import ImageScanDetail
+    from .imap_transport_config import ImapTransportConfig
+    from .import_api_extra_filter import ImportApiExtraFilter
+    from .import_column_type import ImportColumnType, ImportColumnTypeLiteral
+    from .import_file_format import ImportFileFormat, ImportFileFormatLiteral
+    from .imported_column import ImportedColumn
+    from .inbound_email_destination_config import InboundEmailDestinationConfig
+    from .inbound_email_destination_config_data_container_variant import (
+        InboundEmailDestinationConfigDataContainerVariant,
+    )
+    from .inbound_email_destination_config_harbor_bucket_variant import (
+        InboundEmailDestinationConfigHarborBucketVariant,
+    )
+    from .inbound_email_extraction_config import InboundEmailExtractionConfig
+    from .inbound_email_security_config import InboundEmailSecurityConfig
+    from .inbound_email_source_config import InboundEmailSourceConfig
+    from .inbound_email_source_config_imap_variant import (
+        InboundEmailSourceConfigImapVariant,
+    )
+    from .instance_page import InstancePage
+    from .intended_use import IntendedUse, IntendedUseLiteral
+    from .internet_exposure_state import (
+        InternetExposureState,
+        InternetExposureStateLiteral,
+    )
+    from .invitation_identity_provider import InvitationIdentityProvider
+    from .invitation_preview import InvitationPreview
+    from .issue_s3_key_request import IssueS3KeyRequest
+    from .issue_scoped_s3_key_request import IssueScopedS3KeyRequest
+    from .issued_s3_key import IssuedS3Key
+    from .issued_scoped_s3_key import IssuedScopedS3Key
+    from .kafka_consumer_group import KafkaConsumerGroup
+    from .kafka_hf_service_response import KafkaHfServiceResponse
+    from .kafka_hf_topic_response import KafkaHfTopicResponse
+    from .kafka_metadata import KafkaMetadata
+    from .kafka_topic_info import KafkaTopicInfo
+    from .kpi_threshold import KpiThreshold
+    from .label import Label
+    from .label_type_dynamic_variant import LabelTypeDynamicVariant
+    from .label_type_static_variant import LabelTypeStaticVariant
+    from .launch_nextflow_run_request_body import LaunchNextflowRunRequestBody
+    from .link_type import LinkType
+    from .list_audit_log_item import ListAuditLogItem
+    from .list_changelogs_response import ListChangelogsResponse
+    from .list_connectors_response import ListConnectorsResponse
+    from .list_context_providers_response import ListContextProvidersResponse
+    from .list_contextual_restrictions_response import (
+        ListContextualRestrictionsResponse,
+    )
+    from .list_quota_profiles_response import ListQuotaProfilesResponse
+    from .list_runs_response import ListRunsResponse
+    from .list_secrets_response import ListSecretsResponse
+    from .list_security_decisions_response import ListSecurityDecisionsResponse
+    from .list_service_accounts_response_data import ListServiceAccountsResponseData
+    from .list_table_classifications_response import ListTableClassificationsResponse
+    from .list_user_attributes_response import ListUserAttributesResponse
+    from .live_audit_log import LiveAuditLog
+    from .log_entry_dto import LogEntryDto
+    from .log_level import LogLevel, LogLevelLiteral
+    from .log_source_dto import LogSourceDto
+    from .log_stream import LogStream, LogStreamLiteral
+    from .managed_mail_config_response import ManagedMailConfigResponse
+    from .managed_postgresql_backup_crd_response import (
+        ManagedPostgresqlBackupCrdResponse,
+    )
+    from .managed_postgresql_backup_response import ManagedPostgresqlBackupResponse
+    from .managed_postgresql_backups_page import ManagedPostgresqlBackupsPage
+    from .managed_postgresql_crd_spec_response import ManagedPostgresqlCrdSpecResponse
+    from .managed_postgresql_import_compression import (
+        ManagedPostgresqlImportCompression,
+        ManagedPostgresqlImportCompressionLiteral,
+    )
+    from .managed_postgresql_import_condition import ManagedPostgresqlImportCondition
+    from .managed_postgresql_import_crd_response import (
+        ManagedPostgresqlImportCrdResponse,
+    )
+    from .managed_postgresql_import_created_log import ManagedPostgresqlImportCreatedLog
+    from .managed_postgresql_import_format import (
+        ManagedPostgresqlImportFormat,
+        ManagedPostgresqlImportFormatLiteral,
+    )
+    from .managed_postgresql_import_phase import (
+        ManagedPostgresqlImportPhase,
+        ManagedPostgresqlImportPhaseLiteral,
+    )
+    from .managed_postgresql_import_response import ManagedPostgresqlImportResponse
+    from .managed_postgresql_import_upload import ManagedPostgresqlImportUpload
+    from .managed_postgresql_import_upload_multipart_variant import (
+        ManagedPostgresqlImportUploadMultipartVariant,
+    )
+    from .managed_postgresql_import_upload_simple_variant import (
+        ManagedPostgresqlImportUploadSimpleVariant,
+    )
+    from .managed_postgresql_imports_page import ManagedPostgresqlImportsPage
+    from .managed_postgresql_response import ManagedPostgresqlResponse
+    from .managed_postgresql_user_crd_spec_response import (
+        ManagedPostgresqlUserCrdSpecResponse,
+    )
+    from .managed_postgresql_user_response import ManagedPostgresqlUserResponse
+    from .map_badge import MapBadge
+    from .medallion_tier import MedallionTier, MedallionTierLiteral
+    from .message_attachment import MessageAttachment
+    from .message_author_kind import MessageAuthorKind, MessageAuthorKindLiteral
+    from .message_part import MessagePart
+    from .message_part_file_variant import MessagePartFileVariant
+    from .message_part_patch_variant import MessagePartPatchVariant
+    from .message_part_reasoning_variant import MessagePartReasoningVariant
+    from .message_part_text_variant import MessagePartTextVariant
+    from .message_part_tool_variant import MessagePartToolVariant
+    from .message_role import MessageRole, MessageRoleLiteral
+    from .metadata_storage_config import MetadataStorageConfig
+    from .metric_panel_dto import MetricPanelDto
+    from .metric_point_dto import MetricPointDto
+    from .metric_series_dto import MetricSeriesDto
+    from .metrics_range import MetricsRange, MetricsRangeLiteral
+    from .model_catalog_response import ModelCatalogResponse
+    from .model_config import ModelConfig
+    from .model_option import ModelOption
+    from .model_protocol import ModelProtocol, ModelProtocolLiteral
+    from .model_resources import ModelResources
+    from .model_runtime import ModelRuntime, ModelRuntimeLiteral
+    from .model_serving_phase import ModelServingPhase, ModelServingPhaseLiteral
+    from .model_serving_response import ModelServingResponse
+    from .model_type import ModelType, ModelTypeLiteral
+    from .model_usage import ModelUsage
+    from .model_usage_time_point import ModelUsageTimePoint
+    from .multipart_part_url import MultipartPartUrl
+    from .network_isolation_view import (
+        NetworkIsolationView,
+        NetworkIsolationViewLiteral,
+    )
+    from .nextflow_crd_response import NextflowCrdResponse
+    from .nextflow_crd_status_response import NextflowCrdStatusResponse
+    from .nextflow_defaults_response import NextflowDefaultsResponse
+    from .nextflow_egress_request import NextflowEgressRequest
+    from .nextflow_head_request import NextflowHeadRequest
+    from .nextflow_pod_role import NextflowPodRole, NextflowPodRoleLiteral
+    from .nextflow_response import NextflowResponse
+    from .nextflow_run_counts_response import NextflowRunCountsResponse
+    from .nextflow_run_detail_response import NextflowRunDetailResponse
+    from .nextflow_run_response import NextflowRunResponse
+    from .nextflow_run_task_response import NextflowRunTaskResponse
+    from .nextflow_scm_platform import NextflowScmPlatform, NextflowScmPlatformLiteral
+    from .nextflow_scm_request import NextflowScmRequest
+    from .nextflow_storage_request import NextflowStorageRequest
+    from .nextflow_task_quota_request import NextflowTaskQuotaRequest
+    from .node_tier import NodeTier, NodeTierLiteral
+    from .normalized_message import NormalizedMessage
+    from .notification_channel_dto import NotificationChannelDto
+    from .object_instance import ObjectInstance
+    from .object_type import ObjectType
+    from .object_type_with_properties import ObjectTypeWithProperties
+    from .observed_flow import ObservedFlow
+    from .observed_flows import ObservedFlows
+    from .oci_registry_auth import OciRegistryAuth
+    from .oci_registry_config_value import OciRegistryConfigValue
+    from .ocr_provider_config import OcrProviderConfig
+    from .ocr_provider_config_local_variant import OcrProviderConfigLocalVariant
+    from .ocr_provider_config_mistral_variant import OcrProviderConfigMistralVariant
+    from .ontology_proposal import OntologyProposal
+    from .opa_decision_log import OpaDecisionLog
+    from .open_data_catalog_response import OpenDataCatalogResponse
+    from .open_data_column_response import OpenDataColumnResponse
+    from .open_data_dataset_response import OpenDataDatasetResponse
+    from .open_data_source_config import OpenDataSourceConfig
+    from .optimize_operation_result import OptimizeOperationResult
+    from .optimize_run_metrics import OptimizeRunMetrics
+    from .optimize_status_ack import OptimizeStatusAck
+    from .optimize_table_result import OptimizeTableResult
+    from .org import Org
+    from .org_feature import OrgFeature, OrgFeatureLiteral
+    from .org_feature_state import OrgFeatureState
+    from .org_features_response import OrgFeaturesResponse
+    from .org_posture import OrgPosture
+    from .org_ref import OrgRef
+    from .org_rescan_request_body import OrgRescanRequestBody
+    from .org_security_settings_response import OrgSecuritySettingsResponse
+    from .org_storage_view import OrgStorageView
+    from .org_user_attributes_response import OrgUserAttributesResponse
+    from .org_workload_scan_settings_response import OrgWorkloadScanSettingsResponse
+    from .organization_invitation import OrganizationInvitation
+    from .organization_overview_response import OrganizationOverviewResponse
+    from .organization_policy import OrganizationPolicy
+    from .organization_quota_response import OrganizationQuotaResponse
+    from .organization_workload_view import OrganizationWorkloadView
+    from .paginated_response_audit_entry import PaginatedResponseAuditEntry
+    from .paginated_response_audit_entry_data_item import (
+        PaginatedResponseAuditEntryDataItem,
+    )
+    from .paginated_response_list_audit_log_item import (
+        PaginatedResponseListAuditLogItem,
+    )
+    from .paginated_response_list_audit_log_item_data_item import (
+        PaginatedResponseListAuditLogItemDataItem,
+    )
+    from .pagination_meta import PaginationMeta
+    from .panel_kind import PanelKind, PanelKindLiteral
+    from .partition_input import PartitionInput
+    from .patch_airflow_connection_request import PatchAirflowConnectionRequest
+    from .patch_airflow_crd_request_body import PatchAirflowCrdRequestBody
+    from .patch_app_instance_request_body import PatchAppInstanceRequestBody
+    from .patch_backup_target_crd_request_body import PatchBackupTargetCrdRequestBody
+    from .patch_compute_dock_crd_request_body import PatchComputeDockCrdRequestBody
+    from .patch_compute_dock_crd_response import PatchComputeDockCrdResponse
+    from .patch_container_app_crd_request_body import PatchContainerAppCrdRequestBody
+    from .patch_container_app_request_body import PatchContainerAppRequestBody
+    from .patch_dagster_crd_request_body import PatchDagsterCrdRequestBody
+    from .patch_harbor_storage_binding_request import PatchHarborStorageBindingRequest
+    from .patch_hf_bucket_request import PatchHfBucketRequest
+    from .patch_hf_key_value_cache_crd_request_body import (
+        PatchHfKeyValueCacheCrdRequestBody,
+    )
+    from .patch_managed_postgresql_crd_request_body import (
+        PatchManagedPostgresqlCrdRequestBody,
+    )
+    from .patch_managed_postgresql_user_crd_request_body import (
+        PatchManagedPostgresqlUserCrdRequestBody,
+    )
+    from .patch_model_serving_request import PatchModelServingRequest
+    from .patch_nextflow_crd_request_body import PatchNextflowCrdRequestBody
+    from .patch_org_storage_request import PatchOrgStorageRequest
+    from .pending_permission import PendingPermission
+    from .pending_question import PendingQuestion
+    from .permission_action import PermissionAction, PermissionActionLiteral
+    from .permission_catalog_entry import PermissionCatalogEntry
+    from .permission_key import PermissionKey, PermissionKeyLiteral
+    from .permission_level import PermissionLevel, PermissionLevelLiteral
+    from .permission_policy_view import PermissionPolicyView
+    from .permission_reply import PermissionReply, PermissionReplyLiteral
+    from .permission_reply_request import PermissionReplyRequest
+    from .persistence_input import PersistenceInput
+    from .persistence_response import PersistenceResponse
+    from .pipeline_detail_field import PipelineDetailField
+    from .pipeline_detail_group import PipelineDetailGroup
+    from .pipeline_detail_response import PipelineDetailResponse
+    from .pipeline_field_reference import PipelineFieldReference
+    from .pipeline_field_reference_bucket_variant import (
+        PipelineFieldReferenceBucketVariant,
+    )
+    from .pipeline_field_reference_credential_variant import (
+        PipelineFieldReferenceCredentialVariant,
+    )
+    from .pipeline_field_reference_shared_model_variant import (
+        PipelineFieldReferenceSharedModelVariant,
+    )
+    from .pipeline_field_reference_table_variant import (
+        PipelineFieldReferenceTableVariant,
+    )
+    from .pipeline_metadata import PipelineMetadata
+    from .pipeline_response_data import PipelineResponseData
+    from .pipeline_run import PipelineRun
+    from .pipeline_run_status import PipelineRunStatus, PipelineRunStatusLiteral
+    from .pipeline_stats import PipelineStats
+    from .pipeline_status_filter import (
+        PipelineStatusFilter,
+        PipelineStatusFilterLiteral,
+    )
+    from .pipeline_type import PipelineType, PipelineTypeLiteral
+    from .pipeline_type_count import PipelineTypeCount
+    from .pipelines_page import PipelinesPage
+    from .pipelines_stats import PipelinesStats
+    from .pitr_request import PitrRequest
+    from .platform import Platform
+    from .platform_admin_action_log import PlatformAdminActionLog
+    from .policy_preset import PolicyPreset, PolicyPresetLiteral
+    from .port_protocol import PortProtocol, PortProtocolLiteral
+    from .post_message_request import PostMessageRequest
+    from .postgresql_connector_detail import PostgresqlConnectorDetail
+    from .pr_checks import PrChecks, PrChecksLiteral
+    from .pr_request import PrRequest
+    from .pr_response import PrResponse
+    from .pr_summary import PrSummary
+    from .prepare_archive_import_request import PrepareArchiveImportRequest
+    from .prepare_archive_import_response import PrepareArchiveImportResponse
+    from .prepare_archive_import_response_multipart_variant import (
+        PrepareArchiveImportResponseMultipartVariant,
+    )
+    from .prepare_archive_import_response_simple_variant import (
+        PrepareArchiveImportResponseSimpleVariant,
+    )
+    from .prepare_managed_postgresql_import_upload_request_body import (
+        PrepareManagedPostgresqlImportUploadRequestBody,
+    )
+    from .prepare_managed_postgresql_import_upload_response import (
+        PrepareManagedPostgresqlImportUploadResponse,
+    )
+    from .preview_port import PreviewPort
+    from .preview_ports_response import PreviewPortsResponse
+    from .preview_posture import PreviewPosture, PreviewPostureLiteral
+    from .principal_usage import PrincipalUsage
+    from .principal_usage_time_point import PrincipalUsageTimePoint
+    from .property_definition import PropertyDefinition
+    from .proposed_link_type import ProposedLinkType
+    from .proposed_object_type import ProposedObjectType
+    from .proposed_property import ProposedProperty
+    from .public_signup_page_copy import PublicSignupPageCopy
+    from .query_history_entry import QueryHistoryEntry
+    from .query_history_page import QueryHistoryPage
+    from .query_result import QueryResult
+    from .query_result_column import QueryResultColumn
+    from .question_info import QuestionInfo
+    from .question_option import QuestionOption
+    from .question_reply_request import QuestionReplyRequest
+    from .quota_capacity_dimension import (
+        QuotaCapacityDimension,
+        QuotaCapacityDimensionLiteral,
+    )
+    from .quota_profile_response import QuotaProfileResponse
+    from .quota_resource_type import QuotaResourceType, QuotaResourceTypeLiteral
+    from .quota_status import QuotaStatus, QuotaStatusLiteral
+    from .quota_usage_item_response import QuotaUsageItemResponse
+    from .ref import Ref
+    from .ref_status import RefStatus, RefStatusLiteral
+    from .refresh_credentials_summary import RefreshCredentialsSummary
+    from .refresh_data_docks_response import RefreshDataDocksResponse
+    from .register_invitation_request import RegisterInvitationRequest
+    from .register_optimize_run_request import RegisterOptimizeRunRequest
+    from .register_optimize_run_response import RegisterOptimizeRunResponse
+    from .registry_project_response import RegistryProjectResponse
+    from .registry_project_usage_response import RegistryProjectUsageResponse
+    from .registry_response import RegistryResponse
+    from .registry_token_response import RegistryTokenResponse
+    from .registry_usage_response import RegistryUsageResponse
+    from .rename_terminal_request import RenameTerminalRequest
+    from .requested_size import RequestedSize, RequestedSizeLiteral
+    from .requester_kind import RequesterKind, RequesterKindLiteral
+    from .rescan_response import RescanResponse
+    from .rescan_scope import RescanScope, RescanScopeLiteral
+    from .resolved_grant import ResolvedGrant
+    from .resource_denial_count import ResourceDenialCount
+    from .resource_family import ResourceFamily
+    from .resource_kind import ResourceKind, ResourceKindLiteral
+    from .resource_logs_response import ResourceLogsResponse
+    from .resource_metrics_response import ResourceMetricsResponse
+    from .resource_mode import ResourceMode, ResourceModeLiteral
+    from .resource_origin import ResourceOrigin
+    from .resource_overview_response import ResourceOverviewResponse
+    from .resource_requirements_spec import ResourceRequirementsSpec
+    from .resource_source import ResourceSource, ResourceSourceLiteral
+    from .resource_spec import ResourceSpec
+    from .resource_tier import ResourceTier, ResourceTierLiteral
+    from .resource_tier_catalog_entry import ResourceTierCatalogEntry
+    from .resource_tier_catalog_response import ResourceTierCatalogResponse
+    from .restart_row import RestartRow
+    from .restore_from_backup import RestoreFromBackup
+    from .restriction_evaluation_result import RestrictionEvaluationResult
+    from .results_page import ResultsPage
+    from .revoked_s3_key import RevokedS3Key
+    from .rightsizing_direction import RightsizingDirection, RightsizingDirectionLiteral
+    from .rightsizing_suggestion_response import RightsizingSuggestionResponse
+    from .role import Role
+    from .runner_flavor_catalog_entry import RunnerFlavorCatalogEntry
+    from .runner_flavor_catalog_response import RunnerFlavorCatalogResponse
+    from .runner_flavor_dto import RunnerFlavorDto
+    from .runner_flavor_dto_c2_variant import RunnerFlavorDtoC2Variant
+    from .runner_flavor_dto_c3_variant import RunnerFlavorDtoC3Variant
+    from .runner_flavor_dto_c4_variant import RunnerFlavorDtoC4Variant
+    from .runner_flavor_dto_c8_variant import RunnerFlavorDtoC8Variant
+    from .runner_flavor_dto_custom_variant import RunnerFlavorDtoCustomVariant
+    from .runner_flavor_dto_l_variant import RunnerFlavorDtoLVariant
+    from .runner_flavor_dto_m_variant import RunnerFlavorDtoMVariant
+    from .runner_flavor_dto_s_variant import RunnerFlavorDtoSVariant
+    from .runner_flavor_dto_xl_variant import RunnerFlavorDtoXlVariant
+    from .runner_flavor_name import RunnerFlavorName, RunnerFlavorNameLiteral
+    from .runner_resources_dto import RunnerResourcesDto
+    from .runtime_alert_priority import (
+        RuntimeAlertPriority,
+        RuntimeAlertPriorityLiteral,
+    )
+    from .runtime_security_alert_log import RuntimeSecurityAlertLog
+    from .s3_gateway_decision_log import S3GatewayDecisionLog
+    from .s3_gateway_gate_denied_log import S3GatewayGateDeniedLog
+    from .s3_gateway_session_issued_log import S3GatewaySessionIssuedLog
+    from .s3_key_list_entry import S3KeyListEntry
+    from .s3_session_credentials import S3SessionCredentials
+    from .saved_queries_page import SavedQueriesPage
+    from .saved_query import SavedQuery
+    from .saved_query_sort import SavedQuerySort, SavedQuerySortLiteral
+    from .scan_pipeline_health import ScanPipelineHealth
+    from .scan_state import ScanState, ScanStateLiteral
+    from .scan_status import ScanStatus, ScanStatusLiteral
+    from .scan_summary import ScanSummary
+    from .scan_trigger import ScanTrigger, ScanTriggerLiteral
+    from .schedule_state import ScheduleState
+    from .scheduled_run_status import ScheduledRunStatus, ScheduledRunStatusLiteral
+    from .scm_branch import ScmBranch
+    from .scm_repository import ScmRepository
+    from .scoped_bucket_request import ScopedBucketRequest
+    from .search_mode import SearchMode, SearchModeLiteral
+    from .secret_metadata_response import SecretMetadataResponse
+    from .secret_ref import SecretRef
+    from .secret_ref_input import SecretRefInput
+    from .secret_ref_spec_response import SecretRefSpecResponse
+    from .secret_scope import SecretScope, SecretScopeLiteral
+    from .secret_type import SecretType, SecretTypeLiteral
+    from .secret_value import SecretValue
+    from .secret_value_json_variant import SecretValueJsonVariant
+    from .secret_value_oci_registry_config_variant import (
+        SecretValueOciRegistryConfigVariant,
+    )
+    from .secret_value_plaintext_variant import SecretValuePlaintextVariant
+    from .secret_value_response import SecretValueResponse
+    from .security_decision import SecurityDecision, SecurityDecisionLiteral
+    from .security_decision_log import SecurityDecisionLog
+    from .security_decision_log_response import SecurityDecisionLogResponse
+    from .security_resource_type import (
+        SecurityResourceType,
+        SecurityResourceTypeLiteral,
+    )
+    from .security_summary_response import SecuritySummaryResponse
+    from .sender_pattern import SenderPattern
+    from .sensitivity_level import SensitivityLevel, SensitivityLevelLiteral
+    from .service_account import ServiceAccount
+    from .service_account_attributes_response import ServiceAccountAttributesResponse
+    from .service_account_crd_config import ServiceAccountCrdConfig
+    from .service_link_kind import ServiceLinkKind, ServiceLinkKindLiteral
+    from .service_link_port import ServiceLinkPort
+    from .service_link_response import ServiceLinkResponse
+    from .service_ref import ServiceRef
+    from .session_summary import SessionSummary
+    from .session_workspace import SessionWorkspace
+    from .session_workspace_request import SessionWorkspaceRequest
+    from .set_api_key_rate_limits_request import SetApiKeyRateLimitsRequest
+    from .set_bindings_body import SetBindingsBody
+    from .set_key_budget_body import SetKeyBudgetBody
+    from .set_org_settings_body import SetOrgSettingsBody
+    from .set_organization_logs_retention_request_body import (
+        SetOrganizationLogsRetentionRequestBody,
+    )
+    from .set_role_permissions_request_body import SetRolePermissionsRequestBody
+    from .set_service_account_attributes_request import (
+        SetServiceAccountAttributesRequest,
+    )
+    from .set_thresholds_body import SetThresholdsBody
+    from .set_user_attributes_request import SetUserAttributesRequest
+    from .setup_outcome import SetupOutcome, SetupOutcomeLiteral
+    from .sha256_hash_deduping_strategy import Sha256HashDedupingStrategy
+    from .share_point_source_config import SharePointSourceConfig
+    from .shared_model_response import SharedModelResponse
+    from .sheet_preview import SheetPreview
+    from .sign_compute_dock_ssh_key_request import SignComputeDockSshKeyRequest
+    from .sign_compute_dock_ssh_key_response import SignComputeDockSshKeyResponse
+    from .signal_bindings_dto import SignalBindingsDto
+    from .signal_thresholds_dto import SignalThresholdsDto
+    from .signing_keys import SigningKeys
+    from .skill_registry_catalog_entry import SkillRegistryCatalogEntry
+    from .skill_registry_ref_dto import SkillRegistryRefDto
+    from .skill_registry_response import SkillRegistryResponse
+    from .skill_registry_scope_dto import (
+        SkillRegistryScopeDto,
+        SkillRegistryScopeDtoLiteral,
+    )
+    from .skill_response import SkillResponse
+    from .skipped_preview_port import SkippedPreviewPort
+    from .sort_dir import SortDir, SortDirLiteral
+    from .spend_budget import SpendBudget
+    from .spend_window import SpendWindow, SpendWindowLiteral
+    from .sql_copilot_repair_context import SqlCopilotRepairContext
+    from .sql_copilot_request import SqlCopilotRequest
+    from .sql_copilot_response import SqlCopilotResponse
+    from .start_health_scan_response import StartHealthScanResponse
+    from .storage_zone_view import StorageZoneView
+    from .support_ticket_event_response import SupportTicketEventResponse
+    from .support_ticket_message_response import SupportTicketMessageResponse
+    from .support_ticket_response import SupportTicketResponse
+    from .table_classification_response import TableClassificationResponse
+    from .table_column_response import TableColumnResponse
+    from .table_data_product_response import TableDataProductResponse
+    from .table_health_finding import TableHealthFinding
+    from .table_health_finding_kind import (
+        TableHealthFindingKind,
+        TableHealthFindingKindLiteral,
+    )
+    from .table_health_severity import TableHealthSeverity, TableHealthSeverityLiteral
+    from .tag_response import TagResponse
+    from .tags_response import TagsResponse
+    from .template_faker_field import TemplateFakerField
+    from .test_image_pull_failure import TestImagePullFailure
+    from .test_image_pull_failure_reason import (
+        TestImagePullFailureReason,
+        TestImagePullFailureReasonLiteral,
+    )
+    from .test_image_pull_request_body import TestImagePullRequestBody
+    from .test_image_pull_response import TestImagePullResponse
+    from .test_imap_connection_request import TestImapConnectionRequest
+    from .test_imap_connection_response import TestImapConnectionResponse
+    from .test_oci_login_failure import TestOciLoginFailure
+    from .test_oci_login_failure_reason import (
+        TestOciLoginFailureReason,
+        TestOciLoginFailureReasonLiteral,
+    )
+    from .test_oci_login_request_body import TestOciLoginRequestBody
+    from .test_oci_login_response import TestOciLoginResponse
+    from .test_oci_login_verdict import TestOciLoginVerdict, TestOciLoginVerdictLiteral
+    from .ticket_category import TicketCategory, TicketCategoryLiteral
+    from .ticket_priority import TicketPriority, TicketPriorityLiteral
+    from .ticket_status import TicketStatus, TicketStatusLiteral
+    from .timeseries_metric import TimeseriesMetric, TimeseriesMetricLiteral
+    from .tool_permission import ToolPermission
+    from .top_dimension import TopDimension, TopDimensionLiteral
+    from .transfer_dashboard_request import TransferDashboardRequest
+    from .trino_catalog import TrinoCatalog
+    from .trino_connector_descriptor_response import TrinoConnectorDescriptorResponse
+    from .trino_internal_config import TrinoInternalConfig
+    from .trino_internal_config_response import TrinoInternalConfigResponse
+    from .trino_metadata import TrinoMetadata
+    from .trino_query_completed_log import TrinoQueryCompletedLog
+    from .trino_resource_group import TrinoResourceGroup
+    from .trino_resource_group_selector import TrinoResourceGroupSelector
+    from .trino_resource_groups import TrinoResourceGroups
+    from .trino_schema import TrinoSchema
+    from .unified_catalog_response import UnifiedCatalogResponse
+    from .unit import Unit, UnitLiteral
+    from .update_action_type_request import UpdateActionTypeRequest
+    from .update_ai_agent_request import UpdateAiAgentRequest
+    from .update_catalog_exposure_request_body import UpdateCatalogExposureRequestBody
+    from .update_context_provider_body import UpdateContextProviderBody
+    from .update_contextual_restriction_body import UpdateContextualRestrictionBody
+    from .update_dashboard_request import UpdateDashboardRequest
+    from .update_data_dock_internet_exposure_request_body import (
+        UpdateDataDockInternetExposureRequestBody,
+    )
+    from .update_data_dock_request import UpdateDataDockRequest
+    from .update_data_dock_request_kind import UpdateDataDockRequestKind
+    from .update_data_dock_request_kind_trino_internal_variant import (
+        UpdateDataDockRequestKindTrinoInternalVariant,
+    )
+    from .update_data_dock_resource_groups_request_body import (
+        UpdateDataDockResourceGroupsRequestBody,
+    )
+    from .update_data_dock_security_settings_body import (
+        UpdateDataDockSecuritySettingsBody,
+    )
+    from .update_dev_workstation_network_request import (
+        UpdateDevWorkstationNetworkRequest,
+    )
+    from .update_dev_workstation_request import UpdateDevWorkstationRequest
+    from .update_faker_table_request import UpdateFakerTableRequest
+    from .update_forgejo_runner_request import UpdateForgejoRunnerRequest
+    from .update_g_drive_pipeline_request import UpdateGDrivePipelineRequest
+    from .update_g_drive_source_config import UpdateGDriveSourceConfig
+    from .update_github_connection_request import UpdateGithubConnectionRequest
+    from .update_github_runner_request import UpdateGithubRunnerRequest
+    from .update_group_request_body import UpdateGroupRequestBody
+    from .update_identity_provider_request import UpdateIdentityProviderRequest
+    from .update_kafka_hf_service_request import UpdateKafkaHfServiceRequest
+    from .update_kafka_hf_topic_request import UpdateKafkaHfTopicRequest
+    from .update_link_type_request import UpdateLinkTypeRequest
+    from .update_object_type_request import UpdateObjectTypeRequest
+    from .update_optimize_run_status_request import UpdateOptimizeRunStatusRequest
+    from .update_org_security_settings_body import UpdateOrgSecuritySettingsBody
+    from .update_permission_policy_request import UpdatePermissionPolicyRequest
+    from .update_pipeline_config_request import UpdatePipelineConfigRequest
+    from .update_pipeline_config_request_g_drive_variant import (
+        UpdatePipelineConfigRequestGDriveVariant,
+    )
+    from .update_pipeline_config_request_share_point_variant import (
+        UpdatePipelineConfigRequestSharePointVariant,
+    )
+    from .update_pipeline_request import UpdatePipelineRequest
+    from .update_property_definition_request import UpdatePropertyDefinitionRequest
+    from .update_ref_request import UpdateRefRequest
+    from .update_saved_query_request import UpdateSavedQueryRequest
+    from .update_secret_request_body import UpdateSecretRequestBody
+    from .update_service_account_crd_request_body import (
+        UpdateServiceAccountCrdRequestBody,
+    )
+    from .update_share_point_pipeline_request import UpdateSharePointPipelineRequest
+    from .update_share_point_source_config import UpdateSharePointSourceConfig
+    from .update_skill_registry_request import UpdateSkillRegistryRequest
+    from .update_skill_request import UpdateSkillRequest
+    from .update_table_classification_body import UpdateTableClassificationBody
+    from .update_ticket_status_request import UpdateTicketStatusRequest
+    from .update_workstation_skill_registries_request import (
+        UpdateWorkstationSkillRegistriesRequest,
+    )
+    from .update_workstation_template_request import UpdateWorkstationTemplateRequest
+    from .upload_managed_postgresql_import_response import (
+        UploadManagedPostgresqlImportResponse,
+    )
+    from .upsert_optimize_config_request import UpsertOptimizeConfigRequest
+    from .usage_source import UsageSource, UsageSourceLiteral
+    from .usage_summary import UsageSummary
+    from .user import User
+    from .user_attributes_entry import UserAttributesEntry
+    from .user_context_response import UserContextResponse
+    from .user_denial_count import UserDenialCount
+    from .user_with_roles import UserWithRoles
+    from .value import Value
+    from .value_format import ValueFormat, ValueFormatLiteral
+    from .verify_signup_request_body import VerifySignupRequestBody
+    from .version_entry import VersionEntry
+    from .versions_response import VersionsResponse
+    from .vetted_base_response import VettedBaseResponse
+    from .vulnerability_counts import VulnerabilityCounts
+    from .warning_severity import WarningSeverity, WarningSeverityLiteral
+    from .widget_chart import WidgetChart
+    from .widget_health import WidgetHealth
+    from .widget_layout import WidgetLayout
+    from .worker_auto_scaling import WorkerAutoScaling
+    from .worker_auto_scaling_response import WorkerAutoScalingResponse
+    from .workload_detail import WorkloadDetail
+    from .workload_kind import WorkloadKind, WorkloadKindLiteral
+    from .workload_ref import WorkloadRef
+    from .workload_row import WorkloadRow
+    from .workload_scan_trigger import WorkloadScanTrigger, WorkloadScanTriggerLiteral
+    from .workspace_mode import WorkspaceMode, WorkspaceModeLiteral
+    from .workstation_agent_request_log import WorkstationAgentRequestLog
+    from .workstation_file import WorkstationFile
+    from .workstation_preview_session_log import WorkstationPreviewSessionLog
+    from .workstation_repository_input import WorkstationRepositoryInput
+    from .workstation_repository_response import WorkstationRepositoryResponse
+    from .workstation_skill_registries_response import (
+        WorkstationSkillRegistriesResponse,
+    )
+    from .workstation_template_response import WorkstationTemplateResponse
+    from .workstation_template_scope_dto import (
+        WorkstationTemplateScopeDto,
+        WorkstationTemplateScopeDtoLiteral,
+    )
+    from .workstation_terminal_command_log import WorkstationTerminalCommandLog
+    from .workstation_tool_dto import WorkstationToolDto
+    from .write_file_request import WriteFileRequest
+    from .write_file_response import WriteFileResponse
+
+_MODULES: dict[str, str] = {
+    "AbortManagedPostgresqlImportUploadRequestBody": "abort_managed_postgresql_import_upload_request_body",
+    "AbortMultipartUploadRequest": "abort_multipart_upload_request",
+    "AcceptInvitationBody": "accept_invitation_body",
+    "AccessBinding": "access_binding",
+    "AccessCheckItem": "access_check_item",
+    "AccessCheckRequestBody": "access_check_request_body",
+    "AccessCheckResult": "access_check_result",
+    "ActionParameter": "action_parameter",
+    "ActionResult": "action_result",
+    "ActionType": "action_type",
+    "AddGroupMemberRequestBody": "add_group_member_request_body",
+    "AddServiceAccountAttributeRequest": "add_service_account_attribute_request",
+    "AddUser": "add_user",
+    "AddUserAttributeRequest": "add_user_attribute_request",
+    "AddWorkstationRepositoryResponse": "add_workstation_repository_response",
+    "AgentMode": "agent_mode",
+    "AgentRequestKind": "agent_request_kind",
+    "AgentRequestKindLiteral": "agent_request_kind",
+    "AgentWorkspaces": "agent_workspaces",
+    "AgentWorktree": "agent_worktree",
+    "AiAgentBudgetsDto": "ai_agent_budgets_dto",
+    "AiAgentCapabilitiesResponse": "ai_agent_capabilities_response",
+    "AiAgentCapabilityResponse": "ai_agent_capability_response",
+    "AiAgentDataSourceDto": "ai_agent_data_source_dto",
+    "AiAgentDesiredStateDto": "ai_agent_desired_state_dto",
+    "AiAgentDesiredStateDtoLiteral": "ai_agent_desired_state_dto",
+    "AiAgentInferenceDto": "ai_agent_inference_dto",
+    "AiAgentMailDto": "ai_agent_mail_dto",
+    "AiAgentMailModeDto": "ai_agent_mail_mode_dto",
+    "AiAgentMailModeDtoLiteral": "ai_agent_mail_mode_dto",
+    "AiAgentMailStatsResponse": "ai_agent_mail_stats_response",
+    "AiAgentMailStatusDto": "ai_agent_mail_status_dto",
+    "AiAgentMailboxPhaseDto": "ai_agent_mailbox_phase_dto",
+    "AiAgentMailboxPhaseDtoLiteral": "ai_agent_mailbox_phase_dto",
+    "AiAgentMemoryResponse": "ai_agent_memory_response",
+    "AiAgentResponse": "ai_agent_response",
+    "AiAgentSessionSummary": "ai_agent_session_summary",
+    "AiAgentSessionTurn": "ai_agent_session_turn",
+    "AiAgentSessionTurnsResponse": "ai_agent_session_turns_response",
+    "AiAgentSessionsResponse": "ai_agent_sessions_response",
+    "AiAgentStatusResponse": "ai_agent_status_response",
+    "AiClassificationResultResponse": "ai_classification_result_response",
+    "AiClassifyRequestBody": "ai_classify_request_body",
+    "AiClassifyResponseBody": "ai_classify_response_body",
+    "AiEditRequest": "ai_edit_request",
+    "AiEditResponse": "ai_edit_response",
+    "AirflowConnectionConditionResponse": "airflow_connection_condition_response",
+    "AirflowConnectionResponse": "airflow_connection_response",
+    "AirflowConnectionS3Session": "airflow_connection_s3_session",
+    "AirflowCrdSpecResponse": "airflow_crd_spec_response",
+    "AirflowCrdStatusResponse": "airflow_crd_status_response",
+    "AirflowEgressRequest": "airflow_egress_request",
+    "AirflowInClusterLinkRequest": "airflow_in_cluster_link_request",
+    "AirflowLinkKind": "airflow_link_kind",
+    "AirflowLinkKindLiteral": "airflow_link_kind",
+    "AirflowNodeTier": "airflow_node_tier",
+    "AirflowNodeTierLiteral": "airflow_node_tier",
+    "AirflowPodResponse": "airflow_pod_response",
+    "AirflowResponse": "airflow_response",
+    "AlertEventDto": "alert_event_dto",
+    "AlertRuleBody": "alert_rule_body",
+    "AlertRuleDto": "alert_rule_dto",
+    "AlertablePanelDto": "alertable_panel_dto",
+    "AnalyticsSummary": "analytics_summary",
+    "AnalyticsTrendPoint": "analytics_trend_point",
+    "AnalyticsTrends": "analytics_trends",
+    "AntivirusConfig": "antivirus_config",
+    "ApiErrorBody": "api_error_body",
+    "ApiKeyResponse": "api_key_response",
+    "AppInstanceResponse": "app_instance_response",
+    "AppProtocol": "app_protocol",
+    "AppProtocolLiteral": "app_protocol",
+    "AppTemplateResponse": "app_template_response",
+    "AppUsageRef": "app_usage_ref",
+    "AppliedProposal": "applied_proposal",
+    "ApplyOntologyProposalRequest": "apply_ontology_proposal_request",
+    "ArchiveDownloadResponse": "archive_download_response",
+    "ArchiveExportRequest": "archive_export_request",
+    "ArchiveFileType": "archive_file_type",
+    "ArchiveFileTypeLiteral": "archive_file_type",
+    "ArchiveImportRequest": "archive_import_request",
+    "ArchiveOperationStatus": "archive_operation_status",
+    "ArchiveOperationStatusLiteral": "archive_operation_status",
+    "ArchiveOperationType": "archive_operation_type",
+    "ArchiveOperationTypeLiteral": "archive_operation_type",
+    "AskAiAgentRequest": "ask_ai_agent_request",
+    "AskAiAgentResponse": "ask_ai_agent_response",
+    "AssistantAnswer": "assistant_answer",
+    "AssistantRequest": "assistant_request",
+    "AtlasArticle": "atlas_article",
+    "AtlasArticleSummary": "atlas_article_summary",
+    "AtlasAssistantRequest": "atlas_assistant_request",
+    "AtlasAssistantResponse": "atlas_assistant_response",
+    "AtlasAssistantSource": "atlas_assistant_source",
+    "AtlasAssistantStatus": "atlas_assistant_status",
+    "AtlasAssistantStatusLiteral": "atlas_assistant_status",
+    "AtlasEntry": "atlas_entry",
+    "AtlasEntryKind": "atlas_entry_kind",
+    "AtlasEntryKindLiteral": "atlas_entry_kind",
+    "AtlasLocalizedText": "atlas_localized_text",
+    "AtlasManifest": "atlas_manifest",
+    "AtlasPersona": "atlas_persona",
+    "AtlasProcedureRevision": "atlas_procedure_revision",
+    "AtlasSaveEntry": "atlas_save_entry",
+    "AtlasSearchRequest": "atlas_search_request",
+    "AtlasSearchResponse": "atlas_search_response",
+    "AtlasSearchResult": "atlas_search_result",
+    "AtlasStatus": "atlas_status",
+    "AtlasStatusLiteral": "atlas_status",
+    "AtlasVerification": "atlas_verification",
+    "AtlasVisibility": "atlas_visibility",
+    "AtlasVisibilityLiteral": "atlas_visibility",
+    "AtlasWorkspace": "atlas_workspace",
+    "AuditActorKind": "audit_actor_kind",
+    "AuditActorKindLiteral": "audit_actor_kind",
+    "AuditEntryKind": "audit_entry_kind",
+    "AuditEntryKindLiteral": "audit_entry_kind",
+    "AuditLogEvent": "audit_log_event",
+    "AuditLogEventAuthzBreakGlassUsedVariant": "audit_log_event_authz_break_glass_used_variant",
+    "AuditLogEventAuthzOrganizationPolicyRevokedVariant": "audit_log_event_authz_organization_policy_revoked_variant",
+    "AuditLogEventConsoleAuthzDecisionVariant": "audit_log_event_console_authz_decision_variant",
+    "AuditLogEventDataDockOpaEvaluationVariant": "audit_log_event_data_dock_opa_evaluation_variant",
+    "AuditLogEventManagedPostgresqlImportCreatedVariant": "audit_log_event_managed_postgresql_import_created_variant",
+    "AuditLogEventPlatformAdminActionVariant": "audit_log_event_platform_admin_action_variant",
+    "AuditLogEventRuntimeSecurityAlertVariant": "audit_log_event_runtime_security_alert_variant",
+    "AuditLogEventS3GatewayDecisionVariant": "audit_log_event_s3_gateway_decision_variant",
+    "AuditLogEventS3GatewayGateDeniedVariant": "audit_log_event_s3_gateway_gate_denied_variant",
+    "AuditLogEventS3GatewaySessionIssuedVariant": "audit_log_event_s3_gateway_session_issued_variant",
+    "AuditLogEventSecurityDecisionVariant": "audit_log_event_security_decision_variant",
+    "AuditLogEventTrinoQueryCompletedVariant": "audit_log_event_trino_query_completed_variant",
+    "AuditLogEventType": "audit_log_event_type",
+    "AuditLogEventTypeLiteral": "audit_log_event_type",
+    "AuditLogEventWorkstationAgentRequestVariant": "audit_log_event_workstation_agent_request_variant",
+    "AuditLogEventWorkstationPreviewSessionVariant": "audit_log_event_workstation_preview_session_variant",
+    "AuditLogEventWorkstationTerminalCommandVariant": "audit_log_event_workstation_terminal_command_variant",
+    "AuditLogFreshness": "audit_log_freshness",
+    "AuthorizePreviewResponse": "authorize_preview_response",
+    "AuthzBreakGlassUsedLog": "authz_break_glass_used_log",
+    "AuthzOrganizationPolicyRevokedLog": "authz_organization_policy_revoked_log",
+    "AutoSuspendInput": "auto_suspend_input",
+    "BackupOrigin": "backup_origin",
+    "BackupOriginLiteral": "backup_origin",
+    "BackupPolicy": "backup_policy",
+    "BackupPolicyLiteral": "backup_policy",
+    "BackupTargetCrdSpecResponse": "backup_target_crd_spec_response",
+    "BackupTargetInstance": "backup_target_instance",
+    "BackupTargetInstanceLiteral": "backup_target_instance",
+    "BackupTargetResponse": "backup_target_response",
+    "BackupTargetSourceRequest": "backup_target_source_request",
+    "BackupTargetSourceRequestExternalVariant": "backup_target_source_request_external_variant",
+    "BackupTargetSourceRequestInternalVariant": "backup_target_source_request_internal_variant",
+    "BifrostEventDto": "bifrost_event_dto",
+    "BifrostEventStatus": "bifrost_event_status",
+    "BifrostEventStatusLiteral": "bifrost_event_status",
+    "BifrostEventsResponse": "bifrost_events_response",
+    "BifrostFeatureStatusResponse": "bifrost_feature_status_response",
+    "BifrostInfoResponse": "bifrost_info_response",
+    "BifrostOverviewResponse": "bifrost_overview_response",
+    "BifrostProtocol": "bifrost_protocol",
+    "BifrostProtocolLiteral": "bifrost_protocol",
+    "BifrostTimeseriesPointDto": "bifrost_timeseries_point_dto",
+    "BifrostTimeseriesResponse": "bifrost_timeseries_response",
+    "BifrostTopResponse": "bifrost_top_response",
+    "BifrostTopRowDto": "bifrost_top_row_dto",
+    "BranchList": "branch_list",
+    "BucketArchiveOperation": "bucket_archive_operation",
+    "BucketCredentials": "bucket_credentials",
+    "BucketField": "bucket_field",
+    "BucketFieldLiteral": "bucket_field",
+    "BucketObject": "bucket_object",
+    "BucketObjectListing": "bucket_object_listing",
+    "BucketRefSpecResponse": "bucket_ref_spec_response",
+    "BudgetAuthor": "budget_author",
+    "BudgetAuthorLiteral": "budget_author",
+    "CapacityUsageItemResponse": "capacity_usage_item_response",
+    "CatalogExposureResponse": "catalog_exposure_response",
+    "CatalogExposureTableEntry": "catalog_exposure_table_entry",
+    "CatalogFailureKind": "catalog_failure_kind",
+    "CatalogFailureKindLiteral": "catalog_failure_kind",
+    "CatalogIntrospectionFailure": "catalog_introspection_failure",
+    "CatalogItem": "catalog_item",
+    "CatalogModel": "catalog_model",
+    "CatalogRepositoryResponse": "catalog_repository_response",
+    "CatalogResponse": "catalog_response",
+    "CephZoneResponse": "ceph_zone_response",
+    "ChangelogEntryResponse": "changelog_entry_response",
+    "ChannelBody": "channel_body",
+    "ChannelKind": "channel_kind",
+    "ChannelKindLiteral": "channel_kind",
+    "ChartEncodings": "chart_encodings",
+    "ChartOptions": "chart_options",
+    "ChartType": "chart_type",
+    "ChartTypeLiteral": "chart_type",
+    "CheckNameAvailabilityResponseData": "check_name_availability_response_data",
+    "CheckOrganizationNameAvailabilityResponseData": "check_organization_name_availability_response_data",
+    "CheckoutRequest": "checkout_request",
+    "ClassificationConfig": "classification_config",
+    "ClassificationStatsResponse": "classification_stats_response",
+    "CliVersionResponse": "cli_version_response",
+    "CloneIcebergTableRequestBody": "clone_iceberg_table_request_body",
+    "CommitRequest": "commit_request",
+    "CommitResponse": "commit_response",
+    "Comparator": "comparator",
+    "ComparatorLiteral": "comparator",
+    "CompleteManagedPostgresqlImportUploadRequestBody": "complete_managed_postgresql_import_upload_request_body",
+    "CompleteMultipartUploadRequest": "complete_multipart_upload_request",
+    "CompletedPartInfo": "completed_part_info",
+    "ComputeDockCrdPartition": "compute_dock_crd_partition",
+    "ComputeDockCrdSpecResponse": "compute_dock_crd_spec_response",
+    "ComputeDockPartitionStatus": "compute_dock_partition_status",
+    "ComputeDockResponse": "compute_dock_response",
+    "ComputeEngineInput": "compute_engine_input",
+    "ComputeEngineInputLiteral": "compute_engine_input",
+    "Condition": "condition",
+    "ConditionPrincipalAttributeEqualsVariant": "condition_principal_attribute_equals_variant",
+    "ConditionRequestAttributeEqualsVariant": "condition_request_attribute_equals_variant",
+    "ConditionView": "condition_view",
+    "ConfigurationModel": "configuration_model",
+    "ConfigurationModelLiteral": "configuration_model",
+    "ConnectorDescriptorResponse": "connector_descriptor_response",
+    "ConsoleAuthzDecisionLog": "console_authz_decision_log",
+    "ConsoleConfigFeatureFlag": "console_config_feature_flag",
+    "ConsoleConfigFeatureFlagLiteral": "console_config_feature_flag",
+    "ContainerAppCrdSpecResponse": "container_app_crd_spec_response",
+    "ContainerAppMetrics": "container_app_metrics",
+    "ContainerAppPlatformUrlResponse": "container_app_platform_url_response",
+    "ContainerAppPodInfo": "container_app_pod_info",
+    "ContainerAppPortInput": "container_app_port_input",
+    "ContainerAppPortResponse": "container_app_port_response",
+    "ContainerAppResponse": "container_app_response",
+    "ContainerAppVolumeUsageDto": "container_app_volume_usage_dto",
+    "ContainerAppVolumesResponse": "container_app_volumes_response",
+    "ContainerRow": "container_row",
+    "ContextProviderResponse": "context_provider_response",
+    "ContextualRestrictionResponse": "contextual_restriction_response",
+    "CopilotGenerateRequest": "copilot_generate_request",
+    "CopilotGenerateResponse": "copilot_generate_response",
+    "CopilotRepairContext": "copilot_repair_context",
+    "CopilotTurn": "copilot_turn",
+    "CopilotWidgetProposal": "copilot_widget_proposal",
+    "CopyDestinationConfig": "copy_destination_config",
+    "CopyDestinationConfigDataContainerVariant": "copy_destination_config_data_container_variant",
+    "CopyDestinationConfigHarborBucketVariant": "copy_destination_config_harbor_bucket_variant",
+    "CopyS3SourceConfig": "copy_s3_source_config",
+    "CopyS3SourceConfigDataContainerVariant": "copy_s3_source_config_data_container_variant",
+    "CopyS3SourceConfigHarborBucketVariant": "copy_s3_source_config_harbor_bucket_variant",
+    "CopySourceConfig": "copy_source_config",
+    "CountRefRequest": "count_ref_request",
+    "CountSecretsResponse": "count_secrets_response",
+    "CrdOwner": "crd_owner",
+    "CrdOwnerGitopsVariant": "crd_owner_gitops_variant",
+    "CrdOwnerPipelineVariant": "crd_owner_pipeline_variant",
+    "CrdOwnerUiVariant": "crd_owner_ui_variant",
+    "CrdOwnerUnknownVariant": "crd_owner_unknown_variant",
+    "CrdStatusSnapshot": "crd_status_snapshot",
+    "CreateActionTypeRequest": "create_action_type_request",
+    "CreateAiAgentRequest": "create_ai_agent_request",
+    "CreateAirflowConnectionRequest": "create_airflow_connection_request",
+    "CreateAirflowCrdRequestBody": "create_airflow_crd_request_body",
+    "CreateApiKeyRequest": "create_api_key_request",
+    "CreateApiKeyResponse": "create_api_key_response",
+    "CreateAppInstanceCrdRequestBody": "create_app_instance_crd_request_body",
+    "CreateBackupTargetCrdRequestBody": "create_backup_target_crd_request_body",
+    "CreateComputeDockCrdRequestBody": "create_compute_dock_crd_request_body",
+    "CreateConnectorIngestRequest": "create_connector_ingest_request",
+    "CreateContainerAppCrdRequestBody": "create_container_app_crd_request_body",
+    "CreateContextEnricherPipelineRequest": "create_context_enricher_pipeline_request",
+    "CreateContextProviderBody": "create_context_provider_body",
+    "CreateContextualRestrictionBody": "create_contextual_restriction_body",
+    "CreateCopyPipelineRequest": "create_copy_pipeline_request",
+    "CreateDagsterCrdRequestBody": "create_dagster_crd_request_body",
+    "CreateDashboardRequest": "create_dashboard_request",
+    "CreateDataDockCatalogRequest": "create_data_dock_catalog_request",
+    "CreateDataDockCatalogResponse": "create_data_dock_catalog_response",
+    "CreateDataDockRequestBody": "create_data_dock_request_body",
+    "CreateDevWorkstationRequest": "create_dev_workstation_request",
+    "CreateDomainVerificationRequestBody": "create_domain_verification_request_body",
+    "CreateFakerSchemaRequest": "create_faker_schema_request",
+    "CreateFakerTableRequest": "create_faker_table_request",
+    "CreateFakerTableStructuredRequest": "create_faker_table_structured_request",
+    "CreateFileRouterPipelineRequest": "create_file_router_pipeline_request",
+    "CreateFileSorterRequest": "create_file_sorter_request",
+    "CreateForgejoRunnerRequest": "create_forgejo_runner_request",
+    "CreateGDrivePipelineRequest": "create_g_drive_pipeline_request",
+    "CreateGithubConnectionRequest": "create_github_connection_request",
+    "CreateGithubRunnerRequest": "create_github_runner_request",
+    "CreateGrantRequestBody": "create_grant_request_body",
+    "CreateGroupRequestBody": "create_group_request_body",
+    "CreateHfBucketRequest": "create_hf_bucket_request",
+    "CreateHarborCrdRequestBody": "create_harbor_crd_request_body",
+    "CreateHfKeyValueCacheCrdRequestBody": "create_hf_key_value_cache_crd_request_body",
+    "CreateIcebergDataContainerRequestBody": "create_iceberg_data_container_request_body",
+    "CreateIcebergTableMetadataRequest": "create_iceberg_table_metadata_request",
+    "CreateIdentityProviderRequest": "create_identity_provider_request",
+    "CreateInboundEmailPipelineRequest": "create_inbound_email_pipeline_request",
+    "CreateInvitationRequest": "create_invitation_request",
+    "CreateKafkaHfServiceRequest": "create_kafka_hf_service_request",
+    "CreateKafkaHfTopicRequest": "create_kafka_hf_topic_request",
+    "CreateLinkTypeRequest": "create_link_type_request",
+    "CreateManagedPostgresqlBackupCrdRequestBody": "create_managed_postgresql_backup_crd_request_body",
+    "CreateManagedPostgresqlCrdRequestBody": "create_managed_postgresql_crd_request_body",
+    "CreateManagedPostgresqlImportCrdRequestBody": "create_managed_postgresql_import_crd_request_body",
+    "CreateManagedPostgresqlUserCrdRequestBody": "create_managed_postgresql_user_crd_request_body",
+    "CreateMedallionSchemaRequest": "create_medallion_schema_request",
+    "CreateModelServingRequest": "create_model_serving_request",
+    "CreateNextflowCrdRequestBody": "create_nextflow_crd_request_body",
+    "CreateObjectTypeRequest": "create_object_type_request",
+    "CreateOpenDataPipelineRequest": "create_open_data_pipeline_request",
+    "CreateOrUpdateEgressAllowlistRequest": "create_or_update_egress_allowlist_request",
+    "CreateOrganizationPolicyRequestBody": "create_organization_policy_request_body",
+    "CreateOrganizationRequestBody": "create_organization_request_body",
+    "CreatePageSplitterPipelineRequest": "create_page_splitter_pipeline_request",
+    "CreatePipelineRequestV2": "create_pipeline_request_v2",
+    "CreatePipelineRequestV2ContextEnricherVariant": "create_pipeline_request_v2_context_enricher_variant",
+    "CreatePipelineRequestV2CopyVariant": "create_pipeline_request_v2_copy_variant",
+    "CreatePipelineRequestV2FileRouterVariant": "create_pipeline_request_v2_file_router_variant",
+    "CreatePipelineRequestV2FileSorterVariant": "create_pipeline_request_v2_file_sorter_variant",
+    "CreatePipelineRequestV2gDriveVariant": "create_pipeline_request_v2g_drive_variant",
+    "CreatePipelineRequestV2InboundEmailVariant": "create_pipeline_request_v2_inbound_email_variant",
+    "CreatePipelineRequestV2OpenDataVariant": "create_pipeline_request_v2_open_data_variant",
+    "CreatePipelineRequestV2PageSplitterVariant": "create_pipeline_request_v2_page_splitter_variant",
+    "CreatePipelineRequestV2s3CopyVariant": "create_pipeline_request_v2s3_copy_variant",
+    "CreatePipelineRequestV2SharePointVariant": "create_pipeline_request_v2_share_point_variant",
+    "CreatePipelineRequestV2TrinoVariant": "create_pipeline_request_v2_trino_variant",
+    "CreatePostgresqlDataContainerRequestBody": "create_postgresql_data_container_request_body",
+    "CreatePropertyDefinitionRequest": "create_property_definition_request",
+    "CreateRefRequest": "create_ref_request",
+    "CreateRegistryProjectRequestBody": "create_registry_project_request_body",
+    "CreateS3CopyPipelineRequest": "create_s3_copy_pipeline_request",
+    "CreateSavedQueryRequest": "create_saved_query_request",
+    "CreateSecretRequestBody": "create_secret_request_body",
+    "CreateServiceAccountCrdRequestBody": "create_service_account_crd_request_body",
+    "CreateServiceLinkRequestBody": "create_service_link_request_body",
+    "CreateSessionRequest": "create_session_request",
+    "CreateSessionResponse": "create_session_response",
+    "CreateSharePointPipelineRequest": "create_share_point_pipeline_request",
+    "CreateSignupRequestBody": "create_signup_request_body",
+    "CreateSignupRequestResponse": "create_signup_request_response",
+    "CreateSkillRegistryRequest": "create_skill_registry_request",
+    "CreateSkillRequest": "create_skill_request",
+    "CreateSupportMessageRequest": "create_support_message_request",
+    "CreateSupportTicketRequest": "create_support_ticket_request",
+    "CreateTableClassificationBody": "create_table_classification_body",
+    "CreateTrinoPipelineRequest": "create_trino_pipeline_request",
+    "CreateUser": "create_user",
+    "CreateWorkstationTemplateRequest": "create_workstation_template_request",
+    "CredentialLocation": "credential_location",
+    "CredentialLocationLiteral": "credential_location",
+    "CreditBalance": "credit_balance",
+    "CreditBudgetsResponse": "credit_budgets_response",
+    "CreditLedgerLine": "credit_ledger_line",
+    "CreditLedgerResponse": "credit_ledger_response",
+    "CreditSpendByModel": "credit_spend_by_model",
+    "CreditSpendByModelResponse": "credit_spend_by_model_response",
+    "CustomDomainAvailabilityResponse": "custom_domain_availability_response",
+    "CustomDomainDnsRecord": "custom_domain_dns_record",
+    "CustomDomainHolder": "custom_domain_holder",
+    "CustomDomainInput": "custom_domain_input",
+    "CustomDomainResponse": "custom_domain_response",
+    "CustomDomainTargetResponse": "custom_domain_target_response",
+    "CustomDomainTlsModeInput": "custom_domain_tls_mode_input",
+    "CustomDomainTlsModeInputLiteral": "custom_domain_tls_mode_input",
+    "CustomFlavorBoundsDto": "custom_flavor_bounds_dto",
+    "CustomMetricNamesResponse": "custom_metric_names_response",
+    "CustomMetricSeriesDto": "custom_metric_series_dto",
+    "CustomMetricsQueryRequest": "custom_metrics_query_request",
+    "CustomMetricsQueryResponse": "custom_metrics_query_response",
+    "CustomResourceInput": "custom_resource_input",
+    "DagsterCrdSpecResponse": "dagster_crd_spec_response",
+    "DagsterResponse": "dagster_response",
+    "Dashboard": "dashboard",
+    "DashboardStatus": "dashboard_status",
+    "DashboardStatusLiteral": "dashboard_status",
+    "DashboardSummary": "dashboard_summary",
+    "DashboardVariable": "dashboard_variable",
+    "DashboardVersionSummary": "dashboard_version_summary",
+    "DashboardWidget": "dashboard_widget",
+    "DataContainerOverview": "data_container_overview",
+    "DataDock": "data_dock",
+    "DataDockCatalogInfo": "data_dock_catalog_info",
+    "DataDockCatalogKind": "data_dock_catalog_kind",
+    "DataDockCatalogKindLiteral": "data_dock_catalog_kind",
+    "DataDockExternalResponseData": "data_dock_external_response_data",
+    "DataDockInternetExposureResponse": "data_dock_internet_exposure_response",
+    "DataDockKind": "data_dock_kind",
+    "DataDockKindExternalResponse": "data_dock_kind_external_response",
+    "DataDockKindExternalResponseTrinoInternalVariant": "data_dock_kind_external_response_trino_internal_variant",
+    "DataDockKindRequest": "data_dock_kind_request",
+    "DataDockKindRequestTrinoInternalVariant": "data_dock_kind_request_trino_internal_variant",
+    "DataDockKindTrinoInternalVariant": "data_dock_kind_trino_internal_variant",
+    "DataDockResourceGroupsResponse": "data_dock_resource_groups_response",
+    "DataDockSearchRequest": "data_dock_search_request",
+    "DataDockSearchResponse": "data_dock_search_response",
+    "DataDockSearchResultItem": "data_dock_search_result_item",
+    "DataDockSecuritySettingsResponse": "data_dock_security_settings_response",
+    "DataDockStatus": "data_dock_status",
+    "DataDockStatusLiteral": "data_dock_status",
+    "DataDockType": "data_dock_type",
+    "DataDockTypeLiteral": "data_dock_type",
+    "DeclaredLink": "declared_link",
+    "DeclaredNetwork": "declared_network",
+    "DedupingStrategy": "deduping_strategy",
+    "DeleteDirectoryResponse": "delete_directory_response",
+    "DeletePreviewDownstream": "delete_preview_downstream",
+    "DeletePreviewResponse": "delete_preview_response",
+    "DeleteWarning": "delete_warning",
+    "DestinationConfig": "destination_config",
+    "DevWorkstationAuditStatus": "dev_workstation_audit_status",
+    "DevWorkstationEgressFlowsResponse": "dev_workstation_egress_flows_response",
+    "DevWorkstationEgressResponse": "dev_workstation_egress_response",
+    "DevWorkstationMetrics": "dev_workstation_metrics",
+    "DevWorkstationNetworkResponse": "dev_workstation_network_response",
+    "DevWorkstationResponse": "dev_workstation_response",
+    "DevWorkstationSetupReportResponse": "dev_workstation_setup_report_response",
+    "DevWorkstationStatusResponse": "dev_workstation_status_response",
+    "DevWorkstationTranscriptEntry": "dev_workstation_transcript_entry",
+    "DiscardRequest": "discard_request",
+    "DiscoveryResponse": "discovery_response",
+    "DomainVerificationResponse": "domain_verification_response",
+    "DomainVerificationStateDto": "domain_verification_state_dto",
+    "DomainVerificationStateDtoLiteral": "domain_verification_state_dto",
+    "DownloadResponse": "download_response",
+    "DownloadServiceAccountResponse": "download_service_account_response",
+    "DuplicateDashboardRequest": "duplicate_dashboard_request",
+    "DynamicLabel": "dynamic_label",
+    "DynamicLabelPlaceholder": "dynamic_label_placeholder",
+    "Effect": "effect",
+    "EffectLiteral": "effect",
+    "EffectiveSecuritySettingsResponse": "effective_security_settings_response",
+    "EgressAllowlistResponse": "egress_allowlist_response",
+    "EgressDestinationKindDto": "egress_destination_kind_dto",
+    "EgressDestinationKindDtoLiteral": "egress_destination_kind_dto",
+    "EgressFlowSummaryDto": "egress_flow_summary_dto",
+    "EgressVerdictDto": "egress_verdict_dto",
+    "EgressVerdictDtoLiteral": "egress_verdict_dto",
+    "EmailAuthPolicy": "email_auth_policy",
+    "EmailAuthPolicyLiteral": "email_auth_policy",
+    "EnableSqlEngineRequest": "enable_sql_engine_request",
+    "EnableSqlEngineResponse": "enable_sql_engine_response",
+    "Engine": "engine",
+    "EngineLiteral": "engine",
+    "EnvVarInput": "env_var_input",
+    "EnvVarSpecResponse": "env_var_spec_response",
+    "EnvironmentMapNode": "environment_map_node",
+    "EnvironmentMapResponse": "environment_map_response",
+    "ExecuteActionRequest": "execute_action_request",
+    "ExecuteRequest": "execute_request",
+    "ExposedTableRef": "exposed_table_ref",
+    "ExposureMode": "exposure_mode",
+    "ExposureModeLiteral": "exposure_mode",
+    "FakerFieldType": "faker_field_type",
+    "FakerSchemaOverview": "faker_schema_overview",
+    "FakerTableFieldOptions": "faker_table_field_options",
+    "FakerTableFields": "faker_table_fields",
+    "FakerTableOverview": "faker_table_overview",
+    "FakerTableTemplate": "faker_table_template",
+    "FileContent": "file_content",
+    "FileImportResult": "file_import_result",
+    "FileMountInput": "file_mount_input",
+    "FileMountResponse": "file_mount_response",
+    "FileMountSourceInput": "file_mount_source_input",
+    "FileMountSourceInputInlineVariant": "file_mount_source_input_inline_variant",
+    "FileMountSourceInputSecretManagerVariant": "file_mount_source_input_secret_manager_variant",
+    "FileMountSourceResponse": "file_mount_source_response",
+    "FileMountSourceResponseInlineVariant": "file_mount_source_response_inline_variant",
+    "FileMountSourceResponseSecretManagerVariant": "file_mount_source_response_secret_manager_variant",
+    "FilePreview": "file_preview",
+    "FileSorterDestinationConfig": "file_sorter_destination_config",
+    "FileSorterRoutingConfig": "file_sorter_routing_config",
+    "FileSorterSourceConfig": "file_sorter_source_config",
+    "FileSorterSourceConfigDataContainerVariant": "file_sorter_source_config_data_container_variant",
+    "FileSorterSourceConfigHarborBucketVariant": "file_sorter_source_config_harbor_bucket_variant",
+    "Finding": "finding",
+    "FixableCounts": "fixable_counts",
+    "FlowDirection": "flow_direction",
+    "FlowDirectionLiteral": "flow_direction",
+    "FlowVerdict": "flow_verdict",
+    "FlowVerdictLiteral": "flow_verdict",
+    "ForgejoRepoEntry": "forgejo_repo_entry",
+    "ForgejoRunnerResponse": "forgejo_runner_response",
+    "ForgejoRunnerStatusResponse": "forgejo_runner_status_response",
+    "GDriveExtractionConfig": "g_drive_extraction_config",
+    "GDriveExtractionType": "g_drive_extraction_type",
+    "GDriveExtractionTypeLiteral": "g_drive_extraction_type",
+    "GDriveSourceConfig": "g_drive_source_config",
+    "GcStatusResponse": "gc_status_response",
+    "GenerateOntologyRequest": "generate_ontology_request",
+    "GetConsoleConfigResponse": "get_console_config_response",
+    "GetFakerFieldTypesResponse": "get_faker_field_types_response",
+    "GetFakerSchemaResponse": "get_faker_schema_response",
+    "GetFakerTableResponse": "get_faker_table_response",
+    "GetFakerTablesResponse": "get_faker_tables_response",
+    "GetRunResponse": "get_run_response",
+    "GitDiff": "git_diff",
+    "GitFileStatus": "git_file_status",
+    "GitRepoStatus": "git_repo_status",
+    "GithubConnectionCredentialDto": "github_connection_credential_dto",
+    "GithubConnectionCredentialDtoGithubAppVariant": "github_connection_credential_dto_github_app_variant",
+    "GithubConnectionCredentialDtoPatVariant": "github_connection_credential_dto_pat_variant",
+    "GithubConnectionResponse": "github_connection_response",
+    "GithubConnectionTarget": "github_connection_target",
+    "GithubConnectionTargetKind": "github_connection_target_kind",
+    "GithubConnectionTargetKindLiteral": "github_connection_target_kind",
+    "GithubRunnerEgressModeDto": "github_runner_egress_mode_dto",
+    "GithubRunnerEgressModeDtoLiteral": "github_runner_egress_mode_dto",
+    "GithubRunnerPoolEgressFlowsResponse": "github_runner_pool_egress_flows_response",
+    "GithubRunnerResponse": "github_runner_response",
+    "GithubRunnerScope": "github_runner_scope",
+    "GithubRunnerScopeOrgVariant": "github_runner_scope_org_variant",
+    "GithubRunnerScopeRepoVariant": "github_runner_scope_repo_variant",
+    "GithubRunnerStatusResponse": "github_runner_status_response",
+    "GpgPublicKey": "gpg_public_key",
+    "GpuAvailabilityResponse": "gpu_availability_response",
+    "GpuConsumerView": "gpu_consumer_view",
+    "GpuFleetSummary": "gpu_fleet_summary",
+    "GpuNodeView": "gpu_node_view",
+    "GpuResourcesResponse": "gpu_resources_response",
+    "Grant": "grant",
+    "Group": "group",
+    "GroupMember": "group_member",
+    "HfBucketDetail": "hf_bucket_detail",
+    "HfBucketView": "hf_bucket_view",
+    "Harbor": "harbor",
+    "HarborNetworkIsolationResponse": "harbor_network_isolation_response",
+    "HarborPosture": "harbor_posture",
+    "HarborRef": "harbor_ref",
+    "HarborStorageBindingView": "harbor_storage_binding_view",
+    "HealthThresholds": "health_thresholds",
+    "HfCollumn": "hf_collumn",
+    "HfDataType": "hf_data_type",
+    "HfDataTypeLiteral": "hf_data_type",
+    "HfKeyValueCacheCrdSpecResponse": "hf_key_value_cache_crd_spec_response",
+    "HfKeyValueCacheResponse": "hf_key_value_cache_response",
+    "HfTable": "hf_table",
+    "HistogramBucketDto": "histogram_bucket_dto",
+    "IcebergColumnDefinition": "iceberg_column_definition",
+    "IcebergConnectorDataContainer": "iceberg_connector_data_container",
+    "IcebergHealthReport": "iceberg_health_report",
+    "IcebergHealthScan": "iceberg_health_scan",
+    "IcebergHealthSummary": "iceberg_health_summary",
+    "IcebergOptimizeConfig": "iceberg_optimize_config",
+    "IcebergOptimizeRun": "iceberg_optimize_run",
+    "IcebergOptimizeSummary": "iceberg_optimize_summary",
+    "IcebergSchemaMetadata": "iceberg_schema_metadata",
+    "IcebergTableHealth": "iceberg_table_health",
+    "IcebergTableMetadata": "iceberg_table_metadata",
+    "IcebergTableResponseData": "iceberg_table_response_data",
+    "IdentityProvider": "identity_provider",
+    "IdentityProviderKind": "identity_provider_kind",
+    "IdentityProviderKindLiteral": "identity_provider_kind",
+    "ImagePosture": "image_posture",
+    "ImageRef": "image_ref",
+    "ImageScan": "image_scan",
+    "ImageScanDetail": "image_scan_detail",
+    "ImapTransportConfig": "imap_transport_config",
+    "ImportApiExtraFilter": "import_api_extra_filter",
+    "ImportColumnType": "import_column_type",
+    "ImportColumnTypeLiteral": "import_column_type",
+    "ImportFileFormat": "import_file_format",
+    "ImportFileFormatLiteral": "import_file_format",
+    "ImportedColumn": "imported_column",
+    "InboundEmailDestinationConfig": "inbound_email_destination_config",
+    "InboundEmailDestinationConfigDataContainerVariant": "inbound_email_destination_config_data_container_variant",
+    "InboundEmailDestinationConfigHarborBucketVariant": "inbound_email_destination_config_harbor_bucket_variant",
+    "InboundEmailExtractionConfig": "inbound_email_extraction_config",
+    "InboundEmailSecurityConfig": "inbound_email_security_config",
+    "InboundEmailSourceConfig": "inbound_email_source_config",
+    "InboundEmailSourceConfigImapVariant": "inbound_email_source_config_imap_variant",
+    "InstancePage": "instance_page",
+    "IntendedUse": "intended_use",
+    "IntendedUseLiteral": "intended_use",
+    "InternetExposureState": "internet_exposure_state",
+    "InternetExposureStateLiteral": "internet_exposure_state",
+    "InvitationIdentityProvider": "invitation_identity_provider",
+    "InvitationPreview": "invitation_preview",
+    "IssueS3KeyRequest": "issue_s3_key_request",
+    "IssueScopedS3KeyRequest": "issue_scoped_s3_key_request",
+    "IssuedS3Key": "issued_s3_key",
+    "IssuedScopedS3Key": "issued_scoped_s3_key",
+    "KafkaConsumerGroup": "kafka_consumer_group",
+    "KafkaHfServiceResponse": "kafka_hf_service_response",
+    "KafkaHfTopicResponse": "kafka_hf_topic_response",
+    "KafkaMetadata": "kafka_metadata",
+    "KafkaTopicInfo": "kafka_topic_info",
+    "KpiThreshold": "kpi_threshold",
+    "Label": "label",
+    "LabelTypeDynamicVariant": "label_type_dynamic_variant",
+    "LabelTypeStaticVariant": "label_type_static_variant",
+    "LaunchNextflowRunRequestBody": "launch_nextflow_run_request_body",
+    "LinkType": "link_type",
+    "ListAuditLogItem": "list_audit_log_item",
+    "ListChangelogsResponse": "list_changelogs_response",
+    "ListConnectorsResponse": "list_connectors_response",
+    "ListContextProvidersResponse": "list_context_providers_response",
+    "ListContextualRestrictionsResponse": "list_contextual_restrictions_response",
+    "ListQuotaProfilesResponse": "list_quota_profiles_response",
+    "ListRunsResponse": "list_runs_response",
+    "ListSecretsResponse": "list_secrets_response",
+    "ListSecurityDecisionsResponse": "list_security_decisions_response",
+    "ListServiceAccountsResponseData": "list_service_accounts_response_data",
+    "ListTableClassificationsResponse": "list_table_classifications_response",
+    "ListUserAttributesResponse": "list_user_attributes_response",
+    "LiveAuditLog": "live_audit_log",
+    "LogEntryDto": "log_entry_dto",
+    "LogLevel": "log_level",
+    "LogLevelLiteral": "log_level",
+    "LogSourceDto": "log_source_dto",
+    "LogStream": "log_stream",
+    "LogStreamLiteral": "log_stream",
+    "ManagedMailConfigResponse": "managed_mail_config_response",
+    "ManagedPostgresqlBackupCrdResponse": "managed_postgresql_backup_crd_response",
+    "ManagedPostgresqlBackupResponse": "managed_postgresql_backup_response",
+    "ManagedPostgresqlBackupsPage": "managed_postgresql_backups_page",
+    "ManagedPostgresqlCrdSpecResponse": "managed_postgresql_crd_spec_response",
+    "ManagedPostgresqlImportCompression": "managed_postgresql_import_compression",
+    "ManagedPostgresqlImportCompressionLiteral": "managed_postgresql_import_compression",
+    "ManagedPostgresqlImportCondition": "managed_postgresql_import_condition",
+    "ManagedPostgresqlImportCrdResponse": "managed_postgresql_import_crd_response",
+    "ManagedPostgresqlImportCreatedLog": "managed_postgresql_import_created_log",
+    "ManagedPostgresqlImportFormat": "managed_postgresql_import_format",
+    "ManagedPostgresqlImportFormatLiteral": "managed_postgresql_import_format",
+    "ManagedPostgresqlImportPhase": "managed_postgresql_import_phase",
+    "ManagedPostgresqlImportPhaseLiteral": "managed_postgresql_import_phase",
+    "ManagedPostgresqlImportResponse": "managed_postgresql_import_response",
+    "ManagedPostgresqlImportUpload": "managed_postgresql_import_upload",
+    "ManagedPostgresqlImportUploadMultipartVariant": "managed_postgresql_import_upload_multipart_variant",
+    "ManagedPostgresqlImportUploadSimpleVariant": "managed_postgresql_import_upload_simple_variant",
+    "ManagedPostgresqlImportsPage": "managed_postgresql_imports_page",
+    "ManagedPostgresqlResponse": "managed_postgresql_response",
+    "ManagedPostgresqlUserCrdSpecResponse": "managed_postgresql_user_crd_spec_response",
+    "ManagedPostgresqlUserResponse": "managed_postgresql_user_response",
+    "MapBadge": "map_badge",
+    "MedallionTier": "medallion_tier",
+    "MedallionTierLiteral": "medallion_tier",
+    "MessageAttachment": "message_attachment",
+    "MessageAuthorKind": "message_author_kind",
+    "MessageAuthorKindLiteral": "message_author_kind",
+    "MessagePart": "message_part",
+    "MessagePartFileVariant": "message_part_file_variant",
+    "MessagePartPatchVariant": "message_part_patch_variant",
+    "MessagePartReasoningVariant": "message_part_reasoning_variant",
+    "MessagePartTextVariant": "message_part_text_variant",
+    "MessagePartToolVariant": "message_part_tool_variant",
+    "MessageRole": "message_role",
+    "MessageRoleLiteral": "message_role",
+    "MetadataStorageConfig": "metadata_storage_config",
+    "MetricPanelDto": "metric_panel_dto",
+    "MetricPointDto": "metric_point_dto",
+    "MetricSeriesDto": "metric_series_dto",
+    "MetricsRange": "metrics_range",
+    "MetricsRangeLiteral": "metrics_range",
+    "ModelCatalogResponse": "model_catalog_response",
+    "ModelConfig": "model_config",
+    "ModelOption": "model_option",
+    "ModelProtocol": "model_protocol",
+    "ModelProtocolLiteral": "model_protocol",
+    "ModelResources": "model_resources",
+    "ModelRuntime": "model_runtime",
+    "ModelRuntimeLiteral": "model_runtime",
+    "ModelServingPhase": "model_serving_phase",
+    "ModelServingPhaseLiteral": "model_serving_phase",
+    "ModelServingResponse": "model_serving_response",
+    "ModelType": "model_type",
+    "ModelTypeLiteral": "model_type",
+    "ModelUsage": "model_usage",
+    "ModelUsageTimePoint": "model_usage_time_point",
+    "MultipartPartUrl": "multipart_part_url",
+    "NetworkIsolationView": "network_isolation_view",
+    "NetworkIsolationViewLiteral": "network_isolation_view",
+    "NextflowCrdResponse": "nextflow_crd_response",
+    "NextflowCrdStatusResponse": "nextflow_crd_status_response",
+    "NextflowDefaultsResponse": "nextflow_defaults_response",
+    "NextflowEgressRequest": "nextflow_egress_request",
+    "NextflowHeadRequest": "nextflow_head_request",
+    "NextflowPodRole": "nextflow_pod_role",
+    "NextflowPodRoleLiteral": "nextflow_pod_role",
+    "NextflowResponse": "nextflow_response",
+    "NextflowRunCountsResponse": "nextflow_run_counts_response",
+    "NextflowRunDetailResponse": "nextflow_run_detail_response",
+    "NextflowRunResponse": "nextflow_run_response",
+    "NextflowRunTaskResponse": "nextflow_run_task_response",
+    "NextflowScmPlatform": "nextflow_scm_platform",
+    "NextflowScmPlatformLiteral": "nextflow_scm_platform",
+    "NextflowScmRequest": "nextflow_scm_request",
+    "NextflowStorageRequest": "nextflow_storage_request",
+    "NextflowTaskQuotaRequest": "nextflow_task_quota_request",
+    "NodeTier": "node_tier",
+    "NodeTierLiteral": "node_tier",
+    "NormalizedMessage": "normalized_message",
+    "NotificationChannelDto": "notification_channel_dto",
+    "OpaDecisionLog": "opa_decision_log",
+    "ObjectInstance": "object_instance",
+    "ObjectType": "object_type",
+    "ObjectTypeWithProperties": "object_type_with_properties",
+    "ObservedFlow": "observed_flow",
+    "ObservedFlows": "observed_flows",
+    "OciRegistryAuth": "oci_registry_auth",
+    "OciRegistryConfigValue": "oci_registry_config_value",
+    "OcrProviderConfig": "ocr_provider_config",
+    "OcrProviderConfigLocalVariant": "ocr_provider_config_local_variant",
+    "OcrProviderConfigMistralVariant": "ocr_provider_config_mistral_variant",
+    "OntologyProposal": "ontology_proposal",
+    "OpenDataCatalogResponse": "open_data_catalog_response",
+    "OpenDataColumnResponse": "open_data_column_response",
+    "OpenDataDatasetResponse": "open_data_dataset_response",
+    "OpenDataSourceConfig": "open_data_source_config",
+    "OptimizeOperationResult": "optimize_operation_result",
+    "OptimizeRunMetrics": "optimize_run_metrics",
+    "OptimizeStatusAck": "optimize_status_ack",
+    "OptimizeTableResult": "optimize_table_result",
+    "Org": "org",
+    "OrgFeature": "org_feature",
+    "OrgFeatureLiteral": "org_feature",
+    "OrgFeatureState": "org_feature_state",
+    "OrgFeaturesResponse": "org_features_response",
+    "OrgPosture": "org_posture",
+    "OrgRef": "org_ref",
+    "OrgRescanRequestBody": "org_rescan_request_body",
+    "OrgSecuritySettingsResponse": "org_security_settings_response",
+    "OrgStorageView": "org_storage_view",
+    "OrgUserAttributesResponse": "org_user_attributes_response",
+    "OrgWorkloadScanSettingsResponse": "org_workload_scan_settings_response",
+    "OrganizationInvitation": "organization_invitation",
+    "OrganizationOverviewResponse": "organization_overview_response",
+    "OrganizationPolicy": "organization_policy",
+    "OrganizationQuotaResponse": "organization_quota_response",
+    "OrganizationWorkloadView": "organization_workload_view",
+    "PaginatedResponseAuditEntryDataItem": "paginated_response_audit_entry_data_item",
+    "PaginatedResponseListAuditLogItemDataItem": "paginated_response_list_audit_log_item_data_item",
+    "PaginatedResponseAuditEntry": "paginated_response_audit_entry",
+    "PaginatedResponseListAuditLogItem": "paginated_response_list_audit_log_item",
+    "PaginationMeta": "pagination_meta",
+    "PanelKind": "panel_kind",
+    "PanelKindLiteral": "panel_kind",
+    "PartitionInput": "partition_input",
+    "PatchAirflowConnectionRequest": "patch_airflow_connection_request",
+    "PatchAirflowCrdRequestBody": "patch_airflow_crd_request_body",
+    "PatchAppInstanceRequestBody": "patch_app_instance_request_body",
+    "PatchBackupTargetCrdRequestBody": "patch_backup_target_crd_request_body",
+    "PatchComputeDockCrdRequestBody": "patch_compute_dock_crd_request_body",
+    "PatchComputeDockCrdResponse": "patch_compute_dock_crd_response",
+    "PatchContainerAppCrdRequestBody": "patch_container_app_crd_request_body",
+    "PatchContainerAppRequestBody": "patch_container_app_request_body",
+    "PatchDagsterCrdRequestBody": "patch_dagster_crd_request_body",
+    "PatchHfBucketRequest": "patch_hf_bucket_request",
+    "PatchHarborStorageBindingRequest": "patch_harbor_storage_binding_request",
+    "PatchHfKeyValueCacheCrdRequestBody": "patch_hf_key_value_cache_crd_request_body",
+    "PatchManagedPostgresqlCrdRequestBody": "patch_managed_postgresql_crd_request_body",
+    "PatchManagedPostgresqlUserCrdRequestBody": "patch_managed_postgresql_user_crd_request_body",
+    "PatchModelServingRequest": "patch_model_serving_request",
+    "PatchNextflowCrdRequestBody": "patch_nextflow_crd_request_body",
+    "PatchOrgStorageRequest": "patch_org_storage_request",
+    "PendingPermission": "pending_permission",
+    "PendingQuestion": "pending_question",
+    "PermissionAction": "permission_action",
+    "PermissionActionLiteral": "permission_action",
+    "PermissionCatalogEntry": "permission_catalog_entry",
+    "PermissionKey": "permission_key",
+    "PermissionKeyLiteral": "permission_key",
+    "PermissionLevel": "permission_level",
+    "PermissionLevelLiteral": "permission_level",
+    "PermissionPolicyView": "permission_policy_view",
+    "PermissionReply": "permission_reply",
+    "PermissionReplyLiteral": "permission_reply",
+    "PermissionReplyRequest": "permission_reply_request",
+    "PersistenceInput": "persistence_input",
+    "PersistenceResponse": "persistence_response",
+    "PipelineDetailField": "pipeline_detail_field",
+    "PipelineDetailGroup": "pipeline_detail_group",
+    "PipelineDetailResponse": "pipeline_detail_response",
+    "PipelineFieldReference": "pipeline_field_reference",
+    "PipelineFieldReferenceBucketVariant": "pipeline_field_reference_bucket_variant",
+    "PipelineFieldReferenceCredentialVariant": "pipeline_field_reference_credential_variant",
+    "PipelineFieldReferenceSharedModelVariant": "pipeline_field_reference_shared_model_variant",
+    "PipelineFieldReferenceTableVariant": "pipeline_field_reference_table_variant",
+    "PipelineMetadata": "pipeline_metadata",
+    "PipelineResponseData": "pipeline_response_data",
+    "PipelineRun": "pipeline_run",
+    "PipelineRunStatus": "pipeline_run_status",
+    "PipelineRunStatusLiteral": "pipeline_run_status",
+    "PipelineStats": "pipeline_stats",
+    "PipelineStatusFilter": "pipeline_status_filter",
+    "PipelineStatusFilterLiteral": "pipeline_status_filter",
+    "PipelineType": "pipeline_type",
+    "PipelineTypeLiteral": "pipeline_type",
+    "PipelineTypeCount": "pipeline_type_count",
+    "PipelinesPage": "pipelines_page",
+    "PipelinesStats": "pipelines_stats",
+    "PitrRequest": "pitr_request",
+    "Platform": "platform",
+    "PlatformAdminActionLog": "platform_admin_action_log",
+    "PolicyPreset": "policy_preset",
+    "PolicyPresetLiteral": "policy_preset",
+    "PortProtocol": "port_protocol",
+    "PortProtocolLiteral": "port_protocol",
+    "PostMessageRequest": "post_message_request",
+    "PostgresqlConnectorDetail": "postgresql_connector_detail",
+    "PrChecks": "pr_checks",
+    "PrChecksLiteral": "pr_checks",
+    "PrRequest": "pr_request",
+    "PrResponse": "pr_response",
+    "PrSummary": "pr_summary",
+    "PrepareArchiveImportRequest": "prepare_archive_import_request",
+    "PrepareArchiveImportResponse": "prepare_archive_import_response",
+    "PrepareArchiveImportResponseMultipartVariant": "prepare_archive_import_response_multipart_variant",
+    "PrepareArchiveImportResponseSimpleVariant": "prepare_archive_import_response_simple_variant",
+    "PrepareManagedPostgresqlImportUploadRequestBody": "prepare_managed_postgresql_import_upload_request_body",
+    "PrepareManagedPostgresqlImportUploadResponse": "prepare_managed_postgresql_import_upload_response",
+    "PreviewPort": "preview_port",
+    "PreviewPortsResponse": "preview_ports_response",
+    "PreviewPosture": "preview_posture",
+    "PreviewPostureLiteral": "preview_posture",
+    "PrincipalUsage": "principal_usage",
+    "PrincipalUsageTimePoint": "principal_usage_time_point",
+    "PropertyDefinition": "property_definition",
+    "ProposedLinkType": "proposed_link_type",
+    "ProposedObjectType": "proposed_object_type",
+    "ProposedProperty": "proposed_property",
+    "PublicSignupPageCopy": "public_signup_page_copy",
+    "QueryHistoryEntry": "query_history_entry",
+    "QueryHistoryPage": "query_history_page",
+    "QueryResult": "query_result",
+    "QueryResultColumn": "query_result_column",
+    "QuestionInfo": "question_info",
+    "QuestionOption": "question_option",
+    "QuestionReplyRequest": "question_reply_request",
+    "QuotaCapacityDimension": "quota_capacity_dimension",
+    "QuotaCapacityDimensionLiteral": "quota_capacity_dimension",
+    "QuotaProfileResponse": "quota_profile_response",
+    "QuotaResourceType": "quota_resource_type",
+    "QuotaResourceTypeLiteral": "quota_resource_type",
+    "QuotaStatus": "quota_status",
+    "QuotaStatusLiteral": "quota_status",
+    "QuotaUsageItemResponse": "quota_usage_item_response",
+    "Ref": "ref",
+    "RefStatus": "ref_status",
+    "RefStatusLiteral": "ref_status",
+    "RefreshCredentialsSummary": "refresh_credentials_summary",
+    "RefreshDataDocksResponse": "refresh_data_docks_response",
+    "RegisterInvitationRequest": "register_invitation_request",
+    "RegisterOptimizeRunRequest": "register_optimize_run_request",
+    "RegisterOptimizeRunResponse": "register_optimize_run_response",
+    "RegistryProjectResponse": "registry_project_response",
+    "RegistryProjectUsageResponse": "registry_project_usage_response",
+    "RegistryResponse": "registry_response",
+    "RegistryTokenResponse": "registry_token_response",
+    "RegistryUsageResponse": "registry_usage_response",
+    "RenameTerminalRequest": "rename_terminal_request",
+    "RequestedSize": "requested_size",
+    "RequestedSizeLiteral": "requested_size",
+    "RequesterKind": "requester_kind",
+    "RequesterKindLiteral": "requester_kind",
+    "RescanResponse": "rescan_response",
+    "RescanScope": "rescan_scope",
+    "RescanScopeLiteral": "rescan_scope",
+    "ResolvedGrant": "resolved_grant",
+    "ResourceDenialCount": "resource_denial_count",
+    "ResourceFamily": "resource_family",
+    "ResourceKind": "resource_kind",
+    "ResourceKindLiteral": "resource_kind",
+    "ResourceLogsResponse": "resource_logs_response",
+    "ResourceMetricsResponse": "resource_metrics_response",
+    "ResourceMode": "resource_mode",
+    "ResourceModeLiteral": "resource_mode",
+    "ResourceOrigin": "resource_origin",
+    "ResourceOverviewResponse": "resource_overview_response",
+    "ResourceRequirementsSpec": "resource_requirements_spec",
+    "ResourceSource": "resource_source",
+    "ResourceSourceLiteral": "resource_source",
+    "ResourceSpec": "resource_spec",
+    "ResourceTier": "resource_tier",
+    "ResourceTierLiteral": "resource_tier",
+    "ResourceTierCatalogEntry": "resource_tier_catalog_entry",
+    "ResourceTierCatalogResponse": "resource_tier_catalog_response",
+    "RestartRow": "restart_row",
+    "RestoreFromBackup": "restore_from_backup",
+    "RestrictionEvaluationResult": "restriction_evaluation_result",
+    "ResultsPage": "results_page",
+    "RevokedS3Key": "revoked_s3_key",
+    "RightsizingDirection": "rightsizing_direction",
+    "RightsizingDirectionLiteral": "rightsizing_direction",
+    "RightsizingSuggestionResponse": "rightsizing_suggestion_response",
+    "Role": "role",
+    "RunnerFlavorCatalogEntry": "runner_flavor_catalog_entry",
+    "RunnerFlavorCatalogResponse": "runner_flavor_catalog_response",
+    "RunnerFlavorDto": "runner_flavor_dto",
+    "RunnerFlavorDtoC2Variant": "runner_flavor_dto_c2_variant",
+    "RunnerFlavorDtoC3Variant": "runner_flavor_dto_c3_variant",
+    "RunnerFlavorDtoC4Variant": "runner_flavor_dto_c4_variant",
+    "RunnerFlavorDtoC8Variant": "runner_flavor_dto_c8_variant",
+    "RunnerFlavorDtoCustomVariant": "runner_flavor_dto_custom_variant",
+    "RunnerFlavorDtoLVariant": "runner_flavor_dto_l_variant",
+    "RunnerFlavorDtoMVariant": "runner_flavor_dto_m_variant",
+    "RunnerFlavorDtoSVariant": "runner_flavor_dto_s_variant",
+    "RunnerFlavorDtoXlVariant": "runner_flavor_dto_xl_variant",
+    "RunnerFlavorName": "runner_flavor_name",
+    "RunnerFlavorNameLiteral": "runner_flavor_name",
+    "RunnerResourcesDto": "runner_resources_dto",
+    "RuntimeAlertPriority": "runtime_alert_priority",
+    "RuntimeAlertPriorityLiteral": "runtime_alert_priority",
+    "RuntimeSecurityAlertLog": "runtime_security_alert_log",
+    "S3GatewayDecisionLog": "s3_gateway_decision_log",
+    "S3GatewayGateDeniedLog": "s3_gateway_gate_denied_log",
+    "S3GatewaySessionIssuedLog": "s3_gateway_session_issued_log",
+    "S3KeyListEntry": "s3_key_list_entry",
+    "S3SessionCredentials": "s3_session_credentials",
+    "SavedQueriesPage": "saved_queries_page",
+    "SavedQuery": "saved_query",
+    "SavedQuerySort": "saved_query_sort",
+    "SavedQuerySortLiteral": "saved_query_sort",
+    "ScanPipelineHealth": "scan_pipeline_health",
+    "ScanState": "scan_state",
+    "ScanStateLiteral": "scan_state",
+    "ScanStatus": "scan_status",
+    "ScanStatusLiteral": "scan_status",
+    "ScanSummary": "scan_summary",
+    "ScanTrigger": "scan_trigger",
+    "ScanTriggerLiteral": "scan_trigger",
+    "ScheduleState": "schedule_state",
+    "ScheduledRunStatus": "scheduled_run_status",
+    "ScheduledRunStatusLiteral": "scheduled_run_status",
+    "ScmBranch": "scm_branch",
+    "ScmRepository": "scm_repository",
+    "ScopedBucketRequest": "scoped_bucket_request",
+    "SearchMode": "search_mode",
+    "SearchModeLiteral": "search_mode",
+    "SecretMetadataResponse": "secret_metadata_response",
+    "SecretRef": "secret_ref",
+    "SecretRefInput": "secret_ref_input",
+    "SecretRefSpecResponse": "secret_ref_spec_response",
+    "SecretScope": "secret_scope",
+    "SecretScopeLiteral": "secret_scope",
+    "SecretType": "secret_type",
+    "SecretTypeLiteral": "secret_type",
+    "SecretValue": "secret_value",
+    "SecretValueJsonVariant": "secret_value_json_variant",
+    "SecretValueOciRegistryConfigVariant": "secret_value_oci_registry_config_variant",
+    "SecretValuePlaintextVariant": "secret_value_plaintext_variant",
+    "SecretValueResponse": "secret_value_response",
+    "SecurityDecision": "security_decision",
+    "SecurityDecisionLiteral": "security_decision",
+    "SecurityDecisionLog": "security_decision_log",
+    "SecurityDecisionLogResponse": "security_decision_log_response",
+    "SecurityResourceType": "security_resource_type",
+    "SecurityResourceTypeLiteral": "security_resource_type",
+    "SecuritySummaryResponse": "security_summary_response",
+    "SenderPattern": "sender_pattern",
+    "SensitivityLevel": "sensitivity_level",
+    "SensitivityLevelLiteral": "sensitivity_level",
+    "ServiceAccount": "service_account",
+    "ServiceAccountAttributesResponse": "service_account_attributes_response",
+    "ServiceAccountCrdConfig": "service_account_crd_config",
+    "ServiceLinkKind": "service_link_kind",
+    "ServiceLinkKindLiteral": "service_link_kind",
+    "ServiceLinkPort": "service_link_port",
+    "ServiceLinkResponse": "service_link_response",
+    "ServiceRef": "service_ref",
+    "SessionSummary": "session_summary",
+    "SessionWorkspace": "session_workspace",
+    "SessionWorkspaceRequest": "session_workspace_request",
+    "SetApiKeyRateLimitsRequest": "set_api_key_rate_limits_request",
+    "SetBindingsBody": "set_bindings_body",
+    "SetKeyBudgetBody": "set_key_budget_body",
+    "SetOrgSettingsBody": "set_org_settings_body",
+    "SetOrganizationLogsRetentionRequestBody": "set_organization_logs_retention_request_body",
+    "SetRolePermissionsRequestBody": "set_role_permissions_request_body",
+    "SetServiceAccountAttributesRequest": "set_service_account_attributes_request",
+    "SetThresholdsBody": "set_thresholds_body",
+    "SetUserAttributesRequest": "set_user_attributes_request",
+    "SetupOutcome": "setup_outcome",
+    "SetupOutcomeLiteral": "setup_outcome",
+    "Sha256HashDedupingStrategy": "sha256_hash_deduping_strategy",
+    "SharePointSourceConfig": "share_point_source_config",
+    "SharedModelResponse": "shared_model_response",
+    "SheetPreview": "sheet_preview",
+    "SignComputeDockSshKeyRequest": "sign_compute_dock_ssh_key_request",
+    "SignComputeDockSshKeyResponse": "sign_compute_dock_ssh_key_response",
+    "SignalBindingsDto": "signal_bindings_dto",
+    "SignalThresholdsDto": "signal_thresholds_dto",
+    "SigningKeys": "signing_keys",
+    "SkillRegistryCatalogEntry": "skill_registry_catalog_entry",
+    "SkillRegistryRefDto": "skill_registry_ref_dto",
+    "SkillRegistryResponse": "skill_registry_response",
+    "SkillRegistryScopeDto": "skill_registry_scope_dto",
+    "SkillRegistryScopeDtoLiteral": "skill_registry_scope_dto",
+    "SkillResponse": "skill_response",
+    "SkippedPreviewPort": "skipped_preview_port",
+    "SortDir": "sort_dir",
+    "SortDirLiteral": "sort_dir",
+    "SpendBudget": "spend_budget",
+    "SpendWindow": "spend_window",
+    "SpendWindowLiteral": "spend_window",
+    "SqlCopilotRepairContext": "sql_copilot_repair_context",
+    "SqlCopilotRequest": "sql_copilot_request",
+    "SqlCopilotResponse": "sql_copilot_response",
+    "StartHealthScanResponse": "start_health_scan_response",
+    "StorageZoneView": "storage_zone_view",
+    "SupportTicketEventResponse": "support_ticket_event_response",
+    "SupportTicketMessageResponse": "support_ticket_message_response",
+    "SupportTicketResponse": "support_ticket_response",
+    "TableClassificationResponse": "table_classification_response",
+    "TableColumnResponse": "table_column_response",
+    "TableDataProductResponse": "table_data_product_response",
+    "TableHealthFinding": "table_health_finding",
+    "TableHealthFindingKind": "table_health_finding_kind",
+    "TableHealthFindingKindLiteral": "table_health_finding_kind",
+    "TableHealthSeverity": "table_health_severity",
+    "TableHealthSeverityLiteral": "table_health_severity",
+    "TagResponse": "tag_response",
+    "TagsResponse": "tags_response",
+    "TemplateFakerField": "template_faker_field",
+    "TestImagePullFailure": "test_image_pull_failure",
+    "TestImagePullFailureReason": "test_image_pull_failure_reason",
+    "TestImagePullFailureReasonLiteral": "test_image_pull_failure_reason",
+    "TestImagePullRequestBody": "test_image_pull_request_body",
+    "TestImagePullResponse": "test_image_pull_response",
+    "TestImapConnectionRequest": "test_imap_connection_request",
+    "TestImapConnectionResponse": "test_imap_connection_response",
+    "TestOciLoginFailure": "test_oci_login_failure",
+    "TestOciLoginFailureReason": "test_oci_login_failure_reason",
+    "TestOciLoginFailureReasonLiteral": "test_oci_login_failure_reason",
+    "TestOciLoginRequestBody": "test_oci_login_request_body",
+    "TestOciLoginResponse": "test_oci_login_response",
+    "TestOciLoginVerdict": "test_oci_login_verdict",
+    "TestOciLoginVerdictLiteral": "test_oci_login_verdict",
+    "TicketCategory": "ticket_category",
+    "TicketCategoryLiteral": "ticket_category",
+    "TicketPriority": "ticket_priority",
+    "TicketPriorityLiteral": "ticket_priority",
+    "TicketStatus": "ticket_status",
+    "TicketStatusLiteral": "ticket_status",
+    "TimeseriesMetric": "timeseries_metric",
+    "TimeseriesMetricLiteral": "timeseries_metric",
+    "ToolPermission": "tool_permission",
+    "TopDimension": "top_dimension",
+    "TopDimensionLiteral": "top_dimension",
+    "TransferDashboardRequest": "transfer_dashboard_request",
+    "TrinoCatalog": "trino_catalog",
+    "TrinoConnectorDescriptorResponse": "trino_connector_descriptor_response",
+    "TrinoInternalConfig": "trino_internal_config",
+    "TrinoInternalConfigResponse": "trino_internal_config_response",
+    "TrinoMetadata": "trino_metadata",
+    "TrinoQueryCompletedLog": "trino_query_completed_log",
+    "TrinoResourceGroup": "trino_resource_group",
+    "TrinoResourceGroupSelector": "trino_resource_group_selector",
+    "TrinoResourceGroups": "trino_resource_groups",
+    "TrinoSchema": "trino_schema",
+    "UnifiedCatalogResponse": "unified_catalog_response",
+    "Unit": "unit",
+    "UnitLiteral": "unit",
+    "UpdateActionTypeRequest": "update_action_type_request",
+    "UpdateAiAgentRequest": "update_ai_agent_request",
+    "UpdateCatalogExposureRequestBody": "update_catalog_exposure_request_body",
+    "UpdateContextProviderBody": "update_context_provider_body",
+    "UpdateContextualRestrictionBody": "update_contextual_restriction_body",
+    "UpdateDashboardRequest": "update_dashboard_request",
+    "UpdateDataDockInternetExposureRequestBody": "update_data_dock_internet_exposure_request_body",
+    "UpdateDataDockRequest": "update_data_dock_request",
+    "UpdateDataDockRequestKind": "update_data_dock_request_kind",
+    "UpdateDataDockRequestKindTrinoInternalVariant": "update_data_dock_request_kind_trino_internal_variant",
+    "UpdateDataDockResourceGroupsRequestBody": "update_data_dock_resource_groups_request_body",
+    "UpdateDataDockSecuritySettingsBody": "update_data_dock_security_settings_body",
+    "UpdateDevWorkstationNetworkRequest": "update_dev_workstation_network_request",
+    "UpdateDevWorkstationRequest": "update_dev_workstation_request",
+    "UpdateFakerTableRequest": "update_faker_table_request",
+    "UpdateForgejoRunnerRequest": "update_forgejo_runner_request",
+    "UpdateGDrivePipelineRequest": "update_g_drive_pipeline_request",
+    "UpdateGDriveSourceConfig": "update_g_drive_source_config",
+    "UpdateGithubConnectionRequest": "update_github_connection_request",
+    "UpdateGithubRunnerRequest": "update_github_runner_request",
+    "UpdateGroupRequestBody": "update_group_request_body",
+    "UpdateIdentityProviderRequest": "update_identity_provider_request",
+    "UpdateKafkaHfServiceRequest": "update_kafka_hf_service_request",
+    "UpdateKafkaHfTopicRequest": "update_kafka_hf_topic_request",
+    "UpdateLinkTypeRequest": "update_link_type_request",
+    "UpdateObjectTypeRequest": "update_object_type_request",
+    "UpdateOptimizeRunStatusRequest": "update_optimize_run_status_request",
+    "UpdateOrgSecuritySettingsBody": "update_org_security_settings_body",
+    "UpdatePermissionPolicyRequest": "update_permission_policy_request",
+    "UpdatePipelineConfigRequest": "update_pipeline_config_request",
+    "UpdatePipelineConfigRequestGDriveVariant": "update_pipeline_config_request_g_drive_variant",
+    "UpdatePipelineConfigRequestSharePointVariant": "update_pipeline_config_request_share_point_variant",
+    "UpdatePipelineRequest": "update_pipeline_request",
+    "UpdatePropertyDefinitionRequest": "update_property_definition_request",
+    "UpdateRefRequest": "update_ref_request",
+    "UpdateSavedQueryRequest": "update_saved_query_request",
+    "UpdateSecretRequestBody": "update_secret_request_body",
+    "UpdateServiceAccountCrdRequestBody": "update_service_account_crd_request_body",
+    "UpdateSharePointPipelineRequest": "update_share_point_pipeline_request",
+    "UpdateSharePointSourceConfig": "update_share_point_source_config",
+    "UpdateSkillRegistryRequest": "update_skill_registry_request",
+    "UpdateSkillRequest": "update_skill_request",
+    "UpdateTableClassificationBody": "update_table_classification_body",
+    "UpdateTicketStatusRequest": "update_ticket_status_request",
+    "UpdateWorkstationSkillRegistriesRequest": "update_workstation_skill_registries_request",
+    "UpdateWorkstationTemplateRequest": "update_workstation_template_request",
+    "UploadManagedPostgresqlImportResponse": "upload_managed_postgresql_import_response",
+    "UpsertOptimizeConfigRequest": "upsert_optimize_config_request",
+    "UsageSource": "usage_source",
+    "UsageSourceLiteral": "usage_source",
+    "UsageSummary": "usage_summary",
+    "User": "user",
+    "UserAttributesEntry": "user_attributes_entry",
+    "UserContextResponse": "user_context_response",
+    "UserDenialCount": "user_denial_count",
+    "UserWithRoles": "user_with_roles",
+    "Value": "value",
+    "ValueFormat": "value_format",
+    "ValueFormatLiteral": "value_format",
+    "VerifySignupRequestBody": "verify_signup_request_body",
+    "VersionEntry": "version_entry",
+    "VersionsResponse": "versions_response",
+    "VettedBaseResponse": "vetted_base_response",
+    "VulnerabilityCounts": "vulnerability_counts",
+    "WarningSeverity": "warning_severity",
+    "WarningSeverityLiteral": "warning_severity",
+    "WidgetChart": "widget_chart",
+    "WidgetHealth": "widget_health",
+    "WidgetLayout": "widget_layout",
+    "WorkerAutoScaling": "worker_auto_scaling",
+    "WorkerAutoScalingResponse": "worker_auto_scaling_response",
+    "WorkloadDetail": "workload_detail",
+    "WorkloadKind": "workload_kind",
+    "WorkloadKindLiteral": "workload_kind",
+    "WorkloadRef": "workload_ref",
+    "WorkloadRow": "workload_row",
+    "WorkloadScanTrigger": "workload_scan_trigger",
+    "WorkloadScanTriggerLiteral": "workload_scan_trigger",
+    "WorkspaceMode": "workspace_mode",
+    "WorkspaceModeLiteral": "workspace_mode",
+    "WorkstationAgentRequestLog": "workstation_agent_request_log",
+    "WorkstationFile": "workstation_file",
+    "WorkstationPreviewSessionLog": "workstation_preview_session_log",
+    "WorkstationRepositoryInput": "workstation_repository_input",
+    "WorkstationRepositoryResponse": "workstation_repository_response",
+    "WorkstationSkillRegistriesResponse": "workstation_skill_registries_response",
+    "WorkstationTemplateResponse": "workstation_template_response",
+    "WorkstationTemplateScopeDto": "workstation_template_scope_dto",
+    "WorkstationTemplateScopeDtoLiteral": "workstation_template_scope_dto",
+    "WorkstationTerminalCommandLog": "workstation_terminal_command_log",
+    "WorkstationToolDto": "workstation_tool_dto",
+    "WriteFileRequest": "write_file_request",
+    "WriteFileResponse": "write_file_response",
+}
+
+
+def __getattr__(name: str) -> t.Any:
+    module = _MODULES.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    value = getattr(importlib.import_module(f".{module}", __name__), name)
+    globals()[name] = value
+    return value
+
+
+def __dir__() -> list[str]:
+    return sorted({*globals(), *_MODULES})
+
+
+__all__ = [
+    "UNSET",
+    "Unset",
+    "UnknownVariant",
+    "AbortManagedPostgresqlImportUploadRequestBody",
+    "AbortMultipartUploadRequest",
+    "AcceptInvitationBody",
+    "AccessBinding",
+    "AccessCheckItem",
+    "AccessCheckRequestBody",
+    "AccessCheckResult",
+    "ActionParameter",
+    "ActionResult",
+    "ActionType",
+    "AddGroupMemberRequestBody",
+    "AddServiceAccountAttributeRequest",
+    "AddUser",
+    "AddUserAttributeRequest",
+    "AddWorkstationRepositoryResponse",
+    "AgentMode",
+    "AgentRequestKind",
+    "AgentRequestKindLiteral",
+    "AgentWorkspaces",
+    "AgentWorktree",
+    "AiAgentBudgetsDto",
+    "AiAgentCapabilitiesResponse",
+    "AiAgentCapabilityResponse",
+    "AiAgentDataSourceDto",
+    "AiAgentDesiredStateDto",
+    "AiAgentDesiredStateDtoLiteral",
+    "AiAgentInferenceDto",
+    "AiAgentMailDto",
+    "AiAgentMailModeDto",
+    "AiAgentMailModeDtoLiteral",
+    "AiAgentMailStatsResponse",
+    "AiAgentMailStatusDto",
+    "AiAgentMailboxPhaseDto",
+    "AiAgentMailboxPhaseDtoLiteral",
+    "AiAgentMemoryResponse",
+    "AiAgentResponse",
+    "AiAgentSessionSummary",
+    "AiAgentSessionTurn",
+    "AiAgentSessionTurnsResponse",
+    "AiAgentSessionsResponse",
+    "AiAgentStatusResponse",
+    "AiClassificationResultResponse",
+    "AiClassifyRequestBody",
+    "AiClassifyResponseBody",
+    "AiEditRequest",
+    "AiEditResponse",
+    "AirflowConnectionConditionResponse",
+    "AirflowConnectionResponse",
+    "AirflowConnectionS3Session",
+    "AirflowCrdSpecResponse",
+    "AirflowCrdStatusResponse",
+    "AirflowEgressRequest",
+    "AirflowInClusterLinkRequest",
+    "AirflowLinkKind",
+    "AirflowLinkKindLiteral",
+    "AirflowNodeTier",
+    "AirflowNodeTierLiteral",
+    "AirflowPodResponse",
+    "AirflowResponse",
+    "AlertEventDto",
+    "AlertRuleBody",
+    "AlertRuleDto",
+    "AlertablePanelDto",
+    "AnalyticsSummary",
+    "AnalyticsTrendPoint",
+    "AnalyticsTrends",
+    "AntivirusConfig",
+    "ApiErrorBody",
+    "ApiKeyResponse",
+    "AppInstanceResponse",
+    "AppProtocol",
+    "AppProtocolLiteral",
+    "AppTemplateResponse",
+    "AppUsageRef",
+    "AppliedProposal",
+    "ApplyOntologyProposalRequest",
+    "ArchiveDownloadResponse",
+    "ArchiveExportRequest",
+    "ArchiveFileType",
+    "ArchiveFileTypeLiteral",
+    "ArchiveImportRequest",
+    "ArchiveOperationStatus",
+    "ArchiveOperationStatusLiteral",
+    "ArchiveOperationType",
+    "ArchiveOperationTypeLiteral",
+    "AskAiAgentRequest",
+    "AskAiAgentResponse",
+    "AssistantAnswer",
+    "AssistantRequest",
+    "AtlasArticle",
+    "AtlasArticleSummary",
+    "AtlasAssistantRequest",
+    "AtlasAssistantResponse",
+    "AtlasAssistantSource",
+    "AtlasAssistantStatus",
+    "AtlasAssistantStatusLiteral",
+    "AtlasEntry",
+    "AtlasEntryKind",
+    "AtlasEntryKindLiteral",
+    "AtlasLocalizedText",
+    "AtlasManifest",
+    "AtlasPersona",
+    "AtlasProcedureRevision",
+    "AtlasSaveEntry",
+    "AtlasSearchRequest",
+    "AtlasSearchResponse",
+    "AtlasSearchResult",
+    "AtlasStatus",
+    "AtlasStatusLiteral",
+    "AtlasVerification",
+    "AtlasVisibility",
+    "AtlasVisibilityLiteral",
+    "AtlasWorkspace",
+    "AuditActorKind",
+    "AuditActorKindLiteral",
+    "AuditEntryKind",
+    "AuditEntryKindLiteral",
+    "AuditLogEvent",
+    "AuditLogEventAuthzBreakGlassUsedVariant",
+    "AuditLogEventAuthzOrganizationPolicyRevokedVariant",
+    "AuditLogEventConsoleAuthzDecisionVariant",
+    "AuditLogEventDataDockOpaEvaluationVariant",
+    "AuditLogEventManagedPostgresqlImportCreatedVariant",
+    "AuditLogEventPlatformAdminActionVariant",
+    "AuditLogEventRuntimeSecurityAlertVariant",
+    "AuditLogEventS3GatewayDecisionVariant",
+    "AuditLogEventS3GatewayGateDeniedVariant",
+    "AuditLogEventS3GatewaySessionIssuedVariant",
+    "AuditLogEventSecurityDecisionVariant",
+    "AuditLogEventTrinoQueryCompletedVariant",
+    "AuditLogEventType",
+    "AuditLogEventTypeLiteral",
+    "AuditLogEventWorkstationAgentRequestVariant",
+    "AuditLogEventWorkstationPreviewSessionVariant",
+    "AuditLogEventWorkstationTerminalCommandVariant",
+    "AuditLogFreshness",
+    "AuthorizePreviewResponse",
+    "AuthzBreakGlassUsedLog",
+    "AuthzOrganizationPolicyRevokedLog",
+    "AutoSuspendInput",
+    "BackupOrigin",
+    "BackupOriginLiteral",
+    "BackupPolicy",
+    "BackupPolicyLiteral",
+    "BackupTargetCrdSpecResponse",
+    "BackupTargetInstance",
+    "BackupTargetInstanceLiteral",
+    "BackupTargetResponse",
+    "BackupTargetSourceRequest",
+    "BackupTargetSourceRequestExternalVariant",
+    "BackupTargetSourceRequestInternalVariant",
+    "BifrostEventDto",
+    "BifrostEventStatus",
+    "BifrostEventStatusLiteral",
+    "BifrostEventsResponse",
+    "BifrostFeatureStatusResponse",
+    "BifrostInfoResponse",
+    "BifrostOverviewResponse",
+    "BifrostProtocol",
+    "BifrostProtocolLiteral",
+    "BifrostTimeseriesPointDto",
+    "BifrostTimeseriesResponse",
+    "BifrostTopResponse",
+    "BifrostTopRowDto",
+    "BranchList",
+    "BucketArchiveOperation",
+    "BucketCredentials",
+    "BucketField",
+    "BucketFieldLiteral",
+    "BucketObject",
+    "BucketObjectListing",
+    "BucketRefSpecResponse",
+    "BudgetAuthor",
+    "BudgetAuthorLiteral",
+    "CapacityUsageItemResponse",
+    "CatalogExposureResponse",
+    "CatalogExposureTableEntry",
+    "CatalogFailureKind",
+    "CatalogFailureKindLiteral",
+    "CatalogIntrospectionFailure",
+    "CatalogItem",
+    "CatalogModel",
+    "CatalogRepositoryResponse",
+    "CatalogResponse",
+    "CephZoneResponse",
+    "ChangelogEntryResponse",
+    "ChannelBody",
+    "ChannelKind",
+    "ChannelKindLiteral",
+    "ChartEncodings",
+    "ChartOptions",
+    "ChartType",
+    "ChartTypeLiteral",
+    "CheckNameAvailabilityResponseData",
+    "CheckOrganizationNameAvailabilityResponseData",
+    "CheckoutRequest",
+    "ClassificationConfig",
+    "ClassificationStatsResponse",
+    "CliVersionResponse",
+    "CloneIcebergTableRequestBody",
+    "CommitRequest",
+    "CommitResponse",
+    "Comparator",
+    "ComparatorLiteral",
+    "CompleteManagedPostgresqlImportUploadRequestBody",
+    "CompleteMultipartUploadRequest",
+    "CompletedPartInfo",
+    "ComputeDockCrdPartition",
+    "ComputeDockCrdSpecResponse",
+    "ComputeDockPartitionStatus",
+    "ComputeDockResponse",
+    "ComputeEngineInput",
+    "ComputeEngineInputLiteral",
+    "Condition",
+    "ConditionPrincipalAttributeEqualsVariant",
+    "ConditionRequestAttributeEqualsVariant",
+    "ConditionView",
+    "ConfigurationModel",
+    "ConfigurationModelLiteral",
+    "ConnectorDescriptorResponse",
+    "ConsoleAuthzDecisionLog",
+    "ConsoleConfigFeatureFlag",
+    "ConsoleConfigFeatureFlagLiteral",
+    "ContainerAppCrdSpecResponse",
+    "ContainerAppMetrics",
+    "ContainerAppPlatformUrlResponse",
+    "ContainerAppPodInfo",
+    "ContainerAppPortInput",
+    "ContainerAppPortResponse",
+    "ContainerAppResponse",
+    "ContainerAppVolumeUsageDto",
+    "ContainerAppVolumesResponse",
+    "ContainerRow",
+    "ContextProviderResponse",
+    "ContextualRestrictionResponse",
+    "CopilotGenerateRequest",
+    "CopilotGenerateResponse",
+    "CopilotRepairContext",
+    "CopilotTurn",
+    "CopilotWidgetProposal",
+    "CopyDestinationConfig",
+    "CopyDestinationConfigDataContainerVariant",
+    "CopyDestinationConfigHarborBucketVariant",
+    "CopyS3SourceConfig",
+    "CopyS3SourceConfigDataContainerVariant",
+    "CopyS3SourceConfigHarborBucketVariant",
+    "CopySourceConfig",
+    "CountRefRequest",
+    "CountSecretsResponse",
+    "CrdOwner",
+    "CrdOwnerGitopsVariant",
+    "CrdOwnerPipelineVariant",
+    "CrdOwnerUiVariant",
+    "CrdOwnerUnknownVariant",
+    "CrdStatusSnapshot",
+    "CreateActionTypeRequest",
+    "CreateAiAgentRequest",
+    "CreateAirflowConnectionRequest",
+    "CreateAirflowCrdRequestBody",
+    "CreateApiKeyRequest",
+    "CreateApiKeyResponse",
+    "CreateAppInstanceCrdRequestBody",
+    "CreateBackupTargetCrdRequestBody",
+    "CreateComputeDockCrdRequestBody",
+    "CreateConnectorIngestRequest",
+    "CreateContainerAppCrdRequestBody",
+    "CreateContextEnricherPipelineRequest",
+    "CreateContextProviderBody",
+    "CreateContextualRestrictionBody",
+    "CreateCopyPipelineRequest",
+    "CreateDagsterCrdRequestBody",
+    "CreateDashboardRequest",
+    "CreateDataDockCatalogRequest",
+    "CreateDataDockCatalogResponse",
+    "CreateDataDockRequestBody",
+    "CreateDevWorkstationRequest",
+    "CreateDomainVerificationRequestBody",
+    "CreateFakerSchemaRequest",
+    "CreateFakerTableRequest",
+    "CreateFakerTableStructuredRequest",
+    "CreateFileRouterPipelineRequest",
+    "CreateFileSorterRequest",
+    "CreateForgejoRunnerRequest",
+    "CreateGDrivePipelineRequest",
+    "CreateGithubConnectionRequest",
+    "CreateGithubRunnerRequest",
+    "CreateGrantRequestBody",
+    "CreateGroupRequestBody",
+    "CreateHfBucketRequest",
+    "CreateHarborCrdRequestBody",
+    "CreateHfKeyValueCacheCrdRequestBody",
+    "CreateIcebergDataContainerRequestBody",
+    "CreateIcebergTableMetadataRequest",
+    "CreateIdentityProviderRequest",
+    "CreateInboundEmailPipelineRequest",
+    "CreateInvitationRequest",
+    "CreateKafkaHfServiceRequest",
+    "CreateKafkaHfTopicRequest",
+    "CreateLinkTypeRequest",
+    "CreateManagedPostgresqlBackupCrdRequestBody",
+    "CreateManagedPostgresqlCrdRequestBody",
+    "CreateManagedPostgresqlImportCrdRequestBody",
+    "CreateManagedPostgresqlUserCrdRequestBody",
+    "CreateMedallionSchemaRequest",
+    "CreateModelServingRequest",
+    "CreateNextflowCrdRequestBody",
+    "CreateObjectTypeRequest",
+    "CreateOpenDataPipelineRequest",
+    "CreateOrUpdateEgressAllowlistRequest",
+    "CreateOrganizationPolicyRequestBody",
+    "CreateOrganizationRequestBody",
+    "CreatePageSplitterPipelineRequest",
+    "CreatePipelineRequestV2",
+    "CreatePipelineRequestV2ContextEnricherVariant",
+    "CreatePipelineRequestV2CopyVariant",
+    "CreatePipelineRequestV2FileRouterVariant",
+    "CreatePipelineRequestV2FileSorterVariant",
+    "CreatePipelineRequestV2gDriveVariant",
+    "CreatePipelineRequestV2InboundEmailVariant",
+    "CreatePipelineRequestV2OpenDataVariant",
+    "CreatePipelineRequestV2PageSplitterVariant",
+    "CreatePipelineRequestV2s3CopyVariant",
+    "CreatePipelineRequestV2SharePointVariant",
+    "CreatePipelineRequestV2TrinoVariant",
+    "CreatePostgresqlDataContainerRequestBody",
+    "CreatePropertyDefinitionRequest",
+    "CreateRefRequest",
+    "CreateRegistryProjectRequestBody",
+    "CreateS3CopyPipelineRequest",
+    "CreateSavedQueryRequest",
+    "CreateSecretRequestBody",
+    "CreateServiceAccountCrdRequestBody",
+    "CreateServiceLinkRequestBody",
+    "CreateSessionRequest",
+    "CreateSessionResponse",
+    "CreateSharePointPipelineRequest",
+    "CreateSignupRequestBody",
+    "CreateSignupRequestResponse",
+    "CreateSkillRegistryRequest",
+    "CreateSkillRequest",
+    "CreateSupportMessageRequest",
+    "CreateSupportTicketRequest",
+    "CreateTableClassificationBody",
+    "CreateTrinoPipelineRequest",
+    "CreateUser",
+    "CreateWorkstationTemplateRequest",
+    "CredentialLocation",
+    "CredentialLocationLiteral",
+    "CreditBalance",
+    "CreditBudgetsResponse",
+    "CreditLedgerLine",
+    "CreditLedgerResponse",
+    "CreditSpendByModel",
+    "CreditSpendByModelResponse",
+    "CustomDomainAvailabilityResponse",
+    "CustomDomainDnsRecord",
+    "CustomDomainHolder",
+    "CustomDomainInput",
+    "CustomDomainResponse",
+    "CustomDomainTargetResponse",
+    "CustomDomainTlsModeInput",
+    "CustomDomainTlsModeInputLiteral",
+    "CustomFlavorBoundsDto",
+    "CustomMetricNamesResponse",
+    "CustomMetricSeriesDto",
+    "CustomMetricsQueryRequest",
+    "CustomMetricsQueryResponse",
+    "CustomResourceInput",
+    "DagsterCrdSpecResponse",
+    "DagsterResponse",
+    "Dashboard",
+    "DashboardStatus",
+    "DashboardStatusLiteral",
+    "DashboardSummary",
+    "DashboardVariable",
+    "DashboardVersionSummary",
+    "DashboardWidget",
+    "DataContainerOverview",
+    "DataDock",
+    "DataDockCatalogInfo",
+    "DataDockCatalogKind",
+    "DataDockCatalogKindLiteral",
+    "DataDockExternalResponseData",
+    "DataDockInternetExposureResponse",
+    "DataDockKind",
+    "DataDockKindExternalResponse",
+    "DataDockKindExternalResponseTrinoInternalVariant",
+    "DataDockKindRequest",
+    "DataDockKindRequestTrinoInternalVariant",
+    "DataDockKindTrinoInternalVariant",
+    "DataDockResourceGroupsResponse",
+    "DataDockSearchRequest",
+    "DataDockSearchResponse",
+    "DataDockSearchResultItem",
+    "DataDockSecuritySettingsResponse",
+    "DataDockStatus",
+    "DataDockStatusLiteral",
+    "DataDockType",
+    "DataDockTypeLiteral",
+    "DeclaredLink",
+    "DeclaredNetwork",
+    "DedupingStrategy",
+    "DeleteDirectoryResponse",
+    "DeletePreviewDownstream",
+    "DeletePreviewResponse",
+    "DeleteWarning",
+    "DestinationConfig",
+    "DevWorkstationAuditStatus",
+    "DevWorkstationEgressFlowsResponse",
+    "DevWorkstationEgressResponse",
+    "DevWorkstationMetrics",
+    "DevWorkstationNetworkResponse",
+    "DevWorkstationResponse",
+    "DevWorkstationSetupReportResponse",
+    "DevWorkstationStatusResponse",
+    "DevWorkstationTranscriptEntry",
+    "DiscardRequest",
+    "DiscoveryResponse",
+    "DomainVerificationResponse",
+    "DomainVerificationStateDto",
+    "DomainVerificationStateDtoLiteral",
+    "DownloadResponse",
+    "DownloadServiceAccountResponse",
+    "DuplicateDashboardRequest",
+    "DynamicLabel",
+    "DynamicLabelPlaceholder",
+    "Effect",
+    "EffectLiteral",
+    "EffectiveSecuritySettingsResponse",
+    "EgressAllowlistResponse",
+    "EgressDestinationKindDto",
+    "EgressDestinationKindDtoLiteral",
+    "EgressFlowSummaryDto",
+    "EgressVerdictDto",
+    "EgressVerdictDtoLiteral",
+    "EmailAuthPolicy",
+    "EmailAuthPolicyLiteral",
+    "EnableSqlEngineRequest",
+    "EnableSqlEngineResponse",
+    "Engine",
+    "EngineLiteral",
+    "EnvVarInput",
+    "EnvVarSpecResponse",
+    "EnvironmentMapNode",
+    "EnvironmentMapResponse",
+    "ExecuteActionRequest",
+    "ExecuteRequest",
+    "ExposedTableRef",
+    "ExposureMode",
+    "ExposureModeLiteral",
+    "FakerFieldType",
+    "FakerSchemaOverview",
+    "FakerTableFieldOptions",
+    "FakerTableFields",
+    "FakerTableOverview",
+    "FakerTableTemplate",
+    "FileContent",
+    "FileImportResult",
+    "FileMountInput",
+    "FileMountResponse",
+    "FileMountSourceInput",
+    "FileMountSourceInputInlineVariant",
+    "FileMountSourceInputSecretManagerVariant",
+    "FileMountSourceResponse",
+    "FileMountSourceResponseInlineVariant",
+    "FileMountSourceResponseSecretManagerVariant",
+    "FilePreview",
+    "FileSorterDestinationConfig",
+    "FileSorterRoutingConfig",
+    "FileSorterSourceConfig",
+    "FileSorterSourceConfigDataContainerVariant",
+    "FileSorterSourceConfigHarborBucketVariant",
+    "Finding",
+    "FixableCounts",
+    "FlowDirection",
+    "FlowDirectionLiteral",
+    "FlowVerdict",
+    "FlowVerdictLiteral",
+    "ForgejoRepoEntry",
+    "ForgejoRunnerResponse",
+    "ForgejoRunnerStatusResponse",
+    "GDriveExtractionConfig",
+    "GDriveExtractionType",
+    "GDriveExtractionTypeLiteral",
+    "GDriveSourceConfig",
+    "GcStatusResponse",
+    "GenerateOntologyRequest",
+    "GetConsoleConfigResponse",
+    "GetFakerFieldTypesResponse",
+    "GetFakerSchemaResponse",
+    "GetFakerTableResponse",
+    "GetFakerTablesResponse",
+    "GetRunResponse",
+    "GitDiff",
+    "GitFileStatus",
+    "GitRepoStatus",
+    "GithubConnectionCredentialDto",
+    "GithubConnectionCredentialDtoGithubAppVariant",
+    "GithubConnectionCredentialDtoPatVariant",
+    "GithubConnectionResponse",
+    "GithubConnectionTarget",
+    "GithubConnectionTargetKind",
+    "GithubConnectionTargetKindLiteral",
+    "GithubRunnerEgressModeDto",
+    "GithubRunnerEgressModeDtoLiteral",
+    "GithubRunnerPoolEgressFlowsResponse",
+    "GithubRunnerResponse",
+    "GithubRunnerScope",
+    "GithubRunnerScopeOrgVariant",
+    "GithubRunnerScopeRepoVariant",
+    "GithubRunnerStatusResponse",
+    "GpgPublicKey",
+    "GpuAvailabilityResponse",
+    "GpuConsumerView",
+    "GpuFleetSummary",
+    "GpuNodeView",
+    "GpuResourcesResponse",
+    "Grant",
+    "Group",
+    "GroupMember",
+    "HfBucketDetail",
+    "HfBucketView",
+    "Harbor",
+    "HarborNetworkIsolationResponse",
+    "HarborPosture",
+    "HarborRef",
+    "HarborStorageBindingView",
+    "HealthThresholds",
+    "HfCollumn",
+    "HfDataType",
+    "HfDataTypeLiteral",
+    "HfKeyValueCacheCrdSpecResponse",
+    "HfKeyValueCacheResponse",
+    "HfTable",
+    "HistogramBucketDto",
+    "IcebergColumnDefinition",
+    "IcebergConnectorDataContainer",
+    "IcebergHealthReport",
+    "IcebergHealthScan",
+    "IcebergHealthSummary",
+    "IcebergOptimizeConfig",
+    "IcebergOptimizeRun",
+    "IcebergOptimizeSummary",
+    "IcebergSchemaMetadata",
+    "IcebergTableHealth",
+    "IcebergTableMetadata",
+    "IcebergTableResponseData",
+    "IdentityProvider",
+    "IdentityProviderKind",
+    "IdentityProviderKindLiteral",
+    "ImagePosture",
+    "ImageRef",
+    "ImageScan",
+    "ImageScanDetail",
+    "ImapTransportConfig",
+    "ImportApiExtraFilter",
+    "ImportColumnType",
+    "ImportColumnTypeLiteral",
+    "ImportFileFormat",
+    "ImportFileFormatLiteral",
+    "ImportedColumn",
+    "InboundEmailDestinationConfig",
+    "InboundEmailDestinationConfigDataContainerVariant",
+    "InboundEmailDestinationConfigHarborBucketVariant",
+    "InboundEmailExtractionConfig",
+    "InboundEmailSecurityConfig",
+    "InboundEmailSourceConfig",
+    "InboundEmailSourceConfigImapVariant",
+    "InstancePage",
+    "IntendedUse",
+    "IntendedUseLiteral",
+    "InternetExposureState",
+    "InternetExposureStateLiteral",
+    "InvitationIdentityProvider",
+    "InvitationPreview",
+    "IssueS3KeyRequest",
+    "IssueScopedS3KeyRequest",
+    "IssuedS3Key",
+    "IssuedScopedS3Key",
+    "KafkaConsumerGroup",
+    "KafkaHfServiceResponse",
+    "KafkaHfTopicResponse",
+    "KafkaMetadata",
+    "KafkaTopicInfo",
+    "KpiThreshold",
+    "Label",
+    "LabelTypeDynamicVariant",
+    "LabelTypeStaticVariant",
+    "LaunchNextflowRunRequestBody",
+    "LinkType",
+    "ListAuditLogItem",
+    "ListChangelogsResponse",
+    "ListConnectorsResponse",
+    "ListContextProvidersResponse",
+    "ListContextualRestrictionsResponse",
+    "ListQuotaProfilesResponse",
+    "ListRunsResponse",
+    "ListSecretsResponse",
+    "ListSecurityDecisionsResponse",
+    "ListServiceAccountsResponseData",
+    "ListTableClassificationsResponse",
+    "ListUserAttributesResponse",
+    "LiveAuditLog",
+    "LogEntryDto",
+    "LogLevel",
+    "LogLevelLiteral",
+    "LogSourceDto",
+    "LogStream",
+    "LogStreamLiteral",
+    "ManagedMailConfigResponse",
+    "ManagedPostgresqlBackupCrdResponse",
+    "ManagedPostgresqlBackupResponse",
+    "ManagedPostgresqlBackupsPage",
+    "ManagedPostgresqlCrdSpecResponse",
+    "ManagedPostgresqlImportCompression",
+    "ManagedPostgresqlImportCompressionLiteral",
+    "ManagedPostgresqlImportCondition",
+    "ManagedPostgresqlImportCrdResponse",
+    "ManagedPostgresqlImportCreatedLog",
+    "ManagedPostgresqlImportFormat",
+    "ManagedPostgresqlImportFormatLiteral",
+    "ManagedPostgresqlImportPhase",
+    "ManagedPostgresqlImportPhaseLiteral",
+    "ManagedPostgresqlImportResponse",
+    "ManagedPostgresqlImportUpload",
+    "ManagedPostgresqlImportUploadMultipartVariant",
+    "ManagedPostgresqlImportUploadSimpleVariant",
+    "ManagedPostgresqlImportsPage",
+    "ManagedPostgresqlResponse",
+    "ManagedPostgresqlUserCrdSpecResponse",
+    "ManagedPostgresqlUserResponse",
+    "MapBadge",
+    "MedallionTier",
+    "MedallionTierLiteral",
+    "MessageAttachment",
+    "MessageAuthorKind",
+    "MessageAuthorKindLiteral",
+    "MessagePart",
+    "MessagePartFileVariant",
+    "MessagePartPatchVariant",
+    "MessagePartReasoningVariant",
+    "MessagePartTextVariant",
+    "MessagePartToolVariant",
+    "MessageRole",
+    "MessageRoleLiteral",
+    "MetadataStorageConfig",
+    "MetricPanelDto",
+    "MetricPointDto",
+    "MetricSeriesDto",
+    "MetricsRange",
+    "MetricsRangeLiteral",
+    "ModelCatalogResponse",
+    "ModelConfig",
+    "ModelOption",
+    "ModelProtocol",
+    "ModelProtocolLiteral",
+    "ModelResources",
+    "ModelRuntime",
+    "ModelRuntimeLiteral",
+    "ModelServingPhase",
+    "ModelServingPhaseLiteral",
+    "ModelServingResponse",
+    "ModelType",
+    "ModelTypeLiteral",
+    "ModelUsage",
+    "ModelUsageTimePoint",
+    "MultipartPartUrl",
+    "NetworkIsolationView",
+    "NetworkIsolationViewLiteral",
+    "NextflowCrdResponse",
+    "NextflowCrdStatusResponse",
+    "NextflowDefaultsResponse",
+    "NextflowEgressRequest",
+    "NextflowHeadRequest",
+    "NextflowPodRole",
+    "NextflowPodRoleLiteral",
+    "NextflowResponse",
+    "NextflowRunCountsResponse",
+    "NextflowRunDetailResponse",
+    "NextflowRunResponse",
+    "NextflowRunTaskResponse",
+    "NextflowScmPlatform",
+    "NextflowScmPlatformLiteral",
+    "NextflowScmRequest",
+    "NextflowStorageRequest",
+    "NextflowTaskQuotaRequest",
+    "NodeTier",
+    "NodeTierLiteral",
+    "NormalizedMessage",
+    "NotificationChannelDto",
+    "OpaDecisionLog",
+    "ObjectInstance",
+    "ObjectType",
+    "ObjectTypeWithProperties",
+    "ObservedFlow",
+    "ObservedFlows",
+    "OciRegistryAuth",
+    "OciRegistryConfigValue",
+    "OcrProviderConfig",
+    "OcrProviderConfigLocalVariant",
+    "OcrProviderConfigMistralVariant",
+    "OntologyProposal",
+    "OpenDataCatalogResponse",
+    "OpenDataColumnResponse",
+    "OpenDataDatasetResponse",
+    "OpenDataSourceConfig",
+    "OptimizeOperationResult",
+    "OptimizeRunMetrics",
+    "OptimizeStatusAck",
+    "OptimizeTableResult",
+    "Org",
+    "OrgFeature",
+    "OrgFeatureLiteral",
+    "OrgFeatureState",
+    "OrgFeaturesResponse",
+    "OrgPosture",
+    "OrgRef",
+    "OrgRescanRequestBody",
+    "OrgSecuritySettingsResponse",
+    "OrgStorageView",
+    "OrgUserAttributesResponse",
+    "OrgWorkloadScanSettingsResponse",
+    "OrganizationInvitation",
+    "OrganizationOverviewResponse",
+    "OrganizationPolicy",
+    "OrganizationQuotaResponse",
+    "OrganizationWorkloadView",
+    "PaginatedResponseAuditEntryDataItem",
+    "PaginatedResponseListAuditLogItemDataItem",
+    "PaginatedResponseAuditEntry",
+    "PaginatedResponseListAuditLogItem",
+    "PaginationMeta",
+    "PanelKind",
+    "PanelKindLiteral",
+    "PartitionInput",
+    "PatchAirflowConnectionRequest",
+    "PatchAirflowCrdRequestBody",
+    "PatchAppInstanceRequestBody",
+    "PatchBackupTargetCrdRequestBody",
+    "PatchComputeDockCrdRequestBody",
+    "PatchComputeDockCrdResponse",
+    "PatchContainerAppCrdRequestBody",
+    "PatchContainerAppRequestBody",
+    "PatchDagsterCrdRequestBody",
+    "PatchHfBucketRequest",
+    "PatchHarborStorageBindingRequest",
+    "PatchHfKeyValueCacheCrdRequestBody",
+    "PatchManagedPostgresqlCrdRequestBody",
+    "PatchManagedPostgresqlUserCrdRequestBody",
+    "PatchModelServingRequest",
+    "PatchNextflowCrdRequestBody",
+    "PatchOrgStorageRequest",
+    "PendingPermission",
+    "PendingQuestion",
+    "PermissionAction",
+    "PermissionActionLiteral",
+    "PermissionCatalogEntry",
+    "PermissionKey",
+    "PermissionKeyLiteral",
+    "PermissionLevel",
+    "PermissionLevelLiteral",
+    "PermissionPolicyView",
+    "PermissionReply",
+    "PermissionReplyLiteral",
+    "PermissionReplyRequest",
+    "PersistenceInput",
+    "PersistenceResponse",
+    "PipelineDetailField",
+    "PipelineDetailGroup",
+    "PipelineDetailResponse",
+    "PipelineFieldReference",
+    "PipelineFieldReferenceBucketVariant",
+    "PipelineFieldReferenceCredentialVariant",
+    "PipelineFieldReferenceSharedModelVariant",
+    "PipelineFieldReferenceTableVariant",
+    "PipelineMetadata",
+    "PipelineResponseData",
+    "PipelineRun",
+    "PipelineRunStatus",
+    "PipelineRunStatusLiteral",
+    "PipelineStats",
+    "PipelineStatusFilter",
+    "PipelineStatusFilterLiteral",
+    "PipelineType",
+    "PipelineTypeLiteral",
+    "PipelineTypeCount",
+    "PipelinesPage",
+    "PipelinesStats",
+    "PitrRequest",
+    "Platform",
+    "PlatformAdminActionLog",
+    "PolicyPreset",
+    "PolicyPresetLiteral",
+    "PortProtocol",
+    "PortProtocolLiteral",
+    "PostMessageRequest",
+    "PostgresqlConnectorDetail",
+    "PrChecks",
+    "PrChecksLiteral",
+    "PrRequest",
+    "PrResponse",
+    "PrSummary",
+    "PrepareArchiveImportRequest",
+    "PrepareArchiveImportResponse",
+    "PrepareArchiveImportResponseMultipartVariant",
+    "PrepareArchiveImportResponseSimpleVariant",
+    "PrepareManagedPostgresqlImportUploadRequestBody",
+    "PrepareManagedPostgresqlImportUploadResponse",
+    "PreviewPort",
+    "PreviewPortsResponse",
+    "PreviewPosture",
+    "PreviewPostureLiteral",
+    "PrincipalUsage",
+    "PrincipalUsageTimePoint",
+    "PropertyDefinition",
+    "ProposedLinkType",
+    "ProposedObjectType",
+    "ProposedProperty",
+    "PublicSignupPageCopy",
+    "QueryHistoryEntry",
+    "QueryHistoryPage",
+    "QueryResult",
+    "QueryResultColumn",
+    "QuestionInfo",
+    "QuestionOption",
+    "QuestionReplyRequest",
+    "QuotaCapacityDimension",
+    "QuotaCapacityDimensionLiteral",
+    "QuotaProfileResponse",
+    "QuotaResourceType",
+    "QuotaResourceTypeLiteral",
+    "QuotaStatus",
+    "QuotaStatusLiteral",
+    "QuotaUsageItemResponse",
+    "Ref",
+    "RefStatus",
+    "RefStatusLiteral",
+    "RefreshCredentialsSummary",
+    "RefreshDataDocksResponse",
+    "RegisterInvitationRequest",
+    "RegisterOptimizeRunRequest",
+    "RegisterOptimizeRunResponse",
+    "RegistryProjectResponse",
+    "RegistryProjectUsageResponse",
+    "RegistryResponse",
+    "RegistryTokenResponse",
+    "RegistryUsageResponse",
+    "RenameTerminalRequest",
+    "RequestedSize",
+    "RequestedSizeLiteral",
+    "RequesterKind",
+    "RequesterKindLiteral",
+    "RescanResponse",
+    "RescanScope",
+    "RescanScopeLiteral",
+    "ResolvedGrant",
+    "ResourceDenialCount",
+    "ResourceFamily",
+    "ResourceKind",
+    "ResourceKindLiteral",
+    "ResourceLogsResponse",
+    "ResourceMetricsResponse",
+    "ResourceMode",
+    "ResourceModeLiteral",
+    "ResourceOrigin",
+    "ResourceOverviewResponse",
+    "ResourceRequirementsSpec",
+    "ResourceSource",
+    "ResourceSourceLiteral",
+    "ResourceSpec",
+    "ResourceTier",
+    "ResourceTierLiteral",
+    "ResourceTierCatalogEntry",
+    "ResourceTierCatalogResponse",
+    "RestartRow",
+    "RestoreFromBackup",
+    "RestrictionEvaluationResult",
+    "ResultsPage",
+    "RevokedS3Key",
+    "RightsizingDirection",
+    "RightsizingDirectionLiteral",
+    "RightsizingSuggestionResponse",
+    "Role",
+    "RunnerFlavorCatalogEntry",
+    "RunnerFlavorCatalogResponse",
+    "RunnerFlavorDto",
+    "RunnerFlavorDtoC2Variant",
+    "RunnerFlavorDtoC3Variant",
+    "RunnerFlavorDtoC4Variant",
+    "RunnerFlavorDtoC8Variant",
+    "RunnerFlavorDtoCustomVariant",
+    "RunnerFlavorDtoLVariant",
+    "RunnerFlavorDtoMVariant",
+    "RunnerFlavorDtoSVariant",
+    "RunnerFlavorDtoXlVariant",
+    "RunnerFlavorName",
+    "RunnerFlavorNameLiteral",
+    "RunnerResourcesDto",
+    "RuntimeAlertPriority",
+    "RuntimeAlertPriorityLiteral",
+    "RuntimeSecurityAlertLog",
+    "S3GatewayDecisionLog",
+    "S3GatewayGateDeniedLog",
+    "S3GatewaySessionIssuedLog",
+    "S3KeyListEntry",
+    "S3SessionCredentials",
+    "SavedQueriesPage",
+    "SavedQuery",
+    "SavedQuerySort",
+    "SavedQuerySortLiteral",
+    "ScanPipelineHealth",
+    "ScanState",
+    "ScanStateLiteral",
+    "ScanStatus",
+    "ScanStatusLiteral",
+    "ScanSummary",
+    "ScanTrigger",
+    "ScanTriggerLiteral",
+    "ScheduleState",
+    "ScheduledRunStatus",
+    "ScheduledRunStatusLiteral",
+    "ScmBranch",
+    "ScmRepository",
+    "ScopedBucketRequest",
+    "SearchMode",
+    "SearchModeLiteral",
+    "SecretMetadataResponse",
+    "SecretRef",
+    "SecretRefInput",
+    "SecretRefSpecResponse",
+    "SecretScope",
+    "SecretScopeLiteral",
+    "SecretType",
+    "SecretTypeLiteral",
+    "SecretValue",
+    "SecretValueJsonVariant",
+    "SecretValueOciRegistryConfigVariant",
+    "SecretValuePlaintextVariant",
+    "SecretValueResponse",
+    "SecurityDecision",
+    "SecurityDecisionLiteral",
+    "SecurityDecisionLog",
+    "SecurityDecisionLogResponse",
+    "SecurityResourceType",
+    "SecurityResourceTypeLiteral",
+    "SecuritySummaryResponse",
+    "SenderPattern",
+    "SensitivityLevel",
+    "SensitivityLevelLiteral",
+    "ServiceAccount",
+    "ServiceAccountAttributesResponse",
+    "ServiceAccountCrdConfig",
+    "ServiceLinkKind",
+    "ServiceLinkKindLiteral",
+    "ServiceLinkPort",
+    "ServiceLinkResponse",
+    "ServiceRef",
+    "SessionSummary",
+    "SessionWorkspace",
+    "SessionWorkspaceRequest",
+    "SetApiKeyRateLimitsRequest",
+    "SetBindingsBody",
+    "SetKeyBudgetBody",
+    "SetOrgSettingsBody",
+    "SetOrganizationLogsRetentionRequestBody",
+    "SetRolePermissionsRequestBody",
+    "SetServiceAccountAttributesRequest",
+    "SetThresholdsBody",
+    "SetUserAttributesRequest",
+    "SetupOutcome",
+    "SetupOutcomeLiteral",
+    "Sha256HashDedupingStrategy",
+    "SharePointSourceConfig",
+    "SharedModelResponse",
+    "SheetPreview",
+    "SignComputeDockSshKeyRequest",
+    "SignComputeDockSshKeyResponse",
+    "SignalBindingsDto",
+    "SignalThresholdsDto",
+    "SigningKeys",
+    "SkillRegistryCatalogEntry",
+    "SkillRegistryRefDto",
+    "SkillRegistryResponse",
+    "SkillRegistryScopeDto",
+    "SkillRegistryScopeDtoLiteral",
+    "SkillResponse",
+    "SkippedPreviewPort",
+    "SortDir",
+    "SortDirLiteral",
+    "SpendBudget",
+    "SpendWindow",
+    "SpendWindowLiteral",
+    "SqlCopilotRepairContext",
+    "SqlCopilotRequest",
+    "SqlCopilotResponse",
+    "StartHealthScanResponse",
+    "StorageZoneView",
+    "SupportTicketEventResponse",
+    "SupportTicketMessageResponse",
+    "SupportTicketResponse",
+    "TableClassificationResponse",
+    "TableColumnResponse",
+    "TableDataProductResponse",
+    "TableHealthFinding",
+    "TableHealthFindingKind",
+    "TableHealthFindingKindLiteral",
+    "TableHealthSeverity",
+    "TableHealthSeverityLiteral",
+    "TagResponse",
+    "TagsResponse",
+    "TemplateFakerField",
+    "TestImagePullFailure",
+    "TestImagePullFailureReason",
+    "TestImagePullFailureReasonLiteral",
+    "TestImagePullRequestBody",
+    "TestImagePullResponse",
+    "TestImapConnectionRequest",
+    "TestImapConnectionResponse",
+    "TestOciLoginFailure",
+    "TestOciLoginFailureReason",
+    "TestOciLoginFailureReasonLiteral",
+    "TestOciLoginRequestBody",
+    "TestOciLoginResponse",
+    "TestOciLoginVerdict",
+    "TestOciLoginVerdictLiteral",
+    "TicketCategory",
+    "TicketCategoryLiteral",
+    "TicketPriority",
+    "TicketPriorityLiteral",
+    "TicketStatus",
+    "TicketStatusLiteral",
+    "TimeseriesMetric",
+    "TimeseriesMetricLiteral",
+    "ToolPermission",
+    "TopDimension",
+    "TopDimensionLiteral",
+    "TransferDashboardRequest",
+    "TrinoCatalog",
+    "TrinoConnectorDescriptorResponse",
+    "TrinoInternalConfig",
+    "TrinoInternalConfigResponse",
+    "TrinoMetadata",
+    "TrinoQueryCompletedLog",
+    "TrinoResourceGroup",
+    "TrinoResourceGroupSelector",
+    "TrinoResourceGroups",
+    "TrinoSchema",
+    "UnifiedCatalogResponse",
+    "Unit",
+    "UnitLiteral",
+    "UpdateActionTypeRequest",
+    "UpdateAiAgentRequest",
+    "UpdateCatalogExposureRequestBody",
+    "UpdateContextProviderBody",
+    "UpdateContextualRestrictionBody",
+    "UpdateDashboardRequest",
+    "UpdateDataDockInternetExposureRequestBody",
+    "UpdateDataDockRequest",
+    "UpdateDataDockRequestKind",
+    "UpdateDataDockRequestKindTrinoInternalVariant",
+    "UpdateDataDockResourceGroupsRequestBody",
+    "UpdateDataDockSecuritySettingsBody",
+    "UpdateDevWorkstationNetworkRequest",
+    "UpdateDevWorkstationRequest",
+    "UpdateFakerTableRequest",
+    "UpdateForgejoRunnerRequest",
+    "UpdateGDrivePipelineRequest",
+    "UpdateGDriveSourceConfig",
+    "UpdateGithubConnectionRequest",
+    "UpdateGithubRunnerRequest",
+    "UpdateGroupRequestBody",
+    "UpdateIdentityProviderRequest",
+    "UpdateKafkaHfServiceRequest",
+    "UpdateKafkaHfTopicRequest",
+    "UpdateLinkTypeRequest",
+    "UpdateObjectTypeRequest",
+    "UpdateOptimizeRunStatusRequest",
+    "UpdateOrgSecuritySettingsBody",
+    "UpdatePermissionPolicyRequest",
+    "UpdatePipelineConfigRequest",
+    "UpdatePipelineConfigRequestGDriveVariant",
+    "UpdatePipelineConfigRequestSharePointVariant",
+    "UpdatePipelineRequest",
+    "UpdatePropertyDefinitionRequest",
+    "UpdateRefRequest",
+    "UpdateSavedQueryRequest",
+    "UpdateSecretRequestBody",
+    "UpdateServiceAccountCrdRequestBody",
+    "UpdateSharePointPipelineRequest",
+    "UpdateSharePointSourceConfig",
+    "UpdateSkillRegistryRequest",
+    "UpdateSkillRequest",
+    "UpdateTableClassificationBody",
+    "UpdateTicketStatusRequest",
+    "UpdateWorkstationSkillRegistriesRequest",
+    "UpdateWorkstationTemplateRequest",
+    "UploadManagedPostgresqlImportResponse",
+    "UpsertOptimizeConfigRequest",
+    "UsageSource",
+    "UsageSourceLiteral",
+    "UsageSummary",
+    "User",
+    "UserAttributesEntry",
+    "UserContextResponse",
+    "UserDenialCount",
+    "UserWithRoles",
+    "Value",
+    "ValueFormat",
+    "ValueFormatLiteral",
+    "VerifySignupRequestBody",
+    "VersionEntry",
+    "VersionsResponse",
+    "VettedBaseResponse",
+    "VulnerabilityCounts",
+    "WarningSeverity",
+    "WarningSeverityLiteral",
+    "WidgetChart",
+    "WidgetHealth",
+    "WidgetLayout",
+    "WorkerAutoScaling",
+    "WorkerAutoScalingResponse",
+    "WorkloadDetail",
+    "WorkloadKind",
+    "WorkloadKindLiteral",
+    "WorkloadRef",
+    "WorkloadRow",
+    "WorkloadScanTrigger",
+    "WorkloadScanTriggerLiteral",
+    "WorkspaceMode",
+    "WorkspaceModeLiteral",
+    "WorkstationAgentRequestLog",
+    "WorkstationFile",
+    "WorkstationPreviewSessionLog",
+    "WorkstationRepositoryInput",
+    "WorkstationRepositoryResponse",
+    "WorkstationSkillRegistriesResponse",
+    "WorkstationTemplateResponse",
+    "WorkstationTemplateScopeDto",
+    "WorkstationTemplateScopeDtoLiteral",
+    "WorkstationTerminalCommandLog",
+    "WorkstationToolDto",
+    "WriteFileRequest",
+    "WriteFileResponse",
+]

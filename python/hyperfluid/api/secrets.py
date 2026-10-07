@@ -1,0 +1,762 @@
+# this file is @generated
+"""Secrets API."""
+
+from __future__ import annotations
+
+import builtins
+import typing as t
+from uuid import UUID
+
+from .. import models as _models
+from ..models import (
+    CountSecretsResponse,
+    CreateSecretRequestBody,
+    DeleteDirectoryResponse,
+    ListSecretsResponse,
+    SecretMetadataResponse,
+    SecretScope,
+    SecretScopeLiteral,
+    SecretType,
+    SecretTypeLiteral,
+    SecretValueResponse,
+    UpdateSecretRequestBody,
+)
+from ..serialization import UNSET, Unset, to_json_value
+from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from .common import (
+    ApiBaseAsync,
+    ApiBaseSync,
+    ApiRequest,
+    Timeout,
+    decode_response,
+    encode_path_param,
+    serialize_query_params,
+)
+
+
+class AsyncSecrets(ApiBaseAsync):
+    """Secrets API, for asyncio."""
+
+    @property
+    def with_raw_response(self) -> AsyncSecretsWithRawResponse:
+        """These methods, returning an :class:`APIResponse` with the status and headers."""
+        return AsyncSecretsWithRawResponse(self)
+
+    async def list(
+        self,
+        organization_id: UUID,
+        *,
+        name: str | None = None,
+        tag: str | None = None,
+        prefix: str | None = None,
+        secret_type: SecretType | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ListSecretsResponse:
+        """`GET /api/v1/organizations/{organization_id}/secrets`.
+
+        :param prefix: Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`)."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/secrets",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "name": name,
+                        "tag": tag,
+                        "prefix": prefix,
+                        "secret_type": secret_type,
+                        "limit": limit,
+                        "offset": offset,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ListSecretsResponse)
+
+    async def create(
+        self,
+        organization_id: UUID,
+        *,
+        name: str,
+        secret_type: SecretType | SecretTypeLiteral,
+        value: t.Any,
+        description: str | None | Unset = UNSET,
+        scope: SecretScope | SecretScopeLiteral | None | Unset = UNSET,
+        tags: builtins.list[str] | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> SecretMetadataResponse:
+        """`POST /api/v1/organizations/{organization_id}/secrets`.
+
+        :param name: Hierarchical name, `/`-separated (`prod/db`). Max 255 characters and 10 segments of at least 3 characters each.  With `scope: user` this is a **leaf**: the stored name becomes `users/<your oidc sub>/<name>`, so the budget left for it is 212 characters and 8 segments. `users` is a reserved top-level segment and is refused in either scope. Every response echoes the full stored name."""
+        response = await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/secrets",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    CreateSecretRequestBody(
+                        description=description,
+                        name=name,
+                        scope=t.cast("SecretScope | None | Unset", scope),
+                        secret_type=t.cast("SecretType", secret_type),
+                        tags=tags,
+                        value=value,
+                    ),
+                    CreateSecretRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, SecretMetadataResponse)
+
+    async def count(
+        self,
+        organization_id: UUID,
+        *,
+        name: str | None = None,
+        tag: str | None = None,
+        prefix: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> CountSecretsResponse:
+        """`GET /api/v1/organizations/{organization_id}/secrets/count`.
+
+        :param prefix: Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`)."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/secrets/count",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "name": name,
+                        "tag": tag,
+                        "prefix": prefix,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, CountSecretsResponse)
+
+    async def delete_directory(
+        self,
+        organization_id: UUID,
+        *,
+        prefix: str,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> DeleteDirectoryResponse:
+        """`DELETE /api/v1/organizations/{organization_id}/secrets/directory`.
+
+        :param prefix: The hierarchical prefix whose secrets should be deleted. Must be non-empty and end with `/` (e.g. `my-app/staging/`). Deletion is recursive: every secret whose name starts with this prefix is removed."""
+        response = await self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/organizations/{organization_id}/secrets/directory",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "prefix": prefix,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, DeleteDirectoryResponse)
+
+    async def retrieve(
+        self,
+        organization_id: UUID,
+        secret_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> SecretMetadataResponse:
+        """`GET /api/v1/organizations/{organization_id}/secrets/{secret_id}`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/secrets/{secret_id}",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "secret_id": encode_path_param(
+                        "secret_id", secret_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, SecretMetadataResponse)
+
+    async def update(
+        self,
+        organization_id: UUID,
+        secret_id: UUID,
+        *,
+        description: str | None | Unset = UNSET,
+        tags: builtins.list[str] | None | Unset = UNSET,
+        value: t.Any = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> SecretMetadataResponse:
+        """`PUT /api/v1/organizations/{organization_id}/secrets/{secret_id}`.
+
+        :param description: `null` clears the description; absent keeps the current value."""
+        response = await self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/secrets/{secret_id}",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "secret_id": encode_path_param(
+                        "secret_id", secret_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    UpdateSecretRequestBody(
+                        description=description,
+                        tags=tags,
+                        value=value,
+                    ),
+                    UpdateSecretRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, SecretMetadataResponse)
+
+    async def delete(
+        self,
+        organization_id: UUID,
+        secret_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`DELETE /api/v1/organizations/{organization_id}/secrets/{secret_id}`."""
+        await self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/organizations/{organization_id}/secrets/{secret_id}",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "secret_id": encode_path_param(
+                        "secret_id", secret_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    async def retrieve_value(
+        self,
+        organization_id: UUID,
+        secret_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> SecretValueResponse:
+        """`GET /api/v1/organizations/{organization_id}/secrets/{secret_id}/value`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/secrets/{secret_id}/value",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "secret_id": encode_path_param(
+                        "secret_id", secret_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, SecretValueResponse)
+
+
+class AsyncSecretsWithRawResponse:
+    """The methods of :class:`AsyncSecrets`, returning an :class:`APIResponse`."""
+
+    def __init__(self, resource: AsyncSecrets) -> None:
+        self.list = async_to_raw_response_wrapper(resource.list)
+        self.create = async_to_raw_response_wrapper(resource.create)
+        self.count = async_to_raw_response_wrapper(resource.count)
+        self.delete_directory = async_to_raw_response_wrapper(resource.delete_directory)
+        self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
+        self.update = async_to_raw_response_wrapper(resource.update)
+        self.delete = async_to_raw_response_wrapper(resource.delete)
+        self.retrieve_value = async_to_raw_response_wrapper(resource.retrieve_value)
+
+
+class Secrets(ApiBaseSync):
+    """Secrets API."""
+
+    @property
+    def with_raw_response(self) -> SecretsWithRawResponse:
+        """These methods, returning an :class:`APIResponse` with the status and headers."""
+        return SecretsWithRawResponse(self)
+
+    def list(
+        self,
+        organization_id: UUID,
+        *,
+        name: str | None = None,
+        tag: str | None = None,
+        prefix: str | None = None,
+        secret_type: SecretType | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ListSecretsResponse:
+        """`GET /api/v1/organizations/{organization_id}/secrets`.
+
+        :param prefix: Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`)."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/secrets",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "name": name,
+                        "tag": tag,
+                        "prefix": prefix,
+                        "secret_type": secret_type,
+                        "limit": limit,
+                        "offset": offset,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ListSecretsResponse)
+
+    def create(
+        self,
+        organization_id: UUID,
+        *,
+        name: str,
+        secret_type: SecretType | SecretTypeLiteral,
+        value: t.Any,
+        description: str | None | Unset = UNSET,
+        scope: SecretScope | SecretScopeLiteral | None | Unset = UNSET,
+        tags: builtins.list[str] | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> SecretMetadataResponse:
+        """`POST /api/v1/organizations/{organization_id}/secrets`.
+
+        :param name: Hierarchical name, `/`-separated (`prod/db`). Max 255 characters and 10 segments of at least 3 characters each.  With `scope: user` this is a **leaf**: the stored name becomes `users/<your oidc sub>/<name>`, so the budget left for it is 212 characters and 8 segments. `users` is a reserved top-level segment and is refused in either scope. Every response echoes the full stored name."""
+        response = self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/secrets",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    CreateSecretRequestBody(
+                        description=description,
+                        name=name,
+                        scope=t.cast("SecretScope | None | Unset", scope),
+                        secret_type=t.cast("SecretType", secret_type),
+                        tags=tags,
+                        value=value,
+                    ),
+                    CreateSecretRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, SecretMetadataResponse)
+
+    def count(
+        self,
+        organization_id: UUID,
+        *,
+        name: str | None = None,
+        tag: str | None = None,
+        prefix: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> CountSecretsResponse:
+        """`GET /api/v1/organizations/{organization_id}/secrets/count`.
+
+        :param prefix: Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`)."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/secrets/count",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "name": name,
+                        "tag": tag,
+                        "prefix": prefix,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, CountSecretsResponse)
+
+    def delete_directory(
+        self,
+        organization_id: UUID,
+        *,
+        prefix: str,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> DeleteDirectoryResponse:
+        """`DELETE /api/v1/organizations/{organization_id}/secrets/directory`.
+
+        :param prefix: The hierarchical prefix whose secrets should be deleted. Must be non-empty and end with `/` (e.g. `my-app/staging/`). Deletion is recursive: every secret whose name starts with this prefix is removed."""
+        response = self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/organizations/{organization_id}/secrets/directory",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "prefix": prefix,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, DeleteDirectoryResponse)
+
+    def retrieve(
+        self,
+        organization_id: UUID,
+        secret_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> SecretMetadataResponse:
+        """`GET /api/v1/organizations/{organization_id}/secrets/{secret_id}`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/secrets/{secret_id}",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "secret_id": encode_path_param(
+                        "secret_id", secret_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, SecretMetadataResponse)
+
+    def update(
+        self,
+        organization_id: UUID,
+        secret_id: UUID,
+        *,
+        description: str | None | Unset = UNSET,
+        tags: builtins.list[str] | None | Unset = UNSET,
+        value: t.Any = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> SecretMetadataResponse:
+        """`PUT /api/v1/organizations/{organization_id}/secrets/{secret_id}`.
+
+        :param description: `null` clears the description; absent keeps the current value."""
+        response = self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/organizations/{organization_id}/secrets/{secret_id}",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "secret_id": encode_path_param(
+                        "secret_id", secret_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    UpdateSecretRequestBody(
+                        description=description,
+                        tags=tags,
+                        value=value,
+                    ),
+                    UpdateSecretRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, SecretMetadataResponse)
+
+    def delete(
+        self,
+        organization_id: UUID,
+        secret_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`DELETE /api/v1/organizations/{organization_id}/secrets/{secret_id}`."""
+        self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/organizations/{organization_id}/secrets/{secret_id}",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "secret_id": encode_path_param(
+                        "secret_id", secret_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    def retrieve_value(
+        self,
+        organization_id: UUID,
+        secret_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> SecretValueResponse:
+        """`GET /api/v1/organizations/{organization_id}/secrets/{secret_id}/value`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/secrets/{secret_id}/value",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "secret_id": encode_path_param(
+                        "secret_id", secret_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, SecretValueResponse)
+
+
+class SecretsWithRawResponse:
+    """The methods of :class:`Secrets`, returning an :class:`APIResponse`."""
+
+    def __init__(self, resource: Secrets) -> None:
+        self.list = to_raw_response_wrapper(resource.list)
+        self.create = to_raw_response_wrapper(resource.create)
+        self.count = to_raw_response_wrapper(resource.count)
+        self.delete_directory = to_raw_response_wrapper(resource.delete_directory)
+        self.retrieve = to_raw_response_wrapper(resource.retrieve)
+        self.update = to_raw_response_wrapper(resource.update)
+        self.delete = to_raw_response_wrapper(resource.delete)
+        self.retrieve_value = to_raw_response_wrapper(resource.retrieve_value)

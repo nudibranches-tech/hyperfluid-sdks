@@ -1,0 +1,41 @@
+// this file is @generated
+
+import {
+  type CreatePostgresqlDataContainerRequestBody,
+  CreatePostgresqlDataContainerRequestBodySerializer,
+} from "../models/createPostgresqlDataContainerRequestBody.js";
+import {
+  type DataContainerOverview,
+  DataContainerOverviewSerializer,
+} from "../models/dataContainerOverview.js";
+import type { APIPromise } from "../apiPromise.js";
+import {
+  HyperfluidRequest,
+  type HyperfluidRequestContext,
+  type RequestOptions,
+} from "../request.js";
+
+/** The postgresql create postgresql data container operations, reached through the client's `postgresqlCreatePostgresqlDataContainer`. */
+export class PostgresqlCreatePostgresqlDataContainer {
+  /** @internal */
+  public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** `POST /api/v1/data-containers/postgresql`. */
+  public createPostgresqlDataContainer(
+    createPostgresqlDataContainerRequestBody: CreatePostgresqlDataContainerRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<DataContainerOverview> {
+    const request = new HyperfluidRequest("POST", "/api/v1/data-containers/postgresql");
+
+    request.setBody(
+      CreatePostgresqlDataContainerRequestBodySerializer.serialize(
+        createPostgresqlDataContainerRequestBody
+      )
+    );
+    return request.send(
+      this.requestCtx,
+      DataContainerOverviewSerializer.parse,
+      requestOptions
+    );
+  }
+}

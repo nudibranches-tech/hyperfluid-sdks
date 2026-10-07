@@ -1,0 +1,70 @@
+// this file is @generated
+import {
+  type InboundEmailDestinationConfigDataContainerVariant,
+  InboundEmailDestinationConfigDataContainerVariantSerializer,
+} from "./inboundEmailDestinationConfigDataContainerVariant.js";
+import {
+  type InboundEmailDestinationConfigHarborBucketVariant,
+  InboundEmailDestinationConfigHarborBucketVariantSerializer,
+} from "./inboundEmailDestinationConfigHarborBucketVariant.js";
+
+export interface InboundEmailDestinationConfigDataContainer
+  extends InboundEmailDestinationConfigDataContainerVariant {
+  type: "data_container";
+}
+export interface InboundEmailDestinationConfigHarborBucket
+  extends InboundEmailDestinationConfigHarborBucketVariant {
+  type: "harbor_bucket";
+}
+
+/**
+ * S3 destination for an inbound email pipeline.
+ *
+ * Two variants are accepted:
+ *
+ * * **`DataContainer`** (legacy) — a `DataContainerBucket` UUID from Postgres.
+ *
+ * * **`HarborBucket`** (ADR-0008) — an `HFBucket` CRD name under a Harbor UUID.
+ *   The bucket must exist and be Ready. No legacy fallback.
+ */
+export type InboundEmailDestinationConfig =
+  | InboundEmailDestinationConfigDataContainer
+  | InboundEmailDestinationConfigHarborBucket;
+
+/** Converts `InboundEmailDestinationConfig` values from (`parse`) and to (`serialize`) their JSON form. */
+export const InboundEmailDestinationConfigSerializer = {
+  parse(json: any): InboundEmailDestinationConfig {
+    switch (json["type"]) {
+      case "data_container":
+        return {
+          ...InboundEmailDestinationConfigDataContainerVariantSerializer.parse(json),
+          type: "data_container",
+        };
+      case "harbor_bucket":
+        return {
+          ...InboundEmailDestinationConfigHarborBucketVariantSerializer.parse(json),
+          type: "harbor_bucket",
+        };
+      default:
+        // A variant added to the API after this SDK was generated, kept as received.
+        return json;
+    }
+  },
+
+  serialize(value: InboundEmailDestinationConfig): any {
+    switch (value.type) {
+      case "data_container":
+        return {
+          ...InboundEmailDestinationConfigDataContainerVariantSerializer.serialize(value),
+          type: "data_container",
+        };
+      case "harbor_bucket":
+        return {
+          ...InboundEmailDestinationConfigHarborBucketVariantSerializer.serialize(value),
+          type: "harbor_bucket",
+        };
+      default:
+        return value;
+    }
+  },
+};

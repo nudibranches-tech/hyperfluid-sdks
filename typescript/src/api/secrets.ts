@@ -1,0 +1,237 @@
+// this file is @generated
+
+import {
+  type CountSecretsResponse,
+  CountSecretsResponseSerializer,
+} from "../models/countSecretsResponse.js";
+import {
+  type CreateSecretRequestBody,
+  CreateSecretRequestBodySerializer,
+} from "../models/createSecretRequestBody.js";
+import {
+  type DeleteDirectoryResponse,
+  DeleteDirectoryResponseSerializer,
+} from "../models/deleteDirectoryResponse.js";
+import {
+  type ListSecretsResponse,
+  ListSecretsResponseSerializer,
+} from "../models/listSecretsResponse.js";
+import {
+  type SecretMetadataResponse,
+  SecretMetadataResponseSerializer,
+} from "../models/secretMetadataResponse.js";
+import type { SecretType } from "../models/secretType.js";
+import {
+  type SecretValueResponse,
+  SecretValueResponseSerializer,
+} from "../models/secretValueResponse.js";
+import {
+  type UpdateSecretRequestBody,
+  UpdateSecretRequestBodySerializer,
+} from "../models/updateSecretRequestBody.js";
+import type { APIPromise } from "../apiPromise.js";
+import {
+  HyperfluidRequest,
+  type HyperfluidRequestContext,
+  type RequestOptions,
+} from "../request.js";
+
+/** The query and header parameters of `list`. */
+export interface SecretsListOptions {
+  name?: string | undefined;
+  tag?: string | undefined;
+  /** Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`). */
+  prefix?: string | undefined;
+  secretType?: SecretType | undefined;
+  limit?: number | undefined;
+  offset?: number | undefined;
+}
+
+/** The query and header parameters of `count`. */
+export interface SecretsCountOptions {
+  name?: string | undefined;
+  tag?: string | undefined;
+  /** Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`). */
+  prefix?: string | undefined;
+}
+
+/** The query and header parameters of `deleteDirectory`. */
+export interface SecretsDeleteDirectoryOptions {
+  /**
+   * The hierarchical prefix whose secrets should be deleted. Must be
+   * non-empty and end with `/` (e.g. `my-app/staging/`). Deletion is
+   * recursive: every secret whose name starts with this prefix is removed.
+   */
+  prefix: string;
+}
+
+/** The secrets operations, reached through the client's `secrets`. */
+export class Secrets {
+  /** @internal */
+  public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** `GET /api/v1/organizations/{organization_id}/secrets`. */
+  public list(
+    organizationId: string,
+    options?: SecretsListOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<ListSecretsResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/secrets"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("name", options?.name);
+    request.setQueryParam("tag", options?.tag);
+    request.setQueryParam("prefix", options?.prefix);
+    request.setQueryParam("secret_type", options?.secretType);
+    request.setQueryParam("limit", options?.limit);
+    request.setQueryParam("offset", options?.offset);
+    return request.send(
+      this.requestCtx,
+      ListSecretsResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/secrets`. */
+  public create(
+    organizationId: string,
+    createSecretRequestBody: CreateSecretRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<SecretMetadataResponse> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/secrets"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setBody(CreateSecretRequestBodySerializer.serialize(createSecretRequestBody));
+    return request.send(
+      this.requestCtx,
+      SecretMetadataResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/secrets/count`. */
+  public count(
+    organizationId: string,
+    options?: SecretsCountOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<CountSecretsResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/secrets/count"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("name", options?.name);
+    request.setQueryParam("tag", options?.tag);
+    request.setQueryParam("prefix", options?.prefix);
+    return request.send(
+      this.requestCtx,
+      CountSecretsResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `DELETE /api/v1/organizations/{organization_id}/secrets/directory`. */
+  public deleteDirectory(
+    organizationId: string,
+    options: SecretsDeleteDirectoryOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<DeleteDirectoryResponse> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/organizations/{organization_id}/secrets/directory"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("prefix", options.prefix);
+    return request.send(
+      this.requestCtx,
+      DeleteDirectoryResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/secrets/{secret_id}`. */
+  public retrieve(
+    organizationId: string,
+    secretId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<SecretMetadataResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/secrets/{secret_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("secret_id", secretId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      SecretMetadataResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `PUT /api/v1/organizations/{organization_id}/secrets/{secret_id}`. */
+  public update(
+    organizationId: string,
+    secretId: string,
+    updateSecretRequestBody: UpdateSecretRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<SecretMetadataResponse> {
+    const request = new HyperfluidRequest(
+      "PUT",
+      "/api/v1/organizations/{organization_id}/secrets/{secret_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("secret_id", secretId, "simple", false);
+    request.setBody(UpdateSecretRequestBodySerializer.serialize(updateSecretRequestBody));
+    return request.send(
+      this.requestCtx,
+      SecretMetadataResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `DELETE /api/v1/organizations/{organization_id}/secrets/{secret_id}`. */
+  public delete(
+    organizationId: string,
+    secretId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/organizations/{organization_id}/secrets/{secret_id}"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("secret_id", secretId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `GET /api/v1/organizations/{organization_id}/secrets/{secret_id}/value`. */
+  public retrieveValue(
+    organizationId: string,
+    secretId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<SecretValueResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/secrets/{secret_id}/value"
+    );
+
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setStyledPathParam("secret_id", secretId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      SecretValueResponseSerializer.parse,
+      requestOptions
+    );
+  }
+}

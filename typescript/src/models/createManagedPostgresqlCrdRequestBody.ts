@@ -1,0 +1,143 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+import { type BackupPolicy, BackupPolicySerializer } from "./backupPolicy.js";
+import { type Configuration, ConfigurationSerializer } from "./configuration.js";
+import { type Engine, EngineSerializer } from "./engine.js";
+import { type NodeTier, NodeTierSerializer } from "./nodeTier.js";
+import { type PitrRequest, PitrRequestSerializer } from "./pitrRequest.js";
+import {
+  type RestoreFromBackup,
+  RestoreFromBackupSerializer,
+} from "./restoreFromBackup.js";
+
+export interface CreateManagedPostgresqlCrdRequestBody {
+  backupPolicy?: BackupPolicy | undefined;
+  /**
+   * BackupTarget to use for on-demand and scheduled backups. Required when
+   * `backup_policy` is `automated`. Optional for `manual`, where it enables
+   * on-demand backups (target only, no schedule).
+   */
+  backupTargetId?: string | null | undefined;
+  configuration?: Configuration | undefined;
+  /**
+   * Name of the application database to create inside the PostgreSQL cluster.
+   * Must be a valid PostgreSQL identifier: lowercase letters, digits, and underscores only; must start with a letter or underscore.
+   */
+  databaseName: string;
+  /** Optional description for this database instance */
+  description?: string | null | undefined;
+  engine?: Engine | undefined;
+  /**
+   * When true, the operator creates an external NodePort Service and publishes
+   * the endpoint. Defaults to false — clusters are private (in-cluster only)
+   * unless explicitly opted in.
+   */
+  exposeToInternet?: boolean | undefined;
+  /** Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen. */
+  name: string;
+  nodeTier?: NodeTier | undefined;
+  pitr?: PitrRequest | null | undefined;
+  restore?: RestoreFromBackup | null | undefined;
+  /** Storage capacity in GB (1-30) */
+  storageCapacity?: number | undefined;
+  /** User-defined tags */
+  tags?: string[] | undefined;
+  /** PostgreSQL major version (e.g. "17") */
+  version?: string | undefined;
+}
+
+/** Converts `CreateManagedPostgresqlCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
+export const CreateManagedPostgresqlCrdRequestBodySerializer = {
+  parse(json: any): CreateManagedPostgresqlCrdRequestBody {
+    return {
+      ...extraProperties(json, [
+        "backup_policy",
+        "backup_target_id",
+        "configuration",
+        "database_name",
+        "description",
+        "engine",
+        "expose_to_internet",
+        "name",
+        "node_tier",
+        "pitr",
+        "restore",
+        "storage_capacity",
+        "tags",
+        "version",
+      ]),
+      backupPolicy:
+        json["backup_policy"] != null
+          ? BackupPolicySerializer.parse(json["backup_policy"])
+          : undefined,
+      backupTargetId: json["backup_target_id"],
+      configuration:
+        json["configuration"] != null
+          ? ConfigurationSerializer.parse(json["configuration"])
+          : undefined,
+      databaseName: json["database_name"],
+      description: json["description"],
+      engine: json["engine"] != null ? EngineSerializer.parse(json["engine"]) : undefined,
+      exposeToInternet: json["expose_to_internet"],
+      name: json["name"],
+      nodeTier:
+        json["node_tier"] != null
+          ? NodeTierSerializer.parse(json["node_tier"])
+          : undefined,
+      pitr:
+        json["pitr"] != null ? PitrRequestSerializer.parse(json["pitr"]) : json["pitr"],
+      restore:
+        json["restore"] != null
+          ? RestoreFromBackupSerializer.parse(json["restore"])
+          : json["restore"],
+      storageCapacity: json["storage_capacity"],
+      tags: json["tags"],
+      version: json["version"],
+    };
+  },
+
+  serialize(value: CreateManagedPostgresqlCrdRequestBody): any {
+    return {
+      ...extraProperties(value, [
+        "backupPolicy",
+        "backupTargetId",
+        "configuration",
+        "databaseName",
+        "description",
+        "engine",
+        "exposeToInternet",
+        "name",
+        "nodeTier",
+        "pitr",
+        "restore",
+        "storageCapacity",
+        "tags",
+        "version",
+      ]),
+      backup_policy:
+        value.backupPolicy != null
+          ? BackupPolicySerializer.serialize(value.backupPolicy)
+          : undefined,
+      backup_target_id: value.backupTargetId,
+      configuration:
+        value.configuration != null
+          ? ConfigurationSerializer.serialize(value.configuration)
+          : undefined,
+      database_name: value.databaseName,
+      description: value.description,
+      engine: value.engine != null ? EngineSerializer.serialize(value.engine) : undefined,
+      expose_to_internet: value.exposeToInternet,
+      name: value.name,
+      node_tier:
+        value.nodeTier != null ? NodeTierSerializer.serialize(value.nodeTier) : undefined,
+      pitr: value.pitr != null ? PitrRequestSerializer.serialize(value.pitr) : value.pitr,
+      restore:
+        value.restore != null
+          ? RestoreFromBackupSerializer.serialize(value.restore)
+          : value.restore,
+      storage_capacity: value.storageCapacity,
+      tags: value.tags,
+      version: value.version,
+    };
+  },
+};

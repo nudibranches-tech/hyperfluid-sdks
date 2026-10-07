@@ -1,0 +1,135 @@
+// this file is @generated
+#pragma warning disable CA1707, CA1711, CA1716, CA1720 // identifiers follow the API's own names
+using System.Text.Json.Serialization;
+
+namespace Hyperfluid.Models;
+
+/// <summary>
+/// One of the known values below, or any other string a newer API version sends.
+/// </summary>
+/// <param name="Value">The JSON value.</param>
+[JsonConverter(typeof(StringEnumConverter<AuditLogEventType>))]
+public readonly partial record struct AuditLogEventType(string Value) : IStringEnum<AuditLogEventType>
+{
+    /// <summary><c>data_dock_opa_evaluation</c></summary>
+    public static AuditLogEventType DataDockOpaEvaluation { get; } = new("data_dock_opa_evaluation");
+
+    /// <summary><c>security_decision</c></summary>
+    public static AuditLogEventType SecurityDecision { get; } = new("security_decision");
+
+    /// <summary><c>console_authz_decision</c></summary>
+    public static AuditLogEventType ConsoleAuthzDecision { get; } = new("console_authz_decision");
+
+    /// <summary><c>s3_gateway_decision</c></summary>
+    public static AuditLogEventType S3GatewayDecision { get; } = new("s3_gateway_decision");
+
+    /// <summary><c>authz_organization_policy_revoked</c></summary>
+    public static AuditLogEventType AuthzOrganizationPolicyRevoked { get; } = new("authz_organization_policy_revoked");
+
+    /// <summary><c>authz_break_glass_used</c></summary>
+    public static AuditLogEventType AuthzBreakGlassUsed { get; } = new("authz_break_glass_used");
+
+    /// <summary><c>s3_gateway_session_issued</c></summary>
+    public static AuditLogEventType S3GatewaySessionIssued { get; } = new("s3_gateway_session_issued");
+
+    /// <summary><c>s3_gateway_gate_denied</c></summary>
+    public static AuditLogEventType S3GatewayGateDenied { get; } = new("s3_gateway_gate_denied");
+
+    /// <summary><c>platform_admin_action</c></summary>
+    public static AuditLogEventType PlatformAdminAction { get; } = new("platform_admin_action");
+
+    /// <summary><c>runtime_security_alert</c></summary>
+    public static AuditLogEventType RuntimeSecurityAlert { get; } = new("runtime_security_alert");
+
+    /// <summary><c>trino_query_completed</c></summary>
+    public static AuditLogEventType TrinoQueryCompleted { get; } = new("trino_query_completed");
+
+    /// <summary><c>workstation_agent_request</c></summary>
+    public static AuditLogEventType WorkstationAgentRequest { get; } = new("workstation_agent_request");
+
+    /// <summary><c>workstation_terminal_command</c></summary>
+    public static AuditLogEventType WorkstationTerminalCommand { get; } = new("workstation_terminal_command");
+
+    /// <summary><c>workstation_preview_session</c></summary>
+    public static AuditLogEventType WorkstationPreviewSession { get; } = new("workstation_preview_session");
+
+    /// <summary><c>managed_postgresql_import_created</c></summary>
+    public static AuditLogEventType ManagedPostgresqlImportCreated { get; } = new("managed_postgresql_import_created");
+
+    /// <summary>Whether this SDK version knows the value.</summary>
+    public bool IsKnown =>
+        Value
+            is "data_dock_opa_evaluation"
+                or "security_decision"
+                or "console_authz_decision"
+                or "s3_gateway_decision"
+                or "authz_organization_policy_revoked"
+                or "authz_break_glass_used"
+                or "s3_gateway_session_issued"
+                or "s3_gateway_gate_denied"
+                or "platform_admin_action"
+                or "runtime_security_alert"
+                or "trino_query_completed"
+                or "workstation_agent_request"
+                or "workstation_terminal_command"
+                or "workstation_preview_session"
+                or "managed_postgresql_import_created";
+
+    /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
+    public static class Values
+    {
+        /// <summary><c>data_dock_opa_evaluation</c></summary>
+        public const string DataDockOpaEvaluation = "data_dock_opa_evaluation";
+
+        /// <summary><c>security_decision</c></summary>
+        public const string SecurityDecision = "security_decision";
+
+        /// <summary><c>console_authz_decision</c></summary>
+        public const string ConsoleAuthzDecision = "console_authz_decision";
+
+        /// <summary><c>s3_gateway_decision</c></summary>
+        public const string S3GatewayDecision = "s3_gateway_decision";
+
+        /// <summary><c>authz_organization_policy_revoked</c></summary>
+        public const string AuthzOrganizationPolicyRevoked = "authz_organization_policy_revoked";
+
+        /// <summary><c>authz_break_glass_used</c></summary>
+        public const string AuthzBreakGlassUsed = "authz_break_glass_used";
+
+        /// <summary><c>s3_gateway_session_issued</c></summary>
+        public const string S3GatewaySessionIssued = "s3_gateway_session_issued";
+
+        /// <summary><c>s3_gateway_gate_denied</c></summary>
+        public const string S3GatewayGateDenied = "s3_gateway_gate_denied";
+
+        /// <summary><c>platform_admin_action</c></summary>
+        public const string PlatformAdminAction = "platform_admin_action";
+
+        /// <summary><c>runtime_security_alert</c></summary>
+        public const string RuntimeSecurityAlert = "runtime_security_alert";
+
+        /// <summary><c>trino_query_completed</c></summary>
+        public const string TrinoQueryCompleted = "trino_query_completed";
+
+        /// <summary><c>workstation_agent_request</c></summary>
+        public const string WorkstationAgentRequest = "workstation_agent_request";
+
+        /// <summary><c>workstation_terminal_command</c></summary>
+        public const string WorkstationTerminalCommand = "workstation_terminal_command";
+
+        /// <summary><c>workstation_preview_session</c></summary>
+        public const string WorkstationPreviewSession = "workstation_preview_session";
+
+        /// <summary><c>managed_postgresql_import_created</c></summary>
+        public const string ManagedPostgresqlImportCreated = "managed_postgresql_import_created";
+    }
+
+    static AuditLogEventType IStringEnum<AuditLogEventType>.FromValue(string value) => new(value);
+
+    /// <summary>The value <paramref name="value"/>, known or not.</summary>
+    /// <param name="value">The JSON value.</param>
+    public static implicit operator AuditLogEventType(string value) => new(value);
+
+    /// <inheritdoc/>
+    public override string ToString() => Value ?? string.Empty;
+}

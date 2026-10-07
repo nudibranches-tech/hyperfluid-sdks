@@ -1,0 +1,101 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+import { type BackupPolicy, BackupPolicySerializer } from "./backupPolicy.js";
+import { type Configuration, ConfigurationSerializer } from "./configuration.js";
+import { type NodeTier, NodeTierSerializer } from "./nodeTier.js";
+import { type PitrRequest, PitrRequestSerializer } from "./pitrRequest.js";
+
+export interface PatchManagedPostgresqlCrdRequestBody {
+  backupPolicy?: BackupPolicy | null | undefined;
+  /**
+   * Attach or change the backup target (by id). Enables on-demand backups on a
+   * previously target-less database. `None` leaves the current target unchanged.
+   */
+  backupTargetId?: string | null | undefined;
+  configuration?: Configuration | null | undefined;
+  /** Optional description (DB-only, not stored in CRD) */
+  description?: string | null | undefined;
+  /**
+   * When false, no external NodePort Service is created and no public endpoint
+   * is published. Flippable after creation.
+   */
+  exposeToInternet?: boolean | null | undefined;
+  nodeTier?: NodeTier | null | undefined;
+  pitr?: PitrRequest | null | undefined;
+  /** Storage capacity in GB (1-30) */
+  storageCapacity?: number | null | undefined;
+  /** User-defined tags (DB-only, not stored in CRD) */
+  tags?: string[] | null | undefined;
+}
+
+/** Converts `PatchManagedPostgresqlCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
+export const PatchManagedPostgresqlCrdRequestBodySerializer = {
+  parse(json: any): PatchManagedPostgresqlCrdRequestBody {
+    return {
+      ...extraProperties(json, [
+        "backup_policy",
+        "backup_target_id",
+        "configuration",
+        "description",
+        "expose_to_internet",
+        "node_tier",
+        "pitr",
+        "storage_capacity",
+        "tags",
+      ]),
+      backupPolicy:
+        json["backup_policy"] != null
+          ? BackupPolicySerializer.parse(json["backup_policy"])
+          : json["backup_policy"],
+      backupTargetId: json["backup_target_id"],
+      configuration:
+        json["configuration"] != null
+          ? ConfigurationSerializer.parse(json["configuration"])
+          : json["configuration"],
+      description: json["description"],
+      exposeToInternet: json["expose_to_internet"],
+      nodeTier:
+        json["node_tier"] != null
+          ? NodeTierSerializer.parse(json["node_tier"])
+          : json["node_tier"],
+      pitr:
+        json["pitr"] != null ? PitrRequestSerializer.parse(json["pitr"]) : json["pitr"],
+      storageCapacity: json["storage_capacity"],
+      tags: json["tags"],
+    };
+  },
+
+  serialize(value: PatchManagedPostgresqlCrdRequestBody): any {
+    return {
+      ...extraProperties(value, [
+        "backupPolicy",
+        "backupTargetId",
+        "configuration",
+        "description",
+        "exposeToInternet",
+        "nodeTier",
+        "pitr",
+        "storageCapacity",
+        "tags",
+      ]),
+      backup_policy:
+        value.backupPolicy != null
+          ? BackupPolicySerializer.serialize(value.backupPolicy)
+          : value.backupPolicy,
+      backup_target_id: value.backupTargetId,
+      configuration:
+        value.configuration != null
+          ? ConfigurationSerializer.serialize(value.configuration)
+          : value.configuration,
+      description: value.description,
+      expose_to_internet: value.exposeToInternet,
+      node_tier:
+        value.nodeTier != null
+          ? NodeTierSerializer.serialize(value.nodeTier)
+          : value.nodeTier,
+      pitr: value.pitr != null ? PitrRequestSerializer.serialize(value.pitr) : value.pitr,
+      storage_capacity: value.storageCapacity,
+      tags: value.tags,
+    };
+  },
+};

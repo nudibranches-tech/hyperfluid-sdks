@@ -1,0 +1,60 @@
+// this file is @generated
+use std::fmt;
+
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+/// Which side of the threshold is the bad side.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[non_exhaustive]
+pub enum Comparator {
+    Gt,
+    Lt,
+    /// A value this version of the SDK does not know yet.
+    Unknown(String),
+}
+
+impl Comparator {
+    /// The value as sent on the wire.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Gt => "gt",
+            Self::Lt => "lt",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl From<&str> for Comparator {
+    fn from(value: &str) -> Self {
+        match value {
+            "gt" => Self::Gt,
+            "lt" => Self::Lt,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+impl fmt::Display for Comparator {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl Serialize for Comparator {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for Comparator {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        String::deserialize(deserializer).map(|value| Self::from(value.as_str()))
+    }
+}
+
+impl crate::request::QueryParamValue for Comparator {
+    fn encode(&self) -> String {
+        self.to_string()
+    }
+}

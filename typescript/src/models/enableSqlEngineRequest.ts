@@ -1,0 +1,97 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+/**
+ * Request body for `POST /api/v1/harbors/{harbor_id}/sql-engine/enable`.
+ *
+ * Creates a TrinoInternal DataDock CRD and (optionally) a demo Iceberg
+ * catalog + backing HFBucket in one declarative shot. Returns immediately;
+ * the operator reconciles all three CRDs in dependency order without any
+ * synchronous wait from the console.
+ */
+export interface EnableSqlEngineRequest {
+  /**
+   * Name of the HFBucket to create/reuse for the Iceberg warehouse
+   * (only used when `seed_demo_catalog = true`). Defaults to
+   * `"demo-iceberg"`.
+   */
+  bucketName?: string | undefined;
+  /**
+   * Name of the Iceberg catalog to create (only used when
+   * `seed_demo_catalog = true`). Defaults to `"demo_iceberg"`.
+   */
+  catalogName?: string | undefined;
+  /**
+   * Whether the operator publishes an internet-facing Ingress in front of
+   * the new cluster's Trino coordinator.
+   *
+   * Absent (the default) leaves `spec.config.expose_to_internet` out of the
+   * DataDock CR entirely, so the operator resolves the platform default —
+   * exposed — at reconcile time and the resolved value is never frozen into
+   * the spec (CLAUDE.md). `false` creates the cluster private: Trino is
+   * reachable in-cluster only (Bifrost, Petite Requête, pipelines), with no
+   * public route ever published, which is why this belongs on the create
+   * call rather than a follow-up `PUT .../internet-exposure` that would race
+   * the first reconcile. Flippable afterwards from that same endpoint.
+   */
+  exposeToInternet?: boolean | null | undefined;
+  /** Display name for the Trino cluster. */
+  name: string;
+  /**
+   * When true, also creates a demo HFBucket and an Iceberg TrinoCatalog
+   * with medallion scaffold enabled. Both are idempotent (409 = already
+   * exists is treated as success). Defaults to false.
+   */
+  seedDemoCatalog?: boolean | undefined;
+  /**
+   * K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock
+   * CRD name and as the `data_dock_ref` in the TrinoCatalog.
+   */
+  slug: string;
+  /** Number of Trino worker replicas. Clamped to ≥1. Defaults to 2. */
+  workerReplicas?: number | undefined;
+}
+
+/** Converts `EnableSqlEngineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
+export const EnableSqlEngineRequestSerializer = {
+  parse(json: any): EnableSqlEngineRequest {
+    return {
+      ...extraProperties(json, [
+        "bucket_name",
+        "catalog_name",
+        "expose_to_internet",
+        "name",
+        "seed_demo_catalog",
+        "slug",
+        "worker_replicas",
+      ]),
+      bucketName: json["bucket_name"],
+      catalogName: json["catalog_name"],
+      exposeToInternet: json["expose_to_internet"],
+      name: json["name"],
+      seedDemoCatalog: json["seed_demo_catalog"],
+      slug: json["slug"],
+      workerReplicas: json["worker_replicas"],
+    };
+  },
+
+  serialize(value: EnableSqlEngineRequest): any {
+    return {
+      ...extraProperties(value, [
+        "bucketName",
+        "catalogName",
+        "exposeToInternet",
+        "name",
+        "seedDemoCatalog",
+        "slug",
+        "workerReplicas",
+      ]),
+      bucket_name: value.bucketName,
+      catalog_name: value.catalogName,
+      expose_to_internet: value.exposeToInternet,
+      name: value.name,
+      seed_demo_catalog: value.seedDemoCatalog,
+      slug: value.slug,
+      worker_replicas: value.workerReplicas,
+    };
+  },
+};

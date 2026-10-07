@@ -1,0 +1,454 @@
+// this file is @generated
+
+import {
+  type AnalyticsSummary,
+  AnalyticsSummarySerializer,
+} from "../models/analyticsSummary.js";
+import {
+  type AnalyticsTrends,
+  AnalyticsTrendsSerializer,
+} from "../models/analyticsTrends.js";
+import {
+  type CreateSavedQueryRequest,
+  CreateSavedQueryRequestSerializer,
+} from "../models/createSavedQueryRequest.js";
+import {
+  type ExecuteRequest,
+  ExecuteRequestSerializer,
+} from "../models/executeRequest.js";
+import {
+  type QueryHistoryEntry,
+  QueryHistoryEntrySerializer,
+} from "../models/queryHistoryEntry.js";
+import {
+  type QueryHistoryPage,
+  QueryHistoryPageSerializer,
+} from "../models/queryHistoryPage.js";
+import { type QueryResult, QueryResultSerializer } from "../models/queryResult.js";
+import { type ResultsPage, ResultsPageSerializer } from "../models/resultsPage.js";
+import {
+  type SavedQueriesPage,
+  SavedQueriesPageSerializer,
+} from "../models/savedQueriesPage.js";
+import { type SavedQuery, SavedQuerySerializer } from "../models/savedQuery.js";
+import type { SavedQuerySort } from "../models/savedQuerySort.js";
+import type { SortDir } from "../models/sortDir.js";
+import {
+  type SqlCopilotRequest,
+  SqlCopilotRequestSerializer,
+} from "../models/sqlCopilotRequest.js";
+import {
+  type SqlCopilotResponse,
+  SqlCopilotResponseSerializer,
+} from "../models/sqlCopilotResponse.js";
+import { type TrinoMetadata, TrinoMetadataSerializer } from "../models/trinoMetadata.js";
+import {
+  type UpdateSavedQueryRequest,
+  UpdateSavedQueryRequestSerializer,
+} from "../models/updateSavedQueryRequest.js";
+import type { APIPromise } from "../apiPromise.js";
+import {
+  HyperfluidRequest,
+  type HyperfluidRequestContext,
+  type RequestOptions,
+} from "../request.js";
+
+/** The query and header parameters of `listHarborTinyQueryAnalyticsSlowQueries`. */
+export interface PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions {
+  /** Time range: 1h, 6h, 24h, 7d, 30d (default 24h) */
+  timeRange?: string | undefined;
+  /** Filter by Data Dock */
+  dataDockId?: string | undefined;
+  /** Max results (default 10, max 50) */
+  limit?: number | undefined;
+  /** Sort by: execution_time, peak_memory, bytes_scanned */
+  sortBy?: string | undefined;
+}
+
+/** The query and header parameters of `retrieveHarborTinyQueryAnalyticsSummary`. */
+export interface PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions {
+  /** Time range: 1h, 6h, 24h, 7d, 30d (default 24h) */
+  timeRange?: string | undefined;
+  /** Filter by Data Dock */
+  dataDockId?: string | undefined;
+}
+
+/** The query and header parameters of `listHarborTinyQueryAnalyticsTrends`. */
+export interface PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions {
+  /** Time range: 1h, 6h, 24h, 7d, 30d (default 24h) */
+  timeRange?: string | undefined;
+  /** Filter by Data Dock */
+  dataDockId?: string | undefined;
+}
+
+/** The query and header parameters of `listHarborTinyQueryHistory`. */
+export interface PetiteRequeteListHarborTinyQueryHistoryOptions {
+  /** Filter by Data Dock */
+  dataDockId?: string | undefined;
+  /** Filter: running, completed, failed, cancelled */
+  status?: string | undefined;
+  /** Filter: SELECT, INSERT, CTAS, DDL */
+  statementType?: string | undefined;
+  /** Search in SQL text */
+  search?: string | undefined;
+  /** Scope to one scheduled query's run history (org-wide, not limited to the caller's own runs) */
+  scheduledQueryId?: string | undefined;
+  /** Page number (default 0) */
+  page?: number | undefined;
+  /** Items per page (default 50, max 200) */
+  perPage?: number | undefined;
+}
+
+/** The query and header parameters of `listHarborTinyQueryQueries`. */
+export interface PetiteRequeteListHarborTinyQueryQueriesOptions {
+  /** Filter by Data Dock */
+  dataDockId?: string | undefined;
+  /** Filter: private or team */
+  visibility?: string | undefined;
+  /** Search in title/description */
+  search?: string | undefined;
+  /** Only my queries */
+  mine?: boolean | undefined;
+  /** true: only scheduled queries, false: only unscheduled ones */
+  scheduled?: boolean | undefined;
+  /** true: only queries failing 3+ runs in a row */
+  failing?: boolean | undefined;
+  /** true: only paused schedules, false: only live ones */
+  suspended?: boolean | undefined;
+  /** true: only schedules that have never attempted a run */
+  neverRun?: boolean | undefined;
+  /** Column to order by. Absent defaults to updated_at descending. */
+  sort?: SavedQuerySort | undefined;
+  /** Sort direction; ignored without `sort`. Defaults to asc. */
+  dir?: SortDir | undefined;
+  /** Zero-based page index. Absent defaults to the first page. */
+  page?: number | undefined;
+  /** Page size, clamped to [1, 200]. Absent defaults to 50. */
+  limit?: number | undefined;
+}
+
+/** The query and header parameters of `cancelQueryHandler`. */
+export interface PetiteRequeteCancelQueryHandlerOptions {
+  /** Data Dock ID */
+  dataDockId: string;
+}
+
+/** The query and header parameters of `retrieveTinyQueryResult`. */
+export interface PetiteRequeteRetrieveTinyQueryResultOptions {
+  /** Row offset (default 0) */
+  offset?: number | undefined;
+  /** Number of rows (default 500) */
+  limit?: number | undefined;
+}
+
+/** The query and header parameters of `retrieveTinyQuerySchema`. */
+export interface PetiteRequeteRetrieveTinyQuerySchemaOptions {
+  /**
+   * Re-introspect the cluster instead of serving the cached schema.
+   *
+   * This is what the schema browser's refresh button sends. Absent or
+   * `false` is the normal path and answers from cache while it is warm.
+   */
+  refresh?: boolean | undefined;
+}
+
+/** The petite requete operations, reached through the client's `petiteRequete`. */
+export class PetiteRequete {
+  /** @internal */
+  public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries`. */
+  public listHarborTinyQueryAnalyticsSlowQueries(
+    harborId: string,
+    options?: PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<QueryHistoryEntry[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries"
+    );
+
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("time_range", options?.timeRange);
+    request.setQueryParam("data_dock_id", options?.dataDockId);
+    request.setQueryParam("limit", options?.limit);
+    request.setQueryParam("sort_by", options?.sortBy);
+    return request.send(
+      this.requestCtx,
+      (json: any[]) => json.map((item) => QueryHistoryEntrySerializer.parse(item)),
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary`. */
+  public retrieveHarborTinyQueryAnalyticsSummary(
+    harborId: string,
+    options?: PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<AnalyticsSummary> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/harbors/{harbor_id}/tiny-query/analytics/summary"
+    );
+
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("time_range", options?.timeRange);
+    request.setQueryParam("data_dock_id", options?.dataDockId);
+    return request.send(
+      this.requestCtx,
+      AnalyticsSummarySerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends`. */
+  public listHarborTinyQueryAnalyticsTrends(
+    harborId: string,
+    options?: PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<AnalyticsTrends> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/harbors/{harbor_id}/tiny-query/analytics/trends"
+    );
+
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("time_range", options?.timeRange);
+    request.setQueryParam("data_dock_id", options?.dataDockId);
+    return request.send(this.requestCtx, AnalyticsTrendsSerializer.parse, requestOptions);
+  }
+
+  /** `GET /api/v1/harbors/{harbor_id}/tiny-query/history`. */
+  public listHarborTinyQueryHistory(
+    harborId: string,
+    options?: PetiteRequeteListHarborTinyQueryHistoryOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<QueryHistoryPage> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/harbors/{harbor_id}/tiny-query/history"
+    );
+
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("data_dock_id", options?.dataDockId);
+    request.setQueryParam("status", options?.status);
+    request.setQueryParam("statement_type", options?.statementType);
+    request.setQueryParam("search", options?.search);
+    request.setQueryParam("scheduled_query_id", options?.scheduledQueryId);
+    request.setQueryParam("page", options?.page);
+    request.setQueryParam("per_page", options?.perPage);
+    return request.send(
+      this.requestCtx,
+      QueryHistoryPageSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `GET /api/v1/harbors/{harbor_id}/tiny-query/queries`. */
+  public listHarborTinyQueryQueries(
+    harborId: string,
+    options?: PetiteRequeteListHarborTinyQueryQueriesOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<SavedQueriesPage> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/harbors/{harbor_id}/tiny-query/queries"
+    );
+
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    request.setQueryParam("data_dock_id", options?.dataDockId);
+    request.setQueryParam("visibility", options?.visibility);
+    request.setQueryParam("search", options?.search);
+    request.setQueryParam("mine", options?.mine);
+    request.setQueryParam("scheduled", options?.scheduled);
+    request.setQueryParam("failing", options?.failing);
+    request.setQueryParam("suspended", options?.suspended);
+    request.setQueryParam("never_run", options?.neverRun);
+    request.setQueryParam("sort", options?.sort);
+    request.setQueryParam("dir", options?.dir);
+    request.setQueryParam("page", options?.page);
+    request.setQueryParam("limit", options?.limit);
+    return request.send(
+      this.requestCtx,
+      SavedQueriesPageSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/tiny-query/cancel/{trino_query_id}`. */
+  public cancelQueryHandler(
+    trinoQueryId: string,
+    options: PetiteRequeteCancelQueryHandlerOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/tiny-query/cancel/{trino_query_id}"
+    );
+
+    request.setPathParam("trino_query_id", trinoQueryId);
+    request.setQueryParam("data_dock_id", options.dataDockId);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /**
+   * NL → SQL. The schema grounding is fetched with the *caller's* JWT (same
+   * trust boundary as the SQL editor and `execute_query_handler`). Unlike the
+   * dashboards copilot, the result is not restricted to SELECT — Tiny Query is
+   * a general SQL IDE — and it lands in the editor as a draft; running it is
+   * still a separate, explicit action. One repair round if the generated SQL
+   * fails schema validation (`TinyQueryService::validate_sql`, a
+   * non-executing `EXPLAIN (TYPE VALIDATE)`), so a hallucinated table/column
+   * name is corrected — or clearly still wrong — before the caller sees it,
+   * rather than silently returned.
+   */
+  public tinyQueryCopilotGenerate(
+    sqlCopilotRequest: SqlCopilotRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<SqlCopilotResponse> {
+    const request = new HyperfluidRequest("POST", "/api/v1/tiny-query/copilot/generate");
+
+    request.setBody(SqlCopilotRequestSerializer.serialize(sqlCopilotRequest));
+    return request.send(
+      this.requestCtx,
+      SqlCopilotResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/tiny-query/execute`. */
+  public tinyQueryExecute(
+    executeRequest: ExecuteRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<QueryResult> {
+    const request = new HyperfluidRequest("POST", "/api/v1/tiny-query/execute");
+
+    request.setBody(ExecuteRequestSerializer.serialize(executeRequest));
+    return request.send(this.requestCtx, QueryResultSerializer.parse, requestOptions);
+  }
+
+  /**
+   * A single run's full detail, including its (possibly truncated) output —
+   * unlike the list endpoint, which never selects `result_data` to stay light
+   * for the interactive History tab. Org-scoped, not restricted to the
+   * entry's own `user_id`: a scheduled run executes under the schedule's
+   * owner, not necessarily the viewer, and anyone who can see the scheduled
+   * query on the Data Engineering list can already see that it ran.
+   */
+  public retrieveTinyQueryHistory(
+    historyId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<QueryHistoryEntry> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/tiny-query/history/{history_id}"
+    );
+
+    request.setStyledPathParam("history_id", historyId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      QueryHistoryEntrySerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/tiny-query/queries`. */
+  public createTinyQueryQuery(
+    createSavedQueryRequest: CreateSavedQueryRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<SavedQuery> {
+    const request = new HyperfluidRequest("POST", "/api/v1/tiny-query/queries");
+
+    request.setBody(CreateSavedQueryRequestSerializer.serialize(createSavedQueryRequest));
+    return request.send(this.requestCtx, SavedQuerySerializer.parse, requestOptions);
+  }
+
+  /** `GET /api/v1/tiny-query/queries/{query_id}`. */
+  public retrieveTinyQueryQuery(
+    queryId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<SavedQuery> {
+    const request = new HyperfluidRequest("GET", "/api/v1/tiny-query/queries/{query_id}");
+
+    request.setStyledPathParam("query_id", queryId, "simple", false);
+    return request.send(this.requestCtx, SavedQuerySerializer.parse, requestOptions);
+  }
+
+  /** `PUT /api/v1/tiny-query/queries/{query_id}`. */
+  public updateTinyQueryQuery(
+    queryId: string,
+    updateSavedQueryRequest: UpdateSavedQueryRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<SavedQuery> {
+    const request = new HyperfluidRequest("PUT", "/api/v1/tiny-query/queries/{query_id}");
+
+    request.setStyledPathParam("query_id", queryId, "simple", false);
+    request.setBody(UpdateSavedQueryRequestSerializer.serialize(updateSavedQueryRequest));
+    return request.send(this.requestCtx, SavedQuerySerializer.parse, requestOptions);
+  }
+
+  /** `DELETE /api/v1/tiny-query/queries/{query_id}`. */
+  public deleteTinyQueryQuery(
+    queryId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/tiny-query/queries/{query_id}"
+    );
+
+    request.setStyledPathParam("query_id", queryId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /**
+   * Executes a scheduled query's SQL on demand, under the *caller's* own
+   * session (same trust boundary as `execute_query_handler`) — not the
+   * schedule owner's identity, so this never depends on the owner having
+   * granted background execution. Writes to `query_history` like any run
+   * (visible in the run-history detail view, output included) but never
+   * updates the schedule's own tracked health.
+   */
+  public runTinyQueryQuery(
+    queryId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<QueryResult> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/tiny-query/queries/{query_id}/run"
+    );
+
+    request.setStyledPathParam("query_id", queryId, "simple", false);
+    return request.send(this.requestCtx, QueryResultSerializer.parse, requestOptions);
+  }
+
+  /** `GET /api/v1/tiny-query/results/{query_id}`. */
+  public retrieveTinyQueryResult(
+    queryId: string,
+    options?: PetiteRequeteRetrieveTinyQueryResultOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<ResultsPage> {
+    const request = new HyperfluidRequest("GET", "/api/v1/tiny-query/results/{query_id}");
+
+    request.setStyledPathParam("query_id", queryId, "simple", false);
+    request.setQueryParam("offset", options?.offset);
+    request.setQueryParam("limit", options?.limit);
+    return request.send(this.requestCtx, ResultsPageSerializer.parse, requestOptions);
+  }
+
+  /** `GET /api/v1/tiny-query/schema/{data_dock_id}`. */
+  public retrieveTinyQuerySchema(
+    dataDockId: string,
+    options?: PetiteRequeteRetrieveTinyQuerySchemaOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<TrinoMetadata> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/tiny-query/schema/{data_dock_id}"
+    );
+
+    request.setStyledPathParam("data_dock_id", dataDockId, "simple", false);
+    request.setQueryParam("refresh", options?.refresh);
+    return request.send(this.requestCtx, TrinoMetadataSerializer.parse, requestOptions);
+  }
+}

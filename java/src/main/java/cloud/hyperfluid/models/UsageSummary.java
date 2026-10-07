@@ -1,0 +1,296 @@
+// This file is @generated
+package cloud.hyperfluid.models;
+
+import cloud.hyperfluid.internal.Utils;
+
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.JsonNode;
+
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+
+/**
+ * Aggregate token totals for a query window.
+ *
+ * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
+ */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonAutoDetect(
+        getterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public final class UsageSummary {
+    @JsonProperty("input_tokens")
+    private Long inputTokens;
+
+    @JsonProperty("output_tokens")
+    private Long outputTokens;
+
+    @JsonProperty("request_count")
+    private Long requestCount;
+
+    @JsonProperty("total_tokens")
+    private Long totalTokens;
+
+    private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+    private UsageSummary() {}
+
+    private UsageSummary(Builder builder) {
+        this.inputTokens = builder.inputTokens;
+        this.outputTokens = builder.outputTokens;
+        this.requestCount = builder.requestCount;
+        this.totalTokens = builder.totalTokens;
+        this.additionalProperties.putAll(builder.additionalProperties);
+    }
+
+    /**
+     * A builder of {@code UsageSummary}.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * A builder starting from this value.
+     *
+     * @return a new builder
+     */
+    public Builder toBuilder() {
+        Builder builder = new Builder();
+        builder.inputTokens = inputTokens;
+        builder.outputTokens = outputTokens;
+        builder.requestCount = requestCount;
+        builder.totalTokens = totalTokens;
+        builder.additionalProperties.putAll(additionalProperties);
+        return builder;
+    }
+
+    /**
+     * The {@code input_tokens} property.
+     *
+     * @return the value, never null
+     */
+    public Long inputTokens() {
+        return Utils.required(inputTokens, "input_tokens");
+    }
+
+    /**
+     * The {@code output_tokens} property.
+     *
+     * @return the value, never null
+     */
+    public Long outputTokens() {
+        return Utils.required(outputTokens, "output_tokens");
+    }
+
+    /**
+     * The {@code request_count} property.
+     *
+     * @return the value, never null
+     */
+    public Long requestCount() {
+        return Utils.required(requestCount, "request_count");
+    }
+
+    /**
+     * The {@code total_tokens} property.
+     *
+     * @return the value, never null
+     */
+    public Long totalTokens() {
+        return Utils.required(totalTokens, "total_tokens");
+    }
+
+    /**
+     * Properties this version of the SDK does not know, kept as received and sent back.
+     *
+     * @return the properties by name, unmodifiable
+     */
+    public Map<String, JsonNode> additionalProperties() {
+        return Collections.unmodifiableMap(additionalProperties);
+    }
+
+    @JsonAnyGetter
+    private Map<String, JsonNode> anyProperties() {
+        return additionalProperties;
+    }
+
+    @JsonAnySetter
+    private void putAnyProperty(String name, JsonNode value) {
+        additionalProperties.put(name, value);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        UsageSummary that = (UsageSummary) o;
+        return Objects.equals(inputTokens, that.inputTokens)
+                && Objects.equals(outputTokens, that.outputTokens)
+                && Objects.equals(requestCount, that.requestCount)
+                && Objects.equals(totalTokens, that.totalTokens)
+                && Objects.equals(additionalProperties, that.additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                inputTokens, outputTokens, requestCount, totalTokens, additionalProperties);
+    }
+
+    @Override
+    public String toString() {
+        return "UsageSummary{"
+                + "inputTokens="
+                + inputTokens
+                + ", outputTokens="
+                + outputTokens
+                + ", requestCount="
+                + requestCount
+                + ", totalTokens="
+                + totalTokens
+                + ", additionalProperties="
+                + additionalProperties
+                + "}";
+    }
+
+    /** Builds {@link UsageSummary}. */
+    public static final class Builder {
+        private Long inputTokens;
+        private Long outputTokens;
+        private Long requestCount;
+        private Long totalTokens;
+        private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+        private Builder() {}
+
+        /**
+         * The {@code input_tokens} property.
+         *
+         * @param inputTokens the value
+         * @return this builder
+         */
+        public Builder inputTokens(Long inputTokens) {
+            this.inputTokens = inputTokens;
+            return this;
+        }
+
+        /**
+         * The {@code output_tokens} property.
+         *
+         * @param outputTokens the value
+         * @return this builder
+         */
+        public Builder outputTokens(Long outputTokens) {
+            this.outputTokens = outputTokens;
+            return this;
+        }
+
+        /**
+         * The {@code request_count} property.
+         *
+         * @param requestCount the value
+         * @return this builder
+         */
+        public Builder requestCount(Long requestCount) {
+            this.requestCount = requestCount;
+            return this;
+        }
+
+        /**
+         * The {@code total_tokens} property.
+         *
+         * @param totalTokens the value
+         * @return this builder
+         */
+        public Builder totalTokens(Long totalTokens) {
+            this.totalTokens = totalTokens;
+            return this;
+        }
+
+        /**
+         * A property the SDK does not know, sent along.
+         *
+         * @param name the property name
+         * @param value the JSON value
+         * @return this builder
+         */
+        public Builder putAdditionalProperty(String name, JsonNode value) {
+            additionalProperties.put(name, value);
+            return this;
+        }
+
+        /**
+         * Properties the SDK does not know, sent along.
+         *
+         * @param additionalProperties the properties by name
+         * @return this builder
+         */
+        public Builder putAllAdditionalProperties(Map<String, JsonNode> additionalProperties) {
+            this.additionalProperties.putAll(additionalProperties);
+            return this;
+        }
+
+        /**
+         * Leaves out a property the SDK does not know.
+         *
+         * @param name the property name
+         * @return this builder
+         */
+        public Builder removeAdditionalProperty(String name) {
+            additionalProperties.remove(name);
+            return this;
+        }
+
+        /**
+         * The {@code UsageSummary}.
+         *
+         * @return the immutable value
+         * @throws IllegalStateException when a required property is not set
+         */
+        public UsageSummary build() {
+            Utils.checkRequired(inputTokens, "input_tokens");
+            Utils.checkRequired(outputTokens, "output_tokens");
+            Utils.checkRequired(requestCount, "request_count");
+            Utils.checkRequired(totalTokens, "total_tokens");
+            return new UsageSummary(this);
+        }
+    }
+
+    /**
+     * Parse {@code json} as {@code UsageSummary}.
+     *
+     * @param json the JSON text
+     * @return the value
+     * @throws cloud.hyperfluid.exceptions.InvalidDataException if it is not valid JSON of this
+     *     shape
+     */
+    public static UsageSummary fromJson(String json) {
+        return Utils.parse(json, UsageSummary.class);
+    }
+
+    /**
+     * This value as JSON.
+     *
+     * @return the JSON text
+     */
+    public String toJson() {
+        return Utils.json(this);
+    }
+}

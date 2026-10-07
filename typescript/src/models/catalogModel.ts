@@ -1,0 +1,155 @@
+// this file is @generated
+import { parseDateTime } from "../datetime.js";
+import { extraProperties } from "../json.js";
+/**
+ * A model in the catalog, in our units.
+ *
+ * Token prices are micro-credits per million tokens; unit prices are
+ * micro-credits per image / request / search. One credit is one US dollar of
+ * upstream cost — see [`price`](super::price) for why none of this is a float.
+ */
+export interface CatalogModel {
+  available: boolean;
+  cacheReadMicroCreditsPerMtok?: number | null | undefined;
+  cacheWriteMicroCreditsPerMtok?: number | null | undefined;
+  completionMicroCreditsPerMtok: number;
+  contextLength?: number | null | undefined;
+  description: string;
+  displayName: string;
+  firstSeenAt: Date;
+  /**
+   * The model quotes a different price above some prompt length. The tiers
+   * are in `pricing["overrides"]`.
+   */
+  hasPriceTiers: boolean;
+  imageMicroCreditsPerUnit?: number | null | undefined;
+  inputModalities: string[];
+  internalReasoningMicroCreditsPerMtok?: number | null | undefined;
+  lastSeenAt: Date;
+  maxCompletionTokens?: number | null | undefined;
+  modelId: string;
+  outputModalities: string[];
+  pricing: { [key: string]: unknown };
+  promptMicroCreditsPerMtok: number;
+  requestMicroCreditsPerUnit?: number | null | undefined;
+  supportedParameters: string[];
+  tokenizer?: string | null | undefined;
+  updatedAt: Date;
+  vendor: string;
+  webSearchMicroCreditsPerUnit?: number | null | undefined;
+}
+
+/** Converts `CatalogModel` values from (`parse`) and to (`serialize`) their JSON form. */
+export const CatalogModelSerializer = {
+  parse(json: any): CatalogModel {
+    return {
+      ...extraProperties(json, [
+        "available",
+        "cache_read_micro_credits_per_mtok",
+        "cache_write_micro_credits_per_mtok",
+        "completion_micro_credits_per_mtok",
+        "context_length",
+        "description",
+        "display_name",
+        "first_seen_at",
+        "has_price_tiers",
+        "image_micro_credits_per_unit",
+        "input_modalities",
+        "internal_reasoning_micro_credits_per_mtok",
+        "last_seen_at",
+        "max_completion_tokens",
+        "model_id",
+        "output_modalities",
+        "pricing",
+        "prompt_micro_credits_per_mtok",
+        "request_micro_credits_per_unit",
+        "supported_parameters",
+        "tokenizer",
+        "updated_at",
+        "vendor",
+        "web_search_micro_credits_per_unit",
+      ]),
+      available: json["available"],
+      cacheReadMicroCreditsPerMtok: json["cache_read_micro_credits_per_mtok"],
+      cacheWriteMicroCreditsPerMtok: json["cache_write_micro_credits_per_mtok"],
+      completionMicroCreditsPerMtok: json["completion_micro_credits_per_mtok"],
+      contextLength: json["context_length"],
+      description: json["description"],
+      displayName: json["display_name"],
+      firstSeenAt: parseDateTime(json["first_seen_at"]),
+      hasPriceTiers: json["has_price_tiers"],
+      imageMicroCreditsPerUnit: json["image_micro_credits_per_unit"],
+      inputModalities: json["input_modalities"],
+      internalReasoningMicroCreditsPerMtok:
+        json["internal_reasoning_micro_credits_per_mtok"],
+      lastSeenAt: parseDateTime(json["last_seen_at"]),
+      maxCompletionTokens: json["max_completion_tokens"],
+      modelId: json["model_id"],
+      outputModalities: json["output_modalities"],
+      pricing: json["pricing"],
+      promptMicroCreditsPerMtok: json["prompt_micro_credits_per_mtok"],
+      requestMicroCreditsPerUnit: json["request_micro_credits_per_unit"],
+      supportedParameters: json["supported_parameters"],
+      tokenizer: json["tokenizer"],
+      updatedAt: parseDateTime(json["updated_at"]),
+      vendor: json["vendor"],
+      webSearchMicroCreditsPerUnit: json["web_search_micro_credits_per_unit"],
+    };
+  },
+
+  serialize(value: CatalogModel): any {
+    return {
+      ...extraProperties(value, [
+        "available",
+        "cacheReadMicroCreditsPerMtok",
+        "cacheWriteMicroCreditsPerMtok",
+        "completionMicroCreditsPerMtok",
+        "contextLength",
+        "description",
+        "displayName",
+        "firstSeenAt",
+        "hasPriceTiers",
+        "imageMicroCreditsPerUnit",
+        "inputModalities",
+        "internalReasoningMicroCreditsPerMtok",
+        "lastSeenAt",
+        "maxCompletionTokens",
+        "modelId",
+        "outputModalities",
+        "pricing",
+        "promptMicroCreditsPerMtok",
+        "requestMicroCreditsPerUnit",
+        "supportedParameters",
+        "tokenizer",
+        "updatedAt",
+        "vendor",
+        "webSearchMicroCreditsPerUnit",
+      ]),
+      available: value.available,
+      cache_read_micro_credits_per_mtok: value.cacheReadMicroCreditsPerMtok,
+      cache_write_micro_credits_per_mtok: value.cacheWriteMicroCreditsPerMtok,
+      completion_micro_credits_per_mtok: value.completionMicroCreditsPerMtok,
+      context_length: value.contextLength,
+      description: value.description,
+      display_name: value.displayName,
+      first_seen_at: value.firstSeenAt,
+      has_price_tiers: value.hasPriceTiers,
+      image_micro_credits_per_unit: value.imageMicroCreditsPerUnit,
+      input_modalities: value.inputModalities,
+      internal_reasoning_micro_credits_per_mtok:
+        value.internalReasoningMicroCreditsPerMtok,
+      last_seen_at: value.lastSeenAt,
+      max_completion_tokens: value.maxCompletionTokens,
+      model_id: value.modelId,
+      output_modalities: value.outputModalities,
+      pricing: value.pricing,
+      prompt_micro_credits_per_mtok: value.promptMicroCreditsPerMtok,
+      request_micro_credits_per_unit: value.requestMicroCreditsPerUnit,
+      supported_parameters: value.supportedParameters,
+      tokenizer: value.tokenizer,
+      updated_at: value.updatedAt,
+      vendor: value.vendor,
+      web_search_micro_credits_per_unit: value.webSearchMicroCreditsPerUnit,
+    };
+  },
+};

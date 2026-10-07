@@ -1,0 +1,370 @@
+# this file is @generated
+import typing as t
+
+from ..serialization import StrEnum
+
+
+class PermissionKey(StrEnum):
+    """A control-plane permission key, `<resource_type>:<action>`."""
+
+    ORGANIZATION_READ = "organization:read"
+    ORGANIZATION_UPDATE = "organization:update"
+    ORGANIZATION_DELETE = "organization:delete"
+    HARBOR_CREATE = "harbor:create"
+    HARBOR_READ = "harbor:read"
+    HARBOR_DELETE = "harbor:delete"
+    DATA_DOCK_CREATE = "data_dock:create"
+    DATA_DOCK_READ = "data_dock:read"
+    DATA_DOCK_UPDATE = "data_dock:update"
+    DATA_DOCK_DELETE = "data_dock:delete"
+    DATA_CONTAINER_CREATE = "data_container:create"
+    DATA_CONTAINER_READ = "data_container:read"
+    DATA_CONTAINER_UPDATE = "data_container:update"
+    DATA_CONTAINER_DELETE = "data_container:delete"
+    QUERY_READ = "query:read"
+    QUERY_EXECUTE = "query:execute"
+    QUERY_CANCEL = "query:cancel"
+    QUERY_CREATE = "query:create"
+    QUERY_UPDATE = "query:update"
+    QUERY_DELETE = "query:delete"
+    PIPELINE_CREATE = "pipeline:create"
+    PIPELINE_READ = "pipeline:read"
+    PIPELINE_UPDATE = "pipeline:update"
+    PIPELINE_DELETE = "pipeline:delete"
+    PIPELINE_RUN = "pipeline:run"
+    SECRET_CREATE = "secret:create"
+    SECRET_READ = "secret:read"
+    SECRET_ACCESS = "secret:access"
+    SECRET_UPDATE = "secret:update"
+    SECRET_DELETE = "secret:delete"
+    INFERENCE_SERVICE_CREATE = "inference_service:create"
+    INFERENCE_SERVICE_READ = "inference_service:read"
+    INFERENCE_SERVICE_UPDATE = "inference_service:update"
+    INFERENCE_SERVICE_DELETE = "inference_service:delete"
+    INFERENCE_SERVICE_INVOKE = "inference_service:invoke"
+    BUCKET_CREATE = "bucket:create"
+    BUCKET_READ = "bucket:read"
+    BUCKET_UPDATE = "bucket:update"
+    BUCKET_DELETE = "bucket:delete"
+    BUCKET_CREDENTIALS_READ = "bucket:credentials_read"
+    BUCKET_READ_OBJECTS = "bucket:read_objects"
+    BUCKET_LIST_OBJECTS = "bucket:list_objects"
+    BUCKET_WRITE_OBJECTS = "bucket:write_objects"
+    BUCKET_DELETE_OBJECTS = "bucket:delete_objects"
+    BUCKET_WRITE_OBJECT_TAGS = "bucket:write_object_tags"
+    ORG_STORAGE_READ = "org_storage:read"
+    ORG_STORAGE_UPDATE = "org_storage:update"
+    BACKUP_TARGET_CREATE = "backup_target:create"
+    BACKUP_TARGET_READ = "backup_target:read"
+    BACKUP_TARGET_UPDATE = "backup_target:update"
+    BACKUP_TARGET_DELETE = "backup_target:delete"
+    KAFKA_HF_SERVICE_CREATE = "kafka_hf_service:create"
+    KAFKA_HF_SERVICE_READ = "kafka_hf_service:read"
+    KAFKA_HF_SERVICE_UPDATE = "kafka_hf_service:update"
+    KAFKA_HF_SERVICE_DELETE = "kafka_hf_service:delete"
+    MANAGED_POSTGRESQL_CREATE = "managed_postgresql:create"
+    MANAGED_POSTGRESQL_READ = "managed_postgresql:read"
+    MANAGED_POSTGRESQL_UPDATE = "managed_postgresql:update"
+    MANAGED_POSTGRESQL_DELETE = "managed_postgresql:delete"
+    MANAGED_POSTGRESQL_USER_CREATE = "managed_postgresql_user:create"
+    MANAGED_POSTGRESQL_USER_READ = "managed_postgresql_user:read"
+    MANAGED_POSTGRESQL_USER_UPDATE = "managed_postgresql_user:update"
+    MANAGED_POSTGRESQL_USER_DELETE = "managed_postgresql_user:delete"
+    MANAGED_POSTGRESQL_BACKUP_CREATE = "managed_postgresql_backup:create"
+    MANAGED_POSTGRESQL_BACKUP_READ = "managed_postgresql_backup:read"
+    MANAGED_POSTGRESQL_BACKUP_DELETE = "managed_postgresql_backup:delete"
+    MANAGED_POSTGRESQL_IMPORT_CREATE = "managed_postgresql_import:create"
+    MANAGED_POSTGRESQL_IMPORT_READ = "managed_postgresql_import:read"
+    MANAGED_POSTGRESQL_IMPORT_DELETE = "managed_postgresql_import:delete"
+    DAGSTER_CREATE = "dagster:create"
+    DAGSTER_READ = "dagster:read"
+    DAGSTER_UPDATE = "dagster:update"
+    DAGSTER_DELETE = "dagster:delete"
+    AIRFLOW_CREATE = "airflow:create"
+    AIRFLOW_READ = "airflow:read"
+    AIRFLOW_UPDATE = "airflow:update"
+    AIRFLOW_DELETE = "airflow:delete"
+    CONTAINER_APP_CREATE = "container_app:create"
+    CONTAINER_APP_READ = "container_app:read"
+    CONTAINER_APP_UPDATE = "container_app:update"
+    CONTAINER_APP_RESTART = "container_app:restart"
+    CONTAINER_APP_DELETE = "container_app:delete"
+    COMPUTE_DOCK_CREATE = "compute_dock:create"
+    COMPUTE_DOCK_READ = "compute_dock:read"
+    COMPUTE_DOCK_UPDATE = "compute_dock:update"
+    COMPUTE_DOCK_DELETE = "compute_dock:delete"
+    NEXTFLOW_CREATE = "nextflow:create"
+    NEXTFLOW_READ = "nextflow:read"
+    NEXTFLOW_UPDATE = "nextflow:update"
+    NEXTFLOW_DELETE = "nextflow:delete"
+    NEXTFLOW_RUN = "nextflow:run"
+    APP_INSTANCE_CREATE = "app_instance:create"
+    APP_INSTANCE_READ = "app_instance:read"
+    APP_INSTANCE_UPDATE = "app_instance:update"
+    APP_INSTANCE_DELETE = "app_instance:delete"
+    DOMAIN_VERIFICATION_CREATE = "domain_verification:create"
+    DOMAIN_VERIFICATION_READ = "domain_verification:read"
+    DOMAIN_VERIFICATION_UPDATE = "domain_verification:update"
+    DOMAIN_VERIFICATION_DELETE = "domain_verification:delete"
+    WORKSTATION_TEMPLATE_CREATE = "workstation_template:create"
+    WORKSTATION_TEMPLATE_UPDATE = "workstation_template:update"
+    WORKSTATION_TEMPLATE_DELETE = "workstation_template:delete"
+    DEV_WORKSTATION_CREATE = "dev_workstation:create"
+    DEV_WORKSTATION_READ = "dev_workstation:read"
+    DEV_WORKSTATION_UPDATE = "dev_workstation:update"
+    DEV_WORKSTATION_DELETE = "dev_workstation:delete"
+    DEV_WORKSTATION_AUDIT_READ = "dev_workstation:audit_read"
+    AI_AGENT_CREATE = "ai_agent:create"
+    AI_AGENT_READ = "ai_agent:read"
+    AI_AGENT_UPDATE = "ai_agent:update"
+    AI_AGENT_DELETE = "ai_agent:delete"
+    API_KEY_CREATE = "api_key:create"
+    API_KEY_READ = "api_key:read"
+    API_KEY_DELETE = "api_key:delete"
+    USER_INVITE = "user:invite"
+    USER_READ = "user:read"
+    USER_UPDATE = "user:update"
+    USER_REMOVE = "user:remove"
+    SERVICE_ACCOUNT_CREATE = "service_account:create"
+    SERVICE_ACCOUNT_READ = "service_account:read"
+    SERVICE_ACCOUNT_UPDATE = "service_account:update"
+    SERVICE_ACCOUNT_DELETE = "service_account:delete"
+    SERVICE_ACCOUNT_ISSUE_S3_KEY = "service_account:issue_s3_key"
+    SERVICE_ACCOUNT_MANAGE_CREDENTIALS = "service_account:manage_credentials"
+    GROUP_CREATE = "group:create"
+    GROUP_READ = "group:read"
+    GROUP_UPDATE = "group:update"
+    GROUP_DELETE = "group:delete"
+    ROLE_CREATE = "role:create"
+    ROLE_READ = "role:read"
+    ROLE_UPDATE = "role:update"
+    ROLE_DELETE = "role:delete"
+    GRANT_READ = "grant:read"
+    GRANT_CREATE = "grant:create"
+    GRANT_DELETE = "grant:delete"
+    ORGANIZATION_POLICY_READ = "organization_policy:read"
+    ORGANIZATION_POLICY_CREATE = "organization_policy:create"
+    ORGANIZATION_POLICY_DELETE = "organization_policy:delete"
+    USER_ATTRIBUTE_READ = "user_attribute:read"
+    USER_ATTRIBUTE_ASSIGN = "user_attribute:assign"
+    AUDIT_LOG_READ = "audit_log:read"
+    VAUBAN_RULE_CREATE = "vauban_rule:create"
+    VAUBAN_RULE_READ = "vauban_rule:read"
+    VAUBAN_RULE_UPDATE = "vauban_rule:update"
+    VAUBAN_RULE_DELETE = "vauban_rule:delete"
+    LABEL_CREATE = "label:create"
+    LABEL_READ = "label:read"
+    LABEL_UPDATE = "label:update"
+    LABEL_DELETE = "label:delete"
+    MONITORING_READ = "monitoring:read"
+    ALERTING_READ = "alerting:read"
+    ALERTING_MANAGE = "alerting:manage"
+    SUPPORT_READ = "support:read"
+    SUPPORT_READ_ALL = "support:read_all"
+    SUPPORT_WRITE = "support:write"
+    DOCS_READ = "docs:read"
+    DOCS_MANAGE = "docs:manage"
+    REGISTRY_PULL = "registry:pull"
+    REGISTRY_PUSH = "registry:push"
+    REGISTRY_DELETE = "registry:delete"
+    REGISTRY_READ = "registry:read"
+    REGISTRY_MANAGE = "registry:manage"
+    REGISTRY_ADMIN = "registry:admin"
+    FORGEJO_RUNNER_READ = "forgejo_runner:read"
+    FORGEJO_RUNNER_MANAGE = "forgejo_runner:manage"
+    HF_KEY_VALUE_CACHE_READ = "hf_key_value_cache:read"
+    HF_KEY_VALUE_CACHE_MANAGE = "hf_key_value_cache:manage"
+    SERVICE_LINK_READ = "service_link:read"
+    SERVICE_LINK_MANAGE = "service_link:manage"
+    DASHBOARD_READ = "dashboard:read"
+    DASHBOARD_WRITE = "dashboard:write"
+    ONTOLOGY_CREATE = "ontology:create"
+    ONTOLOGY_READ = "ontology:read"
+    ONTOLOGY_UPDATE = "ontology:update"
+    ONTOLOGY_DELETE = "ontology:delete"
+    ONTOLOGY_EXECUTE = "ontology:execute"
+    WORKLOAD_SECURITY_READ = "workload_security:read"
+    WORKLOAD_SECURITY_SCAN = "workload_security:scan"
+
+
+PermissionKeyLiteral: t.TypeAlias = t.Literal[
+    "organization:read",
+    "organization:update",
+    "organization:delete",
+    "harbor:create",
+    "harbor:read",
+    "harbor:delete",
+    "data_dock:create",
+    "data_dock:read",
+    "data_dock:update",
+    "data_dock:delete",
+    "data_container:create",
+    "data_container:read",
+    "data_container:update",
+    "data_container:delete",
+    "query:read",
+    "query:execute",
+    "query:cancel",
+    "query:create",
+    "query:update",
+    "query:delete",
+    "pipeline:create",
+    "pipeline:read",
+    "pipeline:update",
+    "pipeline:delete",
+    "pipeline:run",
+    "secret:create",
+    "secret:read",
+    "secret:access",
+    "secret:update",
+    "secret:delete",
+    "inference_service:create",
+    "inference_service:read",
+    "inference_service:update",
+    "inference_service:delete",
+    "inference_service:invoke",
+    "bucket:create",
+    "bucket:read",
+    "bucket:update",
+    "bucket:delete",
+    "bucket:credentials_read",
+    "bucket:read_objects",
+    "bucket:list_objects",
+    "bucket:write_objects",
+    "bucket:delete_objects",
+    "bucket:write_object_tags",
+    "org_storage:read",
+    "org_storage:update",
+    "backup_target:create",
+    "backup_target:read",
+    "backup_target:update",
+    "backup_target:delete",
+    "kafka_hf_service:create",
+    "kafka_hf_service:read",
+    "kafka_hf_service:update",
+    "kafka_hf_service:delete",
+    "managed_postgresql:create",
+    "managed_postgresql:read",
+    "managed_postgresql:update",
+    "managed_postgresql:delete",
+    "managed_postgresql_user:create",
+    "managed_postgresql_user:read",
+    "managed_postgresql_user:update",
+    "managed_postgresql_user:delete",
+    "managed_postgresql_backup:create",
+    "managed_postgresql_backup:read",
+    "managed_postgresql_backup:delete",
+    "managed_postgresql_import:create",
+    "managed_postgresql_import:read",
+    "managed_postgresql_import:delete",
+    "dagster:create",
+    "dagster:read",
+    "dagster:update",
+    "dagster:delete",
+    "airflow:create",
+    "airflow:read",
+    "airflow:update",
+    "airflow:delete",
+    "container_app:create",
+    "container_app:read",
+    "container_app:update",
+    "container_app:restart",
+    "container_app:delete",
+    "compute_dock:create",
+    "compute_dock:read",
+    "compute_dock:update",
+    "compute_dock:delete",
+    "nextflow:create",
+    "nextflow:read",
+    "nextflow:update",
+    "nextflow:delete",
+    "nextflow:run",
+    "app_instance:create",
+    "app_instance:read",
+    "app_instance:update",
+    "app_instance:delete",
+    "domain_verification:create",
+    "domain_verification:read",
+    "domain_verification:update",
+    "domain_verification:delete",
+    "workstation_template:create",
+    "workstation_template:update",
+    "workstation_template:delete",
+    "dev_workstation:create",
+    "dev_workstation:read",
+    "dev_workstation:update",
+    "dev_workstation:delete",
+    "dev_workstation:audit_read",
+    "ai_agent:create",
+    "ai_agent:read",
+    "ai_agent:update",
+    "ai_agent:delete",
+    "api_key:create",
+    "api_key:read",
+    "api_key:delete",
+    "user:invite",
+    "user:read",
+    "user:update",
+    "user:remove",
+    "service_account:create",
+    "service_account:read",
+    "service_account:update",
+    "service_account:delete",
+    "service_account:issue_s3_key",
+    "service_account:manage_credentials",
+    "group:create",
+    "group:read",
+    "group:update",
+    "group:delete",
+    "role:create",
+    "role:read",
+    "role:update",
+    "role:delete",
+    "grant:read",
+    "grant:create",
+    "grant:delete",
+    "organization_policy:read",
+    "organization_policy:create",
+    "organization_policy:delete",
+    "user_attribute:read",
+    "user_attribute:assign",
+    "audit_log:read",
+    "vauban_rule:create",
+    "vauban_rule:read",
+    "vauban_rule:update",
+    "vauban_rule:delete",
+    "label:create",
+    "label:read",
+    "label:update",
+    "label:delete",
+    "monitoring:read",
+    "alerting:read",
+    "alerting:manage",
+    "support:read",
+    "support:read_all",
+    "support:write",
+    "docs:read",
+    "docs:manage",
+    "registry:pull",
+    "registry:push",
+    "registry:delete",
+    "registry:read",
+    "registry:manage",
+    "registry:admin",
+    "forgejo_runner:read",
+    "forgejo_runner:manage",
+    "hf_key_value_cache:read",
+    "hf_key_value_cache:manage",
+    "service_link:read",
+    "service_link:manage",
+    "dashboard:read",
+    "dashboard:write",
+    "ontology:create",
+    "ontology:read",
+    "ontology:update",
+    "ontology:delete",
+    "ontology:execute",
+    "workload_security:read",
+    "workload_security:scan",
+]
+"""The values of :class:`PermissionKey`, which arguments take as plain strings too."""

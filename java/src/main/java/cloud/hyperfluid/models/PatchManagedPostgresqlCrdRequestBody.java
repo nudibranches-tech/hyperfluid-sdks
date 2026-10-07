@@ -1,0 +1,476 @@
+// This file is @generated
+package cloud.hyperfluid.models;
+
+import cloud.hyperfluid.internal.JsonField;
+import cloud.hyperfluid.internal.Utils;
+
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.JsonNode;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
+
+/** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonAutoDetect(
+        getterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public final class PatchManagedPostgresqlCrdRequestBody {
+    @JsonProperty("backup_policy")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<BackupPolicy> backupPolicy = JsonField.missing();
+
+    @JsonProperty("backup_target_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> backupTargetId = JsonField.missing();
+
+    @JsonProperty("configuration")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Configuration> configuration = JsonField.missing();
+
+    @JsonProperty("description")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> description = JsonField.missing();
+
+    @JsonProperty("expose_to_internet")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> exposeToInternet = JsonField.missing();
+
+    @JsonProperty("node_tier")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<NodeTier> nodeTier = JsonField.missing();
+
+    @JsonProperty("pitr")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<PitrRequest> pitr = JsonField.missing();
+
+    @JsonProperty("storage_capacity")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Integer> storageCapacity = JsonField.missing();
+
+    @JsonProperty("tags")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<String>> tags = JsonField.missing();
+
+    private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+    private PatchManagedPostgresqlCrdRequestBody() {}
+
+    private PatchManagedPostgresqlCrdRequestBody(Builder builder) {
+        this.backupPolicy = builder.backupPolicy;
+        this.backupTargetId = builder.backupTargetId;
+        this.configuration = builder.configuration;
+        this.description = builder.description;
+        this.exposeToInternet = builder.exposeToInternet;
+        this.nodeTier = builder.nodeTier;
+        this.pitr = builder.pitr;
+        this.storageCapacity = builder.storageCapacity;
+        this.tags = builder.tags.map(Utils::copyList);
+        this.additionalProperties.putAll(builder.additionalProperties);
+    }
+
+    /**
+     * A builder of {@code PatchManagedPostgresqlCrdRequestBody}.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * A builder starting from this value.
+     *
+     * @return a new builder
+     */
+    public Builder toBuilder() {
+        Builder builder = new Builder();
+        builder.backupPolicy = backupPolicy;
+        builder.backupTargetId = backupTargetId;
+        builder.configuration = configuration;
+        builder.description = description;
+        builder.exposeToInternet = exposeToInternet;
+        builder.nodeTier = nodeTier;
+        builder.pitr = pitr;
+        builder.storageCapacity = storageCapacity;
+        builder.tags = tags.map(Utils::mutableList);
+        builder.additionalProperties.putAll(additionalProperties);
+        return builder;
+    }
+
+    /**
+     * The {@code backup_policy} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<BackupPolicy> backupPolicy() {
+        return backupPolicy.asOptional();
+    }
+
+    /**
+     * Attach or change the backup target (by id). Enables on-demand backups on a previously
+     * target-less database. <code>None</code> leaves the current target unchanged.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> backupTargetId() {
+        return backupTargetId.asOptional();
+    }
+
+    /**
+     * The {@code configuration} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Configuration> configuration() {
+        return configuration.asOptional();
+    }
+
+    /**
+     * Optional description (DB-only, not stored in CRD)
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> description() {
+        return description.asOptional();
+    }
+
+    /**
+     * When false, no external NodePort Service is created and no public endpoint is published.
+     * Flippable after creation.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> exposeToInternet() {
+        return exposeToInternet.asOptional();
+    }
+
+    /**
+     * The {@code node_tier} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<NodeTier> nodeTier() {
+        return nodeTier.asOptional();
+    }
+
+    /**
+     * The {@code pitr} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<PitrRequest> pitr() {
+        return pitr.asOptional();
+    }
+
+    /**
+     * Storage capacity in GB (1-30)
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Integer> storageCapacity() {
+        return storageCapacity.asOptional();
+    }
+
+    /**
+     * User-defined tags (DB-only, not stored in CRD)
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<String>> tags() {
+        return tags.asOptional();
+    }
+
+    /**
+     * Properties this version of the SDK does not know, kept as received and sent back.
+     *
+     * @return the properties by name, unmodifiable
+     */
+    public Map<String, JsonNode> additionalProperties() {
+        return Collections.unmodifiableMap(additionalProperties);
+    }
+
+    @JsonAnyGetter
+    private Map<String, JsonNode> anyProperties() {
+        return additionalProperties;
+    }
+
+    @JsonAnySetter
+    private void putAnyProperty(String name, JsonNode value) {
+        additionalProperties.put(name, value);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        PatchManagedPostgresqlCrdRequestBody that = (PatchManagedPostgresqlCrdRequestBody) o;
+        return Objects.equals(backupPolicy, that.backupPolicy)
+                && Objects.equals(backupTargetId, that.backupTargetId)
+                && Objects.equals(configuration, that.configuration)
+                && Objects.equals(description, that.description)
+                && Objects.equals(exposeToInternet, that.exposeToInternet)
+                && Objects.equals(nodeTier, that.nodeTier)
+                && Objects.equals(pitr, that.pitr)
+                && Objects.equals(storageCapacity, that.storageCapacity)
+                && Objects.equals(tags, that.tags)
+                && Objects.equals(additionalProperties, that.additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                backupPolicy,
+                backupTargetId,
+                configuration,
+                description,
+                exposeToInternet,
+                nodeTier,
+                pitr,
+                storageCapacity,
+                tags,
+                additionalProperties);
+    }
+
+    @Override
+    public String toString() {
+        return "PatchManagedPostgresqlCrdRequestBody{"
+                + "backupPolicy="
+                + backupPolicy
+                + ", backupTargetId="
+                + backupTargetId
+                + ", configuration="
+                + configuration
+                + ", description="
+                + description
+                + ", exposeToInternet="
+                + exposeToInternet
+                + ", nodeTier="
+                + nodeTier
+                + ", pitr="
+                + pitr
+                + ", storageCapacity="
+                + storageCapacity
+                + ", tags="
+                + tags
+                + ", additionalProperties="
+                + additionalProperties
+                + "}";
+    }
+
+    /** Builds {@link PatchManagedPostgresqlCrdRequestBody}. */
+    public static final class Builder {
+        private JsonField<BackupPolicy> backupPolicy = JsonField.missing();
+        private JsonField<UUID> backupTargetId = JsonField.missing();
+        private JsonField<Configuration> configuration = JsonField.missing();
+        private JsonField<String> description = JsonField.missing();
+        private JsonField<Boolean> exposeToInternet = JsonField.missing();
+        private JsonField<NodeTier> nodeTier = JsonField.missing();
+        private JsonField<PitrRequest> pitr = JsonField.missing();
+        private JsonField<Integer> storageCapacity = JsonField.missing();
+        private JsonField<List<String>> tags = JsonField.missing();
+        private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+        private Builder() {}
+
+        /**
+         * The {@code backup_policy} property.
+         *
+         * @param backupPolicy the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder backupPolicy(BackupPolicy backupPolicy) {
+            this.backupPolicy = JsonField.ofNullable(backupPolicy);
+            return this;
+        }
+
+        /**
+         * Attach or change the backup target (by id). Enables on-demand backups on a previously
+         * target-less database. <code>None</code> leaves the current target unchanged.
+         *
+         * @param backupTargetId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder backupTargetId(UUID backupTargetId) {
+            this.backupTargetId = JsonField.ofNullable(backupTargetId);
+            return this;
+        }
+
+        /**
+         * The {@code configuration} property.
+         *
+         * @param configuration the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder configuration(Configuration configuration) {
+            this.configuration = JsonField.ofNullable(configuration);
+            return this;
+        }
+
+        /**
+         * Optional description (DB-only, not stored in CRD)
+         *
+         * @param description the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder description(String description) {
+            this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * When false, no external NodePort Service is created and no public endpoint is published.
+         * Flippable after creation.
+         *
+         * @param exposeToInternet the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder exposeToInternet(Boolean exposeToInternet) {
+            this.exposeToInternet = JsonField.ofNullable(exposeToInternet);
+            return this;
+        }
+
+        /**
+         * The {@code node_tier} property.
+         *
+         * @param nodeTier the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder nodeTier(NodeTier nodeTier) {
+            this.nodeTier = JsonField.ofNullable(nodeTier);
+            return this;
+        }
+
+        /**
+         * The {@code pitr} property.
+         *
+         * @param pitr the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder pitr(PitrRequest pitr) {
+            this.pitr = JsonField.ofNullable(pitr);
+            return this;
+        }
+
+        /**
+         * Storage capacity in GB (1-30)
+         *
+         * @param storageCapacity the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder storageCapacity(Integer storageCapacity) {
+            this.storageCapacity = JsonField.ofNullable(storageCapacity);
+            return this;
+        }
+
+        /**
+         * User-defined tags (DB-only, not stored in CRD)
+         *
+         * @param tags the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder tags(List<String> tags) {
+            this.tags = JsonField.ofNullable(Utils.mutableList(tags));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code tags}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addTagsItem(String item) {
+            List<String> items = this.tags.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.tags = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
+
+        /**
+         * A property the SDK does not know, sent along.
+         *
+         * @param name the property name
+         * @param value the JSON value
+         * @return this builder
+         */
+        public Builder putAdditionalProperty(String name, JsonNode value) {
+            additionalProperties.put(name, value);
+            return this;
+        }
+
+        /**
+         * Properties the SDK does not know, sent along.
+         *
+         * @param additionalProperties the properties by name
+         * @return this builder
+         */
+        public Builder putAllAdditionalProperties(Map<String, JsonNode> additionalProperties) {
+            this.additionalProperties.putAll(additionalProperties);
+            return this;
+        }
+
+        /**
+         * Leaves out a property the SDK does not know.
+         *
+         * @param name the property name
+         * @return this builder
+         */
+        public Builder removeAdditionalProperty(String name) {
+            additionalProperties.remove(name);
+            return this;
+        }
+
+        /**
+         * The {@code PatchManagedPostgresqlCrdRequestBody}.
+         *
+         * @return the immutable value
+         * @throws IllegalStateException when a required property is not set
+         */
+        public PatchManagedPostgresqlCrdRequestBody build() {
+            return new PatchManagedPostgresqlCrdRequestBody(this);
+        }
+    }
+
+    /**
+     * Parse {@code json} as {@code PatchManagedPostgresqlCrdRequestBody}.
+     *
+     * @param json the JSON text
+     * @return the value
+     * @throws cloud.hyperfluid.exceptions.InvalidDataException if it is not valid JSON of this
+     *     shape
+     */
+    public static PatchManagedPostgresqlCrdRequestBody fromJson(String json) {
+        return Utils.parse(json, PatchManagedPostgresqlCrdRequestBody.class);
+    }
+
+    /**
+     * This value as JSON.
+     *
+     * @return the JSON text
+     */
+    public String toJson() {
+        return Utils.json(this);
+    }
+}

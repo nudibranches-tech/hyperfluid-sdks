@@ -1,0 +1,160 @@
+// this file is @generated
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+use super::{
+    audit_log_event_authz_break_glass_used_variant::AuditLogEventAuthzBreakGlassUsedVariant,
+    audit_log_event_authz_organization_policy_revoked_variant::AuditLogEventAuthzOrganizationPolicyRevokedVariant,
+    audit_log_event_console_authz_decision_variant::AuditLogEventConsoleAuthzDecisionVariant,
+    audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
+    audit_log_event_managed_postgresql_import_created_variant::AuditLogEventManagedPostgresqlImportCreatedVariant,
+    audit_log_event_platform_admin_action_variant::AuditLogEventPlatformAdminActionVariant,
+    audit_log_event_runtime_security_alert_variant::AuditLogEventRuntimeSecurityAlertVariant,
+    audit_log_event_s3_gateway_decision_variant::AuditLogEventS3GatewayDecisionVariant,
+    audit_log_event_s3_gateway_gate_denied_variant::AuditLogEventS3GatewayGateDeniedVariant,
+    audit_log_event_s3_gateway_session_issued_variant::AuditLogEventS3GatewaySessionIssuedVariant,
+    audit_log_event_security_decision_variant::AuditLogEventSecurityDecisionVariant,
+    audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
+    audit_log_event_workstation_agent_request_variant::AuditLogEventWorkstationAgentRequestVariant,
+    audit_log_event_workstation_preview_session_variant::AuditLogEventWorkstationPreviewSessionVariant,
+    audit_log_event_workstation_terminal_command_variant::AuditLogEventWorkstationTerminalCommandVariant,
+};
+use crate::models::codec;
+
+/// Variants are told apart by `type`.
+#[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
+pub enum AuditLogEvent {
+    DataDockOpaEvaluation(AuditLogEventDataDockOpaEvaluationVariant),
+    SecurityDecision(AuditLogEventSecurityDecisionVariant),
+    ConsoleAuthzDecision(AuditLogEventConsoleAuthzDecisionVariant),
+    S3GatewayDecision(AuditLogEventS3GatewayDecisionVariant),
+    S3GatewaySessionIssued(AuditLogEventS3GatewaySessionIssuedVariant),
+    S3GatewayGateDenied(AuditLogEventS3GatewayGateDeniedVariant),
+    AuthzOrganizationPolicyRevoked(AuditLogEventAuthzOrganizationPolicyRevokedVariant),
+    AuthzBreakGlassUsed(AuditLogEventAuthzBreakGlassUsedVariant),
+    PlatformAdminAction(AuditLogEventPlatformAdminActionVariant),
+    RuntimeSecurityAlert(AuditLogEventRuntimeSecurityAlertVariant),
+    TrinoQueryCompleted(AuditLogEventTrinoQueryCompletedVariant),
+    WorkstationAgentRequest(AuditLogEventWorkstationAgentRequestVariant),
+    WorkstationTerminalCommand(AuditLogEventWorkstationTerminalCommandVariant),
+    WorkstationPreviewSession(AuditLogEventWorkstationPreviewSessionVariant),
+    ManagedPostgresqlImportCreated(AuditLogEventManagedPostgresqlImportCreatedVariant),
+    /// A variant this version of the SDK does not know yet, as received.
+    Unknown(serde_json::Value),
+}
+
+impl AuditLogEvent {
+    /// The `type` value of this variant.
+    #[must_use]
+    pub fn tag(&self) -> Option<&str> {
+        match self {
+            Self::DataDockOpaEvaluation(_) => Some("data_dock_opa_evaluation"),
+            Self::SecurityDecision(_) => Some("security_decision"),
+            Self::ConsoleAuthzDecision(_) => Some("console_authz_decision"),
+            Self::S3GatewayDecision(_) => Some("s3_gateway_decision"),
+            Self::S3GatewaySessionIssued(_) => Some("s3_gateway_session_issued"),
+            Self::S3GatewayGateDenied(_) => Some("s3_gateway_gate_denied"),
+            Self::AuthzOrganizationPolicyRevoked(_) => Some("authz_organization_policy_revoked"),
+            Self::AuthzBreakGlassUsed(_) => Some("authz_break_glass_used"),
+            Self::PlatformAdminAction(_) => Some("platform_admin_action"),
+            Self::RuntimeSecurityAlert(_) => Some("runtime_security_alert"),
+            Self::TrinoQueryCompleted(_) => Some("trino_query_completed"),
+            Self::WorkstationAgentRequest(_) => Some("workstation_agent_request"),
+            Self::WorkstationTerminalCommand(_) => Some("workstation_terminal_command"),
+            Self::WorkstationPreviewSession(_) => Some("workstation_preview_session"),
+            Self::ManagedPostgresqlImportCreated(_) => Some("managed_postgresql_import_created"),
+            Self::Unknown(value) => value.get("type")?.as_str(),
+        }
+    }
+}
+
+impl Serialize for AuditLogEvent {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Self::DataDockOpaEvaluation(value) => {
+                codec::internally_tagged(serializer, "type", "data_dock_opa_evaluation", value)
+            }
+            Self::SecurityDecision(value) => {
+                codec::internally_tagged(serializer, "type", "security_decision", value)
+            }
+            Self::ConsoleAuthzDecision(value) => {
+                codec::internally_tagged(serializer, "type", "console_authz_decision", value)
+            }
+            Self::S3GatewayDecision(value) => {
+                codec::internally_tagged(serializer, "type", "s3_gateway_decision", value)
+            }
+            Self::S3GatewaySessionIssued(value) => {
+                codec::internally_tagged(serializer, "type", "s3_gateway_session_issued", value)
+            }
+            Self::S3GatewayGateDenied(value) => {
+                codec::internally_tagged(serializer, "type", "s3_gateway_gate_denied", value)
+            }
+            Self::AuthzOrganizationPolicyRevoked(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "authz_organization_policy_revoked",
+                value,
+            ),
+            Self::AuthzBreakGlassUsed(value) => {
+                codec::internally_tagged(serializer, "type", "authz_break_glass_used", value)
+            }
+            Self::PlatformAdminAction(value) => {
+                codec::internally_tagged(serializer, "type", "platform_admin_action", value)
+            }
+            Self::RuntimeSecurityAlert(value) => {
+                codec::internally_tagged(serializer, "type", "runtime_security_alert", value)
+            }
+            Self::TrinoQueryCompleted(value) => {
+                codec::internally_tagged(serializer, "type", "trino_query_completed", value)
+            }
+            Self::WorkstationAgentRequest(value) => {
+                codec::internally_tagged(serializer, "type", "workstation_agent_request", value)
+            }
+            Self::WorkstationTerminalCommand(value) => {
+                codec::internally_tagged(serializer, "type", "workstation_terminal_command", value)
+            }
+            Self::WorkstationPreviewSession(value) => {
+                codec::internally_tagged(serializer, "type", "workstation_preview_session", value)
+            }
+            Self::ManagedPostgresqlImportCreated(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "managed_postgresql_import_created",
+                value,
+            ),
+            Self::Unknown(value) => value.serialize(serializer),
+        }
+    }
+}
+
+impl<'de> Deserialize<'de> for AuditLogEvent {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let (tag, value) = codec::split_tag(deserializer, "type")?;
+        Ok(match tag.as_str() {
+            "data_dock_opa_evaluation" => Self::DataDockOpaEvaluation(codec::from_value(value)?),
+            "security_decision" => Self::SecurityDecision(codec::from_value(value)?),
+            "console_authz_decision" => Self::ConsoleAuthzDecision(codec::from_value(value)?),
+            "s3_gateway_decision" => Self::S3GatewayDecision(codec::from_value(value)?),
+            "s3_gateway_session_issued" => Self::S3GatewaySessionIssued(codec::from_value(value)?),
+            "s3_gateway_gate_denied" => Self::S3GatewayGateDenied(codec::from_value(value)?),
+            "authz_organization_policy_revoked" => {
+                Self::AuthzOrganizationPolicyRevoked(codec::from_value(value)?)
+            }
+            "authz_break_glass_used" => Self::AuthzBreakGlassUsed(codec::from_value(value)?),
+            "platform_admin_action" => Self::PlatformAdminAction(codec::from_value(value)?),
+            "runtime_security_alert" => Self::RuntimeSecurityAlert(codec::from_value(value)?),
+            "trino_query_completed" => Self::TrinoQueryCompleted(codec::from_value(value)?),
+            "workstation_agent_request" => Self::WorkstationAgentRequest(codec::from_value(value)?),
+            "workstation_terminal_command" => {
+                Self::WorkstationTerminalCommand(codec::from_value(value)?)
+            }
+            "workstation_preview_session" => {
+                Self::WorkstationPreviewSession(codec::from_value(value)?)
+            }
+            "managed_postgresql_import_created" => {
+                Self::ManagedPostgresqlImportCreated(codec::from_value(value)?)
+            }
+            _ => Self::Unknown(value),
+        })
+    }
+}

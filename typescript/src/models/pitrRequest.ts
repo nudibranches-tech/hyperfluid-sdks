@@ -1,0 +1,55 @@
+// this file is @generated
+import { extraProperties } from "../json.js";
+/**
+ * Opt in to point-in-time recovery, and choose how tight it is.
+ *
+ * PostgreSQL ships its write-ahead log to object storage one 16 MiB segment at
+ * a time, and a segment is archived only when it fills or when a timer forces
+ * a switch. The interval is therefore the worst-case recovery point objective
+ * for an *idle* database — a busy one fills segments and ships faster on its
+ * own.
+ */
+export interface PitrRequest {
+  /**
+   * Seconds between forced WAL segment switches. Absent takes the platform's
+   * recommended interval, resolved when the cluster is reconciled rather
+   * than frozen into the resource now.
+   *
+   * Five minutes is the recommended floor, not the enforced one: a shorter
+   * interval is a legitimate choice for a database whose writes are worth
+   * more than the segments. One minute is the hard floor, because below it
+   * the cost of near-empty segments lands on the shared object store rather
+   * than on the database that chose it.
+   */
+  archiveIntervalSeconds?: number | null | undefined;
+  /**
+   * Keep a bounded recovery point objective.
+   *
+   * `false` does not stop WAL archiving — nothing can, while a backup target
+   * is attached, because a base backup is not consistent without it. It
+   * drops the forced segment switch, so WAL ships only when a segment fills:
+   * the database stays restorable to its backups and to whatever WAL
+   * happened to fill, but an idle hour may not be recoverable. That trades
+   * a guarantee for the 16 MiB PUT a forced switch costs every interval.
+   */
+  enabled: boolean;
+}
+
+/** Converts `PitrRequest` values from (`parse`) and to (`serialize`) their JSON form. */
+export const PitrRequestSerializer = {
+  parse(json: any): PitrRequest {
+    return {
+      ...extraProperties(json, ["archive_interval_seconds", "enabled"]),
+      archiveIntervalSeconds: json["archive_interval_seconds"],
+      enabled: json["enabled"],
+    };
+  },
+
+  serialize(value: PitrRequest): any {
+    return {
+      ...extraProperties(value, ["archiveIntervalSeconds", "enabled"]),
+      archive_interval_seconds: value.archiveIntervalSeconds,
+      enabled: value.enabled,
+    };
+  },
+};
