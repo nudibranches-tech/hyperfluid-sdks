@@ -26,3 +26,17 @@ package = "cloud.hyperfluid"
 
 [csharp]
 package = "Hyperfluid"
+
+# Pages are zero-based. Responses without `has_more` or `total` stop at the first empty page.
+[[pagination]]
+page = "page"
+first_page = 0
+
+[[pagination]]
+offset = "offset"
+has_more = "has_more"
+total = "total"
+
+[[pagination]]
+cursor = "cursor"
+next_cursor = "next_cursor"
