@@ -10826,7 +10826,7 @@
             "description": "Object deleted"
           },
           "404": {
-            "description": "Bucket not found",
+            "description": "Bucket not found, or a key ending in '/' that names no object (a folder: use the folder delete)",
             "content": {
               "application/json": {
                 "schema": {
@@ -10900,6 +10900,84 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/prefix": {
+      "delete": {
+        "tags": [
+          "Buckets"
+        ],
+        "operationId": "delete_bucket_prefix",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bucket_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "prefix",
+            "in": "query",
+            "description": "The folder to empty: non-empty and ending with `/`.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Every object under the folder was attempted; `failed` lists the ones the store refused",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletePrefixResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The prefix is not a folder (empty, or no trailing '/')",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed to list and delete objects under the folder, or the environment's storage does not use the S3 gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bucket not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -19092,6 +19170,16 @@
               "type": "boolean",
               "nullable": true
             }
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "description": "Container to read. Defaults to the pod's only/main container; name an\ninit container explicitly to tail its logs. 404 if the pod has no\ncontainer of that name.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
           }
         ],
         "responses": {
@@ -19102,7 +19190,7 @@
             }
           },
           "404": {
-            "description": "Container app, organization, or pod not found",
+            "description": "Container app, organization, pod, or container not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -26550,6 +26638,278 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines": {
+      "get": {
+        "tags": [
+          "VirtualMachines"
+        ],
+        "operationId": "list_virtual_machines",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Zero-based page index. Absent or omitted defaults to the first page.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Page size, clamped to `[1, 200]`. Absent defaults to 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Case-insensitive substring match on the virtual machine name. Absent\nmatches every name.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated, filtered list of the harbor's virtual machines. Absent query params default to page 0, limit 50, no name filter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualMachinesPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Harbor not found, or virtual machines are not enabled for this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd": {
+      "post": {
+        "tags": [
+          "VirtualMachines"
+        ],
+        "operationId": "create_virtual_machine_crd",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVirtualMachineCrdRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Virtual machine CRD created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualMachineResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization or harbor not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Virtual machine already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/image-catalog": {
+      "get": {
+        "tags": [
+          "VirtualMachines"
+        ],
+        "operationId": "get_virtual_machine_image_catalog",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The platform images this harbor can boot a virtual machine from",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualMachineImageCatalog"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Harbor not found, or virtual machines are not enabled for this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -35996,7 +36356,7 @@
           "Pipelines"
         ],
         "summary": "Re-resolves S3 credentials for every S3 connection in the pipeline CRD and\npatches the CRD `spec.pipelineConfig.raw`. Intended to be called after an\norg has migrated off a legacy DataDock to the shared per-Org RGW (#2228) so\nscheduled pipeline runs pick up the new credentials without operator\nrecreating the pipeline.",
-        "description": "Returns:\n- `200` with the per-connection backing sources on success\n- `404` if neither the DB row nor the CRD for the pipeline exists\n- `409` if the pipeline currently has a run in `Running` status — swapping\n   creds out from under a running task would corrupt the in-flight transfer\n- `409` if the pipeline's CR runs outside its environment's namespace, where\n   no refresh can reach it; deleting the pipeline and creating it again can",
+        "description": "With `target=s0` it instead moves the connections onto the org's S3 gateway:\neach connection gets the endpoint of the gateway of its bucket's zone, the\ngateway's region and a long-lived key of the harbor's pipeline identity,\nwhich is granted the bucket. Nothing else in the pipeline changes, and\nnothing is written unless every connection could be moved.\n\nReturns:\n- `200` with the per-connection backing sources on success\n- `404` if neither the DB row nor the CRD for the pipeline exists\n- `409` if the pipeline currently has a run in `Running` status — swapping\n   creds out from under a running task would corrupt the in-flight transfer\n- `409` if the pipeline's CR runs outside its environment's namespace, where\n   no refresh can reach it; deleting the pipeline and creating it again can\n- `409` with `target=s0` if the gateway of a bucket's zone is not enabled or\n   not ready, the zone cannot be established, or the pipeline was edited\n   while the keys were being issued",
         "operationId": "refresh_pipeline_credentials",
         "parameters": [
           {
@@ -36015,6 +36375,16 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "target",
+            "in": "query",
+            "description": "Where to point the pipeline's S3 connections. Absent behaves like `rgw`;\n`s0` moves every S3 connection that carries a data dock onto the S3\ngateway of its bucket's zone. Refreshing without `s0` afterwards points\nthem back at RGW.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/RefreshCredentialsTarget",
+              "nullable": true
             }
           }
         ],
@@ -36050,7 +36420,7 @@
             }
           },
           "409": {
-            "description": "Pipeline is currently running",
+            "description": "Pipeline is currently running, or the S3 gateway cannot take it yet",
             "content": {
               "application/json": {
                 "schema": {
@@ -40918,6 +41288,593 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}": {
+      "get": {
+        "tags": [
+          "VirtualMachines"
+        ],
+        "operationId": "get_virtual_machine",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Virtual machine found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualMachineResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Virtual machine not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd": {
+      "delete": {
+        "tags": [
+          "VirtualMachines"
+        ],
+        "operationId": "delete_virtual_machine_crd",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Virtual machine CRD deleted successfully"
+          },
+          "404": {
+            "description": "Virtual machine not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "VirtualMachines"
+        ],
+        "operationId": "patch_virtual_machine_crd",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "instance_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchVirtualMachineCrdRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Virtual machine CRD patched successfully"
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Virtual machine not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The installation media has already been removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users": {
+      "get": {
+        "tags": [
+          "VirtualMachineUsers"
+        ],
+        "operationId": "list_virtual_machine_users",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "vm_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Zero-based page index. Absent or omitted defaults to the first page.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Page size, clamped to `[1, 200]`. Absent defaults to 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Case-insensitive substring match on the username. Absent matches every\nusername.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated, filtered list of the VM's guest users. Absent query params default to page 0, limit 50, no username filter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualMachineUsersPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "VM not found, or virtual machines are not enabled for this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/crd": {
+      "post": {
+        "tags": [
+          "VirtualMachineUsers"
+        ],
+        "operationId": "create_virtual_machine_user_crd",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "vm_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVirtualMachineUserCrdRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Virtual machine user CRD created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualMachineUserResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Parent VM not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Virtual machine user already exists, or the virtual machine is not running with its guest agent connected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Neither a generated password nor an SSH key was requested",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}": {
+      "get": {
+        "tags": [
+          "VirtualMachineUsers"
+        ],
+        "operationId": "get_virtual_machine_user",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "vm_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Virtual machine user found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VirtualMachineUserResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd": {
+      "delete": {
+        "tags": [
+          "VirtualMachineUsers"
+        ],
+        "operationId": "delete_virtual_machine_user_crd",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "vm_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Virtual machine user CRD deleted"
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -50144,6 +51101,25 @@
                 ]
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "A browser console session (VNC or serial) on a virtual machine was\nopened or closed. Recorded at both ends so a session's duration and the\nreason it ended are on the ledger.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/VirtualMachineConsoleSessionLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "virtual_machine_console_session"
+                ]
+              }
+            }
           }
         ]
       },
@@ -50164,7 +51140,8 @@
           "workstation_agent_request",
           "workstation_terminal_command",
           "workstation_preview_session",
-          "managed_postgresql_import_created"
+          "managed_postgresql_import_created",
+          "virtual_machine_console_session"
         ]
       },
       "AuditLogFreshness": {
@@ -52603,7 +53580,16 @@
           "scheduled_queries_enabled",
           "compute_docks_enabled",
           "nextflow_enabled",
-          "model_catalog_enabled"
+          "model_catalog_enabled",
+          "virtual_machines_enabled"
+        ]
+      },
+      "ConsoleSessionPhase": {
+        "type": "string",
+        "description": "Whether a console session record marks its start or its end.",
+        "enum": [
+          "opened",
+          "closed"
         ]
       },
       "ContainerAppCrdSpecResponse": {
@@ -52699,6 +53685,13 @@
           },
           "image_tag": {
             "type": "string"
+          },
+          "init_containers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InitContainerResponse"
+            },
+            "description": "Init containers, run to completion (in order) before the main\ncontainer starts. Defaults to empty so a newer hfctl (or any other\ngenerated client) talking to a server that predates this field does\nnot fail to deserialize the response."
           },
           "memory_limit": {
             "type": "string",
@@ -52824,9 +53817,22 @@
           "phase",
           "ready",
           "restarts",
-          "image"
+          "image",
+          "containers"
         ],
         "properties": {
+          "blocking_container": {
+            "type": "string",
+            "description": "Name of the container `status_reason`/`status_message` describe, when\nit names an init container specifically (e.g. `Init:0/1` surfaces as\n\"blocked on init container `bootstrap-oidc`\" rather than a bare\nphase). `None` when the app has no init containers, every init\ncontainer has already completed, or the pod is ready.",
+            "nullable": true
+          },
+          "containers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every container this pod actually has, app container first then init\ncontainers in declared order (`pod_container_names`). The log-picker\nUI builds its options from here, not from the CRD's current spec, so\nan older or newer pod mid-rollout only ever offers containers it\nreally has."
+          },
           "image": {
             "type": "string",
             "description": "The main container's image reference as Kubernetes resolved it. May\nstill be a tag rather than a digest. Empty until the container has\nreported a status."
@@ -54380,6 +55386,13 @@
           },
           "image_tag": {
             "type": "string"
+          },
+          "init_containers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InitContainerInput"
+            },
+            "description": "Init containers, run to completion (in order) before the main\ncontainer starts. Each inherits the app's resolved env and persistent\nvolumes by default. Capped at 4 entries."
           },
           "metrics": {
             "$ref": "#/components/schemas/ContainerAppMetrics",
@@ -56767,6 +57780,92 @@
           }
         }
       },
+      "CreateVirtualMachineCrdRequestBody": {
+        "type": "object",
+        "required": [
+          "name",
+          "cpu",
+          "memory",
+          "disk",
+          "image_source_ref",
+          "image_key"
+        ],
+        "properties": {
+          "cpu": {
+            "type": "string",
+            "description": "Number of vCPUs, e.g. \"2\"."
+          },
+          "description": {
+            "type": "string",
+            "description": "Optional description (DB-only).",
+            "nullable": true
+          },
+          "disk": {
+            "type": "string",
+            "description": "Root disk size, e.g. \"40Gi\"."
+          },
+          "image_key": {
+            "type": "string",
+            "description": "Object key of an enabled image of that source, from the image catalog."
+          },
+          "image_source_ref": {
+            "type": "string",
+            "description": "Name of the platform image source, from the image catalog."
+          },
+          "memory": {
+            "type": "string",
+            "description": "Guest memory, e.g. \"4Gi\"."
+          },
+          "name": {
+            "type": "string",
+            "description": "VM name, used as the CRD metadata.name. Must be a valid DNS label."
+          },
+          "running": {
+            "type": "boolean",
+            "description": "Whether the VM should be running after creation."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "User-defined tags (DB-only)."
+          },
+          "user_data_secret_name": {
+            "type": "string",
+            "description": "Name of a secret-manager entry holding cloud-init user-data. Consumed\nonce at first boot, so it cannot be changed afterwards.",
+            "nullable": true
+          }
+        }
+      },
+      "CreateVirtualMachineUserCrdRequestBody": {
+        "type": "object",
+        "required": [
+          "username"
+        ],
+        "properties": {
+          "generate_password": {
+            "type": "boolean",
+            "description": "Generate a password for the account and store it in the secret manager."
+          },
+          "ssh_public_key_secret_name": {
+            "type": "string",
+            "description": "Name of a plaintext secret holding the SSH public key to authorize on\nthe account.",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "User-defined tags (DB-only)."
+          },
+          "username": {
+            "type": "string",
+            "description": "Guest OS account name. Lowercase letters, digits, hyphens, underscores."
+          }
+        }
+      },
       "CreateWorkstationTemplateRequest": {
         "type": "object",
         "description": "Request body for creating a workstation template.",
@@ -58374,6 +59473,40 @@
             "type": "integer",
             "description": "Number of secrets deleted under the prefix.",
             "minimum": 0
+          }
+        }
+      },
+      "DeletePrefixResult": {
+        "type": "object",
+        "description": "What a folder delete actually did. A partial delete is reported, never\nrounded up to success.",
+        "required": [
+          "prefix",
+          "deleted",
+          "failed",
+          "failed_count"
+        ],
+        "properties": {
+          "deleted": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Objects removed under the prefix, nested folders included.",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ObjectDeleteFailure"
+            },
+            "description": "Objects the store refused to delete (object lock, policy, …), at most\nthe first 1000 of them."
+          },
+          "failed_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many objects the store refused in total, listed or not.",
+            "minimum": 0
+          },
+          "prefix": {
+            "type": "string"
           }
         }
       },
@@ -63120,6 +64253,102 @@
         ],
         "description": "Transport-agnostic inbound email source configuration.\nThe transport variant determines how emails are physically received."
       },
+      "InitContainerInput": {
+        "type": "object",
+        "description": "One init container: runs to completion before the app's main container\nstarts.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Arguments passed to the entrypoint."
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Entrypoint. Overrides the image ENTRYPOINT when non-empty."
+          },
+          "image_repository": {
+            "type": "string",
+            "description": "Image repository. Omit along with `image_tag` to run the app's own\nimage, the common case for a setup step that reuses the app's own\nbinary/CLI.",
+            "nullable": true
+          },
+          "image_tag": {
+            "type": "string",
+            "description": "Image tag. Must be set together with `image_repository`.",
+            "nullable": true
+          },
+          "inherit_env": {
+            "type": "boolean",
+            "description": "Inherit the app's resolved environment (plain + secret-backed).\nDefaults to true."
+          },
+          "mount_persistence": {
+            "type": "boolean",
+            "description": "Mount the app's persistent volumes at their declared paths. Defaults\nto true."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name: DNS-1123 label, unique within the app, and distinct from the\napp's own container name."
+          }
+        }
+      },
+      "InitContainerResponse": {
+        "type": "object",
+        "description": "One init container, as returned to the UI.",
+        "required": [
+          "name",
+          "command",
+          "args",
+          "inherit_env",
+          "mount_persistence"
+        ],
+        "properties": {
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "image_repository": {
+            "type": "string",
+            "description": "`None` when this init container follows the app's own image.",
+            "nullable": true
+          },
+          "image_tag": {
+            "type": "string",
+            "nullable": true
+          },
+          "inherit_env": {
+            "type": "boolean"
+          },
+          "mount_persistence": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "InstallMedia": {
+        "type": "string",
+        "description": "Whether an installer VM still has its installation media.",
+        "enum": [
+          "Attached",
+          "Removed"
+        ]
+      },
       "InstancePage": {
         "type": "object",
         "description": "A page of instances plus the cursor echoed back and whether more rows exist.",
@@ -66636,6 +67865,26 @@
           }
         }
       },
+      "ObjectDeleteFailure": {
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The S3 error code, e.g. `AccessDenied`.",
+            "nullable": true
+          },
+          "key": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
       "ObjectInstance": {
         "type": "object",
         "description": "One resolved row of an object type's backing table, keyed by property\n`api_name` (not physical column) so the shape matches the semantic model.",
@@ -67233,7 +68482,8 @@
           "scheduled_queries_enabled",
           "compute_docks_enabled",
           "model_catalog_enabled",
-          "nextflow_enabled"
+          "nextflow_enabled",
+          "virtual_machines_enabled"
         ]
       },
       "OrgFeatureState": {
@@ -68131,6 +69381,14 @@
             "type": "string",
             "nullable": true
           },
+          "init_containers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InitContainerInput"
+            },
+            "description": "Init containers. PATCH semantics: `null` (omit) leaves existing entries\nalone, which is what protects a template-provisioned init container\n(e.g. Forgejo's `bootstrap-oidc`) from an unrelated edit; an empty\narray clears every entry; a non-empty array replaces the full list.",
+            "nullable": true
+          },
           "metrics": {
             "$ref": "#/components/schemas/ContainerAppMetrics",
             "nullable": true
@@ -68494,6 +69752,34 @@
           }
         }
       },
+      "PatchVirtualMachineCrdRequestBody": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Optional description (DB-only, not stored in CRD).",
+            "nullable": true
+          },
+          "remove_install_media": {
+            "type": "boolean",
+            "description": "Set to `true` to detach the installation media of a VM installed from\nan installer image. Takes effect at the next restart.",
+            "nullable": true
+          },
+          "running": {
+            "type": "boolean",
+            "description": "Set to `true` to start the VM, `false` to stop it.",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "User-defined tags (DB-only, not stored in CRD).",
+            "nullable": true
+          }
+        }
+      },
       "PendingPermission": {
         "type": "object",
         "description": "One opencode permission request that is CURRENTLY pending (awaiting a user\ndecision), normalized into the same `{ id, sessionId, action, resources }`\nshape the frontend already derives from the live `permission.asked` event\nstream. The list endpoint returns ALL pending requests across ALL sessions\nof the workstation (parent + `task` sub-agents) so the browser can reconcile\nprompts it never saw on the socket (reconnect, connection gap) and so a\nprompt is never lost.",
@@ -68673,6 +69959,15 @@
           "managed_postgresql_import:create",
           "managed_postgresql_import:read",
           "managed_postgresql_import:delete",
+          "virtual_machine:create",
+          "virtual_machine:read",
+          "virtual_machine:update",
+          "virtual_machine:delete",
+          "virtual_machine:console",
+          "virtual_machine_user:create",
+          "virtual_machine_user:read",
+          "virtual_machine_user:update",
+          "virtual_machine_user:delete",
           "dagster:create",
           "dagster:read",
           "dagster:update",
@@ -70582,7 +71877,8 @@
           "api_key",
           "service_account",
           "kafka_service",
-          "nextflow_environment"
+          "nextflow_environment",
+          "virtual_machine"
         ]
       },
       "QuotaStatus": {
@@ -70697,7 +71993,7 @@
       },
       "RefreshCredentialsSummary": {
         "type": "object",
-        "description": "Summary returned by `PipelineCrdPublisher::refresh_pipeline_credentials`.\nLists which backing source (`legacy` per-DataDock Vault, `shared_rgw` per-Org\nRGW) supplied creds for each S3 connection that was rewritten.",
+        "description": "Summary returned by `PipelineCrdPublisher::refresh_pipeline_credentials`.\nLists which backing source (`legacy` per-DataDock Vault, `shared_rgw` per-Org\nRGW, `s0` the org's S3 gateway) supplied creds for each S3 connection that\nwas rewritten.",
         "required": [
           "pipeline_id",
           "refreshed_at",
@@ -70717,9 +72013,17 @@
             "items": {
               "type": "string"
             },
-            "description": "Backing source per refreshed S3 connection. Values are `\"legacy\"` or\n`\"shared_rgw\"`. Duplicates are kept so callers can see one entry per\nconnection that was patched."
+            "description": "Backing source per refreshed S3 connection. Values are `\"legacy\"`,\n`\"shared_rgw\"` or `\"s0\"`. Duplicates are kept so callers can see one\nentry per connection that was patched."
           }
         }
+      },
+      "RefreshCredentialsTarget": {
+        "type": "string",
+        "description": "Where a refresh points a pipeline's S3 connections.",
+        "enum": [
+          "rgw",
+          "s0"
+        ]
       },
       "RefreshDataDocksResponse": {
         "type": "object",
@@ -77087,6 +78391,339 @@
           }
         }
       },
+      "VirtualMachineConsoleSessionLog": {
+        "type": "object",
+        "description": "Audit payload for a browser console session on a virtual machine. The\nactor is the enclosing request's `oauth_id`.\n\nThe console carries keyboard-and-screen control of the guest, so the ledger\nrecords who attached to which VM and for how long; the bytes relayed are\nnever captured.",
+        "required": [
+          "resource_id",
+          "virtual_machine_id",
+          "console_kind",
+          "phase"
+        ],
+        "properties": {
+          "console_kind": {
+            "type": "string",
+            "description": "`graphical` or `serial`."
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds the session stayed open. Absent on `opened`.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "end_reason": {
+            "type": "string",
+            "description": "Why a `closed` session ended: `browser`, `guest`, `token_expired`,\n`access_revoked` or `error`. Absent on `opened`.",
+            "nullable": true
+          },
+          "phase": {
+            "$ref": "#/components/schemas/ConsoleSessionPhase"
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "`<harbor_slug>/<virtual_machine_id>`, the VM's HRN path, named\n`resource_id` so the audit-log API's existing\n`event->'data'->>'resource_id'` filter reaches this event."
+          },
+          "virtual_machine_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "VirtualMachineImageCatalog": {
+        "type": "object",
+        "required": [
+          "sources"
+        ],
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VirtualMachineImageCatalogSource"
+            },
+            "description": "Only sources with at least one enabled image."
+          }
+        }
+      },
+      "VirtualMachineImageCatalogImage": {
+        "type": "object",
+        "description": "One image a tenant may boot.",
+        "required": [
+          "key",
+          "description"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "What the platform team wrote about the image."
+          },
+          "key": {
+            "type": "string",
+            "description": "Object key. Sent back as `image_key` when creating the VM."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/VmImageKind",
+            "nullable": true
+          }
+        }
+      },
+      "VirtualMachineImageCatalogSource": {
+        "type": "object",
+        "description": "An image source and the images it offers.\n\nCarries no endpoint, bucket or credential: where the platform keeps its\nimages is not a tenant's business.",
+        "required": [
+          "name",
+          "images"
+        ],
+        "properties": {
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VirtualMachineImageCatalogImage"
+            }
+          },
+          "name": {
+            "type": "string",
+            "description": "Sent back as `image_source_ref` when creating the VM."
+          }
+        }
+      },
+      "VirtualMachineResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "organization_id",
+          "harbor_id",
+          "name",
+          "slug",
+          "cpu",
+          "memory",
+          "disk",
+          "image_source_ref",
+          "image_key",
+          "running",
+          "tags",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "capabilities": {
+            "description": "Observed guest capabilities: which consoles are attached, whether the\nguest agent is connected, and the guest OS when it reports one. `None`\nuntil the operator has seen a `VirtualMachineInstance`."
+          },
+          "conditions": {},
+          "cpu": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "disk": {
+            "type": "string"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "image_key": {
+            "type": "string"
+          },
+          "image_source_ref": {
+            "type": "string"
+          },
+          "import_progress": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Percentage of the root disk imported so far; present only while the\nimport runs.",
+            "nullable": true
+          },
+          "install_media": {
+            "$ref": "#/components/schemas/InstallMedia",
+            "nullable": true
+          },
+          "ip_address": {
+            "type": "string",
+            "nullable": true
+          },
+          "memory": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "phase": {
+            "type": "string",
+            "nullable": true
+          },
+          "running": {
+            "type": "boolean"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "user_data_secret_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "vmi_name": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "VirtualMachineUserResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "organization_id",
+          "virtual_machine_id",
+          "slug",
+          "username",
+          "has_password",
+          "tags",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "conditions": {},
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "has_password": {
+            "type": "boolean",
+            "description": "The user has a generated password (readable through its credentials)."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "phase": {
+            "type": "string",
+            "nullable": true
+          },
+          "slug": {
+            "type": "string"
+          },
+          "ssh_key_secret_name": {
+            "type": "string",
+            "description": "Secret-manager name of the SSH public key authorized on the account.",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "username": {
+            "type": "string"
+          },
+          "virtual_machine_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "VirtualMachineUsersPage": {
+        "type": "object",
+        "description": "One page of a VM's guest users, plus the total matching the same filters so\nthe console can render a page count.",
+        "required": [
+          "data",
+          "total",
+          "page",
+          "limit"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VirtualMachineUserResponse"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Rows matching the filters across every page."
+          }
+        }
+      },
+      "VirtualMachinesPage": {
+        "type": "object",
+        "description": "One page of virtual machines, plus the total matching the same filters so the\nconsole can render a page count.",
+        "required": [
+          "data",
+          "total",
+          "page",
+          "limit"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VirtualMachineResponse"
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Rows matching the filters across every page."
+          }
+        }
+      },
+      "VmImageKind": {
+        "type": "string",
+        "description": "How a VM uses an image.",
+        "enum": [
+          "disk",
+          "installer"
+        ]
+      },
       "VulnerabilityCounts": {
         "type": "object",
         "description": "Per-severity finding counts for one scanned digest. v1 is informational only\n(the blocking quality gate is a v2.x follow-up).",
@@ -78130,6 +79767,14 @@
     {
       "name": "ManagedPostgresqlImports",
       "description": "Load a pg_dump artifact or SQL script into a managed PostgreSQL instance"
+    },
+    {
+      "name": "VirtualMachines",
+      "description": "Virtual Machine management"
+    },
+    {
+      "name": "VirtualMachineUsers",
+      "description": "Virtual machine user management"
     },
     {
       "name": "BackupTargets",
