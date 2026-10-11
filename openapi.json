@@ -6844,6 +6844,16 @@
               }
             }
           },
+          "422": {
+            "description": "Invalid name: not a lowercase RFC 1123 name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -8569,6 +8579,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DataDockExternalResponseData"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request body (e.g. a memory value not in Trino format)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
                 }
               }
             }
@@ -18893,7 +18913,7 @@
             }
           },
           "409": {
-            "description": "Conflict: live resourceVersion differs from the supplied precondition, or a custom domain is already claimed by another container app",
+            "description": "Conflict: live resourceVersion differs from the supplied precondition, a custom domain is already claimed by another container app, or image fields were sent while a Git source is attached",
             "content": {
               "application/json": {
                 "schema": {
@@ -18957,6 +18977,350 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/check": {
+      "post": {
+        "tags": [
+          "ContainerApps — Git source"
+        ],
+        "operationId": "check_image_source",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Check requested; the operator checks the source now. An automatic source rolls out a changed entry, a manual one only reports it as available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckImageSourceResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Container app not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "No Git source is attached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Checked less than 10 seconds ago",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/detach": {
+      "post": {
+        "tags": [
+          "ContainerApps — Git source"
+        ],
+        "operationId": "detach_image_source",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetachImageSourceRequest",
+                "nullable": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Detached: the app runs the image sent, or else the one the source last resolved"
+          },
+          "400": {
+            "description": "image_repository was sent without image_tag or image_digest (or the reverse), or a field is empty or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Container app not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "No Git source is attached, no image was sent while nothing was resolved yet, or the app changed meanwhile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/sync": {
+      "post": {
+        "tags": [
+          "ContainerApps — Git source"
+        ],
+        "operationId": "sync_image_source",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncImageSourceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Sync requested; the operator checks the source now and rolls out a changed entry, whatever the sync policy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncImageSourceResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Container app not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "No Git source is attached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Synced less than 10 seconds ago",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/syncs": {
+      "get": {
+        "tags": [
+          "ContainerApps — Git source"
+        ],
+        "operationId": "list_image_source_syncs",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Page size, 1 to 100 (default 10).",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "`next_cursor` of the previous page.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sync history, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageSourceSyncsPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid limit or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Container app not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -19326,288 +19690,6 @@
           },
           "400": {
             "description": "Malformed FQDN",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/organizations/{organization_id}/dagsters/{instance_id}": {
-      "get": {
-        "tags": [
-          "Dagsters"
-        ],
-        "operationId": "get_dagster",
-        "parameters": [
-          {
-            "name": "organization_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "instance_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Dagster instance found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DagsterResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Dagster not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/organizations/{organization_id}/dagsters/{instance_id}/crd": {
-      "get": {
-        "tags": [
-          "Dagsters"
-        ],
-        "operationId": "get_dagster_crd",
-        "parameters": [
-          {
-            "name": "organization_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "instance_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Dagster CRD spec",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DagsterCrdSpecResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Dagster not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Dagsters"
-        ],
-        "operationId": "delete_dagster_crd",
-        "parameters": [
-          {
-            "name": "organization_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "instance_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Dagster CRD deleted successfully"
-          },
-          "404": {
-            "description": "Dagster not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      },
-      "patch": {
-        "tags": [
-          "Dagsters"
-        ],
-        "operationId": "patch_dagster_crd",
-        "parameters": [
-          {
-            "name": "organization_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "instance_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PatchDagsterCrdRequestBody"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "204": {
-            "description": "Dagster CRD patched successfully"
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Dagster not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -23203,6 +23285,266 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/forgejo-credential": {
+      "post": {
+        "tags": [
+          "ContainerApps — Git source"
+        ],
+        "operationId": "link_forgejo_credential",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkForgejoCredentialRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Token minted and stored as a Git Credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkForgejoCredentialResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid secret name, or the caller is not a person",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not create or update that secret",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found, or it runs no Forgejo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A secret of that name exists and is not a Git Credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/preview": {
+      "post": {
+        "tags": [
+          "ContainerApps — Git source"
+        ],
+        "operationId": "preview_image_source",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewImageSourceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The check ran; `ok` says whether it found a valid image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewImageSourceResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The source is malformed, or names no container",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than 120 checks in the last minute",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/test-credential": {
+      "post": {
+        "tags": [
+          "ContainerApps — Git source"
+        ],
+        "operationId": "test_git_credential",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestGitCredentialRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The test ran; `ok` says whether the provider accepted the credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestGitCredentialResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than 20 tests in the last minute",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url": {
       "get": {
         "tags": [
@@ -23351,169 +23693,6 @@
           },
           "404": {
             "description": "Referenced secret not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/dagsters": {
-      "get": {
-        "tags": [
-          "Dagsters"
-        ],
-        "operationId": "list_dagsters",
-        "parameters": [
-          {
-            "name": "organization_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "harbor_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of Dagster instances",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/DagsterResponse"
-                  }
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/dagsters/crd": {
-      "post": {
-        "tags": [
-          "Dagsters"
-        ],
-        "operationId": "create_dagster_crd",
-        "parameters": [
-          {
-            "name": "organization_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "harbor_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateDagsterCrdRequestBody"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "description": "Dagster CRD created successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DagsterResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Organization or harbor not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Dagster already exists",
             "content": {
               "application/json": {
                 "schema": {
@@ -44881,6 +45060,49 @@
         }
       }
     },
+    "/api/v1/orgs/{organization_id}/security-policies": {
+      "get": {
+        "tags": [
+          "Security Policies"
+        ],
+        "summary": "Effective security policies for the organization.",
+        "operationId": "get_org_security_policies_handler",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgSecurityPoliciesResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/orgs/{organization_id}/security/settings": {
       "get": {
         "tags": [
@@ -46152,6 +46374,195 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scm/{secret_id}/branches": {
+      "get": {
+        "tags": [
+          "Dev Workstations — SCM"
+        ],
+        "operationId": "list_branches",
+        "parameters": [
+          {
+            "name": "secret_id",
+            "in": "path",
+            "description": "Id of the Git Credential secret",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "query",
+            "description": "Full repository path as returned in `full_name`: `owner/name` on GitHub,\n`group/project` or `group/subgroup/project` on GitLab.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Branches on the repository",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ScmBranch"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed repository path, or a credential the console refuses to call",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "SCM rejected the credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Caller belongs to no organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Repo or secret not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "SCM upstream error, or the credential could not be read back from Passe Partout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scm/{secret_id}/repositories": {
+      "get": {
+        "tags": [
+          "Dev Workstations — SCM"
+        ],
+        "operationId": "list_repositories",
+        "parameters": [
+          {
+            "name": "secret_id",
+            "in": "path",
+            "description": "Id of the Git Credential secret",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Case-insensitive substring filter. A repository matches on its\n`full_name`, and on GitLab also on its display name, which the path is\nonly a slug of (`Billing Service` lives at `acme/billing-service`).\n\nThe forge sees it: GitLab searches its whole project list server-side,\nand GitHub — whose listing is affiliation-scoped and has no server-side\nsearch that keeps that scope — is walked page by page until the matches\nare found. Without that, a needle applied only to the first 100 rows\nanswered \"no matches\" for any repository outside the 100 most recently\nactive ones, and the picker is a closed list with no way to type the path\nin by hand.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Repositories the credential's token can see",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ScmRepository"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The credential is unusable: a github credential naming an instance, a stored instance URL that is not a public https origin, or an in-cluster Forgejo credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "SCM rejected the credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Caller belongs to no organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Secret not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "SCM upstream error, or the credential could not be read back from Passe Partout",
             "content": {
               "application/json": {
                 "schema": {
@@ -49109,7 +49520,7 @@
       },
       "AirflowNodeTier": {
         "type": "string",
-        "description": "Predefined resource tiers for the Airflow api-server/scheduler/dag-processor/\ntriggerer pods. Memory request and limit are always equal. Near-clone of the\nDagster webserver/daemon `NodeTier` (`handlers::dagsters::create_crd`)\n— kept as its own type rather than shared because it is independently\nuser-facing API surface for a different resource family (same precedent as\n`handlers::managed_postgresqls::tier::NodeTier` coexisting with Dagster's).\n\nThe catalogue starts at `Micro`, one tier above Dagster's: there is no\n`Nano`. 512Mi cannot hold an Airflow 3 triggerer, which pairs an asyncio\nloop with its own uvicorn log server and settles at ~620Mi *idle, with zero\nDAGs loaded* (measured against a 1Gi limit; under a 512Mi one it was simply\nOOMKilled on the way there, at ~490Mi). Every environment created at Nano\nwith `triggerer_enabled` (the default) therefore crash-looped from birth —\nthe tier could never schedule, so it was removed rather than documented as\na trap. Keep the smallest tier clear of the triggerer's idle floor when\nrevising these numbers.\n\nPublished as `AirflowNodeTier`, not `NodeTier`: Dagster\n(`handlers::dagsters::create_crd`) and ManagedPostgreSQL\n(`handlers::managed_postgresqls::tier`) each declare an enum of that same\nname, and utoipa keys `components.schemas` by the type's short name — so\nthe three silently collapsed into one schema and Dagster's won. That was\ninvisible while all three listed the same variants; dropping `Nano` here\nmakes it load-bearing, because the shared schema would otherwise keep\nadvertising a tier this endpoint now rejects with a 422.",
+        "description": "Predefined resource tiers for the Airflow api-server/scheduler/dag-processor/\ntriggerer pods. Memory request and limit are always equal. Kept as its own\ntype rather than shared with `handlers::managed_postgresqls::tier::NodeTier`\nbecause it is independently user-facing API surface for a different\nresource family.\n\nThe catalogue starts at `Micro`: there is no `Nano`. 512Mi cannot hold an Airflow 3 triggerer, which pairs an asyncio\nloop with its own uvicorn log server and settles at ~620Mi *idle, with zero\nDAGs loaded* (measured against a 1Gi limit; under a 512Mi one it was simply\nOOMKilled on the way there, at ~490Mi). Every environment created at Nano\nwith `triggerer_enabled` (the default) therefore crash-looped from birth —\nthe tier could never schedule, so it was removed rather than documented as\na trap. Keep the smallest tier clear of the triggerer's idle floor when\nrevising these numbers.\n\nPublished as `AirflowNodeTier`, not `NodeTier`: ManagedPostgreSQL\n(`handlers::managed_postgresqls::tier`) declares an enum of that same\nname, and utoipa keys `components.schemas` by the type's short name — so\nthe two silently collapsed into one schema and the other's won. That was\ninvisible while both listed the same variants; dropping `Nano` here\nmakes it load-bearing, because the shared schema would otherwise keep\nadvertising a tier this endpoint now rejects with a 422.",
         "enum": [
           "micro",
           "small",
@@ -51120,6 +51531,25 @@
                 ]
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "A ContainerApp's Git source resolved a new image and rolled it out\n(ADR-0052 §7): pushing to the tracked branch or tag is deploy access, so\nevery such change is attributed to the commit and its author.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ContainerAppImageSyncedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "container_app_image_synced"
+                ]
+              }
+            }
           }
         ]
       },
@@ -51141,7 +51571,8 @@
           "workstation_terminal_command",
           "workstation_preview_session",
           "managed_postgresql_import_created",
-          "virtual_machine_console_session"
+          "virtual_machine_console_session",
+          "container_app_image_synced"
         ]
       },
       "AuditLogFreshness": {
@@ -51550,6 +51981,46 @@
             "type": "integer",
             "format": "int32",
             "minimum": 0
+          }
+        }
+      },
+      "AvailableImage": {
+        "type": "object",
+        "description": "A changed entry a check found and did not roll out, because the source\nsyncs manually or the organization turned automatic sync off.",
+        "required": [
+          "image",
+          "entryHash",
+          "resolvedRef",
+          "revision",
+          "foundAt"
+        ],
+        "properties": {
+          "commitAuthor": {
+            "type": "string",
+            "nullable": true
+          },
+          "commitMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "entryHash": {
+            "type": "string",
+            "description": "sha256 of the entry, as in `entryHash`."
+          },
+          "foundAt": {
+            "type": "string",
+            "description": "First check that found this entry (RFC 3339)."
+          },
+          "image": {
+            "$ref": "#/components/schemas/ResolvedImage"
+          },
+          "resolvedRef": {
+            "type": "string",
+            "description": "Branch name, or the tag the pattern selected."
+          },
+          "revision": {
+            "type": "string",
+            "description": "Commit the entry was read at."
           }
         }
       },
@@ -52855,6 +53326,18 @@
           "combo"
         ]
       },
+      "CheckImageSourceResponse": {
+        "type": "object",
+        "required": [
+          "requested_at"
+        ],
+        "properties": {
+          "requested_at": {
+            "type": "string",
+            "description": "The `hyperfluid.nudibranches.tech/check-requested-at` annotation\nwritten on the ContainerApp."
+          }
+        }
+      },
       "CheckNameAvailabilityResponseData": {
         "type": "object",
         "required": [
@@ -53567,7 +54050,6 @@
         "enum": [
           "show_demo_banner",
           "vauban_preview",
-          "dagster_enabled",
           "airflow_enabled",
           "show_marketing",
           "sapience_agent_enabled",
@@ -53613,6 +54095,11 @@
           "resource_mode"
         ],
         "properties": {
+          "alert_on_sync_failure": {
+            "type": "boolean",
+            "description": "With `image_source`: whether the default \"Git sync failed\" alert rule\nis wanted.",
+            "nullable": true
+          },
           "bonus_cpu_millis": {
             "type": "integer",
             "format": "int64",
@@ -53674,6 +54161,11 @@
             "minimum": 0,
             "nullable": true
           },
+          "image_digest": {
+            "type": "string",
+            "description": "Digest the main image is pinned to, when there is one.",
+            "nullable": true
+          },
           "image_pull_secrets": {
             "type": "array",
             "items": {
@@ -53682,6 +54174,14 @@
           },
           "image_repository": {
             "type": "string"
+          },
+          "image_source": {
+            "$ref": "#/components/schemas/ImageSource",
+            "nullable": true
+          },
+          "image_source_status": {
+            "$ref": "#/components/schemas/ImageSourceStatus",
+            "nullable": true
           },
           "image_tag": {
             "type": "string"
@@ -53766,6 +54266,51 @@
           "tag_is_floating": {
             "type": "boolean",
             "description": "Whether `image_tag` is a floating tag (`latest`, or a bare major or\nmajor.minor tag like `15`/`15.0`) that the upstream image can re-push\nunder the same name. A tag like that never really pins a build: later\npatches, security fixes included, can land under it silently.\nComputed on the server, so clients never need their own copy of this\ncheck."
+          }
+        }
+      },
+      "ContainerAppImageSyncedLog": {
+        "type": "object",
+        "description": "Audit payload for an image a Git source rolled out. Written by the console\nwhen it resolves the change, so the actor is the platform (`oauth_id` nil);\nthe person behind it is the commit author, as the provider reports it.",
+        "required": [
+          "resource_id",
+          "container_app_id",
+          "image",
+          "repository",
+          "revision"
+        ],
+        "properties": {
+          "commit_author": {
+            "type": "string",
+            "nullable": true
+          },
+          "container_app_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "git_ref": {
+            "type": "string",
+            "description": "Branch, or the tag the pattern selected.",
+            "nullable": true
+          },
+          "image": {
+            "type": "string"
+          },
+          "previous_image": {
+            "type": "string",
+            "description": "Image reference that ran before, `None` for the first sync.",
+            "nullable": true
+          },
+          "repository": {
+            "type": "string",
+            "description": "`<provider>:<repository>`."
+          },
+          "resource_id": {
+            "type": "string",
+            "description": "`<harbor_slug>/<app_slug>`, named `resource_id` so the audit-log API's\n`event->'data'->>'resource_id'` filter reaches this event."
+          },
+          "revision": {
+            "type": "string"
           }
         }
       },
@@ -53998,7 +54543,7 @@
           },
           "image": {
             "type": "string",
-            "description": "The `repository:tag` the app is configured to run, from its CRD.\nPopulated on list only. Absent when the CRD could not be read, and for\na freshly created app until the operator has written its console id\nback to the CRD status (that id is what the CRD is matched on).",
+            "description": "The image reference the app runs, from its CRD: `spec.image`, or the\nimage its Git source resolved. Populated on list only. Absent when the\nCRD could not be read, when a Git source has resolved nothing yet, and\nfor a freshly created app until the operator has written its console id\nback to the CRD status (that id is what the CRD is matched on).",
             "nullable": true
           },
           "name": {
@@ -55328,11 +55873,14 @@
         "type": "object",
         "required": [
           "name",
-          "enabled",
-          "image_repository",
-          "image_tag"
+          "enabled"
         ],
         "properties": {
+          "alert_on_sync_failure": {
+            "type": "boolean",
+            "description": "With `image_source`: whether to create the default \"Git sync failed\"\nalert rule. Absent means yes.",
+            "nullable": true
+          },
           "custom_domains": {
             "type": "array",
             "items": {
@@ -55382,10 +55930,16 @@
             "description": "Names of secrets from the secret store to use as image pull secrets."
           },
           "image_repository": {
-            "type": "string"
+            "type": "string",
+            "description": "Required unless `image_source` is set, and refused with it."
+          },
+          "image_source": {
+            "$ref": "#/components/schemas/ImageSource",
+            "nullable": true
           },
           "image_tag": {
-            "type": "string"
+            "type": "string",
+            "description": "Required unless `image_source` is set, and refused with it."
           },
           "init_containers": {
             "type": "array",
@@ -55544,59 +56098,6 @@
           },
           "source": {
             "$ref": "#/components/schemas/CopySourceConfig"
-          }
-        }
-      },
-      "CreateDagsterCrdRequestBody": {
-        "type": "object",
-        "required": [
-          "name"
-        ],
-        "properties": {
-          "code_location_image": {
-            "type": "string",
-            "description": "Image of the user-code (code location) gRPC server. When omitted, the\noperator-default image is used.",
-            "nullable": true
-          },
-          "compute_log_bucket": {
-            "type": "string",
-            "description": "Name of an existing object-storage bucket for Dagster compute logs.",
-            "nullable": true
-          },
-          "description": {
-            "type": "string",
-            "description": "Optional description (DB-only, not stored in the CRD).",
-            "nullable": true
-          },
-          "name": {
-            "type": "string",
-            "description": "Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen."
-          },
-          "node_tier": {
-            "$ref": "#/components/schemas/NodeTier"
-          },
-          "postgres_ref": {
-            "type": "string",
-            "description": "Name of an existing `ManagedPostgreSQL` (in the Harbor namespace) to host\nDagster's run/event/schedule storage. When omitted, the operator\nprovisions a dedicated `ManagedPostgreSQL`.",
-            "nullable": true
-          },
-          "sleep_mode": {
-            "type": "boolean",
-            "description": "Sleep mode: scale webserver + daemon to 0 (schedules stop firing)."
-          },
-          "tags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "User-defined tags (DB-only, not stored in the CRD)."
-          },
-          "webserver_replicas": {
-            "type": "integer",
-            "format": "int32",
-            "description": "Number of Dagster webserver replicas (0-10).",
-            "maximum": 10,
-            "minimum": 0
           }
         }
       },
@@ -56256,7 +56757,8 @@
             "format": "uuid"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "Becomes the `metadata.name` of the `TrinoCatalog` CR and the Trino\ncatalog name: lowercase letters, digits and `-`, starting and ending\nwith a letter or digit (e.g. `open-data-catalog`)."
           },
           "s3_bucket": {
             "type": "string"
@@ -58455,143 +58957,6 @@
           }
         }
       },
-      "DagsterCrdSpecResponse": {
-        "type": "object",
-        "description": "The live `Dagster` CRD spec (source of truth in K8s), including fields the DB\ndoes not cache (sleep_mode).",
-        "required": [
-          "webserver_replicas",
-          "sleep_mode"
-        ],
-        "properties": {
-          "code_location_image": {
-            "type": "string",
-            "nullable": true
-          },
-          "compute_log_bucket": {
-            "type": "string",
-            "nullable": true
-          },
-          "cpu_limit": {
-            "type": "string",
-            "nullable": true
-          },
-          "cpu_request": {
-            "type": "string",
-            "nullable": true
-          },
-          "memory_limit": {
-            "type": "string",
-            "nullable": true
-          },
-          "memory_request": {
-            "type": "string",
-            "nullable": true
-          },
-          "postgres_ref": {
-            "type": "string",
-            "nullable": true
-          },
-          "sleep_mode": {
-            "type": "boolean"
-          },
-          "webserver_replicas": {
-            "type": "integer",
-            "format": "int32"
-          }
-        }
-      },
-      "DagsterResponse": {
-        "type": "object",
-        "required": [
-          "id",
-          "organization_id",
-          "harbor_id",
-          "name",
-          "slug",
-          "description",
-          "webserver_replicas",
-          "status",
-          "tags",
-          "created_at",
-          "updated_at"
-        ],
-        "properties": {
-          "code_location_image": {
-            "type": "string",
-            "nullable": true
-          },
-          "compute_log_bucket": {
-            "type": "string",
-            "nullable": true
-          },
-          "cpu_limit": {
-            "type": "string",
-            "nullable": true
-          },
-          "cpu_request": {
-            "type": "string",
-            "nullable": true
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "description": {
-            "type": "string"
-          },
-          "harbor_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "managed_postgresql_name": {
-            "type": "string",
-            "nullable": true
-          },
-          "memory_limit": {
-            "type": "string",
-            "nullable": true
-          },
-          "memory_request": {
-            "type": "string",
-            "nullable": true
-          },
-          "name": {
-            "type": "string"
-          },
-          "organization_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "slug": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string"
-          },
-          "tags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "webserver_replicas": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "webserver_url": {
-            "type": "string",
-            "nullable": true
-          }
-        }
-      },
       "Dashboard": {
         "type": "object",
         "required": [
@@ -59614,6 +59979,31 @@
           }
         }
       },
+      "DetachImageSourceRequest": {
+        "type": "object",
+        "properties": {
+          "image_digest": {
+            "type": "string",
+            "description": "`sha256:` digest of the image, pulled in preference to the tag.",
+            "nullable": true
+          },
+          "image_pull_secret": {
+            "type": "string",
+            "description": "Organization OCI registry secret to pull `image_repository` with.",
+            "nullable": true
+          },
+          "image_repository": {
+            "type": "string",
+            "description": "Image to run instead of the one the source last resolved, sent with\n`image_tag` and/or `image_digest`. Required when the source has not\nresolved an image yet.",
+            "nullable": true
+          },
+          "image_tag": {
+            "type": "string",
+            "description": "Tag of `image_repository`.",
+            "nullable": true
+          }
+        }
+      },
       "DevWorkstationAuditStatus": {
         "type": "object",
         "description": "What this workstation's user is told. Carries no transcript content: a\nnotice is not a read of the record.",
@@ -60029,6 +60419,24 @@
           "pending",
           "verified"
         ]
+      },
+      "DowngradeOffer": {
+        "type": "object",
+        "description": "A lower tag than the running one, deployed only on an explicit request.",
+        "required": [
+          "tag",
+          "running"
+        ],
+        "properties": {
+          "running": {
+            "type": "string",
+            "description": "The tag the app runs, no longer the highest match."
+          },
+          "tag": {
+            "type": "string",
+            "description": "The highest tag that still matches."
+          }
+        }
       },
       "DownloadServiceAccountResponse": {
         "type": "object",
@@ -61653,6 +62061,109 @@
             "description": "Two-char porcelain status (e.g. \" M\", \"A \", \"??\")."
           }
         }
+      },
+      "GitImageSource": {
+        "type": "object",
+        "description": "A repository file (`hyperfluid.toml`) that declares the app's image.\n\nEvery optional field is a platform default when absent, resolved at\nreconcile and never written into the spec.",
+        "required": [
+          "provider",
+          "repository",
+          "credential"
+        ],
+        "properties": {
+          "baseUrl": {
+            "type": "string",
+            "description": "API base URL of a self-hosted provider (GitHub Enterprise, self-managed\nGitLab, external Forgejo). Absent means the provider's public host, or\nthe organization's own Forgejo.",
+            "nullable": true
+          },
+          "container": {
+            "type": "string",
+            "description": "Key of the `[containers.<key>]` entry this app reads. Absent means the\nContainerApp's name.",
+            "nullable": true
+          },
+          "credential": {
+            "$ref": "#/components/schemas/SecretManagerRef"
+          },
+          "intervalSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Seconds between two checks, at least 300. Absent means 300.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "path": {
+            "type": "string",
+            "description": "Path of the file in the repository. Absent means `hyperfluid.toml`.",
+            "nullable": true
+          },
+          "provider": {
+            "$ref": "#/components/schemas/GitProvider"
+          },
+          "ref": {
+            "$ref": "#/components/schemas/GitRef",
+            "nullable": true
+          },
+          "repository": {
+            "type": "string",
+            "description": "Repository path on the provider, e.g. `acme/orders-api` (GitLab: the\nfull group path)."
+          },
+          "syncPolicy": {
+            "$ref": "#/components/schemas/SyncPolicy",
+            "nullable": true
+          }
+        }
+      },
+      "GitProvider": {
+        "type": "string",
+        "description": "Git hosting provider of an image source.",
+        "enum": [
+          "github",
+          "gitlab",
+          "forgejo"
+        ]
+      },
+      "GitRef": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "Follow the head of a branch.",
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "Branch"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "Follow the highest tag matching a regex with a `version` named group.",
+            "required": [
+              "pattern",
+              "type"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "Tag"
+                ]
+              }
+            }
+          }
+        ],
+        "description": "Which revision of the repository the file is read at.\n\nSerialized with a `type` discriminator (`{type: Branch, name}` /\n`{type: Tag, pattern}`). Its CRD schema is written by hand: the one schemars\nderives for a multi-variant tagged enum is a `oneOf` that kube cannot make\nstructural."
       },
       "GitRepoStatus": {
         "type": "object",
@@ -63985,6 +64496,133 @@
           }
         }
       },
+      "ImageSource": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "A `hyperfluid.toml` file in a Git repository declares the image.",
+            "required": [
+              "git"
+            ],
+            "properties": {
+              "git": {
+                "$ref": "#/components/schemas/GitImageSource"
+              }
+            }
+          }
+        ],
+        "description": "Where a `ContainerApp`'s main image comes from when it is not set literally\nin `spec.image`."
+      },
+      "ImageSourceError": {
+        "type": "object",
+        "description": "Why a check produced no image.",
+        "required": [
+          "reason",
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/ResolveFailureReason"
+          }
+        }
+      },
+      "ImageSourceStatus": {
+        "type": "object",
+        "description": "Current state of a Git image source. History lives in the console\ndatabase, never here.",
+        "properties": {
+          "available": {
+            "$ref": "#/components/schemas/AvailableImage",
+            "nullable": true
+          },
+          "entryHash": {
+            "type": "string",
+            "description": "sha256 of the resolved entry; only a change rolls the app out.",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "description": "Why the last check failed. Cleared by the next successful one.",
+            "nullable": true
+          },
+          "etag": {
+            "type": "string",
+            "description": "ETag sent as `If-None-Match` on the next check.",
+            "nullable": true
+          },
+          "fileSha": {
+            "type": "string",
+            "description": "Provider blob SHA of the whole file.",
+            "nullable": true
+          },
+          "lastAppliedAt": {
+            "type": "string",
+            "description": "Last time `entryHash` changed and the app rolled out (RFC 3339).",
+            "nullable": true
+          },
+          "lastAttemptAt": {
+            "type": "string",
+            "description": "Last check attempt (RFC 3339), successful or not.",
+            "nullable": true
+          },
+          "lastObservedCheckRequestedAt": {
+            "type": "string",
+            "description": "`hyperfluid.nudibranches.tech/check-requested-at` annotation the\noperator last acted on.",
+            "nullable": true
+          },
+          "lastObservedSyncRequestedAt": {
+            "type": "string",
+            "description": "`hyperfluid.nudibranches.tech/sync-requested-at` annotation the\noperator last acted on.",
+            "nullable": true
+          },
+          "lastSyncedAt": {
+            "type": "string",
+            "description": "Last successful check (RFC 3339), changed or not.",
+            "nullable": true
+          },
+          "resolved": {
+            "$ref": "#/components/schemas/ResolvedImage",
+            "nullable": true
+          },
+          "resolvedRef": {
+            "type": "string",
+            "description": "Branch name, or the tag the pattern selected.",
+            "nullable": true
+          },
+          "revision": {
+            "type": "string",
+            "description": "Commit the applied entry came from.",
+            "nullable": true
+          },
+          "syncPolicyReason": {
+            "type": "string",
+            "description": "Why the source is checked as manual although it asks for automatic\nsync, e.g. the organization turned automatic sync off.",
+            "nullable": true
+          }
+        }
+      },
+      "ImageSourceSyncsPage": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SourceSyncEvent"
+            },
+            "description": "Newest first."
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Pass back as `cursor` for the next page; absent on the last one.",
+            "nullable": true
+          }
+        }
+      },
       "ImapTransportConfig": {
         "type": "object",
         "description": "IMAP transport configuration (used within InboundEmailSourceConfig)",
@@ -65040,6 +65678,38 @@
             "description": "Wall-clock ceiling of the head, in minutes. Omitted resolves to the\nplatform default.",
             "minimum": 0,
             "nullable": true
+          }
+        }
+      },
+      "LinkForgejoCredentialRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the Git Credential secret to keep the token in. Absent:\n`<environment>/git/forgejo-<your Forgejo login>`. An existing Git\nCredential of that name gets the new token.",
+            "nullable": true
+          }
+        }
+      },
+      "LinkForgejoCredentialResponse": {
+        "type": "object",
+        "required": [
+          "credential",
+          "username",
+          "replaced"
+        ],
+        "properties": {
+          "credential": {
+            "type": "string",
+            "description": "Name of the Git Credential secret that holds the token."
+          },
+          "replaced": {
+            "type": "boolean",
+            "description": "An existing secret of that name was given the new token."
+          },
+          "username": {
+            "type": "string",
+            "description": "Forgejo login the token acts as: the caller's own."
           }
         }
       },
@@ -66356,6 +67026,22 @@
           }
         }
       },
+      "MatchingTag": {
+        "type": "object",
+        "description": "A tag the pattern matched, with the version it read.",
+        "required": [
+          "name",
+          "version"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
       "MedallionTier": {
         "type": "string",
         "description": "Medallion architecture tiers for data lake house governance",
@@ -67659,13 +68345,14 @@
       },
       "NodeTier": {
         "type": "string",
-        "description": "Predefined resource tiers for the Dagster webserver/daemon pods.\nMemory request and limit are always equal.",
+        "description": "Predefined resource tiers for managed PostgreSQL instances.\nMemory limits are always equal to memory requests.",
         "enum": [
           "nano",
           "micro",
           "small",
           "medium",
-          "large"
+          "large",
+          "xlarge"
         ]
       },
       "NormalizedMessage": {
@@ -68470,7 +69157,6 @@
         "type": "string",
         "description": "The per-org sellable feature entitlements.\n\nEvery variant maps 1:1 onto a [`ConsoleConfigFeatureFlag`] variant — the\ndeployment-wide Helm flag stays the kill switch and the org entitlement\ndecides within it (`effective = global AND org`). Deployment-posture flags\n(`ShowMarketing`, `ShowDemoBanner`, `VaubanPreview`) deliberately have no\ncounterpart here: they are unauthenticated-bootstrap state, not\nentitlements.",
         "enum": [
-          "dagster_enabled",
           "airflow_enabled",
           "sapience_agent_enabled",
           "sapience_resources_enabled",
@@ -68632,6 +69318,35 @@
           },
           "scope": {
             "$ref": "#/components/schemas/RescanScope"
+          }
+        }
+      },
+      "OrgSecurityPoliciesResponse": {
+        "type": "object",
+        "required": [
+          "policies"
+        ],
+        "properties": {
+          "policies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrgSecurityPolicyState"
+            }
+          }
+        }
+      },
+      "OrgSecurityPolicyState": {
+        "type": "object",
+        "required": [
+          "policy",
+          "value"
+        ],
+        "properties": {
+          "policy": {
+            "$ref": "#/components/schemas/SecurityPolicy"
+          },
+          "value": {
+            "$ref": "#/components/schemas/SecurityPolicyValue"
           }
         }
       },
@@ -68848,7 +69563,6 @@
           "message_queues",
           "key_value_caches",
           "container_apps",
-          "dagster",
           "nextflow",
           "app_instances",
           "registry_projects",
@@ -68869,9 +69583,6 @@
             "$ref": "#/components/schemas/ResourceOverviewResponse"
           },
           "container_apps": {
-            "$ref": "#/components/schemas/ResourceOverviewResponse"
-          },
-          "dagster": {
             "$ref": "#/components/schemas/ResourceOverviewResponse"
           },
           "dashboards": {
@@ -69308,6 +70019,11 @@
       "PatchContainerAppCrdRequestBody": {
         "type": "object",
         "properties": {
+          "alert_on_sync_failure": {
+            "type": "boolean",
+            "description": "Enable or disable the default \"Git sync failed\" alert rule of an app\nwith a Git source. Omit to leave it unchanged.",
+            "nullable": true
+          },
           "clear_health_check": {
             "type": "boolean",
             "description": "When `true`, removes any existing health check from the spec. Mutually\nexclusive with `health_check_path` / `health_check_port`: sending both\nreturns a 400 Bad Request.",
@@ -69375,10 +70091,16 @@
           },
           "image_repository": {
             "type": "string",
+            "description": "Refused with 409 while a Git source is attached: Git owns the image.",
+            "nullable": true
+          },
+          "image_source": {
+            "$ref": "#/components/schemas/ImageSource",
             "nullable": true
           },
           "image_tag": {
             "type": "string",
+            "description": "Refused with 409 while a Git source is attached: Git owns the image.",
             "nullable": true
           },
           "init_containers": {
@@ -69464,46 +70186,6 @@
               "type": "string"
             },
             "description": "Replacement tag list. Pass an empty array to clear all tags.",
-            "nullable": true
-          }
-        }
-      },
-      "PatchDagsterCrdRequestBody": {
-        "type": "object",
-        "properties": {
-          "code_location_image": {
-            "type": "string",
-            "description": "Image of the user-code (code location) gRPC server.",
-            "nullable": true
-          },
-          "description": {
-            "type": "string",
-            "description": "Optional description (DB-only, not stored in the CRD).",
-            "nullable": true
-          },
-          "node_tier": {
-            "$ref": "#/components/schemas/NodeTier",
-            "nullable": true
-          },
-          "sleep_mode": {
-            "type": "boolean",
-            "description": "Sleep mode: scale webserver + daemon to 0.",
-            "nullable": true
-          },
-          "tags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "User-defined tags (DB-only, not stored in the CRD).",
-            "nullable": true
-          },
-          "webserver_replicas": {
-            "type": "integer",
-            "format": "int32",
-            "description": "Number of Dagster webserver replicas (0-10).",
-            "maximum": 10,
-            "minimum": 0,
             "nullable": true
           }
         }
@@ -69968,10 +70650,6 @@
           "virtual_machine_user:read",
           "virtual_machine_user:update",
           "virtual_machine_user:delete",
-          "dagster:create",
-          "dagster:read",
-          "dagster:update",
-          "dagster:delete",
           "airflow:create",
           "airflow:read",
           "airflow:update",
@@ -71121,6 +71799,70 @@
           },
           "upload": {
             "$ref": "#/components/schemas/ManagedPostgresqlImportUpload"
+          }
+        }
+      },
+      "PreviewImageSourceRequest": {
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "Name of the app being created: the container key when\n`source.container` is not set.",
+            "nullable": true
+          },
+          "source": {
+            "$ref": "#/components/schemas/GitImageSource"
+          }
+        }
+      },
+      "PreviewImageSourceResponse": {
+        "type": "object",
+        "description": "What the source would deploy now, or why it cannot.",
+        "required": [
+          "ok",
+          "containers"
+        ],
+        "properties": {
+          "commit_author": {
+            "type": "string",
+            "nullable": true
+          },
+          "commit_message": {
+            "type": "string",
+            "nullable": true
+          },
+          "containers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Container keys found in the file, for the \"Container in file\" picker."
+          },
+          "error": {
+            "$ref": "#/components/schemas/ImageSourceError",
+            "nullable": true
+          },
+          "image": {
+            "$ref": "#/components/schemas/ResolvedImage",
+            "nullable": true
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "resolved_ref": {
+            "type": "string",
+            "nullable": true
+          },
+          "revision": {
+            "type": "string",
+            "nullable": true
+          },
+          "tags": {
+            "$ref": "#/components/schemas/TagReport",
+            "nullable": true
           }
         }
       },
@@ -72301,6 +73043,22 @@
           "organization"
         ]
       },
+      "ResolveFailureReason": {
+        "type": "string",
+        "description": "Why a check produced no image. The app keeps running the last good one.",
+        "enum": [
+          "FetchFailed",
+          "CredentialNotFound",
+          "CredentialRejected",
+          "RateLimited",
+          "InvalidSource",
+          "FileNotFound",
+          "InvalidFile",
+          "PullSecretNotFound",
+          "TooManyTags",
+          "NoMatchingTag"
+        ]
+      },
       "ResolvedGrant": {
         "type": "object",
         "description": "One fully-resolved effective permission for a principal: a permission the\nprincipal can exercise — directly, expanded from a role bundle, or inherited\nthrough a group — together with the scope it applies at and its effect. This\nis the exact projection the OPA enforcement reads, filtered to one subject,\nso the \"resolved access\" preview can never drift from what is enforced.",
@@ -72330,6 +73088,31 @@
           "resource_type": {
             "type": "string",
             "description": "Resource family the scope targets; `None` = organization-wide.",
+            "nullable": true
+          }
+        }
+      },
+      "ResolvedImage": {
+        "type": "object",
+        "description": "Image a Git source resolved, after merging the file's `[defaults.image]`.",
+        "required": [
+          "repository"
+        ],
+        "properties": {
+          "digest": {
+            "type": "string",
+            "nullable": true
+          },
+          "pullSecret": {
+            "type": "string",
+            "description": "Secret Manager name of the `oci_registry_config` secret to pull with.",
+            "nullable": true
+          },
+          "repository": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string",
             "nullable": true
           }
         }
@@ -72512,7 +73295,7 @@
           },
           "source_type": {
             "type": "string",
-            "description": "Extensible controller type: app_template, system, airflow, dagster, etc."
+            "description": "Extensible controller type: app_template, system, airflow, etc."
           },
           "value": {
             "type": "string",
@@ -73958,6 +74741,30 @@
           "regex"
         ]
       },
+      "SecretManagerRef": {
+        "type": "object",
+        "description": "Reference to a secret stored in an external secret manager.",
+        "required": [
+          "type",
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name identifying the secret in the control plane"
+          },
+          "type": {
+            "$ref": "#/components/schemas/SecretManagerType"
+          }
+        }
+      },
+      "SecretManagerType": {
+        "type": "string",
+        "description": "Type of secret manager backend.",
+        "enum": [
+          "controlplane"
+        ]
+      },
       "SecretMetadataResponse": {
         "type": "object",
         "required": [
@@ -74301,6 +75108,75 @@
             "type": "string"
           }
         }
+      },
+      "SecurityPolicy": {
+        "type": "string",
+        "description": "Security rules the platform sets for an organization.\n\nUnlike an [`OrgFeature`](crate::domain::feature_flags::models::OrgFeature)\n(a sellable entitlement under a Helm kill switch, with plan defaults), a\nsecurity policy is posture: it tightens or relaxes how a product behaves,\nis set by platform admins only, and resolves as\n`org override ?? platform default ?? built-in default`.",
+        "enum": [
+          "container_apps_git_auto_sync"
+        ]
+      },
+      "SecurityPolicyValue": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "value",
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "bool"
+                ]
+              },
+              "value": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "value",
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "choice"
+                ]
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "value",
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "string_list"
+                ]
+              },
+              "value": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "description": "A policy value, tagged with its kind so a stored value that no longer\nmatches its policy's kind is detected instead of misread."
       },
       "SecurityResourceType": {
         "type": "string",
@@ -75375,6 +76251,86 @@
           "desc"
         ]
       },
+      "SourceSyncEvent": {
+        "type": "object",
+        "description": "One row of the sync history.",
+        "required": [
+          "id",
+          "kind",
+          "attempts",
+          "first_seen_at",
+          "last_seen_at"
+        ],
+        "properties": {
+          "attempts": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many consecutive checks reported this same event."
+          },
+          "commit_author": {
+            "type": "string",
+            "nullable": true
+          },
+          "commit_message": {
+            "type": "string",
+            "nullable": true
+          },
+          "entry_hash": {
+            "type": "string",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "description": "Why a `failed` or `warning` event was recorded.",
+            "nullable": true
+          },
+          "first_seen_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "image": {
+            "type": "string",
+            "description": "Image reference an `applied` event rolled out, or an `available` one\nfound.",
+            "nullable": true
+          },
+          "kind": {
+            "$ref": "#/components/schemas/SourceSyncKind"
+          },
+          "last_seen_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "previous_image": {
+            "type": "string",
+            "description": "Image reference running before an `applied` event.",
+            "nullable": true
+          },
+          "revision": {
+            "type": "string",
+            "description": "Commit the event is about, when there is one.",
+            "nullable": true
+          }
+        }
+      },
+      "SourceSyncKind": {
+        "type": "string",
+        "description": "What happened to a Git source. Only events are recorded, never every check.",
+        "enum": [
+          "applied",
+          "no_change",
+          "failed",
+          "recovered",
+          "warning",
+          "available",
+          "attached",
+          "edited",
+          "detached"
+        ]
+      },
       "SpendBudget": {
         "type": "object",
         "description": "One ceiling.",
@@ -75711,6 +76667,40 @@
           }
         }
       },
+      "SyncImageSourceRequest": {
+        "type": "object",
+        "properties": {
+          "allow_downgrade": {
+            "type": "boolean",
+            "description": "Deploy the highest matching tag even when it is lower than the running\none: the explicit click a downgrade needs.",
+            "nullable": true
+          }
+        }
+      },
+      "SyncImageSourceResponse": {
+        "type": "object",
+        "required": [
+          "requested_at"
+        ],
+        "properties": {
+          "downgrade_available": {
+            "$ref": "#/components/schemas/DowngradeOffer",
+            "nullable": true
+          },
+          "requested_at": {
+            "type": "string",
+            "description": "The `hyperfluid.nudibranches.tech/sync-requested-at` annotation\nwritten on the ContainerApp."
+          }
+        }
+      },
+      "SyncPolicy": {
+        "type": "string",
+        "description": "Whether a check rolls a changed entry out on its own (Argo CD's automated\nvs manual sync). Absent means `auto`.",
+        "enum": [
+          "auto",
+          "manual"
+        ]
+      },
       "TableClassificationResponse": {
         "type": "object",
         "description": "Response for a table classification.",
@@ -75914,6 +76904,45 @@
           "critical"
         ]
       },
+      "TagReport": {
+        "type": "object",
+        "description": "How a tag pattern read the repository's tags.",
+        "required": [
+          "matching",
+          "matching_count",
+          "ignored",
+          "ignored_count"
+        ],
+        "properties": {
+          "ignored": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tags the pattern does not read (at most 50)."
+          },
+          "ignored_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "matching": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchingTag"
+            },
+            "description": "Matching tags, highest version first (at most 50)."
+          },
+          "matching_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "selected": {
+            "type": "string",
+            "description": "The tag that would be deployed.",
+            "nullable": true
+          }
+        }
+      },
       "TagResponse": {
         "type": "object",
         "description": "One tag with its manifest digest, best-effort size, and platforms.",
@@ -75995,6 +77024,53 @@
           },
           "type_name": {
             "type": "string"
+          }
+        }
+      },
+      "TestGitCredentialRequest": {
+        "type": "object",
+        "required": [
+          "provider",
+          "credential"
+        ],
+        "properties": {
+          "base_url": {
+            "type": "string",
+            "description": "The instance, as the source would name it. Absent means the provider's\npublic instance, or the environment's own Forgejo.",
+            "nullable": true
+          },
+          "credential": {
+            "type": "string",
+            "description": "Name of the Git Credential secret."
+          },
+          "provider": {
+            "$ref": "#/components/schemas/GitProvider"
+          }
+        }
+      },
+      "TestGitCredentialResponse": {
+        "type": "object",
+        "required": [
+          "ok",
+          "truncated"
+        ],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ImageSourceError",
+            "nullable": true
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "repository_count": {
+            "type": "integer",
+            "description": "Repositories the token can read.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "More repositories exist than were counted."
           }
         }
       },
@@ -78115,7 +79191,8 @@
         "type": "object",
         "properties": {
           "analyze_statistics_enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Collect table statistics with `ANALYZE` on every run. Off by default."
           },
           "compact_files_enabled": {
             "type": "boolean"
@@ -78935,7 +80012,6 @@
           "AppInstance",
           "Pipeline",
           "Airflow",
-          "Dagster",
           "ComputeDock",
           "DevWorkstation",
           "AiAgent",
@@ -79537,6 +80613,10 @@
       "description": "Self-service dev workstation lifecycle"
     },
     {
+      "name": "Security Policies",
+      "description": "Security policies the platform applies to the organization"
+    },
+    {
       "name": "AI Agents",
       "description": "User-defined autonomous AI agents"
     },
@@ -79717,16 +80797,16 @@
       "description": "Container apps management"
     },
     {
+      "name": "ContainerApps — Git source",
+      "description": "ContainerApp Git image sources: preview, Sync, Check now, history, detach"
+    },
+    {
       "name": "DomainVerifications",
       "description": "Domain ownership verifications"
     },
     {
       "name": "HfKeyValueCaches",
       "description": "HfKeyValueCache management"
-    },
-    {
-      "name": "Dagsters",
-      "description": "Dagster orchestration management"
     },
     {
       "name": "ServiceLinks",
