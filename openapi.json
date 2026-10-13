@@ -9635,7 +9635,7 @@
             }
           },
           "400": {
-            "description": "Validation error",
+            "description": "Validation error, or a data_access_baseline other than `all`",
             "content": {
               "application/json": {
                 "schema": {
@@ -59221,6 +59221,16 @@
           }
         }
       },
+      "DataAccessBaseline": {
+        "type": "string",
+        "description": "Table verbs every authenticated principal holds on a data dock without a grant. Only `all` is accepted on update; unset means `all`.",
+        "enum": [
+          "none",
+          "describe",
+          "select",
+          "all"
+        ]
+      },
       "DataContainerOverview": {
         "type": "object",
         "description": "A summary of a data container",
@@ -59674,6 +59684,10 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "data_access_baseline": {
+            "$ref": "#/components/schemas/DataAccessBaseline",
+            "nullable": true
           },
           "data_dock_id": {
             "type": "string",
@@ -60565,7 +60579,8 @@
           "rls_enabled_schemas",
           "rls_enabled_tables",
           "rls_label_column",
-          "contextual_restrictions_enabled"
+          "contextual_restrictions_enabled",
+          "data_access_baseline"
         ],
         "properties": {
           "column_label_matching": {
@@ -60573,6 +60588,9 @@
           },
           "contextual_restrictions_enabled": {
             "type": "boolean"
+          },
+          "data_access_baseline": {
+            "$ref": "#/components/schemas/DataAccessBaseline"
           },
           "office_hours_enabled": {
             "type": "boolean"
@@ -70754,7 +70772,16 @@
           "ontology:delete",
           "ontology:execute",
           "workload_security:read",
-          "workload_security:scan"
+          "workload_security:scan",
+          "sql_engine_table:describe",
+          "sql_engine_table:select",
+          "sql_engine_table:insert",
+          "sql_engine_table:update",
+          "sql_engine_table:delete",
+          "sql_engine_table:annotate",
+          "sql_engine_table:alter",
+          "sql_engine_table:create",
+          "sql_engine_table:drop"
         ]
       },
       "PermissionLevel": {
@@ -78187,6 +78214,10 @@
           },
           "contextual_restrictions_enabled": {
             "type": "boolean",
+            "nullable": true
+          },
+          "data_access_baseline": {
+            "$ref": "#/components/schemas/DataAccessBaseline",
             "nullable": true
           },
           "office_hours_override": {
