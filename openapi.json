@@ -9842,7 +9842,17 @@
             }
           },
           "400": {
-            "description": "Invalid bucket name",
+            "description": "Invalid bucket name or quota",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No grant of the organization covers the zone's storage backend for this environment, an organization admin disabled the zone for this environment, the quota is above the grant's ceiling, or sensitivity High on a backend Outside the perimeter",
             "content": {
               "application/json": {
                 "schema": {
@@ -9862,7 +9872,7 @@
             }
           },
           "409": {
-            "description": "Bucket already exists",
+            "description": "Bucket already exists, or the storage zone has no backend",
             "content": {
               "application/json": {
                 "schema": {
@@ -9871,8 +9881,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "503": {
+            "description": "The storage zone's backend exists but is not Ready",
             "content": {
               "application/json": {
                 "schema": {
@@ -9971,7 +9981,7 @@
             "description": "Bucket deleted"
           },
           "403": {
-            "description": "System-created resource cannot be deleted",
+            "description": "System-created resource cannot be deleted, or the organization's grant on the bucket's storage backend is revoked (revocation keeps data)",
             "content": {
               "application/json": {
                 "schema": {
@@ -10037,8 +10047,8 @@
               }
             }
           },
-          "404": {
-            "description": "Bucket not found",
+          "403": {
+            "description": "The quota is above the ceiling of the organization's grant on the bucket's storage backend, no grant covers it, or sensitivity High on a backend Outside the perimeter",
             "content": {
               "application/json": {
                 "schema": {
@@ -10047,8 +10057,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "404": {
+            "description": "Bucket not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -10669,7 +10679,8 @@
         "tags": [
           "Buckets"
         ],
-        "summary": "Returns the harbor RGW **tenant-owner** access/secret key\n(`s3:*` on every bucket in the tenant, not just this one). Requires\n`bucket:credentials_read` (Owner tier) — deliberately stricter than\n`bucket:read`, which only gates metadata.",
+        "summary": "Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned\nidentity (`PlatformS3Consumer::BucketCredentialsReveal`) holding the full\ndata-plane verb set on this ONE bucket, in place of the harbor-wide RGW\ntenant-owner key this replaced. Requires `bucket:credentials_read` (Owner\ntier) — deliberately stricter than `bucket:read`, which only gates\nmetadata.",
+        "description": "Idempotent, like the static secret it replaces: the identity and its key\nare ensured, not recreated, so a repeat call returns the SAME credential\nuntil it is rotated or revoked.",
         "operationId": "get_bucket_credentials",
         "parameters": [
           {
@@ -10713,6 +10724,16 @@
           },
           "404": {
             "description": "Bucket not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The S3 gateway is not ready for this harbor",
             "content": {
               "application/json": {
                 "schema": {
@@ -10987,7 +11008,7 @@
             }
           },
           "403": {
-            "description": "Not allowed to list and delete objects under the folder, or the environment's storage does not use the S3 gateway",
+            "description": "Not allowed to list and delete objects under the folder",
             "content": {
               "application/json": {
                 "schema": {
@@ -12221,16 +12242,6 @@
           },
           "404": {
             "description": "Unknown harbor, storage not provisioned, or the gateway is not ready yet",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "The S3 gateway is not enabled for this organization",
             "content": {
               "application/json": {
                 "schema": {
@@ -22914,7 +22925,17 @@
             }
           },
           "400": {
-            "description": "Invalid request",
+            "description": "Invalid request, or an internal bucket that is not this environment's",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The internal bucket's storage backend is not granted to this organization or environment, or its grant is revoked",
             "content": {
               "application/json": {
                 "schema": {
@@ -22945,16 +22966,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -36535,7 +36546,7 @@
           "Pipelines"
         ],
         "summary": "Re-resolves S3 credentials for every S3 connection in the pipeline CRD and\npatches the CRD `spec.pipelineConfig.raw`. Intended to be called after an\norg has migrated off a legacy DataDock to the shared per-Org RGW (#2228) so\nscheduled pipeline runs pick up the new credentials without operator\nrecreating the pipeline.",
-        "description": "With `target=s0` it instead moves the connections onto the org's S3 gateway:\neach connection gets the endpoint of the gateway of its bucket's zone, the\ngateway's region and a long-lived key of the harbor's pipeline identity,\nwhich is granted the bucket. Nothing else in the pipeline changes, and\nnothing is written unless every connection could be moved.\n\nReturns:\n- `200` with the per-connection backing sources on success\n- `404` if neither the DB row nor the CRD for the pipeline exists\n- `409` if the pipeline currently has a run in `Running` status — swapping\n   creds out from under a running task would corrupt the in-flight transfer\n- `409` if the pipeline's CR runs outside its environment's namespace, where\n   no refresh can reach it; deleting the pipeline and creating it again can\n- `409` with `target=s0` if the gateway of a bucket's zone is not enabled or\n   not ready, the zone cannot be established, or the pipeline was edited\n   while the keys were being issued",
+        "description": "Returns:\n- `200` with the per-connection backing sources on success\n- `404` if neither the DB row nor the CRD for the pipeline exists\n- `409` if the pipeline currently has a run in `Running` status — swapping\n   creds out from under a running task would corrupt the in-flight transfer\n- `409` if the pipeline's CR runs outside its environment's namespace, where\n   no refresh can reach it; deleting the pipeline and creating it again can",
         "operationId": "refresh_pipeline_credentials",
         "parameters": [
           {
@@ -36554,16 +36565,6 @@
             "schema": {
               "type": "string",
               "format": "uuid"
-            }
-          },
-          {
-            "name": "target",
-            "in": "query",
-            "description": "Where to point the pipeline's S3 connections. Absent behaves like `rgw`;\n`s0` moves every S3 connection that carries a data dock onto the S3\ngateway of its bucket's zone. Refreshing without `s0` afterwards points\nthem back at RGW.",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/RefreshCredentialsTarget",
-              "nullable": true
             }
           }
         ],
@@ -36599,7 +36600,7 @@
             }
           },
           "409": {
-            "description": "Pipeline is currently running, or the S3 gateway cannot take it yet",
+            "description": "Pipeline is currently running",
             "content": {
               "application/json": {
                 "schema": {
@@ -40062,8 +40063,8 @@
               }
             }
           },
-          "404": {
-            "description": "Storage backend not provisioned for this organization",
+          "403": {
+            "description": "A quota above the ceiling of the organization's grant on the storage backend, or no grant covers it",
             "content": {
               "application/json": {
                 "schema": {
@@ -40072,8 +40073,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "404": {
+            "description": "Storage backend not provisioned for this organization",
             "content": {
               "application/json": {
                 "schema": {
@@ -40176,6 +40177,16 @@
               }
             }
           },
+          "403": {
+            "description": "A quota above the ceiling of the organization's grant on the storage backend, or no grant covers the harbor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "HarborStorageBinding not found for this harbor",
             "content": {
@@ -40185,9 +40196,158 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}/zones/{zone_id}": {
+      "post": {
+        "tags": [
+          "OrgStorage"
+        ],
+        "operationId": "enable_harbor_storage_zone",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_slug",
+            "in": "path",
+            "description": "Harbor slug (matches the HSB resource name in the org namespace).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "zone_id",
+            "in": "path",
+            "description": "Catalog id of the storage zone (matches a `cephZones` entry and the\nOrgStorage CR name in the org namespace).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Environment enabled on the storage zone (or already enabled)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HarborStorageBindingView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Primary zone (always enabled for every environment), unknown zone id, or the zone is not enabled for this organization yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "No grant of the organization covers this environment on the zone's storage backend",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization or environment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The storage zone's backend exists but is not Ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "OrgStorage"
+        ],
+        "operationId": "disable_harbor_storage_zone",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_slug",
+            "in": "path",
+            "description": "Harbor slug (matches the HSB resource name in the org namespace).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "zone_id",
+            "in": "path",
+            "description": "Catalog id of the storage zone (matches a `cephZones` entry and the\nOrgStorage CR name in the org namespace).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Environment disabled on the storage zone (or was not enabled)"
+          },
+          "400": {
+            "description": "The primary storage zone cannot be disabled for an environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The environment already has buckets on this storage zone; narrowing never deletes data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -40290,6 +40450,16 @@
               }
             }
           },
+          "403": {
+            "description": "No grant of the organization covers the zone's storage backend",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Primary storage backend not provisioned for this organization",
             "content": {
@@ -40300,8 +40470,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "409": {
+            "description": "The zone's s0 host label `<org>-<zone>` overflows 63 characters or is already another organization's",
             "content": {
               "application/json": {
                 "schema": {
@@ -51550,6 +51720,44 @@
                 ]
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "A console-mediated read returned the raw value of a Ceph RGW\ntenant-owner key (a Secret-Manager entry named under\n`services/ceph/<binding>/owner/` or tagged `ceph-harbor-owner-user`, by\n`harbor_binding_reconciler.rs`'s `publish_owner_credentials_to_console`).\nThe only observability left once that credential leaves Secret Manager —\nsee `handlers::secrets::read_secret_value`. Recorded through the acked\nemitter: a reveal that cannot be recorded is refused.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ObjectStorageOwnerKeyRevealedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "object_storage_owner_key_revealed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "The platform's usage sweep read the organization's buckets on one\nbackend (ADR-0048 D5: the collector's principal is named, and it is\naudited like every other job that reads object data). One event per\nsweep per (organization, backend), reported by the operator through\nthe internal API.",
+            "required": [
+              "data",
+              "type"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ObjectStorageUsageCollectedLog"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "object_storage_usage_collected"
+                ]
+              }
+            }
           }
         ]
       },
@@ -51572,7 +51780,9 @@
           "workstation_preview_session",
           "managed_postgresql_import_created",
           "virtual_machine_console_session",
-          "container_app_image_synced"
+          "container_app_image_synced",
+          "object_storage_owner_key_revealed",
+          "object_storage_usage_collected"
         ]
       },
       "AuditLogFreshness": {
@@ -51984,6 +52194,56 @@
           }
         }
       },
+      "AutoscalingSpec": {
+        "type": "object",
+        "description": "Horizontal autoscaling of a ContainerApp, reconciled into a KEDA\n`ScaledObject`.\n\nEvery target is optional and resolved by the operator, never written here:\nan app that names no metric scales on CPU at\n`DEFAULT_TARGET_CPU_UTILIZATION`, and `minReplicas: 0` without an HTTP\ntarget scales on `DEFAULT_TARGET_HTTP_CONCURRENCY`.",
+        "required": [
+          "maxReplicas"
+        ],
+        "properties": {
+          "maxReplicas": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Most replicas the autoscaler may run. The quota reserves this many.",
+            "minimum": 0
+          },
+          "minReplicas": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Fewest replicas kept running. Absent means 1. `0` lets the app scale to\nzero when it receives no HTTP traffic: its routes then go through the\nKEDA HTTP interceptor, which holds the first request while a replica\nstarts.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "scaleToZeroAfterSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Seconds without traffic before an app with `minReplicas: 0` is scaled to\nzero. Absent means KEDA's default, 300.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "targetCpuUtilization": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Target average CPU use per replica, in percent of the vCPU sold to the\napp (`resources.entitlement.cpu`).",
+            "minimum": 0,
+            "nullable": true
+          },
+          "targetHttpConcurrency": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Target concurrent HTTP requests per replica. Setting it routes the\napp's traffic through the KEDA HTTP interceptor, which counts them.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "targetMemoryUtilization": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Target average memory use per replica, in percent of the memory sold to\nthe app (`resources.requests.memory`).",
+            "minimum": 0,
+            "nullable": true
+          }
+        }
+      },
       "AvailableImage": {
         "type": "object",
         "description": "A changed entry a check found and did not roll out, because the source\nsyncs manually or the organization turned automatic sync off.",
@@ -52023,6 +52283,13 @@
             "description": "Commit the entry was read at."
           }
         }
+      },
+      "BackendDriver": {
+        "type": "string",
+        "enum": [
+          "cephRgw",
+          "s3"
+        ]
       },
       "BackupOrigin": {
         "type": "string",
@@ -52163,7 +52430,7 @@
         "oneOf": [
           {
             "type": "object",
-            "description": "Backup written to the harbor's default per-org Ceph bucket. The operator\nresolves the endpoint, bucket name, and credentials at reconcile time from\nthe OrgStorage → HarborStorageBinding chain. The named HFBucket CR must\nexist in the harbor's org namespace.",
+            "description": "Backup written to a bucket of this environment, on whichever storage\nbackend the bucket lives. The operator resolves the endpoint, bucket\nname, and credentials at reconcile time, through the bucket's own\nstorage gateway. The bucket must already exist, belong to this\nenvironment, and sit on a backend the organization's grant covers for\nit (403 otherwise).",
             "required": [
               "bucket_name",
               "mode"
@@ -52171,7 +52438,7 @@
             "properties": {
               "bucket_name": {
                 "type": "string",
-                "description": "Name of the HFBucket CR in the harbor's org namespace\n(e.g. `\"my-harbor-backup\"`). The bucket must already exist."
+                "description": "The bucket's object name (e.g. `\"my-harbor-backup\"`), as the\nbucket routes and `HFBucket` name it. The bucket must already exist."
               },
               "mode": {
                 "type": "string",
@@ -54100,6 +54367,10 @@
             "description": "With `image_source`: whether the default \"Git sync failed\" alert rule\nis wanted.",
             "nullable": true
           },
+          "autoscaling": {
+            "$ref": "#/components/schemas/AutoscalingSpec",
+            "nullable": true
+          },
           "bonus_cpu_millis": {
             "type": "integer",
             "format": "int64",
@@ -55720,7 +55991,7 @@
           },
           "insecure": {
             "type": "boolean",
-            "description": "Skip TLS certificate verification when probing the S3 endpoint.\nIntended for development (self-signed certs). Defaults to false.\nIgnored for `internal` source — credentials resolved from OrgStorage\ngo to a cluster-local plaintext RGW endpoint."
+            "description": "Skip TLS certificate verification when probing the S3 endpoint.\nIntended for development (self-signed certs). Defaults to false.\nIgnored for `internal` source, which is reached through the bucket's\nown in-cluster storage gateway."
           },
           "name": {
             "type": "string",
@@ -55879,6 +56150,10 @@
           "alert_on_sync_failure": {
             "type": "boolean",
             "description": "With `image_source`: whether to create the default \"Git sync failed\"\nalert rule. Absent means yes.",
+            "nullable": true
+          },
+          "autoscaling": {
+            "$ref": "#/components/schemas/AutoscalingSpec",
             "nullable": true
           },
           "custom_domains": {
@@ -56677,7 +56952,20 @@
         ],
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "On an `s3`-driver zone this is the suffix only: the console prepends\nthe organization's prefix (ADR-0048 D6) before anything is created."
+          },
+          "quota_gb": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Per-bucket quota in GB, at least 1. Omit it to take the organization's\ndefault per-bucket quota on the zone. A quota above the ceiling of the\norganization's grant on the zone's backend is refused (403), never\nlowered (ADR-0048 D4).",
+            "minimum": 0,
+            "nullable": true
+          },
+          "sensitivity": {
+            "type": "string",
+            "description": "Data classification (ADR-0048 D3, decision 13). `High` is refused when\nthe zone's resolved backend perimeter is `Outside` the customer's\ncertified perimeter. `None` means \"unset / low default\".",
+            "nullable": true
           },
           "zone_id": {
             "type": "string",
@@ -57829,6 +58117,11 @@
           "sql_text"
         ],
         "properties": {
+          "alert_on_failure": {
+            "type": "boolean",
+            "description": "Whether the schedule gets its default \"keeps failing\" alert rule.\nOmitted means yes.",
+            "nullable": true
+          },
           "data_dock_id": {
             "type": "string",
             "format": "uuid"
@@ -60788,6 +61081,11 @@
           "data_dock_slug": {
             "type": "string",
             "description": "Slug of the DataDock CRD that was created."
+          },
+          "demo_bucket_conflict": {
+            "type": "string",
+            "description": "ADR-0048 D6/P10: set when the demo bucket name is already taken by a\nDIFFERENT (harbor, zone) — the slug of the harbor that actually owns\nit. The demo catalog is skipped (no catalog, best-effort), but the\n`/enable` call itself still succeeds. `null` on a clean create, or on\nan idempotent re-run of this harbor's own `default`-zone demo bucket.",
+            "nullable": true
           }
         }
       },
@@ -62951,6 +63249,10 @@
           "created_at": {
             "type": "string"
           },
+          "deleting": {
+            "type": "boolean",
+            "description": "True once the bucket is being deleted (the HFBucket has a\n`deletionTimestamp`) and the operator's finalizer has not let it go\nyet: whatever `ready` says, the bucket is on its way out."
+          },
           "endpoint": {
             "type": "string",
             "description": "External HTTPS S3 endpoint URL clients use to reach this bucket.",
@@ -62969,7 +63271,7 @@
           "object_count": {
             "type": "integer",
             "format": "int64",
-            "description": "Object count. `None` if storage stats are temporarily unavailable.",
+            "description": "Object count from the same reading. `None` likewise.",
             "nullable": true
           },
           "quota_gb": {
@@ -62982,8 +63284,27 @@
             "type": "boolean",
             "description": "True when `quota_gb` reflects the org-wide default rather than an\nexplicit per-bucket override (the bucket has no `spec.quotaGb` and\ninherits `OrgStorage.defaultPerBucketQuotaGb`). Lets the UI show the\ninherited value without pinning it as an override on save."
           },
+          "read_only": {
+            "type": "boolean",
+            "description": "True when the bucket's grant on its backend is gone (ADR-0048 D4, the\nHFBucket's `GrantRevoked` condition): the bucket is kept and readable,\nbut writes are refused and nothing new is created on it."
+          },
+          "read_only_reason": {
+            "type": "string",
+            "description": "Why the bucket is read-only: the `GrantRevoked` condition's message,\nin the operator's words (it names CRD fields). Secondary detail: a\ntenant-facing UI words `read_only_reason_code` instead.",
+            "nullable": true
+          },
+          "read_only_reason_code": {
+            "type": "string",
+            "description": "The `GrantRevoked` condition's reason, a stable code for why the\nbucket is read-only: `NoGrant`, `HarborNotGranted`, `DuplicateGrant`,\n`BackendNotFound`, `PlatformBackend`, `SharedIsolationNotAccepted`\n(the operator's `GrantRefusal` reasons), or `GrantRevoked` when it\ngave none.",
+            "nullable": true
+          },
           "ready": {
             "type": "boolean"
+          },
+          "ready_reason": {
+            "type": "string",
+            "description": "The `Ready` condition's reason (`BucketProvisioned`, `NotGranted`,\n`Conflict`, `BackendNotReady`, ...), so a caller can tell a refused\nbucket from one still provisioning.",
+            "nullable": true
           },
           "region": {
             "type": "string",
@@ -62996,7 +63317,7 @@
           "size_bytes": {
             "type": "integer",
             "format": "int64",
-            "description": "Cumulative size in bytes. `None` if storage stats are temporarily\nunavailable.",
+            "description": "Bytes the bucket holds on its backend, unfinished multipart uploads\nand noncurrent versions included, as the platform's usage sweep last\nread it (every 15 minutes). `None` until the bucket has a reading less\nthan an hour old.",
             "nullable": true
           },
           "source": {
@@ -63010,6 +63331,16 @@
           "zone_id": {
             "type": "string",
             "description": "Storage zone the bucket lives in (`\"default\"` for the primary)."
+          },
+          "zone_name": {
+            "type": "string",
+            "description": "The zone's display name, from the backend catalogue — present even\nwhile the zone is not granted (and so absent from the zone list).\n`None` when no backend serves the zone any more.",
+            "nullable": true
+          },
+          "zone_tier": {
+            "type": "string",
+            "description": "The zone backend's free-form tier label (`spec.tier`), from the same\ncatalogue; `None` when it has none or no backend serves the zone.",
+            "nullable": true
           }
         }
       },
@@ -63028,6 +63359,10 @@
             "description": "RFC 3339 timestamp of when the HFBucket CR was created in the cluster.",
             "nullable": true
           },
+          "deleting": {
+            "type": "boolean",
+            "description": "True once the bucket is being deleted (the HFBucket has a\n`deletionTimestamp`) and the operator's finalizer has not let it go\nyet: whatever `ready` says, the bucket is on its way out."
+          },
           "harbor_name": {
             "type": "string"
           },
@@ -63037,9 +63372,28 @@
           "namespace": {
             "type": "string"
           },
+          "read_only": {
+            "type": "boolean",
+            "description": "True when the bucket's grant on its backend is gone (ADR-0048 D4, the\nHFBucket's `GrantRevoked` condition): the bucket is kept and readable,\nbut writes are refused and nothing new is created on it."
+          },
+          "read_only_reason": {
+            "type": "string",
+            "description": "Why the bucket is read-only: the `GrantRevoked` condition's message,\nin the operator's words (it names CRD fields). Secondary detail: a\ntenant-facing UI words `read_only_reason_code` instead.",
+            "nullable": true
+          },
+          "read_only_reason_code": {
+            "type": "string",
+            "description": "The `GrantRevoked` condition's reason, a stable code for why the\nbucket is read-only: `NoGrant`, `HarborNotGranted`, `DuplicateGrant`,\n`BackendNotFound`, `PlatformBackend`, `SharedIsolationNotAccepted`\n(the operator's `GrantRefusal` reasons), or `GrantRevoked` when it\ngave none.",
+            "nullable": true
+          },
           "ready": {
             "type": "boolean",
             "description": "True when the operator has marked the bucket as Ready in `.status`."
+          },
+          "ready_reason": {
+            "type": "string",
+            "description": "The `Ready` condition's reason (`BucketProvisioned`, `NotGranted`,\n`Conflict`, `BackendNotReady`, ...), so a caller can tell a refused\nbucket from one still provisioning.",
+            "nullable": true
           },
           "source": {
             "$ref": "#/components/schemas/ResourceOrigin",
@@ -63052,6 +63406,16 @@
           "zone_id": {
             "type": "string",
             "description": "Storage zone the bucket lives in (`\"default\"` for the primary)."
+          },
+          "zone_name": {
+            "type": "string",
+            "description": "The zone's display name, from the backend catalogue — present even\nwhile the zone is not granted (and so absent from the zone list).\n`None` when no backend serves the zone any more.",
+            "nullable": true
+          },
+          "zone_tier": {
+            "type": "string",
+            "description": "The zone backend's free-form tier label (`spec.tier`), from the same\ncatalogue; `None` when it has none or no backend serves the zone.",
+            "nullable": true
           }
         }
       },
@@ -63196,7 +63560,7 @@
             "items": {
               "$ref": "#/components/schemas/ConditionView"
             },
-            "description": "Full set of `.status.conditions` from the HarborStorageBinding CRD,\nsurfaced to the UI so operators can see per-subsystem state\n(OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady)."
+            "description": "Full set of `.status.conditions` from the HarborStorageBinding CRD,\nsurfaced to the UI so operators can see per-subsystem state\n(OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady,\nOwnerIamCapsRevoked)."
           },
           "harbor_slug": {
             "type": "string"
@@ -68611,6 +68975,73 @@
           }
         }
       },
+      "ObjectStorageOwnerKeyRevealedLog": {
+        "type": "object",
+        "description": "Audit payload for a console-mediated reveal of a Ceph RGW tenant-owner\nkey. The actor is the enclosing request's `oauth_id`: the caller for an\nexternally-authenticated read, or a fixed system actor for the internal\nrouter (see `handlers::secrets::read_secret_value`'s `SYSTEM_REVEAL_ACTOR`).\n\nNever carries the secret's value, key id or any other secret material —\nonly what identifies which entry was revealed and, when resolvable, which\nharbor it belongs to.",
+        "required": [
+          "secret_id"
+        ],
+        "properties": {
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Parsed from the secret's `harbor-id=<uuid>` tag\n(`harbor_binding_reconciler.rs`'s `owner_secret_id_tag`). `None` when\nthe tag is absent or unparsable — the reveal is still recorded, just\nwithout a harbor attribution, rather than silently skipped.",
+            "nullable": true
+          },
+          "secret_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Secret-Manager id of the revealed entry."
+          }
+        }
+      },
+      "ObjectStorageUsageCollectedLog": {
+        "type": "object",
+        "description": "Audit payload for one usage sweep over one organization's buckets on one\nbackend. It names who read (the collector's principal), where (the\nbackend and its driver), how much (buckets read, and those whose read\nfailed) and when; never a bucket's content, key or credential.",
+        "required": [
+          "principal",
+          "backend",
+          "driver",
+          "buckets_read",
+          "buckets_failed",
+          "started_at",
+          "finished_at"
+        ],
+        "properties": {
+          "backend": {
+            "type": "string",
+            "description": "The `ObjectStorageBackend` (the zone id) the buckets live on."
+          },
+          "buckets_failed": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Buckets whose read failed (nothing recorded for them this sweep).",
+            "minimum": 0
+          },
+          "buckets_read": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Buckets whose usage was read and recorded.",
+            "minimum": 0
+          },
+          "driver": {
+            "type": "string",
+            "description": "`cephRgw` or `s3`."
+          },
+          "finished_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "principal": {
+            "type": "string",
+            "description": "Always [`OBJECT_STORAGE_USAGE_COLLECTOR_PRINCIPAL`]."
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "ObjectType": {
         "type": "object",
         "description": "A class of business entity (Customer, Invoice, Flight...), optionally\ngrounded to one Iceberg table (`backing_*`, all nullable — a type can be\nauthored as a pure concept first).",
@@ -69150,7 +69581,7 @@
           },
           "external_s3_endpoint": {
             "type": "string",
-            "description": "External HTTPS S3/RGW endpoint for this org's shared object storage,\nset by the operator's OrgStorage reconciler once it is exposed\n(`https://<slug>.s3.<domain>`). `None` until provisioned.",
+            "description": "External HTTPS S3 endpoint for this org's shared object storage — s0's\nown external endpoint (`https://<slug>.s3-gateway.<domain>`), set by\nthe operator's OrgStorage reconciler once it is published. `None`\nuntil provisioned. Never RGW's (ADR-0048 Amendment 1 / decommission\nPR 7, decision 7, 2026-09-30: RGW has no external endpoint at all any\nmore).",
             "nullable": true
           },
           "id": {
@@ -69462,13 +69893,14 @@
             "type": "integer",
             "format": "int32"
           },
-          "rgw_endpoint": {
-            "type": "string",
-            "nullable": true
-          },
           "rgw_instances": {
             "type": "integer",
             "format": "int32"
+          },
+          "s3_gateway_endpoint": {
+            "type": "string",
+            "description": "External HTTPS endpoint of the per-org s0 gateway — the org's only\npath to object storage (ADR-0048 Amendment 1: s0 is mandatory). `None`\nuntil the operator's first reconcile publishes it. Replaces the RGW\nendpoint this field used to carry (`hfctl storage get`'s data source;\ndecommission PR 5e).",
+            "nullable": true
           },
           "storage_namespace": {
             "type": "string",
@@ -70042,6 +70474,15 @@
             "description": "Enable or disable the default \"Git sync failed\" alert rule of an app\nwith a Git source. Omit to leave it unchanged.",
             "nullable": true
           },
+          "autoscaling": {
+            "$ref": "#/components/schemas/AutoscalingSpec",
+            "nullable": true
+          },
+          "clear_autoscaling": {
+            "type": "boolean",
+            "description": "When `true`, removes the autoscaling: the app runs `replicas` again.\nMutually exclusive with `autoscaling`.",
+            "nullable": true
+          },
           "clear_health_check": {
             "type": "boolean",
             "description": "When `true`, removes any existing health check from the spec. Mutually\nexclusive with `health_check_path` / `health_check_port`: sending both\nreturns a 400 Bad Request.",
@@ -70220,6 +70661,11 @@
             "type": "integer",
             "format": "int32",
             "description": "New per-bucket quota in GB. `Some(0)` clears the quota (admins only).",
+            "nullable": true
+          },
+          "sensitivity": {
+            "type": "string",
+            "description": "Raise or lower the data classification (ADR-0048 D3, decision 13).\nRaising to `High` is refused when the bucket's zone resolves to a\nbackend whose perimeter is `Outside` the customer's certified\nperimeter.",
             "nullable": true
           }
         }
@@ -72762,7 +73208,7 @@
       },
       "RefreshCredentialsSummary": {
         "type": "object",
-        "description": "Summary returned by `PipelineCrdPublisher::refresh_pipeline_credentials`.\nLists which backing source (`legacy` per-DataDock Vault, `shared_rgw` per-Org\nRGW, `s0` the org's S3 gateway) supplied creds for each S3 connection that\nwas rewritten.",
+        "description": "Summary returned by `PipelineCrdPublisher::refresh_pipeline_credentials`.\nLists which backing source supplied creds for each S3 connection that was\nrewritten: always `s0`, the org's S3 gateway.",
         "required": [
           "pipeline_id",
           "refreshed_at",
@@ -72782,17 +73228,9 @@
             "items": {
               "type": "string"
             },
-            "description": "Backing source per refreshed S3 connection. Values are `\"legacy\"`,\n`\"shared_rgw\"` or `\"s0\"`. Duplicates are kept so callers can see one\nentry per connection that was patched."
+            "description": "Backing source per refreshed S3 connection: `\"s0\"`. Duplicates are kept\nso callers can see one entry per connection that was patched."
           }
         }
-      },
-      "RefreshCredentialsTarget": {
-        "type": "string",
-        "description": "Where a refresh points a pipeline's S3 connections.",
-        "enum": [
-          "rgw",
-          "s0"
-        ]
       },
       "RefreshDataDocksResponse": {
         "type": "object",
@@ -73190,7 +73628,8 @@
           "kafka",
           "hf_key_value_cache",
           "dev_workstation",
-          "github_runner_pool"
+          "github_runner_pool",
+          "scheduled_query"
         ]
       },
       "ResourceLogsResponse": {
@@ -74626,9 +75065,14 @@
         "required": [
           "cron",
           "consecutive_failures",
-          "suspended"
+          "suspended",
+          "alert_on_failure"
         ],
         "properties": {
+          "alert_on_failure": {
+            "type": "boolean",
+            "description": "Whether the query has its default \"keeps failing\" alert rule. The\nrule itself lives on the Alerting page, where it can be tuned."
+          },
           "consecutive_failures": {
             "type": "integer",
             "format": "int32",
@@ -76505,21 +76949,40 @@
           "primary",
           "enabled",
           "ready",
-          "s3_gateway_enabled"
+          "s3_gateway_enabled",
+          "driver",
+          "granted",
+          "grant_primary"
         ],
         "properties": {
           "description": {
             "type": "string",
             "nullable": true
           },
+          "driver": {
+            "$ref": "#/components/schemas/BackendDriver"
+          },
           "enabled": {
             "type": "boolean",
             "description": "Whether an OrgStorage exists for this org in this zone."
           },
+          "endpoint": {
+            "type": "string",
+            "description": "The backend's own declared endpoint, present only for an `s3`-driver\nbackend (its `spec.s3.endpoint`) — known even before the organization\nenables it. A `cephRgw` backend has no endpoint of its own; once\nenabled its per-organization endpoint is `external_endpoint`.",
+            "nullable": true
+          },
           "external_endpoint": {
             "type": "string",
-            "description": "External S3 endpoint of the zone's OrgStorage, once provisioned.",
+            "description": "External S3 endpoint of the zone's OrgStorage, once provisioned. s0's\nown external endpoint (ADR-0048 Amendment 1 / decommission PR 7,\ndecision 7, 2026-09-30: RGW no longer has one at all).",
             "nullable": true
+          },
+          "grant_primary": {
+            "type": "boolean",
+            "description": "The organization's `ObjectStorageGrant` on this zone marks it\n`spec.primary` (ADR-0048, plan item 3.4a): the bucket-creation picker\ndefaults to it. Distinct from [`StorageZoneView::primary`], which\nmarks the platform's `default` zone, not an organization's choice."
+          },
+          "granted": {
+            "type": "boolean",
+            "description": "Always `true`: this listing already excludes every zone the\norganization's grant does not cover (ADR-0048 D4). Kept explicit so a\nclient never has to infer \"granted\" from list membership alone."
           },
           "name": {
             "type": "string"
@@ -76535,6 +76998,16 @@
           "s3_gateway_enabled": {
             "type": "boolean",
             "description": "Whether this zone runs an S3 gateway (`spec.s3Gateway.enabled`, else the\ncluster default). The console uses it to hide gateway affordances rather\nthan offer one that can only 409."
+          },
+          "s3_name_prefix": {
+            "type": "string",
+            "description": "The fixed prefix every bucket's S3 name gets on this zone, present only\nwhen its driver is `s3` (ADR-0048 D6): the console always prepends it,\nso the create form shows it as a non-editable part of the name instead\nof letting the tenant type a name the backend would refuse.",
+            "nullable": true
+          },
+          "tier": {
+            "type": "string",
+            "description": "The backend's free-form tier label (`standard`, `archive`, `nvme-hot`,\n...), presentation only (ADR-0048 decision 43). Absent when the backend\ndeclares none: no default is resolved, and no tier is shown.",
+            "nullable": true
           },
           "zone_id": {
             "type": "string"
@@ -78893,6 +79366,11 @@
       "UpdateSavedQueryRequest": {
         "type": "object",
         "properties": {
+          "alert_on_failure": {
+            "type": "boolean",
+            "description": "Omitted leaves the alert choice unchanged.",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "nullable": true
