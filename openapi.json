@@ -8145,40 +8145,41 @@
             }
           },
           {
-            "name": "limit",
+            "name": "page",
             "in": "query",
+            "description": "Zero-based page index (default 0).",
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int64"
+              "format": "int64",
+              "nullable": true
             }
           },
           {
-            "name": "offset",
+            "name": "limit",
             "in": "query",
+            "description": "Page size, clamped to 1–200 (default 20).",
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int64"
+              "format": "int64",
+              "nullable": true
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Optimization run history",
+            "description": "One page of the optimization run history, newest first. Absent query params default to page 0, limit 20; a catalog without a schedule answers an empty page with total 0",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/IcebergOptimizeRun"
-                  }
+                  "$ref": "#/components/schemas/IcebergOptimizeRunsPage"
                 }
               }
             }
           },
           "404": {
-            "description": "No optimize config found",
+            "description": "Data container not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -8688,6 +8689,7 @@
     "/api/v1/data-docks/{data_dock_id}/catalog": {
       "get": {
         "tags": [],
+        "summary": "The part of the stored catalog the caller may see on the dock.",
         "operationId": "get_data_dock_catalog",
         "parameters": [
           {
@@ -8702,11 +8704,21 @@
         ],
         "responses": {
           "200": {
-            "description": "Trino catalog metadata (catalogs/schemas/tables/columns) for this data dock",
+            "description": "Trino catalog metadata (catalogs/schemas/tables/columns) of this data dock that the caller may see",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TrinoMetadata"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller has no usable subject",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
                 }
               }
             }
@@ -8721,8 +8733,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "503": {
+            "description": "The dock's policy engine cannot answer, so nothing is returned",
             "content": {
               "application/json": {
                 "schema": {
@@ -12741,6 +12753,48 @@
         }
       }
     },
+    "/api/v1/harbors/{harbor_id}/tiny-query/limits": {
+      "get": {
+        "tags": [
+          "Petite Requête"
+        ],
+        "operationId": "get_query_timeout_limits",
+        "parameters": [
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "description": "Harbor ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Timeout range accepted by the execute endpoint",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TinyQueryLimitsResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/harbors/{harbor_id}/tiny-query/queries": {
       "get": {
         "tags": [
@@ -14669,6 +14723,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "include_descendants",
+            "in": "query",
+            "description": "When `true`, also return the bindings attached beneath this path\n(`scope_path/...`, wildcard patterns included). Defaults to `false`.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -14906,17 +14969,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Agents are not enabled for this organization",
+            "description": "Forbidden, or the organization does not have access to AI agents",
             "content": {
               "application/json": {
                 "schema": {
@@ -17244,6 +17297,16 @@
               }
             }
           },
+          "404": {
+            "description": "the scheduled query the rule targets is not in this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "409": {
             "description": "a rule already exists for this resource and panel",
             "content": {
@@ -17325,7 +17388,7 @@
             }
           },
           "404": {
-            "description": "no such rule",
+            "description": "no such rule, or the scheduled query it targets is not in this organization",
             "content": {
               "application/json": {
                 "schema": {
@@ -20734,17 +20797,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:read",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "CI Farm is not enabled for this organization",
+            "description": "Caller lacks forgejo_runner:read, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -20815,17 +20868,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:manage or secret:create on this name",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "CI Farm is not enabled for this organization",
+            "description": "Caller lacks forgejo_runner:manage or secret:create on this name, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -20927,7 +20970,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:manage or secret:update on this name",
+            "description": "Caller lacks forgejo_runner:manage or secret:update on this name, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -20937,7 +20980,7 @@
             }
           },
           "404": {
-            "description": "Connection not found, or CI Farm is not enabled for this organization",
+            "description": "Connection not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -21020,17 +21063,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:manage or secret:delete on this name",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "CI Farm is not enabled for this organization",
+            "description": "Caller lacks forgejo_runner:manage or secret:delete on this name, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -21115,7 +21148,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:read or secret:read on this connection",
+            "description": "Caller lacks forgejo_runner:read or secret:read on this connection, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -21125,7 +21158,7 @@
             }
           },
           "404": {
-            "description": "Connection not found, or CI Farm is not enabled for this organization",
+            "description": "Connection not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -22013,6 +22046,7 @@
         "tags": [
           "Harbors"
         ],
+        "summary": "Lists the harbors the caller may read: all of them with an org-wide\n`harbor:read`, otherwise only those a harbor-scoped grant reaches.",
         "operationId": "list_harbors",
         "parameters": [
           {
@@ -24264,7 +24298,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:read",
+            "description": "Caller lacks forgejo_runner:read, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -24274,7 +24308,7 @@
             }
           },
           "404": {
-            "description": "Harbor not found, or CI Farm is not enabled for this organization",
+            "description": "Harbor not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -24354,7 +24388,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:manage",
+            "description": "Caller lacks forgejo_runner:manage, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -24364,7 +24398,7 @@
             }
           },
           "404": {
-            "description": "Harbor not found, or CI Farm is not enabled for this organization",
+            "description": "Harbor not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -24444,7 +24478,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:read",
+            "description": "Caller lacks forgejo_runner:read, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -24454,7 +24488,7 @@
             }
           },
           "404": {
-            "description": "Pool not found, harbor not found, or CI Farm is not enabled for this organization",
+            "description": "Pool not found, or harbor not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -24516,7 +24550,7 @@
             "description": "Pool deleted (or was already absent)"
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:manage",
+            "description": "Caller lacks forgejo_runner:manage, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -24526,7 +24560,7 @@
             }
           },
           "404": {
-            "description": "Harbor not found, or CI Farm is not enabled for this organization",
+            "description": "Harbor not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -24615,7 +24649,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:manage",
+            "description": "Caller lacks forgejo_runner:manage, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -24625,7 +24659,7 @@
             }
           },
           "404": {
-            "description": "Pool not found, harbor not found, or CI Farm is not enabled for this organization",
+            "description": "Pool not found, or harbor not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -26909,7 +26943,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden, or the organization does not have access to virtual machines",
             "content": {
               "application/json": {
                 "schema": {
@@ -26919,7 +26953,7 @@
             }
           },
           "404": {
-            "description": "Harbor not found, or virtual machines are not enabled for this organization",
+            "description": "Harbor not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -27079,7 +27113,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden, or the organization does not have access to virtual machines",
             "content": {
               "application/json": {
                 "schema": {
@@ -27089,7 +27123,7 @@
             }
           },
           "404": {
-            "description": "Harbor not found, or virtual machines are not enabled for this organization",
+            "description": "Harbor not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -33023,7 +33057,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:read, or is not a member of the organization",
+            "description": "Caller lacks forgejo_runner:read, or is not a member of the organization, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -33033,7 +33067,7 @@
             }
           },
           "404": {
-            "description": "Pool not found, harbor not found, CI Farm is not enabled for this organization, or egress flow collection is not enabled on this platform",
+            "description": "Pool not found, harbor not found, or egress flow collection is not enabled on this platform",
             "content": {
               "application/json": {
                 "schema": {
@@ -33227,7 +33261,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:read, or is not a member of the organization",
+            "description": "Caller lacks forgejo_runner:read, or is not a member of the organization, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -33237,7 +33271,7 @@
             }
           },
           "404": {
-            "description": "Pool not found, harbor not found, CI Farm is not enabled for this organization, or log collection is not enabled on this platform",
+            "description": "Pool not found, harbor not found, or log collection is not enabled on this platform",
             "content": {
               "application/json": {
                 "schema": {
@@ -33337,7 +33371,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks forgejo_runner:read, or is not a member of the organization",
+            "description": "Caller lacks forgejo_runner:read, or is not a member of the organization, or the organization does not have access to CI Farm",
             "content": {
               "application/json": {
                 "schema": {
@@ -33347,7 +33381,7 @@
             }
           },
           "404": {
-            "description": "Pool not found, harbor not found, or CI Farm is not enabled for this organization",
+            "description": "Pool not found, or harbor not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -34722,7 +34756,7 @@
             }
           },
           "403": {
-            "description": "Caller lacks nextflow:read on the environment",
+            "description": "Caller lacks nextflow:read on the environment, or the organization does not have access to Nextflow",
             "content": {
               "application/json": {
                 "schema": {
@@ -34732,7 +34766,7 @@
             }
           },
           "404": {
-            "description": "Run not found in this environment, Nextflow is not enabled for this organization, or log collection is not enabled on this platform",
+            "description": "Run not found in this environment, or log collection is not enabled on this platform",
             "content": {
               "application/json": {
                 "schema": {
@@ -34803,6 +34837,96 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/monitoring/scheduled-queries/{query_id}/metrics": {
+      "get": {
+        "tags": [
+          "Monitoring"
+        ],
+        "summary": "Get metrics for a scheduled query.",
+        "description": "One panel, the query's consecutive failed scheduled runs. A query without\na live schedule answers 200 with an empty series: nothing pushes a streak\nfor it.",
+        "operationId": "get_scheduled_query_metrics",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "query_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/MetricsRange"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scheduled query metrics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceMetricsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Caller lacks query:read on this query, or is not a member of the organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Query not found, not in this organization, or private to another user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -37829,17 +37953,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Feature not enabled on this platform",
+            "description": "Caller lacks permission, or the organization does not have access to GPU resources",
             "content": {
               "application/json": {
                 "schema": {
@@ -37928,18 +38042,8 @@
               }
             }
           },
-          "404": {
-            "description": "The catalog is not enabled for this organization",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
           "403": {
-            "description": "Forbidden",
+            "description": "Caller lacks permission, or the organization does not have access to the model catalog",
             "content": {
               "application/json": {
                 "schema": {
@@ -41942,7 +42046,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden, or the organization does not have access to virtual machines",
             "content": {
               "application/json": {
                 "schema": {
@@ -41952,7 +42056,7 @@
             }
           },
           "404": {
-            "description": "VM not found, or virtual machines are not enabled for this organization",
+            "description": "VM not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -43334,6 +43438,124 @@
           },
           "404": {
             "description": "Organization not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orgs/{organization_id}/data-docks/{data_dock_id}/data-access/effective": {
+      "get": {
+        "tags": [
+          "super::data_access_handlers"
+        ],
+        "summary": "What the caller may do on a table, and why not where they may not.",
+        "operationId": "get_effective_data_access",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "data_dock_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "catalog",
+            "in": "query",
+            "description": "Trino catalog name.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schema",
+            "in": "query",
+            "description": "Schema name inside the catalog.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "table",
+            "in": "query",
+            "description": "Table name inside the schema.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Decision of the dock's policy for each table verb",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EffectiveDataAccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "catalog, schema or table is missing or empty",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller has no usable subject",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Data dock not found in this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The dock's policy engine cannot answer",
             "content": {
               "application/json": {
                 "schema": {
@@ -47026,60 +47248,6 @@
         ]
       }
     },
-    "/api/v1/tiny-query/cancel/{trino_query_id}": {
-      "post": {
-        "tags": [
-          "Petite Requête"
-        ],
-        "operationId": "cancel_query_handler",
-        "parameters": [
-          {
-            "name": "trino_query_id",
-            "in": "path",
-            "description": "Trino query ID to cancel",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "data_dock_id",
-            "in": "query",
-            "description": "Data Dock ID",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Query cancelled"
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Query not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/v1/tiny-query/copilot/generate": {
       "post": {
         "tags": [
@@ -47146,6 +47314,8 @@
         "tags": [
           "Petite Requête"
         ],
+        "summary": "Run a query and wait for its result",
+        "description": "The request stays silent for the whole run, so a gateway idle timeout\n(300 s on Cilium) cuts off a longer one: start those with\n`POST /api/v1/tiny-query/runs` and poll instead.",
         "operationId": "execute_query_handler",
         "requestBody": {
           "content": {
@@ -47180,6 +47350,16 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "query_id is already in use",
             "content": {
               "application/json": {
                 "schema": {
@@ -47243,6 +47423,62 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tiny-query/history/{history_id}/cancel": {
+      "post": {
+        "tags": [
+          "Petite Requête"
+        ],
+        "summary": "Cancel a running query by its history id — the `query_id` the caller sent\nto `/execute`, so it is known while the query runs.",
+        "operationId": "cancel_run_handler",
+        "parameters": [
+          {
+            "name": "history_id",
+            "in": "path",
+            "description": "Query history entry ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Query cancelled"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not started on the engine yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The query is no longer running",
             "content": {
               "application/json": {
                 "schema": {
@@ -47604,6 +47840,134 @@
         }
       }
     },
+    "/api/v1/tiny-query/runs": {
+      "post": {
+        "tags": [
+          "Petite Requête"
+        ],
+        "summary": "Start a query run",
+        "description": "Answers at once with the run's id; poll `GET /api/v1/tiny-query/runs/{query_id}`\nfor its outcome. Takes the same body as `POST /api/v1/tiny-query/execute`.",
+        "operationId": "start_run_handler",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecuteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Run started; poll GET /api/v1/tiny-query/runs/{query_id}",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryRun"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "query_id is already in use",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tiny-query/runs/{query_id}": {
+      "get": {
+        "tags": [
+          "Petite Requête"
+        ],
+        "summary": "Poll a query run",
+        "description": "Waits up to `wait_seconds` for the run to end, then answers where it stands:\n`running`, `completed` with the first page of rows, or `failed` with the\nstatus and message `POST /api/v1/tiny-query/execute` would have returned.",
+        "operationId": "get_run_handler",
+        "parameters": [
+          {
+            "name": "query_id",
+            "in": "path",
+            "description": "The run's id, as POST /api/v1/tiny-query/runs returned it",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "wait_seconds",
+            "in": "query",
+            "description": "Seconds to wait for the run to finish before answering `running`\n(0 to 30, default 0).",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0,
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Where the run stands",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryRun"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No run with this id for the caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/tiny-query/schema/{data_dock_id}": {
       "get": {
         "tags": [
@@ -47695,7 +48059,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "The caller has no usable subject",
             "content": {
               "application/json": {
                 "schema": {
@@ -54330,7 +54694,8 @@
           "compute_docks_enabled",
           "nextflow_enabled",
           "model_catalog_enabled",
-          "virtual_machines_enabled"
+          "virtual_machines_enabled",
+          "container_command_override_enabled"
         ]
       },
       "ConsoleSessionPhase": {
@@ -54367,6 +54732,13 @@
             "description": "With `image_source`: whether the default \"Git sync failed\" alert rule\nis wanted.",
             "nullable": true
           },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Main container arguments override. Empty = the image's CMD."
+          },
           "autoscaling": {
             "$ref": "#/components/schemas/AutoscalingSpec",
             "nullable": true
@@ -54382,6 +54754,13 @@
             "items": {
               "$ref": "#/components/schemas/BucketRefSpecResponse"
             }
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Main container entrypoint override. Empty = the image's ENTRYPOINT."
           },
           "cpu_limit": {
             "type": "string",
@@ -56152,9 +56531,23 @@
             "description": "With `image_source`: whether to create the default \"Git sync failed\"\nalert rule. Absent means yes.",
             "nullable": true
           },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Arguments passed to the main container's entrypoint. Empty (or omitted)\nkeeps the image's CMD."
+          },
           "autoscaling": {
             "$ref": "#/components/schemas/AutoscalingSpec",
             "nullable": true
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Entrypoint of the main container. Empty (or omitted) keeps the image's\nENTRYPOINT."
           },
           "custom_domains": {
             "type": "array",
@@ -56165,6 +56558,11 @@
           },
           "custom_resources": {
             "$ref": "#/components/schemas/CustomResourceInput",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "description": "Free-text description, at most 1000 characters. A blank value is the\nsame as leaving it out.",
             "nullable": true
           },
           "enabled": {
@@ -56229,7 +56627,7 @@
           },
           "name": {
             "type": "string",
-            "description": "Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen."
+            "description": "Display name shown in the console, at most 255 characters. Several apps\nmay share one; only `slug` is unique."
           },
           "persistence": {
             "type": "array",
@@ -56270,6 +56668,18 @@
             "items": {
               "$ref": "#/components/schemas/SecretRefInput"
             }
+          },
+          "slug": {
+            "type": "string",
+            "description": "The app's identifier, unique in its environment, used in its URL and\nKubernetes resource names; it cannot change later. Lowercase letters,\ndigits and single hyphens, not starting or ending with a hyphen, at most\n49 characters. Derived from `name` when omitted, so a `name` that is\nalready a valid slug is used as is.",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tags shown on the app: at most 20, none blank, each at most 64 characters."
           }
         }
       },
@@ -56529,7 +56939,7 @@
           },
           "inference_model": {
             "type": "string",
-            "description": "Provider-qualified opencode model id the agent defaults to, e.g.\n`deepseek/deepseek-chat` or `anthropic/claude-3.5-sonnet`. When omitted,\nthe workstation entrypoint's curated default for the provider applies.",
+            "description": "Provider-qualified opencode model id the agent defaults to, e.g.\n`<provider>/<model>`. When omitted,\nthe workstation entrypoint's curated default for the provider applies.",
             "nullable": true
           },
           "inference_provider": {
@@ -57055,7 +57465,7 @@
       },
       "CreateIcebergTableMetadataRequest": {
         "type": "object",
-        "description": "Request to create Iceberg table metadata.\n\nThe modern flow is structured: the client sends `columns`,\n`medallion_tier`, and optional partitioning/sort/properties; the backend\ngenerates the DDL, executes it, saves metadata, and materializes the\nTrinoTable CRD from the same structured input.\n\n`ddl_statement` is kept as an optional backward-compatibility field for\ncallers that still generate DDL client-side. When both are present,\nstructured fields win and `ddl_statement` is ignored.",
+        "description": "Request to create an Iceberg table. The backend renders the DDL from\n`columns`, saves the metadata and materializes the TrinoTable CRD from the\nsame input. `columns` is required: a request without it gets a 400.",
         "required": [
           "schema_id",
           "table_name",
@@ -57071,6 +57481,8 @@
           },
           "ddl_statement": {
             "type": "string",
+            "description": "Ignored: the DDL is rendered from `columns`.",
+            "deprecated": true,
             "nullable": true
           },
           "description": {
@@ -58200,10 +58612,16 @@
         ],
         "properties": {
           "client_id": {
-            "type": "string"
+            "type": "string",
+            "description": "The Keycloak client id, also the name of the `ServiceAccount` resource:\nlowercase letters, digits and hyphens. Clients usually derive it from\n`display_name` as a slug."
           },
           "description": {
             "type": "string",
+            "nullable": true
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Human-readable name shown in the console; any characters. Defaults to\n`client_id`.",
             "nullable": true
           },
           "enabled": {
@@ -59611,6 +60029,11 @@
             "type": "string",
             "nullable": true
           },
+          "operator_identity_subject": {
+            "type": "string",
+            "description": "JWT `sub` of the dock's `<dock>-trino-oauth-sa`, written by the operator.",
+            "nullable": true
+          },
           "port": {
             "type": "integer",
             "format": "int32",
@@ -60044,6 +60467,44 @@
           "object_storage",
           "s3_gateway"
         ]
+      },
+      "DataVerb": {
+        "type": "string",
+        "description": "A table verb; declaration order is the order verb lists are emitted in.",
+        "enum": [
+          "describe",
+          "select",
+          "insert",
+          "update",
+          "delete",
+          "annotate",
+          "alter",
+          "create",
+          "drop"
+        ]
+      },
+      "DataVerbDecision": {
+        "type": "object",
+        "description": "Whether the caller may exercise one verb on a table, and why not.",
+        "required": [
+          "verb",
+          "allowed",
+          "reasons"
+        ],
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RefusalReason"
+            }
+          },
+          "verb": {
+            "$ref": "#/components/schemas/DataVerb"
+          }
+        }
       },
       "DeclaredLink": {
         "type": "object",
@@ -60858,6 +61319,38 @@
           "deny"
         ]
       },
+      "EffectiveDataAccessResponse": {
+        "type": "object",
+        "required": [
+          "data_dock_id",
+          "catalog",
+          "schema",
+          "table",
+          "verbs"
+        ],
+        "properties": {
+          "catalog": {
+            "type": "string"
+          },
+          "data_dock_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "table": {
+            "type": "string"
+          },
+          "verbs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataVerbDecision"
+            },
+            "description": "One decision per verb, in the order describe, select, insert, update,\ndelete, annotate, alter, create, drop."
+          }
+        }
+      },
       "EffectiveSecuritySettingsResponse": {
         "type": "object",
         "description": "Response for effective security settings.",
@@ -61209,13 +61702,20 @@
             "format": "int64",
             "nullable": true
           },
+          "query_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Id for the run's history entry, chosen by the caller so it can cancel\nthe run while it executes. Generated server-side when absent.",
+            "nullable": true
+          },
           "sql": {
             "type": "string"
           },
           "timeout_seconds": {
             "type": "integer",
             "format": "int64",
-            "minimum": 0,
+            "description": "Seconds before the statement is cancelled. Must sit inside the range\n`GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted,\nthe server default applies.",
+            "minimum": 1,
             "nullable": true
           }
         }
@@ -63794,6 +64294,10 @@
               "$ref": "#/components/schemas/HfCollumn"
             }
           },
+          "is_view": {
+            "type": "boolean",
+            "description": "The relation is a view, not a base table."
+          },
           "schema_name": {
             "type": "string"
           },
@@ -64224,6 +64728,40 @@
           "trigger_source": {
             "type": "string",
             "description": "`scheduled` or `manual`."
+          }
+        }
+      },
+      "IcebergOptimizeRunsPage": {
+        "type": "object",
+        "description": "One page of `GET /data-containers/{data_container_id}/optimize/history`.\n\nSame pagination contract as `PipelinesPage` (`data`/`total`/`page`/`limit`).",
+        "required": [
+          "data",
+          "total",
+          "page",
+          "limit"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IcebergOptimizeRun"
+            },
+            "description": "Newest first."
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Page size actually served."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Zero-based page index actually served."
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Every run of this catalog, ignoring `page`/`limit`."
           }
         }
       },
@@ -67825,7 +68363,7 @@
           },
           "id": {
             "type": "string",
-            "description": "\"providerID/modelID\", e.g. \"openrouter/anthropic/claude-3.5-sonnet\"."
+            "description": "\"providerID/modelID\", e.g. \"openrouter/<provider>/<model>\"."
           },
           "is_default": {
             "type": "boolean",
@@ -69618,7 +70156,8 @@
           "compute_docks_enabled",
           "model_catalog_enabled",
           "nextflow_enabled",
-          "virtual_machines_enabled"
+          "virtual_machines_enabled",
+          "container_command_override_enabled"
         ]
       },
       "OrgFeatureState": {
@@ -70474,6 +71013,14 @@
             "description": "Enable or disable the default \"Git sync failed\" alert rule of an app\nwith a Git source. Omit to leave it unchanged.",
             "nullable": true
           },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Main container arguments. PATCH semantics: `null` (omit) leaves the\ncurrent value alone; an empty array clears it back to the image's CMD;\na non-empty array replaces it.",
+            "nullable": true
+          },
           "autoscaling": {
             "$ref": "#/components/schemas/AutoscalingSpec",
             "nullable": true
@@ -70491,6 +71038,19 @@
           "clear_metrics": {
             "type": "boolean",
             "description": "When `true`, removes the metrics declaration. Mutually exclusive with\n`metrics`.",
+            "nullable": true
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Main container entrypoint. PATCH semantics: `null` (omit) leaves the\ncurrent value alone; an empty array clears it back to the image's\nENTRYPOINT; a non-empty array replaces it.",
+            "nullable": true
+          },
+          "confirm_volume_deletion": {
+            "type": "boolean",
+            "description": "Must be `true` to lower the replica reservation (`replicas`, or\n`autoscaling.maxReplicas` for an autoscaled app) of an app with a\n`perReplica` volume: the volumes of the replicas above the new\nreservation are deleted once those replicas are gone, with their data.\nWithout it such a patch is refused with 400. Stopping the app\n(`enabled: false`) keeps every volume and needs no confirmation.",
             "nullable": true
           },
           "custom_domains": {
@@ -70631,12 +71191,12 @@
         "properties": {
           "description": {
             "type": "string",
-            "description": "Optional free-text description. Pass `null` to clear an existing description.",
+            "description": "Optional free-text description, at most 1000 characters. Pass `null` (or a\nblank value) to clear an existing description.",
             "nullable": true
           },
           "name": {
             "type": "string",
-            "description": "Human-readable display name. Must not be empty when provided.",
+            "description": "Human-readable display name. Must not be empty when provided; at most 255 characters.",
             "nullable": true
           },
           "tags": {
@@ -70644,7 +71204,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Replacement tag list. Pass an empty array to clear all tags.",
+            "description": "Replacement tag list: at most 20, none blank, each at most 64 characters.\nPass an empty array to clear all tags.",
             "nullable": true
           }
         }
@@ -71288,15 +71848,28 @@
           }
         }
       },
+      "PersistenceAccess": {
+        "type": "string",
+        "description": "How the replicas of a `ContainerApp` reach one persistent volume.",
+        "enum": [
+          "exclusive",
+          "shared",
+          "perReplica"
+        ]
+      },
       "PersistenceInput": {
         "type": "object",
-        "description": "One persistent volume attached to the container.\n\nLifecycle is coupled to the `ContainerApp` — deleting the app deletes the\nPVC, which in turn releases the PV per its StorageClass `reclaimPolicy`.\nPVCs are always `ReadWriteOnce`; `size` and `storageClass` are immutable\nafter creation (volume expansion is out of scope for v1).",
+        "description": "One persistent volume attached to the container.\n\nLifecycle is coupled to the `ContainerApp` — deleting the app deletes the\nPVC, which in turn releases the PV per its StorageClass `reclaimPolicy`.\n`size`, `storageClass` and `access` are immutable after creation (volume\nexpansion is out of scope for v1).",
         "required": [
           "name",
           "mount_path",
           "size"
         ],
         "properties": {
+          "access": {
+            "$ref": "#/components/schemas/PersistenceAccess",
+            "nullable": true
+          },
           "mount_path": {
             "type": "string",
             "description": "Absolute filesystem path inside the container, e.g. `/data`."
@@ -71322,9 +71895,13 @@
         "required": [
           "name",
           "mount_path",
-          "size"
+          "size",
+          "access"
         ],
         "properties": {
+          "access": {
+            "$ref": "#/components/schemas/PersistenceAccess"
+          },
           "mount_path": {
             "type": "string"
           },
@@ -71975,7 +72552,7 @@
           },
           "model": {
             "type": "string",
-            "description": "Model to run this turn on, as \"providerID/modelID\" (e.g.\n\"openrouter/anthropic/claude-3.5-sonnet\"). Split on the FIRST slash.\nOmitted → opencode uses the workstation default model.",
+            "description": "Model to run this turn on, as \"providerID/modelID\" (e.g.\n\"openrouter/<provider>/<model>\"). Split on the FIRST slash.\nOmitted → opencode uses the workstation default model.",
             "nullable": true
           }
         }
@@ -72882,6 +73459,64 @@
           }
         }
       },
+      "QueryRun": {
+        "type": "object",
+        "required": [
+          "query_id",
+          "status"
+        ],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/QueryRunError",
+            "nullable": true
+          },
+          "query_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "result": {
+            "$ref": "#/components/schemas/QueryResult",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/QueryRunStatus"
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The timeout the run executes with, in seconds. Absent when this\nconsole instance no longer tracks the run.",
+            "minimum": 0,
+            "nullable": true
+          }
+        }
+      },
+      "QueryRunError": {
+        "type": "object",
+        "description": "Why a run failed: the status and message `POST /api/v1/tiny-query/execute`\nwould have answered with.",
+        "required": [
+          "status",
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "QueryRunStatus": {
+        "type": "string",
+        "description": "Where a run started with `POST /api/v1/tiny-query/runs` stands.",
+        "enum": [
+          "running",
+          "completed",
+          "failed"
+        ]
+      },
       "QuestionInfo": {
         "type": "object",
         "description": "One question inside a pending question request.",
@@ -73254,6 +73889,21 @@
             "minimum": 0
           }
         }
+      },
+      "RefusalReason": {
+        "type": "string",
+        "description": "Why the dock's policy refuses a request.",
+        "enum": [
+          "grant",
+          "read_only",
+          "exposure",
+          "sensitivity",
+          "labels",
+          "office_hours",
+          "impersonation",
+          "maintenance",
+          "agent_scope"
+        ]
       },
       "RegisterInvitationRequest": {
         "type": "object",
@@ -77844,6 +78494,32 @@
           "bytes"
         ]
       },
+      "TinyQueryLimitsResponse": {
+        "type": "object",
+        "description": "Timeout range the execute endpoint accepts, in seconds.",
+        "required": [
+          "min_timeout_seconds",
+          "max_timeout_seconds",
+          "default_timeout_seconds"
+        ],
+        "properties": {
+          "default_timeout_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "max_timeout_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "min_timeout_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
       "ToolPermission": {
         "type": "object",
         "description": "One tool's standing permission. `tool` is an opencode tool key (e.g. `bash`,\n`edit`, `read`).",
@@ -78376,6 +79052,13 @@
           "total_count": {
             "type": "integer",
             "format": "int32"
+          },
+          "unavailable_data_docks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Docks left out because their policy engine could not say what the caller may see."
           }
         }
       },
@@ -81078,6 +81761,9 @@
           "resource": {
             "type": "string",
             "nullable": true
+          },
+          "errors": {
+            "description": "Validation detail of a 422: a string or a map of field errors"
           }
         }
       }
