@@ -57,4 +57,60 @@ impl ChartOptions {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `format`.
+    #[must_use]
+    pub fn format(mut self, format: impl Into<ValueFormat>) -> Self {
+        self.format = Some(format.into());
+        self
+    }
+
+    /// Sets `legend`.
+    #[must_use]
+    pub fn legend(mut self, legend: impl Into<bool>) -> Self {
+        self.legend = Some(legend.into());
+        self
+    }
+
+    /// Sets `stacked`.
+    #[must_use]
+    pub fn stacked(mut self, stacked: impl Into<bool>) -> Self {
+        self.stacked = Some(stacked.into());
+        self
+    }
+
+    /// Sets `target`.
+    #[must_use]
+    pub fn target(mut self, target: impl Into<f64>) -> Self {
+        self.target = Some(target.into());
+        self
+    }
+
+    /// Sets `text`.
+    #[must_use]
+    pub fn text(mut self, text: impl Into<String>) -> Self {
+        self.text = Some(text.into());
+        self
+    }
+
+    /// Sets `thresholds`.
+    #[must_use]
+    pub fn thresholds(mut self, thresholds: impl Into<Vec<KpiThreshold>>) -> Self {
+        self.thresholds = Some(thresholds.into());
+        self
+    }
+
+    /// Sets `unit`.
+    #[must_use]
+    pub fn unit(mut self, unit: impl Into<String>) -> Self {
+        self.unit = Some(unit.into());
+        self
+    }
+
+    /// Sets `x_is_time`.
+    #[must_use]
+    pub fn x_is_time(mut self, x_is_time: impl Into<bool>) -> Self {
+        self.x_is_time = Some(x_is_time.into());
+        self
+    }
 }

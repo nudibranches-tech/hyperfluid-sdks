@@ -4,10 +4,12 @@
 Every operation of the API, as a method of a `Hyperfluid` client (`client` below), by
 resource. A `Call<T>` resolves to `Result<T>` when awaited, and to the status and headers too
 with `.with_response()`; `with_options(RequestOptions)` on a resource sets the headers, timeout,
-retries or idempotency key of its calls. Models are in [`src/models`](src/models), and the
-options structs next to their resource.
+retries or idempotency key of its calls. A paginated list returns a `PageCall<Body, Item>`:
+awaited, a `Page` that dereferences to the body (`page.field`) and lists `page.items()`, with
+`next_page()`; `.items()` streams every item across pages and `.pages()` every page. Models are
+in [`src/models`](src/models), and the options structs next to their resource.
 
-[Accept invitation](#accept-invitation) · [Ai agents](#ai-agents) · [Airflow connections](#airflow-connections) · [Airflows](#airflows) · [Alert rules](#alert-rules) · [Alerting settings](#alerting-settings) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Atlas](#atlas) · [Audit logs](#audit-logs) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create signup request](#create-signup-request) · [Dagsters](#dagsters) · [Dashboards](#dashboards) · [Data docks](#data-docks) · [Decline invitation](#decline-invitation) · [Dev workstations](#dev-workstations) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress allowlists](#dev-workstations-egress-allowlists) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Domain verifications](#domain-verifications) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Hf key value caches](#hf-key-value-caches) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg optimize](#iceberg-optimize) · [Identity providers](#identity-providers) · [Kafka services](#kafka-services) · [Kafka topics](#kafka-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql imports](#managed-postgresql-imports) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Newsletter](#newsletter) · [Nextflow](#nextflow) · [Ontology](#ontology) · [Open data](#open-data) · [Org storage](#org-storage) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry](#registry) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security api](#security-api) · [Service accounts](#service-accounts) · [Service links](#service-links) · [Shared models](#shared-models) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Table classifications](#table-classifications) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [User attributes](#user-attributes) · [Verify signup request](#verify-signup-request) · [Workload security](#workload-security) · [Workstation templates](#workstation-templates)
+[Accept invitation](#accept-invitation) · [Ai agents](#ai-agents) · [Ai agents sessions](#ai-agents-sessions) · [Airflow connections](#airflow-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decline invitation](#decline-invitation) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress allowlists](#dev-workstations-egress-allowlists) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Hf key value caches](#hf-key-value-caches) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Kafka services](#kafka-services) · [Kafka topics](#kafka-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql imports](#managed-postgresql-imports) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Org storage zones](#org-storage-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security api](#security-api) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Shared models](#shared-models) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [User attributes](#user-attributes) · [Verify signup request](#verify-signup-request) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Workload security](#workload-security) · [Workload security settings](#workload-security-settings) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates)
 
 ## Accept invitation
 
@@ -32,9 +34,16 @@ options structs next to their resource.
 | `client.ai_agents().ask(organization_id: uuid::Uuid, id: uuid::Uuid, ask_ai_agent_request: AskAiAgentRequest) -> Call<AskAiAgentResponse>` | `POST /api/v1/organizations/{organization_id}/ai-agents/{id}/ask` | [`AskAiAgentResponse`](src/models/ask_ai_agent_response.rs) |
 | `client.ai_agents().list_mail_stats(organization_id: uuid::Uuid, id: uuid::Uuid) -> Call<AiAgentMailStatsResponse>` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/mail-stats` | [`AiAgentMailStatsResponse`](src/models/ai_agent_mail_stats_response.rs) |
 | `client.ai_agents().retrieve_memory(organization_id: uuid::Uuid, id: uuid::Uuid) -> Call<AiAgentMemoryResponse>` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/memory` | [`AiAgentMemoryResponse`](src/models/ai_agent_memory_response.rs) |
-| `client.ai_agents().list_sessions(organization_id: uuid::Uuid, id: uuid::Uuid) -> Call<AiAgentSessionsResponse>` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions` | [`AiAgentSessionsResponse`](src/models/ai_agent_sessions_response.rs) |
-| `client.ai_agents().retrieve_session(organization_id: uuid::Uuid, id: uuid::Uuid, session_id: uuid::Uuid) -> Call<AiAgentSessionTurnsResponse>` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}` | [`AiAgentSessionTurnsResponse`](src/models/ai_agent_session_turns_response.rs) |
-| `client.ai_agents().delete_session(organization_id: uuid::Uuid, id: uuid::Uuid, session_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}` | nothing |
+
+### Ai agents sessions
+
+[`client.ai_agents().sessions()`](src/api/ai_agents_sessions.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ai_agents().sessions().list(organization_id: uuid::Uuid, id: uuid::Uuid) -> Call<AiAgentSessionsResponse>` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions` | [`AiAgentSessionsResponse`](src/models/ai_agent_sessions_response.rs) |
+| `client.ai_agents().sessions().retrieve(organization_id: uuid::Uuid, id: uuid::Uuid, session_id: uuid::Uuid) -> Call<AiAgentSessionTurnsResponse>` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}` | [`AiAgentSessionTurnsResponse`](src/models/ai_agent_session_turns_response.rs) |
+| `client.ai_agents().sessions().delete(organization_id: uuid::Uuid, id: uuid::Uuid, session_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}` | nothing |
 
 ## Airflow connections
 
@@ -60,11 +69,18 @@ options structs next to their resource.
 | `client.airflows().delete_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/airflows/{instance_id}/crd` | nothing |
 | `client.airflows().update_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid, patch_airflow_crd_request_body: PatchAirflowCrdRequestBody) -> Call<()>` | `PATCH /api/v1/organizations/{organization_id}/airflows/{instance_id}/crd` | nothing |
 | `client.airflows().list_logs(organization_id: uuid::Uuid, instance_id: uuid::Uuid, options: impl Into<Option<AirflowsListLogsOptions>>) -> Call<EventStream>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/logs` | event stream |
-| `client.airflows().list_pods(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<Vec<AirflowPodResponse>>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods` | [`AirflowPodResponse`](src/models/airflow_pod_response.rs) list |
-| `client.airflows().list_pod_logs(organization_id: uuid::Uuid, instance_id: uuid::Uuid, pod_name: &str, options: impl Into<Option<AirflowsListPodLogsOptions>>) -> Call<EventStream>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs` | event stream |
 | `client.airflows().restart(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/restart` | nothing |
 | `client.airflows().list(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<Vec<AirflowResponse>>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](src/models/airflow_response.rs) list |
 | `client.airflows().create_crd(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, create_airflow_crd_request_body: CreateAirflowCrdRequestBody) -> Call<AirflowResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows/crd` | [`AirflowResponse`](src/models/airflow_response.rs) |
+
+### Airflows pods
+
+[`client.airflows().pods()`](src/api/airflows_pods.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.airflows().pods().list(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<Vec<AirflowPodResponse>>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods` | [`AirflowPodResponse`](src/models/airflow_pod_response.rs) list |
+| `client.airflows().pods().list_logs(organization_id: uuid::Uuid, instance_id: uuid::Uuid, pod_name: &str, options: impl Into<Option<AirflowsPodsListLogsOptions>>) -> Call<EventStream>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs` | event stream |
 
 ## Alert rules
 
@@ -73,10 +89,17 @@ options structs next to their resource.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.alert_rules().list_organization_alerting_alertable_panels(organization_id: uuid::Uuid) -> Call<Vec<AlertablePanelDto>>` | `GET /api/v1/organizations/{organization_id}/alerting/alertable-panels` | [`AlertablePanelDto`](src/models/alertable_panel_dto.rs) list |
-| `client.alert_rules().list_organization_alerting_rules(organization_id: uuid::Uuid) -> Call<Vec<AlertRuleDto>>` | `GET /api/v1/organizations/{organization_id}/alerting/rules` | [`AlertRuleDto`](src/models/alert_rule_dto.rs) list |
-| `client.alert_rules().create_organization_alerting_rule(organization_id: uuid::Uuid, alert_rule_body: AlertRuleBody) -> Call<AlertRuleDto>` | `POST /api/v1/organizations/{organization_id}/alerting/rules` | [`AlertRuleDto`](src/models/alert_rule_dto.rs) |
-| `client.alert_rules().update_organization_alerting_rule(organization_id: uuid::Uuid, rule_id: uuid::Uuid, alert_rule_body: AlertRuleBody) -> Call<AlertRuleDto>` | `PUT /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}` | [`AlertRuleDto`](src/models/alert_rule_dto.rs) |
-| `client.alert_rules().delete_organization_alerting_rule(organization_id: uuid::Uuid, rule_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}` | nothing |
+
+### Alert rules rules
+
+[`client.alert_rules().rules()`](src/api/alert_rules_rules.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alert_rules().rules().list(organization_id: uuid::Uuid) -> Call<Vec<AlertRuleDto>>` | `GET /api/v1/organizations/{organization_id}/alerting/rules` | [`AlertRuleDto`](src/models/alert_rule_dto.rs) list |
+| `client.alert_rules().rules().create(organization_id: uuid::Uuid, alert_rule_body: AlertRuleBody) -> Call<AlertRuleDto>` | `POST /api/v1/organizations/{organization_id}/alerting/rules` | [`AlertRuleDto`](src/models/alert_rule_dto.rs) |
+| `client.alert_rules().rules().update(organization_id: uuid::Uuid, rule_id: uuid::Uuid, alert_rule_body: AlertRuleBody) -> Call<AlertRuleDto>` | `PUT /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}` | [`AlertRuleDto`](src/models/alert_rule_dto.rs) |
+| `client.alert_rules().rules().delete(organization_id: uuid::Uuid, rule_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}` | nothing |
 
 ## Alerting settings
 
@@ -84,17 +107,38 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.alerting_settings().list_organization_alerting_bindings(organization_id: uuid::Uuid) -> Call<Vec<SignalBindingsDto>>` | `GET /api/v1/organizations/{organization_id}/alerting/bindings` | [`SignalBindingsDto`](src/models/signal_bindings_dto.rs) list |
-| `client.alerting_settings().update_organization_alerting_binding(organization_id: uuid::Uuid, signal: &str, set_bindings_body: SetBindingsBody) -> Call<()>` | `PUT /api/v1/organizations/{organization_id}/alerting/bindings/{signal}` | nothing |
-| `client.alerting_settings().list_organization_alerting_channels(organization_id: uuid::Uuid) -> Call<Vec<NotificationChannelDto>>` | `GET /api/v1/organizations/{organization_id}/alerting/channels` | [`NotificationChannelDto`](src/models/notification_channel_dto.rs) list |
-| `client.alerting_settings().create_organization_alerting_channel(organization_id: uuid::Uuid, channel_body: ChannelBody) -> Call<NotificationChannelDto>` | `POST /api/v1/organizations/{organization_id}/alerting/channels` | [`NotificationChannelDto`](src/models/notification_channel_dto.rs) |
-| `client.alerting_settings().update_organization_alerting_channel(organization_id: uuid::Uuid, channel_id: uuid::Uuid, channel_body: ChannelBody) -> Call<NotificationChannelDto>` | `PUT /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}` | [`NotificationChannelDto`](src/models/notification_channel_dto.rs) |
-| `client.alerting_settings().delete_organization_alerting_channel(organization_id: uuid::Uuid, channel_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}` | nothing |
-| `client.alerting_settings().test_organization_alerting_channel(organization_id: uuid::Uuid, channel_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}/test` | nothing |
 | `client.alerting_settings().list_organization_alerting_events(organization_id: uuid::Uuid, options: impl Into<Option<AlertingSettingsListOrganizationAlertingEventsOptions>>) -> Call<Vec<AlertEventDto>>` | `GET /api/v1/organizations/{organization_id}/alerting/events` | [`AlertEventDto`](src/models/alert_event_dto.rs) list |
-| `client.alerting_settings().list_organization_alerting_thresholds(organization_id: uuid::Uuid) -> Call<Vec<SignalThresholdsDto>>` | `GET /api/v1/organizations/{organization_id}/alerting/thresholds` | [`SignalThresholdsDto`](src/models/signal_thresholds_dto.rs) list |
-| `client.alerting_settings().update_organization_alerting_threshold(organization_id: uuid::Uuid, signal: &str, set_thresholds_body: SetThresholdsBody) -> Call<SignalThresholdsDto>` | `PUT /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}` | [`SignalThresholdsDto`](src/models/signal_thresholds_dto.rs) |
-| `client.alerting_settings().delete_organization_alerting_threshold(organization_id: uuid::Uuid, signal: &str) -> Call<SignalThresholdsDto>` | `DELETE /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}` | [`SignalThresholdsDto`](src/models/signal_thresholds_dto.rs) |
+
+### Alerting settings bindings
+
+[`client.alerting_settings().bindings()`](src/api/alerting_settings_bindings.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alerting_settings().bindings().list(organization_id: uuid::Uuid) -> Call<Vec<SignalBindingsDto>>` | `GET /api/v1/organizations/{organization_id}/alerting/bindings` | [`SignalBindingsDto`](src/models/signal_bindings_dto.rs) list |
+| `client.alerting_settings().bindings().update(organization_id: uuid::Uuid, signal: &str, set_bindings_body: SetBindingsBody) -> Call<()>` | `PUT /api/v1/organizations/{organization_id}/alerting/bindings/{signal}` | nothing |
+
+### Alerting settings channels
+
+[`client.alerting_settings().channels()`](src/api/alerting_settings_channels.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alerting_settings().channels().list(organization_id: uuid::Uuid) -> Call<Vec<NotificationChannelDto>>` | `GET /api/v1/organizations/{organization_id}/alerting/channels` | [`NotificationChannelDto`](src/models/notification_channel_dto.rs) list |
+| `client.alerting_settings().channels().create(organization_id: uuid::Uuid, channel_body: ChannelBody) -> Call<NotificationChannelDto>` | `POST /api/v1/organizations/{organization_id}/alerting/channels` | [`NotificationChannelDto`](src/models/notification_channel_dto.rs) |
+| `client.alerting_settings().channels().update(organization_id: uuid::Uuid, channel_id: uuid::Uuid, channel_body: ChannelBody) -> Call<NotificationChannelDto>` | `PUT /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}` | [`NotificationChannelDto`](src/models/notification_channel_dto.rs) |
+| `client.alerting_settings().channels().delete(organization_id: uuid::Uuid, channel_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}` | nothing |
+| `client.alerting_settings().channels().test(organization_id: uuid::Uuid, channel_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}/test` | nothing |
+
+### Alerting settings thresholds
+
+[`client.alerting_settings().thresholds()`](src/api/alerting_settings_thresholds.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alerting_settings().thresholds().list(organization_id: uuid::Uuid) -> Call<Vec<SignalThresholdsDto>>` | `GET /api/v1/organizations/{organization_id}/alerting/thresholds` | [`SignalThresholdsDto`](src/models/signal_thresholds_dto.rs) list |
+| `client.alerting_settings().thresholds().update(organization_id: uuid::Uuid, signal: &str, set_thresholds_body: SetThresholdsBody) -> Call<SignalThresholdsDto>` | `PUT /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}` | [`SignalThresholdsDto`](src/models/signal_thresholds_dto.rs) |
+| `client.alerting_settings().thresholds().delete(organization_id: uuid::Uuid, signal: &str) -> Call<SignalThresholdsDto>` | `DELETE /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}` | [`SignalThresholdsDto`](src/models/signal_thresholds_dto.rs) |
 
 ## Api keys
 
@@ -138,12 +182,19 @@ options structs next to their resource.
 | `client.atlas().retrieve_organization_doc_article(organization_id: uuid::Uuid, doc_id: &str, options: impl Into<Option<AtlasRetrieveOrganizationDocArticleOptions>>) -> Call<AtlasArticle>` | `GET /api/v1/organizations/{organization_id}/docs/articles/{doc_id}` | [`AtlasArticle`](src/models/atlas_article.rs) |
 | `client.atlas().retrieve_organization_doc_asset(organization_id: uuid::Uuid, asset_id: &str) -> Call<Bytes>` | `GET /api/v1/organizations/{organization_id}/docs/assets/{asset_id}` | bytes |
 | `client.atlas().docs_assistant_organization(organization_id: uuid::Uuid, atlas_assistant_request: AtlasAssistantRequest) -> Call<AtlasAssistantResponse>` | `POST /api/v1/organizations/{organization_id}/docs/assistant` | [`AtlasAssistantResponse`](src/models/atlas_assistant_response.rs) |
-| `client.atlas().update_organization_doc_entry(organization_id: uuid::Uuid, entry_id: uuid::Uuid, atlas_save_entry: AtlasSaveEntry) -> Call<AtlasEntry>` | `PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}` | [`AtlasEntry`](src/models/atlas_entry.rs) |
-| `client.atlas().delete_organization_doc_entry(organization_id: uuid::Uuid, entry_id: uuid::Uuid, options: AtlasDeleteOrganizationDocEntryOptions) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}` | nothing |
-| `client.atlas().list_organization_doc_entry_history(organization_id: uuid::Uuid, entry_id: uuid::Uuid, options: impl Into<Option<AtlasListOrganizationDocEntryHistoryOptions>>) -> Call<Vec<AtlasProcedureRevision>>` | `GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history` | [`AtlasProcedureRevision`](src/models/atlas_procedure_revision.rs) list |
 | `client.atlas().retrieve_organization_docs_manifest(organization_id: uuid::Uuid, options: impl Into<Option<AtlasRetrieveOrganizationDocsManifestOptions>>) -> Call<AtlasManifest>` | `GET /api/v1/organizations/{organization_id}/docs/manifest` | [`AtlasManifest`](src/models/atlas_manifest.rs) |
 | `client.atlas().list_organization_docs(organization_id: uuid::Uuid) -> Call<AtlasWorkspace>` | `GET /api/v1/organizations/{organization_id}/docs/me` | [`AtlasWorkspace`](src/models/atlas_workspace.rs) |
 | `client.atlas().docs_search_organization(organization_id: uuid::Uuid, atlas_search_request: AtlasSearchRequest) -> Call<AtlasSearchResponse>` | `POST /api/v1/organizations/{organization_id}/docs/search` | [`AtlasSearchResponse`](src/models/atlas_search_response.rs) |
+
+### Atlas entries
+
+[`client.atlas().entries()`](src/api/atlas_entries.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.atlas().entries().update(organization_id: uuid::Uuid, entry_id: uuid::Uuid, atlas_save_entry: AtlasSaveEntry) -> Call<AtlasEntry>` | `PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}` | [`AtlasEntry`](src/models/atlas_entry.rs) |
+| `client.atlas().entries().delete(organization_id: uuid::Uuid, entry_id: uuid::Uuid, options: AtlasEntriesDeleteOptions) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}` | nothing |
+| `client.atlas().entries().list_history(organization_id: uuid::Uuid, entry_id: uuid::Uuid, options: impl Into<Option<AtlasEntriesListHistoryOptions>>) -> Call<Vec<AtlasProcedureRevision>>` | `GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history` | [`AtlasProcedureRevision`](src/models/atlas_procedure_revision.rs) list |
 
 ## Audit logs
 
@@ -151,12 +202,19 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.audit_logs().get_audit_logs_handler(options: AuditLogsGetAuditLogsHandlerOptions) -> Call<PaginatedResponseListAuditLogItem>` | `GET /api/v1/audit-logs` | [`PaginatedResponseListAuditLogItem`](src/models/paginated_response_list_audit_log_item.rs) |
-| `client.audit_logs().get_audit_log_handler(organization_id: uuid::Uuid, options: impl Into<Option<AuditLogsGetAuditLogHandlerOptions>>) -> Call<PaginatedResponseAuditEntry>` | `GET /api/v1/orgs/{organization_id}/audit-log` | [`PaginatedResponseAuditEntry`](src/models/paginated_response_audit_entry.rs) |
+| `client.audit_logs().get_audit_logs_handler(options: AuditLogsGetAuditLogsHandlerOptions) -> PageCall<AuditLogPageListAuditLogItem, AuditLogPageListAuditLogItemDataItem>` | `GET /api/v1/audit-logs` | [`AuditLogPageListAuditLogItem`](src/models/audit_log_page_list_audit_log_item.rs) page of [`AuditLogPageListAuditLogItemDataItem`](src/models/audit_log_page_list_audit_log_item_data_item.rs) |
+| `client.audit_logs().get_audit_log_handler(organization_id: uuid::Uuid, options: impl Into<Option<AuditLogsGetAuditLogHandlerOptions>>) -> PageCall<AuditLogPageAuditEntry, AuditLogPageAuditEntryDataItem>` | `GET /api/v1/orgs/{organization_id}/audit-log` | [`AuditLogPageAuditEntry`](src/models/audit_log_page_audit_entry.rs) page of [`AuditLogPageAuditEntryDataItem`](src/models/audit_log_page_audit_entry_data_item.rs) |
 | `client.audit_logs().retrieve_freshness(organization_id: uuid::Uuid) -> Call<AuditLogFreshness>` | `GET /api/v1/orgs/{organization_id}/audit-log/freshness` | [`AuditLogFreshness`](src/models/audit_log_freshness.rs) |
 | `client.audit_logs().retrieve_live(organization_id: uuid::Uuid, options: impl Into<Option<AuditLogsRetrieveLiveOptions>>) -> Call<LiveAuditLog>` | `GET /api/v1/orgs/{organization_id}/audit-log/live` | [`LiveAuditLog`](src/models/live_audit_log.rs) |
-| `client.audit_logs().list_security_decisions(organization_id: uuid::Uuid, options: impl Into<Option<AuditLogsListSecurityDecisionsOptions>>) -> Call<ListSecurityDecisionsResponse>` | `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions` | [`ListSecurityDecisionsResponse`](src/models/list_security_decisions_response.rs) |
-| `client.audit_logs().retrieve_security_decisions_summary(organization_id: uuid::Uuid, options: AuditLogsRetrieveSecurityDecisionsSummaryOptions) -> Call<SecuritySummaryResponse>` | `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary` | [`SecuritySummaryResponse`](src/models/security_summary_response.rs) |
+
+### Audit logs security decisions
+
+[`client.audit_logs().security_decisions()`](src/api/audit_logs_security_decisions.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.audit_logs().security_decisions().list(organization_id: uuid::Uuid, options: impl Into<Option<AuditLogsSecurityDecisionsListOptions>>) -> PageCall<ListSecurityDecisionsResponse, SecurityDecisionLogResponse>` | `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions` | [`ListSecurityDecisionsResponse`](src/models/list_security_decisions_response.rs) page of [`SecurityDecisionLogResponse`](src/models/security_decision_log_response.rs) |
+| `client.audit_logs().security_decisions().retrieve_summary(organization_id: uuid::Uuid, options: AuditLogsSecurityDecisionsRetrieveSummaryOptions) -> Call<SecuritySummaryResponse>` | `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary` | [`SecuritySummaryResponse`](src/models/security_summary_response.rs) |
 
 ## Authorization
 
@@ -235,14 +293,29 @@ options structs next to their resource.
 | `client.buckets().archive_import_abort_multipart(harbor_id: uuid::Uuid, bucket_name: &str, abort_multipart_upload_request: AbortMultipartUploadRequest) -> Call<()>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/abort-multipart` | nothing |
 | `client.buckets().archive_import_complete_multipart(harbor_id: uuid::Uuid, bucket_name: &str, complete_multipart_upload_request: CompleteMultipartUploadRequest) -> Call<()>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/complete-multipart` | nothing |
 | `client.buckets().archive_import_prepare(harbor_id: uuid::Uuid, bucket_name: &str, prepare_archive_import_request: PrepareArchiveImportRequest) -> Call<PrepareArchiveImportResponse>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare` | [`PrepareArchiveImportResponse`](src/models/prepare_archive_import_response.rs) |
-| `client.buckets().archive_operations(harbor_id: uuid::Uuid, bucket_name: &str, options: impl Into<Option<BucketsArchiveOperationsOptions>>) -> Call<Vec<BucketArchiveOperation>>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations` | [`BucketArchiveOperation`](src/models/bucket_archive_operation.rs) list |
-| `client.buckets().retrieve_archive_operation(harbor_id: uuid::Uuid, bucket_name: &str, operation_id: uuid::Uuid) -> Call<BucketArchiveOperation>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}` | [`BucketArchiveOperation`](src/models/bucket_archive_operation.rs) |
-| `client.buckets().download_archive_operation(harbor_id: uuid::Uuid, bucket_name: &str, operation_id: uuid::Uuid, options: impl Into<Option<BucketsDownloadArchiveOperationOptions>>) -> Call<ArchiveDownloadResponse>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download` | [`ArchiveDownloadResponse`](src/models/archive_download_response.rs) |
 | `client.buckets().list_credentials(harbor_id: uuid::Uuid, bucket_name: &str) -> Call<BucketCredentials>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials` | [`BucketCredentials`](src/models/bucket_credentials.rs) |
-| `client.buckets().list_objects(harbor_id: uuid::Uuid, bucket_name: &str, options: impl Into<Option<BucketsListObjectsOptions>>) -> Call<BucketObjectListing>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | [`BucketObjectListing`](src/models/bucket_object_listing.rs) |
-| `client.buckets().delete_objects(harbor_id: uuid::Uuid, bucket_name: &str, options: BucketsDeleteObjectsOptions) -> Call<()>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | nothing |
-| `client.buckets().download_object(harbor_id: uuid::Uuid, bucket_name: &str, options: BucketsDownloadObjectOptions) -> Call<Bytes>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download` | bytes |
-| `client.buckets().upload_object(harbor_id: uuid::Uuid, bucket_name: &str, options: BucketsUploadObjectOptions) -> Call<()>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload` | nothing |
+
+### Buckets archive operations
+
+[`client.buckets().archive_operations()`](src/api/buckets_archive_operations.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.buckets().archive_operations().list(harbor_id: uuid::Uuid, bucket_name: &str, options: impl Into<Option<BucketsArchiveOperationsListOptions>>) -> Call<Vec<BucketArchiveOperation>>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations` | [`BucketArchiveOperation`](src/models/bucket_archive_operation.rs) list |
+| `client.buckets().archive_operations().retrieve(harbor_id: uuid::Uuid, bucket_name: &str, operation_id: uuid::Uuid) -> Call<BucketArchiveOperation>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}` | [`BucketArchiveOperation`](src/models/bucket_archive_operation.rs) |
+| `client.buckets().archive_operations().download(harbor_id: uuid::Uuid, bucket_name: &str, operation_id: uuid::Uuid, options: impl Into<Option<BucketsArchiveOperationsDownloadOptions>>) -> Call<ArchiveDownloadResponse>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download` | [`ArchiveDownloadResponse`](src/models/archive_download_response.rs) |
+
+### Buckets objects
+
+[`client.buckets().objects()`](src/api/buckets_objects.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.buckets().objects().list(harbor_id: uuid::Uuid, bucket_name: &str, options: impl Into<Option<BucketsObjectsListOptions>>) -> Call<BucketObjectListing>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | [`BucketObjectListing`](src/models/bucket_object_listing.rs) |
+| `client.buckets().objects().delete(harbor_id: uuid::Uuid, bucket_name: &str, options: BucketsObjectsDeleteOptions) -> Call<()>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | nothing |
+| `client.buckets().objects().download(harbor_id: uuid::Uuid, bucket_name: &str, options: BucketsObjectsDownloadOptions) -> Call<Bytes>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download` | bytes |
+| `client.buckets().objects().delete_prefix(harbor_id: uuid::Uuid, bucket_name: &str, options: BucketsObjectsDeletePrefixOptions) -> Call<DeletePrefixResult>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/prefix` | [`DeletePrefixResult`](src/models/delete_prefix_result.rs) |
+| `client.buckets().objects().upload(harbor_id: uuid::Uuid, bucket_name: &str, body: Upload, options: BucketsObjectsUploadOptions) -> Call<()>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload` | nothing |
 
 ## Changelogs
 
@@ -275,18 +348,6 @@ options structs next to their resource.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.cli().retrieve_version() -> Call<CliVersionResponse>` | `GET /api/v1/cli/version` | [`CliVersionResponse`](src/models/cli_version_response.rs) |
-| `client.cli().download_darwin_aarch64() -> Call<Bytes>` | `GET /downloads/hfctl-darwin-aarch64` | bytes |
-| `client.cli().download_darwin_aarch64_sha256() -> Call<String>` | `GET /downloads/hfctl-darwin-aarch64.sha256` | text |
-| `client.cli().download_darwin_x86() -> Call<Bytes>` | `GET /downloads/hfctl-darwin-x86_64` | bytes |
-| `client.cli().download_darwin_x86_sha256() -> Call<String>` | `GET /downloads/hfctl-darwin-x86_64.sha256` | text |
-| `client.cli().download_aarch64() -> Call<Bytes>` | `GET /downloads/hfctl-linux-aarch64` | bytes |
-| `client.cli().download_aarch64_sha256() -> Call<String>` | `GET /downloads/hfctl-linux-aarch64.sha256` | text |
-| `client.cli().download_x86() -> Call<Bytes>` | `GET /downloads/hfctl-linux-x86_64` | bytes |
-| `client.cli().download_x86_sha256() -> Call<String>` | `GET /downloads/hfctl-linux-x86_64.sha256` | text |
-| `client.cli().download_windows_x86() -> Call<Bytes>` | `GET /downloads/hfctl-windows-x86_64.exe` | bytes |
-| `client.cli().download_windows_x86_sha256() -> Call<String>` | `GET /downloads/hfctl-windows-x86_64.exe.sha256` | text |
-| `client.cli().download_install_ps1() -> Call<String>` | `GET /downloads/install.ps1` | text |
-| `client.cli().download_install_sh() -> Call<String>` | `GET /downloads/install.sh` | text |
 
 ## Compute docks
 
@@ -320,18 +381,74 @@ options structs next to their resource.
 | `client.container_apps().test_oci_login(organization_id: uuid::Uuid, test_oci_login_request_body: TestOciLoginRequestBody) -> Call<TestOciLoginResponse>` | `POST /api/v1/organizations/{organization_id}/container-apps/test-oci-login` | [`TestOciLoginResponse`](src/models/test_oci_login_response.rs) |
 | `client.container_apps().retrieve(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<ContainerAppResponse>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}` | [`ContainerAppResponse`](src/models/container_app_response.rs) |
 | `client.container_apps().update(organization_id: uuid::Uuid, app_id: uuid::Uuid, patch_container_app_request_body: PatchContainerAppRequestBody) -> Call<ContainerAppResponse>` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}` | [`ContainerAppResponse`](src/models/container_app_response.rs) |
-| `client.container_apps().retrieve_crd(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<ContainerAppCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | [`ContainerAppCrdSpecResponse`](src/models/container_app_crd_spec_response.rs) |
-| `client.container_apps().delete_crd(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
-| `client.container_apps().update_crd(organization_id: uuid::Uuid, app_id: uuid::Uuid, patch_container_app_crd_request_body: PatchContainerAppCrdRequestBody) -> Call<()>` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
-| `client.container_apps().crd_restart(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart` | nothing |
 | `client.container_apps().list_logs(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<EventStream>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs` | event stream |
-| `client.container_apps().list_pods(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<Vec<ContainerAppPodInfo>>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods` | [`ContainerAppPodInfo`](src/models/container_app_pod_info.rs) list |
-| `client.container_apps().list_pod_logs(organization_id: uuid::Uuid, app_id: uuid::Uuid, pod_name: &str, options: impl Into<Option<ContainerAppsListPodLogsOptions>>) -> Call<EventStream>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs` | event stream |
 | `client.container_apps().check_custom_domain_availability(organization_id: uuid::Uuid, options: ContainerAppsCheckCustomDomainAvailabilityOptions) -> Call<CustomDomainAvailabilityResponse>` | `GET /api/v1/organizations/{organization_id}/custom-domains/availability` | [`CustomDomainAvailabilityResponse`](src/models/custom_domain_availability_response.rs) |
 | `client.container_apps().list(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<Vec<ContainerAppResponse>>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](src/models/container_app_response.rs) list |
-| `client.container_apps().create_crd(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, create_container_app_crd_request_body: CreateContainerAppCrdRequestBody) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd` | nothing |
 | `client.container_apps().retrieve_platform_url(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, options: ContainerAppsRetrievePlatformUrlOptions) -> Call<ContainerAppPlatformUrlResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformUrlResponse`](src/models/container_app_platform_url_response.rs) |
 | `client.container_apps().test_image_pull(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, test_image_pull_request_body: TestImagePullRequestBody) -> Call<TestImagePullResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](src/models/test_image_pull_response.rs) |
+
+### Container apps crd
+
+[`client.container_apps().crd()`](src/api/container_apps_crd.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.container_apps().crd().retrieve(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<ContainerAppCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | [`ContainerAppCrdSpecResponse`](src/models/container_app_crd_spec_response.rs) |
+| `client.container_apps().crd().delete(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
+| `client.container_apps().crd().update(organization_id: uuid::Uuid, app_id: uuid::Uuid, patch_container_app_crd_request_body: PatchContainerAppCrdRequestBody) -> Call<()>` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
+| `client.container_apps().crd().restart(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart` | nothing |
+| `client.container_apps().crd().create(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, create_container_app_crd_request_body: CreateContainerAppCrdRequestBody) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd` | nothing |
+
+### Container apps pods
+
+[`client.container_apps().pods()`](src/api/container_apps_pods.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.container_apps().pods().list(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<Vec<ContainerAppPodInfo>>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods` | [`ContainerAppPodInfo`](src/models/container_app_pod_info.rs) list |
+| `client.container_apps().pods().list_logs(organization_id: uuid::Uuid, app_id: uuid::Uuid, pod_name: &str, options: impl Into<Option<ContainerAppsPodsListLogsOptions>>) -> Call<EventStream>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs` | event stream |
+
+## Container apps git source
+
+[`client.container_apps_git_source()`](src/api/container_apps_git_source.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+### Container apps git source container apps
+
+[`client.container_apps_git_source().container_apps()`](src/api/container_apps_git_source_container_apps.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Container apps git source container apps image source
+
+[`client.container_apps_git_source().container_apps().image_source()`](src/api/container_apps_git_source_container_apps_image_source.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.container_apps_git_source().container_apps().image_source().check(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<CheckImageSourceResponse>` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/check` | [`CheckImageSourceResponse`](src/models/check_image_source_response.rs) |
+| `client.container_apps_git_source().container_apps().image_source().detach(organization_id: uuid::Uuid, app_id: uuid::Uuid, detach_image_source_request: Option<DetachImageSourceRequest>) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/detach` | nothing |
+| `client.container_apps_git_source().container_apps().image_source().sync(organization_id: uuid::Uuid, app_id: uuid::Uuid, sync_image_source_request: SyncImageSourceRequest) -> Call<SyncImageSourceResponse>` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/sync` | [`SyncImageSourceResponse`](src/models/sync_image_source_response.rs) |
+| `client.container_apps_git_source().container_apps().image_source().list_syncs(organization_id: uuid::Uuid, app_id: uuid::Uuid, options: impl Into<Option<ContainerAppsGitSourceContainerAppsImageSourceListSyncsOptions>>) -> PageCall<ImageSourceSyncsPage, SourceSyncEvent>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/syncs` | [`ImageSourceSyncsPage`](src/models/image_source_syncs_page.rs) page of [`SourceSyncEvent`](src/models/source_sync_event.rs) |
+
+### Container apps git source harbors
+
+[`client.container_apps_git_source().harbors()`](src/api/container_apps_git_source_harbors.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Container apps git source harbors container apps
+
+[`client.container_apps_git_source().harbors().container_apps()`](src/api/container_apps_git_source_harbors_container_apps.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.container_apps_git_source().harbors().container_apps().image_source_forgejo_credential(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, link_forgejo_credential_request: LinkForgejoCredentialRequest) -> Call<LinkForgejoCredentialResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/forgejo-credential` | [`LinkForgejoCredentialResponse`](src/models/link_forgejo_credential_response.rs) |
+| `client.container_apps_git_source().harbors().container_apps().preview_image_source(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, preview_image_source_request: PreviewImageSourceRequest) -> Call<PreviewImageSourceResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/preview` | [`PreviewImageSourceResponse`](src/models/preview_image_source_response.rs) |
+| `client.container_apps_git_source().harbors().container_apps().test_git_credential(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, test_git_credential_request: TestGitCredentialRequest) -> Call<TestGitCredentialResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/test-credential` | [`TestGitCredentialResponse`](src/models/test_git_credential_response.rs) |
 
 ## Converters
 
@@ -374,19 +491,6 @@ options structs next to their resource.
 | --- | --- | --- |
 | `client.create_signup_request().create_signup_request(create_signup_request_body: CreateSignupRequestBody) -> Call<CreateSignupRequestResponse>` | `POST /api/v1/signup-requests` | [`CreateSignupRequestResponse`](src/models/create_signup_request_response.rs) |
 
-## Dagsters
-
-[`client.dagsters()`](src/api/dagsters.rs)
-
-| Method | Request | Returns |
-| --- | --- | --- |
-| `client.dagsters().retrieve(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<DagsterResponse>` | `GET /api/v1/organizations/{organization_id}/dagsters/{instance_id}` | [`DagsterResponse`](src/models/dagster_response.rs) |
-| `client.dagsters().retrieve_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<DagsterCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/dagsters/{instance_id}/crd` | [`DagsterCrdSpecResponse`](src/models/dagster_crd_spec_response.rs) |
-| `client.dagsters().delete_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/dagsters/{instance_id}/crd` | nothing |
-| `client.dagsters().update_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid, patch_dagster_crd_request_body: PatchDagsterCrdRequestBody) -> Call<()>` | `PATCH /api/v1/organizations/{organization_id}/dagsters/{instance_id}/crd` | nothing |
-| `client.dagsters().list(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<Vec<DagsterResponse>>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/dagsters` | [`DagsterResponse`](src/models/dagster_response.rs) list |
-| `client.dagsters().create_crd(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, create_dagster_crd_request_body: CreateDagsterCrdRequestBody) -> Call<DagsterResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/dagsters/crd` | [`DagsterResponse`](src/models/dagster_response.rs) |
-
 ## Dashboards
 
 [`client.dashboards()`](src/api/dashboards.rs)
@@ -404,8 +508,15 @@ options structs next to their resource.
 | `client.dashboards().check_health(harbor_id: uuid::Uuid, dashboard_id: uuid::Uuid) -> Call<Vec<WidgetHealth>>` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/health` | [`WidgetHealth`](src/models/widget_health.rs) list |
 | `client.dashboards().restore(harbor_id: uuid::Uuid, dashboard_id: uuid::Uuid) -> Call<Dashboard>` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/restore` | [`Dashboard`](src/models/dashboard.rs) |
 | `client.dashboards().transfer(harbor_id: uuid::Uuid, dashboard_id: uuid::Uuid, transfer_dashboard_request: TransferDashboardRequest) -> Call<Dashboard>` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/transfer` | [`Dashboard`](src/models/dashboard.rs) |
-| `client.dashboards().list_versions(harbor_id: uuid::Uuid, dashboard_id: uuid::Uuid) -> Call<Vec<DashboardVersionSummary>>` | `GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions` | [`DashboardVersionSummary`](src/models/dashboard_version_summary.rs) list |
-| `client.dashboards().restore_version(harbor_id: uuid::Uuid, dashboard_id: uuid::Uuid, version_no: i32) -> Call<Dashboard>` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore` | [`Dashboard`](src/models/dashboard.rs) |
+
+### Dashboards versions
+
+[`client.dashboards().versions()`](src/api/dashboards_versions.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dashboards().versions().list(harbor_id: uuid::Uuid, dashboard_id: uuid::Uuid) -> Call<Vec<DashboardVersionSummary>>` | `GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions` | [`DashboardVersionSummary`](src/models/dashboard_version_summary.rs) list |
+| `client.dashboards().versions().restore(harbor_id: uuid::Uuid, dashboard_id: uuid::Uuid, version_no: i32) -> Call<Dashboard>` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore` | [`Dashboard`](src/models/dashboard.rs) |
 
 ## Data docks
 
@@ -415,11 +526,18 @@ options structs next to their resource.
 | --- | --- | --- |
 | `client.data_docks().create_crd(create_data_dock_request_body: CreateDataDockRequestBody) -> Call<DataDockExternalResponseData>` | `POST /api/v1/data-docks/crd` | [`DataDockExternalResponseData`](src/models/data_dock_external_response_data.rs) |
 | `client.data_docks().update(data_dock_id: uuid::Uuid, update_data_dock_request: UpdateDataDockRequest) -> Call<DataDockExternalResponseData>` | `PATCH /api/v1/data-docks/{data_dock_id}` | [`DataDockExternalResponseData`](src/models/data_dock_external_response_data.rs) |
-| `client.data_docks().retrieve_catalog(data_dock_id: uuid::Uuid) -> Call<TrinoMetadata>` | `GET /api/v1/data-docks/{data_dock_id}/catalog` | [`TrinoMetadata`](src/models/trino_metadata.rs) |
-| `client.data_docks().refresh_catalog(data_dock_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/data-docks/{data_dock_id}/catalog/refresh` | nothing |
 | `client.data_docks().delete_crd(data_dock_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/data-docks/{data_dock_id}/crd` | nothing |
 | `client.data_docks().sleep(data_dock_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/data-docks/{data_dock_id}/sleep` | nothing |
 | `client.data_docks().wake_up(data_dock_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/data-docks/{data_dock_id}/wake-up` | nothing |
+
+### Data docks catalog
+
+[`client.data_docks().catalog()`](src/api/data_docks_catalog.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.data_docks().catalog().retrieve(data_dock_id: uuid::Uuid) -> Call<TrinoMetadata>` | `GET /api/v1/data-docks/{data_dock_id}/catalog` | [`TrinoMetadata`](src/models/trino_metadata.rs) |
+| `client.data_docks().catalog().refresh(data_dock_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/data-docks/{data_dock_id}/catalog/refresh` | nothing |
 
 ## Decline invitation
 
@@ -444,9 +562,16 @@ options structs next to their resource.
 | `client.dev_workstations().update_dev_workstation_network(id: uuid::Uuid, update_dev_workstation_network_request: UpdateDevWorkstationNetworkRequest) -> Call<DevWorkstationEgressResponse>` | `PATCH /api/dev/workstations/{id}/network` | [`DevWorkstationEgressResponse`](src/models/dev_workstation_egress_response.rs) |
 | `client.dev_workstations().list_dev_workstation_skill_registries(id: uuid::Uuid) -> Call<WorkstationSkillRegistriesResponse>` | `GET /api/dev/workstations/{id}/skill-registries` | [`WorkstationSkillRegistriesResponse`](src/models/workstation_skill_registries_response.rs) |
 | `client.dev_workstations().update_dev_workstation_skill_registries(id: uuid::Uuid, update_workstation_skill_registries_request: UpdateWorkstationSkillRegistriesRequest) -> Call<WorkstationSkillRegistriesResponse>` | `PATCH /api/dev/workstations/{id}/skill-registries` | [`WorkstationSkillRegistriesResponse`](src/models/workstation_skill_registries_response.rs) |
-| `client.dev_workstations().list_dev_workstation_terminals(id: uuid::Uuid) -> Call<Vec<String>>` | `GET /api/dev/workstations/{id}/terminals` | `Vec<String>` |
-| `client.dev_workstations().delete_dev_workstation_terminal(id: uuid::Uuid, name: &str) -> Call<()>` | `DELETE /api/dev/workstations/{id}/terminals/{name}` | nothing |
-| `client.dev_workstations().update_dev_workstation_terminal(id: uuid::Uuid, name: &str, rename_terminal_request: RenameTerminalRequest) -> Call<Vec<String>>` | `PATCH /api/dev/workstations/{id}/terminals/{name}` | `Vec<String>` |
+
+### Dev workstations terminals
+
+[`client.dev_workstations().terminals()`](src/api/dev_workstations_terminals.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations().terminals().list(id: uuid::Uuid) -> Call<Vec<String>>` | `GET /api/dev/workstations/{id}/terminals` | `Vec<String>` |
+| `client.dev_workstations().terminals().delete(id: uuid::Uuid, name: &str) -> Call<()>` | `DELETE /api/dev/workstations/{id}/terminals/{name}` | nothing |
+| `client.dev_workstations().terminals().update(id: uuid::Uuid, name: &str, rename_terminal_request: RenameTerminalRequest) -> Call<Vec<String>>` | `PATCH /api/dev/workstations/{id}/terminals/{name}` | `Vec<String>` |
 
 ## Dev workstations agent chat
 
@@ -458,24 +583,59 @@ options structs next to their resource.
 | `client.dev_workstations_agent_chat().list_dev_workstation_agent_files(id: uuid::Uuid, options: impl Into<Option<DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions>>) -> Call<Vec<WorkstationFile>>` | `GET /api/dev/workstations/{id}/agent/files` | [`WorkstationFile`](src/models/workstation_file.rs) list |
 | `client.dev_workstations_agent_chat().list_dev_workstation_agent_models(id: uuid::Uuid) -> Call<Vec<ModelOption>>` | `GET /api/dev/workstations/{id}/agent/models` | [`ModelOption`](src/models/model_option.rs) list |
 | `client.dev_workstations_agent_chat().list_dev_workstation_agent_modes(id: uuid::Uuid) -> Call<Vec<AgentMode>>` | `GET /api/dev/workstations/{id}/agent/modes` | [`AgentMode`](src/models/agent_mode.rs) list |
-| `client.dev_workstations_agent_chat().retrieve_dev_workstation_agent_permission_policy(id: uuid::Uuid) -> Call<PermissionPolicyView>` | `GET /api/dev/workstations/{id}/agent/permission-policy` | [`PermissionPolicyView`](src/models/permission_policy_view.rs) |
-| `client.dev_workstations_agent_chat().update_dev_workstation_agent_permission_policy(id: uuid::Uuid, update_permission_policy_request: UpdatePermissionPolicyRequest) -> Call<PermissionPolicyView>` | `PUT /api/dev/workstations/{id}/agent/permission-policy` | [`PermissionPolicyView`](src/models/permission_policy_view.rs) |
-| `client.dev_workstations_agent_chat().agent_permission_policy_reset_session_dev_workstation(id: uuid::Uuid) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/permission-policy/reset-session` | nothing |
 | `client.dev_workstations_agent_chat().list_dev_workstation_agent_permissions(id: uuid::Uuid) -> Call<Vec<PendingPermission>>` | `GET /api/dev/workstations/{id}/agent/permissions` | [`PendingPermission`](src/models/pending_permission.rs) list |
-| `client.dev_workstations_agent_chat().list_dev_workstation_agent_questions(id: uuid::Uuid) -> Call<Vec<PendingQuestion>>` | `GET /api/dev/workstations/{id}/agent/questions` | [`PendingQuestion`](src/models/pending_question.rs) list |
-| `client.dev_workstations_agent_chat().reject_dev_workstation_agent_question(id: uuid::Uuid, rid: &str) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/questions/{rid}/reject` | nothing |
-| `client.dev_workstations_agent_chat().reply_dev_workstation_agent_question(id: uuid::Uuid, rid: &str, question_reply_request: QuestionReplyRequest) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/questions/{rid}/reply` | nothing |
-| `client.dev_workstations_agent_chat().list_dev_workstation_agent_sessions(id: uuid::Uuid) -> Call<Vec<SessionSummary>>` | `GET /api/dev/workstations/{id}/agent/sessions` | [`SessionSummary`](src/models/session_summary.rs) list |
-| `client.dev_workstations_agent_chat().create_dev_workstation_agent_session(id: uuid::Uuid, create_session_request: CreateSessionRequest) -> Call<CreateSessionResponse>` | `POST /api/dev/workstations/{id}/agent/sessions` | [`CreateSessionResponse`](src/models/create_session_response.rs) |
-| `client.dev_workstations_agent_chat().delete_dev_workstation_agent_session(id: uuid::Uuid, sid: &str) -> Call<()>` | `DELETE /api/dev/workstations/{id}/agent/sessions/{sid}` | nothing |
-| `client.dev_workstations_agent_chat().abort_dev_workstation_agent_session(id: uuid::Uuid, sid: &str) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/abort` | nothing |
-| `client.dev_workstations_agent_chat().compact_dev_workstation_agent_session(id: uuid::Uuid, sid: &str) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/compact` | nothing |
-| `client.dev_workstations_agent_chat().list_dev_workstation_agent_session_messages(id: uuid::Uuid, sid: &str) -> Call<Vec<NormalizedMessage>>` | `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages` | [`NormalizedMessage`](src/models/normalized_message.rs) list |
-| `client.dev_workstations_agent_chat().create_dev_workstation_agent_session_message(id: uuid::Uuid, sid: &str, post_message_request: PostMessageRequest) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/messages` | nothing |
-| `client.dev_workstations_agent_chat().retrieve_dev_workstation_agent_session_message_part_content(id: uuid::Uuid, sid: &str, mid: &str, pid: &str) -> Call<Bytes>` | `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages/{mid}/parts/{pid}/content` | bytes |
-| `client.dev_workstations_agent_chat().reply_dev_workstation_agent_session_permission(id: uuid::Uuid, sid: &str, rid: &str, permission_reply_request: PermissionReplyRequest) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/permissions/{rid}/reply` | nothing |
-| `client.dev_workstations_agent_chat().list_dev_workstation_agent_workspaces(id: uuid::Uuid, options: impl Into<Option<DevWorkstationsAgentChatListDevWorkstationAgentWorkspacesOptions>>) -> Call<AgentWorkspaces>` | `GET /api/dev/workstations/{id}/agent/workspaces` | [`AgentWorkspaces`](src/models/agent_workspaces.rs) |
-| `client.dev_workstations_agent_chat().agent_workspaces_prepare_dev_workstation(id: uuid::Uuid, session_workspace_request: SessionWorkspaceRequest) -> Call<SessionWorkspace>` | `POST /api/dev/workstations/{id}/agent/workspaces/prepare` | [`SessionWorkspace`](src/models/session_workspace.rs) |
+
+### Dev workstations agent chat permission policy
+
+[`client.dev_workstations_agent_chat().permission_policy()`](src/api/dev_workstations_agent_chat_permission_policy.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations_agent_chat().permission_policy().retrieve(id: uuid::Uuid) -> Call<PermissionPolicyView>` | `GET /api/dev/workstations/{id}/agent/permission-policy` | [`PermissionPolicyView`](src/models/permission_policy_view.rs) |
+| `client.dev_workstations_agent_chat().permission_policy().update(id: uuid::Uuid, update_permission_policy_request: UpdatePermissionPolicyRequest) -> Call<PermissionPolicyView>` | `PUT /api/dev/workstations/{id}/agent/permission-policy` | [`PermissionPolicyView`](src/models/permission_policy_view.rs) |
+| `client.dev_workstations_agent_chat().permission_policy().reset_session(id: uuid::Uuid) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/permission-policy/reset-session` | nothing |
+
+### Dev workstations agent chat questions
+
+[`client.dev_workstations_agent_chat().questions()`](src/api/dev_workstations_agent_chat_questions.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations_agent_chat().questions().list(id: uuid::Uuid) -> Call<Vec<PendingQuestion>>` | `GET /api/dev/workstations/{id}/agent/questions` | [`PendingQuestion`](src/models/pending_question.rs) list |
+| `client.dev_workstations_agent_chat().questions().reject(id: uuid::Uuid, rid: &str) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/questions/{rid}/reject` | nothing |
+| `client.dev_workstations_agent_chat().questions().reply(id: uuid::Uuid, rid: &str, question_reply_request: QuestionReplyRequest) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/questions/{rid}/reply` | nothing |
+
+### Dev workstations agent chat sessions
+
+[`client.dev_workstations_agent_chat().sessions()`](src/api/dev_workstations_agent_chat_sessions.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations_agent_chat().sessions().list(id: uuid::Uuid) -> Call<Vec<SessionSummary>>` | `GET /api/dev/workstations/{id}/agent/sessions` | [`SessionSummary`](src/models/session_summary.rs) list |
+| `client.dev_workstations_agent_chat().sessions().create(id: uuid::Uuid, create_session_request: CreateSessionRequest) -> Call<CreateSessionResponse>` | `POST /api/dev/workstations/{id}/agent/sessions` | [`CreateSessionResponse`](src/models/create_session_response.rs) |
+| `client.dev_workstations_agent_chat().sessions().delete(id: uuid::Uuid, sid: &str) -> Call<()>` | `DELETE /api/dev/workstations/{id}/agent/sessions/{sid}` | nothing |
+| `client.dev_workstations_agent_chat().sessions().abort(id: uuid::Uuid, sid: &str) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/abort` | nothing |
+| `client.dev_workstations_agent_chat().sessions().compact(id: uuid::Uuid, sid: &str) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/compact` | nothing |
+| `client.dev_workstations_agent_chat().sessions().reply_permission(id: uuid::Uuid, sid: &str, rid: &str, permission_reply_request: PermissionReplyRequest) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/permissions/{rid}/reply` | nothing |
+
+#### Dev workstations agent chat sessions messages
+
+[`client.dev_workstations_agent_chat().sessions().messages()`](src/api/dev_workstations_agent_chat_sessions_messages.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations_agent_chat().sessions().messages().list(id: uuid::Uuid, sid: &str) -> Call<Vec<NormalizedMessage>>` | `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages` | [`NormalizedMessage`](src/models/normalized_message.rs) list |
+| `client.dev_workstations_agent_chat().sessions().messages().create(id: uuid::Uuid, sid: &str, post_message_request: PostMessageRequest) -> Call<()>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/messages` | nothing |
+| `client.dev_workstations_agent_chat().sessions().messages().retrieve_part_content(id: uuid::Uuid, sid: &str, mid: &str, pid: &str) -> Call<Bytes>` | `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages/{mid}/parts/{pid}/content` | bytes |
+
+### Dev workstations agent chat workspaces
+
+[`client.dev_workstations_agent_chat().workspaces()`](src/api/dev_workstations_agent_chat_workspaces.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations_agent_chat().workspaces().list(id: uuid::Uuid, options: impl Into<Option<DevWorkstationsAgentChatWorkspacesListOptions>>) -> Call<AgentWorkspaces>` | `GET /api/dev/workstations/{id}/agent/workspaces` | [`AgentWorkspaces`](src/models/agent_workspaces.rs) |
+| `client.dev_workstations_agent_chat().workspaces().prepare(id: uuid::Uuid, session_workspace_request: SessionWorkspaceRequest) -> Call<SessionWorkspace>` | `POST /api/dev/workstations/{id}/agent/workspaces/prepare` | [`SessionWorkspace`](src/models/session_workspace.rs) |
 
 ## Dev workstations ai
 
@@ -589,6 +749,8 @@ options structs next to their resource.
 | --- | --- | --- |
 | `client.dev_workstations_scm().list_dev_scm_branches(secret_id: uuid::Uuid, options: DevWorkstationsScmListDevScmBranchesOptions) -> Call<Vec<ScmBranch>>` | `GET /api/dev/scm/{secret_id}/branches` | [`ScmBranch`](src/models/scm_branch.rs) list |
 | `client.dev_workstations_scm().list_dev_scm_repositories(secret_id: uuid::Uuid, options: impl Into<Option<DevWorkstationsScmListDevScmRepositoriesOptions>>) -> Call<Vec<ScmRepository>>` | `GET /api/dev/scm/{secret_id}/repositories` | [`ScmRepository`](src/models/scm_repository.rs) list |
+| `client.dev_workstations_scm().list_scm_branches(secret_id: uuid::Uuid, options: DevWorkstationsScmListScmBranchesOptions) -> Call<Vec<ScmBranch>>` | `GET /api/v1/scm/{secret_id}/branches` | [`ScmBranch`](src/models/scm_branch.rs) list |
+| `client.dev_workstations_scm().list_scm_repositories(secret_id: uuid::Uuid, options: impl Into<Option<DevWorkstationsScmListScmRepositoriesOptions>>) -> Call<Vec<ScmRepository>>` | `GET /api/v1/scm/{secret_id}/repositories` | [`ScmRepository`](src/models/scm_repository.rs) list |
 
 ## Dev workstations skill registries
 
@@ -602,9 +764,16 @@ options structs next to their resource.
 | `client.dev_workstations_skill_registries().retrieve_dev_harbor_skill_registry(harbor_id: uuid::Uuid, registry_id: uuid::Uuid) -> Call<SkillRegistryResponse>` | `GET /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}` | [`SkillRegistryResponse`](src/models/skill_registry_response.rs) |
 | `client.dev_workstations_skill_registries().delete_dev_harbor_skill_registry(harbor_id: uuid::Uuid, registry_id: uuid::Uuid) -> Call<()>` | `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}` | nothing |
 | `client.dev_workstations_skill_registries().update_dev_harbor_skill_registry(harbor_id: uuid::Uuid, registry_id: uuid::Uuid, update_skill_registry_request: UpdateSkillRegistryRequest) -> Call<SkillRegistryResponse>` | `PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}` | [`SkillRegistryResponse`](src/models/skill_registry_response.rs) |
-| `client.dev_workstations_skill_registries().create_dev_harbor_skill_registry_skill(harbor_id: uuid::Uuid, registry_id: uuid::Uuid, create_skill_request: CreateSkillRequest) -> Call<SkillResponse>` | `POST /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills` | [`SkillResponse`](src/models/skill_response.rs) |
-| `client.dev_workstations_skill_registries().delete_dev_harbor_skill_registry_skill(harbor_id: uuid::Uuid, registry_id: uuid::Uuid, skill_id: uuid::Uuid) -> Call<()>` | `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | nothing |
-| `client.dev_workstations_skill_registries().update_dev_harbor_skill_registry_skill(harbor_id: uuid::Uuid, registry_id: uuid::Uuid, skill_id: uuid::Uuid, update_skill_request: UpdateSkillRequest) -> Call<SkillResponse>` | `PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | [`SkillResponse`](src/models/skill_response.rs) |
+
+### Dev workstations skill registries skills
+
+[`client.dev_workstations_skill_registries().skills()`](src/api/dev_workstations_skill_registries_skills.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations_skill_registries().skills().create(harbor_id: uuid::Uuid, registry_id: uuid::Uuid, create_skill_request: CreateSkillRequest) -> Call<SkillResponse>` | `POST /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills` | [`SkillResponse`](src/models/skill_response.rs) |
+| `client.dev_workstations_skill_registries().skills().delete(harbor_id: uuid::Uuid, registry_id: uuid::Uuid, skill_id: uuid::Uuid) -> Call<()>` | `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | nothing |
+| `client.dev_workstations_skill_registries().skills().update(harbor_id: uuid::Uuid, registry_id: uuid::Uuid, skill_id: uuid::Uuid, update_skill_request: UpdateSkillRequest) -> Call<SkillResponse>` | `PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | [`SkillResponse`](src/models/skill_response.rs) |
 
 ## Domain verifications
 
@@ -788,9 +957,16 @@ options structs next to their resource.
 | `client.harbors().list_data_docks(harbor_id: uuid::Uuid, options: impl Into<Option<HarborsListDataDocksOptions>>) -> Call<Vec<DataDockExternalResponseData>>` | `GET /api/v1/harbors/{harbor_id}/data-docks` | [`DataDockExternalResponseData`](src/models/data_dock_external_response_data.rs) list |
 | `client.harbors().enable_sql_engine(harbor_id: uuid::Uuid, enable_sql_engine_request: EnableSqlEngineRequest) -> Call<EnableSqlEngineResponse>` | `POST /api/v1/harbors/{harbor_id}/sql-engine/enable` | [`EnableSqlEngineResponse`](src/models/enable_sql_engine_response.rs) |
 | `client.harbors().list(organization_id: uuid::Uuid, options: impl Into<Option<HarborsListOptions>>) -> Call<Vec<Harbor>>` | `GET /api/v1/organizations/{organization_id}/harbors` | [`Harbor`](src/models/harbor.rs) list |
-| `client.harbors().create_crd(organization_id: uuid::Uuid, create_harbor_crd_request_body: CreateHarborCrdRequestBody) -> Call<Harbor>` | `POST /api/v1/organizations/{organization_id}/harbors/crd` | [`Harbor`](src/models/harbor.rs) |
-| `client.harbors().delete_crd(organization_id: uuid::Uuid, harbor_slug: &str) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}` | nothing |
 | `client.harbors().retrieve_network_isolation(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<HarborNetworkIsolationResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](src/models/harbor_network_isolation_response.rs) |
+
+### Harbors crd
+
+[`client.harbors().crd()`](src/api/harbors_crd.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.harbors().crd().create(organization_id: uuid::Uuid, create_harbor_crd_request_body: CreateHarborCrdRequestBody) -> Call<Harbor>` | `POST /api/v1/organizations/{organization_id}/harbors/crd` | [`Harbor`](src/models/harbor.rs) |
+| `client.harbors().crd().delete(organization_id: uuid::Uuid, harbor_slug: &str) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}` | nothing |
 
 ## Hf key value caches
 
@@ -799,7 +975,7 @@ options structs next to their resource.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.hf_key_value_caches().list(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<Vec<HfKeyValueCacheResponse>>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](src/models/hf_key_value_cache_response.rs) list |
-| `client.hf_key_value_caches().create_hf_key_value_cache_crd(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, create_hf_key_value_cache_crd_request_body: CreateHfKeyValueCacheCrdRequestBody) -> Call<HfKeyValueCacheResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd` | [`HfKeyValueCacheResponse`](src/models/hf_key_value_cache_response.rs) |
+| `client.hf_key_value_caches().create_crd(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, create_hf_key_value_cache_crd_request_body: CreateHfKeyValueCacheCrdRequestBody) -> Call<HfKeyValueCacheResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd` | [`HfKeyValueCacheResponse`](src/models/hf_key_value_cache_response.rs) |
 | `client.hf_key_value_caches().retrieve(organization_id: uuid::Uuid, cache_id: uuid::Uuid) -> Call<HfKeyValueCacheResponse>` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}` | [`HfKeyValueCacheResponse`](src/models/hf_key_value_cache_response.rs) |
 | `client.hf_key_value_caches().retrieve_crd(organization_id: uuid::Uuid, cache_id: uuid::Uuid) -> Call<HfKeyValueCacheCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | [`HfKeyValueCacheCrdSpecResponse`](src/models/hf_key_value_cache_crd_spec_response.rs) |
 | `client.hf_key_value_caches().delete_crd(organization_id: uuid::Uuid, cache_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | nothing |
@@ -884,9 +1060,16 @@ options structs next to their resource.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.iceberg_health().check_health(data_container_id: uuid::Uuid) -> Call<IcebergHealthReport>` | `GET /api/v1/data-containers/{data_container_id}/health` | [`IcebergHealthReport`](src/models/iceberg_health_report.rs) |
-| `client.iceberg_health().health_scan_data_container(data_container_id: uuid::Uuid) -> Call<StartHealthScanResponse>` | `POST /api/v1/data-containers/{data_container_id}/health/scan` | [`StartHealthScanResponse`](src/models/start_health_scan_response.rs) |
-| `client.iceberg_health().retrieve_data_container_health_scan_latest(data_container_id: uuid::Uuid) -> Call<Option<IcebergHealthScan>>` | `GET /api/v1/data-containers/{data_container_id}/health/scan/latest` | [`IcebergHealthScan`](src/models/iceberg_health_scan.rs) |
 | `client.iceberg_health().retrieve_data_container_health_table(data_container_id: uuid::Uuid, schema_name: &str, table_name: &str) -> Call<Option<IcebergTableHealth>>` | `GET /api/v1/data-containers/{data_container_id}/health/tables/{schema_name}/{table_name}` | [`IcebergTableHealth`](src/models/iceberg_table_health.rs) |
+
+### Iceberg health scan api
+
+[`client.iceberg_health().scan()`](src/api/iceberg_health_scan_api.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.iceberg_health().scan().create(data_container_id: uuid::Uuid) -> Call<StartHealthScanResponse>` | `POST /api/v1/data-containers/{data_container_id}/health/scan` | [`StartHealthScanResponse`](src/models/start_health_scan_response.rs) |
+| `client.iceberg_health().scan().retrieve_latest(data_container_id: uuid::Uuid) -> Call<Option<IcebergHealthScan>>` | `GET /api/v1/data-containers/{data_container_id}/health/scan/latest` | [`IcebergHealthScan`](src/models/iceberg_health_scan.rs) |
 
 ## Iceberg optimize
 
@@ -894,17 +1077,21 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.iceberg_optimize().create_run(optimize_name: &str, register_optimize_run_request: RegisterOptimizeRunRequest) -> Call<RegisterOptimizeRunResponse>` | `POST /api/internal/iceberg-optimize/{optimize_name}/runs` | [`RegisterOptimizeRunResponse`](src/models/register_optimize_run_response.rs) |
-| `client.iceberg_optimize().update_run_status(optimize_name: &str, run_id: uuid::Uuid, update_optimize_run_status_request: UpdateOptimizeRunStatusRequest) -> Call<OptimizeStatusAck>` | `PATCH /api/internal/iceberg-optimize/{optimize_name}/runs/{run_id}/status` | [`OptimizeStatusAck`](src/models/optimize_status_ack.rs) |
-| `client.iceberg_optimize().update_status(optimize_name: &str, update_optimize_run_status_request: UpdateOptimizeRunStatusRequest) -> Call<OptimizeStatusAck>` | `PATCH /api/internal/iceberg-optimize/{optimize_name}/status` | [`OptimizeStatusAck`](src/models/optimize_status_ack.rs) |
 | `client.iceberg_optimize().retrieve_data_container_optimize(data_container_id: uuid::Uuid) -> Call<IcebergOptimizeConfig>` | `GET /api/v1/data-containers/{data_container_id}/optimize` | [`IcebergOptimizeConfig`](src/models/iceberg_optimize_config.rs) |
 | `client.iceberg_optimize().update_data_container_optimize(data_container_id: uuid::Uuid, upsert_optimize_config_request: UpsertOptimizeConfigRequest) -> Call<IcebergOptimizeConfig>` | `PUT /api/v1/data-containers/{data_container_id}/optimize` | [`IcebergOptimizeConfig`](src/models/iceberg_optimize_config.rs) |
 | `client.iceberg_optimize().delete_data_container_optimize(data_container_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/data-containers/{data_container_id}/optimize` | nothing |
-| `client.iceberg_optimize().list_data_container_optimize_history(data_container_id: uuid::Uuid, options: impl Into<Option<IcebergOptimizeListDataContainerOptimizeHistoryOptions>>) -> Call<Vec<IcebergOptimizeRun>>` | `GET /api/v1/data-containers/{data_container_id}/optimize/history` | [`IcebergOptimizeRun`](src/models/iceberg_optimize_run.rs) list |
-| `client.iceberg_optimize().retrieve_data_container_optimize_run(data_container_id: uuid::Uuid, run_id: uuid::Uuid) -> Call<IcebergOptimizeRun>` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}` | [`IcebergOptimizeRun`](src/models/iceberg_optimize_run.rs) |
-| `client.iceberg_optimize().list_data_container_optimize_run_logs(data_container_id: uuid::Uuid, run_id: uuid::Uuid, options: impl Into<Option<IcebergOptimizeListDataContainerOptimizeRunLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
+| `client.iceberg_optimize().list_data_container_optimize_history(data_container_id: uuid::Uuid, options: impl Into<Option<IcebergOptimizeListDataContainerOptimizeHistoryOptions>>) -> PageCall<IcebergOptimizeRunsPage, IcebergOptimizeRun>` | `GET /api/v1/data-containers/{data_container_id}/optimize/history` | [`IcebergOptimizeRunsPage`](src/models/iceberg_optimize_runs_page.rs) page of [`IcebergOptimizeRun`](src/models/iceberg_optimize_run.rs) |
 | `client.iceberg_optimize().retrieve_data_container_optimize_summary(data_container_id: uuid::Uuid) -> Call<IcebergOptimizeSummary>` | `GET /api/v1/data-containers/{data_container_id}/optimize/summary` | [`IcebergOptimizeSummary`](src/models/iceberg_optimize_summary.rs) |
 | `client.iceberg_optimize().optimize_trigger_data_container(data_container_id: uuid::Uuid) -> Call<IcebergOptimizeRun>` | `POST /api/v1/data-containers/{data_container_id}/optimize/trigger` | [`IcebergOptimizeRun`](src/models/iceberg_optimize_run.rs) |
+
+### Iceberg optimize runs
+
+[`client.iceberg_optimize().runs()`](src/api/iceberg_optimize_runs.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.iceberg_optimize().runs().retrieve(data_container_id: uuid::Uuid, run_id: uuid::Uuid) -> Call<IcebergOptimizeRun>` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}` | [`IcebergOptimizeRun`](src/models/iceberg_optimize_run.rs) |
+| `client.iceberg_optimize().runs().list_logs(data_container_id: uuid::Uuid, run_id: uuid::Uuid, options: impl Into<Option<IcebergOptimizeRunsListLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
 
 ## Identity providers
 
@@ -968,11 +1155,18 @@ options structs next to their resource.
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.llm_credits().list_organization_sapience_credits(organization_id: uuid::Uuid) -> Call<CreditBalance>` | `GET /api/v1/organizations/{organization_id}/sapience/credits` | [`CreditBalance`](src/models/credit_balance.rs) |
-| `client.llm_credits().list_organization_sapience_credits_budgets(organization_id: uuid::Uuid) -> Call<CreditBudgetsResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/credits/budgets` | [`CreditBudgetsResponse`](src/models/credit_budgets_response.rs) |
-| `client.llm_credits().update_organization_sapience_credits_budgets(organization_id: uuid::Uuid, set_key_budget_body: SetKeyBudgetBody) -> Call<SpendBudget>` | `PUT /api/v1/organizations/{organization_id}/sapience/credits/budgets` | [`SpendBudget`](src/models/spend_budget.rs) |
-| `client.llm_credits().delete_organization_sapience_credit_budget(organization_id: uuid::Uuid, budget_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/sapience/credits/budgets/{budget_id}` | nothing |
 | `client.llm_credits().retrieve_organization_sapience_credits_by_model(organization_id: uuid::Uuid) -> Call<CreditSpendByModelResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/credits/by-model` | [`CreditSpendByModelResponse`](src/models/credit_spend_by_model_response.rs) |
-| `client.llm_credits().retrieve_organization_sapience_credits_ledger(organization_id: uuid::Uuid, options: impl Into<Option<LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions>>) -> Call<CreditLedgerResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/credits/ledger` | [`CreditLedgerResponse`](src/models/credit_ledger_response.rs) |
+| `client.llm_credits().retrieve_organization_sapience_credits_ledger(organization_id: uuid::Uuid, options: impl Into<Option<LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions>>) -> PageCall<CreditLedgerResponse, CreditLedgerLine>` | `GET /api/v1/organizations/{organization_id}/sapience/credits/ledger` | [`CreditLedgerResponse`](src/models/credit_ledger_response.rs) page of [`CreditLedgerLine`](src/models/credit_ledger_line.rs) |
+
+### Llm credits budgets
+
+[`client.llm_credits().budgets()`](src/api/llm_credits_budgets.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.llm_credits().budgets().list(organization_id: uuid::Uuid) -> Call<CreditBudgetsResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/credits/budgets` | [`CreditBudgetsResponse`](src/models/credit_budgets_response.rs) |
+| `client.llm_credits().budgets().update(organization_id: uuid::Uuid, set_key_budget_body: SetKeyBudgetBody) -> Call<SpendBudget>` | `PUT /api/v1/organizations/{organization_id}/sapience/credits/budgets` | [`SpendBudget`](src/models/spend_budget.rs) |
+| `client.llm_credits().budgets().delete(organization_id: uuid::Uuid, budget_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/sapience/credits/budgets/{budget_id}` | nothing |
 
 ## Managed postgre sq ls
 
@@ -980,13 +1174,34 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.managed_postgre_sq_ls().list_organization_harbor_managed_postgresqls(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<Vec<ManagedPostgresqlResponse>>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](src/models/managed_postgresql_response.rs) list |
-| `client.managed_postgre_sq_ls().create_managed_postgresql_crd(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, create_managed_postgresql_crd_request_body: CreateManagedPostgresqlCrdRequestBody) -> Call<ManagedPostgresqlResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd` | [`ManagedPostgresqlResponse`](src/models/managed_postgresql_response.rs) |
-| `client.managed_postgre_sq_ls().retrieve_organization_managed_postgresql(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<ManagedPostgresqlResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}` | [`ManagedPostgresqlResponse`](src/models/managed_postgresql_response.rs) |
-| `client.managed_postgre_sq_ls().retrieve_organization_managed_postgresql_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<ManagedPostgresqlCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | [`ManagedPostgresqlCrdSpecResponse`](src/models/managed_postgresql_crd_spec_response.rs) |
-| `client.managed_postgre_sq_ls().delete_organization_managed_postgresql_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
-| `client.managed_postgre_sq_ls().update_organization_managed_postgresql_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid, patch_managed_postgresql_crd_request_body: PatchManagedPostgresqlCrdRequestBody) -> Call<()>` | `PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
-| `client.managed_postgre_sq_ls().list_organization_managed_postgresql_logs(organization_id: uuid::Uuid, instance_id: uuid::Uuid, options: impl Into<Option<ManagedPostgreSqLsListOrganizationManagedPostgresqlLogsOptions>>) -> Call<EventStream>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/logs` | event stream |
+
+### Managed postgre sq ls harbors
+
+[`client.managed_postgre_sq_ls().harbors()`](src/api/managed_postgre_sq_ls_harbors.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Managed postgre sq ls harbors managed postgresqls
+
+[`client.managed_postgre_sq_ls().harbors().managed_postgresqls()`](src/api/managed_postgre_sq_ls_harbors_managed_postgresqls.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.managed_postgre_sq_ls().harbors().managed_postgresqls().list(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<Vec<ManagedPostgresqlResponse>>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](src/models/managed_postgresql_response.rs) list |
+| `client.managed_postgre_sq_ls().harbors().managed_postgresqls().create_crd(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, create_managed_postgresql_crd_request_body: CreateManagedPostgresqlCrdRequestBody) -> Call<ManagedPostgresqlResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd` | [`ManagedPostgresqlResponse`](src/models/managed_postgresql_response.rs) |
+
+### Managed postgre sq ls managed postgresqls
+
+[`client.managed_postgre_sq_ls().managed_postgresqls()`](src/api/managed_postgre_sq_ls_managed_postgresqls.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.managed_postgre_sq_ls().managed_postgresqls().retrieve(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<ManagedPostgresqlResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}` | [`ManagedPostgresqlResponse`](src/models/managed_postgresql_response.rs) |
+| `client.managed_postgre_sq_ls().managed_postgresqls().retrieve_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<ManagedPostgresqlCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | [`ManagedPostgresqlCrdSpecResponse`](src/models/managed_postgresql_crd_spec_response.rs) |
+| `client.managed_postgre_sq_ls().managed_postgresqls().delete_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
+| `client.managed_postgre_sq_ls().managed_postgresqls().update_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid, patch_managed_postgresql_crd_request_body: PatchManagedPostgresqlCrdRequestBody) -> Call<()>` | `PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
+| `client.managed_postgre_sq_ls().managed_postgresqls().list_logs(organization_id: uuid::Uuid, instance_id: uuid::Uuid, options: impl Into<Option<ManagedPostgreSqLsManagedPostgresqlsListLogsOptions>>) -> Call<EventStream>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/logs` | event stream |
 
 ## Managed postgre sql users
 
@@ -1010,7 +1225,7 @@ options structs next to their resource.
 | `client.managed_postgresql_backups().retrieve(organization_id: uuid::Uuid, backup_id: uuid::Uuid) -> Call<ManagedPostgresqlBackupResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}` | [`ManagedPostgresqlBackupResponse`](src/models/managed_postgresql_backup_response.rs) |
 | `client.managed_postgresql_backups().retrieve_crd(organization_id: uuid::Uuid, backup_id: uuid::Uuid) -> Call<ManagedPostgresqlBackupCrdResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}/crd` | [`ManagedPostgresqlBackupCrdResponse`](src/models/managed_postgresql_backup_crd_response.rs) |
 | `client.managed_postgresql_backups().delete_crd(organization_id: uuid::Uuid, backup_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}/crd` | nothing |
-| `client.managed_postgresql_backups().list_organization_managed_postgresql_backups(organization_id: uuid::Uuid, managed_postgresql_id: uuid::Uuid, options: impl Into<Option<ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions>>) -> Call<ManagedPostgresqlBackupsPage>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups` | [`ManagedPostgresqlBackupsPage`](src/models/managed_postgresql_backups_page.rs) |
+| `client.managed_postgresql_backups().list_organization_managed_postgresql_backups(organization_id: uuid::Uuid, managed_postgresql_id: uuid::Uuid, options: impl Into<Option<ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions>>) -> PageCall<ManagedPostgresqlBackupsPage, ManagedPostgresqlBackupResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups` | [`ManagedPostgresqlBackupsPage`](src/models/managed_postgresql_backups_page.rs) page of [`ManagedPostgresqlBackupResponse`](src/models/managed_postgresql_backup_response.rs) |
 | `client.managed_postgresql_backups().create_crd(organization_id: uuid::Uuid, managed_postgresql_id: uuid::Uuid, create_managed_postgresql_backup_crd_request_body: CreateManagedPostgresqlBackupCrdRequestBody) -> Call<ManagedPostgresqlBackupResponse>` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups/crd` | [`ManagedPostgresqlBackupResponse`](src/models/managed_postgresql_backup_response.rs) |
 
 ## Managed postgresql imports
@@ -1022,7 +1237,7 @@ options structs next to their resource.
 | `client.managed_postgresql_imports().retrieve(organization_id: uuid::Uuid, import_id: uuid::Uuid) -> Call<ManagedPostgresqlImportResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}` | [`ManagedPostgresqlImportResponse`](src/models/managed_postgresql_import_response.rs) |
 | `client.managed_postgresql_imports().retrieve_crd(organization_id: uuid::Uuid, import_id: uuid::Uuid) -> Call<ManagedPostgresqlImportCrdResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/crd` | [`ManagedPostgresqlImportCrdResponse`](src/models/managed_postgresql_import_crd_response.rs) |
 | `client.managed_postgresql_imports().delete_crd(organization_id: uuid::Uuid, import_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/crd` | nothing |
-| `client.managed_postgresql_imports().list_organization_managed_postgresql_imports(organization_id: uuid::Uuid, managed_postgresql_id: uuid::Uuid, options: impl Into<Option<ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions>>) -> Call<ManagedPostgresqlImportsPage>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports` | [`ManagedPostgresqlImportsPage`](src/models/managed_postgresql_imports_page.rs) |
+| `client.managed_postgresql_imports().list_organization_managed_postgresql_imports(organization_id: uuid::Uuid, managed_postgresql_id: uuid::Uuid, options: impl Into<Option<ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions>>) -> PageCall<ManagedPostgresqlImportsPage, ManagedPostgresqlImportResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports` | [`ManagedPostgresqlImportsPage`](src/models/managed_postgresql_imports_page.rs) page of [`ManagedPostgresqlImportResponse`](src/models/managed_postgresql_import_response.rs) |
 | `client.managed_postgresql_imports().imports_abort_multipart_organization_managed_postgresql(organization_id: uuid::Uuid, managed_postgresql_id: uuid::Uuid, abort_managed_postgresql_import_upload_request_body: AbortManagedPostgresqlImportUploadRequestBody) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/abort-multipart` | nothing |
 | `client.managed_postgresql_imports().complete_upload(organization_id: uuid::Uuid, managed_postgresql_id: uuid::Uuid, complete_managed_postgresql_import_upload_request_body: CompleteManagedPostgresqlImportUploadRequestBody) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/complete-multipart` | nothing |
 | `client.managed_postgresql_imports().create_crd(organization_id: uuid::Uuid, managed_postgresql_id: uuid::Uuid, create_managed_postgresql_import_crd_request_body: CreateManagedPostgresqlImportCrdRequestBody) -> Call<ManagedPostgresqlImportResponse>` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/crd` | [`ManagedPostgresqlImportResponse`](src/models/managed_postgresql_import_response.rs) |
@@ -1035,7 +1250,7 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.model_catalog().retrieve(organization_id: uuid::Uuid, options: impl Into<Option<ModelCatalogRetrieveOptions>>) -> Call<ModelCatalogResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/model-catalog` | [`ModelCatalogResponse`](src/models/model_catalog_response.rs) |
+| `client.model_catalog().retrieve(organization_id: uuid::Uuid, options: impl Into<Option<ModelCatalogRetrieveOptions>>) -> PageCall<ModelCatalogResponse, CatalogModel>` | `GET /api/v1/organizations/{organization_id}/sapience/model-catalog` | [`ModelCatalogResponse`](src/models/model_catalog_response.rs) page of [`CatalogModel`](src/models/catalog_model.rs) |
 
 ## Model serving
 
@@ -1058,45 +1273,122 @@ options structs next to their resource.
 | --- | --- | --- |
 | `client.monitoring().list_ai_agent_metrics(organization_id: uuid::Uuid, agent_id: uuid::Uuid, options: impl Into<Option<MonitoringListAiAgentMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/ai-agents/{agent_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
 | `client.monitoring().list_airflow_logs(organization_id: uuid::Uuid, instance_id: uuid::Uuid, options: impl Into<Option<MonitoringListAirflowLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
-| `client.monitoring().list_bifrost_events(organization_id: uuid::Uuid, options: impl Into<Option<MonitoringListBifrostEventsOptions>>) -> Call<BifrostEventsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/events` | [`BifrostEventsResponse`](src/models/bifrost_events_response.rs) |
-| `client.monitoring().retrieve_bifrost_overview(organization_id: uuid::Uuid, options: impl Into<Option<MonitoringRetrieveBifrostOverviewOptions>>) -> Call<BifrostOverviewResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/overview` | [`BifrostOverviewResponse`](src/models/bifrost_overview_response.rs) |
-| `client.monitoring().list_bifrost_timeseries(organization_id: uuid::Uuid, options: MonitoringListBifrostTimeseriesOptions) -> Call<BifrostTimeseriesResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/timeseries` | [`BifrostTimeseriesResponse`](src/models/bifrost_timeseries_response.rs) |
-| `client.monitoring().retrieve_bifrost_top(organization_id: uuid::Uuid, options: MonitoringRetrieveBifrostTopOptions) -> Call<BifrostTopResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/top` | [`BifrostTopResponse`](src/models/bifrost_top_response.rs) |
-| `client.monitoring().list_compute_dock_logs(organization_id: uuid::Uuid, compute_dock_id: uuid::Uuid, options: impl Into<Option<MonitoringListComputeDockLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
-| `client.monitoring().list_compute_dock_metrics(organization_id: uuid::Uuid, compute_dock_id: uuid::Uuid, options: impl Into<Option<MonitoringListComputeDockMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
-| `client.monitoring().list_container_app_custom_metrics_names(organization_id: uuid::Uuid, app_id: uuid::Uuid, options: impl Into<Option<MonitoringListContainerAppCustomMetricsNamesOptions>>) -> Call<CustomMetricNamesResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/names` | [`CustomMetricNamesResponse`](src/models/custom_metric_names_response.rs) |
-| `client.monitoring().custom_metrics_query_container_app(organization_id: uuid::Uuid, app_id: uuid::Uuid, custom_metrics_query_request: CustomMetricsQueryRequest) -> Call<CustomMetricsQueryResponse>` | `POST /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/query` | [`CustomMetricsQueryResponse`](src/models/custom_metrics_query_response.rs) |
-| `client.monitoring().list_container_app_logs(organization_id: uuid::Uuid, app_id: uuid::Uuid, options: impl Into<Option<MonitoringListContainerAppLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
-| `client.monitoring().list_container_app_metrics(organization_id: uuid::Uuid, app_id: uuid::Uuid, options: impl Into<Option<MonitoringListContainerAppMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
-| `client.monitoring().list_container_app_volumes(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<ContainerAppVolumesResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/volumes` | [`ContainerAppVolumesResponse`](src/models/container_app_volumes_response.rs) |
-| `client.monitoring().list_data_dock_logs(organization_id: uuid::Uuid, data_dock_id: uuid::Uuid, options: impl Into<Option<MonitoringListDataDockLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
-| `client.monitoring().list_data_dock_metrics(organization_id: uuid::Uuid, data_dock_id: uuid::Uuid, options: impl Into<Option<MonitoringListDataDockMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
-| `client.monitoring().list_dev_workstation_logs(organization_id: uuid::Uuid, workstation_id: uuid::Uuid, options: impl Into<Option<MonitoringListDevWorkstationLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
-| `client.monitoring().list_dev_workstation_metrics(organization_id: uuid::Uuid, workstation_id: uuid::Uuid, options: impl Into<Option<MonitoringListDevWorkstationMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
-| `client.monitoring().retrieve_dev_workstation_setup_report(organization_id: uuid::Uuid, workstation_id: uuid::Uuid) -> Call<DevWorkstationSetupReportResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/setup-report` | [`DevWorkstationSetupReportResponse`](src/models/dev_workstation_setup_report_response.rs) |
-| `client.monitoring().list_harbor_github_runner_egress_flows(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, name: &str, options: impl Into<Option<MonitoringListHarborGithubRunnerEgressFlowsOptions>>) -> Call<GithubRunnerPoolEgressFlowsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/egress-flows` | [`GithubRunnerPoolEgressFlowsResponse`](src/models/github_runner_pool_egress_flows_response.rs) |
-| `client.monitoring().list_harbor_github_runner_logs(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, name: &str, options: impl Into<Option<MonitoringListHarborGithubRunnerLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
-| `client.monitoring().list_harbor_github_runner_metrics(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, name: &str, options: impl Into<Option<MonitoringListHarborGithubRunnerMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
-| `client.monitoring().list_hf_key_value_cach_logs(organization_id: uuid::Uuid, cache_id: uuid::Uuid, options: impl Into<Option<MonitoringListHfKeyValueCachLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
-| `client.monitoring().list_hf_key_value_cach_metrics(organization_id: uuid::Uuid, cache_id: uuid::Uuid, options: impl Into<Option<MonitoringListHfKeyValueCachMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
-| `client.monitoring().list_kafka_service_logs(organization_id: uuid::Uuid, kafka_service_id: uuid::Uuid, options: impl Into<Option<MonitoringListKafkaServiceLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
-| `client.monitoring().list_kafka_service_metrics(organization_id: uuid::Uuid, kafka_service_id: uuid::Uuid, options: impl Into<Option<MonitoringListKafkaServiceMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
 | `client.monitoring().list_logs(organization_id: uuid::Uuid, options: impl Into<Option<MonitoringListLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
-| `client.monitoring().list_managed_postgresql_logs(organization_id: uuid::Uuid, instance_id: uuid::Uuid, options: impl Into<Option<MonitoringListManagedPostgresqlLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
-| `client.monitoring().list_managed_postgresql_metrics(organization_id: uuid::Uuid, instance_id: uuid::Uuid, options: impl Into<Option<MonitoringListManagedPostgresqlMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
-| `client.monitoring().list_model_serving_logs(organization_id: uuid::Uuid, name: &str, options: impl Into<Option<MonitoringListModelServingLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
-| `client.monitoring().list_model_serving_metrics(organization_id: uuid::Uuid, name: &str, options: impl Into<Option<MonitoringListModelServingMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
 | `client.monitoring().list_nextflow_run_logs(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid, options: impl Into<Option<MonitoringListNextflowRunLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/nextflows/{nextflow_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
 | `client.monitoring().retrieve_overview(organization_id: uuid::Uuid, options: impl Into<Option<MonitoringRetrieveOverviewOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/overview` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
+| `client.monitoring().list_scheduled_query_metrics(organization_id: uuid::Uuid, query_id: uuid::Uuid, options: impl Into<Option<MonitoringListScheduledQueryMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/scheduled-queries/{query_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
 
-## Newsletter
+### Monitoring bifrost
 
-[`client.newsletter()`](src/api/newsletter.rs)
+[`client.monitoring().bifrost()`](src/api/monitoring_bifrost.rs)
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.newsletter().retrieve_unsubscribe(token: &str) -> Call<String>` | `GET /api/v1/newsletter/unsubscribe/{token}` | text |
-| `client.newsletter().update_unsubscribe(token: &str) -> Call<String>` | `POST /api/v1/newsletter/unsubscribe/{token}` | text |
+| `client.monitoring().bifrost().list_events(organization_id: uuid::Uuid, options: impl Into<Option<MonitoringBifrostListEventsOptions>>) -> PageCall<BifrostEventsResponse, BifrostEventDto>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/events` | [`BifrostEventsResponse`](src/models/bifrost_events_response.rs) page of [`BifrostEventDto`](src/models/bifrost_event_dto.rs) |
+| `client.monitoring().bifrost().retrieve_overview(organization_id: uuid::Uuid, options: impl Into<Option<MonitoringBifrostRetrieveOverviewOptions>>) -> Call<BifrostOverviewResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/overview` | [`BifrostOverviewResponse`](src/models/bifrost_overview_response.rs) |
+| `client.monitoring().bifrost().list_timeseries(organization_id: uuid::Uuid, options: MonitoringBifrostListTimeseriesOptions) -> Call<BifrostTimeseriesResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/timeseries` | [`BifrostTimeseriesResponse`](src/models/bifrost_timeseries_response.rs) |
+| `client.monitoring().bifrost().retrieve_top(organization_id: uuid::Uuid, options: MonitoringBifrostRetrieveTopOptions) -> Call<BifrostTopResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/top` | [`BifrostTopResponse`](src/models/bifrost_top_response.rs) |
+
+### Monitoring compute docks
+
+[`client.monitoring().compute_docks()`](src/api/monitoring_compute_docks.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring().compute_docks().list_logs(organization_id: uuid::Uuid, compute_dock_id: uuid::Uuid, options: impl Into<Option<MonitoringComputeDocksListLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
+| `client.monitoring().compute_docks().list_metrics(organization_id: uuid::Uuid, compute_dock_id: uuid::Uuid, options: impl Into<Option<MonitoringComputeDocksListMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
+
+### Monitoring container apps
+
+[`client.monitoring().container_apps()`](src/api/monitoring_container_apps.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring().container_apps().list_logs(organization_id: uuid::Uuid, app_id: uuid::Uuid, options: impl Into<Option<MonitoringContainerAppsListLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
+| `client.monitoring().container_apps().list_metrics(organization_id: uuid::Uuid, app_id: uuid::Uuid, options: impl Into<Option<MonitoringContainerAppsListMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
+| `client.monitoring().container_apps().list_volumes(organization_id: uuid::Uuid, app_id: uuid::Uuid) -> Call<ContainerAppVolumesResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/volumes` | [`ContainerAppVolumesResponse`](src/models/container_app_volumes_response.rs) |
+
+#### Monitoring container apps custom metrics
+
+[`client.monitoring().container_apps().custom_metrics()`](src/api/monitoring_container_apps_custom_metrics.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring().container_apps().custom_metrics().list_names(organization_id: uuid::Uuid, app_id: uuid::Uuid, options: impl Into<Option<MonitoringContainerAppsCustomMetricsListNamesOptions>>) -> Call<CustomMetricNamesResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/names` | [`CustomMetricNamesResponse`](src/models/custom_metric_names_response.rs) |
+| `client.monitoring().container_apps().custom_metrics().query(organization_id: uuid::Uuid, app_id: uuid::Uuid, custom_metrics_query_request: CustomMetricsQueryRequest) -> Call<CustomMetricsQueryResponse>` | `POST /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/query` | [`CustomMetricsQueryResponse`](src/models/custom_metrics_query_response.rs) |
+
+### Monitoring data docks
+
+[`client.monitoring().data_docks()`](src/api/monitoring_data_docks.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring().data_docks().list_logs(organization_id: uuid::Uuid, data_dock_id: uuid::Uuid, options: impl Into<Option<MonitoringDataDocksListLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
+| `client.monitoring().data_docks().list_metrics(organization_id: uuid::Uuid, data_dock_id: uuid::Uuid, options: impl Into<Option<MonitoringDataDocksListMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
+
+### Monitoring dev workstations
+
+[`client.monitoring().dev_workstations()`](src/api/monitoring_dev_workstations.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring().dev_workstations().list_logs(organization_id: uuid::Uuid, workstation_id: uuid::Uuid, options: impl Into<Option<MonitoringDevWorkstationsListLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
+| `client.monitoring().dev_workstations().list_metrics(organization_id: uuid::Uuid, workstation_id: uuid::Uuid, options: impl Into<Option<MonitoringDevWorkstationsListMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
+| `client.monitoring().dev_workstations().retrieve_setup_report(organization_id: uuid::Uuid, workstation_id: uuid::Uuid) -> Call<DevWorkstationSetupReportResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/setup-report` | [`DevWorkstationSetupReportResponse`](src/models/dev_workstation_setup_report_response.rs) |
+
+### Monitoring harbors
+
+[`client.monitoring().harbors()`](src/api/monitoring_harbors.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring().harbors().retrieve_container_apps_usage(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, options: impl Into<Option<MonitoringHarborsRetrieveContainerAppsUsageOptions>>) -> Call<ContainerAppsUsageResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/container-apps/usage` | [`ContainerAppsUsageResponse`](src/models/container_apps_usage_response.rs) |
+
+#### Monitoring harbors github runners
+
+[`client.monitoring().harbors().github_runners()`](src/api/monitoring_harbors_github_runners.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring().harbors().github_runners().list_egress_flows(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, name: &str, options: impl Into<Option<MonitoringHarborsGithubRunnersListEgressFlowsOptions>>) -> Call<GithubRunnerPoolEgressFlowsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/egress-flows` | [`GithubRunnerPoolEgressFlowsResponse`](src/models/github_runner_pool_egress_flows_response.rs) |
+| `client.monitoring().harbors().github_runners().list_logs(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, name: &str, options: impl Into<Option<MonitoringHarborsGithubRunnersListLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
+| `client.monitoring().harbors().github_runners().list_metrics(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, name: &str, options: impl Into<Option<MonitoringHarborsGithubRunnersListMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
+
+### Monitoring hf key value caches
+
+[`client.monitoring().hf_key_value_caches()`](src/api/monitoring_hf_key_value_caches.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring().hf_key_value_caches().list_logs(organization_id: uuid::Uuid, cache_id: uuid::Uuid, options: impl Into<Option<MonitoringHfKeyValueCachesListLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
+| `client.monitoring().hf_key_value_caches().list_metrics(organization_id: uuid::Uuid, cache_id: uuid::Uuid, options: impl Into<Option<MonitoringHfKeyValueCachesListMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
+
+### Monitoring kafka services
+
+[`client.monitoring().kafka_services()`](src/api/monitoring_kafka_services.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring().kafka_services().list_logs(organization_id: uuid::Uuid, kafka_service_id: uuid::Uuid, options: impl Into<Option<MonitoringKafkaServicesListLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
+| `client.monitoring().kafka_services().list_metrics(organization_id: uuid::Uuid, kafka_service_id: uuid::Uuid, options: impl Into<Option<MonitoringKafkaServicesListMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
+
+### Monitoring managed postgresqls
+
+[`client.monitoring().managed_postgresqls()`](src/api/monitoring_managed_postgresqls.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring().managed_postgresqls().list_logs(organization_id: uuid::Uuid, instance_id: uuid::Uuid, options: impl Into<Option<MonitoringManagedPostgresqlsListLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
+| `client.monitoring().managed_postgresqls().list_metrics(organization_id: uuid::Uuid, instance_id: uuid::Uuid, options: impl Into<Option<MonitoringManagedPostgresqlsListMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
+
+### Monitoring model servings
+
+[`client.monitoring().model_servings()`](src/api/monitoring_model_servings.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring().model_servings().list_logs(organization_id: uuid::Uuid, name: &str, options: impl Into<Option<MonitoringModelServingsListLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
+| `client.monitoring().model_servings().list_metrics(organization_id: uuid::Uuid, name: &str, options: impl Into<Option<MonitoringModelServingsListMetricsOptions>>) -> Call<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/metrics` | [`ResourceMetricsResponse`](src/models/resource_metrics_response.rs) |
 
 ## Nextflow
 
@@ -1111,14 +1403,28 @@ options structs next to their resource.
 | `client.nextflow().retrieve_crd(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid) -> Call<NextflowCrdResponse>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/crd` | [`NextflowCrdResponse`](src/models/nextflow_crd_response.rs) |
 | `client.nextflow().delete_crd(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/crd` | nothing |
 | `client.nextflow().update_crd(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, patch_nextflow_crd_request_body: PatchNextflowCrdRequestBody) -> Call<()>` | `PATCH /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/crd` | nothing |
-| `client.nextflow().list_runs(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid) -> Call<Vec<NextflowRunResponse>>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs` | [`NextflowRunResponse`](src/models/nextflow_run_response.rs) list |
-| `client.nextflow().create_run(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, launch_nextflow_run_request_body: LaunchNextflowRunRequestBody) -> Call<NextflowRunResponse>` | `POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs` | [`NextflowRunResponse`](src/models/nextflow_run_response.rs) |
-| `client.nextflow().retrieve_run(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid) -> Call<NextflowRunDetailResponse>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}` | [`NextflowRunDetailResponse`](src/models/nextflow_run_detail_response.rs) |
-| `client.nextflow().delete_run(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}` | nothing |
-| `client.nextflow().cancel_run(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/cancel` | nothing |
-| `client.nextflow().list_run_logs(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid, options: impl Into<Option<NextflowListRunLogsOptions>>) -> Call<EventStream>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/logs` | event stream |
-| `client.nextflow().list_run_tasks(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid) -> Call<Vec<NextflowRunTaskResponse>>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks` | [`NextflowRunTaskResponse`](src/models/nextflow_run_task_response.rs) list |
-| `client.nextflow().list_run_task_logs(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid, pod_name: &str, options: impl Into<Option<NextflowListRunTaskLogsOptions>>) -> Call<EventStream>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks/{pod_name}/logs` | event stream |
+
+### Nextflow runs
+
+[`client.nextflow().runs()`](src/api/nextflow_runs.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.nextflow().runs().list(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid) -> Call<Vec<NextflowRunResponse>>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs` | [`NextflowRunResponse`](src/models/nextflow_run_response.rs) list |
+| `client.nextflow().runs().create(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, launch_nextflow_run_request_body: LaunchNextflowRunRequestBody) -> Call<NextflowRunResponse>` | `POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs` | [`NextflowRunResponse`](src/models/nextflow_run_response.rs) |
+| `client.nextflow().runs().retrieve(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid) -> Call<NextflowRunDetailResponse>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}` | [`NextflowRunDetailResponse`](src/models/nextflow_run_detail_response.rs) |
+| `client.nextflow().runs().delete(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}` | nothing |
+| `client.nextflow().runs().cancel(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/cancel` | nothing |
+| `client.nextflow().runs().list_logs(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid, options: impl Into<Option<NextflowRunsListLogsOptions>>) -> Call<EventStream>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/logs` | event stream |
+
+#### Nextflow runs tasks
+
+[`client.nextflow().runs().tasks()`](src/api/nextflow_runs_tasks.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.nextflow().runs().tasks().list(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid) -> Call<Vec<NextflowRunTaskResponse>>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks` | [`NextflowRunTaskResponse`](src/models/nextflow_run_task_response.rs) list |
+| `client.nextflow().runs().tasks().list_logs(organization_id: uuid::Uuid, nextflow_id: uuid::Uuid, run_id: uuid::Uuid, pod_name: &str, options: impl Into<Option<NextflowRunsTasksListLogsOptions>>) -> Call<EventStream>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks/{pod_name}/logs` | event stream |
 
 ## Ontology
 
@@ -1126,31 +1432,66 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.ontology().list_action_types(organization_id: uuid::Uuid) -> Call<Vec<ActionType>>` | `GET /api/v1/orgs/{organization_id}/ontology/action-types` | [`ActionType`](src/models/action_type.rs) list |
-| `client.ontology().create_action_type(organization_id: uuid::Uuid, create_action_type_request: CreateActionTypeRequest) -> Call<ActionType>` | `POST /api/v1/orgs/{organization_id}/ontology/action-types` | [`ActionType`](src/models/action_type.rs) |
-| `client.ontology().retrieve_action_type(organization_id: uuid::Uuid, action_type_id: uuid::Uuid) -> Call<ActionType>` | `GET /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | [`ActionType`](src/models/action_type.rs) |
-| `client.ontology().delete_action_type(organization_id: uuid::Uuid, action_type_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | nothing |
-| `client.ontology().update_action_type(organization_id: uuid::Uuid, action_type_id: uuid::Uuid, update_action_type_request: UpdateActionTypeRequest) -> Call<ActionType>` | `PATCH /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | [`ActionType`](src/models/action_type.rs) |
-| `client.ontology().execute_action_type(organization_id: uuid::Uuid, action_type_id: uuid::Uuid, execute_action_request: ExecuteActionRequest) -> Call<ActionResult>` | `POST /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}/execute` | [`ActionResult`](src/models/action_result.rs) |
 | `client.ontology().apply(organization_id: uuid::Uuid, apply_ontology_proposal_request: ApplyOntologyProposalRequest) -> Call<AppliedProposal>` | `POST /api/v1/orgs/{organization_id}/ontology/apply` | [`AppliedProposal`](src/models/applied_proposal.rs) |
 | `client.ontology().assistant(organization_id: uuid::Uuid, assistant_request: AssistantRequest) -> Call<AssistantAnswer>` | `POST /api/v1/orgs/{organization_id}/ontology/assistant` | [`AssistantAnswer`](src/models/assistant_answer.rs) |
 | `client.ontology().generate(organization_id: uuid::Uuid, generate_ontology_request: GenerateOntologyRequest) -> Call<OntologyProposal>` | `POST /api/v1/orgs/{organization_id}/ontology/generate` | [`OntologyProposal`](src/models/ontology_proposal.rs) |
-| `client.ontology().list_link_types(organization_id: uuid::Uuid) -> Call<Vec<LinkType>>` | `GET /api/v1/orgs/{organization_id}/ontology/link-types` | [`LinkType`](src/models/link_type.rs) list |
-| `client.ontology().create_link_type(organization_id: uuid::Uuid, create_link_type_request: CreateLinkTypeRequest) -> Call<LinkType>` | `POST /api/v1/orgs/{organization_id}/ontology/link-types` | [`LinkType`](src/models/link_type.rs) |
-| `client.ontology().retrieve_link_type(organization_id: uuid::Uuid, link_type_id: uuid::Uuid) -> Call<LinkType>` | `GET /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | [`LinkType`](src/models/link_type.rs) |
-| `client.ontology().delete_link_type(organization_id: uuid::Uuid, link_type_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | nothing |
-| `client.ontology().update_link_type(organization_id: uuid::Uuid, link_type_id: uuid::Uuid, update_link_type_request: UpdateLinkTypeRequest) -> Call<LinkType>` | `PATCH /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | [`LinkType`](src/models/link_type.rs) |
-| `client.ontology().list_object_types(organization_id: uuid::Uuid) -> Call<Vec<ObjectType>>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types` | [`ObjectType`](src/models/object_type.rs) list |
-| `client.ontology().create_object_type(organization_id: uuid::Uuid, create_object_type_request: CreateObjectTypeRequest) -> Call<ObjectType>` | `POST /api/v1/orgs/{organization_id}/ontology/object-types` | [`ObjectType`](src/models/object_type.rs) |
-| `client.ontology().retrieve_object_type(organization_id: uuid::Uuid, object_type_id: uuid::Uuid) -> Call<ObjectTypeWithProperties>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | [`ObjectTypeWithProperties`](src/models/object_type_with_properties.rs) |
-| `client.ontology().delete_object_type(organization_id: uuid::Uuid, object_type_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | nothing |
-| `client.ontology().update_object_type(organization_id: uuid::Uuid, object_type_id: uuid::Uuid, update_object_type_request: UpdateObjectTypeRequest) -> Call<ObjectType>` | `PATCH /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | [`ObjectType`](src/models/object_type.rs) |
-| `client.ontology().list_object_type_instances(organization_id: uuid::Uuid, object_type_id: uuid::Uuid, options: impl Into<Option<OntologyListObjectTypeInstancesOptions>>) -> Call<InstancePage>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances` | [`InstancePage`](src/models/instance_page.rs) |
-| `client.ontology().retrieve_object_type_instance(organization_id: uuid::Uuid, object_type_id: uuid::Uuid, primary_key: &str) -> Call<ObjectInstance>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}` | [`ObjectInstance`](src/models/object_instance.rs) |
-| `client.ontology().retrieve_object_type_instance_link(organization_id: uuid::Uuid, object_type_id: uuid::Uuid, primary_key: &str, link_type_id: uuid::Uuid, options: impl Into<Option<OntologyRetrieveObjectTypeInstanceLinkOptions>>) -> Call<InstancePage>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}/links/{link_type_id}` | [`InstancePage`](src/models/instance_page.rs) |
-| `client.ontology().create_object_type_property(organization_id: uuid::Uuid, object_type_id: uuid::Uuid, create_property_definition_request: CreatePropertyDefinitionRequest) -> Call<PropertyDefinition>` | `POST /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/properties` | [`PropertyDefinition`](src/models/property_definition.rs) |
-| `client.ontology().delete_property(organization_id: uuid::Uuid, property_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/orgs/{organization_id}/ontology/properties/{property_id}` | nothing |
-| `client.ontology().update_property(organization_id: uuid::Uuid, property_id: uuid::Uuid, update_property_definition_request: UpdatePropertyDefinitionRequest) -> Call<PropertyDefinition>` | `PATCH /api/v1/orgs/{organization_id}/ontology/properties/{property_id}` | [`PropertyDefinition`](src/models/property_definition.rs) |
+
+### Ontology action types
+
+[`client.ontology().action_types()`](src/api/ontology_action_types.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology().action_types().list(organization_id: uuid::Uuid) -> Call<Vec<ActionType>>` | `GET /api/v1/orgs/{organization_id}/ontology/action-types` | [`ActionType`](src/models/action_type.rs) list |
+| `client.ontology().action_types().create(organization_id: uuid::Uuid, create_action_type_request: CreateActionTypeRequest) -> Call<ActionType>` | `POST /api/v1/orgs/{organization_id}/ontology/action-types` | [`ActionType`](src/models/action_type.rs) |
+| `client.ontology().action_types().retrieve(organization_id: uuid::Uuid, action_type_id: uuid::Uuid) -> Call<ActionType>` | `GET /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | [`ActionType`](src/models/action_type.rs) |
+| `client.ontology().action_types().delete(organization_id: uuid::Uuid, action_type_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | nothing |
+| `client.ontology().action_types().update(organization_id: uuid::Uuid, action_type_id: uuid::Uuid, update_action_type_request: UpdateActionTypeRequest) -> Call<ActionType>` | `PATCH /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | [`ActionType`](src/models/action_type.rs) |
+| `client.ontology().action_types().execute(organization_id: uuid::Uuid, action_type_id: uuid::Uuid, execute_action_request: ExecuteActionRequest) -> Call<ActionResult>` | `POST /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}/execute` | [`ActionResult`](src/models/action_result.rs) |
+
+### Ontology link types
+
+[`client.ontology().link_types()`](src/api/ontology_link_types.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology().link_types().list(organization_id: uuid::Uuid) -> Call<Vec<LinkType>>` | `GET /api/v1/orgs/{organization_id}/ontology/link-types` | [`LinkType`](src/models/link_type.rs) list |
+| `client.ontology().link_types().create(organization_id: uuid::Uuid, create_link_type_request: CreateLinkTypeRequest) -> Call<LinkType>` | `POST /api/v1/orgs/{organization_id}/ontology/link-types` | [`LinkType`](src/models/link_type.rs) |
+| `client.ontology().link_types().retrieve(organization_id: uuid::Uuid, link_type_id: uuid::Uuid) -> Call<LinkType>` | `GET /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | [`LinkType`](src/models/link_type.rs) |
+| `client.ontology().link_types().delete(organization_id: uuid::Uuid, link_type_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | nothing |
+| `client.ontology().link_types().update(organization_id: uuid::Uuid, link_type_id: uuid::Uuid, update_link_type_request: UpdateLinkTypeRequest) -> Call<LinkType>` | `PATCH /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | [`LinkType`](src/models/link_type.rs) |
+
+### Ontology object types
+
+[`client.ontology().object_types()`](src/api/ontology_object_types.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology().object_types().list(organization_id: uuid::Uuid) -> Call<Vec<ObjectType>>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types` | [`ObjectType`](src/models/object_type.rs) list |
+| `client.ontology().object_types().create(organization_id: uuid::Uuid, create_object_type_request: CreateObjectTypeRequest) -> Call<ObjectType>` | `POST /api/v1/orgs/{organization_id}/ontology/object-types` | [`ObjectType`](src/models/object_type.rs) |
+| `client.ontology().object_types().retrieve(organization_id: uuid::Uuid, object_type_id: uuid::Uuid) -> Call<ObjectTypeWithProperties>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | [`ObjectTypeWithProperties`](src/models/object_type_with_properties.rs) |
+| `client.ontology().object_types().delete(organization_id: uuid::Uuid, object_type_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | nothing |
+| `client.ontology().object_types().update(organization_id: uuid::Uuid, object_type_id: uuid::Uuid, update_object_type_request: UpdateObjectTypeRequest) -> Call<ObjectType>` | `PATCH /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | [`ObjectType`](src/models/object_type.rs) |
+| `client.ontology().object_types().create_property(organization_id: uuid::Uuid, object_type_id: uuid::Uuid, create_property_definition_request: CreatePropertyDefinitionRequest) -> Call<PropertyDefinition>` | `POST /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/properties` | [`PropertyDefinition`](src/models/property_definition.rs) |
+
+#### Ontology object types instances
+
+[`client.ontology().object_types().instances()`](src/api/ontology_object_types_instances.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology().object_types().instances().list(organization_id: uuid::Uuid, object_type_id: uuid::Uuid, options: impl Into<Option<OntologyObjectTypesInstancesListOptions>>) -> PageCall<InstancePage, ObjectInstance>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances` | [`InstancePage`](src/models/instance_page.rs) page of [`ObjectInstance`](src/models/object_instance.rs) |
+| `client.ontology().object_types().instances().retrieve(organization_id: uuid::Uuid, object_type_id: uuid::Uuid, primary_key: &str) -> Call<ObjectInstance>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}` | [`ObjectInstance`](src/models/object_instance.rs) |
+| `client.ontology().object_types().instances().retrieve_link(organization_id: uuid::Uuid, object_type_id: uuid::Uuid, primary_key: &str, link_type_id: uuid::Uuid, options: impl Into<Option<OntologyObjectTypesInstancesRetrieveLinkOptions>>) -> PageCall<InstancePage, ObjectInstance>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}/links/{link_type_id}` | [`InstancePage`](src/models/instance_page.rs) page of [`ObjectInstance`](src/models/object_instance.rs) |
+
+### Ontology properties
+
+[`client.ontology().properties()`](src/api/ontology_properties.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology().properties().delete(organization_id: uuid::Uuid, property_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/orgs/{organization_id}/ontology/properties/{property_id}` | nothing |
+| `client.ontology().properties().update(organization_id: uuid::Uuid, property_id: uuid::Uuid, update_property_definition_request: UpdatePropertyDefinitionRequest) -> Call<PropertyDefinition>` | `PATCH /api/v1/orgs/{organization_id}/ontology/properties/{property_id}` | [`PropertyDefinition`](src/models/property_definition.rs) |
 
 ## Open data
 
@@ -1170,10 +1511,33 @@ options structs next to their resource.
 | --- | --- | --- |
 | `client.org_storage().retrieve_organization_storage(organization_id: uuid::Uuid) -> Call<OrgStorageView>` | `GET /api/v1/organizations/{organization_id}/storage` | [`OrgStorageView`](src/models/org_storage_view.rs) |
 | `client.org_storage().update_organization_storage(organization_id: uuid::Uuid, patch_org_storage_request: PatchOrgStorageRequest) -> Call<OrgStorageView>` | `PATCH /api/v1/organizations/{organization_id}/storage` | [`OrgStorageView`](src/models/org_storage_view.rs) |
-| `client.org_storage().list_organization_storage_harbors(organization_id: uuid::Uuid) -> Call<Vec<HarborStorageBindingView>>` | `GET /api/v1/organizations/{organization_id}/storage/harbors` | [`HarborStorageBindingView`](src/models/harbor_storage_binding_view.rs) list |
-| `client.org_storage().update_organization_storage_harbor(organization_id: uuid::Uuid, harbor_slug: &str, patch_harbor_storage_binding_request: PatchHarborStorageBindingRequest) -> Call<HarborStorageBindingView>` | `PATCH /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}` | [`HarborStorageBindingView`](src/models/harbor_storage_binding_view.rs) |
-| `client.org_storage().list_organization_storage_zones(organization_id: uuid::Uuid) -> Call<Vec<StorageZoneView>>` | `GET /api/v1/organizations/{organization_id}/storage/zones` | [`StorageZoneView`](src/models/storage_zone_view.rs) list |
-| `client.org_storage().enable_zone(organization_id: uuid::Uuid, zone_id: &str) -> Call<OrgStorageView>` | `POST /api/v1/organizations/{organization_id}/storage/zones/{zone_id}` | [`OrgStorageView`](src/models/org_storage_view.rs) |
+
+### Org storage harbors
+
+[`client.org_storage().harbors()`](src/api/org_storage_harbors.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.org_storage().harbors().list(organization_id: uuid::Uuid) -> Call<Vec<HarborStorageBindingView>>` | `GET /api/v1/organizations/{organization_id}/storage/harbors` | [`HarborStorageBindingView`](src/models/harbor_storage_binding_view.rs) list |
+| `client.org_storage().harbors().update(organization_id: uuid::Uuid, harbor_slug: &str, patch_harbor_storage_binding_request: PatchHarborStorageBindingRequest) -> Call<HarborStorageBindingView>` | `PATCH /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}` | [`HarborStorageBindingView`](src/models/harbor_storage_binding_view.rs) |
+
+#### Org storage harbors zones
+
+[`client.org_storage().harbors().zones()`](src/api/org_storage_harbors_zones.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.org_storage().harbors().zones().enable_storage(organization_id: uuid::Uuid, harbor_slug: &str, zone_id: &str) -> Call<HarborStorageBindingView>` | `POST /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}/zones/{zone_id}` | [`HarborStorageBindingView`](src/models/harbor_storage_binding_view.rs) |
+| `client.org_storage().harbors().zones().disable_storage(organization_id: uuid::Uuid, harbor_slug: &str, zone_id: &str) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}/zones/{zone_id}` | nothing |
+
+### Org storage zones
+
+[`client.org_storage().zones()`](src/api/org_storage_zones.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.org_storage().zones().list(organization_id: uuid::Uuid) -> Call<Vec<StorageZoneView>>` | `GET /api/v1/organizations/{organization_id}/storage/zones` | [`StorageZoneView`](src/models/storage_zone_view.rs) list |
+| `client.org_storage().zones().enable(organization_id: uuid::Uuid, zone_id: &str) -> Call<OrgStorageView>` | `POST /api/v1/organizations/{organization_id}/storage/zones/{zone_id}` | [`OrgStorageView`](src/models/org_storage_view.rs) |
 
 ## Organization features
 
@@ -1203,8 +1567,15 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.orgs().list_data_docks(organization_id: uuid::Uuid, options: impl Into<Option<OrgsListDataDocksOptions>>) -> Call<Vec<DataDock>>` | `GET /api/v1/orgs/{organization_id}/data-docks` | [`DataDock`](src/models/data_dock.rs) list |
-| `client.orgs().refresh_data_docks(organization_id: uuid::Uuid) -> Call<RefreshDataDocksResponse>` | `POST /api/v1/orgs/{organization_id}/data-docks/refresh` | [`RefreshDataDocksResponse`](src/models/refresh_data_docks_response.rs) |
+
+### Orgs data docks
+
+[`client.orgs().data_docks()`](src/api/orgs_data_docks.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.orgs().data_docks().list(organization_id: uuid::Uuid, options: impl Into<Option<OrgsDataDocksListOptions>>) -> Call<Vec<DataDock>>` | `GET /api/v1/orgs/{organization_id}/data-docks` | [`DataDock`](src/models/data_dock.rs) list |
+| `client.orgs().data_docks().refresh(organization_id: uuid::Uuid) -> Call<RefreshDataDocksResponse>` | `POST /api/v1/orgs/{organization_id}/data-docks/refresh` | [`RefreshDataDocksResponse`](src/models/refresh_data_docks_response.rs) |
 
 ## Petite requete
 
@@ -1215,18 +1586,21 @@ options structs next to their resource.
 | `client.petite_requete().list_harbor_tiny_query_analytics_slow_queries(harbor_id: uuid::Uuid, options: impl Into<Option<PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions>>) -> Call<Vec<QueryHistoryEntry>>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries` | [`QueryHistoryEntry`](src/models/query_history_entry.rs) list |
 | `client.petite_requete().retrieve_harbor_tiny_query_analytics_summary(harbor_id: uuid::Uuid, options: impl Into<Option<PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions>>) -> Call<AnalyticsSummary>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary` | [`AnalyticsSummary`](src/models/analytics_summary.rs) |
 | `client.petite_requete().list_harbor_tiny_query_analytics_trends(harbor_id: uuid::Uuid, options: impl Into<Option<PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions>>) -> Call<AnalyticsTrends>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends` | [`AnalyticsTrends`](src/models/analytics_trends.rs) |
-| `client.petite_requete().list_harbor_tiny_query_history(harbor_id: uuid::Uuid, options: impl Into<Option<PetiteRequeteListHarborTinyQueryHistoryOptions>>) -> Call<QueryHistoryPage>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/history` | [`QueryHistoryPage`](src/models/query_history_page.rs) |
-| `client.petite_requete().list_harbor_tiny_query_queries(harbor_id: uuid::Uuid, options: impl Into<Option<PetiteRequeteListHarborTinyQueryQueriesOptions>>) -> Call<SavedQueriesPage>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/queries` | [`SavedQueriesPage`](src/models/saved_queries_page.rs) |
-| `client.petite_requete().cancel_query_handler(trino_query_id: &str, options: PetiteRequeteCancelQueryHandlerOptions) -> Call<()>` | `POST /api/v1/tiny-query/cancel/{trino_query_id}` | nothing |
+| `client.petite_requete().list_harbor_tiny_query_history(harbor_id: uuid::Uuid, options: impl Into<Option<PetiteRequeteListHarborTinyQueryHistoryOptions>>) -> PageCall<QueryHistoryPage, QueryHistoryEntry>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/history` | [`QueryHistoryPage`](src/models/query_history_page.rs) page of [`QueryHistoryEntry`](src/models/query_history_entry.rs) |
+| `client.petite_requete().list_harbor_tiny_query_limits(harbor_id: uuid::Uuid) -> Call<TinyQueryLimitsResponse>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` | [`TinyQueryLimitsResponse`](src/models/tiny_query_limits_response.rs) |
+| `client.petite_requete().list_harbor_tiny_query_queries(harbor_id: uuid::Uuid, options: impl Into<Option<PetiteRequeteListHarborTinyQueryQueriesOptions>>) -> PageCall<SavedQueriesPage, SavedQuery>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/queries` | [`SavedQueriesPage`](src/models/saved_queries_page.rs) page of [`SavedQuery`](src/models/saved_query.rs) |
 | `client.petite_requete().tiny_query_copilot_generate(sql_copilot_request: SqlCopilotRequest) -> Call<SqlCopilotResponse>` | `POST /api/v1/tiny-query/copilot/generate` | [`SqlCopilotResponse`](src/models/sql_copilot_response.rs) |
 | `client.petite_requete().tiny_query_execute(execute_request: ExecuteRequest) -> Call<QueryResult>` | `POST /api/v1/tiny-query/execute` | [`QueryResult`](src/models/query_result.rs) |
 | `client.petite_requete().retrieve_tiny_query_history(history_id: uuid::Uuid) -> Call<QueryHistoryEntry>` | `GET /api/v1/tiny-query/history/{history_id}` | [`QueryHistoryEntry`](src/models/query_history_entry.rs) |
+| `client.petite_requete().cancel_tiny_query_history(history_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/tiny-query/history/{history_id}/cancel` | nothing |
 | `client.petite_requete().create_tiny_query_query(create_saved_query_request: CreateSavedQueryRequest) -> Call<SavedQuery>` | `POST /api/v1/tiny-query/queries` | [`SavedQuery`](src/models/saved_query.rs) |
 | `client.petite_requete().retrieve_tiny_query_query(query_id: uuid::Uuid) -> Call<SavedQuery>` | `GET /api/v1/tiny-query/queries/{query_id}` | [`SavedQuery`](src/models/saved_query.rs) |
 | `client.petite_requete().update_tiny_query_query(query_id: uuid::Uuid, update_saved_query_request: UpdateSavedQueryRequest) -> Call<SavedQuery>` | `PUT /api/v1/tiny-query/queries/{query_id}` | [`SavedQuery`](src/models/saved_query.rs) |
 | `client.petite_requete().delete_tiny_query_query(query_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/tiny-query/queries/{query_id}` | nothing |
 | `client.petite_requete().run_tiny_query_query(query_id: uuid::Uuid) -> Call<QueryResult>` | `POST /api/v1/tiny-query/queries/{query_id}/run` | [`QueryResult`](src/models/query_result.rs) |
 | `client.petite_requete().retrieve_tiny_query_result(query_id: uuid::Uuid, options: impl Into<Option<PetiteRequeteRetrieveTinyQueryResultOptions>>) -> Call<ResultsPage>` | `GET /api/v1/tiny-query/results/{query_id}` | [`ResultsPage`](src/models/results_page.rs) |
+| `client.petite_requete().create_tiny_query_run(execute_request: ExecuteRequest) -> Call<QueryRun>` | `POST /api/v1/tiny-query/runs` | [`QueryRun`](src/models/query_run.rs) |
+| `client.petite_requete().retrieve_tiny_query_run(query_id: uuid::Uuid, options: impl Into<Option<PetiteRequeteRetrieveTinyQueryRunOptions>>) -> Call<QueryRun>` | `GET /api/v1/tiny-query/runs/{query_id}` | [`QueryRun`](src/models/query_run.rs) |
 | `client.petite_requete().retrieve_tiny_query_schema(data_dock_id: uuid::Uuid, options: impl Into<Option<PetiteRequeteRetrieveTinyQuerySchemaOptions>>) -> Call<TrinoMetadata>` | `GET /api/v1/tiny-query/schema/{data_dock_id}` | [`TrinoMetadata`](src/models/trino_metadata.rs) |
 
 ## Pipelines
@@ -1235,8 +1609,7 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.pipelines().list(organization_id: uuid::Uuid, options: impl Into<Option<PipelinesListOptions>>) -> Call<PipelinesPage>` | `GET /api/v1/organizations/{organization_id}/pipelines` | [`PipelinesPage`](src/models/pipelines_page.rs) |
-| `client.pipelines().get_pipelines_stats(organization_id: uuid::Uuid, options: impl Into<Option<PipelinesGetPipelinesStatsOptions>>) -> Call<PipelinesStats>` | `GET /api/v1/organizations/{organization_id}/pipelines/stats` | [`PipelinesStats`](src/models/pipelines_stats.rs) |
+| `client.pipelines().list(organization_id: uuid::Uuid, options: impl Into<Option<PipelinesListOptions>>) -> PageCall<PipelinesPage, PipelineResponseData>` | `GET /api/v1/organizations/{organization_id}/pipelines` | [`PipelinesPage`](src/models/pipelines_page.rs) page of [`PipelineResponseData`](src/models/pipeline_response_data.rs) |
 | `client.pipelines().test_imap_connection(organization_id: uuid::Uuid, test_imap_connection_request: TestImapConnectionRequest) -> Call<TestImapConnectionResponse>` | `POST /api/v1/organizations/{organization_id}/pipelines/test-imap-connection` | [`TestImapConnectionResponse`](src/models/test_imap_connection_response.rs) |
 | `client.pipelines().retrieve(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid) -> Call<PipelineDetailResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}` | [`PipelineDetailResponse`](src/models/pipeline_detail_response.rs) |
 | `client.pipelines().delete(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}` | nothing |
@@ -1245,17 +1618,32 @@ options structs next to their resource.
 | `client.pipelines().refresh_credentials(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid) -> Call<RefreshCredentialsSummary>` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials` | [`RefreshCredentialsSummary`](src/models/refresh_credentials_summary.rs) |
 | `client.pipelines().count_pipeline_refs(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid, options: impl Into<Option<PipelinesCountPipelineRefsOptions>>) -> Call<String>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refs` | text |
 | `client.pipelines().resume(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/resume` | nothing |
-| `client.pipelines().list_runs(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid) -> Call<ListRunsResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs` | [`ListRunsResponse`](src/models/list_runs_response.rs) |
-| `client.pipelines().retrieve_run(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid, run_id: uuid::Uuid) -> Call<GetRunResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}` | [`GetRunResponse`](src/models/get_run_response.rs) |
-| `client.pipelines().list_run_logs(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid, run_id: uuid::Uuid, options: impl Into<Option<PipelinesListRunLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
-| `client.pipelines().get_pipeline_stats(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid) -> Call<PipelineStats>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats` | [`PipelineStats`](src/models/pipeline_stats.rs) |
 | `client.pipelines().suspend(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/suspend` | nothing |
 | `client.pipelines().trigger(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger` | nothing |
-| `client.pipelines().count_refs(count_ref_request: CountRefRequest) -> Call<String>` | `GET /api/v1/refs/count` | text |
+| `client.pipelines().count_refs(count_ref_request: CountRefRequest) -> Call<String>` | `POST /api/v1/refs/count` | text |
 | `client.pipelines().list_refs_list(options: impl Into<Option<PipelinesListRefsListOptions>>) -> Call<Vec<Ref>>` | `GET /api/v1/refs/list` | [`Ref`](src/models/ref.rs) list |
 | `client.pipelines().create_many_refs(create_ref_request: Vec<CreateRefRequest>) -> Call<Vec<Ref>>` | `POST /api/v1/refs/many` | [`Ref`](src/models/ref.rs) list |
 | `client.pipelines().update_ref(key: &str, update_ref_request: UpdateRefRequest) -> Call<Ref>` | `PUT /api/v1/refs/{key}` | [`Ref`](src/models/ref.rs) |
 | `client.pipelines().create(create_pipeline_request_v2: CreatePipelineRequestV2) -> Call<PipelineResponseData>` | `POST /api/v2/pipelines` | [`PipelineResponseData`](src/models/pipeline_response_data.rs) |
+
+### Pipelines runs
+
+[`client.pipelines().runs()`](src/api/pipelines_runs.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.pipelines().runs().list(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid) -> Call<ListRunsResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs` | [`ListRunsResponse`](src/models/list_runs_response.rs) |
+| `client.pipelines().runs().retrieve(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid, run_id: uuid::Uuid) -> Call<GetRunResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}` | [`GetRunResponse`](src/models/get_run_response.rs) |
+| `client.pipelines().runs().list_logs(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid, run_id: uuid::Uuid, options: impl Into<Option<PipelinesRunsListLogsOptions>>) -> Call<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](src/models/resource_logs_response.rs) |
+
+### Pipelines stats api
+
+[`client.pipelines().stats()`](src/api/pipelines_stats_api.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.pipelines().stats().get_pipelines_stats(organization_id: uuid::Uuid, options: impl Into<Option<PipelinesStatsApiGetPipelinesStatsOptions>>) -> Call<PipelinesStats>` | `GET /api/v1/organizations/{organization_id}/pipelines/stats` | [`PipelinesStats`](src/models/pipelines_stats.rs) |
+| `client.pipelines().stats().get_pipeline_stats(organization_id: uuid::Uuid, pipeline_id: uuid::Uuid) -> Call<PipelineStats>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats` | [`PipelineStats`](src/models/pipeline_stats.rs) |
 
 ## Postgresql create postgresql data container
 
@@ -1309,14 +1697,6 @@ options structs next to their resource.
 | `client.registries().delete_crd(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registries/crd` | nothing |
 | `client.registries().retrieve(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<RegistryResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry` | [`RegistryResponse`](src/models/registry_response.rs) |
 
-## Registry
-
-[`client.registry()`](src/api/registry.rs)
-
-| Method | Request | Returns |
-| --- | --- | --- |
-| `client.registry().retrieve_token(options: impl Into<Option<RegistryRetrieveTokenOptions>>) -> Call<RegistryTokenResponse>` | `GET /registry/token` | [`RegistryTokenResponse`](src/models/registry_token_response.rs) |
-
 ## Registry projects
 
 [`client.registry_projects()`](src/api/registry_projects.rs)
@@ -1337,12 +1717,26 @@ options structs next to their resource.
 | `client.registry_views().retrieve_organization_harbor_registry_catalog(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<CatalogResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/catalog` | [`CatalogResponse`](src/models/catalog_response.rs) |
 | `client.registry_views().retrieve_organization_harbor_registry(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<GcStatusResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/gc` | [`GcStatusResponse`](src/models/gc_status_response.rs) |
 | `client.registry_views().registry_organization_harbor(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/gc` | nothing |
-| `client.registry_views().delete_organization_harbor_registry_project_image(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, project_id: uuid::Uuid, image: &str) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}` | nothing |
-| `client.registry_views().delete_organization_harbor_registry_project_image_manifest(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, project_id: uuid::Uuid, image: &str, digest: &str) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/manifests/{digest}` | nothing |
-| `client.registry_views().retrieve_organization_harbor_registry_project_image_scan(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, project_id: uuid::Uuid, image: &str, options: impl Into<Option<RegistryViewsRetrieveOrganizationHarborRegistryProjectImageScanOptions>>) -> Call<ImageScan>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan` | [`ImageScan`](src/models/image_scan.rs) |
-| `client.registry_views().scan_organization_harbor_registry_project_image(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, project_id: uuid::Uuid, image: &str, options: impl Into<Option<RegistryViewsScanOrganizationHarborRegistryProjectImageOptions>>) -> Call<ImageScan>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan` | [`ImageScan`](src/models/image_scan.rs) |
-| `client.registry_views().list_organization_harbor_registry_project_image_tags(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, project_id: uuid::Uuid, image: &str) -> Call<TagsResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/tags` | [`TagsResponse`](src/models/tags_response.rs) |
 | `client.registry_views().retrieve_organization_harbor_registry_usage(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<RegistryUsageResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/usage` | [`RegistryUsageResponse`](src/models/registry_usage_response.rs) |
+
+### Registry views projects
+
+[`client.registry_views().projects()`](src/api/registry_views_projects.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Registry views projects images
+
+[`client.registry_views().projects().images()`](src/api/registry_views_projects_images.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.registry_views().projects().images().delete(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, project_id: uuid::Uuid, image: &str) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}` | nothing |
+| `client.registry_views().projects().images().delete_manifest(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, project_id: uuid::Uuid, image: &str, digest: &str) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/manifests/{digest}` | nothing |
+| `client.registry_views().projects().images().retrieve_scan(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, project_id: uuid::Uuid, image: &str, options: impl Into<Option<RegistryViewsProjectsImagesRetrieveScanOptions>>) -> Call<ImageScan>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan` | [`ImageScan`](src/models/image_scan.rs) |
+| `client.registry_views().projects().images().scan(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, project_id: uuid::Uuid, image: &str, options: impl Into<Option<RegistryViewsProjectsImagesScanOptions>>) -> Call<ImageScan>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan` | [`ImageScan`](src/models/image_scan.rs) |
+| `client.registry_views().projects().images().list_tags(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, project_id: uuid::Uuid, image: &str) -> Call<TagsResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/tags` | [`TagsResponse`](src/models/tags_response.rs) |
 
 ## Resend invitation
 
@@ -1366,10 +1760,17 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.s3_long_lived_keys().list_harbor_s3_keys(harbor_id: uuid::Uuid, options: impl Into<Option<S3LongLivedKeysListHarborS3KeysOptions>>) -> Call<Vec<S3KeyListEntry>>` | `GET /api/v1/harbors/{harbor_id}/s3-keys` | [`S3KeyListEntry`](src/models/s3_key_list_entry.rs) list |
-| `client.s3_long_lived_keys().create_harbor_s3_key(harbor_id: uuid::Uuid, issue_s3_key_request: IssueS3KeyRequest) -> Call<IssuedS3Key>` | `POST /api/v1/harbors/{harbor_id}/s3-keys` | [`IssuedS3Key`](src/models/issued_s3_key.rs) |
-| `client.s3_long_lived_keys().revoke_s3_key(harbor_id: uuid::Uuid, key_id: uuid::Uuid, options: impl Into<Option<S3LongLivedKeysRevokeS3KeyOptions>>) -> Call<RevokedS3Key>` | `DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}` | [`RevokedS3Key`](src/models/revoked_s3_key.rs) |
 | `client.s3_long_lived_keys().create_harbor_scoped_s3_key(harbor_id: uuid::Uuid, issue_scoped_s3_key_request: IssueScopedS3KeyRequest) -> Call<IssuedScopedS3Key>` | `POST /api/v1/harbors/{harbor_id}/scoped-s3-keys` | [`IssuedScopedS3Key`](src/models/issued_scoped_s3_key.rs) |
+
+### S3 long lived keys s3 keys
+
+[`client.s3_long_lived_keys().s3_keys()`](src/api/s3_long_lived_keys_s3_keys.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.s3_long_lived_keys().s3_keys().list(harbor_id: uuid::Uuid, options: impl Into<Option<S3LongLivedKeysS3KeysListOptions>>) -> Call<Vec<S3KeyListEntry>>` | `GET /api/v1/harbors/{harbor_id}/s3-keys` | [`S3KeyListEntry`](src/models/s3_key_list_entry.rs) list |
+| `client.s3_long_lived_keys().s3_keys().create(harbor_id: uuid::Uuid, issue_s3_key_request: IssueS3KeyRequest) -> Call<IssuedS3Key>` | `POST /api/v1/harbors/{harbor_id}/s3-keys` | [`IssuedS3Key`](src/models/issued_s3_key.rs) |
+| `client.s3_long_lived_keys().s3_keys().revoke(harbor_id: uuid::Uuid, key_id: uuid::Uuid, options: impl Into<Option<S3LongLivedKeysS3KeysRevokeOptions>>) -> Call<RevokedS3Key>` | `DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}` | [`RevokedS3Key`](src/models/revoked_s3_key.rs) |
 
 ## S3 sessions
 
@@ -1393,7 +1794,7 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.secrets().list(organization_id: uuid::Uuid, options: impl Into<Option<SecretsListOptions>>) -> Call<ListSecretsResponse>` | `GET /api/v1/organizations/{organization_id}/secrets` | [`ListSecretsResponse`](src/models/list_secrets_response.rs) |
+| `client.secrets().list(organization_id: uuid::Uuid, options: impl Into<Option<SecretsListOptions>>) -> PageCall<ListSecretsResponse, SecretMetadataResponse>` | `GET /api/v1/organizations/{organization_id}/secrets` | [`ListSecretsResponse`](src/models/list_secrets_response.rs) page of [`SecretMetadataResponse`](src/models/secret_metadata_response.rs) |
 | `client.secrets().create(organization_id: uuid::Uuid, create_secret_request_body: CreateSecretRequestBody) -> Call<SecretMetadataResponse>` | `POST /api/v1/organizations/{organization_id}/secrets` | [`SecretMetadataResponse`](src/models/secret_metadata_response.rs) |
 | `client.secrets().count(organization_id: uuid::Uuid, options: impl Into<Option<SecretsCountOptions>>) -> Call<CountSecretsResponse>` | `GET /api/v1/organizations/{organization_id}/secrets/count` | [`CountSecretsResponse`](src/models/count_secrets_response.rs) |
 | `client.secrets().delete_directory(organization_id: uuid::Uuid, options: SecretsDeleteDirectoryOptions) -> Call<DeleteDirectoryResponse>` | `DELETE /api/v1/organizations/{organization_id}/secrets/directory` | [`DeleteDirectoryResponse`](src/models/delete_directory_response.rs) |
@@ -1415,16 +1816,31 @@ options structs next to their resource.
 | `client.security_api().retrieve_contextual_restriction(restriction_id: uuid::Uuid) -> Call<ContextualRestrictionResponse>` | `GET /api/v1/contextual-restrictions/{restriction_id}` | [`ContextualRestrictionResponse`](src/models/contextual_restriction_response.rs) |
 | `client.security_api().update_contextual_restriction(restriction_id: uuid::Uuid, update_contextual_restriction_body: UpdateContextualRestrictionBody) -> Call<ContextualRestrictionResponse>` | `PUT /api/v1/contextual-restrictions/{restriction_id}` | [`ContextualRestrictionResponse`](src/models/contextual_restriction_response.rs) |
 | `client.security_api().delete_contextual_restriction(restriction_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/contextual-restrictions/{restriction_id}` | nothing |
-| `client.security_api().get_data_dock_security_settings_handler(data_dock_id: uuid::Uuid) -> Call<DataDockSecuritySettingsResponse>` | `GET /api/v1/data-docks/{data_dock_id}/security/settings` | [`DataDockSecuritySettingsResponse`](src/models/data_dock_security_settings_response.rs) |
-| `client.security_api().update_data_dock_security_settings_handler(data_dock_id: uuid::Uuid, update_data_dock_security_settings_body: UpdateDataDockSecuritySettingsBody) -> Call<DataDockSecuritySettingsResponse>` | `PUT /api/v1/data-docks/{data_dock_id}/security/settings` | [`DataDockSecuritySettingsResponse`](src/models/data_dock_security_settings_response.rs) |
 | `client.security_api().list_org_context_providers(organization_id: uuid::Uuid) -> Call<ListContextProvidersResponse>` | `GET /api/v1/orgs/{organization_id}/context-providers` | [`ListContextProvidersResponse`](src/models/list_context_providers_response.rs) |
 | `client.security_api().create_org_context_provider(organization_id: uuid::Uuid, create_context_provider_body: CreateContextProviderBody) -> Call<ContextProviderResponse>` | `POST /api/v1/orgs/{organization_id}/context-providers` | [`ContextProviderResponse`](src/models/context_provider_response.rs) |
 | `client.security_api().list_org_contextual_restrictions(organization_id: uuid::Uuid, options: impl Into<Option<SecurityApiListOrgContextualRestrictionsOptions>>) -> Call<ListContextualRestrictionsResponse>` | `GET /api/v1/orgs/{organization_id}/contextual-restrictions` | [`ListContextualRestrictionsResponse`](src/models/list_contextual_restrictions_response.rs) |
 | `client.security_api().create_org_contextual_restriction(organization_id: uuid::Uuid, create_contextual_restriction_body: CreateContextualRestrictionBody, options: impl Into<Option<SecurityApiCreateOrgContextualRestrictionOptions>>) -> Call<ContextualRestrictionResponse>` | `POST /api/v1/orgs/{organization_id}/contextual-restrictions` | [`ContextualRestrictionResponse`](src/models/contextual_restriction_response.rs) |
 | `client.security_api().retrieve_effective(organization_id: uuid::Uuid, data_dock_id: uuid::Uuid) -> Call<EffectiveSecuritySettingsResponse>` | `GET /api/v1/orgs/{organization_id}/data-docks/{data_dock_id}/security/effective` | [`EffectiveSecuritySettingsResponse`](src/models/effective_security_settings_response.rs) |
-| `client.security_api().get_org_security_settings_handler(organization_id: uuid::Uuid) -> Call<OrgSecuritySettingsResponse>` | `GET /api/v1/orgs/{organization_id}/security/settings` | [`OrgSecuritySettingsResponse`](src/models/org_security_settings_response.rs) |
-| `client.security_api().update_org_security_settings_handler(organization_id: uuid::Uuid, update_org_security_settings_body: UpdateOrgSecuritySettingsBody) -> Call<OrgSecuritySettingsResponse>` | `PUT /api/v1/orgs/{organization_id}/security/settings` | [`OrgSecuritySettingsResponse`](src/models/org_security_settings_response.rs) |
 | `client.security_api().retrieve_org_user_context(organization_id: uuid::Uuid, user_id: &str) -> Call<UserContextResponse>` | `GET /api/v1/orgs/{organization_id}/users/{user_id}/context` | [`UserContextResponse`](src/models/user_context_response.rs) |
+
+### Security settings
+
+[`client.security_api().settings()`](src/api/security_settings.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.security_api().settings().get_data_dock_security_settings_handler(data_dock_id: uuid::Uuid) -> Call<DataDockSecuritySettingsResponse>` | `GET /api/v1/data-docks/{data_dock_id}/security/settings` | [`DataDockSecuritySettingsResponse`](src/models/data_dock_security_settings_response.rs) |
+| `client.security_api().settings().update_data_dock_security_settings_handler(data_dock_id: uuid::Uuid, update_data_dock_security_settings_body: UpdateDataDockSecuritySettingsBody) -> Call<DataDockSecuritySettingsResponse>` | `PUT /api/v1/data-docks/{data_dock_id}/security/settings` | [`DataDockSecuritySettingsResponse`](src/models/data_dock_security_settings_response.rs) |
+| `client.security_api().settings().get_org_security_settings_handler(organization_id: uuid::Uuid) -> Call<OrgSecuritySettingsResponse>` | `GET /api/v1/orgs/{organization_id}/security/settings` | [`OrgSecuritySettingsResponse`](src/models/org_security_settings_response.rs) |
+| `client.security_api().settings().update_org_security_settings_handler(organization_id: uuid::Uuid, update_org_security_settings_body: UpdateOrgSecuritySettingsBody) -> Call<OrgSecuritySettingsResponse>` | `PUT /api/v1/orgs/{organization_id}/security/settings` | [`OrgSecuritySettingsResponse`](src/models/org_security_settings_response.rs) |
+
+## Security policies
+
+[`client.security_policies()`](src/api/security_policies.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.security_policies().list(organization_id: uuid::Uuid) -> Call<OrgSecurityPoliciesResponse>` | `GET /api/v1/orgs/{organization_id}/security-policies` | [`OrgSecurityPoliciesResponse`](src/models/org_security_policies_response.rs) |
 
 ## Service accounts
 
@@ -1432,17 +1848,31 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.service_accounts().create_crd(organization_id: uuid::Uuid, create_service_account_crd_request_body: CreateServiceAccountCrdRequestBody) -> Call<ServiceAccount>` | `POST /api/v1/organizations/{organization_id}/service-accounts/crd` | [`ServiceAccount`](src/models/service_account.rs) |
-| `client.service_accounts().retrieve_crd(organization_id: uuid::Uuid, client_id: &str) -> Call<ServiceAccountCrdConfig>` | `GET /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | [`ServiceAccountCrdConfig`](src/models/service_account_crd_config.rs) |
-| `client.service_accounts().update_crd(organization_id: uuid::Uuid, client_id: &str, update_service_account_crd_request_body: UpdateServiceAccountCrdRequestBody) -> Call<ServiceAccountCrdConfig>` | `PUT /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | [`ServiceAccountCrdConfig`](src/models/service_account_crd_config.rs) |
-| `client.service_accounts().delete_crd(organization_id: uuid::Uuid, client_id: &str) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | nothing |
-| `client.service_accounts().rotate_secret_crd(organization_id: uuid::Uuid, client_id: &str) -> Call<ServiceAccountCrdConfig>` | `POST /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}/rotate-secret` | [`ServiceAccountCrdConfig`](src/models/service_account_crd_config.rs) |
-| `client.service_accounts().list_attributes(organization_id: uuid::Uuid, service_account_id: uuid::Uuid) -> Call<ServiceAccountAttributesResponse>` | `GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | [`ServiceAccountAttributesResponse`](src/models/service_account_attributes_response.rs) |
-| `client.service_accounts().update_attributes(organization_id: uuid::Uuid, service_account_id: uuid::Uuid, set_service_account_attributes_request: SetServiceAccountAttributesRequest) -> Call<()>` | `PUT /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | nothing |
-| `client.service_accounts().create_attribute(organization_id: uuid::Uuid, service_account_id: uuid::Uuid, add_service_account_attribute_request: AddServiceAccountAttributeRequest) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | nothing |
-| `client.service_accounts().delete_attribute(organization_id: uuid::Uuid, service_account_id: uuid::Uuid, attribute: &str) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes/{attribute}` | nothing |
 | `client.service_accounts().list(organization_id: uuid::Uuid, options: impl Into<Option<ServiceAccountsListOptions>>) -> Call<ListServiceAccountsResponseData>` | `GET /api/v1/orgs/{organization_id}/service-accounts` | [`ListServiceAccountsResponseData`](src/models/list_service_accounts_response_data.rs) |
 | `client.service_accounts().download(organization_id: uuid::Uuid, service_account_id: uuid::Uuid) -> Call<DownloadServiceAccountResponse>` | `GET /api/v1/orgs/{organization_id}/service-accounts/{service_account_id}/download` | [`DownloadServiceAccountResponse`](src/models/download_service_account_response.rs) |
+
+### Service accounts attributes
+
+[`client.service_accounts().attributes()`](src/api/service_accounts_attributes.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.service_accounts().attributes().list(organization_id: uuid::Uuid, service_account_id: uuid::Uuid) -> Call<ServiceAccountAttributesResponse>` | `GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | [`ServiceAccountAttributesResponse`](src/models/service_account_attributes_response.rs) |
+| `client.service_accounts().attributes().update(organization_id: uuid::Uuid, service_account_id: uuid::Uuid, set_service_account_attributes_request: SetServiceAccountAttributesRequest) -> Call<()>` | `PUT /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | nothing |
+| `client.service_accounts().attributes().create(organization_id: uuid::Uuid, service_account_id: uuid::Uuid, add_service_account_attribute_request: AddServiceAccountAttributeRequest) -> Call<()>` | `POST /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | nothing |
+| `client.service_accounts().attributes().delete(organization_id: uuid::Uuid, service_account_id: uuid::Uuid, attribute: &str) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes/{attribute}` | nothing |
+
+### Service accounts crd
+
+[`client.service_accounts().crd()`](src/api/service_accounts_crd.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.service_accounts().crd().create(organization_id: uuid::Uuid, create_service_account_crd_request_body: CreateServiceAccountCrdRequestBody) -> Call<ServiceAccount>` | `POST /api/v1/organizations/{organization_id}/service-accounts/crd` | [`ServiceAccount`](src/models/service_account.rs) |
+| `client.service_accounts().crd().retrieve(organization_id: uuid::Uuid, client_id: &str) -> Call<ServiceAccountCrdConfig>` | `GET /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | [`ServiceAccountCrdConfig`](src/models/service_account_crd_config.rs) |
+| `client.service_accounts().crd().update(organization_id: uuid::Uuid, client_id: &str, update_service_account_crd_request_body: UpdateServiceAccountCrdRequestBody) -> Call<ServiceAccountCrdConfig>` | `PUT /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | [`ServiceAccountCrdConfig`](src/models/service_account_crd_config.rs) |
+| `client.service_accounts().crd().delete(organization_id: uuid::Uuid, client_id: &str) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | nothing |
+| `client.service_accounts().crd().rotate_secret(organization_id: uuid::Uuid, client_id: &str) -> Call<ServiceAccountCrdConfig>` | `POST /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}/rotate-secret` | [`ServiceAccountCrdConfig`](src/models/service_account_crd_config.rs) |
 
 ## Service links
 
@@ -1482,6 +1912,14 @@ options structs next to their resource.
 | `client.super_catalog_handlers().list_data_dock_catalogs(data_dock_id: uuid::Uuid) -> Call<Vec<DataDockCatalogInfo>>` | `GET /api/v1/data-docks/{data_dock_id}/catalogs` | [`DataDockCatalogInfo`](src/models/data_dock_catalog_info.rs) list |
 | `client.super_catalog_handlers().create_data_dock_catalog(data_dock_id: uuid::Uuid, create_data_dock_catalog_request: CreateDataDockCatalogRequest) -> Call<CreateDataDockCatalogResponse>` | `POST /api/v1/data-docks/{data_dock_id}/catalogs` | [`CreateDataDockCatalogResponse`](src/models/create_data_dock_catalog_response.rs) |
 | `client.super_catalog_handlers().delete_data_dock_catalog(data_dock_id: uuid::Uuid, catalog_name: &str) -> Call<()>` | `DELETE /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | nothing |
+
+## Super data access handlers
+
+[`client.super_data_access_handlers()`](src/api/super_data_access_handlers.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.super_data_access_handlers().retrieve_org_data_dock_data_access_effective(organization_id: uuid::Uuid, data_dock_id: uuid::Uuid, options: SuperDataAccessHandlersRetrieveOrgDataDockDataAccessEffectiveOptions) -> Call<EffectiveDataAccessResponse>` | `GET /api/v1/orgs/{organization_id}/data-docks/{data_dock_id}/data-access/effective` | [`EffectiveDataAccessResponse`](src/models/effective_data_access_response.rs) |
 
 ## Super internet exposure handlers
 
@@ -1523,13 +1961,27 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.support().list_tickets(organization_id: uuid::Uuid, options: impl Into<Option<SupportListTicketsOptions>>) -> Call<Vec<SupportTicketResponse>>` | `GET /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](src/models/support_ticket_response.rs) list |
-| `client.support().create_ticket(organization_id: uuid::Uuid, create_support_ticket_request: CreateSupportTicketRequest) -> Call<SupportTicketResponse>` | `POST /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](src/models/support_ticket_response.rs) |
-| `client.support().retrieve_ticket(organization_id: uuid::Uuid, ticket_id: uuid::Uuid) -> Call<SupportTicketResponse>` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}` | [`SupportTicketResponse`](src/models/support_ticket_response.rs) |
-| `client.support().list_ticket_events(organization_id: uuid::Uuid, ticket_id: uuid::Uuid) -> Call<Vec<SupportTicketEventResponse>>` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/events` | [`SupportTicketEventResponse`](src/models/support_ticket_event_response.rs) list |
-| `client.support().list_ticket_messages(organization_id: uuid::Uuid, ticket_id: uuid::Uuid) -> Call<Vec<SupportTicketMessageResponse>>` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages` | [`SupportTicketMessageResponse`](src/models/support_ticket_message_response.rs) list |
-| `client.support().create_ticket_message(organization_id: uuid::Uuid, ticket_id: uuid::Uuid, create_support_message_request: CreateSupportMessageRequest) -> Call<SupportTicketMessageResponse>` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages` | [`SupportTicketMessageResponse`](src/models/support_ticket_message_response.rs) |
-| `client.support().status_ticket(organization_id: uuid::Uuid, ticket_id: uuid::Uuid, update_ticket_status_request: UpdateTicketStatusRequest) -> Call<SupportTicketResponse>` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/status` | [`SupportTicketResponse`](src/models/support_ticket_response.rs) |
+
+### Support tickets
+
+[`client.support().tickets()`](src/api/support_tickets.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.support().tickets().list(organization_id: uuid::Uuid, options: impl Into<Option<SupportTicketsListOptions>>) -> Call<Vec<SupportTicketResponse>>` | `GET /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](src/models/support_ticket_response.rs) list |
+| `client.support().tickets().create(organization_id: uuid::Uuid, create_support_ticket_request: CreateSupportTicketRequest) -> Call<SupportTicketResponse>` | `POST /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](src/models/support_ticket_response.rs) |
+| `client.support().tickets().retrieve(organization_id: uuid::Uuid, ticket_id: uuid::Uuid) -> Call<SupportTicketResponse>` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}` | [`SupportTicketResponse`](src/models/support_ticket_response.rs) |
+| `client.support().tickets().list_events(organization_id: uuid::Uuid, ticket_id: uuid::Uuid) -> Call<Vec<SupportTicketEventResponse>>` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/events` | [`SupportTicketEventResponse`](src/models/support_ticket_event_response.rs) list |
+| `client.support().tickets().status(organization_id: uuid::Uuid, ticket_id: uuid::Uuid, update_ticket_status_request: UpdateTicketStatusRequest) -> Call<SupportTicketResponse>` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/status` | [`SupportTicketResponse`](src/models/support_ticket_response.rs) |
+
+#### Support tickets messages
+
+[`client.support().tickets().messages()`](src/api/support_tickets_messages.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.support().tickets().messages().list(organization_id: uuid::Uuid, ticket_id: uuid::Uuid) -> Call<Vec<SupportTicketMessageResponse>>` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages` | [`SupportTicketMessageResponse`](src/models/support_ticket_message_response.rs) list |
+| `client.support().tickets().messages().create(organization_id: uuid::Uuid, ticket_id: uuid::Uuid, create_support_message_request: CreateSupportMessageRequest) -> Call<SupportTicketMessageResponse>` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages` | [`SupportTicketMessageResponse`](src/models/support_ticket_message_response.rs) |
 
 ## Table classifications
 
@@ -1550,10 +2002,7 @@ options structs next to their resource.
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.terraform_registry().retrieve_terraform() -> Call<DiscoveryResponse>` | `GET /.well-known/terraform.json` | [`DiscoveryResponse`](src/models/discovery_response.rs) |
-| `client.terraform_registry().download_artifact(version: &str, filename: &str) -> Call<()>` | `GET /downloads/terraform-provider/{version}/{filename}` | nothing |
 | `client.terraform_registry().list_provider_versions(namespace: &str, provider_type: &str) -> Call<VersionsResponse>` | `GET /v1/providers/{namespace}/{provider_type}/versions` | [`VersionsResponse`](src/models/versions_response.rs) |
-| `client.terraform_registry().download(namespace: &str, provider_type: &str, version: &str, os: &str, arch: &str) -> Call<DownloadResponse>` | `GET /v1/providers/{namespace}/{provider_type}/{version}/download/{os}/{arch}` | [`DownloadResponse`](src/models/download_response.rs) |
 
 ## Token usage
 
@@ -1565,8 +2014,15 @@ options structs next to their resource.
 | `client.token_usage().list_by_principal(organization_id: uuid::Uuid, options: impl Into<Option<TokenUsageListByPrincipalOptions>>) -> Call<Vec<PrincipalUsage>>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/by-principal` | [`PrincipalUsage`](src/models/principal_usage.rs) list |
 | `client.token_usage().retrieve_report(organization_id: uuid::Uuid, options: impl Into<Option<TokenUsageRetrieveReportOptions>>) -> Call<Bytes>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/report.pdf` | bytes |
 | `client.token_usage().retrieve_summary(organization_id: uuid::Uuid, options: impl Into<Option<TokenUsageRetrieveSummaryOptions>>) -> Call<UsageSummary>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/summary` | [`UsageSummary`](src/models/usage_summary.rs) |
-| `client.token_usage().list_timeseries_by_model(organization_id: uuid::Uuid, options: impl Into<Option<TokenUsageListTimeseriesByModelOptions>>) -> Call<Vec<ModelUsageTimePoint>>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model` | [`ModelUsageTimePoint`](src/models/model_usage_time_point.rs) list |
-| `client.token_usage().list_timeseries_by_principal(organization_id: uuid::Uuid, options: impl Into<Option<TokenUsageListTimeseriesByPrincipalOptions>>) -> Call<Vec<PrincipalUsageTimePoint>>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal` | [`PrincipalUsageTimePoint`](src/models/principal_usage_time_point.rs) list |
+
+### Token usage timeseries
+
+[`client.token_usage().timeseries()`](src/api/token_usage_timeseries.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.token_usage().timeseries().list_by_model(organization_id: uuid::Uuid, options: impl Into<Option<TokenUsageTimeseriesListByModelOptions>>) -> Call<Vec<ModelUsageTimePoint>>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model` | [`ModelUsageTimePoint`](src/models/model_usage_time_point.rs) list |
+| `client.token_usage().timeseries().list_by_principal(organization_id: uuid::Uuid, options: impl Into<Option<TokenUsageTimeseriesListByPrincipalOptions>>) -> Call<Vec<PrincipalUsageTimePoint>>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal` | [`PrincipalUsageTimePoint`](src/models/principal_usage_time_point.rs) list |
 
 ## Trino connectors
 
@@ -1604,6 +2060,30 @@ options structs next to their resource.
 | --- | --- | --- |
 | `client.verify_signup_request().verify_signup_request(id: uuid::Uuid, verify_signup_request_body: VerifySignupRequestBody) -> Call<()>` | `POST /api/v1/signup-requests/{id}/verify` | nothing |
 
+## Virtual machine users
+
+[`client.virtual_machine_users()`](src/api/virtual_machine_users.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.virtual_machine_users().list_organization_virtual_machine_users(organization_id: uuid::Uuid, vm_id: uuid::Uuid, options: impl Into<Option<VirtualMachineUsersListOrganizationVirtualMachineUsersOptions>>) -> PageCall<VirtualMachineUsersPage, VirtualMachineUserResponse>` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users` | [`VirtualMachineUsersPage`](src/models/virtual_machine_users_page.rs) page of [`VirtualMachineUserResponse`](src/models/virtual_machine_user_response.rs) |
+| `client.virtual_machine_users().create_crd(organization_id: uuid::Uuid, vm_id: uuid::Uuid, create_virtual_machine_user_crd_request_body: CreateVirtualMachineUserCrdRequestBody) -> Call<VirtualMachineUserResponse>` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/crd` | [`VirtualMachineUserResponse`](src/models/virtual_machine_user_response.rs) |
+| `client.virtual_machine_users().retrieve_organization_virtual_machine_user(organization_id: uuid::Uuid, vm_id: uuid::Uuid, user_id: uuid::Uuid) -> Call<VirtualMachineUserResponse>` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](src/models/virtual_machine_user_response.rs) |
+| `client.virtual_machine_users().delete_organization_virtual_machine_user_crd(organization_id: uuid::Uuid, vm_id: uuid::Uuid, user_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd` | nothing |
+
+## Virtual machines
+
+[`client.virtual_machines()`](src/api/virtual_machines.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.virtual_machines().list(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, options: impl Into<Option<VirtualMachinesListOptions>>) -> PageCall<VirtualMachinesPage, VirtualMachineResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines` | [`VirtualMachinesPage`](src/models/virtual_machines_page.rs) page of [`VirtualMachineResponse`](src/models/virtual_machine_response.rs) |
+| `client.virtual_machines().create_crd(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, create_virtual_machine_crd_request_body: CreateVirtualMachineCrdRequestBody) -> Call<VirtualMachineResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd` | [`VirtualMachineResponse`](src/models/virtual_machine_response.rs) |
+| `client.virtual_machines().retrieve_image_catalog(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<VirtualMachineImageCatalog>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/image-catalog` | [`VirtualMachineImageCatalog`](src/models/virtual_machine_image_catalog.rs) |
+| `client.virtual_machines().retrieve(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<VirtualMachineResponse>` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}` | [`VirtualMachineResponse`](src/models/virtual_machine_response.rs) |
+| `client.virtual_machines().delete_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid) -> Call<()>` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+| `client.virtual_machines().update_crd(organization_id: uuid::Uuid, instance_id: uuid::Uuid, patch_virtual_machine_crd_request_body: PatchVirtualMachineCrdRequestBody) -> Call<()>` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+
 ## Workload security
 
 [`client.workload_security()`](src/api/workload_security.rs)
@@ -1613,13 +2093,27 @@ options structs next to their resource.
 | `client.workload_security().list_flows(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<ObservedFlows>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/flows` | [`ObservedFlows`](src/models/observed_flows.rs) |
 | `client.workload_security().list_map_badges(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<Vec<MapBadge>>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/map-badges` | [`MapBadge`](src/models/map_badge.rs) list |
 | `client.workload_security().list_restarts(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, options: impl Into<Option<WorkloadSecurityListRestartsOptions>>) -> Call<Vec<RestartRow>>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/restarts` | [`RestartRow`](src/models/restart_row.rs) list |
-| `client.workload_security().list_workloads(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<Vec<WorkloadRow>>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads` | [`WorkloadRow`](src/models/workload_row.rs) list |
-| `client.workload_security().retrieve_workload(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, namespace: &str, kind: WorkloadKind, name: &str) -> Call<WorkloadDetail>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}` | [`WorkloadDetail`](src/models/workload_detail.rs) |
 | `client.workload_security().retrieve_image(organization_id: uuid::Uuid, digest: &str) -> Call<ImageScanDetail>` | `GET /api/v1/organizations/{organization_id}/workload-security/images/{digest}` | [`ImageScanDetail`](src/models/image_scan_detail.rs) |
 | `client.workload_security().retrieve_overview(organization_id: uuid::Uuid) -> Call<OrganizationWorkloadView>` | `GET /api/v1/organizations/{organization_id}/workload-security/overview` | [`OrganizationWorkloadView`](src/models/organization_workload_view.rs) |
 | `client.workload_security().rescan(organization_id: uuid::Uuid, org_rescan_request_body: OrgRescanRequestBody) -> Call<RescanResponse>` | `POST /api/v1/organizations/{organization_id}/workload-security/rescan` | [`RescanResponse`](src/models/rescan_response.rs) |
-| `client.workload_security().list_settings(organization_id: uuid::Uuid) -> Call<OrgWorkloadScanSettingsResponse>` | `GET /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](src/models/org_workload_scan_settings_response.rs) |
-| `client.workload_security().update_settings(organization_id: uuid::Uuid, set_org_settings_body: SetOrgSettingsBody) -> Call<OrgWorkloadScanSettingsResponse>` | `PUT /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](src/models/org_workload_scan_settings_response.rs) |
+
+### Workload security settings
+
+[`client.workload_security().settings()`](src/api/workload_security_settings.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.workload_security().settings().list(organization_id: uuid::Uuid) -> Call<OrgWorkloadScanSettingsResponse>` | `GET /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](src/models/org_workload_scan_settings_response.rs) |
+| `client.workload_security().settings().update(organization_id: uuid::Uuid, set_org_settings_body: SetOrgSettingsBody) -> Call<OrgWorkloadScanSettingsResponse>` | `PUT /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](src/models/org_workload_scan_settings_response.rs) |
+
+### Workload security workloads
+
+[`client.workload_security().workloads()`](src/api/workload_security_workloads.rs)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.workload_security().workloads().list(organization_id: uuid::Uuid, harbor_id: uuid::Uuid) -> Call<Vec<WorkloadRow>>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads` | [`WorkloadRow`](src/models/workload_row.rs) list |
+| `client.workload_security().workloads().retrieve(organization_id: uuid::Uuid, harbor_id: uuid::Uuid, namespace: &str, kind: WorkloadKind, name: &str) -> Call<WorkloadDetail>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}` | [`WorkloadDetail`](src/models/workload_detail.rs) |
 
 ## Workstation templates
 

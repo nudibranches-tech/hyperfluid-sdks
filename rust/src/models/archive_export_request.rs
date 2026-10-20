@@ -40,4 +40,25 @@ impl ArchiveExportRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `destination_file_path`.
+    #[must_use]
+    pub fn destination_file_path(mut self, destination_file_path: impl Into<String>) -> Self {
+        self.destination_file_path = Some(destination_file_path.into());
+        self
+    }
+
+    /// Sets `prefix`.
+    #[must_use]
+    pub fn prefix(mut self, prefix: impl Into<String>) -> Self {
+        self.prefix = Some(prefix.into());
+        self
+    }
+
+    /// Sets `strip_prefix`.
+    #[must_use]
+    pub fn strip_prefix(mut self, strip_prefix: impl Into<bool>) -> Self {
+        self.strip_prefix = Some(strip_prefix.into());
+        self
+    }
 }

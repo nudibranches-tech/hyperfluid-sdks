@@ -8,7 +8,8 @@ use super::condition_view::ConditionView;
 pub struct HarborStorageBindingView {
     /// Full set of `.status.conditions` from the HarborStorageBinding CRD,
     /// surfaced to the UI so operators can see per-subsystem state
-    /// (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady).
+    /// (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady,
+    /// OwnerIamCapsRevoked).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub conditions: Option<Vec<ConditionView>>,
 

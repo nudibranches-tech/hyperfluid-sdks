@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -39,10 +40,24 @@ impl DevWorkstationsAuditListDevWorkstationAuditTranscriptOptions {
         self
     }
 
+    /// Sets the `actor` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_actor(mut self, actor: Option<uuid::Uuid>) -> Self {
+        self.actor = actor;
+        self
+    }
+
     /// Sets the `start_date` query parameter.
     #[must_use]
     pub fn start_date(mut self, start_date: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
         self.start_date = Some(start_date.into());
+        self
+    }
+
+    /// Sets the `start_date` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_start_date(mut self, start_date: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.start_date = start_date;
         self
     }
 
@@ -53,6 +68,13 @@ impl DevWorkstationsAuditListDevWorkstationAuditTranscriptOptions {
         self
     }
 
+    /// Sets the `end_date` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_end_date(mut self, end_date: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.end_date = end_date;
+        self
+    }
+
     /// Sets the `page` query parameter.
     #[must_use]
     pub fn page(mut self, page: impl Into<i64>) -> Self {
@@ -60,10 +82,24 @@ impl DevWorkstationsAuditListDevWorkstationAuditTranscriptOptions {
         self
     }
 
+    /// Sets the `page` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_page(mut self, page: Option<i64>) -> Self {
+        self.page = page;
+        self
+    }
+
     /// Sets the `limit` query parameter.
     #[must_use]
     pub fn limit(mut self, limit: impl Into<i64>) -> Self {
         self.limit = Some(limit.into());
+        self
+    }
+
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
         self
     }
 }

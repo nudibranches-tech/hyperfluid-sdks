@@ -58,4 +58,60 @@ impl UpdateActionTypeRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `display_name`.
+    #[must_use]
+    pub fn display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = Some(Some(display_name.into()));
+        self
+    }
+
+    /// Sends `display_name` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_display_name(mut self) -> Self {
+        self.display_name = Some(None);
+        self
+    }
+
+    /// Sets `operation`.
+    #[must_use]
+    pub fn operation(mut self, operation: impl Into<String>) -> Self {
+        self.operation = Some(Some(operation.into()));
+        self
+    }
+
+    /// Sends `operation` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_operation(mut self) -> Self {
+        self.operation = Some(None);
+        self
+    }
+
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn parameters(mut self, parameters: impl Into<Vec<ActionParameter>>) -> Self {
+        self.parameters = Some(Some(parameters.into()));
+        self
+    }
+
+    /// Sends `parameters` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_parameters(mut self) -> Self {
+        self.parameters = Some(None);
+        self
+    }
 }

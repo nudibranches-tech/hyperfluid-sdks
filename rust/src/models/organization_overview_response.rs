@@ -20,8 +20,6 @@ pub struct OrganizationOverviewResponse {
 
     pub container_apps: ResourceOverviewResponse,
 
-    pub dagster: ResourceOverviewResponse,
-
     pub dashboards: ResourceOverviewResponse,
 
     pub databases: ResourceOverviewResponse,
@@ -55,7 +53,6 @@ impl OrganizationOverviewResponse {
         app_instances: ResourceOverviewResponse,
         catalogs: ResourceOverviewResponse,
         container_apps: ResourceOverviewResponse,
-        dagster: ResourceOverviewResponse,
         dashboards: ResourceOverviewResponse,
         databases: ResourceOverviewResponse,
         dev_workstations: ResourceOverviewResponse,
@@ -72,7 +69,6 @@ impl OrganizationOverviewResponse {
             app_instances,
             catalogs,
             container_apps,
-            dagster,
             dashboards,
             databases,
             dev_workstations,

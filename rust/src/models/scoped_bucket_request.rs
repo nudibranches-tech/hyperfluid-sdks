@@ -25,4 +25,11 @@ impl ScopedBucketRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `prefixes`.
+    #[must_use]
+    pub fn prefixes(mut self, prefixes: impl Into<Vec<String>>) -> Self {
+        self.prefixes = Some(prefixes.into());
+        self
+    }
 }

@@ -43,4 +43,25 @@ impl CreateGrantRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `effect`.
+    #[must_use]
+    pub fn effect(mut self, effect: impl Into<Effect>) -> Self {
+        self.effect = Some(effect.into());
+        self
+    }
+
+    /// Sets `resource_uuid`.
+    #[must_use]
+    pub fn resource_uuid(mut self, resource_uuid: impl Into<uuid::Uuid>) -> Self {
+        self.resource_uuid = Some(resource_uuid.into());
+        self
+    }
+
+    /// Sets `scope_path`.
+    #[must_use]
+    pub fn scope_path(mut self, scope_path: impl Into<String>) -> Self {
+        self.scope_path = Some(scope_path.into());
+        self
+    }
 }

@@ -29,4 +29,11 @@ impl TestImagePullRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `image_pull_secret`.
+    #[must_use]
+    pub fn image_pull_secret(mut self, image_pull_secret: impl Into<String>) -> Self {
+        self.image_pull_secret = Some(image_pull_secret.into());
+        self
+    }
 }

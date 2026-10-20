@@ -137,4 +137,144 @@ impl PatchNextflowCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `buckets`.
+    #[must_use]
+    pub fn buckets(mut self, buckets: impl Into<Vec<String>>) -> Self {
+        self.buckets = Some(Some(buckets.into()));
+        self
+    }
+
+    /// Sends `buckets` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_buckets(mut self) -> Self {
+        self.buckets = Some(None);
+        self
+    }
+
+    /// Sets `config`.
+    #[must_use]
+    pub fn config(mut self, config: impl Into<String>) -> Self {
+        self.config = Some(Some(config.into()));
+        self
+    }
+
+    /// Sends `config` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_config(mut self) -> Self {
+        self.config = Some(None);
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<NextflowEgressRequest>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
+        self
+    }
+
+    /// Sets `head`.
+    #[must_use]
+    pub fn head(mut self, head: impl Into<NextflowHeadRequest>) -> Self {
+        self.head = Some(Some(head.into()));
+        self
+    }
+
+    /// Sends `head` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_head(mut self) -> Self {
+        self.head = Some(None);
+        self
+    }
+
+    /// Sets `runtime_image`.
+    #[must_use]
+    pub fn runtime_image(mut self, runtime_image: impl Into<String>) -> Self {
+        self.runtime_image = Some(Some(runtime_image.into()));
+        self
+    }
+
+    /// Sends `runtime_image` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_runtime_image(mut self) -> Self {
+        self.runtime_image = Some(None);
+        self
+    }
+
+    /// Sets `scm`.
+    #[must_use]
+    pub fn scm(mut self, scm: impl Into<NextflowScmRequest>) -> Self {
+        self.scm = Some(Some(scm.into()));
+        self
+    }
+
+    /// Sends `scm` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_scm(mut self) -> Self {
+        self.scm = Some(None);
+        self
+    }
+
+    /// Sets `storage`.
+    #[must_use]
+    pub fn storage(mut self, storage: impl Into<NextflowStorageRequest>) -> Self {
+        self.storage = Some(Some(storage.into()));
+        self
+    }
+
+    /// Sends `storage` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_storage(mut self) -> Self {
+        self.storage = Some(None);
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(Some(tags.into()));
+        self
+    }
+
+    /// Sends `tags` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_tags(mut self) -> Self {
+        self.tags = Some(None);
+        self
+    }
+
+    /// Sets `task_quota`.
+    #[must_use]
+    pub fn task_quota(mut self, task_quota: impl Into<NextflowTaskQuotaRequest>) -> Self {
+        self.task_quota = Some(Some(task_quota.into()));
+        self
+    }
+
+    /// Sends `task_quota` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_task_quota(mut self) -> Self {
+        self.task_quota = Some(None);
+        self
+    }
 }

@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -30,10 +31,24 @@ impl ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions {
         self
     }
 
+    /// Sets the `page` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_page(mut self, page: Option<i64>) -> Self {
+        self.page = page;
+        self
+    }
+
     /// Sets the `limit` query parameter.
     #[must_use]
     pub fn limit(mut self, limit: impl Into<i64>) -> Self {
         self.limit = Some(limit.into());
+        self
+    }
+
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
         self
     }
 }
@@ -161,12 +176,7 @@ impl ManagedPostgresqlImports {
         .empty(&self.cfg)
     }
 
-    /// `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn list_organization_managed_postgresql_imports(
+    fn list_organization_managed_postgresql_imports_request(
         &self,
         organization_id: uuid::Uuid,
         managed_postgresql_id: uuid::Uuid,
@@ -185,6 +195,48 @@ impl ManagedPostgresqlImports {
             .with_optional_query_param("limit", limit)
             .with_options(&self.options)
         .json(&self.cfg)
+    }
+
+    /// `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports`, a page at a time: awaiting the call gives the first
+    /// [`Page`](crate::api::Page), [`items`](crate::api::PageCall::items) every
+    /// [`ManagedPostgresqlImportResponse`](crate::models::ManagedPostgresqlImportResponse) across pages
+    /// and [`pages`](crate::api::PageCall::pages) every page.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn list_organization_managed_postgresql_imports(
+        &self,
+        organization_id: uuid::Uuid,
+        managed_postgresql_id: uuid::Uuid,
+        options: impl Into<
+            Option<ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions>,
+        >,
+    ) -> crate::api::PageCall<
+        crate::models::ManagedPostgresqlImportsPage,
+        crate::models::ManagedPostgresqlImportResponse,
+    > {
+        static WALK: crate::api::pagination::Walk<
+            ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions,
+        > = crate::api::pagination::Walk::Page {
+            first: 0,
+            get: |options| options.page,
+            set: |options, position| options.page = Some(position),
+        };
+        let this = self.clone();
+        let call = move |options: ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions| {
+            this.list_organization_managed_postgresql_imports_request(
+                organization_id.clone(), managed_postgresql_id.clone(),
+
+                options,
+            )
+        };
+        crate::api::PageCall::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::MANAGED_POSTGRESQL_IMPORTS_LIST_ORGANIZATION_MANAGED_POSTGRESQL_IMPORTS,
+            call,
+        )
     }
 
     /// `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/abort-multipart`.

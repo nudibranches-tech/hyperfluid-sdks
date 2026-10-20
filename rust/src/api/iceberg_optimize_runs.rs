@@ -1,0 +1,313 @@
+// this file is @generated
+#![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
+#[allow(unused_imports, clippy::wildcard_imports)]
+use crate::{error::Result, models::*, Configuration};
+
+/// Query and header parameters of [`IcebergOptimizeRuns::list_logs`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct IcebergOptimizeRunsListLogsOptions {
+    /// The `range` query parameter.
+    pub range: Option<MetricsRange>,
+    /// Optional free-text search term, matched against the log message.
+    /// Embedded as an escaped, case-insensitive LogsQL regex filter — never
+    /// raw query syntax. Interpreted according to `search_mode`.
+    pub search: Option<String>,
+    /// How to interpret `search`: `text` (default, case-insensitive substring)
+    /// or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
+    pub search_mode: Option<SearchMode>,
+    /// Optional exact `kubernetes.pod_name` source filter (one entry from the
+    /// `sources` facet). Validated as a plausible k8s name and embedded as an
+    /// exact `:=` filter.
+    pub pod: Option<String>,
+    /// Optional exact `kubernetes.container_name` source filter (one entry from
+    /// the `sources` facet). Validated as a plausible k8s name and embedded as
+    /// an exact `:=` filter.
+    pub container: Option<String>,
+    /// Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
+    /// `stream:="…"` LogsQL filter.
+    pub stream: Option<LogStream>,
+    /// Optional severity filter. Maps to a static case-insensitive
+    /// prefix-token LogsQL clause over the unstructured message text
+    /// (heuristic — see ADR-0020; false positives accepted).
+    pub level: Option<LogLevel>,
+    /// Optional custom window start (unix epoch SECONDS). When BOTH `start`
+    /// and `end` are provided they define the query window and `range` is
+    /// ignored; otherwise `range` applies. The effective (possibly
+    /// org-retention-clamped) window is echoed back in the response
+    /// `start`/`end` fields.
+    pub start: Option<i64>,
+    /// Optional custom window end (unix epoch SECONDS). See `start`. May be
+    /// slightly in the future (client clock slack); it is clamped to "now".
+    pub end: Option<i64>,
+    /// Maximum number of entries to return (clamped to 1..=1000, default 500).
+    pub limit: Option<i32>,
+}
+
+impl IcebergOptimizeRunsListLogsOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self {
+            range: None,
+            search: None,
+            search_mode: None,
+            pod: None,
+            container: None,
+            stream: None,
+            level: None,
+            start: None,
+            end: None,
+            limit: None,
+        }
+    }
+
+    /// Sets the `range` query parameter.
+    #[must_use]
+    pub fn range(mut self, range: impl Into<MetricsRange>) -> Self {
+        self.range = Some(range.into());
+        self
+    }
+
+    /// Sets the `range` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
+        self.range = range;
+        self
+    }
+
+    /// Sets the `search` query parameter.
+    #[must_use]
+    pub fn search(mut self, search: impl Into<String>) -> Self {
+        self.search = Some(search.into());
+        self
+    }
+
+    /// Sets the `search` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_search(mut self, search: Option<String>) -> Self {
+        self.search = search;
+        self
+    }
+
+    /// Sets the `search_mode` query parameter.
+    #[must_use]
+    pub fn search_mode(mut self, search_mode: impl Into<SearchMode>) -> Self {
+        self.search_mode = Some(search_mode.into());
+        self
+    }
+
+    /// Sets the `search_mode` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_search_mode(mut self, search_mode: Option<SearchMode>) -> Self {
+        self.search_mode = search_mode;
+        self
+    }
+
+    /// Sets the `pod` query parameter.
+    #[must_use]
+    pub fn pod(mut self, pod: impl Into<String>) -> Self {
+        self.pod = Some(pod.into());
+        self
+    }
+
+    /// Sets the `pod` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_pod(mut self, pod: Option<String>) -> Self {
+        self.pod = pod;
+        self
+    }
+
+    /// Sets the `container` query parameter.
+    #[must_use]
+    pub fn container(mut self, container: impl Into<String>) -> Self {
+        self.container = Some(container.into());
+        self
+    }
+
+    /// Sets the `container` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_container(mut self, container: Option<String>) -> Self {
+        self.container = container;
+        self
+    }
+
+    /// Sets the `stream` query parameter.
+    #[must_use]
+    pub fn stream(mut self, stream: impl Into<LogStream>) -> Self {
+        self.stream = Some(stream.into());
+        self
+    }
+
+    /// Sets the `stream` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_stream(mut self, stream: Option<LogStream>) -> Self {
+        self.stream = stream;
+        self
+    }
+
+    /// Sets the `level` query parameter.
+    #[must_use]
+    pub fn level(mut self, level: impl Into<LogLevel>) -> Self {
+        self.level = Some(level.into());
+        self
+    }
+
+    /// Sets the `level` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_level(mut self, level: Option<LogLevel>) -> Self {
+        self.level = level;
+        self
+    }
+
+    /// Sets the `start` query parameter.
+    #[must_use]
+    pub fn start(mut self, start: impl Into<i64>) -> Self {
+        self.start = Some(start.into());
+        self
+    }
+
+    /// Sets the `start` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_start(mut self, start: Option<i64>) -> Self {
+        self.start = start;
+        self
+    }
+
+    /// Sets the `end` query parameter.
+    #[must_use]
+    pub fn end(mut self, end: impl Into<i64>) -> Self {
+        self.end = Some(end.into());
+        self
+    }
+
+    /// Sets the `end` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_end(mut self, end: Option<i64>) -> Self {
+        self.end = end;
+        self
+    }
+
+    /// Sets the `limit` query parameter.
+    #[must_use]
+    pub fn limit(mut self, limit: impl Into<i32>) -> Self {
+        self.limit = Some(limit.into());
+        self
+    }
+
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i32>) -> Self {
+        self.limit = limit;
+        self
+    }
+}
+
+/// The iceberg optimize runs API, from
+/// [`IcebergOptimize::runs`](crate::api::IcebergOptimize::runs).
+#[derive(Clone)]
+pub struct IcebergOptimizeRuns {
+    cfg: std::sync::Arc<Configuration>,
+    options: crate::api::RequestOptions,
+}
+
+impl std::fmt::Debug for IcebergOptimizeRuns {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("IcebergOptimizeRuns")
+            .field("options", &self.options)
+            .finish_non_exhaustive()
+    }
+}
+
+impl IcebergOptimizeRuns {
+    pub(super) fn new(cfg: std::sync::Arc<Configuration>) -> Self {
+        Self {
+            cfg,
+            options: crate::api::RequestOptions::default(),
+        }
+    }
+
+    /// Applies `options` (headers, timeout, retries, idempotency key) to the calls made
+    /// through the returned value.
+    #[must_use]
+    pub fn with_options(mut self, options: crate::api::RequestOptions) -> Self {
+        self.options = options;
+        self
+    }
+
+    /// `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn retrieve(
+        &self,
+        data_container_id: uuid::Uuid,
+        run_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::IcebergOptimizeRun> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}",
+        )
+        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("run_id", &run_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// The logs of one maintenance run, read from the collected pod stream
+    /// (ADR-0020), newest first.
+    ///
+    /// A run is exactly one pod, whose name it recorded when it registered, so this
+    /// route resolves `run → pod` and hands off to `MonitoringService::resource_logs`
+    /// like every other `/logs` route. The `pod` query parameter is accepted (the
+    /// shared logs parameter set) but ignored — the run already pins one pod.
+    ///
+    /// The query window defaults to the run's own span, so no `range` or
+    /// `start`/`end` is needed to read an old run; supplying both overrides it.
+    ///
+    /// `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
+    pub fn list_logs(
+        &self,
+        data_container_id: uuid::Uuid,
+        run_id: uuid::Uuid,
+        options: impl Into<Option<IcebergOptimizeRunsListLogsOptions>>,
+    ) -> crate::api::Call<crate::models::ResourceLogsResponse> {
+        let IcebergOptimizeRunsListLogsOptions {
+            range,
+            search,
+            search_mode,
+            pod,
+            container,
+            stream,
+            level,
+            start,
+            end,
+            limit,
+        } = options.into().unwrap_or_default();
+
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs",
+        )
+        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("run_id", &run_id, "simple", false)
+        .with_optional_query_param("range", range)
+        .with_optional_query_param("search", search)
+        .with_optional_query_param("search_mode", search_mode)
+        .with_optional_query_param("pod", pod)
+        .with_optional_query_param("container", container)
+        .with_optional_query_param("stream", stream)
+        .with_optional_query_param("level", level)
+        .with_optional_query_param("start", start)
+        .with_optional_query_param("end", end)
+        .with_optional_query_param("limit", limit)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+}

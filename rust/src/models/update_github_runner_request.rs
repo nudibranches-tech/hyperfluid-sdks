@@ -141,4 +141,144 @@ impl UpdateGithubRunnerRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `connection`.
+    #[must_use]
+    pub fn connection(mut self, connection: impl Into<String>) -> Self {
+        self.connection = Some(Some(connection.into()));
+        self
+    }
+
+    /// Sends `connection` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_connection(mut self) -> Self {
+        self.connection = Some(None);
+        self
+    }
+
+    /// Sets `egress_mode`.
+    #[must_use]
+    pub fn egress_mode(mut self, egress_mode: impl Into<GithubRunnerEgressModeDto>) -> Self {
+        self.egress_mode = Some(Some(egress_mode.into()));
+        self
+    }
+
+    /// Sends `egress_mode` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress_mode(mut self) -> Self {
+        self.egress_mode = Some(None);
+        self
+    }
+
+    /// Sets `extra_egress_fqdns`.
+    #[must_use]
+    pub fn extra_egress_fqdns(mut self, extra_egress_fqdns: impl Into<Vec<String>>) -> Self {
+        self.extra_egress_fqdns = Some(Some(extra_egress_fqdns.into()));
+        self
+    }
+
+    /// Sends `extra_egress_fqdns` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_extra_egress_fqdns(mut self) -> Self {
+        self.extra_egress_fqdns = Some(None);
+        self
+    }
+
+    /// Sets `flavor`.
+    #[must_use]
+    pub fn flavor(mut self, flavor: impl Into<RunnerFlavorDto>) -> Self {
+        self.flavor = Some(Some(flavor.into()));
+        self
+    }
+
+    /// Sends `flavor` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_flavor(mut self) -> Self {
+        self.flavor = Some(None);
+        self
+    }
+
+    /// Sets `max_runners`.
+    #[must_use]
+    pub fn max_runners(mut self, max_runners: impl Into<i32>) -> Self {
+        self.max_runners = Some(Some(max_runners.into()));
+        self
+    }
+
+    /// Sends `max_runners` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_max_runners(mut self) -> Self {
+        self.max_runners = Some(None);
+        self
+    }
+
+    /// Sets `min_runners`.
+    #[must_use]
+    pub fn min_runners(mut self, min_runners: impl Into<i32>) -> Self {
+        self.min_runners = Some(Some(min_runners.into()));
+        self
+    }
+
+    /// Sends `min_runners` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_min_runners(mut self) -> Self {
+        self.min_runners = Some(None);
+        self
+    }
+
+    /// Sets `runner_group`.
+    #[must_use]
+    pub fn runner_group(mut self, runner_group: impl Into<String>) -> Self {
+        self.runner_group = Some(Some(runner_group.into()));
+        self
+    }
+
+    /// Sends `runner_group` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_runner_group(mut self) -> Self {
+        self.runner_group = Some(None);
+        self
+    }
+
+    /// Sets `runner_image`.
+    #[must_use]
+    pub fn runner_image(mut self, runner_image: impl Into<String>) -> Self {
+        self.runner_image = Some(Some(runner_image.into()));
+        self
+    }
+
+    /// Sends `runner_image` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_runner_image(mut self) -> Self {
+        self.runner_image = Some(None);
+        self
+    }
+
+    /// Sets `runs_on`.
+    #[must_use]
+    pub fn runs_on(mut self, runs_on: impl Into<String>) -> Self {
+        self.runs_on = Some(Some(runs_on.into()));
+        self
+    }
+
+    /// Sends `runs_on` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_runs_on(mut self) -> Self {
+        self.runs_on = Some(None);
+        self
+    }
+
+    /// Sets `scope`.
+    #[must_use]
+    pub fn scope(mut self, scope: impl Into<GithubRunnerScope>) -> Self {
+        self.scope = Some(Some(scope.into()));
+        self
+    }
+
+    /// Sends `scope` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_scope(mut self) -> Self {
+        self.scope = Some(None);
+        self
+    }
 }

@@ -28,4 +28,18 @@ impl AiAgentBudgetsDto {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `max_completion_tokens`.
+    #[must_use]
+    pub fn max_completion_tokens(mut self, max_completion_tokens: impl Into<i32>) -> Self {
+        self.max_completion_tokens = Some(max_completion_tokens.into());
+        self
+    }
+
+    /// Sets `max_turns`.
+    #[must_use]
+    pub fn max_turns(mut self, max_turns: impl Into<i32>) -> Self {
+        self.max_turns = Some(max_turns.into());
+        self
+    }
 }

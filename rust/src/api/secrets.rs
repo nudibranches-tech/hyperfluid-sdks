@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -11,7 +12,8 @@ pub struct SecretsListOptions {
     pub name: Option<String>,
     /// The `tag` query parameter.
     pub tag: Option<String>,
-    /// Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`).
+    /// Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the
+    /// secrets directly in it; its sub-folders come back as `common_prefixes`.
     pub prefix: Option<String>,
     /// The `secret_type` query parameter.
     pub secret_type: Option<SecretType>,
@@ -42,10 +44,24 @@ impl SecretsListOptions {
         self
     }
 
+    /// Sets the `name` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_name(mut self, name: Option<String>) -> Self {
+        self.name = name;
+        self
+    }
+
     /// Sets the `tag` query parameter.
     #[must_use]
     pub fn tag(mut self, tag: impl Into<String>) -> Self {
         self.tag = Some(tag.into());
+        self
+    }
+
+    /// Sets the `tag` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_tag(mut self, tag: Option<String>) -> Self {
+        self.tag = tag;
         self
     }
 
@@ -56,10 +72,24 @@ impl SecretsListOptions {
         self
     }
 
+    /// Sets the `prefix` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_prefix(mut self, prefix: Option<String>) -> Self {
+        self.prefix = prefix;
+        self
+    }
+
     /// Sets the `secret_type` query parameter.
     #[must_use]
     pub fn secret_type(mut self, secret_type: impl Into<SecretType>) -> Self {
         self.secret_type = Some(secret_type.into());
+        self
+    }
+
+    /// Sets the `secret_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_secret_type(mut self, secret_type: Option<SecretType>) -> Self {
+        self.secret_type = secret_type;
         self
     }
 
@@ -70,10 +100,24 @@ impl SecretsListOptions {
         self
     }
 
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
+        self
+    }
+
     /// Sets the `offset` query parameter.
     #[must_use]
     pub fn offset(mut self, offset: impl Into<i64>) -> Self {
         self.offset = Some(offset.into());
+        self
+    }
+
+    /// Sets the `offset` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_offset(mut self, offset: Option<i64>) -> Self {
+        self.offset = offset;
         self
     }
 }
@@ -86,7 +130,8 @@ pub struct SecretsCountOptions {
     pub name: Option<String>,
     /// The `tag` query parameter.
     pub tag: Option<String>,
-    /// Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`).
+    /// Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the
+    /// secrets directly in it, not those of its sub-folders.
     pub prefix: Option<String>,
 }
 
@@ -108,6 +153,13 @@ impl SecretsCountOptions {
         self
     }
 
+    /// Sets the `name` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_name(mut self, name: Option<String>) -> Self {
+        self.name = name;
+        self
+    }
+
     /// Sets the `tag` query parameter.
     #[must_use]
     pub fn tag(mut self, tag: impl Into<String>) -> Self {
@@ -115,10 +167,24 @@ impl SecretsCountOptions {
         self
     }
 
+    /// Sets the `tag` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_tag(mut self, tag: Option<String>) -> Self {
+        self.tag = tag;
+        self
+    }
+
     /// Sets the `prefix` query parameter.
     #[must_use]
     pub fn prefix(mut self, prefix: impl Into<String>) -> Self {
         self.prefix = Some(prefix.into());
+        self
+    }
+
+    /// Sets the `prefix` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_prefix(mut self, prefix: Option<String>) -> Self {
+        self.prefix = prefix;
         self
     }
 }
@@ -176,12 +242,7 @@ impl Secrets {
         self
     }
 
-    /// `GET /api/v1/organizations/{organization_id}/secrets`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
-    pub fn list(
+    fn list_request(
         &self,
         organization_id: uuid::Uuid,
         options: impl Into<Option<SecretsListOptions>>,
@@ -208,6 +269,38 @@ impl Secrets {
         .with_optional_query_param("offset", offset)
         .with_options(&self.options)
         .json(&self.cfg)
+    }
+
+    /// `GET /api/v1/organizations/{organization_id}/secrets`, a page at a time: awaiting the call gives the first
+    /// [`Page`](crate::api::Page), [`items`](crate::api::PageCall::items) every
+    /// [`SecretMetadataResponse`](crate::models::SecretMetadataResponse) across pages
+    /// and [`pages`](crate::api::PageCall::pages) every page.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
+    pub fn list(
+        &self,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<SecretsListOptions>>,
+    ) -> crate::api::PageCall<
+        crate::models::ListSecretsResponse,
+        crate::models::SecretMetadataResponse,
+    > {
+        static WALK: crate::api::pagination::Walk<SecretsListOptions> =
+            crate::api::pagination::Walk::Offset {
+                get: |options| options.offset,
+                set: |options, position| options.offset = Some(position),
+            };
+        let this = self.clone();
+        let call =
+            move |options: SecretsListOptions| this.list_request(organization_id.clone(), options);
+        crate::api::PageCall::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::SECRETS_LIST,
+            call,
+        )
     }
 
     /// `POST /api/v1/organizations/{organization_id}/secrets`.

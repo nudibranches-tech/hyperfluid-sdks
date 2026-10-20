@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -23,6 +24,13 @@ impl DevWorkstationsGitOpsListDevWorkstationAgentGitBranchesOptions {
     #[must_use]
     pub fn repo(mut self, repo: impl Into<String>) -> Self {
         self.repo = Some(repo.into());
+        self
+    }
+
+    /// Sets the `repo` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_repo(mut self, repo: Option<String>) -> Self {
+        self.repo = repo;
         self
     }
 }
@@ -49,6 +57,13 @@ impl DevWorkstationsGitOpsAgentGitCheckoutDevWorkstationOptions {
         self.repo = Some(repo.into());
         self
     }
+
+    /// Sets the `repo` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_repo(mut self, repo: Option<String>) -> Self {
+        self.repo = repo;
+        self
+    }
 }
 
 /// Query and header parameters of [`DevWorkstationsGitOps::agent_git_commit_dev_workstation`].
@@ -71,6 +86,13 @@ impl DevWorkstationsGitOpsAgentGitCommitDevWorkstationOptions {
     #[must_use]
     pub fn repo(mut self, repo: impl Into<String>) -> Self {
         self.repo = Some(repo.into());
+        self
+    }
+
+    /// Sets the `repo` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_repo(mut self, repo: Option<String>) -> Self {
+        self.repo = repo;
         self
     }
 }
@@ -97,6 +119,13 @@ impl DevWorkstationsGitOpsRetrieveDevWorkstationAgentGitDiffOptions {
         self.repo = Some(repo.into());
         self
     }
+
+    /// Sets the `repo` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_repo(mut self, repo: Option<String>) -> Self {
+        self.repo = repo;
+        self
+    }
 }
 
 /// Query and header parameters of [`DevWorkstationsGitOps::agent_git_discard_dev_workstation`].
@@ -119,6 +148,13 @@ impl DevWorkstationsGitOpsAgentGitDiscardDevWorkstationOptions {
     #[must_use]
     pub fn repo(mut self, repo: impl Into<String>) -> Self {
         self.repo = Some(repo.into());
+        self
+    }
+
+    /// Sets the `repo` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_repo(mut self, repo: Option<String>) -> Self {
+        self.repo = repo;
         self
     }
 }
@@ -145,6 +181,13 @@ impl DevWorkstationsGitOpsAgentGitDevWorkstationOptions {
         self.repo = Some(repo.into());
         self
     }
+
+    /// Sets the `repo` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_repo(mut self, repo: Option<String>) -> Self {
+        self.repo = repo;
+        self
+    }
 }
 
 /// Query and header parameters of [`DevWorkstationsGitOps::list_dev_workstation_agent_git_prs`].
@@ -167,6 +210,13 @@ impl DevWorkstationsGitOpsListDevWorkstationAgentGitPrsOptions {
     #[must_use]
     pub fn repo(mut self, repo: impl Into<String>) -> Self {
         self.repo = Some(repo.into());
+        self
+    }
+
+    /// Sets the `repo` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_repo(mut self, repo: Option<String>) -> Self {
+        self.repo = repo;
         self
     }
 }

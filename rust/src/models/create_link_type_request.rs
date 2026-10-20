@@ -49,4 +49,25 @@ impl CreateLinkTypeRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `source_property`.
+    #[must_use]
+    pub fn source_property(mut self, source_property: impl Into<String>) -> Self {
+        self.source_property = Some(source_property.into());
+        self
+    }
+
+    /// Sets `target_property`.
+    #[must_use]
+    pub fn target_property(mut self, target_property: impl Into<String>) -> Self {
+        self.target_property = Some(target_property.into());
+        self
+    }
 }

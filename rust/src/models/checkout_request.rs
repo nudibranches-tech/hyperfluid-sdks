@@ -26,4 +26,11 @@ impl CheckoutRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `create`.
+    #[must_use]
+    pub fn create(mut self, create: impl Into<bool>) -> Self {
+        self.create = Some(create.into());
+        self
+    }
 }

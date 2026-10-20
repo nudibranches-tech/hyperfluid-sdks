@@ -36,4 +36,25 @@ impl SessionWorkspaceRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `branch`.
+    #[must_use]
+    pub fn branch(mut self, branch: impl Into<String>) -> Self {
+        self.branch = Some(branch.into());
+        self
+    }
+
+    /// Sets `create_worktree`.
+    #[must_use]
+    pub fn create_worktree(mut self, create_worktree: impl Into<bool>) -> Self {
+        self.create_worktree = Some(create_worktree.into());
+        self
+    }
+
+    /// Sets `worktree`.
+    #[must_use]
+    pub fn worktree(mut self, worktree: impl Into<String>) -> Self {
+        self.worktree = Some(worktree.into());
+        self
+    }
 }

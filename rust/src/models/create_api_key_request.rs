@@ -38,4 +38,32 @@ impl CreateApiKeyRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `expires_in_days`.
+    #[must_use]
+    pub fn expires_in_days(mut self, expires_in_days: impl Into<i32>) -> Self {
+        self.expires_in_days = Some(expires_in_days.into());
+        self
+    }
+
+    /// Sets `max_llm_rpm`.
+    #[must_use]
+    pub fn max_llm_rpm(mut self, max_llm_rpm: impl Into<i32>) -> Self {
+        self.max_llm_rpm = Some(max_llm_rpm.into());
+        self
+    }
+
+    /// Sets `max_llm_tpm`.
+    #[must_use]
+    pub fn max_llm_tpm(mut self, max_llm_tpm: impl Into<i64>) -> Self {
+        self.max_llm_tpm = Some(max_llm_tpm.into());
+        self
+    }
+
+    /// Sets `scopes`.
+    #[must_use]
+    pub fn scopes(mut self, scopes: impl Into<Vec<String>>) -> Self {
+        self.scopes = Some(scopes.into());
+        self
+    }
 }

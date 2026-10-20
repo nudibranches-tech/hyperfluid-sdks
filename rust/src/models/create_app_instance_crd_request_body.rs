@@ -39,4 +39,11 @@ impl CreateAppInstanceCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn parameters(mut self, parameters: impl Into<serde_json::Value>) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
 }

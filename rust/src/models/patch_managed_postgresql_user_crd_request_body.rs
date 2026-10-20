@@ -44,4 +44,46 @@ impl PatchManagedPostgresqlUserCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `permission_level`.
+    #[must_use]
+    pub fn permission_level(mut self, permission_level: impl Into<PermissionLevel>) -> Self {
+        self.permission_level = Some(Some(permission_level.into()));
+        self
+    }
+
+    /// Sends `permission_level` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_permission_level(mut self) -> Self {
+        self.permission_level = Some(None);
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(Some(tags.into()));
+        self
+    }
+
+    /// Sends `tags` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_tags(mut self) -> Self {
+        self.tags = Some(None);
+        self
+    }
 }

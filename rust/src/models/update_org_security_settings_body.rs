@@ -33,4 +33,32 @@ impl UpdateOrgSecuritySettingsBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `office_hours_enabled`.
+    #[must_use]
+    pub fn office_hours_enabled(mut self, office_hours_enabled: impl Into<bool>) -> Self {
+        self.office_hours_enabled = Some(office_hours_enabled.into());
+        self
+    }
+
+    /// Sets `office_hours_end_utc`.
+    #[must_use]
+    pub fn office_hours_end_utc(mut self, office_hours_end_utc: impl Into<String>) -> Self {
+        self.office_hours_end_utc = Some(office_hours_end_utc.into());
+        self
+    }
+
+    /// Sets `office_hours_start_utc`.
+    #[must_use]
+    pub fn office_hours_start_utc(mut self, office_hours_start_utc: impl Into<String>) -> Self {
+        self.office_hours_start_utc = Some(office_hours_start_utc.into());
+        self
+    }
+
+    /// Sets `zero_trust_mode`.
+    #[must_use]
+    pub fn zero_trust_mode(mut self, zero_trust_mode: impl Into<bool>) -> Self {
+        self.zero_trust_mode = Some(zero_trust_mode.into());
+        self
+    }
 }

@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -49,6 +50,7 @@ impl CreateSignupRequest {
         create_signup_request_body: crate::models::CreateSignupRequestBody,
     ) -> crate::api::Call<crate::models::CreateSignupRequestResponse> {
         crate::request::Request::new(http::Method::POST, "/api/v1/signup-requests")
+            .with_security(&[])
             .with_body_param(create_signup_request_body)
             .with_options(&self.options)
             .json(&self.cfg)

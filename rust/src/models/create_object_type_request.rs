@@ -58,4 +58,67 @@ impl CreateObjectTypeRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `backing_catalog`.
+    #[must_use]
+    pub fn backing_catalog(mut self, backing_catalog: impl Into<String>) -> Self {
+        self.backing_catalog = Some(backing_catalog.into());
+        self
+    }
+
+    /// Sets `backing_schema`.
+    #[must_use]
+    pub fn backing_schema(mut self, backing_schema: impl Into<String>) -> Self {
+        self.backing_schema = Some(backing_schema.into());
+        self
+    }
+
+    /// Sets `backing_table`.
+    #[must_use]
+    pub fn backing_table(mut self, backing_table: impl Into<String>) -> Self {
+        self.backing_table = Some(backing_table.into());
+        self
+    }
+
+    /// Sets `color`.
+    #[must_use]
+    pub fn color(mut self, color: impl Into<String>) -> Self {
+        self.color = Some(color.into());
+        self
+    }
+
+    /// Sets `data_dock_id`.
+    #[must_use]
+    pub fn data_dock_id(mut self, data_dock_id: impl Into<uuid::Uuid>) -> Self {
+        self.data_dock_id = Some(data_dock_id.into());
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `icon`.
+    #[must_use]
+    pub fn icon(mut self, icon: impl Into<String>) -> Self {
+        self.icon = Some(icon.into());
+        self
+    }
+
+    /// Sets `plural_display_name`.
+    #[must_use]
+    pub fn plural_display_name(mut self, plural_display_name: impl Into<String>) -> Self {
+        self.plural_display_name = Some(plural_display_name.into());
+        self
+    }
+
+    /// Sets `primary_key_column`.
+    #[must_use]
+    pub fn primary_key_column(mut self, primary_key_column: impl Into<String>) -> Self {
+        self.primary_key_column = Some(primary_key_column.into());
+        self
+    }
 }

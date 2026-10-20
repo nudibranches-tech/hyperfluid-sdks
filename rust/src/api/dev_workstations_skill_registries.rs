@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -33,6 +34,13 @@ impl DevWorkstationsSkillRegistries {
     pub fn with_options(mut self, options: crate::api::RequestOptions) -> Self {
         self.options = options;
         self
+    }
+
+    /// The skills API, with the options of this one.
+    #[must_use]
+    pub fn skills(&self) -> super::DevWorkstationsSkillRegistriesSkills {
+        super::DevWorkstationsSkillRegistriesSkills::new(self.cfg.clone())
+            .with_options(self.options.clone())
     }
 
     /// The registry catalog for a harbor: its own registries first, then the
@@ -184,82 +192,6 @@ impl DevWorkstationsSkillRegistries {
         .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
         .with_styled_path_param("registry_id", &registry_id, "simple", false)
         .with_body_param(update_skill_registry_request)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// Add a skill to a harbor registry. The body is markdown **without** front
-    /// matter — the operator composes it when rendering the file into the pod.
-    ///
-    /// `POST /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
-    pub fn create_dev_harbor_skill_registry_skill(
-        &self,
-        harbor_id: uuid::Uuid,
-        registry_id: uuid::Uuid,
-        create_skill_request: crate::models::CreateSkillRequest,
-    ) -> crate::api::Call<crate::models::SkillResponse> {
-        crate::request::Request::new(
-            http::Method::POST,
-            "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills",
-        )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("registry_id", &registry_id, "simple", false)
-        .with_body_param(create_skill_request)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// Delete a skill. The registry's revision is bumped and the CR re-applied, so
-    /// the skill stops reaching attached pods on the operator's next pass.
-    ///
-    /// `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn delete_dev_harbor_skill_registry_skill(
-        &self,
-        harbor_id: uuid::Uuid,
-        registry_id: uuid::Uuid,
-        skill_id: uuid::Uuid,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}",
-        )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("registry_id", &registry_id, "simple", false)
-        .with_styled_path_param("skill_id", &skill_id, "simple", false)
-        .with_options(&self.options)
-        .empty(&self.cfg)
-    }
-
-    /// Patch a skill's description or body. `name` is immutable.
-    ///
-    /// `PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
-    pub fn update_dev_harbor_skill_registry_skill(
-        &self,
-        harbor_id: uuid::Uuid,
-        registry_id: uuid::Uuid,
-        skill_id: uuid::Uuid,
-        update_skill_request: crate::models::UpdateSkillRequest,
-    ) -> crate::api::Call<crate::models::SkillResponse> {
-        crate::request::Request::new(
-            http::Method::PATCH,
-            "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}",
-        )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("registry_id", &registry_id, "simple", false)
-        .with_styled_path_param("skill_id", &skill_id, "simple", false)
-        .with_body_param(update_skill_request)
         .with_options(&self.options)
         .json(&self.cfg)
     }

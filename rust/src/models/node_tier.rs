@@ -3,8 +3,8 @@ use std::fmt;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-/// Predefined resource tiers for the Dagster webserver/daemon pods.
-/// Memory request and limit are always equal.
+/// Predefined resource tiers for managed PostgreSQL instances.
+/// Memory limits are always equal to memory requests.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum NodeTier {
@@ -13,6 +13,7 @@ pub enum NodeTier {
     Small,
     Medium,
     Large,
+    Xlarge,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -27,6 +28,7 @@ impl NodeTier {
             Self::Small => "small",
             Self::Medium => "medium",
             Self::Large => "large",
+            Self::Xlarge => "xlarge",
             Self::Unknown(value) => value,
         }
     }
@@ -40,6 +42,7 @@ impl From<&str> for NodeTier {
             "small" => Self::Small,
             "medium" => Self::Medium,
             "large" => Self::Large,
+            "xlarge" => Self::Xlarge,
             other => Self::Unknown(other.to_owned()),
         }
     }

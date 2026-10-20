@@ -30,4 +30,11 @@ impl CreateServiceLinkRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `target_ports`.
+    #[must_use]
+    pub fn target_ports(mut self, target_ports: impl Into<Vec<ServiceLinkPort>>) -> Self {
+        self.target_ports = Some(target_ports.into());
+        self
+    }
 }

@@ -26,4 +26,18 @@ impl PatchHarborStorageBindingRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `quota_gb`.
+    #[must_use]
+    pub fn quota_gb(mut self, quota_gb: impl Into<i32>) -> Self {
+        self.quota_gb = Some(Some(quota_gb.into()));
+        self
+    }
+
+    /// Sends `quota_gb` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_quota_gb(mut self) -> Self {
+        self.quota_gb = Some(None);
+        self
+    }
 }

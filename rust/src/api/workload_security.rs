@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -22,6 +23,13 @@ impl WorkloadSecurityListRestartsOptions {
     #[must_use]
     pub fn window(mut self, window: impl Into<String>) -> Self {
         self.window = Some(window.into());
+        self
+    }
+
+    /// Sets the `window` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_window(mut self, window: Option<String>) -> Self {
+        self.window = window;
         self
     }
 }
@@ -56,6 +64,18 @@ impl WorkloadSecurity {
     pub fn with_options(mut self, options: crate::api::RequestOptions) -> Self {
         self.options = options;
         self
+    }
+
+    /// The settings API, with the options of this one.
+    #[must_use]
+    pub fn settings(&self) -> super::WorkloadSecuritySettings {
+        super::WorkloadSecuritySettings::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
+    /// The workloads API, with the options of this one.
+    #[must_use]
+    pub fn workloads(&self) -> super::WorkloadSecurityWorkloads {
+        super::WorkloadSecurityWorkloads::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// The harbor-aggregate form of the per-workload observed-flow read
@@ -140,48 +160,6 @@ impl WorkloadSecurity {
         .json(&self.cfg)
     }
 
-    /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn list_workloads(
-        &self,
-        organization_id: uuid::Uuid,
-        harbor_id: uuid::Uuid,
-    ) -> crate::api::Call<Vec<crate::models::WorkloadRow>> {
-        crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads")
-
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-            .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn retrieve_workload(
-        &self,
-        organization_id: uuid::Uuid,
-        harbor_id: uuid::Uuid,
-        namespace: &str,
-        kind: WorkloadKind,
-        name: &str,
-    ) -> crate::api::Call<crate::models::WorkloadDetail> {
-        crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}")
-
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-            .with_path_param("namespace", namespace)
-            .with_styled_path_param("kind", &kind, "simple", false)
-            .with_path_param("name", name)
-            .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
     /// `GET /api/v1/organizations/{organization_id}/workload-security/images/{digest}`.
     ///
     /// # Errors
@@ -236,44 +214,6 @@ impl WorkloadSecurity {
         )
         .with_styled_path_param("organization_id", &organization_id, "simple", false)
         .with_body_param(org_rescan_request_body)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/organizations/{organization_id}/workload-security/settings`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
-    pub fn list_settings(
-        &self,
-        organization_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::OrgWorkloadScanSettingsResponse> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/workload-security/settings",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `PUT /api/v1/organizations/{organization_id}/workload-security/settings`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 500).
-    pub fn update_settings(
-        &self,
-        organization_id: uuid::Uuid,
-        set_org_settings_body: crate::models::SetOrgSettingsBody,
-    ) -> crate::api::Call<crate::models::OrgWorkloadScanSettingsResponse> {
-        crate::request::Request::new(
-            http::Method::PUT,
-            "/api/v1/organizations/{organization_id}/workload-security/settings",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_body_param(set_org_settings_body)
         .with_options(&self.options)
         .json(&self.cfg)
     }

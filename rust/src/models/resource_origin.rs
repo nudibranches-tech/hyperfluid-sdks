@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 pub struct ResourceOrigin {
     pub deletion_protected: bool,
 
-    /// Extensible controller type: app_template, system, airflow, dagster, etc.
+    /// Extensible controller type: app_template, system, airflow, etc.
     pub source_type: String,
 
     /// Installation name or system component identifier, not a display name.

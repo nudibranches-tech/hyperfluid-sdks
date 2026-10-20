@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -47,6 +48,7 @@ impl RegisterInvitation {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::POST, "/api/v1/invitations/{token}/register")
             .with_path_param("token", token)
+            .with_security(&[])
             .with_body_param(register_invitation_request)
             .with_options(&self.options)
             .empty(&self.cfg)

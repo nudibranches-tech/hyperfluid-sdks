@@ -49,4 +49,18 @@ impl ProposedObjectType {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `plural_display_name`.
+    #[must_use]
+    pub fn plural_display_name(mut self, plural_display_name: impl Into<String>) -> Self {
+        self.plural_display_name = Some(plural_display_name.into());
+        self
+    }
 }

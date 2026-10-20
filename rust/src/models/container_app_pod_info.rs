@@ -4,6 +4,21 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 #[non_exhaustive]
 pub struct ContainerAppPodInfo {
+    /// Name of the container `status_reason`/`status_message` describe, when
+    /// it names an init container specifically (e.g. `Init:0/1` surfaces as
+    /// "blocked on init container `bootstrap-oidc`" rather than a bare
+    /// phase). `None` when the app has no init containers, every init
+    /// container has already completed, or the pod is ready.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blocking_container: Option<String>,
+
+    /// Every container this pod actually has, app container first then init
+    /// containers in declared order (`pod_container_names`). The log-picker
+    /// UI builds its options from here, not from the CRD's current spec, so
+    /// an older or newer pod mid-rollout only ever offers containers it
+    /// really has.
+    pub containers: Vec<String>,
+
     /// The main container's image reference as Kubernetes resolved it. May
     /// still be a tag rather than a digest. Empty until the container has
     /// reported a status.
@@ -53,6 +68,7 @@ impl ContainerAppPodInfo {
     /// Creates a value from its required fields.
     #[must_use]
     pub fn new(
+        containers: Vec<String>,
         image: impl Into<String>,
         name: impl Into<String>,
         phase: impl Into<String>,
@@ -60,6 +76,8 @@ impl ContainerAppPodInfo {
         restarts: i32,
     ) -> Self {
         Self {
+            blocking_container: None,
+            containers,
             image: image.into(),
             image_id: None,
             name: name.into(),

@@ -102,4 +102,102 @@ impl CreateComputeDockCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `accounting_enabled`.
+    #[must_use]
+    pub fn accounting_enabled(mut self, accounting_enabled: impl Into<bool>) -> Self {
+        self.accounting_enabled = Some(accounting_enabled.into());
+        self
+    }
+
+    /// Sets `auto_suspend`.
+    #[must_use]
+    pub fn auto_suspend(mut self, auto_suspend: impl Into<AutoSuspendInput>) -> Self {
+        self.auto_suspend = Some(auto_suspend.into());
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(enabled.into());
+        self
+    }
+
+    /// Sets `engine`.
+    #[must_use]
+    pub fn engine(mut self, engine: impl Into<ComputeEngineInput>) -> Self {
+        self.engine = Some(engine.into());
+        self
+    }
+
+    /// Sets `home_size`.
+    #[must_use]
+    pub fn home_size(mut self, home_size: impl Into<String>) -> Self {
+        self.home_size = Some(home_size.into());
+        self
+    }
+
+    /// Sets `home_storage_class`.
+    #[must_use]
+    pub fn home_storage_class(mut self, home_storage_class: impl Into<String>) -> Self {
+        self.home_storage_class = Some(home_storage_class.into());
+        self
+    }
+
+    /// Sets `login_enabled`.
+    #[must_use]
+    pub fn login_enabled(mut self, login_enabled: impl Into<bool>) -> Self {
+        self.login_enabled = Some(login_enabled.into());
+        self
+    }
+
+    /// Sets `login_replicas`.
+    #[must_use]
+    pub fn login_replicas(mut self, login_replicas: impl Into<i32>) -> Self {
+        self.login_replicas = Some(login_replicas.into());
+        self
+    }
+
+    /// Sets `oci_jobs`.
+    #[must_use]
+    pub fn oci_jobs(mut self, oci_jobs: impl Into<bool>) -> Self {
+        self.oci_jobs = Some(oci_jobs.into());
+        self
+    }
+
+    /// Sets `rest_api_enabled`.
+    #[must_use]
+    pub fn rest_api_enabled(mut self, rest_api_enabled: impl Into<bool>) -> Self {
+        self.rest_api_enabled = Some(rest_api_enabled.into());
+        self
+    }
+
+    /// Sets `rest_api_replicas`.
+    #[must_use]
+    pub fn rest_api_replicas(mut self, rest_api_replicas: impl Into<i32>) -> Self {
+        self.rest_api_replicas = Some(rest_api_replicas.into());
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
+
+    /// Sets `version`.
+    #[must_use]
+    pub fn version(mut self, version: impl Into<String>) -> Self {
+        self.version = Some(version.into());
+        self
+    }
 }

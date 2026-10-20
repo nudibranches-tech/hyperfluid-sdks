@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -30,6 +31,13 @@ impl DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions {
     #[must_use]
     pub fn repo(mut self, repo: impl Into<String>) -> Self {
         self.repo = Some(repo.into());
+        self
+    }
+
+    /// Sets the `repo` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_repo(mut self, repo: Option<String>) -> Self {
+        self.repo = repo;
         self
     }
 }

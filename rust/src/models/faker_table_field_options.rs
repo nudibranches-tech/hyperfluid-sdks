@@ -20,4 +20,11 @@ impl FakerTableFieldOptions {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `blank`.
+    #[must_use]
+    pub fn blank(mut self, blank: impl Into<f32>) -> Self {
+        self.blank = Some(blank.into());
+        self
+    }
 }

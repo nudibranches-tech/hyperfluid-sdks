@@ -22,4 +22,11 @@ impl UpdateDataDockResourceGroupsRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `resource_groups`.
+    #[must_use]
+    pub fn resource_groups(mut self, resource_groups: impl Into<TrinoResourceGroups>) -> Self {
+        self.resource_groups = Some(resource_groups.into());
+        self
+    }
 }

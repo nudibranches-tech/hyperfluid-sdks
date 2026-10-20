@@ -46,4 +46,14 @@ impl CreateManagedPostgresqlImportCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `compression`.
+    #[must_use]
+    pub fn compression(
+        mut self,
+        compression: impl Into<ManagedPostgresqlImportCompression>,
+    ) -> Self {
+        self.compression = Some(compression.into());
+        self
+    }
 }

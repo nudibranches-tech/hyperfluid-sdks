@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -24,46 +25,11 @@ impl AtlasRetrieveOrganizationDocArticleOptions {
         self.locale = Some(locale.into());
         self
     }
-}
 
-/// Query and header parameters of [`Atlas::delete_organization_doc_entry`], built
-/// with the required ones by [`new`](Self::new).
-#[derive(Clone, Debug)]
-#[non_exhaustive]
-pub struct AtlasDeleteOrganizationDocEntryOptions {
-    /// The `revision` query parameter.
-    pub revision: i64,
-}
-
-impl AtlasDeleteOrganizationDocEntryOptions {
-    /// Options with the required parameters set.
+    /// Sets the `locale` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn new(revision: impl Into<i64>) -> Self {
-        Self {
-            revision: revision.into(),
-        }
-    }
-}
-
-/// Query and header parameters of [`Atlas::list_organization_doc_entry_history`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct AtlasListOrganizationDocEntryHistoryOptions {
-    /// The `before` query parameter.
-    pub before: Option<i64>,
-}
-
-impl AtlasListOrganizationDocEntryHistoryOptions {
-    /// Options with no parameter set.
-    #[must_use]
-    pub fn new() -> Self {
-        Self { before: None }
-    }
-
-    /// Sets the `before` query parameter.
-    #[must_use]
-    pub fn before(mut self, before: impl Into<i64>) -> Self {
-        self.before = Some(before.into());
+    pub fn maybe_locale(mut self, locale: Option<String>) -> Self {
+        self.locale = locale;
         self
     }
 }
@@ -87,6 +53,13 @@ impl AtlasRetrieveOrganizationDocsManifestOptions {
     #[must_use]
     pub fn locale(mut self, locale: impl Into<String>) -> Self {
         self.locale = Some(locale.into());
+        self
+    }
+
+    /// Sets the `locale` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_locale(mut self, locale: Option<String>) -> Self {
+        self.locale = locale;
         self
     }
 }
@@ -121,6 +94,12 @@ impl Atlas {
     pub fn with_options(mut self, options: crate::api::RequestOptions) -> Self {
         self.options = options;
         self
+    }
+
+    /// The entries API, with the options of this one.
+    #[must_use]
+    pub fn entries(&self) -> super::AtlasEntries {
+        super::AtlasEntries::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// `GET /api/v1/organizations/{organization_id}/docs/articles/{doc_id}`.
@@ -184,77 +163,6 @@ impl Atlas {
         )
         .with_styled_path_param("organization_id", &organization_id, "simple", false)
         .with_body_param(atlas_assistant_request)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 409).
-    pub fn update_organization_doc_entry(
-        &self,
-        organization_id: uuid::Uuid,
-        entry_id: uuid::Uuid,
-        atlas_save_entry: crate::models::AtlasSaveEntry,
-    ) -> crate::api::Call<crate::models::AtlasEntry> {
-        crate::request::Request::new(
-            http::Method::PUT,
-            "/api/v1/organizations/{organization_id}/docs/entries/{entry_id}",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("entry_id", &entry_id, "simple", false)
-        .with_body_param(atlas_save_entry)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 409).
-    pub fn delete_organization_doc_entry(
-        &self,
-        organization_id: uuid::Uuid,
-        entry_id: uuid::Uuid,
-        options: AtlasDeleteOrganizationDocEntryOptions,
-    ) -> crate::api::Call<()> {
-        let AtlasDeleteOrganizationDocEntryOptions { revision } = options;
-
-        crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/v1/organizations/{organization_id}/docs/entries/{entry_id}",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("entry_id", &entry_id, "simple", false)
-        .with_query_param("revision", &revision)
-        .with_options(&self.options)
-        .empty(&self.cfg)
-    }
-
-    /// `GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn list_organization_doc_entry_history(
-        &self,
-        organization_id: uuid::Uuid,
-        entry_id: uuid::Uuid,
-        options: impl Into<Option<AtlasListOrganizationDocEntryHistoryOptions>>,
-    ) -> crate::api::Call<Vec<crate::models::AtlasProcedureRevision>> {
-        let AtlasListOrganizationDocEntryHistoryOptions { before } =
-            options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("entry_id", &entry_id, "simple", false)
-        .with_optional_query_param("before", before)
         .with_options(&self.options)
         .json(&self.cfg)
     }

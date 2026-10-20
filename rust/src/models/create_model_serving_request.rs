@@ -52,4 +52,25 @@ impl CreateModelServingRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `gpu`.
+    #[must_use]
+    pub fn gpu(mut self, gpu: impl Into<i32>) -> Self {
+        self.gpu = Some(gpu.into());
+        self
+    }
+
+    /// Sets `max_model_len`.
+    #[must_use]
+    pub fn max_model_len(mut self, max_model_len: impl Into<i32>) -> Self {
+        self.max_model_len = Some(max_model_len.into());
+        self
+    }
+
+    /// Sets `memory`.
+    #[must_use]
+    pub fn memory(mut self, memory: impl Into<String>) -> Self {
+        self.memory = Some(memory.into());
+        self
+    }
 }

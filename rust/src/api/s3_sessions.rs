@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -22,6 +23,13 @@ impl S3SessionsCreateOptions {
     #[must_use]
     pub fn zone_id(mut self, zone_id: impl Into<String>) -> Self {
         self.zone_id = Some(zone_id.into());
+        self
+    }
+
+    /// Sets the `zone_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_zone_id(mut self, zone_id: Option<String>) -> Self {
+        self.zone_id = zone_id;
         self
     }
 }
@@ -62,7 +70,7 @@ impl S3Sessions {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404, 409).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404).
     pub fn create(
         &self,
         harbor_id: uuid::Uuid,

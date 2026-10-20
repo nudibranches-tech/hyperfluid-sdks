@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -15,6 +16,9 @@ pub struct AuthorizationListOrganizationAccessOptions {
     /// `inherited` — the GCP/Azure "inherited from a parent" rows. Defaults to
     /// `false`, returning only the bindings attached to exactly this path.
     pub include_inherited: Option<bool>,
+    /// When `true`, also return the bindings attached beneath this path
+    /// (`scope_path/...`, wildcard patterns included). Defaults to `false`.
+    pub include_descendants: Option<bool>,
 }
 
 impl AuthorizationListOrganizationAccessOptions {
@@ -24,6 +28,7 @@ impl AuthorizationListOrganizationAccessOptions {
         Self {
             scope_path: scope_path.into(),
             include_inherited: None,
+            include_descendants: None,
         }
     }
 
@@ -31,6 +36,27 @@ impl AuthorizationListOrganizationAccessOptions {
     #[must_use]
     pub fn include_inherited(mut self, include_inherited: impl Into<bool>) -> Self {
         self.include_inherited = Some(include_inherited.into());
+        self
+    }
+
+    /// Sets the `include_inherited` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_include_inherited(mut self, include_inherited: Option<bool>) -> Self {
+        self.include_inherited = include_inherited;
+        self
+    }
+
+    /// Sets the `include_descendants` query parameter.
+    #[must_use]
+    pub fn include_descendants(mut self, include_descendants: impl Into<bool>) -> Self {
+        self.include_descendants = Some(include_descendants.into());
+        self
+    }
+
+    /// Sets the `include_descendants` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_include_descendants(mut self, include_descendants: Option<bool>) -> Self {
+        self.include_descendants = include_descendants;
         self
     }
 }
@@ -67,6 +93,13 @@ impl AuthorizationUpdateOrganizationGroupRoleOptions {
         self
     }
 
+    /// Sets the `scope_path` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_scope_path(mut self, scope_path: Option<String>) -> Self {
+        self.scope_path = scope_path;
+        self
+    }
+
     /// Sets the `resource_uuid` query parameter.
     #[must_use]
     pub fn resource_uuid(mut self, resource_uuid: impl Into<uuid::Uuid>) -> Self {
@@ -74,10 +107,24 @@ impl AuthorizationUpdateOrganizationGroupRoleOptions {
         self
     }
 
+    /// Sets the `resource_uuid` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_resource_uuid(mut self, resource_uuid: Option<uuid::Uuid>) -> Self {
+        self.resource_uuid = resource_uuid;
+        self
+    }
+
     /// Sets the `resource_type` query parameter.
     #[must_use]
     pub fn resource_type(mut self, resource_type: impl Into<String>) -> Self {
         self.resource_type = Some(resource_type.into());
+        self
+    }
+
+    /// Sets the `resource_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_resource_type(mut self, resource_type: Option<String>) -> Self {
+        self.resource_type = resource_type;
         self
     }
 }
@@ -114,6 +161,13 @@ impl AuthorizationDeleteOrganizationGroupRoleOptions {
         self
     }
 
+    /// Sets the `scope_path` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_scope_path(mut self, scope_path: Option<String>) -> Self {
+        self.scope_path = scope_path;
+        self
+    }
+
     /// Sets the `resource_uuid` query parameter.
     #[must_use]
     pub fn resource_uuid(mut self, resource_uuid: impl Into<uuid::Uuid>) -> Self {
@@ -121,10 +175,24 @@ impl AuthorizationDeleteOrganizationGroupRoleOptions {
         self
     }
 
+    /// Sets the `resource_uuid` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_resource_uuid(mut self, resource_uuid: Option<uuid::Uuid>) -> Self {
+        self.resource_uuid = resource_uuid;
+        self
+    }
+
     /// Sets the `resource_type` query parameter.
     #[must_use]
     pub fn resource_type(mut self, resource_type: impl Into<String>) -> Self {
         self.resource_type = Some(resource_type.into());
+        self
+    }
+
+    /// Sets the `resource_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_resource_type(mut self, resource_type: Option<String>) -> Self {
+        self.resource_type = resource_type;
         self
     }
 }
@@ -161,6 +229,13 @@ impl AuthorizationUpdateOrganizationServiceAccountRoleOptions {
         self
     }
 
+    /// Sets the `scope_path` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_scope_path(mut self, scope_path: Option<String>) -> Self {
+        self.scope_path = scope_path;
+        self
+    }
+
     /// Sets the `resource_uuid` query parameter.
     #[must_use]
     pub fn resource_uuid(mut self, resource_uuid: impl Into<uuid::Uuid>) -> Self {
@@ -168,10 +243,24 @@ impl AuthorizationUpdateOrganizationServiceAccountRoleOptions {
         self
     }
 
+    /// Sets the `resource_uuid` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_resource_uuid(mut self, resource_uuid: Option<uuid::Uuid>) -> Self {
+        self.resource_uuid = resource_uuid;
+        self
+    }
+
     /// Sets the `resource_type` query parameter.
     #[must_use]
     pub fn resource_type(mut self, resource_type: impl Into<String>) -> Self {
         self.resource_type = Some(resource_type.into());
+        self
+    }
+
+    /// Sets the `resource_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_resource_type(mut self, resource_type: Option<String>) -> Self {
+        self.resource_type = resource_type;
         self
     }
 }
@@ -208,6 +297,13 @@ impl AuthorizationDeleteOrganizationServiceAccountRoleOptions {
         self
     }
 
+    /// Sets the `scope_path` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_scope_path(mut self, scope_path: Option<String>) -> Self {
+        self.scope_path = scope_path;
+        self
+    }
+
     /// Sets the `resource_uuid` query parameter.
     #[must_use]
     pub fn resource_uuid(mut self, resource_uuid: impl Into<uuid::Uuid>) -> Self {
@@ -215,10 +311,24 @@ impl AuthorizationDeleteOrganizationServiceAccountRoleOptions {
         self
     }
 
+    /// Sets the `resource_uuid` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_resource_uuid(mut self, resource_uuid: Option<uuid::Uuid>) -> Self {
+        self.resource_uuid = resource_uuid;
+        self
+    }
+
     /// Sets the `resource_type` query parameter.
     #[must_use]
     pub fn resource_type(mut self, resource_type: impl Into<String>) -> Self {
         self.resource_type = Some(resource_type.into());
+        self
+    }
+
+    /// Sets the `resource_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_resource_type(mut self, resource_type: Option<String>) -> Self {
+        self.resource_type = resource_type;
         self
     }
 }
@@ -268,6 +378,7 @@ impl Authorization {
         let AuthorizationListOrganizationAccessOptions {
             scope_path,
             include_inherited,
+            include_descendants,
         } = options;
 
         crate::request::Request::new(
@@ -277,6 +388,7 @@ impl Authorization {
         .with_styled_path_param("organization_id", &organization_id, "simple", false)
         .with_query_param("scope_path", &scope_path)
         .with_optional_query_param("include_inherited", include_inherited)
+        .with_optional_query_param("include_descendants", include_descendants)
         .with_options(&self.options)
         .json(&self.cfg)
     }

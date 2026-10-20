@@ -39,4 +39,11 @@ impl DynamicLabelPlaceholder {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `rules`.
+    #[must_use]
+    pub fn rules(mut self, rules: impl Into<Vec<String>>) -> Self {
+        self.rules = Some(rules.into());
+        self
+    }
 }

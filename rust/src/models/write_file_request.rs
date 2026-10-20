@@ -34,4 +34,18 @@ impl WriteFileRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `base_hash`.
+    #[must_use]
+    pub fn base_hash(mut self, base_hash: impl Into<String>) -> Self {
+        self.base_hash = Some(base_hash.into());
+        self
+    }
+
+    /// Sets `repo`.
+    #[must_use]
+    pub fn repo(mut self, repo: impl Into<String>) -> Self {
+        self.repo = Some(repo.into());
+        self
+    }
 }

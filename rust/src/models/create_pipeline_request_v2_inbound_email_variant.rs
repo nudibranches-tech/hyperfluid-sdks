@@ -56,4 +56,25 @@ impl CreatePipelineRequestV2InboundEmailVariant {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `allowed_senders`.
+    #[must_use]
+    pub fn allowed_senders(mut self, allowed_senders: impl Into<Vec<SenderPattern>>) -> Self {
+        self.allowed_senders = Some(allowed_senders.into());
+        self
+    }
+
+    /// Sets `extraction`.
+    #[must_use]
+    pub fn extraction(mut self, extraction: impl Into<InboundEmailExtractionConfig>) -> Self {
+        self.extraction = Some(extraction.into());
+        self
+    }
+
+    /// Sets `security`.
+    #[must_use]
+    pub fn security(mut self, security: impl Into<InboundEmailSecurityConfig>) -> Self {
+        self.security = Some(security.into());
+        self
+    }
 }

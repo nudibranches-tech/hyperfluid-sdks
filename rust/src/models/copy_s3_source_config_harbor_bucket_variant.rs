@@ -33,4 +33,11 @@ impl CopyS3SourceConfigHarborBucketVariant {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `source_prefix`.
+    #[must_use]
+    pub fn source_prefix(mut self, source_prefix: impl Into<String>) -> Self {
+        self.source_prefix = Some(source_prefix.into());
+        self
+    }
 }

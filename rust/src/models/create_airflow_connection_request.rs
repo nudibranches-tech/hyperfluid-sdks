@@ -70,4 +70,39 @@ impl CreateAirflowConnectionRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `bucket_ref`.
+    #[must_use]
+    pub fn bucket_ref(mut self, bucket_ref: impl Into<String>) -> Self {
+        self.bucket_ref = Some(bucket_ref.into());
+        self
+    }
+
+    /// Sets `catalog`.
+    #[must_use]
+    pub fn catalog(mut self, catalog: impl Into<String>) -> Self {
+        self.catalog = Some(catalog.into());
+        self
+    }
+
+    /// Sets `managed_postgresql_ref`.
+    #[must_use]
+    pub fn managed_postgresql_ref(mut self, managed_postgresql_ref: impl Into<String>) -> Self {
+        self.managed_postgresql_ref = Some(managed_postgresql_ref.into());
+        self
+    }
+
+    /// Sets `permission_level`.
+    #[must_use]
+    pub fn permission_level(mut self, permission_level: impl Into<PermissionLevel>) -> Self {
+        self.permission_level = Some(permission_level.into());
+        self
+    }
+
+    /// Sets `trino_ref`.
+    #[must_use]
+    pub fn trino_ref(mut self, trino_ref: impl Into<String>) -> Self {
+        self.trino_ref = Some(trino_ref.into());
+        self
+    }
 }

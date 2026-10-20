@@ -49,4 +49,18 @@ impl CreateIdentityProviderRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(enabled.into());
+        self
+    }
+
+    /// Sets `oidc_base_url`.
+    #[must_use]
+    pub fn oidc_base_url(mut self, oidc_base_url: impl Into<String>) -> Self {
+        self.oidc_base_url = Some(oidc_base_url.into());
+        self
+    }
 }

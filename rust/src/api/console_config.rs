@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -42,6 +43,7 @@ impl ConsoleConfig {
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
     pub fn retrieve_config(&self) -> crate::api::Call<crate::models::GetConsoleConfigResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/config")
+            .with_security(&[])
             .with_options(&self.options)
             .json(&self.cfg)
     }

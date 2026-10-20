@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -36,10 +37,24 @@ impl OrganizationsListOptions {
         self
     }
 
+    /// Sets the `name` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_name(mut self, name: Option<String>) -> Self {
+        self.name = name;
+        self
+    }
+
     /// Sets the `slug` query parameter.
     #[must_use]
     pub fn slug(mut self, slug: impl Into<String>) -> Self {
         self.slug = Some(slug.into());
+        self
+    }
+
+    /// Sets the `slug` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_slug(mut self, slug: Option<String>) -> Self {
+        self.slug = slug;
         self
     }
 
@@ -50,10 +65,24 @@ impl OrganizationsListOptions {
         self
     }
 
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
+        self
+    }
+
     /// Sets the `offset` query parameter.
     #[must_use]
     pub fn offset(mut self, offset: impl Into<i64>) -> Self {
         self.offset = Some(offset.into());
+        self
+    }
+
+    /// Sets the `offset` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_offset(mut self, offset: Option<i64>) -> Self {
+        self.offset = offset;
         self
     }
 }
@@ -124,7 +153,6 @@ impl Organizations {
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations")
-            .with_security(&[&["shared_secret"]])
             .with_optional_query_param("name", name)
             .with_optional_query_param("slug", slug)
             .with_optional_query_param("limit", limit)
@@ -173,7 +201,6 @@ impl Organizations {
     pub fn retrieve(&self, organization_id: uuid::Uuid) -> crate::api::Call<crate::models::Org> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}")
             .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_security(&[&["shared_secret"]])
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -219,7 +246,6 @@ impl Organizations {
             "/api/v1/organizations/{organization_id}/logs-retention",
         )
         .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_security(&[&["shared_secret"]])
         .with_body_param(set_organization_logs_retention_request_body)
         .with_options(&self.options)
         .json(&self.cfg)

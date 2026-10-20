@@ -55,4 +55,49 @@ impl CopilotGenerateRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `current_widget`.
+    #[must_use]
+    pub fn current_widget(mut self, current_widget: impl Into<DashboardWidget>) -> Self {
+        self.current_widget = Some(current_widget.into());
+        self
+    }
+
+    /// Sets `existing_widget_titles`.
+    #[must_use]
+    pub fn existing_widget_titles(
+        mut self,
+        existing_widget_titles: impl Into<Vec<String>>,
+    ) -> Self {
+        self.existing_widget_titles = Some(existing_widget_titles.into());
+        self
+    }
+
+    /// Sets `history`.
+    #[must_use]
+    pub fn history(mut self, history: impl Into<Vec<CopilotTurn>>) -> Self {
+        self.history = Some(history.into());
+        self
+    }
+
+    /// Sets `model`.
+    #[must_use]
+    pub fn model(mut self, model: impl Into<String>) -> Self {
+        self.model = Some(model.into());
+        self
+    }
+
+    /// Sets `prompt`.
+    #[must_use]
+    pub fn prompt(mut self, prompt: impl Into<String>) -> Self {
+        self.prompt = Some(prompt.into());
+        self
+    }
+
+    /// Sets `repair`.
+    #[must_use]
+    pub fn repair(mut self, repair: impl Into<CopilotRepairContext>) -> Self {
+        self.repair = Some(repair.into());
+        self
+    }
 }

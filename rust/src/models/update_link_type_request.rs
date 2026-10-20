@@ -63,4 +63,74 @@ impl UpdateLinkTypeRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `cardinality`.
+    #[must_use]
+    pub fn cardinality(mut self, cardinality: impl Into<String>) -> Self {
+        self.cardinality = Some(Some(cardinality.into()));
+        self
+    }
+
+    /// Sends `cardinality` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_cardinality(mut self) -> Self {
+        self.cardinality = Some(None);
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `display_name`.
+    #[must_use]
+    pub fn display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = Some(Some(display_name.into()));
+        self
+    }
+
+    /// Sends `display_name` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_display_name(mut self) -> Self {
+        self.display_name = Some(None);
+        self
+    }
+
+    /// Sets `source_property`.
+    #[must_use]
+    pub fn source_property(mut self, source_property: impl Into<String>) -> Self {
+        self.source_property = Some(Some(source_property.into()));
+        self
+    }
+
+    /// Sends `source_property` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_source_property(mut self) -> Self {
+        self.source_property = Some(None);
+        self
+    }
+
+    /// Sets `target_property`.
+    #[must_use]
+    pub fn target_property(mut self, target_property: impl Into<String>) -> Self {
+        self.target_property = Some(Some(target_property.into()));
+        self
+    }
+
+    /// Sends `target_property` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_target_property(mut self) -> Self {
+        self.target_property = Some(None);
+        self
+    }
 }

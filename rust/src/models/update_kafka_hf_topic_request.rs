@@ -45,4 +45,46 @@ impl UpdateKafkaHfTopicRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `config`.
+    #[must_use]
+    pub fn config(mut self, config: impl Into<std::collections::HashMap<String, String>>) -> Self {
+        self.config = Some(Some(config.into()));
+        self
+    }
+
+    /// Sends `config` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_config(mut self) -> Self {
+        self.config = Some(None);
+        self
+    }
+
+    /// Sets `partitions`.
+    #[must_use]
+    pub fn partitions(mut self, partitions: impl Into<i32>) -> Self {
+        self.partitions = Some(Some(partitions.into()));
+        self
+    }
+
+    /// Sends `partitions` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_partitions(mut self) -> Self {
+        self.partitions = Some(None);
+        self
+    }
+
+    /// Sets `replicas`.
+    #[must_use]
+    pub fn replicas(mut self, replicas: impl Into<i32>) -> Self {
+        self.replicas = Some(Some(replicas.into()));
+        self
+    }
+
+    /// Sends `replicas` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_replicas(mut self) -> Self {
+        self.replicas = Some(None);
+        self
+    }
 }

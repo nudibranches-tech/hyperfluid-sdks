@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -39,7 +40,7 @@ impl IcebergCreateIcebergDataContainer {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 422, 500).
     pub fn create_iceberg_data_container(
         &self,
         create_iceberg_data_container_request_body: crate::models::CreateIcebergDataContainerRequestBody,

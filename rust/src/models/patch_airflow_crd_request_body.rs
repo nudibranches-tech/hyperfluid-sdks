@@ -100,4 +100,130 @@ impl PatchAirflowCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `config`.
+    #[must_use]
+    pub fn config(mut self, config: impl Into<std::collections::HashMap<String, String>>) -> Self {
+        self.config = Some(Some(config.into()));
+        self
+    }
+
+    /// Sends `config` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_config(mut self) -> Self {
+        self.config = Some(None);
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<AirflowEgressRequest>) -> Self {
+        self.egress = Some(Some(egress.into()));
+        self
+    }
+
+    /// Sends `egress` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress(mut self) -> Self {
+        self.egress = Some(None);
+        self
+    }
+
+    /// Sets `node_tier`.
+    #[must_use]
+    pub fn node_tier(mut self, node_tier: impl Into<AirflowNodeTier>) -> Self {
+        self.node_tier = Some(Some(node_tier.into()));
+        self
+    }
+
+    /// Sends `node_tier` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_node_tier(mut self) -> Self {
+        self.node_tier = Some(None);
+        self
+    }
+
+    /// Sets `runtime_image`.
+    #[must_use]
+    pub fn runtime_image(mut self, runtime_image: impl Into<String>) -> Self {
+        self.runtime_image = Some(Some(runtime_image.into()));
+        self
+    }
+
+    /// Sends `runtime_image` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_runtime_image(mut self) -> Self {
+        self.runtime_image = Some(None);
+        self
+    }
+
+    /// Sets `sleep_mode`.
+    #[must_use]
+    pub fn sleep_mode(mut self, sleep_mode: impl Into<bool>) -> Self {
+        self.sleep_mode = Some(Some(sleep_mode.into()));
+        self
+    }
+
+    /// Sends `sleep_mode` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_sleep_mode(mut self) -> Self {
+        self.sleep_mode = Some(None);
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(Some(tags.into()));
+        self
+    }
+
+    /// Sends `tags` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_tags(mut self) -> Self {
+        self.tags = Some(None);
+        self
+    }
+
+    /// Sets `task_quota_max_pods`.
+    #[must_use]
+    pub fn task_quota_max_pods(mut self, task_quota_max_pods: impl Into<i32>) -> Self {
+        self.task_quota_max_pods = Some(Some(task_quota_max_pods.into()));
+        self
+    }
+
+    /// Sends `task_quota_max_pods` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_task_quota_max_pods(mut self) -> Self {
+        self.task_quota_max_pods = Some(None);
+        self
+    }
+
+    /// Sets `triggerer_enabled`.
+    #[must_use]
+    pub fn triggerer_enabled(mut self, triggerer_enabled: impl Into<bool>) -> Self {
+        self.triggerer_enabled = Some(Some(triggerer_enabled.into()));
+        self
+    }
+
+    /// Sends `triggerer_enabled` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_triggerer_enabled(mut self) -> Self {
+        self.triggerer_enabled = Some(None);
+        self
+    }
 }

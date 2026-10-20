@@ -27,4 +27,11 @@ impl AccessCheckItem {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `resource_id`.
+    #[must_use]
+    pub fn resource_id(mut self, resource_id: impl Into<String>) -> Self {
+        self.resource_id = Some(resource_id.into());
+        self
+    }
 }

@@ -33,4 +33,11 @@ impl FileMountInput {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `mode`.
+    #[must_use]
+    pub fn mode(mut self, mode: impl Into<String>) -> Self {
+        self.mode = Some(mode.into());
+        self
+    }
 }

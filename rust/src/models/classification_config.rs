@@ -63,4 +63,39 @@ impl ClassificationConfig {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `api_key`.
+    #[must_use]
+    pub fn api_key(mut self, api_key: impl Into<String>) -> Self {
+        self.api_key = Some(api_key.into());
+        self
+    }
+
+    /// Sets `api_key_secret`.
+    #[must_use]
+    pub fn api_key_secret(mut self, api_key_secret: impl Into<SecretRef>) -> Self {
+        self.api_key_secret = Some(api_key_secret.into());
+        self
+    }
+
+    /// Sets `max_content_chars`.
+    #[must_use]
+    pub fn max_content_chars(mut self, max_content_chars: impl Into<i64>) -> Self {
+        self.max_content_chars = Some(max_content_chars.into());
+        self
+    }
+
+    /// Sets `model_base_url`.
+    #[must_use]
+    pub fn model_base_url(mut self, model_base_url: impl Into<String>) -> Self {
+        self.model_base_url = Some(model_base_url.into());
+        self
+    }
+
+    /// Sets `ocr_provider`.
+    #[must_use]
+    pub fn ocr_provider(mut self, ocr_provider: impl Into<OcrProviderConfig>) -> Self {
+        self.ocr_provider = Some(ocr_provider.into());
+        self
+    }
 }

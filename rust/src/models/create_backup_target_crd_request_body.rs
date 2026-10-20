@@ -11,8 +11,8 @@ pub struct CreateBackupTargetCrdRequestBody {
 
     /// Skip TLS certificate verification when probing the S3 endpoint.
     /// Intended for development (self-signed certs). Defaults to false.
-    /// Ignored for `internal` source — credentials resolved from OrgStorage
-    /// go to a cluster-local plaintext RGW endpoint.
+    /// Ignored for `internal` source, which is reached through the bucket's
+    /// own in-cluster storage gateway.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub insecure: Option<bool>,
 
@@ -48,5 +48,33 @@ impl CreateBackupTargetCrdRequestBody {
             tags: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `insecure`.
+    #[must_use]
+    pub fn insecure(mut self, insecure: impl Into<bool>) -> Self {
+        self.insecure = Some(insecure.into());
+        self
+    }
+
+    /// Sets `retention_days`.
+    #[must_use]
+    pub fn retention_days(mut self, retention_days: impl Into<i32>) -> Self {
+        self.retention_days = Some(retention_days.into());
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(tags.into());
+        self
     }
 }

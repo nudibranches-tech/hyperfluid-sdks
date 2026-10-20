@@ -30,4 +30,11 @@ impl SkillRegistryRefDto {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `scope`.
+    #[must_use]
+    pub fn scope(mut self, scope: impl Into<SkillRegistryScopeDto>) -> Self {
+        self.scope = Some(scope.into());
+        self
+    }
 }

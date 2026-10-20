@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -30,10 +31,24 @@ impl TokenUsageListByModelOptions {
         self
     }
 
+    /// Sets the `range` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
+        self.range = range;
+        self
+    }
+
     /// Sets the `source` query parameter.
     #[must_use]
     pub fn source(mut self, source: impl Into<UsageSource>) -> Self {
         self.source = Some(source.into());
+        self
+    }
+
+    /// Sets the `source` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_source(mut self, source: Option<UsageSource>) -> Self {
+        self.source = source;
         self
     }
 }
@@ -65,10 +80,24 @@ impl TokenUsageListByPrincipalOptions {
         self
     }
 
+    /// Sets the `range` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
+        self.range = range;
+        self
+    }
+
     /// Sets the `source` query parameter.
     #[must_use]
     pub fn source(mut self, source: impl Into<UsageSource>) -> Self {
         self.source = Some(source.into());
+        self
+    }
+
+    /// Sets the `source` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_source(mut self, source: Option<UsageSource>) -> Self {
+        self.source = source;
         self
     }
 }
@@ -92,6 +121,13 @@ impl TokenUsageRetrieveReportOptions {
     #[must_use]
     pub fn range(mut self, range: impl Into<MetricsRange>) -> Self {
         self.range = Some(range.into());
+        self
+    }
+
+    /// Sets the `range` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
+        self.range = range;
         self
     }
 }
@@ -123,38 +159,10 @@ impl TokenUsageRetrieveSummaryOptions {
         self
     }
 
-    /// Sets the `source` query parameter.
+    /// Sets the `range` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn source(mut self, source: impl Into<UsageSource>) -> Self {
-        self.source = Some(source.into());
-        self
-    }
-}
-
-/// Query and header parameters of [`TokenUsage::list_timeseries_by_model`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct TokenUsageListTimeseriesByModelOptions {
-    /// The `range` query parameter.
-    pub range: Option<MetricsRange>,
-    /// The `source` query parameter.
-    pub source: Option<UsageSource>,
-}
-
-impl TokenUsageListTimeseriesByModelOptions {
-    /// Options with no parameter set.
-    #[must_use]
-    pub fn new() -> Self {
-        Self {
-            range: None,
-            source: None,
-        }
-    }
-
-    /// Sets the `range` query parameter.
-    #[must_use]
-    pub fn range(mut self, range: impl Into<MetricsRange>) -> Self {
-        self.range = Some(range.into());
+    pub fn maybe_range(mut self, range: Option<MetricsRange>) -> Self {
+        self.range = range;
         self
     }
 
@@ -164,39 +172,11 @@ impl TokenUsageListTimeseriesByModelOptions {
         self.source = Some(source.into());
         self
     }
-}
 
-/// Query and header parameters of [`TokenUsage::list_timeseries_by_principal`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct TokenUsageListTimeseriesByPrincipalOptions {
-    /// The `range` query parameter.
-    pub range: Option<MetricsRange>,
-    /// The `source` query parameter.
-    pub source: Option<UsageSource>,
-}
-
-impl TokenUsageListTimeseriesByPrincipalOptions {
-    /// Options with no parameter set.
+    /// Sets the `source` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn new() -> Self {
-        Self {
-            range: None,
-            source: None,
-        }
-    }
-
-    /// Sets the `range` query parameter.
-    #[must_use]
-    pub fn range(mut self, range: impl Into<MetricsRange>) -> Self {
-        self.range = Some(range.into());
-        self
-    }
-
-    /// Sets the `source` query parameter.
-    #[must_use]
-    pub fn source(mut self, source: impl Into<UsageSource>) -> Self {
-        self.source = Some(source.into());
+    pub fn maybe_source(mut self, source: Option<UsageSource>) -> Self {
+        self.source = source;
         self
     }
 }
@@ -231,6 +211,12 @@ impl TokenUsage {
     pub fn with_options(mut self, options: crate::api::RequestOptions) -> Self {
         self.options = options;
         self
+    }
+
+    /// The timeseries API, with the options of this one.
+    #[must_use]
+    pub fn timeseries(&self) -> super::TokenUsageTimeseries {
+        super::TokenUsageTimeseries::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// Token totals broken down by model.
@@ -325,60 +311,6 @@ impl TokenUsage {
         crate::request::Request::new(
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/sapience/token-usage/summary",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_optional_query_param("range", range)
-        .with_optional_query_param("source", source)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// Token consumption over the range, one point per (bucket, model) — the trend
-    /// chart draws a series per model.
-    ///
-    /// `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403).
-    pub fn list_timeseries_by_model(
-        &self,
-        organization_id: uuid::Uuid,
-        options: impl Into<Option<TokenUsageListTimeseriesByModelOptions>>,
-    ) -> crate::api::Call<Vec<crate::models::ModelUsageTimePoint>> {
-        let TokenUsageListTimeseriesByModelOptions { range, source } =
-            options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_optional_query_param("range", range)
-        .with_optional_query_param("source", source)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// Token consumption over the range, one point per (bucket, principal) — the
-    /// trend chart draws a series per api key / service account / user.
-    ///
-    /// `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403).
-    pub fn list_timeseries_by_principal(
-        &self,
-        organization_id: uuid::Uuid,
-        options: impl Into<Option<TokenUsageListTimeseriesByPrincipalOptions>>,
-    ) -> crate::api::Call<Vec<crate::models::PrincipalUsageTimePoint>> {
-        let TokenUsageListTimeseriesByPrincipalOptions { range, source } =
-            options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal",
         )
         .with_styled_path_param("organization_id", &organization_id, "simple", false)
         .with_optional_query_param("range", range)

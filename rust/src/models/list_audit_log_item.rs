@@ -1,7 +1,9 @@
 // this file is @generated
 use serde::{Deserialize, Serialize};
 
-use super::{audit_actor_kind::AuditActorKind, audit_log_event::AuditLogEvent, user::User};
+use super::{
+    audit_actor::AuditActor, audit_actor_kind::AuditActorKind, audit_log_event::AuditLogEvent,
+};
 
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 #[non_exhaustive]
@@ -32,7 +34,7 @@ pub struct ListAuditLogItem {
     pub service_account_name: Option<String>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub user: Option<User>,
+    pub user: Option<AuditActor>,
 
     /// Properties this version of the SDK does not know, sent back as received.
     #[serde(flatten)]

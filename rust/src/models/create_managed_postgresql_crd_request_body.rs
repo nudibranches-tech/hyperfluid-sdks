@@ -88,4 +88,88 @@ impl CreateManagedPostgresqlCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `backup_policy`.
+    #[must_use]
+    pub fn backup_policy(mut self, backup_policy: impl Into<BackupPolicy>) -> Self {
+        self.backup_policy = Some(backup_policy.into());
+        self
+    }
+
+    /// Sets `backup_target_id`.
+    #[must_use]
+    pub fn backup_target_id(mut self, backup_target_id: impl Into<uuid::Uuid>) -> Self {
+        self.backup_target_id = Some(backup_target_id.into());
+        self
+    }
+
+    /// Sets `configuration`.
+    #[must_use]
+    pub fn configuration(mut self, configuration: impl Into<ConfigurationModel>) -> Self {
+        self.configuration = Some(configuration.into());
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `engine`.
+    #[must_use]
+    pub fn engine(mut self, engine: impl Into<Engine>) -> Self {
+        self.engine = Some(engine.into());
+        self
+    }
+
+    /// Sets `expose_to_internet`.
+    #[must_use]
+    pub fn expose_to_internet(mut self, expose_to_internet: impl Into<bool>) -> Self {
+        self.expose_to_internet = Some(expose_to_internet.into());
+        self
+    }
+
+    /// Sets `node_tier`.
+    #[must_use]
+    pub fn node_tier(mut self, node_tier: impl Into<NodeTier>) -> Self {
+        self.node_tier = Some(node_tier.into());
+        self
+    }
+
+    /// Sets `pitr`.
+    #[must_use]
+    pub fn pitr(mut self, pitr: impl Into<PitrRequest>) -> Self {
+        self.pitr = Some(pitr.into());
+        self
+    }
+
+    /// Sets `restore`.
+    #[must_use]
+    pub fn restore(mut self, restore: impl Into<RestoreFromBackup>) -> Self {
+        self.restore = Some(restore.into());
+        self
+    }
+
+    /// Sets `storage_capacity`.
+    #[must_use]
+    pub fn storage_capacity(mut self, storage_capacity: impl Into<i32>) -> Self {
+        self.storage_capacity = Some(storage_capacity.into());
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
+
+    /// Sets `version`.
+    #[must_use]
+    pub fn version(mut self, version: impl Into<String>) -> Self {
+        self.version = Some(version.into());
+        self
+    }
 }

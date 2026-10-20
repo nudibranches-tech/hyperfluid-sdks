@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -26,6 +27,13 @@ impl CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlersListDataDoc
         #[must_use]
         pub fn name(mut self, name: impl Into<String>) -> Self {
             self.name = Some(name.into());
+            self
+        }
+
+        /// Sets the `name` query parameter, or unsets it with `None`.
+        #[must_use]
+        pub fn maybe_name(mut self, name: Option<String>) -> Self {
+            self.name = name;
             self
         }
 

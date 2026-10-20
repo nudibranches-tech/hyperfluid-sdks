@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -17,7 +18,10 @@ pub struct PipelinesListOptions {
     /// Filter by suspend state. Absent behaves like `all`.
     pub status: Option<PipelineStatusFilter>,
     /// Restrict to one harbor of this organization (exact match). Absent
-    /// matches every pipeline in the org.
+    /// matches every pipeline in the org. The request is authorized against
+    /// this harbor when it is given and against the whole organization when it
+    /// is not, so a grant scoped to one harbor admits only a request that names
+    /// that harbor.
     pub harbor_id: Option<uuid::Uuid>,
 }
 
@@ -41,10 +45,24 @@ impl PipelinesListOptions {
         self
     }
 
+    /// Sets the `page` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_page(mut self, page: Option<i64>) -> Self {
+        self.page = page;
+        self
+    }
+
     /// Sets the `limit` query parameter.
     #[must_use]
     pub fn limit(mut self, limit: impl Into<i64>) -> Self {
         self.limit = Some(limit.into());
+        self
+    }
+
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
         self
     }
 
@@ -55,6 +73,13 @@ impl PipelinesListOptions {
         self
     }
 
+    /// Sets the `search` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_search(mut self, search: Option<String>) -> Self {
+        self.search = search;
+        self
+    }
+
     /// Sets the `status` query parameter.
     #[must_use]
     pub fn status(mut self, status: impl Into<PipelineStatusFilter>) -> Self {
@@ -62,34 +87,24 @@ impl PipelinesListOptions {
         self
     }
 
+    /// Sets the `status` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_status(mut self, status: Option<PipelineStatusFilter>) -> Self {
+        self.status = status;
+        self
+    }
+
     /// Sets the `harbor_id` query parameter.
     #[must_use]
     pub fn harbor_id(mut self, harbor_id: impl Into<uuid::Uuid>) -> Self {
         self.harbor_id = Some(harbor_id.into());
         self
     }
-}
 
-/// Query and header parameters of [`Pipelines::get_pipelines_stats`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct PipelinesGetPipelinesStatsOptions {
-    /// Restrict the counts and `recent` rows to one harbor of this organization
-    /// (exact match). Absent covers the whole org.
-    pub harbor_id: Option<uuid::Uuid>,
-}
-
-impl PipelinesGetPipelinesStatsOptions {
-    /// Options with no parameter set.
+    /// Sets the `harbor_id` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn new() -> Self {
-        Self { harbor_id: None }
-    }
-
-    /// Sets the `harbor_id` query parameter.
-    #[must_use]
-    pub fn harbor_id(mut self, harbor_id: impl Into<uuid::Uuid>) -> Self {
-        self.harbor_id = Some(harbor_id.into());
+    pub fn maybe_harbor_id(mut self, harbor_id: Option<uuid::Uuid>) -> Self {
+        self.harbor_id = harbor_id;
         self
     }
 }
@@ -130,6 +145,13 @@ impl PipelinesCountPipelineRefsOptions {
         self
     }
 
+    /// Sets the `status` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_status(mut self, status: Option<RefStatus>) -> Self {
+        self.status = status;
+        self
+    }
+
     /// Sets the `key` query parameter.
     #[must_use]
     pub fn key(mut self, key: impl Into<String>) -> Self {
@@ -137,10 +159,24 @@ impl PipelinesCountPipelineRefsOptions {
         self
     }
 
+    /// Sets the `key` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_key(mut self, key: Option<String>) -> Self {
+        self.key = key;
+        self
+    }
+
     /// Sets the `locked` query parameter.
     #[must_use]
     pub fn locked(mut self, locked: impl Into<bool>) -> Self {
         self.locked = Some(locked.into());
+        self
+    }
+
+    /// Sets the `locked` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_locked(mut self, locked: Option<bool>) -> Self {
+        self.locked = locked;
         self
     }
 
@@ -154,6 +190,16 @@ impl PipelinesCountPipelineRefsOptions {
         self
     }
 
+    /// Sets the `updated_at_before` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_updated_at_before(
+        mut self,
+        updated_at_before: Option<chrono::DateTime<chrono::Utc>>,
+    ) -> Self {
+        self.updated_at_before = updated_at_before;
+        self
+    }
+
     /// Sets the `updated_at_after` query parameter.
     #[must_use]
     pub fn updated_at_after(
@@ -163,134 +209,14 @@ impl PipelinesCountPipelineRefsOptions {
         self.updated_at_after = Some(updated_at_after.into());
         self
     }
-}
 
-/// Query and header parameters of [`Pipelines::list_run_logs`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct PipelinesListRunLogsOptions {
-    /// The `range` query parameter.
-    pub range: Option<MetricsRange>,
-    /// Optional free-text search term, matched against the log message.
-    /// Embedded as an escaped, case-insensitive LogsQL regex filter — never
-    /// raw query syntax. Interpreted according to `search_mode`.
-    pub search: Option<String>,
-    /// How to interpret `search`: `text` (default, case-insensitive substring)
-    /// or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
-    pub search_mode: Option<SearchMode>,
-    /// Optional exact `kubernetes.pod_name` source filter (one entry from the
-    /// `sources` facet). Validated as a plausible k8s name and embedded as an
-    /// exact `:=` filter.
-    pub pod: Option<String>,
-    /// Optional exact `kubernetes.container_name` source filter (one entry from
-    /// the `sources` facet). Validated as a plausible k8s name and embedded as
-    /// an exact `:=` filter.
-    pub container: Option<String>,
-    /// Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-    /// `stream:="…"` LogsQL filter.
-    pub stream: Option<LogStream>,
-    /// Optional severity filter. Maps to a static case-insensitive
-    /// prefix-token LogsQL clause over the unstructured message text
-    /// (heuristic — see ADR-0020; false positives accepted).
-    pub level: Option<LogLevel>,
-    /// Optional custom window start (unix epoch SECONDS). When BOTH `start`
-    /// and `end` are provided they define the query window and `range` is
-    /// ignored; otherwise `range` applies. The effective (possibly
-    /// org-retention-clamped) window is echoed back in the response
-    /// `start`/`end` fields.
-    pub start: Option<i64>,
-    /// Optional custom window end (unix epoch SECONDS). See `start`. May be
-    /// slightly in the future (client clock slack); it is clamped to "now".
-    pub end: Option<i64>,
-    /// Maximum number of entries to return (clamped to 1..=1000, default 500).
-    pub limit: Option<i32>,
-}
-
-impl PipelinesListRunLogsOptions {
-    /// Options with no parameter set.
+    /// Sets the `updated_at_after` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn new() -> Self {
-        Self {
-            range: None,
-            search: None,
-            search_mode: None,
-            pod: None,
-            container: None,
-            stream: None,
-            level: None,
-            start: None,
-            end: None,
-            limit: None,
-        }
-    }
-
-    /// Sets the `range` query parameter.
-    #[must_use]
-    pub fn range(mut self, range: impl Into<MetricsRange>) -> Self {
-        self.range = Some(range.into());
-        self
-    }
-
-    /// Sets the `search` query parameter.
-    #[must_use]
-    pub fn search(mut self, search: impl Into<String>) -> Self {
-        self.search = Some(search.into());
-        self
-    }
-
-    /// Sets the `search_mode` query parameter.
-    #[must_use]
-    pub fn search_mode(mut self, search_mode: impl Into<SearchMode>) -> Self {
-        self.search_mode = Some(search_mode.into());
-        self
-    }
-
-    /// Sets the `pod` query parameter.
-    #[must_use]
-    pub fn pod(mut self, pod: impl Into<String>) -> Self {
-        self.pod = Some(pod.into());
-        self
-    }
-
-    /// Sets the `container` query parameter.
-    #[must_use]
-    pub fn container(mut self, container: impl Into<String>) -> Self {
-        self.container = Some(container.into());
-        self
-    }
-
-    /// Sets the `stream` query parameter.
-    #[must_use]
-    pub fn stream(mut self, stream: impl Into<LogStream>) -> Self {
-        self.stream = Some(stream.into());
-        self
-    }
-
-    /// Sets the `level` query parameter.
-    #[must_use]
-    pub fn level(mut self, level: impl Into<LogLevel>) -> Self {
-        self.level = Some(level.into());
-        self
-    }
-
-    /// Sets the `start` query parameter.
-    #[must_use]
-    pub fn start(mut self, start: impl Into<i64>) -> Self {
-        self.start = Some(start.into());
-        self
-    }
-
-    /// Sets the `end` query parameter.
-    #[must_use]
-    pub fn end(mut self, end: impl Into<i64>) -> Self {
-        self.end = Some(end.into());
-        self
-    }
-
-    /// Sets the `limit` query parameter.
-    #[must_use]
-    pub fn limit(mut self, limit: impl Into<i32>) -> Self {
-        self.limit = Some(limit.into());
+    pub fn maybe_updated_at_after(
+        mut self,
+        updated_at_after: Option<chrono::DateTime<chrono::Utc>>,
+    ) -> Self {
+        self.updated_at_after = updated_at_after;
         self
     }
 }
@@ -346,10 +272,24 @@ impl PipelinesListRefsListOptions {
         self
     }
 
+    /// Sets the `pipeline_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_pipeline_id(mut self, pipeline_id: Option<uuid::Uuid>) -> Self {
+        self.pipeline_id = pipeline_id;
+        self
+    }
+
     /// Sets the `pipeline_checksum` query parameter.
     #[must_use]
     pub fn pipeline_checksum(mut self, pipeline_checksum: impl Into<String>) -> Self {
         self.pipeline_checksum = Some(pipeline_checksum.into());
+        self
+    }
+
+    /// Sets the `pipeline_checksum` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_pipeline_checksum(mut self, pipeline_checksum: Option<String>) -> Self {
+        self.pipeline_checksum = pipeline_checksum;
         self
     }
 
@@ -360,10 +300,24 @@ impl PipelinesListRefsListOptions {
         self
     }
 
+    /// Sets the `status` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_status(mut self, status: Option<RefStatus>) -> Self {
+        self.status = status;
+        self
+    }
+
     /// Sets the `key` query parameter.
     #[must_use]
     pub fn key(mut self, key: impl Into<String>) -> Self {
         self.key = Some(key.into());
+        self
+    }
+
+    /// Sets the `key` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_key(mut self, key: Option<String>) -> Self {
+        self.key = key;
         self
     }
 
@@ -377,6 +331,16 @@ impl PipelinesListRefsListOptions {
         self
     }
 
+    /// Sets the `updated_at_before` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_updated_at_before(
+        mut self,
+        updated_at_before: Option<chrono::DateTime<chrono::Utc>>,
+    ) -> Self {
+        self.updated_at_before = updated_at_before;
+        self
+    }
+
     /// Sets the `updated_at_after` query parameter.
     #[must_use]
     pub fn updated_at_after(
@@ -387,10 +351,27 @@ impl PipelinesListRefsListOptions {
         self
     }
 
+    /// Sets the `updated_at_after` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_updated_at_after(
+        mut self,
+        updated_at_after: Option<chrono::DateTime<chrono::Utc>>,
+    ) -> Self {
+        self.updated_at_after = updated_at_after;
+        self
+    }
+
     /// Sets the `lock` query parameter.
     #[must_use]
     pub fn lock(mut self, lock: impl Into<bool>) -> Self {
         self.lock = Some(lock.into());
+        self
+    }
+
+    /// Sets the `lock` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_lock(mut self, lock: Option<bool>) -> Self {
+        self.lock = lock;
         self
     }
 
@@ -401,6 +382,13 @@ impl PipelinesListRefsListOptions {
         self
     }
 
+    /// Sets the `locked_by` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_locked_by(mut self, locked_by: Option<uuid::Uuid>) -> Self {
+        self.locked_by = locked_by;
+        self
+    }
+
     /// Sets the `limit` query parameter.
     #[must_use]
     pub fn limit(mut self, limit: impl Into<i64>) -> Self {
@@ -408,10 +396,24 @@ impl PipelinesListRefsListOptions {
         self
     }
 
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
+        self
+    }
+
     /// Sets the `offset` query parameter.
     #[must_use]
     pub fn offset(mut self, offset: impl Into<i64>) -> Self {
         self.offset = Some(offset.into());
+        self
+    }
+
+    /// Sets the `offset` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_offset(mut self, offset: Option<i64>) -> Self {
+        self.offset = offset;
         self
     }
 }
@@ -448,12 +450,19 @@ impl Pipelines {
         self
     }
 
-    /// `GET /api/v1/organizations/{organization_id}/pipelines`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn list(
+    /// The runs API, with the options of this one.
+    #[must_use]
+    pub fn runs(&self) -> super::PipelinesRuns {
+        super::PipelinesRuns::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
+    /// The stats API, with the options of this one.
+    #[must_use]
+    pub fn stats(&self) -> super::PipelinesStatsApi {
+        super::PipelinesStatsApi::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
+    fn list_request(
         &self,
         organization_id: uuid::Uuid,
         options: impl Into<Option<PipelinesListOptions>>,
@@ -480,26 +489,36 @@ impl Pipelines {
         .json(&self.cfg)
     }
 
-    /// `GET /api/v1/organizations/{organization_id}/pipelines/stats`.
+    /// `GET /api/v1/organizations/{organization_id}/pipelines`, a page at a time: awaiting the call gives the first
+    /// [`Page`](crate::api::Page), [`items`](crate::api::PageCall::items) every
+    /// [`PipelineResponseData`](crate::models::PipelineResponseData) across pages
+    /// and [`pages`](crate::api::PageCall::pages) every page.
     ///
     /// # Errors
     ///
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn get_pipelines_stats(
+    pub fn list(
         &self,
         organization_id: uuid::Uuid,
-        options: impl Into<Option<PipelinesGetPipelinesStatsOptions>>,
-    ) -> crate::api::Call<crate::models::PipelinesStats> {
-        let PipelinesGetPipelinesStatsOptions { harbor_id } = options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/pipelines/stats",
+        options: impl Into<Option<PipelinesListOptions>>,
+    ) -> crate::api::PageCall<crate::models::PipelinesPage, crate::models::PipelineResponseData>
+    {
+        static WALK: crate::api::pagination::Walk<PipelinesListOptions> =
+            crate::api::pagination::Walk::Page {
+                first: 0,
+                get: |options| options.page,
+                set: |options, position| options.page = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: PipelinesListOptions| {
+            this.list_request(organization_id.clone(), options)
+        };
+        crate::api::PageCall::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::PIPELINES_LIST,
+            call,
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_optional_query_param("harbor_id", harbor_id)
-        .with_options(&self.options)
-        .json(&self.cfg)
     }
 
     /// `POST /api/v1/organizations/{organization_id}/pipelines/test-imap-connection`.
@@ -546,7 +565,7 @@ impl Pipelines {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
     pub fn delete(
         &self,
         organization_id: uuid::Uuid,
@@ -566,7 +585,7 @@ impl Pipelines {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
     pub fn update(
         &self,
         organization_id: uuid::Uuid,
@@ -622,6 +641,8 @@ impl Pipelines {
     /// - `404` if neither the DB row nor the CRD for the pipeline exists
     /// - `409` if the pipeline currently has a run in `Running` status — swapping
     ///    creds out from under a running task would corrupt the in-flight transfer
+    /// - `409` if the pipeline's CR runs outside its environment's namespace, where
+    ///    no refresh can reach it; deleting the pipeline and creating it again can
     ///
     /// `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials`.
     ///
@@ -681,7 +702,7 @@ impl Pipelines {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
     pub fn resume(
         &self,
         organization_id: uuid::Uuid,
@@ -697,128 +718,11 @@ impl Pipelines {
         .empty(&self.cfg)
     }
 
-    /// `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
-    pub fn list_runs(
-        &self,
-        organization_id: uuid::Uuid,
-        pipeline_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::ListRunsResponse> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn retrieve_run(
-        &self,
-        organization_id: uuid::Uuid,
-        pipeline_id: uuid::Uuid,
-        run_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::GetRunResponse> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
-        .with_styled_path_param("run_id", &run_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// List the logs of one pipeline run, newest first.
-    ///
-    /// Scoped to the pod that executed the run, so the `pod` query parameter is
-    /// accepted (the shared logs parameter set) but **ignored** — the run already
-    /// pins exactly one pod. `search`, `level`, `container`, `stream` and `limit`
-    /// all apply. The query window defaults to the run's own span, so no `range`
-    /// or `start`/`end` is needed to read an old run; supplying both `start` and
-    /// `end` overrides it.
-    ///
-    /// `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
-    pub fn list_run_logs(
-        &self,
-        organization_id: uuid::Uuid,
-        pipeline_id: uuid::Uuid,
-        run_id: uuid::Uuid,
-        options: impl Into<Option<PipelinesListRunLogsOptions>>,
-    ) -> crate::api::Call<crate::models::ResourceLogsResponse> {
-        let PipelinesListRunLogsOptions {
-            range,
-            search,
-            search_mode,
-            pod,
-            container,
-            stream,
-            level,
-            start,
-            end,
-            limit,
-        } = options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
-        .with_styled_path_param("run_id", &run_id, "simple", false)
-        .with_optional_query_param("range", range)
-        .with_optional_query_param("search", search)
-        .with_optional_query_param("search_mode", search_mode)
-        .with_optional_query_param("pod", pod)
-        .with_optional_query_param("container", container)
-        .with_optional_query_param("stream", stream)
-        .with_optional_query_param("level", level)
-        .with_optional_query_param("start", start)
-        .with_optional_query_param("end", end)
-        .with_optional_query_param("limit", limit)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
-    pub fn get_pipeline_stats(
-        &self,
-        organization_id: uuid::Uuid,
-        pipeline_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::PipelineStats> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
     /// `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/suspend`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
     pub fn suspend(
         &self,
         organization_id: uuid::Uuid,
@@ -838,7 +742,7 @@ impl Pipelines {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 409, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
     pub fn trigger(
         &self,
         organization_id: uuid::Uuid,
@@ -854,7 +758,7 @@ impl Pipelines {
         .empty(&self.cfg)
     }
 
-    /// `GET /api/v1/refs/count`.
+    /// `POST /api/v1/refs/count`.
     ///
     /// # Errors
     ///
@@ -863,7 +767,7 @@ impl Pipelines {
         &self,
         count_ref_request: crate::models::CountRefRequest,
     ) -> crate::api::Call<String> {
-        crate::request::Request::new(http::Method::GET, "/api/v1/refs/count")
+        crate::request::Request::new(http::Method::POST, "/api/v1/refs/count")
             .with_body_param(count_ref_request)
             .with_options(&self.options)
             .text(&self.cfg)

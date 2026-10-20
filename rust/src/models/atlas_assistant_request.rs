@@ -27,4 +27,18 @@ impl AtlasAssistantRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `article_id`.
+    #[must_use]
+    pub fn article_id(mut self, article_id: impl Into<String>) -> Self {
+        self.article_id = Some(article_id.into());
+        self
+    }
+
+    /// Sets `locale`.
+    #[must_use]
+    pub fn locale(mut self, locale: impl Into<String>) -> Self {
+        self.locale = Some(locale.into());
+        self
+    }
 }

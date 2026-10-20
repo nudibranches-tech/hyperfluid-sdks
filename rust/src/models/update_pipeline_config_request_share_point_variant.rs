@@ -7,7 +7,8 @@ use super::update_share_point_source_config::UpdateSharePointSourceConfig;
 /// destination of an existing connector.
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 pub struct UpdatePipelineConfigRequestSharePointVariant {
-    /// HFBucket CRD name (must be Ready), within the pipeline's existing Harbor
+    /// HFBucket CRD name (must be Ready). The destination is resolved in the
+    /// harbor that owns the bucket, which may differ from the pipeline's.
     pub bucket_name: String,
 
     /// Optional prefix path within the destination bucket
@@ -45,5 +46,19 @@ impl UpdatePipelineConfigRequestSharePointVariant {
             r#type: "share_point".into(),
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `destination_prefix`.
+    #[must_use]
+    pub fn destination_prefix(mut self, destination_prefix: impl Into<String>) -> Self {
+        self.destination_prefix = Some(destination_prefix.into());
+        self
+    }
+
+    /// Sets `schedule`.
+    #[must_use]
+    pub fn schedule(mut self, schedule: impl Into<String>) -> Self {
+        self.schedule = Some(schedule.into());
+        self
     }
 }

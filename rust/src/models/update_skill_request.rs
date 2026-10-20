@@ -38,4 +38,32 @@ impl UpdateSkillRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `content`.
+    #[must_use]
+    pub fn content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(Some(content.into()));
+        self
+    }
+
+    /// Sends `content` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_content(mut self) -> Self {
+        self.content = Some(None);
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
 }

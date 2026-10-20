@@ -31,4 +31,11 @@ impl CopySourceConfig {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `extra_filter`.
+    #[must_use]
+    pub fn extra_filter(mut self, extra_filter: impl Into<ImportApiExtraFilter>) -> Self {
+        self.extra_filter = Some(extra_filter.into());
+        self
+    }
 }

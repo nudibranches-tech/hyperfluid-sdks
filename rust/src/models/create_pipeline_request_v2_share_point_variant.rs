@@ -53,4 +53,18 @@ impl CreatePipelineRequestV2SharePointVariant {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `destination_prefix`.
+    #[must_use]
+    pub fn destination_prefix(mut self, destination_prefix: impl Into<String>) -> Self {
+        self.destination_prefix = Some(destination_prefix.into());
+        self
+    }
+
+    /// Sets `extraction`.
+    #[must_use]
+    pub fn extraction(mut self, extraction: impl Into<GDriveExtractionConfig>) -> Self {
+        self.extraction = Some(extraction.into());
+        self
+    }
 }

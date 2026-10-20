@@ -37,4 +37,11 @@ impl PrepareArchiveImportRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `destination_file_path`.
+    #[must_use]
+    pub fn destination_file_path(mut self, destination_file_path: impl Into<String>) -> Self {
+        self.destination_file_path = Some(destination_file_path.into());
+        self
+    }
 }

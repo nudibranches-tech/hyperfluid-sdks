@@ -29,4 +29,11 @@ impl AiClassifyRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `model_name`.
+    #[must_use]
+    pub fn model_name(mut self, model_name: impl Into<String>) -> Self {
+        self.model_name = Some(model_name.into());
+        self
+    }
 }

@@ -15,6 +15,7 @@ pub enum QuotaResourceType {
     ServiceAccount,
     KafkaService,
     NextflowEnvironment,
+    VirtualMachine,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -33,6 +34,7 @@ impl QuotaResourceType {
             Self::ServiceAccount => "service_account",
             Self::KafkaService => "kafka_service",
             Self::NextflowEnvironment => "nextflow_environment",
+            Self::VirtualMachine => "virtual_machine",
             Self::Unknown(value) => value,
         }
     }
@@ -50,6 +52,7 @@ impl From<&str> for QuotaResourceType {
             "service_account" => Self::ServiceAccount,
             "kafka_service" => Self::KafkaService,
             "nextflow_environment" => Self::NextflowEnvironment,
+            "virtual_machine" => Self::VirtualMachine,
             other => Self::Unknown(other.to_owned()),
         }
     }

@@ -55,4 +55,32 @@ impl RestoreFromBackup {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `backup_id`.
+    #[must_use]
+    pub fn backup_id(mut self, backup_id: impl Into<uuid::Uuid>) -> Self {
+        self.backup_id = Some(backup_id.into());
+        self
+    }
+
+    /// Sets `exclusive`.
+    #[must_use]
+    pub fn exclusive(mut self, exclusive: impl Into<bool>) -> Self {
+        self.exclusive = Some(exclusive.into());
+        self
+    }
+
+    /// Sets `source_instance_id`.
+    #[must_use]
+    pub fn source_instance_id(mut self, source_instance_id: impl Into<uuid::Uuid>) -> Self {
+        self.source_instance_id = Some(source_instance_id.into());
+        self
+    }
+
+    /// Sets `target_time`.
+    #[must_use]
+    pub fn target_time(mut self, target_time: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.target_time = Some(target_time.into());
+        self
+    }
 }

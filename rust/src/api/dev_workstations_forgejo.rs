@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -22,6 +23,13 @@ impl DevWorkstationsForgejoListDevForgejoRepositoriesOptions {
     #[must_use]
     pub fn q(mut self, q: impl Into<String>) -> Self {
         self.q = Some(q.into());
+        self
+    }
+
+    /// Sets the `q` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_q(mut self, q: Option<String>) -> Self {
+        self.q = q;
         self
     }
 }

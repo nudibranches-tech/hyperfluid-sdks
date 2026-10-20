@@ -42,4 +42,25 @@ impl ContainerAppPortInput {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `app_protocol`.
+    #[must_use]
+    pub fn app_protocol(mut self, app_protocol: impl Into<AppProtocol>) -> Self {
+        self.app_protocol = Some(app_protocol.into());
+        self
+    }
+
+    /// Sets `primary`.
+    #[must_use]
+    pub fn primary(mut self, primary: impl Into<bool>) -> Self {
+        self.primary = Some(primary.into());
+        self
+    }
+
+    /// Sets `protocol`.
+    #[must_use]
+    pub fn protocol(mut self, protocol: impl Into<PortProtocol>) -> Self {
+        self.protocol = Some(protocol.into());
+        self
+    }
 }

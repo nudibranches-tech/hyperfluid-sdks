@@ -39,4 +39,25 @@ impl ChannelBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(enabled.into());
+        self
+    }
+
+    /// Sets `recipients`.
+    #[must_use]
+    pub fn recipients(mut self, recipients: impl Into<Vec<String>>) -> Self {
+        self.recipients = Some(recipients.into());
+        self
+    }
+
+    /// Sets `url`.
+    #[must_use]
+    pub fn url(mut self, url: impl Into<String>) -> Self {
+        self.url = Some(url.into());
+        self
+    }
 }

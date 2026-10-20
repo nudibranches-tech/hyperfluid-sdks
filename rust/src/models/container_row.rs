@@ -14,6 +14,11 @@ pub struct ContainerRow {
 
     pub init_container: bool,
 
+    /// Platform machinery rather than the organization's own container.
+    /// Always `false` in an organization-facing response (those rows are
+    /// filtered out, see [`Audience`]); the cockpit renders it as a badge.
+    pub internal: bool,
+
     #[serde(skip_serializing_if = "Option::is_none")]
     pub last_termination_exit_code: Option<i32>,
 
@@ -52,6 +57,7 @@ impl ContainerRow {
         container: impl Into<String>,
         image_ref: impl Into<String>,
         init_container: bool,
+        internal: bool,
         pod: impl Into<String>,
         pod_phase: impl Into<String>,
         ready: bool,
@@ -62,6 +68,7 @@ impl ContainerRow {
             image_digest: None,
             image_ref: image_ref.into(),
             init_container,
+            internal,
             last_termination_exit_code: None,
             last_termination_reason: None,
             node: None,

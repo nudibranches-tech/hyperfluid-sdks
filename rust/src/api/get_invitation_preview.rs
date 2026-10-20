@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -46,6 +47,7 @@ impl GetInvitationPreview {
     ) -> crate::api::Call<crate::models::InvitationPreview> {
         crate::request::Request::new(http::Method::GET, "/api/v1/invitations/{token}/preview")
             .with_path_param("token", token)
+            .with_security(&[])
             .with_options(&self.options)
             .json(&self.cfg)
     }

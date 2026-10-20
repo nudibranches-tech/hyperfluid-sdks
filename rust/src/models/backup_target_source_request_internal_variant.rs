@@ -1,14 +1,16 @@
 // this file is @generated
 use serde::{Deserialize, Serialize};
 
-/// Backup written to the harbor's default per-org Ceph bucket. The operator
-/// resolves the endpoint, bucket name, and credentials at reconcile time from
-/// the OrgStorage → HarborStorageBinding chain. The named HFBucket CR must
-/// exist in the harbor's org namespace.
+/// Backup written to a bucket of this environment, on whichever storage
+/// backend the bucket lives. The operator resolves the endpoint, bucket
+/// name, and credentials at reconcile time, through the bucket's own
+/// storage gateway. The bucket must already exist, belong to this
+/// environment, and sit on a backend the organization's grant covers for
+/// it (403 otherwise).
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 pub struct BackupTargetSourceRequestInternalVariant {
-    /// Name of the HFBucket CR in the harbor's org namespace
-    /// (e.g. `"my-harbor-backup"`). The bucket must already exist.
+    /// The bucket's object name (e.g. `"my-harbor-backup"`), as the
+    /// bucket routes and `HFBucket` name it. The bucket must already exist.
     pub bucket_name: String,
 
     pub mode: String,

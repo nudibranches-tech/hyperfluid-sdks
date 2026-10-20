@@ -85,4 +85,81 @@ impl CreateAirflowCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `config`.
+    #[must_use]
+    pub fn config(mut self, config: impl Into<std::collections::HashMap<String, String>>) -> Self {
+        self.config = Some(config.into());
+        self
+    }
+
+    /// Sets `dag_bucket_ref`.
+    #[must_use]
+    pub fn dag_bucket_ref(mut self, dag_bucket_ref: impl Into<String>) -> Self {
+        self.dag_bucket_ref = Some(dag_bucket_ref.into());
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `egress`.
+    #[must_use]
+    pub fn egress(mut self, egress: impl Into<AirflowEgressRequest>) -> Self {
+        self.egress = Some(egress.into());
+        self
+    }
+
+    /// Sets `node_tier`.
+    #[must_use]
+    pub fn node_tier(mut self, node_tier: impl Into<AirflowNodeTier>) -> Self {
+        self.node_tier = Some(node_tier.into());
+        self
+    }
+
+    /// Sets `postgres_ref`.
+    #[must_use]
+    pub fn postgres_ref(mut self, postgres_ref: impl Into<String>) -> Self {
+        self.postgres_ref = Some(postgres_ref.into());
+        self
+    }
+
+    /// Sets `runtime_image`.
+    #[must_use]
+    pub fn runtime_image(mut self, runtime_image: impl Into<String>) -> Self {
+        self.runtime_image = Some(runtime_image.into());
+        self
+    }
+
+    /// Sets `sleep_mode`.
+    #[must_use]
+    pub fn sleep_mode(mut self, sleep_mode: impl Into<bool>) -> Self {
+        self.sleep_mode = Some(sleep_mode.into());
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
+
+    /// Sets `task_quota_max_pods`.
+    #[must_use]
+    pub fn task_quota_max_pods(mut self, task_quota_max_pods: impl Into<i32>) -> Self {
+        self.task_quota_max_pods = Some(task_quota_max_pods.into());
+        self
+    }
+
+    /// Sets `triggerer_enabled`.
+    #[must_use]
+    pub fn triggerer_enabled(mut self, triggerer_enabled: impl Into<bool>) -> Self {
+        self.triggerer_enabled = Some(triggerer_enabled.into());
+        self
+    }
 }

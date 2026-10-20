@@ -30,4 +30,21 @@ impl ExecuteActionRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `parameters`.
+    #[must_use]
+    pub fn parameters(
+        mut self,
+        parameters: impl Into<std::collections::HashMap<String, serde_json::Value>>,
+    ) -> Self {
+        self.parameters = Some(parameters.into());
+        self
+    }
+
+    /// Sets `primary_key`.
+    #[must_use]
+    pub fn primary_key(mut self, primary_key: impl Into<String>) -> Self {
+        self.primary_key = Some(primary_key.into());
+        self
+    }
 }

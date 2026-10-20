@@ -7,9 +7,12 @@ use serde::{Deserialize, Serialize};
 pub struct Org {
     pub created_at: chrono::DateTime<chrono::Utc>,
 
-    /// External HTTPS S3/RGW endpoint for this org's shared object storage,
-    /// set by the operator's OrgStorage reconciler once it is exposed
-    /// (`https://<slug>.s3.<domain>`). `None` until provisioned.
+    /// External HTTPS S3 endpoint for this org's shared object storage — s0's
+    /// own external endpoint (`https://<slug>.s3-gateway.<domain>`), set by
+    /// the operator's OrgStorage reconciler once it is published. `None`
+    /// until provisioned. Never RGW's (ADR-0048 Amendment 1 / decommission
+    /// PR 7, decision 7, 2026-09-30: RGW has no external endpoint at all any
+    /// more).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub external_s3_endpoint: Option<String>,
 

@@ -73,4 +73,105 @@ impl PatchBackupTargetCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `access_key_secret_name`.
+    #[must_use]
+    pub fn access_key_secret_name(mut self, access_key_secret_name: impl Into<String>) -> Self {
+        self.access_key_secret_name = Some(Some(access_key_secret_name.into()));
+        self
+    }
+
+    /// Sends `access_key_secret_name` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_access_key_secret_name(mut self) -> Self {
+        self.access_key_secret_name = Some(None);
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `destination_path`.
+    #[must_use]
+    pub fn destination_path(mut self, destination_path: impl Into<String>) -> Self {
+        self.destination_path = Some(Some(destination_path.into()));
+        self
+    }
+
+    /// Sends `destination_path` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_destination_path(mut self) -> Self {
+        self.destination_path = Some(None);
+        self
+    }
+
+    /// Sets `endpoint_url`.
+    #[must_use]
+    pub fn endpoint_url(mut self, endpoint_url: impl Into<String>) -> Self {
+        self.endpoint_url = Some(Some(endpoint_url.into()));
+        self
+    }
+
+    /// Sends `endpoint_url` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_endpoint_url(mut self) -> Self {
+        self.endpoint_url = Some(None);
+        self
+    }
+
+    /// Sets `retention_days`.
+    #[must_use]
+    pub fn retention_days(mut self, retention_days: impl Into<i32>) -> Self {
+        self.retention_days = Some(Some(retention_days.into()));
+        self
+    }
+
+    /// Sends `retention_days` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_retention_days(mut self) -> Self {
+        self.retention_days = Some(None);
+        self
+    }
+
+    /// Sets `secret_access_key_secret_name`.
+    #[must_use]
+    pub fn secret_access_key_secret_name(
+        mut self,
+        secret_access_key_secret_name: impl Into<String>,
+    ) -> Self {
+        self.secret_access_key_secret_name = Some(Some(secret_access_key_secret_name.into()));
+        self
+    }
+
+    /// Sends `secret_access_key_secret_name` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_secret_access_key_secret_name(mut self) -> Self {
+        self.secret_access_key_secret_name = Some(None);
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(Some(tags.into()));
+        self
+    }
+
+    /// Sends `tags` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_tags(mut self) -> Self {
+        self.tags = Some(None);
+        self
+    }
 }

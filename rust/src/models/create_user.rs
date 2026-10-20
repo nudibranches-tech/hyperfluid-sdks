@@ -37,4 +37,11 @@ impl CreateUser {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `organization_id`.
+    #[must_use]
+    pub fn organization_id(mut self, organization_id: impl Into<uuid::Uuid>) -> Self {
+        self.organization_id = Some(organization_id.into());
+        self
+    }
 }

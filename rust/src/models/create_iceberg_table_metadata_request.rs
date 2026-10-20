@@ -5,21 +5,16 @@ use super::{
     iceberg_column_definition::IcebergColumnDefinition, medallion_tier::MedallionTier, value::Value,
 };
 
-/// Request to create Iceberg table metadata.
-///
-/// The modern flow is structured: the client sends `columns`,
-/// `medallion_tier`, and optional partitioning/sort/properties; the backend
-/// generates the DDL, executes it, saves metadata, and materializes the
-/// TrinoTable CRD from the same structured input.
-///
-/// `ddl_statement` is kept as an optional backward-compatibility field for
-/// callers that still generate DDL client-side. When both are present,
-/// structured fields win and `ddl_statement` is ignored.
+/// Request to create an Iceberg table. The backend renders the DDL from
+/// `columns`, saves the metadata and materializes the TrinoTable CRD from the
+/// same input. `columns` is required: a request without it gets a 400.
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 pub struct CreateIcebergTableMetadataRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub columns: Option<Vec<IcebergColumnDefinition>>,
 
+    /// Ignored: the DDL is rendered from `columns`.
+    #[deprecated]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ddl_statement: Option<String>,
 
@@ -57,6 +52,7 @@ impl CreateIcebergTableMetadataRequest {
         schema_id: uuid::Uuid,
         table_name: impl Into<String>,
     ) -> Self {
+        #[allow(deprecated)]
         Self {
             columns: None,
             ddl_statement: None,
@@ -70,5 +66,56 @@ impl CreateIcebergTableMetadataRequest {
             table_properties: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `columns`.
+    #[must_use]
+    pub fn columns(mut self, columns: impl Into<Vec<IcebergColumnDefinition>>) -> Self {
+        self.columns = Some(columns.into());
+        self
+    }
+
+    /// Sets `ddl_statement`.
+    #[must_use]
+    #[deprecated]
+    #[allow(deprecated)]
+    pub fn ddl_statement(mut self, ddl_statement: impl Into<String>) -> Self {
+        self.ddl_statement = Some(ddl_statement.into());
+        self
+    }
+
+    /// Sets `medallion_tier`.
+    #[must_use]
+    pub fn medallion_tier(mut self, medallion_tier: impl Into<MedallionTier>) -> Self {
+        self.medallion_tier = Some(medallion_tier.into());
+        self
+    }
+
+    /// Sets `partition_by`.
+    #[must_use]
+    pub fn partition_by(mut self, partition_by: impl Into<Vec<String>>) -> Self {
+        self.partition_by = Some(partition_by.into());
+        self
+    }
+
+    /// Sets `primary_key`.
+    #[must_use]
+    pub fn primary_key(mut self, primary_key: impl Into<Vec<String>>) -> Self {
+        self.primary_key = Some(primary_key.into());
+        self
+    }
+
+    /// Sets `sort_order`.
+    #[must_use]
+    pub fn sort_order(mut self, sort_order: impl Into<Vec<String>>) -> Self {
+        self.sort_order = Some(sort_order.into());
+        self
+    }
+
+    /// Sets `table_properties`.
+    #[must_use]
+    pub fn table_properties(mut self, table_properties: impl Into<Value>) -> Self {
+        self.table_properties = Some(table_properties.into());
+        self
     }
 }

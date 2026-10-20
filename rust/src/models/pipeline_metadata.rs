@@ -71,4 +71,32 @@ impl PipelineMetadata {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(enabled.into());
+        self
+    }
+
+    /// Sets `max_duration_minutes`.
+    #[must_use]
+    pub fn max_duration_minutes(mut self, max_duration_minutes: impl Into<i32>) -> Self {
+        self.max_duration_minutes = Some(max_duration_minutes.into());
+        self
+    }
+
+    /// Sets `schedule`.
+    #[must_use]
+    pub fn schedule(mut self, schedule: impl Into<String>) -> Self {
+        self.schedule = Some(schedule.into());
+        self
+    }
+
+    /// Sets `trigger_immediate_run`.
+    #[must_use]
+    pub fn trigger_immediate_run(mut self, trigger_immediate_run: impl Into<bool>) -> Self {
+        self.trigger_immediate_run = Some(trigger_immediate_run.into());
+        self
+    }
 }

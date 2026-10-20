@@ -45,4 +45,32 @@ impl CreatePropertyDefinitionRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `is_primary_key`.
+    #[must_use]
+    pub fn is_primary_key(mut self, is_primary_key: impl Into<bool>) -> Self {
+        self.is_primary_key = Some(is_primary_key.into());
+        self
+    }
+
+    /// Sets `is_title`.
+    #[must_use]
+    pub fn is_title(mut self, is_title: impl Into<bool>) -> Self {
+        self.is_title = Some(is_title.into());
+        self
+    }
+
+    /// Sets `source_column`.
+    #[must_use]
+    pub fn source_column(mut self, source_column: impl Into<String>) -> Self {
+        self.source_column = Some(source_column.into());
+        self
+    }
 }

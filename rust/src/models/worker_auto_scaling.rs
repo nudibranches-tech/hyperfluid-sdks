@@ -36,4 +36,39 @@ impl WorkerAutoScaling {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(enabled.into());
+        self
+    }
+
+    /// Sets `max_replicas`.
+    #[must_use]
+    pub fn max_replicas(mut self, max_replicas: impl Into<i32>) -> Self {
+        self.max_replicas = Some(max_replicas.into());
+        self
+    }
+
+    /// Sets `min_replicas`.
+    #[must_use]
+    pub fn min_replicas(mut self, min_replicas: impl Into<i32>) -> Self {
+        self.min_replicas = Some(min_replicas.into());
+        self
+    }
+
+    /// Sets `target_cpu_utilization`.
+    #[must_use]
+    pub fn target_cpu_utilization(mut self, target_cpu_utilization: impl Into<i32>) -> Self {
+        self.target_cpu_utilization = Some(target_cpu_utilization.into());
+        self
+    }
+
+    /// Sets `target_memory_utilization`.
+    #[must_use]
+    pub fn target_memory_utilization(mut self, target_memory_utilization: impl Into<i32>) -> Self {
+        self.target_memory_utilization = Some(target_memory_utilization.into());
+        self
+    }
 }

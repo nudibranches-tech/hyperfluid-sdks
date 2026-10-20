@@ -74,4 +74,28 @@ impl CreateDataDockCatalogRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `bucket_name`.
+    #[must_use]
+    pub fn bucket_name(mut self, bucket_name: impl Into<String>) -> Self {
+        self.bucket_name = Some(bucket_name.into());
+        self
+    }
+
+    /// Sets `connection_secret_name`.
+    #[must_use]
+    pub fn connection_secret_name(mut self, connection_secret_name: impl Into<String>) -> Self {
+        self.connection_secret_name = Some(connection_secret_name.into());
+        self
+    }
+
+    /// Sets `managed_postgresql_user_id`.
+    #[must_use]
+    pub fn managed_postgresql_user_id(
+        mut self,
+        managed_postgresql_user_id: impl Into<uuid::Uuid>,
+    ) -> Self {
+        self.managed_postgresql_user_id = Some(managed_postgresql_user_id.into());
+        self
+    }
 }

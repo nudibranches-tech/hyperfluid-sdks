@@ -30,4 +30,11 @@ impl CustomDomainInput {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `tls_secret_name`.
+    #[must_use]
+    pub fn tls_secret_name(mut self, tls_secret_name: impl Into<String>) -> Self {
+        self.tls_secret_name = Some(tls_secret_name.into());
+        self
+    }
 }

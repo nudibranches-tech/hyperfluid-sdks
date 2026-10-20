@@ -26,4 +26,11 @@ impl CreateSessionRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `workspace`.
+    #[must_use]
+    pub fn workspace(mut self, workspace: impl Into<SessionWorkspaceRequest>) -> Self {
+        self.workspace = Some(workspace.into());
+        self
+    }
 }

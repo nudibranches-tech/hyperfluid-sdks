@@ -54,4 +54,46 @@ impl CreateHfKeyValueCacheCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `image`.
+    #[must_use]
+    pub fn image(mut self, image: impl Into<String>) -> Self {
+        self.image = Some(image.into());
+        self
+    }
+
+    /// Sets `maxmemory`.
+    #[must_use]
+    pub fn maxmemory(mut self, maxmemory: impl Into<String>) -> Self {
+        self.maxmemory = Some(maxmemory.into());
+        self
+    }
+
+    /// Sets `maxmemory_policy`.
+    #[must_use]
+    pub fn maxmemory_policy(mut self, maxmemory_policy: impl Into<String>) -> Self {
+        self.maxmemory_policy = Some(maxmemory_policy.into());
+        self
+    }
+
+    /// Sets `resources`.
+    #[must_use]
+    pub fn resources(mut self, resources: impl Into<ResourceRequirementsSpec>) -> Self {
+        self.resources = Some(resources.into());
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
 }

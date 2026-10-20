@@ -31,4 +31,11 @@ impl ContainerAppMetrics {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `path`.
+    #[must_use]
+    pub fn path(mut self, path: impl Into<String>) -> Self {
+        self.path = Some(path.into());
+        self
+    }
 }

@@ -47,4 +47,11 @@ impl CreateSignupRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `organization_name`.
+    #[must_use]
+    pub fn organization_name(mut self, organization_name: impl Into<String>) -> Self {
+        self.organization_name = Some(organization_name.into());
+        self
+    }
 }

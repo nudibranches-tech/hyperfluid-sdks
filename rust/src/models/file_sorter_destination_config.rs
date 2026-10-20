@@ -27,4 +27,18 @@ impl FileSorterDestinationConfig {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `base_prefix`.
+    #[must_use]
+    pub fn base_prefix(mut self, base_prefix: impl Into<String>) -> Self {
+        self.base_prefix = Some(base_prefix.into());
+        self
+    }
+
+    /// Sets `data_container_id`.
+    #[must_use]
+    pub fn data_container_id(mut self, data_container_id: impl Into<uuid::Uuid>) -> Self {
+        self.data_container_id = Some(data_container_id.into());
+        self
+    }
 }

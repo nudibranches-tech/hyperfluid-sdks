@@ -22,6 +22,10 @@ pub struct UnifiedCatalogResponse {
 
     pub total_count: i32,
 
+    /// Docks left out because their policy engine could not say what the caller may see.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub unavailable_data_docks: Option<Vec<String>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -49,6 +53,7 @@ impl UnifiedCatalogResponse {
             search_index,
             tables,
             total_count,
+            unavailable_data_docks: None,
             extra: serde_json::Map::new(),
         }
     }

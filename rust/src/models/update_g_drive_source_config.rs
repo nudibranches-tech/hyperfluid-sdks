@@ -45,4 +45,32 @@ impl UpdateGDriveSourceConfig {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `prefix`.
+    #[must_use]
+    pub fn prefix(mut self, prefix: impl Into<String>) -> Self {
+        self.prefix = Some(prefix.into());
+        self
+    }
+
+    /// Sets `private_key`.
+    #[must_use]
+    pub fn private_key(mut self, private_key: impl Into<String>) -> Self {
+        self.private_key = Some(private_key.into());
+        self
+    }
+
+    /// Sets `private_key_secret`.
+    #[must_use]
+    pub fn private_key_secret(mut self, private_key_secret: impl Into<SecretRef>) -> Self {
+        self.private_key_secret = Some(private_key_secret.into());
+        self
+    }
+
+    /// Sets `shared_drive_id`.
+    #[must_use]
+    pub fn shared_drive_id(mut self, shared_drive_id: impl Into<String>) -> Self {
+        self.shared_drive_id = Some(shared_drive_id.into());
+        self
+    }
 }

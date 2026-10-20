@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -33,6 +34,12 @@ impl DevWorkstations {
     pub fn with_options(mut self, options: crate::api::RequestOptions) -> Self {
         self.options = options;
         self
+    }
+
+    /// The terminals API, with the options of this one.
+    #[must_use]
+    pub fn terminals(&self) -> super::DevWorkstationsTerminals {
+        super::DevWorkstationsTerminals::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// `GET /api/dev/workstations`.
@@ -185,60 +192,6 @@ impl DevWorkstations {
         )
         .with_styled_path_param("id", &id, "simple", false)
         .with_body_param(update_workstation_skill_registries_request)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `GET /api/dev/workstations/{id}/terminals`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn list_dev_workstation_terminals(&self, id: uuid::Uuid) -> crate::api::Call<Vec<String>> {
-        crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/terminals")
-            .with_styled_path_param("id", &id, "simple", false)
-            .with_options(&self.options)
-            .json(&self.cfg)
-    }
-
-    /// `DELETE /api/dev/workstations/{id}/terminals/{name}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404).
-    pub fn delete_dev_workstation_terminal(
-        &self,
-        id: uuid::Uuid,
-        name: &str,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/dev/workstations/{id}/terminals/{name}",
-        )
-        .with_styled_path_param("id", &id, "simple", false)
-        .with_path_param("name", name)
-        .with_options(&self.options)
-        .empty(&self.cfg)
-    }
-
-    /// `PATCH /api/dev/workstations/{id}/terminals/{name}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409).
-    pub fn update_dev_workstation_terminal(
-        &self,
-        id: uuid::Uuid,
-        name: &str,
-        rename_terminal_request: crate::models::RenameTerminalRequest,
-    ) -> crate::api::Call<Vec<String>> {
-        crate::request::Request::new(
-            http::Method::PATCH,
-            "/api/dev/workstations/{id}/terminals/{name}",
-        )
-        .with_styled_path_param("id", &id, "simple", false)
-        .with_path_param("name", name)
-        .with_body_param(rename_terminal_request)
         .with_options(&self.options)
         .json(&self.cfg)
     }

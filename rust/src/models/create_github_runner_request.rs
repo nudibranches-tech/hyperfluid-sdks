@@ -91,4 +91,60 @@ impl CreateGithubRunnerRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `egress_mode`.
+    #[must_use]
+    pub fn egress_mode(mut self, egress_mode: impl Into<GithubRunnerEgressModeDto>) -> Self {
+        self.egress_mode = Some(egress_mode.into());
+        self
+    }
+
+    /// Sets `extra_egress_fqdns`.
+    #[must_use]
+    pub fn extra_egress_fqdns(mut self, extra_egress_fqdns: impl Into<Vec<String>>) -> Self {
+        self.extra_egress_fqdns = Some(extra_egress_fqdns.into());
+        self
+    }
+
+    /// Sets `flavor`.
+    #[must_use]
+    pub fn flavor(mut self, flavor: impl Into<RunnerFlavorDto>) -> Self {
+        self.flavor = Some(flavor.into());
+        self
+    }
+
+    /// Sets `max_runners`.
+    #[must_use]
+    pub fn max_runners(mut self, max_runners: impl Into<i32>) -> Self {
+        self.max_runners = Some(max_runners.into());
+        self
+    }
+
+    /// Sets `min_runners`.
+    #[must_use]
+    pub fn min_runners(mut self, min_runners: impl Into<i32>) -> Self {
+        self.min_runners = Some(min_runners.into());
+        self
+    }
+
+    /// Sets `runner_group`.
+    #[must_use]
+    pub fn runner_group(mut self, runner_group: impl Into<String>) -> Self {
+        self.runner_group = Some(runner_group.into());
+        self
+    }
+
+    /// Sets `runner_image`.
+    #[must_use]
+    pub fn runner_image(mut self, runner_image: impl Into<String>) -> Self {
+        self.runner_image = Some(runner_image.into());
+        self
+    }
+
+    /// Sets `runs_on`.
+    #[must_use]
+    pub fn runs_on(mut self, runs_on: impl Into<String>) -> Self {
+        self.runs_on = Some(runs_on.into());
+        self
+    }
 }

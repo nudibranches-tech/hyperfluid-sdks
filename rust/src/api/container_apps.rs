@@ -1,42 +1,8 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
-
-/// Query and header parameters of [`ContainerApps::list_pod_logs`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct ContainerAppsListPodLogsOptions {
-    /// Number of tail lines to start from (default: 100)
-    pub tail_lines: Option<i64>,
-    /// Read logs from the previous (last terminated) container instance so crash-loop output survives a restart (default: false)
-    pub previous: Option<bool>,
-}
-
-impl ContainerAppsListPodLogsOptions {
-    /// Options with no parameter set.
-    #[must_use]
-    pub fn new() -> Self {
-        Self {
-            tail_lines: None,
-            previous: None,
-        }
-    }
-
-    /// Sets the `tail_lines` query parameter.
-    #[must_use]
-    pub fn tail_lines(mut self, tail_lines: impl Into<i64>) -> Self {
-        self.tail_lines = Some(tail_lines.into());
-        self
-    }
-
-    /// Sets the `previous` query parameter.
-    #[must_use]
-    pub fn previous(mut self, previous: impl Into<bool>) -> Self {
-        self.previous = Some(previous.into());
-        self
-    }
-}
 
 /// Query and header parameters of [`ContainerApps::check_custom_domain_availability`], built
 /// with the required ones by [`new`](Self::new).
@@ -65,6 +31,13 @@ impl ContainerAppsCheckCustomDomainAvailabilityOptions {
     #[must_use]
     pub fn app_id(mut self, app_id: impl Into<uuid::Uuid>) -> Self {
         self.app_id = Some(app_id.into());
+        self
+    }
+
+    /// Sets the `app_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_app_id(mut self, app_id: Option<uuid::Uuid>) -> Self {
+        self.app_id = app_id;
         self
     }
 }
@@ -116,6 +89,18 @@ impl ContainerApps {
     pub fn with_options(mut self, options: crate::api::RequestOptions) -> Self {
         self.options = options;
         self
+    }
+
+    /// The crd API, with the options of this one.
+    #[must_use]
+    pub fn crd(&self) -> super::ContainerAppsCrd {
+        super::ContainerAppsCrd::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
+    /// The pods API, with the options of this one.
+    #[must_use]
+    pub fn pods(&self) -> super::ContainerAppsPods {
+        super::ContainerAppsPods::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// `GET /api/v1/caas/resource-tiers`.
@@ -193,88 +178,6 @@ impl ContainerApps {
         .json(&self.cfg)
     }
 
-    /// `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn retrieve_crd(
-        &self,
-        organization_id: uuid::Uuid,
-        app_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::ContainerAppCrdSpecResponse> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn delete_crd(
-        &self,
-        organization_id: uuid::Uuid,
-        app_id: uuid::Uuid,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
-        .with_options(&self.options)
-        .empty(&self.cfg)
-    }
-
-    /// `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
-    pub fn update_crd(
-        &self,
-        organization_id: uuid::Uuid,
-        app_id: uuid::Uuid,
-        patch_container_app_crd_request_body: crate::models::PatchContainerAppCrdRequestBody,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::PATCH,
-            "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
-        .with_body_param(patch_container_app_crd_request_body)
-        .with_options(&self.options)
-        .empty(&self.cfg)
-    }
-
-    /// `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn crd_restart(
-        &self,
-        organization_id: uuid::Uuid,
-        app_id: uuid::Uuid,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::POST,
-            "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
-        .with_options(&self.options)
-        .empty(&self.cfg)
-    }
-
     /// `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs`, as an event stream.
     ///
     /// # Errors
@@ -291,56 +194,6 @@ impl ContainerApps {
         )
         .with_styled_path_param("organization_id", &organization_id, "simple", false)
         .with_styled_path_param("app_id", &app_id, "simple", false)
-        .with_options(&self.options)
-        .events(&self.cfg)
-    }
-
-    /// `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn list_pods(
-        &self,
-        organization_id: uuid::Uuid,
-        app_id: uuid::Uuid,
-    ) -> crate::api::Call<Vec<crate::models::ContainerAppPodInfo>> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/container-apps/{app_id}/pods",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs`, as an event stream.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn list_pod_logs(
-        &self,
-        organization_id: uuid::Uuid,
-        app_id: uuid::Uuid,
-        pod_name: &str,
-        options: impl Into<Option<ContainerAppsListPodLogsOptions>>,
-    ) -> crate::api::Call<crate::api::EventStream> {
-        let ContainerAppsListPodLogsOptions {
-            tail_lines,
-            previous,
-        } = options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
-        .with_path_param("pod_name", pod_name)
-        .with_optional_query_param("tail_lines", tail_lines)
-        .with_optional_query_param("previous", previous)
         .with_options(&self.options)
         .events(&self.cfg)
     }
@@ -386,28 +239,6 @@ impl ContainerApps {
         .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
-    }
-
-    /// `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
-    pub fn create_crd(
-        &self,
-        organization_id: uuid::Uuid,
-        harbor_id: uuid::Uuid,
-        create_container_app_crd_request_body: crate::models::CreateContainerAppCrdRequestBody,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::POST,
-            "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_body_param(create_container_app_crd_request_body)
-        .with_options(&self.options)
-        .empty(&self.cfg)
     }
 
     /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url`.

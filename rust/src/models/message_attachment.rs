@@ -35,4 +35,11 @@ impl MessageAttachment {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `filename`.
+    #[must_use]
+    pub fn filename(mut self, filename: impl Into<String>) -> Self {
+        self.filename = Some(filename.into());
+        self
+    }
 }

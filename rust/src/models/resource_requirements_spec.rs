@@ -32,4 +32,18 @@ impl ResourceRequirementsSpec {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `limits`.
+    #[must_use]
+    pub fn limits(mut self, limits: impl Into<ResourceSpec>) -> Self {
+        self.limits = Some(limits.into());
+        self
+    }
+
+    /// Sets `requests`.
+    #[must_use]
+    pub fn requests(mut self, requests: impl Into<ResourceSpec>) -> Self {
+        self.requests = Some(requests.into());
+        self
+    }
 }

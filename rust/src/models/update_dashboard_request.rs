@@ -57,4 +57,53 @@ impl UpdateDashboardRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `container_app_id`.
+    #[must_use]
+    pub fn container_app_id(mut self, container_app_id: impl Into<uuid::Uuid>) -> Self {
+        self.container_app_id = Some(container_app_id.into());
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `name`.
+    #[must_use]
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+
+    /// Sets `refresh_interval_seconds`.
+    #[must_use]
+    pub fn refresh_interval_seconds(mut self, refresh_interval_seconds: impl Into<i32>) -> Self {
+        self.refresh_interval_seconds = Some(refresh_interval_seconds.into());
+        self
+    }
+
+    /// Sets `status`.
+    #[must_use]
+    pub fn status(mut self, status: impl Into<DashboardStatus>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
+
+    /// Sets `variables`.
+    #[must_use]
+    pub fn variables(mut self, variables: impl Into<Vec<DashboardVariable>>) -> Self {
+        self.variables = Some(variables.into());
+        self
+    }
+
+    /// Sets `widgets`.
+    #[must_use]
+    pub fn widgets(mut self, widgets: impl Into<Vec<DashboardWidget>>) -> Self {
+        self.widgets = Some(widgets.into());
+        self
+    }
 }

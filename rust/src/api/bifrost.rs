@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -44,6 +45,7 @@ impl Bifrost {
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
     pub fn list_features(&self) -> crate::api::Call<crate::models::BifrostFeatureStatusResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/bifrost/features")
+            .with_security(&[])
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -57,6 +59,7 @@ impl Bifrost {
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
     pub fn retrieve_info(&self) -> crate::api::Call<crate::models::BifrostInfoResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/bifrost/info")
+            .with_security(&[])
             .with_options(&self.options)
             .json(&self.cfg)
     }

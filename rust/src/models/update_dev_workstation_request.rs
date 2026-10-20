@@ -50,4 +50,49 @@ impl UpdateDevWorkstationRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `inference_model`.
+    #[must_use]
+    pub fn inference_model(mut self, inference_model: impl Into<String>) -> Self {
+        self.inference_model = Some(Some(inference_model.into()));
+        self
+    }
+
+    /// Sends `inference_model` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_inference_model(mut self) -> Self {
+        self.inference_model = Some(None);
+        self
+    }
+
+    /// Sets `inference_provider`.
+    #[must_use]
+    pub fn inference_provider(mut self, inference_provider: impl Into<String>) -> Self {
+        self.inference_provider = Some(Some(inference_provider.into()));
+        self
+    }
+
+    /// Sends `inference_provider` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_inference_provider(mut self) -> Self {
+        self.inference_provider = Some(None);
+        self
+    }
+
+    /// Sets `openrouter_key_secret_id`.
+    #[must_use]
+    pub fn openrouter_key_secret_id(
+        mut self,
+        openrouter_key_secret_id: impl Into<uuid::Uuid>,
+    ) -> Self {
+        self.openrouter_key_secret_id = Some(Some(openrouter_key_secret_id.into()));
+        self
+    }
+
+    /// Sends `openrouter_key_secret_id` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_openrouter_key_secret_id(mut self) -> Self {
+        self.openrouter_key_secret_id = Some(None);
+        self
+    }
 }

@@ -27,4 +27,18 @@ impl SetOrganizationLogsRetentionRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `logs_retention_days`.
+    #[must_use]
+    pub fn logs_retention_days(mut self, logs_retention_days: impl Into<i32>) -> Self {
+        self.logs_retention_days = Some(Some(logs_retention_days.into()));
+        self
+    }
+
+    /// Sends `logs_retention_days` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_logs_retention_days(mut self) -> Self {
+        self.logs_retention_days = Some(None);
+        self
+    }
 }

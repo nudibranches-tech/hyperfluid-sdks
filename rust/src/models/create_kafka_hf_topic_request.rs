@@ -32,4 +32,25 @@ impl CreateKafkaHfTopicRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `config`.
+    #[must_use]
+    pub fn config(mut self, config: impl Into<std::collections::HashMap<String, String>>) -> Self {
+        self.config = Some(config.into());
+        self
+    }
+
+    /// Sets `partitions`.
+    #[must_use]
+    pub fn partitions(mut self, partitions: impl Into<i32>) -> Self {
+        self.partitions = Some(partitions.into());
+        self
+    }
+
+    /// Sets `replicas`.
+    #[must_use]
+    pub fn replicas(mut self, replicas: impl Into<i32>) -> Self {
+        self.replicas = Some(replicas.into());
+        self
+    }
 }

@@ -53,4 +53,46 @@ impl CreateSupportTicketRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `category`.
+    #[must_use]
+    pub fn category(mut self, category: impl Into<TicketCategory>) -> Self {
+        self.category = Some(category.into());
+        self
+    }
+
+    /// Sets `harbor_id`.
+    #[must_use]
+    pub fn harbor_id(mut self, harbor_id: impl Into<uuid::Uuid>) -> Self {
+        self.harbor_id = Some(harbor_id.into());
+        self
+    }
+
+    /// Sets `hyperfluid_version`.
+    #[must_use]
+    pub fn hyperfluid_version(mut self, hyperfluid_version: impl Into<String>) -> Self {
+        self.hyperfluid_version = Some(hyperfluid_version.into());
+        self
+    }
+
+    /// Sets `priority`.
+    #[must_use]
+    pub fn priority(mut self, priority: impl Into<TicketPriority>) -> Self {
+        self.priority = Some(priority.into());
+        self
+    }
+
+    /// Sets `resource_id`.
+    #[must_use]
+    pub fn resource_id(mut self, resource_id: impl Into<String>) -> Self {
+        self.resource_id = Some(resource_id.into());
+        self
+    }
+
+    /// Sets `resource_kind`.
+    #[must_use]
+    pub fn resource_kind(mut self, resource_kind: impl Into<String>) -> Self {
+        self.resource_kind = Some(resource_kind.into());
+        self
+    }
 }

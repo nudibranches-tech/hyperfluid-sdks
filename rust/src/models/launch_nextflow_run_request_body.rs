@@ -60,4 +60,53 @@ impl LaunchNextflowRunRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `cleanup`.
+    #[must_use]
+    pub fn cleanup(mut self, cleanup: impl Into<bool>) -> Self {
+        self.cleanup = Some(cleanup.into());
+        self
+    }
+
+    /// Sets `name`.
+    #[must_use]
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+
+    /// Sets `params`.
+    #[must_use]
+    pub fn params(mut self, params: impl Into<String>) -> Self {
+        self.params = Some(params.into());
+        self
+    }
+
+    /// Sets `profiles`.
+    #[must_use]
+    pub fn profiles(mut self, profiles: impl Into<Vec<String>>) -> Self {
+        self.profiles = Some(profiles.into());
+        self
+    }
+
+    /// Sets `resume_from`.
+    #[must_use]
+    pub fn resume_from(mut self, resume_from: impl Into<String>) -> Self {
+        self.resume_from = Some(resume_from.into());
+        self
+    }
+
+    /// Sets `revision`.
+    #[must_use]
+    pub fn revision(mut self, revision: impl Into<String>) -> Self {
+        self.revision = Some(revision.into());
+        self
+    }
+
+    /// Sets `timeout_minutes`.
+    #[must_use]
+    pub fn timeout_minutes(mut self, timeout_minutes: impl Into<i32>) -> Self {
+        self.timeout_minutes = Some(timeout_minutes.into());
+        self
+    }
 }
