@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type SecretScope, SecretScopeSerializer } from "./secretScope.js";
 import { type SecretType, SecretTypeSerializer } from "./secretType.js";
 
@@ -24,7 +30,8 @@ export interface SecretMetadataResponse {
 
 /** Converts `SecretMetadataResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SecretMetadataResponseSerializer = {
-  parse(json: any): SecretMetadataResponse {
+  parse(json: any, path = "$"): SecretMetadataResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -39,17 +46,28 @@ export const SecretMetadataResponseSerializer = {
         "tags",
         "updated_at",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      createdBy: json["created_by"],
-      description: json["description"],
-      id: json["id"],
-      name: json["name"],
-      ownerUserId: json["owner_user_id"],
-      scope: SecretScopeSerializer.parse(json["scope"]),
-      secretPath: json["secret_path"],
-      secretType: SecretTypeSerializer.parse(json["secret_type"]),
-      tags: json["tags"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      createdBy: decodeString(json["created_by"], path, "created_by"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      ownerUserId:
+        json["owner_user_id"] != null
+          ? decodeString(json["owner_user_id"], path, "owner_user_id")
+          : json["owner_user_id"],
+      scope: SecretScopeSerializer.parse(json["scope"], decodePath(path, "scope")),
+      secretPath: decodeString(json["secret_path"], path, "secret_path"),
+      secretType: SecretTypeSerializer.parse(
+        json["secret_type"],
+        decodePath(path, "secret_type")
+      ),
+      tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

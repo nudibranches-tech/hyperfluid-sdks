@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Keycloak-client settings read back from the `ServiceAccount` CRD, for the
  * console's configuration screen. These live only on the CRD — the console
@@ -26,7 +27,8 @@ export interface ServiceAccountCrdConfig {
 
 /** Converts `ServiceAccountCrdConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ServiceAccountCrdConfigSerializer = {
-  parse(json: any): ServiceAccountCrdConfig {
+  parse(json: any, path = "$"): ServiceAccountCrdConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "client_id",
@@ -40,16 +42,41 @@ export const ServiceAccountCrdConfigSerializer = {
         "service_accounts_enabled",
         "web_origins",
       ]),
-      clientId: json["client_id"],
-      description: json["description"],
-      directAccessGrantsEnabled: json["direct_access_grants_enabled"],
-      enabled: json["enabled"],
-      publicClient: json["public_client"],
-      ready: json["ready"],
-      redirectUris: json["redirect_uris"],
-      secretRotationPending: json["secret_rotation_pending"],
-      serviceAccountsEnabled: json["service_accounts_enabled"],
-      webOrigins: json["web_origins"],
+      clientId: decodeString(json["client_id"], path, "client_id"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      directAccessGrantsEnabled: decodeBoolean(
+        json["direct_access_grants_enabled"],
+        path,
+        "direct_access_grants_enabled"
+      ),
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      publicClient: decodeBoolean(json["public_client"], path, "public_client"),
+      ready: decodeBoolean(json["ready"], path, "ready"),
+      redirectUris: decodeList(
+        json["redirect_uris"],
+        path,
+        "redirect_uris",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      secretRotationPending: decodeBoolean(
+        json["secret_rotation_pending"],
+        path,
+        "secret_rotation_pending"
+      ),
+      serviceAccountsEnabled: decodeBoolean(
+        json["service_accounts_enabled"],
+        path,
+        "service_accounts_enabled"
+      ),
+      webOrigins: decodeList(
+        json["web_origins"],
+        path,
+        "web_origins",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

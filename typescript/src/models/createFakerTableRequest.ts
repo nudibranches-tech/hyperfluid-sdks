@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreateFakerTableRequest {
   name: string;
@@ -8,11 +9,12 @@ export interface CreateFakerTableRequest {
 
 /** Converts `CreateFakerTableRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateFakerTableRequestSerializer = {
-  parse(json: any): CreateFakerTableRequest {
+  parse(json: any, path = "$"): CreateFakerTableRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["name", "sql_request"]),
-      name: json["name"],
-      sqlRequest: json["sql_request"],
+      name: decodeString(json["name"], path, "name"),
+      sqlRequest: decodeString(json["sql_request"], path, "sql_request"),
     };
   },
 

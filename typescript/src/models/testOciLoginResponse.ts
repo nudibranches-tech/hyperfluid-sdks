@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodePath } from "../decode.js";
 import {
   type TestOciLoginFailure,
   TestOciLoginFailureSerializer,
@@ -21,17 +22,24 @@ export interface TestOciLoginResponse {
 
 /** Converts `TestOciLoginResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TestOciLoginResponseSerializer = {
-  parse(json: any): TestOciLoginResponse {
+  parse(json: any, path = "$"): TestOciLoginResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["failure", "ok", "verdict"]),
       failure:
         json["failure"] != null
-          ? TestOciLoginFailureSerializer.parse(json["failure"])
+          ? TestOciLoginFailureSerializer.parse(
+              json["failure"],
+              decodePath(path, "failure")
+            )
           : json["failure"],
-      ok: json["ok"],
+      ok: decodeBoolean(json["ok"], path, "ok"),
       verdict:
         json["verdict"] != null
-          ? TestOciLoginVerdictSerializer.parse(json["verdict"])
+          ? TestOciLoginVerdictSerializer.parse(
+              json["verdict"],
+              decodePath(path, "verdict")
+            )
           : json["verdict"],
     };
   },

@@ -1,6 +1,15 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import { type AutoscalingSpec, AutoscalingSpecSerializer } from "./autoscalingSpec.js";
+import {
   type ContainerAppMetrics,
   ContainerAppMetricsSerializer,
 } from "./containerAppMetrics.js";
@@ -18,12 +27,33 @@ import {
 } from "./customResourceInput.js";
 import { type EnvVarInput, EnvVarInputSerializer } from "./envVarInput.js";
 import { type FileMountInput, FileMountInputSerializer } from "./fileMountInput.js";
+import { type ImageSource, ImageSourceSerializer } from "./imageSource.js";
+import {
+  type InitContainerInput,
+  InitContainerInputSerializer,
+} from "./initContainerInput.js";
 import { type PersistenceInput, PersistenceInputSerializer } from "./persistenceInput.js";
 import { type ResourceMode, ResourceModeSerializer } from "./resourceMode.js";
 import { type ResourceTier, ResourceTierSerializer } from "./resourceTier.js";
 import { type SecretRefInput, SecretRefInputSerializer } from "./secretRefInput.js";
 
 export interface CreateContainerAppCrdRequestBody {
+  /**
+   * With `image_source`: whether to create the default "Git sync failed"
+   * alert rule. Absent means yes.
+   */
+  alertOnSyncFailure?: boolean | null | undefined;
+  /**
+   * Arguments passed to the main container's entrypoint. Empty (or omitted)
+   * keeps the image's CMD.
+   */
+  args?: string[] | undefined;
+  autoscaling?: AutoscalingSpec | null | undefined;
+  /**
+   * Entrypoint of the main container. Empty (or omitted) keeps the image's
+   * ENTRYPOINT.
+   */
+  command?: string[] | undefined;
   /**
    * Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
    * `DomainVerification` for the operator to provision a route + cert; otherwise
@@ -32,6 +62,11 @@ export interface CreateContainerAppCrdRequestBody {
    */
   customDomains?: CustomDomainInput[] | undefined;
   customResources?: CustomResourceInput | null | undefined;
+  /**
+   * Free-text description, at most 1000 characters. A blank value is the
+   * same as leaving it out.
+   */
+  description?: string | null | undefined;
   enabled: boolean;
   env?: EnvVarInput[] | undefined;
   /**
@@ -52,10 +87,22 @@ export interface CreateContainerAppCrdRequestBody {
   healthCheckPort?: number | null | undefined;
   /** Names of secrets from the secret store to use as image pull secrets. */
   imagePullSecrets?: string[] | undefined;
-  imageRepository: string;
-  imageTag: string;
+  /** Required unless `image_source` is set, and refused with it. */
+  imageRepository?: string | undefined;
+  imageSource?: ImageSource | null | undefined;
+  /** Required unless `image_source` is set, and refused with it. */
+  imageTag?: string | undefined;
+  /**
+   * Init containers, run to completion (in order) before the main
+   * container starts. Each inherits the app's resolved env and persistent
+   * volumes by default. Capped at 4 entries.
+   */
+  initContainers?: InitContainerInput[] | undefined;
   metrics?: ContainerAppMetrics | null | undefined;
-  /** Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen. */
+  /**
+   * Display name shown in the console, at most 255 characters. Several apps
+   * may share one; only `slug` is unique.
+   */
   name: string;
   /**
    * Persistent volumes attached to the container. Each entry is reconciled
@@ -79,15 +126,31 @@ export interface CreateContainerAppCrdRequestBody {
   resourceMode?: ResourceMode | null | undefined;
   resourceTier?: ResourceTier | null | undefined;
   secretRefs?: SecretRefInput[] | undefined;
+  /**
+   * The app's identifier, unique in its environment, used in its URL and
+   * Kubernetes resource names; it cannot change later. Lowercase letters,
+   * digits and single hyphens, not starting or ending with a hyphen, at most
+   * 49 characters. Derived from `name` when omitted, so a `name` that is
+   * already a valid slug is used as is.
+   */
+  slug?: string | null | undefined;
+  /** Tags shown on the app: at most 20, none blank, each at most 64 characters. */
+  tags?: string[] | undefined;
 }
 
 /** Converts `CreateContainerAppCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateContainerAppCrdRequestBodySerializer = {
-  parse(json: any): CreateContainerAppCrdRequestBody {
+  parse(json: any, path = "$"): CreateContainerAppCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "alert_on_sync_failure",
+        "args",
+        "autoscaling",
+        "command",
         "custom_domains",
         "custom_resources",
+        "description",
         "enabled",
         "env",
         "expose_to_internet",
@@ -96,7 +159,9 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "health_check_port",
         "image_pull_secrets",
         "image_repository",
+        "image_source",
         "image_tag",
+        "init_containers",
         "metrics",
         "name",
         "persistence",
@@ -106,58 +171,180 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "resource_mode",
         "resource_tier",
         "secret_refs",
+        "slug",
+        "tags",
       ]),
+      alertOnSyncFailure:
+        json["alert_on_sync_failure"] != null
+          ? decodeBoolean(json["alert_on_sync_failure"], path, "alert_on_sync_failure")
+          : json["alert_on_sync_failure"],
+      args:
+        json["args"] != null
+          ? decodeList(json["args"], path, "args", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : undefined,
+      autoscaling:
+        json["autoscaling"] != null
+          ? AutoscalingSpecSerializer.parse(
+              json["autoscaling"],
+              decodePath(path, "autoscaling")
+            )
+          : json["autoscaling"],
+      command:
+        json["command"] != null
+          ? decodeList(
+              json["command"],
+              path,
+              "command",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
       customDomains:
         json["custom_domains"] != null
-          ? json["custom_domains"].map((item: any) =>
-              CustomDomainInputSerializer.parse(item)
+          ? decodeList(
+              json["custom_domains"],
+              path,
+              "custom_domains",
+              (item: any, p: string, i: number) =>
+                CustomDomainInputSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
       customResources:
         json["custom_resources"] != null
-          ? CustomResourceInputSerializer.parse(json["custom_resources"])
+          ? CustomResourceInputSerializer.parse(
+              json["custom_resources"],
+              decodePath(path, "custom_resources")
+            )
           : json["custom_resources"],
-      enabled: json["enabled"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
       env:
         json["env"] != null
-          ? json["env"].map((item: any) => EnvVarInputSerializer.parse(item))
+          ? decodeList(json["env"], path, "env", (item: any, p: string, i: number) =>
+              EnvVarInputSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
-      exposeToInternet: json["expose_to_internet"],
+      exposeToInternet:
+        json["expose_to_internet"] != null
+          ? decodeBoolean(json["expose_to_internet"], path, "expose_to_internet")
+          : undefined,
       fileMounts:
         json["file_mounts"] != null
-          ? json["file_mounts"].map((item: any) => FileMountInputSerializer.parse(item))
+          ? decodeList(
+              json["file_mounts"],
+              path,
+              "file_mounts",
+              (item: any, p: string, i: number) =>
+                FileMountInputSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
-      healthCheckPath: json["health_check_path"],
-      healthCheckPort: json["health_check_port"],
-      imagePullSecrets: json["image_pull_secrets"],
-      imageRepository: json["image_repository"],
-      imageTag: json["image_tag"],
+      healthCheckPath:
+        json["health_check_path"] != null
+          ? decodeString(json["health_check_path"], path, "health_check_path")
+          : json["health_check_path"],
+      healthCheckPort:
+        json["health_check_port"] != null
+          ? decodeInteger(json["health_check_port"], path, "health_check_port")
+          : json["health_check_port"],
+      imagePullSecrets:
+        json["image_pull_secrets"] != null
+          ? decodeList(
+              json["image_pull_secrets"],
+              path,
+              "image_pull_secrets",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      imageRepository:
+        json["image_repository"] != null
+          ? decodeString(json["image_repository"], path, "image_repository")
+          : undefined,
+      imageSource:
+        json["image_source"] != null
+          ? ImageSourceSerializer.parse(
+              json["image_source"],
+              decodePath(path, "image_source")
+            )
+          : json["image_source"],
+      imageTag:
+        json["image_tag"] != null
+          ? decodeString(json["image_tag"], path, "image_tag")
+          : undefined,
+      initContainers:
+        json["init_containers"] != null
+          ? decodeList(
+              json["init_containers"],
+              path,
+              "init_containers",
+              (item: any, p: string, i: number) =>
+                InitContainerInputSerializer.parse(item, decodePath(p, i))
+            )
+          : undefined,
       metrics:
         json["metrics"] != null
-          ? ContainerAppMetricsSerializer.parse(json["metrics"])
+          ? ContainerAppMetricsSerializer.parse(
+              json["metrics"],
+              decodePath(path, "metrics")
+            )
           : json["metrics"],
-      name: json["name"],
+      name: decodeString(json["name"], path, "name"),
       persistence:
         json["persistence"] != null
-          ? json["persistence"].map((item: any) => PersistenceInputSerializer.parse(item))
+          ? decodeList(
+              json["persistence"],
+              path,
+              "persistence",
+              (item: any, p: string, i: number) =>
+                PersistenceInputSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
-      port: json["port"],
+      port:
+        json["port"] != null ? decodeInteger(json["port"], path, "port") : json["port"],
       ports:
         json["ports"] != null
-          ? json["ports"].map((item: any) => ContainerAppPortInputSerializer.parse(item))
+          ? decodeList(json["ports"], path, "ports", (item: any, p: string, i: number) =>
+              ContainerAppPortInputSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
-      replicas: json["replicas"],
+      replicas:
+        json["replicas"] != null
+          ? decodeInteger(json["replicas"], path, "replicas")
+          : undefined,
       resourceMode:
         json["resource_mode"] != null
-          ? ResourceModeSerializer.parse(json["resource_mode"])
+          ? ResourceModeSerializer.parse(
+              json["resource_mode"],
+              decodePath(path, "resource_mode")
+            )
           : json["resource_mode"],
       resourceTier:
         json["resource_tier"] != null
-          ? ResourceTierSerializer.parse(json["resource_tier"])
+          ? ResourceTierSerializer.parse(
+              json["resource_tier"],
+              decodePath(path, "resource_tier")
+            )
           : json["resource_tier"],
       secretRefs:
         json["secret_refs"] != null
-          ? json["secret_refs"].map((item: any) => SecretRefInputSerializer.parse(item))
+          ? decodeList(
+              json["secret_refs"],
+              path,
+              "secret_refs",
+              (item: any, p: string, i: number) =>
+                SecretRefInputSerializer.parse(item, decodePath(p, i))
+            )
+          : undefined,
+      slug:
+        json["slug"] != null ? decodeString(json["slug"], path, "slug") : json["slug"],
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
           : undefined,
     };
   },
@@ -165,8 +352,13 @@ export const CreateContainerAppCrdRequestBodySerializer = {
   serialize(value: CreateContainerAppCrdRequestBody): any {
     return {
       ...extraProperties(value, [
+        "alertOnSyncFailure",
+        "args",
+        "autoscaling",
+        "command",
         "customDomains",
         "customResources",
+        "description",
         "enabled",
         "env",
         "exposeToInternet",
@@ -175,7 +367,9 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "healthCheckPort",
         "imagePullSecrets",
         "imageRepository",
+        "imageSource",
         "imageTag",
+        "initContainers",
         "metrics",
         "name",
         "persistence",
@@ -185,7 +379,16 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         "resourceMode",
         "resourceTier",
         "secretRefs",
+        "slug",
+        "tags",
       ]),
+      alert_on_sync_failure: value.alertOnSyncFailure,
+      args: value.args,
+      autoscaling:
+        value.autoscaling != null
+          ? AutoscalingSpecSerializer.serialize(value.autoscaling)
+          : value.autoscaling,
+      command: value.command,
       custom_domains:
         value.customDomains != null
           ? value.customDomains.map((item: any) =>
@@ -196,6 +399,7 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         value.customResources != null
           ? CustomResourceInputSerializer.serialize(value.customResources)
           : value.customResources,
+      description: value.description,
       enabled: value.enabled,
       env:
         value.env != null
@@ -210,7 +414,17 @@ export const CreateContainerAppCrdRequestBodySerializer = {
       health_check_port: value.healthCheckPort,
       image_pull_secrets: value.imagePullSecrets,
       image_repository: value.imageRepository,
+      image_source:
+        value.imageSource != null
+          ? ImageSourceSerializer.serialize(value.imageSource)
+          : value.imageSource,
       image_tag: value.imageTag,
+      init_containers:
+        value.initContainers != null
+          ? value.initContainers.map((item: any) =>
+              InitContainerInputSerializer.serialize(item)
+            )
+          : undefined,
       metrics:
         value.metrics != null
           ? ContainerAppMetricsSerializer.serialize(value.metrics)
@@ -242,6 +456,8 @@ export const CreateContainerAppCrdRequestBodySerializer = {
         value.secretRefs != null
           ? value.secretRefs.map((item: any) => SecretRefInputSerializer.serialize(item))
           : undefined,
+      slug: value.slug,
+      tags: value.tags,
     };
   },
 };

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const HfDataType = {
   Int: "Int",
@@ -14,8 +15,8 @@ export type HfDataType = (typeof HfDataType)[keyof typeof HfDataType] | (string 
 
 /** Converts `HfDataType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const HfDataTypeSerializer = {
-  parse(json: any): HfDataType {
-    return json;
+  parse(json: any, path = "$"): HfDataType {
+    return decodeString(json, path);
   },
 
   serialize(value: HfDataType): any {

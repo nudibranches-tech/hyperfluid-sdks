@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeMap, decodeObject, decodeString } from "../decode.js";
 /**
  * Body for `POST /ontology/action-types/{id}/execute` — the caller-supplied
  * values, keyed by parameter `api_name`. `primary_key` identifies the target
@@ -17,11 +18,18 @@ export interface ExecuteActionRequest {
 
 /** Converts `ExecuteActionRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ExecuteActionRequestSerializer = {
-  parse(json: any): ExecuteActionRequest {
+  parse(json: any, path = "$"): ExecuteActionRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["parameters", "primary_key"]),
-      parameters: json["parameters"],
-      primaryKey: json["primary_key"],
+      parameters:
+        json["parameters"] != null
+          ? decodeMap(json["parameters"], path, "parameters", (entry: any) => entry)
+          : undefined,
+      primaryKey:
+        json["primary_key"] != null
+          ? decodeString(json["primary_key"], path, "primary_key")
+          : json["primary_key"],
     };
   },
 

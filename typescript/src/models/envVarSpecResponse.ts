@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface EnvVarSpecResponse {
   name: string;
@@ -8,11 +9,12 @@ export interface EnvVarSpecResponse {
 
 /** Converts `EnvVarSpecResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const EnvVarSpecResponseSerializer = {
-  parse(json: any): EnvVarSpecResponse {
+  parse(json: any, path = "$"): EnvVarSpecResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["name", "value"]),
-      name: json["name"],
-      value: json["value"],
+      name: decodeString(json["name"], path, "name"),
+      value: decodeString(json["value"], path, "value"),
     };
   },
 

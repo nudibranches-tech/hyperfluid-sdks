@@ -30,6 +30,7 @@ import {
   UpdateSecretRequestBodySerializer,
 } from "../models/updateSecretRequestBody.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -40,7 +41,10 @@ import {
 export interface SecretsListOptions {
   name?: string | undefined;
   tag?: string | undefined;
-  /** Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`). */
+  /**
+   * Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the
+   * secrets directly in it; its sub-folders come back as `common_prefixes`.
+   */
   prefix?: string | undefined;
   secretType?: SecretType | undefined;
   limit?: number | undefined;
@@ -51,7 +55,10 @@ export interface SecretsListOptions {
 export interface SecretsCountOptions {
   name?: string | undefined;
   tag?: string | undefined;
-  /** Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`). */
+  /**
+   * Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the
+   * secrets directly in it, not those of its sub-folders.
+   */
   prefix?: string | undefined;
 }
 
@@ -70,8 +77,31 @@ export class Secrets {
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
-  /** `GET /api/v1/organizations/{organization_id}/secrets`. */
+  /**
+   * `GET /api/v1/organizations/{organization_id}/secrets`.
+   *
+   * Await it for the first page: the response body, its properties read on the page, with
+   * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
+   * over every item of every page, fetched on demand.
+   */
   public list(
+    organizationId: string,
+    options?: SecretsListOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<ListSecretsResponse, SecretMetadataResponse> {
+    return new PagePromise<ListSecretsResponse, SecretMetadataResponse>(
+      {
+        style: "offset",
+        items: (page) => page.secrets,
+        total: (page) => page.total,
+        fetch: (offset) =>
+          this.#list(organizationId, { ...options, offset: offset }, requestOptions),
+      },
+      options?.offset
+    );
+  }
+
+  #list(
     organizationId: string,
     options?: SecretsListOptions,
     requestOptions?: RequestOptions

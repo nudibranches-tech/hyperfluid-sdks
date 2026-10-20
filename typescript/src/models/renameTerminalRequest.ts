@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface RenameTerminalRequest {
   /**
@@ -11,10 +12,11 @@ export interface RenameTerminalRequest {
 
 /** Converts `RenameTerminalRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RenameTerminalRequestSerializer = {
-  parse(json: any): RenameTerminalRequest {
+  parse(json: any, path = "$"): RenameTerminalRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["name"]),
-      name: json["name"],
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

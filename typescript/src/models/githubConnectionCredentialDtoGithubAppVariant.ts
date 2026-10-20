@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * GitHub App installation — org scope needs only
  * `Self-hosted runners: read & write` + `Metadata: read`.
@@ -25,13 +26,20 @@ export interface GithubConnectionCredentialDtoGithubAppVariant {
 
 /** Converts `GithubConnectionCredentialDtoGithubAppVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GithubConnectionCredentialDtoGithubAppVariantSerializer = {
-  parse(json: any): GithubConnectionCredentialDtoGithubAppVariant {
+  parse(json: any, path = "$"): GithubConnectionCredentialDtoGithubAppVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["app_id", "installation_id", "kind", "private_key"]),
-      appId: json["app_id"],
-      installationId: json["installation_id"],
-      kind: json["kind"] ?? "github_app",
-      privateKey: json["private_key"],
+      appId: decodeString(json["app_id"], path, "app_id"),
+      installationId:
+        json["installation_id"] != null
+          ? decodeString(json["installation_id"], path, "installation_id")
+          : json["installation_id"],
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "github_app")
+          : "github_app",
+      privateKey: decodeString(json["private_key"], path, "private_key"),
     };
   },
 

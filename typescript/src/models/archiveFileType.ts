@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const ArchiveFileType = {
   ApplicationZip: "application/zip",
@@ -9,8 +10,8 @@ export type ArchiveFileType =
 
 /** Converts `ArchiveFileType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ArchiveFileTypeSerializer = {
-  parse(json: any): ArchiveFileType {
-    return json;
+  parse(json: any, path = "$"): ArchiveFileType {
+    return decodeString(json, path);
   },
 
   serialize(value: ArchiveFileType): any {

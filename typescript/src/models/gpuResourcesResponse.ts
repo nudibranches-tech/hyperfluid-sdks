@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import { type GpuFleetSummary, GpuFleetSummarySerializer } from "./gpuFleetSummary.js";
 import { type GpuNodeView, GpuNodeViewSerializer } from "./gpuNodeView.js";
 /** Cluster GPU inventory + allocation for the AI Gateway Resources tab. */
@@ -11,11 +12,17 @@ export interface GpuResourcesResponse {
 
 /** Converts `GpuResourcesResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GpuResourcesResponseSerializer = {
-  parse(json: any): GpuResourcesResponse {
+  parse(json: any, path = "$"): GpuResourcesResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["nodes", "summary"]),
-      nodes: json["nodes"].map((item: any) => GpuNodeViewSerializer.parse(item)),
-      summary: GpuFleetSummarySerializer.parse(json["summary"]),
+      nodes: decodeList(json["nodes"], path, "nodes", (item: any, p: string, i: number) =>
+        GpuNodeViewSerializer.parse(item, decodePath(p, i))
+      ),
+      summary: GpuFleetSummarySerializer.parse(
+        json["summary"],
+        decodePath(path, "summary")
+      ),
     };
   },
 

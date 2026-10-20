@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type DashboardStatus, DashboardStatusSerializer } from "./dashboardStatus.js";
 import {
   type DashboardVariable,
@@ -33,7 +40,8 @@ export interface UpdateDashboardRequest {
 
 /** Converts `UpdateDashboardRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateDashboardRequestSerializer = {
-  parse(json: any): UpdateDashboardRequest {
+  parse(json: any, path = "$"): UpdateDashboardRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "container_app_id",
@@ -44,21 +52,47 @@ export const UpdateDashboardRequestSerializer = {
         "variables",
         "widgets",
       ]),
-      containerAppId: json["container_app_id"],
-      description: json["description"],
-      name: json["name"],
-      refreshIntervalSeconds: json["refresh_interval_seconds"],
+      containerAppId:
+        json["container_app_id"] != null
+          ? decodeString(json["container_app_id"], path, "container_app_id")
+          : json["container_app_id"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      name:
+        json["name"] != null ? decodeString(json["name"], path, "name") : json["name"],
+      refreshIntervalSeconds:
+        json["refresh_interval_seconds"] != null
+          ? decodeInteger(
+              json["refresh_interval_seconds"],
+              path,
+              "refresh_interval_seconds"
+            )
+          : json["refresh_interval_seconds"],
       status:
         json["status"] != null
-          ? DashboardStatusSerializer.parse(json["status"])
+          ? DashboardStatusSerializer.parse(json["status"], decodePath(path, "status"))
           : json["status"],
       variables:
         json["variables"] != null
-          ? json["variables"].map((item: any) => DashboardVariableSerializer.parse(item))
+          ? decodeList(
+              json["variables"],
+              path,
+              "variables",
+              (item: any, p: string, i: number) =>
+                DashboardVariableSerializer.parse(item, decodePath(p, i))
+            )
           : json["variables"],
       widgets:
         json["widgets"] != null
-          ? json["widgets"].map((item: any) => DashboardWidgetSerializer.parse(item))
+          ? decodeList(
+              json["widgets"],
+              path,
+              "widgets",
+              (item: any, p: string, i: number) =>
+                DashboardWidgetSerializer.parse(item, decodePath(p, i))
+            )
           : json["widgets"],
     };
   },

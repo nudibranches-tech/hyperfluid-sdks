@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeNumber, decodeObject } from "../decode.js";
 
 export interface MetricPointDto {
   ts: number;
@@ -8,11 +9,15 @@ export interface MetricPointDto {
 
 /** Converts `MetricPointDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MetricPointDtoSerializer = {
-  parse(json: any): MetricPointDto {
+  parse(json: any, path = "$"): MetricPointDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["ts", "value"]),
-      ts: json["ts"],
-      value: json["value"],
+      ts: decodeInteger(json["ts"], path, "ts"),
+      value:
+        json["value"] != null
+          ? decodeNumber(json["value"], path, "value")
+          : json["value"],
     };
   },
 

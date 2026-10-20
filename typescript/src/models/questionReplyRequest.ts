@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 
 export interface QuestionReplyRequest {
   /**
@@ -12,10 +13,19 @@ export interface QuestionReplyRequest {
 
 /** Converts `QuestionReplyRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const QuestionReplyRequestSerializer = {
-  parse(json: any): QuestionReplyRequest {
+  parse(json: any, path = "$"): QuestionReplyRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["answers"]),
-      answers: json["answers"],
+      answers: decodeList(
+        json["answers"],
+        path,
+        "answers",
+        (item: any, p: string, i: number) =>
+          decodeList(item, p, i, (item: any, p: string, i: number) =>
+            decodeString(item, p, i)
+          )
+      ),
     };
   },
 

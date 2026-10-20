@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type WorkstationAgentRequestLog,
   WorkstationAgentRequestLogSerializer,
@@ -20,11 +21,18 @@ export interface AuditLogEventWorkstationAgentRequestVariant {
 
 /** Converts `AuditLogEventWorkstationAgentRequestVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventWorkstationAgentRequestVariantSerializer = {
-  parse(json: any): AuditLogEventWorkstationAgentRequestVariant {
+  parse(json: any, path = "$"): AuditLogEventWorkstationAgentRequestVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "type"]),
-      data: WorkstationAgentRequestLogSerializer.parse(json["data"]),
-      type: json["type"] ?? "workstation_agent_request",
+      data: WorkstationAgentRequestLogSerializer.parse(
+        json["data"],
+        decodePath(path, "data")
+      ),
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "workstation_agent_request")
+          : "workstation_agent_request",
     };
   },
 

@@ -1,0 +1,105 @@
+// this file is @generated
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  parseJson,
+  CreateVirtualMachineCrdRequestBodySerializer,
+  PatchVirtualMachineCrdRequestBodySerializer,
+} from "../../src/index.js";
+import { mock } from "./mock.js";
+
+test("virtual_machines.list", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"data":[{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","running":false,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}',
+  });
+  await client.virtualMachines.list(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines",
+  ]);
+});
+
+test("virtual_machines.create_crd", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","running":true,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
+  });
+  await client.virtualMachines.createCrd(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    CreateVirtualMachineCrdRequestBodySerializer.parse(
+      parseJson(
+        '{"cpu":"sample","disk":"sample","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample"}'
+      )
+    )
+  );
+  assert.deepEqual(requests, [
+    "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/crd",
+  ]);
+});
+
+test("virtual_machines.retrieve_image_catalog", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"sources":[{"images":[{"description":"sample","key":"sample"}],"name":"sample"}]}',
+  });
+  await client.virtualMachines.retrieveImageCatalog(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/image-catalog",
+  ]);
+});
+
+test("virtual_machines.retrieve", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"cpu":"sample","created_at":"2024-03-15T10:30:45.123+02:00","disk":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","image_key":"sample","image_source_ref":"sample","memory":"sample","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","running":true,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
+  });
+  await client.virtualMachines.retrieve(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  ]);
+});
+
+test("virtual_machines.delete_crd", async () => {
+  const { client, requests } = mock({
+    status: 204,
+    contentType: null,
+    body: "",
+  });
+  await client.virtualMachines.deleteCrd(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd",
+  ]);
+});
+
+test("virtual_machines.update_crd", async () => {
+  const { client, requests } = mock({
+    status: 204,
+    contentType: null,
+    body: "",
+  });
+  await client.virtualMachines.updateCrd(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    PatchVirtualMachineCrdRequestBodySerializer.parse(parseJson("{}"))
+  );
+  assert.deepEqual(requests, [
+    "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/virtual-machines/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd",
+  ]);
+});

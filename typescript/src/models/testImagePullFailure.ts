@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type TestImagePullFailureReason,
   TestImagePullFailureReasonSerializer,
@@ -21,7 +22,8 @@ export interface TestImagePullFailure {
 
 /** Converts `TestImagePullFailure` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TestImagePullFailureSerializer = {
-  parse(json: any): TestImagePullFailure {
+  parse(json: any, path = "$"): TestImagePullFailure {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "code",
@@ -31,12 +33,15 @@ export const TestImagePullFailureSerializer = {
         "repository",
         "tag",
       ]),
-      code: json["code"],
-      message: json["message"],
-      reason: TestImagePullFailureReasonSerializer.parse(json["reason"]),
-      registry: json["registry"],
-      repository: json["repository"],
-      tag: json["tag"],
+      code: decodeString(json["code"], path, "code"),
+      message: decodeString(json["message"], path, "message"),
+      reason: TestImagePullFailureReasonSerializer.parse(
+        json["reason"],
+        decodePath(path, "reason")
+      ),
+      registry: decodeString(json["registry"], path, "registry"),
+      repository: decodeString(json["repository"], path, "repository"),
+      tag: decodeString(json["tag"], path, "tag"),
     };
   },
 

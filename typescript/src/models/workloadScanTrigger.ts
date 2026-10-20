@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Wire form is snake_case (`first_sight`), matching every other API enum in
  * this module (`Attribution`, `ScanState`, `FlowDirection`, `FlowVerdict`,
@@ -19,8 +20,8 @@ export type WorkloadScanTrigger =
 
 /** Converts `WorkloadScanTrigger` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkloadScanTriggerSerializer = {
-  parse(json: any): WorkloadScanTrigger {
-    return json;
+  parse(json: any, path = "$"): WorkloadScanTrigger {
+    return decodeString(json, path);
   },
 
   serialize(value: WorkloadScanTrigger): any {

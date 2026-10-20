@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type EgressFlowSummaryDto,
   EgressFlowSummaryDtoSerializer,
@@ -16,11 +17,14 @@ export interface DevWorkstationEgressFlowsResponse {
 
 /** Converts `DevWorkstationEgressFlowsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DevWorkstationEgressFlowsResponseSerializer = {
-  parse(json: any): DevWorkstationEgressFlowsResponse {
+  parse(json: any, path = "$"): DevWorkstationEgressFlowsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["flows", "window_secs"]),
-      flows: json["flows"].map((item: any) => EgressFlowSummaryDtoSerializer.parse(item)),
-      windowSecs: json["window_secs"],
+      flows: decodeList(json["flows"], path, "flows", (item: any, p: string, i: number) =>
+        EgressFlowSummaryDtoSerializer.parse(item, decodePath(p, i))
+      ),
+      windowSecs: decodeInteger(json["window_secs"], path, "window_secs"),
     };
   },
 

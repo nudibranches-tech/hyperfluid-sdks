@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type TemplateFakerField,
   TemplateFakerFieldSerializer,
@@ -12,11 +13,18 @@ export interface FakerTableTemplate {
 
 /** Converts `FakerTableTemplate` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FakerTableTemplateSerializer = {
-  parse(json: any): FakerTableTemplate {
+  parse(json: any, path = "$"): FakerTableTemplate {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["fields", "name"]),
-      fields: json["fields"].map((item: any) => TemplateFakerFieldSerializer.parse(item)),
-      name: json["name"],
+      fields: decodeList(
+        json["fields"],
+        path,
+        "fields",
+        (item: any, p: string, i: number) =>
+          TemplateFakerFieldSerializer.parse(item, decodePath(p, i))
+      ),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

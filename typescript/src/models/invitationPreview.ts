@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeDateTime, decodeObject, decodeString } from "../decode.js";
 
 export interface InvitationPreview {
   email: string;
@@ -15,7 +15,8 @@ export interface InvitationPreview {
 
 /** Converts `InvitationPreview` values from (`parse`) and to (`serialize`) their JSON form. */
 export const InvitationPreviewSerializer = {
-  parse(json: any): InvitationPreview {
+  parse(json: any, path = "$"): InvitationPreview {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "email",
@@ -27,14 +28,22 @@ export const InvitationPreviewSerializer = {
         "organization_name",
         "organization_slug",
       ]),
-      email: json["email"],
-      expiresAt: parseDateTime(json["expires_at"]),
-      inviterName: json["inviter_name"],
-      isAccepted: json["is_accepted"],
-      isDeclined: json["is_declined"],
-      isExpired: json["is_expired"],
-      organizationName: json["organization_name"],
-      organizationSlug: json["organization_slug"],
+      email: decodeString(json["email"], path, "email"),
+      expiresAt: decodeDateTime(json["expires_at"], path, "expires_at"),
+      inviterName: decodeString(json["inviter_name"], path, "inviter_name"),
+      isAccepted: decodeBoolean(json["is_accepted"], path, "is_accepted"),
+      isDeclined: decodeBoolean(json["is_declined"], path, "is_declined"),
+      isExpired: decodeBoolean(json["is_expired"], path, "is_expired"),
+      organizationName: decodeString(
+        json["organization_name"],
+        path,
+        "organization_name"
+      ),
+      organizationSlug: decodeString(
+        json["organization_slug"],
+        path,
+        "organization_slug"
+      ),
     };
   },
 

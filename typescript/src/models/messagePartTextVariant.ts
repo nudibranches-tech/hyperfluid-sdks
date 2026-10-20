@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** Prose (markdown). */
 export interface MessagePartTextVariant {
   /**
@@ -13,12 +14,16 @@ export interface MessagePartTextVariant {
 
 /** Converts `MessagePartTextVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MessagePartTextVariantSerializer = {
-  parse(json: any): MessagePartTextVariant {
+  parse(json: any, path = "$"): MessagePartTextVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["id", "kind", "text"]),
-      id: json["id"],
-      kind: json["kind"] ?? "text",
-      text: json["text"],
+      id: json["id"] != null ? decodeString(json["id"], path, "id") : json["id"],
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "text")
+          : "text",
+      text: decodeString(json["text"], path, "text"),
     };
   },
 

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Which side of the boundary wrote a message. This — not a flag on the
  * request — is what the derived status transition reads.
@@ -14,8 +15,8 @@ export type MessageAuthorKind =
 
 /** Converts `MessageAuthorKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MessageAuthorKindSerializer = {
-  parse(json: any): MessageAuthorKind {
-    return json;
+  parse(json: any, path = "$"): MessageAuthorKind {
+    return decodeString(json, path);
   },
 
   serialize(value: MessageAuthorKind): any {

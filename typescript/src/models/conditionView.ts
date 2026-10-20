@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /**
  * Generic Kubernetes-style condition surfaced to the console UI.
  *
@@ -21,7 +21,8 @@ export interface ConditionView {
 
 /** Converts `ConditionView` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ConditionViewSerializer = {
-  parse(json: any): ConditionView {
+  parse(json: any, path = "$"): ConditionView {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "last_transition_time",
@@ -32,12 +33,18 @@ export const ConditionViewSerializer = {
       ]),
       lastTransitionTime:
         json["last_transition_time"] != null
-          ? parseDateTime(json["last_transition_time"])
+          ? decodeDateTime(json["last_transition_time"], path, "last_transition_time")
           : json["last_transition_time"],
-      message: json["message"],
-      reason: json["reason"],
-      status: json["status"],
-      type: json["type"],
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      reason:
+        json["reason"] != null
+          ? decodeString(json["reason"], path, "reason")
+          : json["reason"],
+      status: decodeString(json["status"], path, "status"),
+      type: decodeString(json["type"], path, "type"),
     };
   },
 

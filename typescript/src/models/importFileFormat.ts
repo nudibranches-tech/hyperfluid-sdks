@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** The file format, as the API names it. */
 export const ImportFileFormat = {
   Csv: "csv",
@@ -13,8 +14,8 @@ export type ImportFileFormat =
 
 /** Converts `ImportFileFormat` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ImportFileFormatSerializer = {
-  parse(json: any): ImportFileFormat {
-    return json;
+  parse(json: any, path = "$"): ImportFileFormat {
+    return decodeString(json, path);
   },
 
   serialize(value: ImportFileFormat): any {

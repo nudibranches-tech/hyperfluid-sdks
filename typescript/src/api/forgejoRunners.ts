@@ -12,6 +12,7 @@ import {
   type UpdateForgejoRunnerRequest,
   UpdateForgejoRunnerRequestSerializer,
 } from "../models/updateForgejoRunnerRequest.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -45,7 +46,10 @@ export class ForgejoRunners {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => ForgejoRunnerResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          ForgejoRunnerResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

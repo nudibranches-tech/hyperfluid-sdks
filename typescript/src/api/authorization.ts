@@ -49,6 +49,7 @@ import {
   type UpdateGroupRequestBody,
   UpdateGroupRequestBodySerializer,
 } from "../models/updateGroupRequestBody.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -67,6 +68,11 @@ export interface AuthorizationListOrganizationAccessOptions {
    * `false`, returning only the bindings attached to exactly this path.
    */
   includeInherited?: boolean | undefined;
+  /**
+   * When `true`, also return the bindings attached beneath this path
+   * (`scope_path/...`, wildcard patterns included). Defaults to `false`.
+   */
+  includeDescendants?: boolean | undefined;
 }
 
 /** The query and header parameters of `updateOrganizationGroupRole`. */
@@ -136,9 +142,13 @@ export class Authorization {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setQueryParam("scope_path", options.scopePath);
     request.setQueryParam("include_inherited", options?.includeInherited);
+    request.setQueryParam("include_descendants", options?.includeDescendants);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => AccessBindingSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          AccessBindingSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -158,7 +168,10 @@ export class Authorization {
     request.setBody(AccessCheckRequestBodySerializer.serialize(accessCheckRequestBody));
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => AccessCheckResultSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          AccessCheckResultSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -192,7 +205,10 @@ export class Authorization {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => GroupSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          GroupSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -278,7 +294,10 @@ export class Authorization {
     request.setStyledPathParam("group_id", groupId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => GrantSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          GrantSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -316,7 +335,10 @@ export class Authorization {
     request.setStyledPathParam("group_id", groupId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => GroupMemberSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          GroupMemberSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -418,7 +440,10 @@ export class Authorization {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => OrganizationPolicySerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          OrganizationPolicySerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -480,7 +505,10 @@ export class Authorization {
     request.setStyledPathParam("principal_id", principalId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => GroupSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          GroupSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -502,7 +530,10 @@ export class Authorization {
     request.setStyledPathParam("principal_id", principalId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => ResolvedGrantSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          ResolvedGrantSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -522,7 +553,10 @@ export class Authorization {
     request.setStyledPathParam("service_account_id", serviceAccountId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => GrantSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          GrantSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -604,7 +638,10 @@ export class Authorization {
     request.setStyledPathParam("user_id", userId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => GrantSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          GrantSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -635,7 +672,10 @@ export class Authorization {
 
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => PermissionCatalogEntrySerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          PermissionCatalogEntrySerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -648,7 +688,10 @@ export class Authorization {
 
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => ResourceFamilySerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          ResourceFamilySerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -663,7 +706,10 @@ export class Authorization {
     request.setStyledPathParam("role_id", roleId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => PermissionCatalogEntrySerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          PermissionCatalogEntrySerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

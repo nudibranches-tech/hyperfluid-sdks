@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /** Response for organization security settings. */
 export interface OrgSecuritySettingsResponse {
   createdAt: Date;
@@ -14,7 +14,8 @@ export interface OrgSecuritySettingsResponse {
 
 /** Converts `OrgSecuritySettingsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OrgSecuritySettingsResponseSerializer = {
-  parse(json: any): OrgSecuritySettingsResponse {
+  parse(json: any, path = "$"): OrgSecuritySettingsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -25,13 +26,23 @@ export const OrgSecuritySettingsResponseSerializer = {
         "updated_at",
         "zero_trust_mode",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      officeHoursEnabled: json["office_hours_enabled"],
-      officeHoursEndUtc: json["office_hours_end_utc"],
-      officeHoursStartUtc: json["office_hours_start_utc"],
-      organizationId: json["organization_id"],
-      updatedAt: parseDateTime(json["updated_at"]),
-      zeroTrustMode: json["zero_trust_mode"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      officeHoursEnabled: decodeBoolean(
+        json["office_hours_enabled"],
+        path,
+        "office_hours_enabled"
+      ),
+      officeHoursEndUtc:
+        json["office_hours_end_utc"] != null
+          ? decodeString(json["office_hours_end_utc"], path, "office_hours_end_utc")
+          : json["office_hours_end_utc"],
+      officeHoursStartUtc:
+        json["office_hours_start_utc"] != null
+          ? decodeString(json["office_hours_start_utc"], path, "office_hours_start_utc")
+          : json["office_hours_start_utc"],
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
+      zeroTrustMode: decodeBoolean(json["zero_trust_mode"], path, "zero_trust_mode"),
     };
   },
 

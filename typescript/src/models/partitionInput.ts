@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** A compute partition (one Slinky NodeSet + Slurm partition). */
 export interface PartitionInput {
   /** CPU per compute node (e.g. `"2"`). */
@@ -22,7 +23,8 @@ export interface PartitionInput {
 
 /** Converts `PartitionInput` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PartitionInputSerializer = {
-  parse(json: any): PartitionInput {
+  parse(json: any, path = "$"): PartitionInput {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "cpu",
@@ -34,14 +36,27 @@ export const PartitionInputSerializer = {
         "node_min",
         "walltime_max",
       ]),
-      cpu: json["cpu"],
-      default: json["default"],
-      gpu: json["gpu"],
-      memory: json["memory"],
-      name: json["name"],
-      nodeMax: json["node_max"],
-      nodeMin: json["node_min"],
-      walltimeMax: json["walltime_max"],
+      cpu: json["cpu"] != null ? decodeString(json["cpu"], path, "cpu") : undefined,
+      default:
+        json["default"] != null
+          ? decodeBoolean(json["default"], path, "default")
+          : undefined,
+      gpu: json["gpu"] != null ? decodeInteger(json["gpu"], path, "gpu") : json["gpu"],
+      memory:
+        json["memory"] != null ? decodeString(json["memory"], path, "memory") : undefined,
+      name: decodeString(json["name"], path, "name"),
+      nodeMax:
+        json["node_max"] != null
+          ? decodeInteger(json["node_max"], path, "node_max")
+          : undefined,
+      nodeMin:
+        json["node_min"] != null
+          ? decodeInteger(json["node_min"], path, "node_min")
+          : undefined,
+      walltimeMax:
+        json["walltime_max"] != null
+          ? decodeString(json["walltime_max"], path, "walltime_max")
+          : json["walltime_max"],
     };
   },
 

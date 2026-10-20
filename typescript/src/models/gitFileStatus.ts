@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface GitFileStatus {
   /** Repo-relative path. */
@@ -10,11 +11,12 @@ export interface GitFileStatus {
 
 /** Converts `GitFileStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GitFileStatusSerializer = {
-  parse(json: any): GitFileStatus {
+  parse(json: any, path = "$"): GitFileStatus {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["path", "status"]),
-      path: json["path"],
-      status: json["status"],
+      path: decodeString(json["path"], path, "path"),
+      status: decodeString(json["status"], path, "status"),
     };
   },
 

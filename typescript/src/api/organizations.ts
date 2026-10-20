@@ -17,6 +17,7 @@ import {
   type SetOrganizationLogsRetentionRequestBody,
   SetOrganizationLogsRetentionRequestBodySerializer,
 } from "../models/setOrganizationLogsRetentionRequestBody.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -49,14 +50,16 @@ export class Organizations {
   ): APIPromise<Org[]> {
     const request = new HyperfluidRequest("GET", "/api/v1/organizations");
 
-    request.setSecurity([["shared_secret"]]);
     request.setQueryParam("name", options?.name);
     request.setQueryParam("slug", options?.slug);
     request.setQueryParam("limit", options?.limit);
     request.setQueryParam("offset", options?.offset);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => OrgSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          OrgSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -103,7 +106,6 @@ export class Organizations {
     );
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setSecurity([["shared_secret"]]);
     return request.send(this.requestCtx, OrgSerializer.parse, requestOptions);
   }
 
@@ -144,7 +146,6 @@ export class Organizations {
     );
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setSecurity([["shared_secret"]]);
     request.setBody(
       SetOrganizationLogsRetentionRequestBodySerializer.serialize(
         setOrganizationLogsRetentionRequestBody

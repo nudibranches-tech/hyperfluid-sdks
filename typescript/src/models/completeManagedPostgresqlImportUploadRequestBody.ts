@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type CompletedPartInfo,
   CompletedPartInfoSerializer,
@@ -15,13 +16,16 @@ export interface CompleteManagedPostgresqlImportUploadRequestBody {
 
 /** Converts `CompleteManagedPostgresqlImportUploadRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CompleteManagedPostgresqlImportUploadRequestBodySerializer = {
-  parse(json: any): CompleteManagedPostgresqlImportUploadRequestBody {
+  parse(json: any, path = "$"): CompleteManagedPostgresqlImportUploadRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["bucket_name", "object_key", "parts", "upload_id"]),
-      bucketName: json["bucket_name"],
-      objectKey: json["object_key"],
-      parts: json["parts"].map((item: any) => CompletedPartInfoSerializer.parse(item)),
-      uploadId: json["upload_id"],
+      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
+      objectKey: decodeString(json["object_key"], path, "object_key"),
+      parts: decodeList(json["parts"], path, "parts", (item: any, p: string, i: number) =>
+        CompletedPartInfoSerializer.parse(item, decodePath(p, i))
+      ),
+      uploadId: decodeString(json["upload_id"], path, "upload_id"),
     };
   },
 

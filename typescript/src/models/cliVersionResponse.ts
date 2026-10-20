@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CliVersionResponse {
   version: string;
@@ -7,10 +8,11 @@ export interface CliVersionResponse {
 
 /** Converts `CliVersionResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CliVersionResponseSerializer = {
-  parse(json: any): CliVersionResponse {
+  parse(json: any, path = "$"): CliVersionResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["version"]),
-      version: json["version"],
+      version: decodeString(json["version"], path, "version"),
     };
   },
 

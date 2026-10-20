@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** The kinds of trouble a layout measurement can reveal. */
 export const TableHealthFindingKind = {
   SmallFiles: "small_files",
@@ -11,8 +12,8 @@ export type TableHealthFindingKind =
 
 /** Converts `TableHealthFindingKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TableHealthFindingKindSerializer = {
-  parse(json: any): TableHealthFindingKind {
-    return json;
+  parse(json: any, path = "$"): TableHealthFindingKind {
+    return decodeString(json, path);
   },
 
   serialize(value: TableHealthFindingKind): any {

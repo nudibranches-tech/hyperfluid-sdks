@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Managed-mode mailbox phase (PRD-006 FR7), mirroring the owned
  * `MailAccount`'s status.
@@ -14,8 +15,8 @@ export type AiAgentMailboxPhaseDto =
 
 /** Converts `AiAgentMailboxPhaseDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentMailboxPhaseDtoSerializer = {
-  parse(json: any): AiAgentMailboxPhaseDto {
-    return json;
+  parse(json: any, path = "$"): AiAgentMailboxPhaseDto {
+    return decodeString(json, path);
   },
 
   serialize(value: AiAgentMailboxPhaseDto): any {

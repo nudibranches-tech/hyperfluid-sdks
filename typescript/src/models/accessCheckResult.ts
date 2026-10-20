@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type PermissionKey, PermissionKeySerializer } from "./permissionKey.js";
 /** The verdict for one checked pair (echoed back so the client can map results). */
 export interface AccessCheckResult {
@@ -10,12 +11,13 @@ export interface AccessCheckResult {
 
 /** Converts `AccessCheckResult` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AccessCheckResultSerializer = {
-  parse(json: any): AccessCheckResult {
+  parse(json: any, path = "$"): AccessCheckResult {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["action", "allowed", "resource_id"]),
-      action: PermissionKeySerializer.parse(json["action"]),
-      allowed: json["allowed"],
-      resourceId: json["resource_id"],
+      action: PermissionKeySerializer.parse(json["action"], decodePath(path, "action")),
+      allowed: decodeBoolean(json["allowed"], path, "allowed"),
+      resourceId: decodeString(json["resource_id"], path, "resource_id"),
     };
   },
 

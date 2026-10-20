@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type SecurityDecisionLog,
   SecurityDecisionLogSerializer,
@@ -12,11 +13,15 @@ export interface AuditLogEventSecurityDecisionVariant {
 
 /** Converts `AuditLogEventSecurityDecisionVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventSecurityDecisionVariantSerializer = {
-  parse(json: any): AuditLogEventSecurityDecisionVariant {
+  parse(json: any, path = "$"): AuditLogEventSecurityDecisionVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "type"]),
-      data: SecurityDecisionLogSerializer.parse(json["data"]),
-      type: json["type"] ?? "security_decision",
+      data: SecurityDecisionLogSerializer.parse(json["data"], decodePath(path, "data")),
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "security_decision")
+          : "security_decision",
     };
   },
 

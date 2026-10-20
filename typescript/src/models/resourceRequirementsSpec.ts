@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import { type ResourceSpec, ResourceSpecSerializer } from "./resourceSpec.js";
 /**
  * Resource requests and limits for the container.
@@ -16,16 +17,17 @@ export interface ResourceRequirementsSpec {
 
 /** Converts `ResourceRequirementsSpec` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceRequirementsSpecSerializer = {
-  parse(json: any): ResourceRequirementsSpec {
+  parse(json: any, path = "$"): ResourceRequirementsSpec {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["limits", "requests"]),
       limits:
         json["limits"] != null
-          ? ResourceSpecSerializer.parse(json["limits"])
+          ? ResourceSpecSerializer.parse(json["limits"], decodePath(path, "limits"))
           : json["limits"],
       requests:
         json["requests"] != null
-          ? ResourceSpecSerializer.parse(json["requests"])
+          ? ResourceSpecSerializer.parse(json["requests"], decodePath(path, "requests"))
           : json["requests"],
     };
   },

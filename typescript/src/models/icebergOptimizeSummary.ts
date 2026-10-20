@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * Rolling outcome of a catalog's maintenance, over the summary window.
  *
@@ -39,7 +39,8 @@ export interface IcebergOptimizeSummary {
 
 /** Converts `IcebergOptimizeSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IcebergOptimizeSummarySerializer = {
-  parse(json: any): IcebergOptimizeSummary {
+  parse(json: any, path = "$"): IcebergOptimizeSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "avg_duration_ms",
@@ -56,25 +57,38 @@ export const IcebergOptimizeSummarySerializer = {
         "tables_last_run",
         "window_days",
       ]),
-      avgDurationMs: json["avg_duration_ms"],
-      bytesReclaimed: json["bytes_reclaimed"],
-      filesRemoved: json["files_removed"],
+      avgDurationMs:
+        json["avg_duration_ms"] != null
+          ? decodeInteger(json["avg_duration_ms"], path, "avg_duration_ms")
+          : json["avg_duration_ms"],
+      bytesReclaimed: decodeInteger(json["bytes_reclaimed"], path, "bytes_reclaimed"),
+      filesRemoved: decodeInteger(json["files_removed"], path, "files_removed"),
       lastRunAt:
         json["last_run_at"] != null
-          ? parseDateTime(json["last_run_at"])
+          ? decodeDateTime(json["last_run_at"], path, "last_run_at")
           : json["last_run_at"],
-      lastRunStatus: json["last_run_status"],
+      lastRunStatus:
+        json["last_run_status"] != null
+          ? decodeString(json["last_run_status"], path, "last_run_status")
+          : json["last_run_status"],
       lastSuccessAt:
         json["last_success_at"] != null
-          ? parseDateTime(json["last_success_at"])
+          ? decodeDateTime(json["last_success_at"], path, "last_success_at")
           : json["last_success_at"],
-      runsFailed: json["runs_failed"],
-      runsRunning: json["runs_running"],
-      runsSucceeded: json["runs_succeeded"],
-      runsTotal: json["runs_total"],
-      snapshotsExpired: json["snapshots_expired"],
-      tablesLastRun: json["tables_last_run"],
-      windowDays: json["window_days"],
+      runsFailed: decodeInteger(json["runs_failed"], path, "runs_failed"),
+      runsRunning: decodeInteger(json["runs_running"], path, "runs_running"),
+      runsSucceeded: decodeInteger(json["runs_succeeded"], path, "runs_succeeded"),
+      runsTotal: decodeInteger(json["runs_total"], path, "runs_total"),
+      snapshotsExpired: decodeInteger(
+        json["snapshots_expired"],
+        path,
+        "snapshots_expired"
+      ),
+      tablesLastRun:
+        json["tables_last_run"] != null
+          ? decodeInteger(json["tables_last_run"], path, "tables_last_run")
+          : json["tables_last_run"],
+      windowDays: decodeInteger(json["window_days"], path, "window_days"),
     };
   },
 

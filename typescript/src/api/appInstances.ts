@@ -12,6 +12,7 @@ import {
   type PatchAppInstanceRequestBody,
   PatchAppInstanceRequestBodySerializer,
 } from "../models/patchAppInstanceRequestBody.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -39,7 +40,10 @@ export class AppInstances {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => AppInstanceResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          AppInstanceResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

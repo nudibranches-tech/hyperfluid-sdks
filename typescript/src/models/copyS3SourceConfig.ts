@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type CopyS3SourceConfigDataContainerVariant,
   CopyS3SourceConfigDataContainerVariantSerializer,
@@ -34,16 +35,17 @@ export type CopyS3SourceConfig =
 
 /** Converts `CopyS3SourceConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CopyS3SourceConfigSerializer = {
-  parse(json: any): CopyS3SourceConfig {
+  parse(json: any, path = "$"): CopyS3SourceConfig {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "data_container":
         return {
-          ...CopyS3SourceConfigDataContainerVariantSerializer.parse(json),
+          ...CopyS3SourceConfigDataContainerVariantSerializer.parse(json, path),
           type: "data_container",
         };
       case "harbor_bucket":
         return {
-          ...CopyS3SourceConfigHarborBucketVariantSerializer.parse(json),
+          ...CopyS3SourceConfigHarborBucketVariantSerializer.parse(json, path),
           type: "harbor_bucket",
         };
       default:

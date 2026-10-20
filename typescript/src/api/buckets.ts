@@ -5,10 +5,6 @@ import {
   AbortMultipartUploadRequestSerializer,
 } from "../models/abortMultipartUploadRequest.js";
 import {
-  type ArchiveDownloadResponse,
-  ArchiveDownloadResponseSerializer,
-} from "../models/archiveDownloadResponse.js";
-import {
   type ArchiveExportRequest,
   ArchiveExportRequestSerializer,
 } from "../models/archiveExportRequest.js";
@@ -24,10 +20,6 @@ import {
   type BucketCredentials,
   BucketCredentialsSerializer,
 } from "../models/bucketCredentials.js";
-import {
-  type BucketObjectListing,
-  BucketObjectListingSerializer,
-} from "../models/bucketObjectListing.js";
 import {
   type CompleteMultipartUploadRequest,
   CompleteMultipartUploadRequestSerializer,
@@ -53,6 +45,9 @@ import {
   type PrepareArchiveImportResponse,
   PrepareArchiveImportResponseSerializer,
 } from "../models/prepareArchiveImportResponse.js";
+import { decodeList, decodePath } from "../decode.js";
+import { BucketsArchiveOperations } from "./bucketsArchiveOperations.js";
+import { BucketsObjects } from "./bucketsObjects.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -66,44 +61,24 @@ export interface BucketsListOptions {
   name?: string | undefined;
 }
 
-/** The query and header parameters of `archiveOperations`. */
-export interface BucketsArchiveOperationsOptions {
-  limit?: number | undefined;
-  offset?: number | undefined;
-}
-
-/** The query and header parameters of `downloadArchiveOperation`. */
-export interface BucketsDownloadArchiveOperationOptions {
-  /** URL expiration in seconds (default 3600, max 86400). */
-  expiresIn?: number | undefined;
-}
-
-/** The query and header parameters of `listObjects`. */
-export interface BucketsListObjectsOptions {
-  prefix?: string | undefined;
-  delimiter?: string | undefined;
-  continuationToken?: string | undefined;
-}
-
-/** The query and header parameters of `deleteObjects`. */
-export interface BucketsDeleteObjectsOptions {
-  key: string;
-}
-
-/** The query and header parameters of `downloadObject`. */
-export interface BucketsDownloadObjectOptions {
-  key: string;
-}
-
-/** The query and header parameters of `uploadObject`. */
-export interface BucketsUploadObjectOptions {
-  key: string;
-}
-
 /** The buckets operations, reached through the client's `buckets`. */
 export class Buckets {
+  private _archiveOperations?: BucketsArchiveOperations;
+  private _objects?: BucketsObjects;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The archive operations operations. */
+  public get archiveOperations(): BucketsArchiveOperations {
+    this._archiveOperations ??= new BucketsArchiveOperations(this.requestCtx);
+    return this._archiveOperations;
+  }
+
+  /** The objects operations. */
+  public get objects(): BucketsObjects {
+    this._objects ??= new BucketsObjects(this.requestCtx);
+    return this._objects;
+  }
 
   /** `GET /api/v1/harbors/{harbor_id}/buckets`. */
   public list(
@@ -117,7 +92,10 @@ export class Buckets {
     request.setQueryParam("name", options?.name);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => HfBucketViewSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          HfBucketViewSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -293,80 +271,17 @@ export class Buckets {
     );
   }
 
-  /** `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations`. */
-  public archiveOperations(
-    harborId: string,
-    bucketName: string,
-    options?: BucketsArchiveOperationsOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<BucketArchiveOperation[]> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations"
-    );
-
-    request.setStyledPathParam("harbor_id", harborId, "simple", false);
-    request.setPathParam("bucket_name", bucketName);
-    request.setQueryParam("limit", options?.limit);
-    request.setQueryParam("offset", options?.offset);
-    return request.send(
-      this.requestCtx,
-      (json: any[]) => json.map((item) => BucketArchiveOperationSerializer.parse(item)),
-      requestOptions
-    );
-  }
-
-  /** `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}`. */
-  public retrieveArchiveOperation(
-    harborId: string,
-    bucketName: string,
-    operationId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<BucketArchiveOperation> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}"
-    );
-
-    request.setStyledPathParam("harbor_id", harborId, "simple", false);
-    request.setPathParam("bucket_name", bucketName);
-    request.setStyledPathParam("operation_id", operationId, "simple", false);
-    return request.send(
-      this.requestCtx,
-      BucketArchiveOperationSerializer.parse,
-      requestOptions
-    );
-  }
-
-  /** `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download`. */
-  public downloadArchiveOperation(
-    harborId: string,
-    bucketName: string,
-    operationId: string,
-    options?: BucketsDownloadArchiveOperationOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<ArchiveDownloadResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download"
-    );
-
-    request.setStyledPathParam("harbor_id", harborId, "simple", false);
-    request.setPathParam("bucket_name", bucketName);
-    request.setStyledPathParam("operation_id", operationId, "simple", false);
-    request.setQueryParam("expires_in", options?.expiresIn);
-    return request.send(
-      this.requestCtx,
-      ArchiveDownloadResponseSerializer.parse,
-      requestOptions
-    );
-  }
-
   /**
-   * Returns the harbor RGW **tenant-owner** access/secret key
-   * (`s3:*` on every bucket in the tenant, not just this one). Requires
-   * `bucket:credentials_read` (Owner tier) — deliberately stricter than
-   * `bucket:read`, which only gates metadata.
+   * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned
+   * identity (`PlatformS3Consumer::BucketCredentialsReveal`) holding the full
+   * data-plane verb set on this ONE bucket, in place of the harbor-wide RGW
+   * tenant-owner key this replaced. Requires `bucket:credentials_read` (Owner
+   * tier) — deliberately stricter than `bucket:read`, which only gates
+   * metadata.
+   *
+   * Idempotent, like the static secret it replaces: the identity and its key
+   * are ensured, not recreated, so a repeat call returns the SAME credential
+   * until it is rotated or revoked.
    */
   public listCredentials(
     harborId: string,
@@ -385,83 +300,5 @@ export class Buckets {
       BucketCredentialsSerializer.parse,
       requestOptions
     );
-  }
-
-  /** `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects`. */
-  public listObjects(
-    harborId: string,
-    bucketName: string,
-    options?: BucketsListObjectsOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<BucketObjectListing> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects"
-    );
-
-    request.setStyledPathParam("harbor_id", harborId, "simple", false);
-    request.setPathParam("bucket_name", bucketName);
-    request.setQueryParam("prefix", options?.prefix);
-    request.setQueryParam("delimiter", options?.delimiter);
-    request.setQueryParam("continuation_token", options?.continuationToken);
-    return request.send(
-      this.requestCtx,
-      BucketObjectListingSerializer.parse,
-      requestOptions
-    );
-  }
-
-  /** `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects`. */
-  public deleteObjects(
-    harborId: string,
-    bucketName: string,
-    options: BucketsDeleteObjectsOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "DELETE",
-      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects"
-    );
-
-    request.setStyledPathParam("harbor_id", harborId, "simple", false);
-    request.setPathParam("bucket_name", bucketName);
-    request.setQueryParam("key", options.key);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
-  }
-
-  /** `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`. */
-  public downloadObject(
-    harborId: string,
-    bucketName: string,
-    options: BucketsDownloadObjectOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<Uint8Array> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download"
-    );
-
-    request.setStyledPathParam("harbor_id", harborId, "simple", false);
-    request.setPathParam("bucket_name", bucketName);
-    request.setQueryParam("key", options.key);
-    return request.sendBinary(this.requestCtx, requestOptions);
-  }
-
-  /** `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload`. */
-  public uploadObject(
-    harborId: string,
-    bucketName: string,
-    options: BucketsUploadObjectOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "POST",
-      "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload"
-    );
-
-    request.setStyledPathParam("harbor_id", harborId, "simple", false);
-    request.setPathParam("bucket_name", bucketName);
-    request.setQueryParam("key", options.key);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 }

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type NextflowEgressRequest,
   NextflowEgressRequestSerializer,
@@ -80,7 +81,8 @@ export interface PatchNextflowCrdRequestBody {
 
 /** Converts `PatchNextflowCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PatchNextflowCrdRequestBodySerializer = {
-  parse(json: any): PatchNextflowCrdRequestBody {
+  parse(json: any, path = "$"): PatchNextflowCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "buckets",
@@ -94,30 +96,61 @@ export const PatchNextflowCrdRequestBodySerializer = {
         "tags",
         "task_quota",
       ]),
-      buckets: json["buckets"],
-      config: json["config"],
-      description: json["description"],
+      buckets:
+        json["buckets"] != null
+          ? decodeList(
+              json["buckets"],
+              path,
+              "buckets",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["buckets"],
+      config:
+        json["config"] != null
+          ? decodeString(json["config"], path, "config")
+          : json["config"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
       egress:
         json["egress"] != null
-          ? NextflowEgressRequestSerializer.parse(json["egress"])
+          ? NextflowEgressRequestSerializer.parse(
+              json["egress"],
+              decodePath(path, "egress")
+            )
           : json["egress"],
       head:
         json["head"] != null
-          ? NextflowHeadRequestSerializer.parse(json["head"])
+          ? NextflowHeadRequestSerializer.parse(json["head"], decodePath(path, "head"))
           : json["head"],
-      runtimeImage: json["runtime_image"],
+      runtimeImage:
+        json["runtime_image"] != null
+          ? decodeString(json["runtime_image"], path, "runtime_image")
+          : json["runtime_image"],
       scm:
         json["scm"] != null
-          ? NextflowScmRequestSerializer.parse(json["scm"])
+          ? NextflowScmRequestSerializer.parse(json["scm"], decodePath(path, "scm"))
           : json["scm"],
       storage:
         json["storage"] != null
-          ? NextflowStorageRequestSerializer.parse(json["storage"])
+          ? NextflowStorageRequestSerializer.parse(
+              json["storage"],
+              decodePath(path, "storage")
+            )
           : json["storage"],
-      tags: json["tags"],
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : json["tags"],
       taskQuota:
         json["task_quota"] != null
-          ? NextflowTaskQuotaRequestSerializer.parse(json["task_quota"])
+          ? NextflowTaskQuotaRequestSerializer.parse(
+              json["task_quota"],
+              decodePath(path, "task_quota")
+            )
           : json["task_quota"],
     };
   },

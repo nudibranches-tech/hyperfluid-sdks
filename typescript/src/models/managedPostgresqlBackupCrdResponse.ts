@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface ManagedPostgresqlBackupCrdResponse {
   backupId?: string | null | undefined;
@@ -16,7 +17,8 @@ export interface ManagedPostgresqlBackupCrdResponse {
 
 /** Converts `ManagedPostgresqlBackupCrdResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlBackupCrdResponseSerializer = {
-  parse(json: any): ManagedPostgresqlBackupCrdResponse {
+  parse(json: any, path = "$"): ManagedPostgresqlBackupCrdResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "backup_id",
@@ -30,16 +32,40 @@ export const ManagedPostgresqlBackupCrdResponseSerializer = {
         "stopped_at",
         "target",
       ]),
-      backupId: json["backup_id"],
-      backupName: json["backup_name"],
-      clusterName: json["cluster_name"],
-      cnpgBackupName: json["cnpg_backup_name"],
-      error: json["error"],
-      method: json["method"],
-      phase: json["phase"],
-      startedAt: json["started_at"],
-      stoppedAt: json["stopped_at"],
-      target: json["target"],
+      backupId:
+        json["backup_id"] != null
+          ? decodeString(json["backup_id"], path, "backup_id")
+          : json["backup_id"],
+      backupName:
+        json["backup_name"] != null
+          ? decodeString(json["backup_name"], path, "backup_name")
+          : json["backup_name"],
+      clusterName: decodeString(json["cluster_name"], path, "cluster_name"),
+      cnpgBackupName:
+        json["cnpg_backup_name"] != null
+          ? decodeString(json["cnpg_backup_name"], path, "cnpg_backup_name")
+          : json["cnpg_backup_name"],
+      error:
+        json["error"] != null
+          ? decodeString(json["error"], path, "error")
+          : json["error"],
+      method: decodeString(json["method"], path, "method"),
+      phase:
+        json["phase"] != null
+          ? decodeString(json["phase"], path, "phase")
+          : json["phase"],
+      startedAt:
+        json["started_at"] != null
+          ? decodeString(json["started_at"], path, "started_at")
+          : json["started_at"],
+      stoppedAt:
+        json["stopped_at"] != null
+          ? decodeString(json["stopped_at"], path, "stopped_at")
+          : json["stopped_at"],
+      target:
+        json["target"] != null
+          ? decodeString(json["target"], path, "target")
+          : json["target"],
     };
   },
 

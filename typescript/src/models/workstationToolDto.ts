@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface WorkstationToolDto {
   /** Package manager: `apt`, `pip`, `pipx`, `npm`, `cargo`. */
@@ -10,11 +11,12 @@ export interface WorkstationToolDto {
 
 /** Converts `WorkstationToolDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkstationToolDtoSerializer = {
-  parse(json: any): WorkstationToolDto {
+  parse(json: any, path = "$"): WorkstationToolDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["manager", "name"]),
-      manager: json["manager"],
-      name: json["name"],
+      manager: decodeString(json["manager"], path, "manager"),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

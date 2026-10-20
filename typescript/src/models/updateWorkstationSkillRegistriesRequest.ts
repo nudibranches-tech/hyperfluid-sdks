@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type SkillRegistryRefDto,
   SkillRegistryRefDtoSerializer,
@@ -16,11 +17,16 @@ export interface UpdateWorkstationSkillRegistriesRequest {
 
 /** Converts `UpdateWorkstationSkillRegistriesRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateWorkstationSkillRegistriesRequestSerializer = {
-  parse(json: any): UpdateWorkstationSkillRegistriesRequest {
+  parse(json: any, path = "$"): UpdateWorkstationSkillRegistriesRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["skill_registries"]),
-      skillRegistries: json["skill_registries"].map((item: any) =>
-        SkillRegistryRefDtoSerializer.parse(item)
+      skillRegistries: decodeList(
+        json["skill_registries"],
+        path,
+        "skill_registries",
+        (item: any, p: string, i: number) =>
+          SkillRegistryRefDtoSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

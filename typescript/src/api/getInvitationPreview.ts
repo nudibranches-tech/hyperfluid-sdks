@@ -24,6 +24,7 @@ export class GetInvitationPreview {
     const request = new HyperfluidRequest("GET", "/api/v1/invitations/{token}/preview");
 
     request.setPathParam("token", token);
+    request.setSecurity([]);
     return request.send(
       this.requestCtx,
       InvitationPreviewSerializer.parse,

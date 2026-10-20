@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** What the caller must do next to hold a usable preview capability. */
 export interface AuthorizePreviewResponse {
   /**
@@ -23,10 +24,14 @@ export interface AuthorizePreviewResponse {
 
 /** Converts `AuthorizePreviewResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuthorizePreviewResponseSerializer = {
-  parse(json: any): AuthorizePreviewResponse {
+  parse(json: any, path = "$"): AuthorizePreviewResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["handoff_url"]),
-      handoffUrl: json["handoff_url"],
+      handoffUrl:
+        json["handoff_url"] != null
+          ? decodeString(json["handoff_url"], path, "handoff_url")
+          : json["handoff_url"],
     };
   },
 

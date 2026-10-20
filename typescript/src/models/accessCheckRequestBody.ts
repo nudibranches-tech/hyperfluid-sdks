@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import { type AccessCheckItem, AccessCheckItemSerializer } from "./accessCheckItem.js";
 
 export interface AccessCheckRequestBody {
@@ -8,10 +9,17 @@ export interface AccessCheckRequestBody {
 
 /** Converts `AccessCheckRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AccessCheckRequestBodySerializer = {
-  parse(json: any): AccessCheckRequestBody {
+  parse(json: any, path = "$"): AccessCheckRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["checks"]),
-      checks: json["checks"].map((item: any) => AccessCheckItemSerializer.parse(item)),
+      checks: decodeList(
+        json["checks"],
+        path,
+        "checks",
+        (item: any, p: string, i: number) =>
+          AccessCheckItemSerializer.parse(item, decodePath(p, i))
+      ),
     };
   },
 

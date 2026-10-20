@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ModelConfig, ModelConfigSerializer } from "./modelConfig.js";
 import { type ModelResources, ModelResourcesSerializer } from "./modelResources.js";
 import { type ModelRuntime, ModelRuntimeSerializer } from "./modelRuntime.js";
@@ -47,7 +54,8 @@ export interface ModelServingResponse {
 
 /** Converts `ModelServingResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ModelServingResponseSerializer = {
-  parse(json: any): ModelServingResponse {
+  parse(json: any, path = "$"): ModelServingResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "config",
@@ -65,23 +73,38 @@ export const ModelServingResponseSerializer = {
         "runtime",
         "total_replicas",
       ]),
-      config: ModelConfigSerializer.parse(json["config"]),
-      displayName: json["display_name"],
-      enabled: json["enabled"],
-      endpoint: json["endpoint"],
-      message: json["message"],
-      modelId: json["model_id"],
-      modelType: ModelTypeSerializer.parse(json["model_type"]),
-      name: json["name"],
+      config: ModelConfigSerializer.parse(json["config"], decodePath(path, "config")),
+      displayName: decodeString(json["display_name"], path, "display_name"),
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      endpoint:
+        json["endpoint"] != null
+          ? decodeString(json["endpoint"], path, "endpoint")
+          : json["endpoint"],
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      modelId: decodeString(json["model_id"], path, "model_id"),
+      modelType: ModelTypeSerializer.parse(
+        json["model_type"],
+        decodePath(path, "model_type")
+      ),
+      name: decodeString(json["name"], path, "name"),
       phase:
         json["phase"] != null
-          ? ModelServingPhaseSerializer.parse(json["phase"])
+          ? ModelServingPhaseSerializer.parse(json["phase"], decodePath(path, "phase"))
           : json["phase"],
-      readyReplicas: json["ready_replicas"],
-      reason: json["reason"],
-      resources: ModelResourcesSerializer.parse(json["resources"]),
-      runtime: ModelRuntimeSerializer.parse(json["runtime"]),
-      totalReplicas: json["total_replicas"],
+      readyReplicas: decodeInteger(json["ready_replicas"], path, "ready_replicas"),
+      reason:
+        json["reason"] != null
+          ? decodeString(json["reason"], path, "reason")
+          : json["reason"],
+      resources: ModelResourcesSerializer.parse(
+        json["resources"],
+        decodePath(path, "resources")
+      ),
+      runtime: ModelRuntimeSerializer.parse(json["runtime"], decodePath(path, "runtime")),
+      totalReplicas: decodeInteger(json["total_replicas"], path, "total_replicas"),
     };
   },
 

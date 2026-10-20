@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Lifecycle phase of an import. `Downloading` / `Restoring` are read off the
  * Job pod's init (`fetch`) vs main (`restore`) container state.
@@ -17,8 +18,8 @@ export type ManagedPostgresqlImportPhase =
 
 /** Converts `ManagedPostgresqlImportPhase` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlImportPhaseSerializer = {
-  parse(json: any): ManagedPostgresqlImportPhase {
-    return json;
+  parse(json: any, path = "$"): ManagedPostgresqlImportPhase {
+    return decodeString(json, path);
   },
 
   serialize(value: ManagedPostgresqlImportPhase): any {

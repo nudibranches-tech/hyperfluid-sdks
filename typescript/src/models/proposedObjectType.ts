@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ProposedProperty, ProposedPropertySerializer } from "./proposedProperty.js";
 /**
  * One proposed [`ObjectType`], ungrounded (no `id`/`organization_id` — those
@@ -17,7 +18,8 @@ export interface ProposedObjectType {
 
 /** Converts `ProposedObjectType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ProposedObjectTypeSerializer = {
-  parse(json: any): ProposedObjectType {
+  parse(json: any, path = "$"): ProposedObjectType {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "api_name",
@@ -28,14 +30,28 @@ export const ProposedObjectTypeSerializer = {
         "primary_key_column",
         "properties",
       ]),
-      apiName: json["api_name"],
-      backingTable: json["backing_table"],
-      description: json["description"],
-      displayName: json["display_name"],
-      pluralDisplayName: json["plural_display_name"],
-      primaryKeyColumn: json["primary_key_column"],
-      properties: json["properties"].map((item: any) =>
-        ProposedPropertySerializer.parse(item)
+      apiName: decodeString(json["api_name"], path, "api_name"),
+      backingTable: decodeString(json["backing_table"], path, "backing_table"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName: decodeString(json["display_name"], path, "display_name"),
+      pluralDisplayName:
+        json["plural_display_name"] != null
+          ? decodeString(json["plural_display_name"], path, "plural_display_name")
+          : json["plural_display_name"],
+      primaryKeyColumn: decodeString(
+        json["primary_key_column"],
+        path,
+        "primary_key_column"
+      ),
+      properties: decodeList(
+        json["properties"],
+        path,
+        "properties",
+        (item: any, p: string, i: number) =>
+          ProposedPropertySerializer.parse(item, decodePath(p, i))
       ),
     };
   },

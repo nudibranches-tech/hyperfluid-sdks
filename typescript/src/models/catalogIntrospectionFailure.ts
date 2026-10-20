@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type CatalogFailureKind,
   CatalogFailureKindSerializer,
@@ -19,12 +20,13 @@ export interface CatalogIntrospectionFailure {
 
 /** Converts `CatalogIntrospectionFailure` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CatalogIntrospectionFailureSerializer = {
-  parse(json: any): CatalogIntrospectionFailure {
+  parse(json: any, path = "$"): CatalogIntrospectionFailure {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["catalog_name", "error", "kind"]),
-      catalogName: json["catalog_name"],
-      error: json["error"],
-      kind: CatalogFailureKindSerializer.parse(json["kind"]),
+      catalogName: decodeString(json["catalog_name"], path, "catalog_name"),
+      error: decodeString(json["error"], path, "error"),
+      kind: CatalogFailureKindSerializer.parse(json["kind"], decodePath(path, "kind")),
     };
   },
 

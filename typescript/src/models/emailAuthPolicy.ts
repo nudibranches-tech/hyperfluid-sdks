@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * How the pipeline responds to email authentication failures (SPF/DKIM/DMARC).
  * Verdicts are always recorded in attachment metadata regardless of policy.
@@ -14,8 +15,8 @@ export type EmailAuthPolicy =
 
 /** Converts `EmailAuthPolicy` values from (`parse`) and to (`serialize`) their JSON form. */
 export const EmailAuthPolicySerializer = {
-  parse(json: any): EmailAuthPolicy {
-    return json;
+  parse(json: any, path = "$"): EmailAuthPolicy {
+    return decodeString(json, path);
   },
 
   serialize(value: EmailAuthPolicy): any {

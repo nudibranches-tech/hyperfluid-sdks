@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ImportedColumn, ImportedColumnSerializer } from "./importedColumn.js";
 
 export interface SheetPreview {
@@ -25,7 +32,8 @@ export interface SheetPreview {
 
 /** Converts `SheetPreview` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SheetPreviewSerializer = {
-  parse(json: any): SheetPreview {
+  parse(json: any, path = "$"): SheetPreview {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "columns",
@@ -37,14 +45,37 @@ export const SheetPreviewSerializer = {
         "rows",
         "total_rows",
       ]),
-      columns: json["columns"].map((item: any) => ImportedColumnSerializer.parse(item)),
-      error: json["error"],
-      firstRow: json["first_row"],
-      headerRow: json["header_row"],
-      lastRow: json["last_row"],
-      name: json["name"],
-      rows: json["rows"],
-      totalRows: json["total_rows"],
+      columns: decodeList(
+        json["columns"],
+        path,
+        "columns",
+        (item: any, p: string, i: number) =>
+          ImportedColumnSerializer.parse(item, decodePath(p, i))
+      ),
+      error:
+        json["error"] != null
+          ? decodeString(json["error"], path, "error")
+          : json["error"],
+      firstRow:
+        json["first_row"] != null
+          ? decodeInteger(json["first_row"], path, "first_row")
+          : json["first_row"],
+      headerRow:
+        json["header_row"] != null
+          ? decodeInteger(json["header_row"], path, "header_row")
+          : json["header_row"],
+      lastRow:
+        json["last_row"] != null
+          ? decodeInteger(json["last_row"], path, "last_row")
+          : json["last_row"],
+      name:
+        json["name"] != null ? decodeString(json["name"], path, "name") : json["name"],
+      rows: decodeList(json["rows"], path, "rows", (item: any, p: string, i: number) =>
+        decodeList(item, p, i, (item: any, p: string, i: number) =>
+          item == null ? null : decodeString(item, p, i)
+        )
+      ),
+      totalRows: decodeInteger(json["total_rows"], path, "total_rows"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type ContextualRestrictionResponse,
   ContextualRestrictionResponseSerializer,
@@ -11,11 +12,16 @@ export interface ListContextualRestrictionsResponse {
 
 /** Converts `ListContextualRestrictionsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ListContextualRestrictionsResponseSerializer = {
-  parse(json: any): ListContextualRestrictionsResponse {
+  parse(json: any, path = "$"): ListContextualRestrictionsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["restrictions"]),
-      restrictions: json["restrictions"].map((item: any) =>
-        ContextualRestrictionResponseSerializer.parse(item)
+      restrictions: decodeList(
+        json["restrictions"],
+        path,
+        "restrictions",
+        (item: any, p: string, i: number) =>
+          ContextualRestrictionResponseSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

@@ -28,6 +28,7 @@ import {
   type SignComputeDockSshKeyResponse,
   SignComputeDockSshKeyResponseSerializer,
 } from "../models/signComputeDockSshKeyResponse.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -159,7 +160,10 @@ export class ComputeDocks {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => ComputeDockResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          ComputeDockResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

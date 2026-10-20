@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type PipelineDetailField,
   PipelineDetailFieldSerializer,
@@ -29,15 +30,26 @@ export interface PipelineDetailGroup {
 
 /** Converts `PipelineDetailGroup` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineDetailGroupSerializer = {
-  parse(json: any): PipelineDetailGroup {
+  parse(json: any, path = "$"): PipelineDetailGroup {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["description", "fields", "step_type", "title"]),
-      description: json["description"],
-      fields: json["fields"].map((item: any) =>
-        PipelineDetailFieldSerializer.parse(item)
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      fields: decodeList(
+        json["fields"],
+        path,
+        "fields",
+        (item: any, p: string, i: number) =>
+          PipelineDetailFieldSerializer.parse(item, decodePath(p, i))
       ),
-      stepType: json["step_type"],
-      title: json["title"],
+      stepType:
+        json["step_type"] != null
+          ? decodeString(json["step_type"], path, "step_type")
+          : json["step_type"],
+      title: decodeString(json["title"], path, "title"),
     };
   },
 

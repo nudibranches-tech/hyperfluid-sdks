@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeInteger, decodeObject, decodePath } from "../decode.js";
 import {
   type IcebergHealthScan,
   IcebergHealthScanSerializer,
@@ -36,7 +36,8 @@ export interface IcebergHealthSummary {
 
 /** Converts `IcebergHealthSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IcebergHealthSummarySerializer = {
-  parse(json: any): IcebergHealthSummary {
+  parse(json: any, path = "$"): IcebergHealthSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "delete_files_total",
@@ -52,27 +53,46 @@ export const IcebergHealthSummarySerializer = {
         "tables_unknown",
         "tables_warning",
       ]),
-      deleteFilesTotal: json["delete_files_total"],
+      deleteFilesTotal: decodeInteger(
+        json["delete_files_total"],
+        path,
+        "delete_files_total"
+      ),
       lastScan:
         json["last_scan"] != null
-          ? IcebergHealthScanSerializer.parse(json["last_scan"])
+          ? IcebergHealthScanSerializer.parse(
+              json["last_scan"],
+              decodePath(path, "last_scan")
+            )
           : json["last_scan"],
       newestMeasuredAt:
         json["newest_measured_at"] != null
-          ? parseDateTime(json["newest_measured_at"])
+          ? decodeDateTime(json["newest_measured_at"], path, "newest_measured_at")
           : json["newest_measured_at"],
       oldestMeasuredAt:
         json["oldest_measured_at"] != null
-          ? parseDateTime(json["oldest_measured_at"])
+          ? decodeDateTime(json["oldest_measured_at"], path, "oldest_measured_at")
           : json["oldest_measured_at"],
-      reclaimableFiles: json["reclaimable_files"],
-      smallFilesTotal: json["small_files_total"],
-      tablesCritical: json["tables_critical"],
-      tablesHealthy: json["tables_healthy"],
-      tablesMeasured: json["tables_measured"],
-      tablesNeedingAttentionOutOfScope: json["tables_needing_attention_out_of_scope"],
-      tablesUnknown: json["tables_unknown"],
-      tablesWarning: json["tables_warning"],
+      reclaimableFiles: decodeInteger(
+        json["reclaimable_files"],
+        path,
+        "reclaimable_files"
+      ),
+      smallFilesTotal: decodeInteger(
+        json["small_files_total"],
+        path,
+        "small_files_total"
+      ),
+      tablesCritical: decodeInteger(json["tables_critical"], path, "tables_critical"),
+      tablesHealthy: decodeInteger(json["tables_healthy"], path, "tables_healthy"),
+      tablesMeasured: decodeInteger(json["tables_measured"], path, "tables_measured"),
+      tablesNeedingAttentionOutOfScope: decodeInteger(
+        json["tables_needing_attention_out_of_scope"],
+        path,
+        "tables_needing_attention_out_of_scope"
+      ),
+      tablesUnknown: decodeInteger(json["tables_unknown"], path, "tables_unknown"),
+      tablesWarning: decodeInteger(json["tables_warning"], path, "tables_warning"),
     };
   },
 

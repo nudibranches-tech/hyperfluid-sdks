@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * What class of failure hit a catalog.
  *
@@ -18,8 +19,8 @@ export type CatalogFailureKind =
 
 /** Converts `CatalogFailureKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CatalogFailureKindSerializer = {
-  parse(json: any): CatalogFailureKind {
-    return json;
+  parse(json: any, path = "$"): CatalogFailureKind {
+    return decodeString(json, path);
   },
 
   serialize(value: CatalogFailureKind): any {

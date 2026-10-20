@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type ScopedBucketRequest,
   ScopedBucketRequestSerializer,
@@ -26,15 +27,31 @@ export interface IssueScopedS3KeyRequest {
 
 /** Converts `IssueScopedS3KeyRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IssueScopedS3KeyRequestSerializer = {
-  parse(json: any): IssueScopedS3KeyRequest {
+  parse(json: any, path = "$"): IssueScopedS3KeyRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["label", "permissions", "scopes", "zone_id"]),
-      label: json["label"],
-      permissions: json["permissions"],
-      scopes: json["scopes"].map((item: any) =>
-        ScopedBucketRequestSerializer.parse(item)
+      label:
+        json["label"] != null
+          ? decodeString(json["label"], path, "label")
+          : json["label"],
+      permissions: decodeList(
+        json["permissions"],
+        path,
+        "permissions",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
       ),
-      zoneId: json["zone_id"],
+      scopes: decodeList(
+        json["scopes"],
+        path,
+        "scopes",
+        (item: any, p: string, i: number) =>
+          ScopedBucketRequestSerializer.parse(item, decodePath(p, i))
+      ),
+      zoneId:
+        json["zone_id"] != null
+          ? decodeString(json["zone_id"], path, "zone_id")
+          : json["zone_id"],
     };
   },
 

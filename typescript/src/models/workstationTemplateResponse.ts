@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type WorkstationTemplateScopeDto,
   WorkstationTemplateScopeDtoSerializer,
@@ -35,7 +36,8 @@ export interface WorkstationTemplateResponse {
 
 /** Converts `WorkstationTemplateResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkstationTemplateResponseSerializer = {
-  parse(json: any): WorkstationTemplateResponse {
+  parse(json: any, path = "$"): WorkstationTemplateResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "baseImage",
@@ -51,20 +53,43 @@ export const WorkstationTemplateResponseSerializer = {
         "tooling",
         "version",
       ]),
-      baseImage: json["baseImage"],
-      description: json["description"],
-      displayName: json["displayName"],
-      icon: json["icon"],
-      language: json["language"],
-      name: json["name"],
-      organizationId: json["organizationId"],
-      ownerUserId: json["ownerUserId"],
-      scope: WorkstationTemplateScopeDtoSerializer.parse(json["scope"]),
-      setupScript: json["setupScript"],
-      tooling: json["tooling"].map((item: any) =>
-        WorkstationToolDtoSerializer.parse(item)
+      baseImage: decodeString(json["baseImage"], path, "baseImage"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName: decodeString(json["displayName"], path, "displayName"),
+      icon:
+        json["icon"] != null ? decodeString(json["icon"], path, "icon") : json["icon"],
+      language:
+        json["language"] != null
+          ? decodeString(json["language"], path, "language")
+          : json["language"],
+      name: decodeString(json["name"], path, "name"),
+      organizationId:
+        json["organizationId"] != null
+          ? decodeString(json["organizationId"], path, "organizationId")
+          : json["organizationId"],
+      ownerUserId:
+        json["ownerUserId"] != null
+          ? decodeString(json["ownerUserId"], path, "ownerUserId")
+          : json["ownerUserId"],
+      scope: WorkstationTemplateScopeDtoSerializer.parse(
+        json["scope"],
+        decodePath(path, "scope")
       ),
-      version: json["version"],
+      setupScript:
+        json["setupScript"] != null
+          ? decodeString(json["setupScript"], path, "setupScript")
+          : json["setupScript"],
+      tooling: decodeList(
+        json["tooling"],
+        path,
+        "tooling",
+        (item: any, p: string, i: number) =>
+          WorkstationToolDtoSerializer.parse(item, decodePath(p, i))
+      ),
+      version: decodeString(json["version"], path, "version"),
     };
   },
 

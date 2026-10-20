@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** The Trino type a column is created with. */
 export const ImportColumnType = {
   Varchar: "varchar",
@@ -14,8 +15,8 @@ export type ImportColumnType =
 
 /** Converts `ImportColumnType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ImportColumnTypeSerializer = {
-  parse(json: any): ImportColumnType {
-    return json;
+  parse(json: any, path = "$"): ImportColumnType {
+    return decodeString(json, path);
   },
 
   serialize(value: ImportColumnType): any {

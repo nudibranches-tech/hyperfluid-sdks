@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * One catalog repository entry, already filtered to a project the caller can
  * pull from.
@@ -20,13 +21,14 @@ export interface CatalogRepositoryResponse {
 
 /** Converts `CatalogRepositoryResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CatalogRepositoryResponseSerializer = {
-  parse(json: any): CatalogRepositoryResponse {
+  parse(json: any, path = "$"): CatalogRepositoryResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["harbor", "image", "project", "repository"]),
-      harbor: json["harbor"],
-      image: json["image"],
-      project: json["project"],
-      repository: json["repository"],
+      harbor: decodeString(json["harbor"], path, "harbor"),
+      image: decodeString(json["image"], path, "image"),
+      project: decodeString(json["project"], path, "project"),
+      repository: decodeString(json["repository"], path, "repository"),
     };
   },
 

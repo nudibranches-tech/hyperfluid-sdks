@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Lifecycle status of the pool, derived from the CR `.status` subresource. */
 export interface GithubRunnerStatusResponse {
   /** Total live runner pods (idle + busy). */
@@ -35,7 +36,8 @@ export interface GithubRunnerStatusResponse {
 
 /** Converts `GithubRunnerStatusResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GithubRunnerStatusResponseSerializer = {
-  parse(json: any): GithubRunnerStatusResponse {
+  parse(json: any, path = "$"): GithubRunnerStatusResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "current_runners",
@@ -46,13 +48,22 @@ export const GithubRunnerStatusResponseSerializer = {
         "runner_scale_set_name",
         "running_runners",
       ]),
-      currentRunners: json["current_runners"],
-      failedRunners: json["failed_runners"],
-      message: json["message"],
-      pendingRunners: json["pending_runners"],
-      phase: json["phase"],
-      runnerScaleSetName: json["runner_scale_set_name"],
-      runningRunners: json["running_runners"],
+      currentRunners: decodeInteger(json["current_runners"], path, "current_runners"),
+      failedRunners: decodeInteger(json["failed_runners"], path, "failed_runners"),
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      pendingRunners: decodeInteger(json["pending_runners"], path, "pending_runners"),
+      phase:
+        json["phase"] != null
+          ? decodeString(json["phase"], path, "phase")
+          : json["phase"],
+      runnerScaleSetName:
+        json["runner_scale_set_name"] != null
+          ? decodeString(json["runner_scale_set_name"], path, "runner_scale_set_name")
+          : json["runner_scale_set_name"],
+      runningRunners: decodeInteger(json["running_runners"], path, "running_runners"),
     };
   },
 

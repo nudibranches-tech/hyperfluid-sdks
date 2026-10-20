@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * How the user answered an opencode permission prompt. Mirrors opencode's
  * reply endpoint contract: `once` allows this single invocation, `always`
@@ -16,8 +17,8 @@ export type PermissionReply =
 
 /** Converts `PermissionReply` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PermissionReplySerializer = {
-  parse(json: any): PermissionReply {
-    return json;
+  parse(json: any, path = "$"): PermissionReply {
+    return decodeString(json, path);
   },
 
   serialize(value: PermissionReply): any {

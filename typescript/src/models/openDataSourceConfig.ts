@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** Open Data connector source configuration */
 export interface OpenDataSourceConfig {
   /** Dataset identifier from the open data catalog (e.g., "rnic") */
@@ -8,10 +9,11 @@ export interface OpenDataSourceConfig {
 
 /** Converts `OpenDataSourceConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OpenDataSourceConfigSerializer = {
-  parse(json: any): OpenDataSourceConfig {
+  parse(json: any, path = "$"): OpenDataSourceConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["dataset_id"]),
-      datasetId: json["dataset_id"],
+      datasetId: decodeString(json["dataset_id"], path, "dataset_id"),
     };
   },
 

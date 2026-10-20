@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type FileMountSourceInput,
   FileMountSourceInputSerializer,
@@ -22,12 +23,17 @@ export interface FileMountInput {
 
 /** Converts `FileMountInput` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FileMountInputSerializer = {
-  parse(json: any): FileMountInput {
+  parse(json: any, path = "$"): FileMountInput {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["mode", "mount_path", "source"]),
-      mode: json["mode"],
-      mountPath: json["mount_path"],
-      source: FileMountSourceInputSerializer.parse(json["source"]),
+      mode:
+        json["mode"] != null ? decodeString(json["mode"], path, "mode") : json["mode"],
+      mountPath: decodeString(json["mount_path"], path, "mount_path"),
+      source: FileMountSourceInputSerializer.parse(
+        json["source"],
+        decodePath(path, "source")
+      ),
     };
   },
 

@@ -1,6 +1,14 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type SkillRegistryScopeDto,
   SkillRegistryScopeDtoSerializer,
@@ -46,7 +54,8 @@ export interface SkillRegistryResponse {
 
 /** Converts `SkillRegistryResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SkillRegistryResponseSerializer = {
-  parse(json: any): SkillRegistryResponse {
+  parse(json: any, path = "$"): SkillRegistryResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "auto_attach",
@@ -62,23 +71,41 @@ export const SkillRegistryResponseSerializer = {
         "skills",
         "updated_at",
       ]),
-      autoAttach: json["auto_attach"],
+      autoAttach: decodeBoolean(json["auto_attach"], path, "auto_attach"),
       createdAt:
         json["created_at"] != null
-          ? parseDateTime(json["created_at"])
+          ? decodeDateTime(json["created_at"], path, "created_at")
           : json["created_at"],
-      description: json["description"],
-      displayName: json["display_name"],
-      id: json["id"],
-      name: json["name"],
-      readOnly: json["read_only"],
-      revision: json["revision"],
-      rootDoc: json["root_doc"],
-      scope: SkillRegistryScopeDtoSerializer.parse(json["scope"]),
-      skills: json["skills"].map((item: any) => SkillResponseSerializer.parse(item)),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName:
+        json["display_name"] != null
+          ? decodeString(json["display_name"], path, "display_name")
+          : json["display_name"],
+      id: json["id"] != null ? decodeString(json["id"], path, "id") : json["id"],
+      name: decodeString(json["name"], path, "name"),
+      readOnly: decodeBoolean(json["read_only"], path, "read_only"),
+      revision: decodeInteger(json["revision"], path, "revision"),
+      rootDoc:
+        json["root_doc"] != null
+          ? decodeString(json["root_doc"], path, "root_doc")
+          : json["root_doc"],
+      scope: SkillRegistryScopeDtoSerializer.parse(
+        json["scope"],
+        decodePath(path, "scope")
+      ),
+      skills: decodeList(
+        json["skills"],
+        path,
+        "skills",
+        (item: any, p: string, i: number) =>
+          SkillResponseSerializer.parse(item, decodePath(p, i))
+      ),
       updatedAt:
         json["updated_at"] != null
-          ? parseDateTime(json["updated_at"])
+          ? decodeDateTime(json["updated_at"], path, "updated_at")
           : json["updated_at"],
     };
   },

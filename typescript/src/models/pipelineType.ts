@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const PipelineType = {
   Markitdown: "Markitdown",
@@ -21,8 +22,8 @@ export type PipelineType =
 
 /** Converts `PipelineType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineTypeSerializer = {
-  parse(json: any): PipelineType {
-    return json;
+  parse(json: any, path = "$"): PipelineType {
+    return decodeString(json, path);
   },
 
   serialize(value: PipelineType): any {

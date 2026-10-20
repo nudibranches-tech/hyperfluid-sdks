@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface TestOciLoginRequestBody {
   password: string;
@@ -10,12 +11,13 @@ export interface TestOciLoginRequestBody {
 
 /** Converts `TestOciLoginRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TestOciLoginRequestBodySerializer = {
-  parse(json: any): TestOciLoginRequestBody {
+  parse(json: any, path = "$"): TestOciLoginRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["password", "registry_url", "username"]),
-      password: json["password"],
-      registryUrl: json["registry_url"],
-      username: json["username"],
+      password: decodeString(json["password"], path, "password"),
+      registryUrl: decodeString(json["registry_url"], path, "registry_url"),
+      username: decodeString(json["username"], path, "username"),
     };
   },
 

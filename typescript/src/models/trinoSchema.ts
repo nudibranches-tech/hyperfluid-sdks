@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type HfTable, HfTableSerializer } from "./hfTable.js";
 
 export interface TrinoSchema {
@@ -9,11 +10,18 @@ export interface TrinoSchema {
 
 /** Converts `TrinoSchema` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TrinoSchemaSerializer = {
-  parse(json: any): TrinoSchema {
+  parse(json: any, path = "$"): TrinoSchema {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["schema_name", "tables"]),
-      schemaName: json["schema_name"],
-      tables: json["tables"].map((item: any) => HfTableSerializer.parse(item)),
+      schemaName: decodeString(json["schema_name"], path, "schema_name"),
+      tables: decodeList(
+        json["tables"],
+        path,
+        "tables",
+        (item: any, p: string, i: number) =>
+          HfTableSerializer.parse(item, decodePath(p, i))
+      ),
     };
   },
 

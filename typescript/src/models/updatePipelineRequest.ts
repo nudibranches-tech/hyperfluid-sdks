@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject } from "../decode.js";
 /** Request body for PATCH /organizations/{org_id}/pipelines/{pipeline_id} */
 export interface UpdatePipelineRequest {
   /**
@@ -19,11 +20,15 @@ export interface UpdatePipelineRequest {
 
 /** Converts `UpdatePipelineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdatePipelineRequestSerializer = {
-  parse(json: any): UpdatePipelineRequest {
+  parse(json: any, path = "$"): UpdatePipelineRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["max_duration_minutes", "suspend"]),
-      maxDurationMinutes: json["max_duration_minutes"],
-      suspend: json["suspend"],
+      maxDurationMinutes:
+        json["max_duration_minutes"] != null
+          ? decodeInteger(json["max_duration_minutes"], path, "max_duration_minutes")
+          : json["max_duration_minutes"],
+      suspend: decodeBoolean(json["suspend"], path, "suspend"),
     };
   },
 

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Bifrost event outcome (ADR-0022 event contract `status` field). */
 export const BifrostEventStatus = {
   Ok: "ok",
@@ -10,8 +11,8 @@ export type BifrostEventStatus =
 
 /** Converts `BifrostEventStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BifrostEventStatusSerializer = {
-  parse(json: any): BifrostEventStatus {
-    return json;
+  parse(json: any, path = "$"): BifrostEventStatus {
+    return decodeString(json, path);
   },
 
   serialize(value: BifrostEventStatus): any {

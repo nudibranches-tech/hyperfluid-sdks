@@ -38,6 +38,7 @@ export class OpenData {
   ): APIPromise<OpenDataCatalogResponse> {
     const request = new HyperfluidRequest("GET", "/api/v1/open-data/catalog");
 
+    request.setSecurity([]);
     return request.send(
       this.requestCtx,
       OpenDataCatalogResponseSerializer.parse,
@@ -54,6 +55,7 @@ export class OpenData {
   ): APIPromise<ListConnectorsResponse> {
     const request = new HyperfluidRequest("GET", "/api/v1/opendata/connectors");
 
+    request.setSecurity([]);
     return request.send(
       this.requestCtx,
       ListConnectorsResponseSerializer.parse,

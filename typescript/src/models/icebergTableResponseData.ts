@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeMap,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type CrdStatusSnapshot,
   CrdStatusSnapshotSerializer,
@@ -30,7 +36,8 @@ export interface IcebergTableResponseData {
 
 /** Converts `IcebergTableResponseData` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IcebergTableResponseDataSerializer = {
-  parse(json: any): IcebergTableResponseData {
+  parse(json: any, path = "$"): IcebergTableResponseData {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "annotations",
@@ -47,22 +54,27 @@ export const IcebergTableResponseDataSerializer = {
         "table_name",
         "updated_at",
       ]),
-      annotations: json["annotations"],
-      createdAt: parseDateTime(json["created_at"]),
-      creatorId: json["creator_id"],
-      dataContainerId: json["data_container_id"],
-      ddlStatement: json["ddl_statement"],
-      id: json["id"],
-      medallionTier: json["medallion_tier"],
-      schemaId: json["schema_id"],
-      schemaName: json["schema_name"],
-      source: ResourceSourceSerializer.parse(json["source"]),
+      annotations: decodeMap(
+        json["annotations"],
+        path,
+        "annotations",
+        (entry: any, p: string, key: string) => decodeString(entry, p, key)
+      ),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      creatorId: decodeString(json["creator_id"], path, "creator_id"),
+      dataContainerId: decodeString(json["data_container_id"], path, "data_container_id"),
+      ddlStatement: decodeString(json["ddl_statement"], path, "ddl_statement"),
+      id: decodeString(json["id"], path, "id"),
+      medallionTier: decodeString(json["medallion_tier"], path, "medallion_tier"),
+      schemaId: decodeString(json["schema_id"], path, "schema_id"),
+      schemaName: decodeString(json["schema_name"], path, "schema_name"),
+      source: ResourceSourceSerializer.parse(json["source"], decodePath(path, "source")),
       status:
         json["status"] != null
-          ? CrdStatusSnapshotSerializer.parse(json["status"])
+          ? CrdStatusSnapshotSerializer.parse(json["status"], decodePath(path, "status"))
           : json["status"],
-      tableName: json["table_name"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      tableName: decodeString(json["table_name"], path, "table_name"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

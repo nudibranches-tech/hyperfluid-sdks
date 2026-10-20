@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * A named, one-click permission policy. `Default` mirrors the workstation's
  * provisioned policy (write-class → ask, read-class → allow); `AllowAll` is the
@@ -18,8 +19,8 @@ export type PolicyPreset =
 
 /** Converts `PolicyPreset` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PolicyPresetSerializer = {
-  parse(json: any): PolicyPreset {
-    return json;
+  parse(json: any, path = "$"): PolicyPreset {
+    return decodeString(json, path);
   },
 
   serialize(value: PolicyPreset): any {

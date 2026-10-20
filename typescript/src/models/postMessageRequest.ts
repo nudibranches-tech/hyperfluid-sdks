@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type MessageAttachment,
   MessageAttachmentSerializer,
@@ -21,7 +22,7 @@ export interface PostMessageRequest {
   content: string;
   /**
    * Model to run this turn on, as "providerID/modelID" (e.g.
-   * "openrouter/anthropic/claude-3.5-sonnet"). Split on the FIRST slash.
+   * "openrouter/<provider>/<model>"). Split on the FIRST slash.
    * Omitted → opencode uses the workstation default model.
    */
   model?: string | null | undefined;
@@ -29,18 +30,29 @@ export interface PostMessageRequest {
 
 /** Converts `PostMessageRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PostMessageRequestSerializer = {
-  parse(json: any): PostMessageRequest {
+  parse(json: any, path = "$"): PostMessageRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["agent", "attachments", "content", "model"]),
-      agent: json["agent"],
+      agent:
+        json["agent"] != null
+          ? decodeString(json["agent"], path, "agent")
+          : json["agent"],
       attachments:
         json["attachments"] != null
-          ? json["attachments"].map((item: any) =>
-              MessageAttachmentSerializer.parse(item)
+          ? decodeList(
+              json["attachments"],
+              path,
+              "attachments",
+              (item: any, p: string, i: number) =>
+                MessageAttachmentSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
-      content: json["content"],
-      model: json["model"],
+      content: decodeString(json["content"], path, "content"),
+      model:
+        json["model"] != null
+          ? decodeString(json["model"], path, "model")
+          : json["model"],
     };
   },
 

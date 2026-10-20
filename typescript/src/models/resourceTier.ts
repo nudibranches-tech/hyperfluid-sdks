@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Predefined resource tiers for container apps.
  *
@@ -41,8 +42,8 @@ export type ResourceTier =
 
 /** Converts `ResourceTier` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceTierSerializer = {
-  parse(json: any): ResourceTier {
-    return json;
+  parse(json: any, path = "$"): ResourceTier {
+    return decodeString(json, path);
   },
 
   serialize(value: ResourceTier): any {

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject } from "../decode.js";
 
 export interface UpdateDataDockInternetExposureRequestBody {
   /**
@@ -15,10 +16,15 @@ export interface UpdateDataDockInternetExposureRequestBody {
 
 /** Converts `UpdateDataDockInternetExposureRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateDataDockInternetExposureRequestBodySerializer = {
-  parse(json: any): UpdateDataDockInternetExposureRequestBody {
+  parse(json: any, path = "$"): UpdateDataDockInternetExposureRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["expose_to_internet"]),
-      exposeToInternet: json["expose_to_internet"],
+      exposeToInternet: decodeBoolean(
+        json["expose_to_internet"],
+        path,
+        "expose_to_internet"
+      ),
     };
   },
 

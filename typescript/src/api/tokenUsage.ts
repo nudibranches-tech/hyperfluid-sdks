@@ -3,19 +3,13 @@
 import type { MetricsRange } from "../models/metricsRange.js";
 import { type ModelUsage, ModelUsageSerializer } from "../models/modelUsage.js";
 import {
-  type ModelUsageTimePoint,
-  ModelUsageTimePointSerializer,
-} from "../models/modelUsageTimePoint.js";
-import {
   type PrincipalUsage,
   PrincipalUsageSerializer,
 } from "../models/principalUsage.js";
-import {
-  type PrincipalUsageTimePoint,
-  PrincipalUsageTimePointSerializer,
-} from "../models/principalUsageTimePoint.js";
 import type { UsageSource } from "../models/usageSource.js";
 import { type UsageSummary, UsageSummarySerializer } from "../models/usageSummary.js";
+import { decodeList, decodePath } from "../decode.js";
+import { TokenUsageTimeseries } from "./tokenUsageTimeseries.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -46,22 +40,17 @@ export interface TokenUsageRetrieveSummaryOptions {
   source?: UsageSource | undefined;
 }
 
-/** The query and header parameters of `listTimeseriesByModel`. */
-export interface TokenUsageListTimeseriesByModelOptions {
-  range?: MetricsRange | undefined;
-  source?: UsageSource | undefined;
-}
-
-/** The query and header parameters of `listTimeseriesByPrincipal`. */
-export interface TokenUsageListTimeseriesByPrincipalOptions {
-  range?: MetricsRange | undefined;
-  source?: UsageSource | undefined;
-}
-
 /** The token usage operations, reached through the client's `tokenUsage`. */
 export class TokenUsage {
+  private _timeseries?: TokenUsageTimeseries;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The timeseries operations. */
+  public get timeseries(): TokenUsageTimeseries {
+    this._timeseries ??= new TokenUsageTimeseries(this.requestCtx);
+    return this._timeseries;
+  }
 
   /** Token totals broken down by model. */
   public listByModel(
@@ -79,7 +68,10 @@ export class TokenUsage {
     request.setQueryParam("source", options?.source);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => ModelUsageSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          ModelUsageSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -100,7 +92,10 @@ export class TokenUsage {
     request.setQueryParam("source", options?.source);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => PrincipalUsageSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          PrincipalUsageSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -139,53 +134,5 @@ export class TokenUsage {
     request.setQueryParam("range", options?.range);
     request.setQueryParam("source", options?.source);
     return request.send(this.requestCtx, UsageSummarySerializer.parse, requestOptions);
-  }
-
-  /**
-   * Token consumption over the range, one point per (bucket, model) — the trend
-   * chart draws a series per model.
-   */
-  public listTimeseriesByModel(
-    organizationId: string,
-    options?: TokenUsageListTimeseriesByModelOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<ModelUsageTimePoint[]> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setQueryParam("range", options?.range);
-    request.setQueryParam("source", options?.source);
-    return request.send(
-      this.requestCtx,
-      (json: any[]) => json.map((item) => ModelUsageTimePointSerializer.parse(item)),
-      requestOptions
-    );
-  }
-
-  /**
-   * Token consumption over the range, one point per (bucket, principal) — the
-   * trend chart draws a series per api key / service account / user.
-   */
-  public listTimeseriesByPrincipal(
-    organizationId: string,
-    options?: TokenUsageListTimeseriesByPrincipalOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<PrincipalUsageTimePoint[]> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setQueryParam("range", options?.range);
-    request.setQueryParam("source", options?.source);
-    return request.send(
-      this.requestCtx,
-      (json: any[]) => json.map((item) => PrincipalUsageTimePointSerializer.parse(item)),
-      requestOptions
-    );
   }
 }

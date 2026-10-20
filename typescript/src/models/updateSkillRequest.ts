@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Patch a skill. `name` is absent by design — it is immutable (it is the
  * ConfigMap key and half of the `<registry>--<skill>` identity agents resolve
@@ -17,11 +18,18 @@ export interface UpdateSkillRequest {
 
 /** Converts `UpdateSkillRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateSkillRequestSerializer = {
-  parse(json: any): UpdateSkillRequest {
+  parse(json: any, path = "$"): UpdateSkillRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["content", "description"]),
-      content: json["content"],
-      description: json["description"],
+      content:
+        json["content"] != null
+          ? decodeString(json["content"], path, "content")
+          : json["content"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
     };
   },
 

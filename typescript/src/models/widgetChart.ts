@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import { type ChartEncodings, ChartEncodingsSerializer } from "./chartEncodings.js";
 import { type ChartOptions, ChartOptionsSerializer } from "./chartOptions.js";
 import { type ChartType, ChartTypeSerializer } from "./chartType.js";
@@ -12,17 +13,24 @@ export interface WidgetChart {
 
 /** Converts `WidgetChart` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WidgetChartSerializer = {
-  parse(json: any): WidgetChart {
+  parse(json: any, path = "$"): WidgetChart {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["chart_type", "encodings", "options"]),
-      chartType: ChartTypeSerializer.parse(json["chart_type"]),
+      chartType: ChartTypeSerializer.parse(
+        json["chart_type"],
+        decodePath(path, "chart_type")
+      ),
       encodings:
         json["encodings"] != null
-          ? ChartEncodingsSerializer.parse(json["encodings"])
+          ? ChartEncodingsSerializer.parse(
+              json["encodings"],
+              decodePath(path, "encodings")
+            )
           : undefined,
       options:
         json["options"] != null
-          ? ChartOptionsSerializer.parse(json["options"])
+          ? ChartOptionsSerializer.parse(json["options"], decodePath(path, "options"))
           : json["options"],
     };
   },

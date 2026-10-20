@@ -12,6 +12,7 @@ import {
   type DataDockCatalogInfo,
   DataDockCatalogInfoSerializer,
 } from "../models/dataDockCatalogInfo.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -37,7 +38,10 @@ export class SuperCatalogHandlers {
     request.setStyledPathParam("data_dock_id", dataDockId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => DataDockCatalogInfoSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          DataDockCatalogInfoSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

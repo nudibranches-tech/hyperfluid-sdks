@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type QuestionInfo, QuestionInfoSerializer } from "./questionInfo.js";
 /**
  * One opencode question request that is CURRENTLY pending (awaiting the
@@ -31,7 +32,8 @@ export interface PendingQuestion {
 
 /** Converts `PendingQuestion` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PendingQuestionSerializer = {
-  parse(json: any): PendingQuestion {
+  parse(json: any, path = "$"): PendingQuestion {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "call_id",
@@ -40,11 +42,23 @@ export const PendingQuestionSerializer = {
         "questions",
         "session_id",
       ]),
-      callId: json["call_id"],
-      id: json["id"],
-      messageId: json["message_id"],
-      questions: json["questions"].map((item: any) => QuestionInfoSerializer.parse(item)),
-      sessionId: json["session_id"],
+      callId:
+        json["call_id"] != null
+          ? decodeString(json["call_id"], path, "call_id")
+          : json["call_id"],
+      id: decodeString(json["id"], path, "id"),
+      messageId:
+        json["message_id"] != null
+          ? decodeString(json["message_id"], path, "message_id")
+          : json["message_id"],
+      questions: decodeList(
+        json["questions"],
+        path,
+        "questions",
+        (item: any, p: string, i: number) =>
+          QuestionInfoSerializer.parse(item, decodePath(p, i))
+      ),
+      sessionId: decodeString(json["session_id"], path, "session_id"),
     };
   },
 

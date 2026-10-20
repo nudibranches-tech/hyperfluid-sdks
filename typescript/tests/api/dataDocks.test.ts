@@ -39,30 +39,6 @@ test("data_docks.update", async () => {
   ]);
 });
 
-test("data_docks.retrieve_catalog", async () => {
-  const { client, requests } = mock({
-    status: 200,
-    contentType: "application/json",
-    body: '{"catalogs":[{"catalog_name":"sample","schemas":[{"schema_name":"sample","tables":[{"catalog_name":"sample","columns":[{"data_type":"Timestamp","name":"sample"}],"schema_name":"sample","table_name":"sample"}]}]}]}',
-  });
-  await client.dataDocks.retrieveCatalog("3fa85f64-5717-4562-b3fc-2c963f66afa6");
-  assert.deepEqual(requests, [
-    "GET /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalog",
-  ]);
-});
-
-test("data_docks.refresh_catalog", async () => {
-  const { client, requests } = mock({
-    status: 204,
-    contentType: null,
-    body: "",
-  });
-  await client.dataDocks.refreshCatalog("3fa85f64-5717-4562-b3fc-2c963f66afa6");
-  assert.deepEqual(requests, [
-    "POST /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalog/refresh",
-  ]);
-});
-
 test("data_docks.delete_crd", async () => {
   const { client, requests } = mock({
     status: 204,

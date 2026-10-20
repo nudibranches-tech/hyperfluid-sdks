@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * Audit payload for a preview session opened while the organization is in
  * audit mode with `PreviewPosture::Record`.
@@ -26,7 +27,8 @@ export interface WorkstationPreviewSessionLog {
 
 /** Converts `WorkstationPreviewSessionLog` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkstationPreviewSessionLogSerializer = {
-  parse(json: any): WorkstationPreviewSessionLog {
+  parse(json: any, path = "$"): WorkstationPreviewSessionLog {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "port",
@@ -35,11 +37,11 @@ export const WorkstationPreviewSessionLogSerializer = {
         "workstation_id",
         "workstation_name",
       ]),
-      port: json["port"],
-      resourceId: json["resource_id"],
-      ttlSeconds: json["ttl_seconds"],
-      workstationId: json["workstation_id"],
-      workstationName: json["workstation_name"],
+      port: decodeInteger(json["port"], path, "port"),
+      resourceId: decodeString(json["resource_id"], path, "resource_id"),
+      ttlSeconds: decodeInteger(json["ttl_seconds"], path, "ttl_seconds"),
+      workstationId: decodeString(json["workstation_id"], path, "workstation_id"),
+      workstationName: decodeString(json["workstation_name"], path, "workstation_name"),
     };
   },
 

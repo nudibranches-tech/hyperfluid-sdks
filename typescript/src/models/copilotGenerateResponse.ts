@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type CopilotWidgetProposal,
   CopilotWidgetProposalSerializer,
@@ -15,13 +16,21 @@ export interface CopilotGenerateResponse {
 
 /** Converts `CopilotGenerateResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CopilotGenerateResponseSerializer = {
-  parse(json: any): CopilotGenerateResponse {
+  parse(json: any, path = "$"): CopilotGenerateResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["model", "notes", "widgets"]),
-      model: json["model"],
-      notes: json["notes"],
-      widgets: json["widgets"].map((item: any) =>
-        CopilotWidgetProposalSerializer.parse(item)
+      model: decodeString(json["model"], path, "model"),
+      notes:
+        json["notes"] != null
+          ? decodeString(json["notes"], path, "notes")
+          : json["notes"],
+      widgets: decodeList(
+        json["widgets"],
+        path,
+        "widgets",
+        (item: any, p: string, i: number) =>
+          CopilotWidgetProposalSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

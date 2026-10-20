@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type CephZoneResponse, CephZoneResponseSerializer } from "./cephZoneResponse.js";
 import {
   type ConsoleConfigFeatureFlag,
@@ -66,7 +67,8 @@ export interface GetConsoleConfigResponse {
 
 /** Converts `GetConsoleConfigResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GetConsoleConfigResponseSerializer = {
-  parse(json: any): GetConsoleConfigResponse {
+  parse(json: any, path = "$"): GetConsoleConfigResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "app_version",
@@ -86,29 +88,74 @@ export const GetConsoleConfigResponseSerializer = {
         "preview_host_suffix",
         "sapience_api_url",
       ]),
-      appVersion: json["app_version"],
-      appsBaseDomain: json["apps_base_domain"],
-      bifrostApiUrl: json["bifrost_api_url"],
-      bifrostSqlEndpoint: json["bifrost_sql_endpoint"],
-      cephZones: json["ceph_zones"].map((item: any) =>
-        CephZoneResponseSerializer.parse(item)
+      appVersion: decodeString(json["app_version"], path, "app_version"),
+      appsBaseDomain:
+        json["apps_base_domain"] != null
+          ? decodeString(json["apps_base_domain"], path, "apps_base_domain")
+          : json["apps_base_domain"],
+      bifrostApiUrl: decodeString(json["bifrost_api_url"], path, "bifrost_api_url"),
+      bifrostSqlEndpoint: decodeString(
+        json["bifrost_sql_endpoint"],
+        path,
+        "bifrost_sql_endpoint"
       ),
-      consoleBaseDomain: json["console_base_domain"],
-      consolePublicUrl: json["console_public_url"],
-      consoleServiceAccountClientId: json["console_service_account_client_id"],
+      cephZones: decodeList(
+        json["ceph_zones"],
+        path,
+        "ceph_zones",
+        (item: any, p: string, i: number) =>
+          CephZoneResponseSerializer.parse(item, decodePath(p, i))
+      ),
+      consoleBaseDomain: decodeString(
+        json["console_base_domain"],
+        path,
+        "console_base_domain"
+      ),
+      consolePublicUrl: decodeString(
+        json["console_public_url"],
+        path,
+        "console_public_url"
+      ),
+      consoleServiceAccountClientId: decodeString(
+        json["console_service_account_client_id"],
+        path,
+        "console_service_account_client_id"
+      ),
       customDomainTarget:
         json["custom_domain_target"] != null
-          ? CustomDomainTargetResponseSerializer.parse(json["custom_domain_target"])
+          ? CustomDomainTargetResponseSerializer.parse(
+              json["custom_domain_target"],
+              decodePath(path, "custom_domain_target")
+            )
           : json["custom_domain_target"],
-      featureFlags: json["feature_flags"].map((item: any) =>
-        ConsoleConfigFeatureFlagSerializer.parse(item)
+      featureFlags: decodeList(
+        json["feature_flags"],
+        path,
+        "feature_flags",
+        (item: any, p: string, i: number) =>
+          ConsoleConfigFeatureFlagSerializer.parse(item, decodePath(p, i))
       ),
-      llmGatewayPublicUrl: json["llm_gateway_public_url"],
-      managedMail: ManagedMailConfigResponseSerializer.parse(json["managed_mail"]),
-      oidcBaseUrl: json["oidc_base_url"],
-      oidcExpectedAudiences: json["oidc_expected_audiences"],
-      previewHostSuffix: json["preview_host_suffix"],
-      sapienceApiUrl: json["sapience_api_url"],
+      llmGatewayPublicUrl: decodeString(
+        json["llm_gateway_public_url"],
+        path,
+        "llm_gateway_public_url"
+      ),
+      managedMail: ManagedMailConfigResponseSerializer.parse(
+        json["managed_mail"],
+        decodePath(path, "managed_mail")
+      ),
+      oidcBaseUrl: decodeString(json["oidc_base_url"], path, "oidc_base_url"),
+      oidcExpectedAudiences: decodeList(
+        json["oidc_expected_audiences"],
+        path,
+        "oidc_expected_audiences",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      previewHostSuffix:
+        json["preview_host_suffix"] != null
+          ? decodeString(json["preview_host_suffix"], path, "preview_host_suffix")
+          : json["preview_host_suffix"],
+      sapienceApiUrl: decodeString(json["sapience_api_url"], path, "sapience_api_url"),
     };
   },
 

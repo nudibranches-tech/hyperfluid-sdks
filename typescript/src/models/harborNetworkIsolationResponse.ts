@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import {
   type NetworkIsolationView,
   NetworkIsolationViewSerializer,
@@ -11,10 +12,14 @@ export interface HarborNetworkIsolationResponse {
 
 /** Converts `HarborNetworkIsolationResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const HarborNetworkIsolationResponseSerializer = {
-  parse(json: any): HarborNetworkIsolationResponse {
+  parse(json: any, path = "$"): HarborNetworkIsolationResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["network_isolation"]),
-      networkIsolation: NetworkIsolationViewSerializer.parse(json["network_isolation"]),
+      networkIsolation: NetworkIsolationViewSerializer.parse(
+        json["network_isolation"],
+        decodePath(path, "network_isolation")
+      ),
     };
   },
 

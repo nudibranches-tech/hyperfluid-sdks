@@ -1,6 +1,14 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeNumber,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type Comparator, ComparatorSerializer } from "./comparator.js";
 import { type ResourceKind, ResourceKindSerializer } from "./resourceKind.js";
 /**
@@ -32,7 +40,8 @@ export interface AlertRuleDto {
 
 /** Converts `AlertRuleDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AlertRuleDtoSerializer = {
-  parse(json: any): AlertRuleDto {
+  parse(json: any, path = "$"): AlertRuleDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "comparator",
@@ -52,22 +61,40 @@ export const AlertRuleDtoSerializer = {
         "updated_at",
         "warning_value",
       ]),
-      comparator: ComparatorSerializer.parse(json["comparator"]),
-      createdAt: parseDateTime(json["created_at"]),
-      criticalValue: json["critical_value"],
-      enabled: json["enabled"],
-      forSeconds: json["for_seconds"],
-      id: json["id"],
-      lastError: json["last_error"],
-      lastValue: json["last_value"],
-      organizationId: json["organization_id"],
-      panelId: json["panel_id"],
-      resourceKind: ResourceKindSerializer.parse(json["resource_kind"]),
-      resourceName: json["resource_name"],
-      resourceRef: json["resource_ref"],
-      state: json["state"],
-      updatedAt: parseDateTime(json["updated_at"]),
-      warningValue: json["warning_value"],
+      comparator: ComparatorSerializer.parse(
+        json["comparator"],
+        decodePath(path, "comparator")
+      ),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      criticalValue:
+        json["critical_value"] != null
+          ? decodeNumber(json["critical_value"], path, "critical_value")
+          : json["critical_value"],
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      forSeconds: decodeInteger(json["for_seconds"], path, "for_seconds"),
+      id: decodeString(json["id"], path, "id"),
+      lastError:
+        json["last_error"] != null
+          ? decodeString(json["last_error"], path, "last_error")
+          : json["last_error"],
+      lastValue:
+        json["last_value"] != null
+          ? decodeNumber(json["last_value"], path, "last_value")
+          : json["last_value"],
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      panelId: decodeString(json["panel_id"], path, "panel_id"),
+      resourceKind: ResourceKindSerializer.parse(
+        json["resource_kind"],
+        decodePath(path, "resource_kind")
+      ),
+      resourceName: decodeString(json["resource_name"], path, "resource_name"),
+      resourceRef: decodeString(json["resource_ref"], path, "resource_ref"),
+      state: decodeString(json["state"], path, "state"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
+      warningValue:
+        json["warning_value"] != null
+          ? decodeNumber(json["warning_value"], path, "warning_value")
+          : json["warning_value"],
     };
   },
 

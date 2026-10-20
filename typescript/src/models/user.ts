@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 
 export interface User {
   createdAt: Date;
@@ -12,14 +12,15 @@ export interface User {
 
 /** Converts `User` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UserSerializer = {
-  parse(json: any): User {
+  parse(json: any, path = "$"): User {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["created_at", "email", "first_name", "id", "last_name"]),
-      createdAt: parseDateTime(json["created_at"]),
-      email: json["email"],
-      firstName: json["first_name"],
-      id: json["id"],
-      lastName: json["last_name"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      email: decodeString(json["email"], path, "email"),
+      firstName: decodeString(json["first_name"], path, "first_name"),
+      id: decodeString(json["id"], path, "id"),
+      lastName: decodeString(json["last_name"], path, "last_name"),
     };
   },
 

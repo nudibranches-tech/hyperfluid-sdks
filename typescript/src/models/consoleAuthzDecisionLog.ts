@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /**
  * Structured projection of a **control-plane** (console) authorization decision,
  * distilled from the raw OPA decision log for `console/authz/decision`. This is
@@ -38,7 +39,8 @@ export interface ConsoleAuthzDecisionLog {
 
 /** Converts `ConsoleAuthzDecisionLog` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ConsoleAuthzDecisionLogSerializer = {
-  parse(json: any): ConsoleAuthzDecisionLog {
+  parse(json: any, path = "$"): ConsoleAuthzDecisionLog {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "action",
@@ -54,18 +56,33 @@ export const ConsoleAuthzDecisionLogSerializer = {
         "subject",
         "trace_id",
       ]),
-      action: json["action"],
-      allow: json["allow"],
-      clientId: json["client_id"],
-      decisionId: json["decision_id"],
-      organizationId: json["organization_id"],
-      principalKind: json["principal_kind"],
-      resourceHrn: json["resource_hrn"],
-      resourceId: json["resource_id"],
-      resourceType: json["resource_type"],
-      spanId: json["span_id"],
-      subject: json["subject"],
-      traceId: json["trace_id"],
+      action: decodeString(json["action"], path, "action"),
+      allow: decodeBoolean(json["allow"], path, "allow"),
+      clientId:
+        json["client_id"] != null
+          ? decodeString(json["client_id"], path, "client_id")
+          : json["client_id"],
+      decisionId: decodeString(json["decision_id"], path, "decision_id"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      principalKind: decodeString(json["principal_kind"], path, "principal_kind"),
+      resourceHrn: decodeString(json["resource_hrn"], path, "resource_hrn"),
+      resourceId:
+        json["resource_id"] != null
+          ? decodeString(json["resource_id"], path, "resource_id")
+          : json["resource_id"],
+      resourceType:
+        json["resource_type"] != null
+          ? decodeString(json["resource_type"], path, "resource_type")
+          : json["resource_type"],
+      spanId:
+        json["span_id"] != null
+          ? decodeString(json["span_id"], path, "span_id")
+          : json["span_id"],
+      subject: decodeString(json["subject"], path, "subject"),
+      traceId:
+        json["trace_id"] != null
+          ? decodeString(json["trace_id"], path, "trace_id")
+          : json["trace_id"],
     };
   },
 

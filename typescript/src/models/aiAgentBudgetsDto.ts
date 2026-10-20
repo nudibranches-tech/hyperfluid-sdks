@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 /**
  * What the agent may spend answering one question. Both unset means the
  * runtime derives them from the serving's advertised context window.
@@ -13,11 +14,18 @@ export interface AiAgentBudgetsDto {
 
 /** Converts `AiAgentBudgetsDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentBudgetsDtoSerializer = {
-  parse(json: any): AiAgentBudgetsDto {
+  parse(json: any, path = "$"): AiAgentBudgetsDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["max_completion_tokens", "max_turns"]),
-      maxCompletionTokens: json["max_completion_tokens"],
-      maxTurns: json["max_turns"],
+      maxCompletionTokens:
+        json["max_completion_tokens"] != null
+          ? decodeInteger(json["max_completion_tokens"], path, "max_completion_tokens")
+          : json["max_completion_tokens"],
+      maxTurns:
+        json["max_turns"] != null
+          ? decodeInteger(json["max_turns"], path, "max_turns")
+          : json["max_turns"],
     };
   },
 

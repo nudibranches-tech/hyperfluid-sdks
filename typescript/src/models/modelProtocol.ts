@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * The wire protocol a serving actually speaks.
  *
@@ -27,8 +28,8 @@ export type ModelProtocol =
 
 /** Converts `ModelProtocol` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ModelProtocolSerializer = {
-  parse(json: any): ModelProtocol {
-    return json;
+  parse(json: any, path = "$"): ModelProtocol {
+    return decodeString(json, path);
   },
 
   serialize(value: ModelProtocol): any {

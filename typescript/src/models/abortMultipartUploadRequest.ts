@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface AbortMultipartUploadRequest {
   bucket: string;
@@ -9,12 +10,13 @@ export interface AbortMultipartUploadRequest {
 
 /** Converts `AbortMultipartUploadRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AbortMultipartUploadRequestSerializer = {
-  parse(json: any): AbortMultipartUploadRequest {
+  parse(json: any, path = "$"): AbortMultipartUploadRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["bucket", "key", "upload_id"]),
-      bucket: json["bucket"],
-      key: json["key"],
-      uploadId: json["upload_id"],
+      bucket: decodeString(json["bucket"], path, "bucket"),
+      key: decodeString(json["key"], path, "key"),
+      uploadId: decodeString(json["upload_id"], path, "upload_id"),
     };
   },
 

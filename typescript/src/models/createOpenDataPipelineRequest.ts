@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import {
   type MetadataStorageConfig,
   MetadataStorageConfigSerializer,
@@ -18,12 +19,22 @@ export interface CreateOpenDataPipelineRequest {
 
 /** Converts `CreateOpenDataPipelineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateOpenDataPipelineRequestSerializer = {
-  parse(json: any): CreateOpenDataPipelineRequest {
+  parse(json: any, path = "$"): CreateOpenDataPipelineRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["destination", "pipeline", "source"]),
-      destination: MetadataStorageConfigSerializer.parse(json["destination"]),
-      pipeline: PipelineMetadataSerializer.parse(json["pipeline"]),
-      source: OpenDataSourceConfigSerializer.parse(json["source"]),
+      destination: MetadataStorageConfigSerializer.parse(
+        json["destination"],
+        decodePath(path, "destination")
+      ),
+      pipeline: PipelineMetadataSerializer.parse(
+        json["pipeline"],
+        decodePath(path, "pipeline")
+      ),
+      source: OpenDataSourceConfigSerializer.parse(
+        json["source"],
+        decodePath(path, "source")
+      ),
     };
   },
 

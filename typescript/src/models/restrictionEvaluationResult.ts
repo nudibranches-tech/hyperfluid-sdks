@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /** Result of evaluating a single contextual restriction. */
 export interface RestrictionEvaluationResult {
   /** Human-readable explanation. */
@@ -14,7 +15,8 @@ export interface RestrictionEvaluationResult {
 
 /** Converts `RestrictionEvaluationResult` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RestrictionEvaluationResultSerializer = {
-  parse(json: any): RestrictionEvaluationResult {
+  parse(json: any, path = "$"): RestrictionEvaluationResult {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "reason",
@@ -23,11 +25,14 @@ export const RestrictionEvaluationResultSerializer = {
         "satisfied",
         "triggered",
       ]),
-      reason: json["reason"],
-      restrictionId: json["restriction_id"],
-      restrictionName: json["restriction_name"],
-      satisfied: json["satisfied"],
-      triggered: json["triggered"],
+      reason:
+        json["reason"] != null
+          ? decodeString(json["reason"], path, "reason")
+          : json["reason"],
+      restrictionId: decodeString(json["restriction_id"], path, "restriction_id"),
+      restrictionName: decodeString(json["restriction_name"], path, "restriction_name"),
+      satisfied: decodeBoolean(json["satisfied"], path, "satisfied"),
+      triggered: decodeBoolean(json["triggered"], path, "triggered"),
     };
   },
 

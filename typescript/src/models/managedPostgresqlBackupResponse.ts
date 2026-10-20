@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type BackupOrigin, BackupOriginSerializer } from "./backupOrigin.js";
 
 export interface ManagedPostgresqlBackupResponse {
@@ -29,7 +35,8 @@ export interface ManagedPostgresqlBackupResponse {
 
 /** Converts `ManagedPostgresqlBackupResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlBackupResponseSerializer = {
-  parse(json: any): ManagedPostgresqlBackupResponse {
+  parse(json: any, path = "$"): ManagedPostgresqlBackupResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "backup_id",
@@ -54,33 +61,58 @@ export const ManagedPostgresqlBackupResponseSerializer = {
         "target",
         "updated_at",
       ]),
-      backupId: json["backup_id"],
-      backupName: json["backup_name"],
-      cnpgBackupName: json["cnpg_backup_name"],
+      backupId:
+        json["backup_id"] != null
+          ? decodeString(json["backup_id"], path, "backup_id")
+          : json["backup_id"],
+      backupName:
+        json["backup_name"] != null
+          ? decodeString(json["backup_name"], path, "backup_name")
+          : json["backup_name"],
+      cnpgBackupName:
+        json["cnpg_backup_name"] != null
+          ? decodeString(json["cnpg_backup_name"], path, "cnpg_backup_name")
+          : json["cnpg_backup_name"],
       conditions: json["conditions"],
-      createdAt: parseDateTime(json["created_at"]),
-      error: json["error"],
-      harborId: json["harbor_id"],
-      id: json["id"],
-      managedPostgresqlId: json["managed_postgresql_id"],
-      method: json["method"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      origin: BackupOriginSerializer.parse(json["origin"]),
-      phase: json["phase"],
-      scheduledBackupName: json["scheduled_backup_name"],
-      sizeBytes: json["size_bytes"],
-      slug: json["slug"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      error:
+        json["error"] != null
+          ? decodeString(json["error"], path, "error")
+          : json["error"],
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      managedPostgresqlId: decodeString(
+        json["managed_postgresql_id"],
+        path,
+        "managed_postgresql_id"
+      ),
+      method: decodeString(json["method"], path, "method"),
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      origin: BackupOriginSerializer.parse(json["origin"], decodePath(path, "origin")),
+      phase: decodeString(json["phase"], path, "phase"),
+      scheduledBackupName:
+        json["scheduled_backup_name"] != null
+          ? decodeString(json["scheduled_backup_name"], path, "scheduled_backup_name")
+          : json["scheduled_backup_name"],
+      sizeBytes:
+        json["size_bytes"] != null
+          ? decodeInteger(json["size_bytes"], path, "size_bytes")
+          : json["size_bytes"],
+      slug: decodeString(json["slug"], path, "slug"),
       startedAt:
         json["started_at"] != null
-          ? parseDateTime(json["started_at"])
+          ? decodeDateTime(json["started_at"], path, "started_at")
           : json["started_at"],
       stoppedAt:
         json["stopped_at"] != null
-          ? parseDateTime(json["stopped_at"])
+          ? decodeDateTime(json["stopped_at"], path, "stopped_at")
           : json["stopped_at"],
-      target: json["target"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      target:
+        json["target"] != null
+          ? decodeString(json["target"], path, "target")
+          : json["target"],
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Token totals grouped by model. */
 export interface ModelUsage {
   inputTokens: number;
@@ -10,7 +11,8 @@ export interface ModelUsage {
 
 /** Converts `ModelUsage` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ModelUsageSerializer = {
-  parse(json: any): ModelUsage {
+  parse(json: any, path = "$"): ModelUsage {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "input_tokens",
@@ -18,10 +20,10 @@ export const ModelUsageSerializer = {
         "output_tokens",
         "request_count",
       ]),
-      inputTokens: json["input_tokens"],
-      model: json["model"],
-      outputTokens: json["output_tokens"],
-      requestCount: json["request_count"],
+      inputTokens: decodeInteger(json["input_tokens"], path, "input_tokens"),
+      model: decodeString(json["model"], path, "model"),
+      outputTokens: decodeInteger(json["output_tokens"], path, "output_tokens"),
+      requestCount: decodeInteger(json["request_count"], path, "request_count"),
     };
   },
 

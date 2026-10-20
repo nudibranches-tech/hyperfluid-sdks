@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type MultipartPartUrl, MultipartPartUrlSerializer } from "./multipartPartUrl.js";
 /**
  * `PUT` each `part_size` slice to its part URL, then call
@@ -14,15 +21,23 @@ export interface ManagedPostgresqlImportUploadMultipartVariant {
 
 /** Converts `ManagedPostgresqlImportUploadMultipartVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlImportUploadMultipartVariantSerializer = {
-  parse(json: any): ManagedPostgresqlImportUploadMultipartVariant {
+  parse(json: any, path = "$"): ManagedPostgresqlImportUploadMultipartVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["part_size", "part_urls", "upload_id", "upload_type"]),
-      partSize: json["part_size"],
-      partUrls: json["part_urls"].map((item: any) =>
-        MultipartPartUrlSerializer.parse(item)
+      partSize: decodeInteger(json["part_size"], path, "part_size"),
+      partUrls: decodeList(
+        json["part_urls"],
+        path,
+        "part_urls",
+        (item: any, p: string, i: number) =>
+          MultipartPartUrlSerializer.parse(item, decodePath(p, i))
       ),
-      uploadId: json["upload_id"],
-      uploadType: json["upload_type"] ?? "multipart",
+      uploadId: decodeString(json["upload_id"], path, "upload_id"),
+      uploadType:
+        json["upload_type"] != null
+          ? (decodeString(json["upload_type"], path, "upload_type") as "multipart")
+          : "multipart",
     };
   },
 

@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeList, decodeObject, decodePath } from "../decode.js";
 import { type ListAuditLogItem, ListAuditLogItemSerializer } from "./listAuditLogItem.js";
 /** The live tail: raw, per-decision rows not yet compacted into the durable log. */
 export interface LiveAuditLog {
@@ -16,14 +16,17 @@ export interface LiveAuditLog {
 
 /** Converts `LiveAuditLog` values from (`parse`) and to (`serialize`) their JSON form. */
 export const LiveAuditLogSerializer = {
-  parse(json: any): LiveAuditLog {
+  parse(json: any, path = "$"): LiveAuditLog {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["complete_as_of", "data"]),
       completeAsOf:
         json["complete_as_of"] != null
-          ? parseDateTime(json["complete_as_of"])
+          ? decodeDateTime(json["complete_as_of"], path, "complete_as_of")
           : json["complete_as_of"],
-      data: json["data"].map((item: any) => ListAuditLogItemSerializer.parse(item)),
+      data: decodeList(json["data"], path, "data", (item: any, p: string, i: number) =>
+        ListAuditLogItemSerializer.parse(item, decodePath(p, i))
+      ),
     };
   },
 

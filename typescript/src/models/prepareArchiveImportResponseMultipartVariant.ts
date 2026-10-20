@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type MultipartPartUrl, MultipartPartUrlSerializer } from "./multipartPartUrl.js";
 /** Multipart upload for large files. */
 export interface PrepareArchiveImportResponseMultipartVariant {
@@ -14,7 +21,8 @@ export interface PrepareArchiveImportResponseMultipartVariant {
 
 /** Converts `PrepareArchiveImportResponseMultipartVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PrepareArchiveImportResponseMultipartVariantSerializer = {
-  parse(json: any): PrepareArchiveImportResponseMultipartVariant {
+  parse(json: any, path = "$"): PrepareArchiveImportResponseMultipartVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bucket",
@@ -25,15 +33,22 @@ export const PrepareArchiveImportResponseMultipartVariantSerializer = {
         "upload_id",
         "upload_type",
       ]),
-      bucket: json["bucket"],
-      filePath: json["file_path"],
-      key: json["key"],
-      partSize: json["part_size"],
-      partUrls: json["part_urls"].map((item: any) =>
-        MultipartPartUrlSerializer.parse(item)
+      bucket: decodeString(json["bucket"], path, "bucket"),
+      filePath: decodeString(json["file_path"], path, "file_path"),
+      key: decodeString(json["key"], path, "key"),
+      partSize: decodeInteger(json["part_size"], path, "part_size"),
+      partUrls: decodeList(
+        json["part_urls"],
+        path,
+        "part_urls",
+        (item: any, p: string, i: number) =>
+          MultipartPartUrlSerializer.parse(item, decodePath(p, i))
       ),
-      uploadId: json["upload_id"],
-      uploadType: json["upload_type"] ?? "multipart",
+      uploadId: decodeString(json["upload_id"], path, "upload_id"),
+      uploadType:
+        json["upload_type"] != null
+          ? (decodeString(json["upload_type"], path, "upload_type") as "multipart")
+          : "multipart",
     };
   },
 

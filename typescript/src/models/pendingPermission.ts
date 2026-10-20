@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * One opencode permission request that is CURRENTLY pending (awaiting a user
  * decision), normalized into the same `{ id, sessionId, action, resources }`
@@ -31,13 +32,19 @@ export interface PendingPermission {
 
 /** Converts `PendingPermission` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PendingPermissionSerializer = {
-  parse(json: any): PendingPermission {
+  parse(json: any, path = "$"): PendingPermission {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["action", "id", "resources", "session_id"]),
-      action: json["action"],
-      id: json["id"],
-      resources: json["resources"],
-      sessionId: json["session_id"],
+      action: decodeString(json["action"], path, "action"),
+      id: decodeString(json["id"], path, "id"),
+      resources: decodeList(
+        json["resources"],
+        path,
+        "resources",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      sessionId: decodeString(json["session_id"], path, "session_id"),
     };
   },
 

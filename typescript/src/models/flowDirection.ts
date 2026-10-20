@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const FlowDirection = {
   Ingress: "ingress",
@@ -10,8 +11,8 @@ export type FlowDirection =
 
 /** Converts `FlowDirection` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FlowDirectionSerializer = {
-  parse(json: any): FlowDirection {
-    return json;
+  parse(json: any, path = "$"): FlowDirection {
+    return decodeString(json, path);
   },
 
   serialize(value: FlowDirection): any {

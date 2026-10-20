@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type EgressDestinationKindDto,
   EgressDestinationKindDtoSerializer,
@@ -23,7 +29,8 @@ export interface EgressFlowSummaryDto {
 
 /** Converts `EgressFlowSummaryDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const EgressFlowSummaryDtoSerializer = {
-  parse(json: any): EgressFlowSummaryDto {
+  parse(json: any, path = "$"): EgressFlowSummaryDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "count",
@@ -33,12 +40,19 @@ export const EgressFlowSummaryDtoSerializer = {
         "port",
         "verdict",
       ]),
-      count: json["count"],
-      destination: json["destination"],
-      kind: EgressDestinationKindDtoSerializer.parse(json["kind"]),
-      lastSeen: parseDateTime(json["last_seen"]),
-      port: json["port"],
-      verdict: EgressVerdictDtoSerializer.parse(json["verdict"]),
+      count: decodeInteger(json["count"], path, "count"),
+      destination: decodeString(json["destination"], path, "destination"),
+      kind: EgressDestinationKindDtoSerializer.parse(
+        json["kind"],
+        decodePath(path, "kind")
+      ),
+      lastSeen: decodeDateTime(json["last_seen"], path, "last_seen"),
+      port:
+        json["port"] != null ? decodeInteger(json["port"], path, "port") : json["port"],
+      verdict: EgressVerdictDtoSerializer.parse(
+        json["verdict"],
+        decodePath(path, "verdict")
+      ),
     };
   },
 

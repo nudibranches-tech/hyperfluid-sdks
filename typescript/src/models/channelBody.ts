@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ChannelKind, ChannelKindSerializer } from "./channelKind.js";
 
 export interface ChannelBody {
@@ -17,14 +24,26 @@ export interface ChannelBody {
 
 /** Converts `ChannelBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ChannelBodySerializer = {
-  parse(json: any): ChannelBody {
+  parse(json: any, path = "$"): ChannelBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["enabled", "kind", "name", "recipients", "url"]),
-      enabled: json["enabled"],
-      kind: ChannelKindSerializer.parse(json["kind"]),
-      name: json["name"],
-      recipients: json["recipients"],
-      url: json["url"],
+      enabled:
+        json["enabled"] != null
+          ? decodeBoolean(json["enabled"], path, "enabled")
+          : undefined,
+      kind: ChannelKindSerializer.parse(json["kind"], decodePath(path, "kind")),
+      name: decodeString(json["name"], path, "name"),
+      recipients:
+        json["recipients"] != null
+          ? decodeList(
+              json["recipients"],
+              path,
+              "recipients",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      url: json["url"] != null ? decodeString(json["url"], path, "url") : json["url"],
     };
   },
 

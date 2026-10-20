@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /**
  * PATCH semantics are COALESCE-based: an absent/`null` field is left
  * unchanged, and a nullable field (`description`, `source_column`) cannot be
@@ -17,7 +18,8 @@ export interface UpdatePropertyDefinitionRequest {
 
 /** Converts `UpdatePropertyDefinitionRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdatePropertyDefinitionRequestSerializer = {
-  parse(json: any): UpdatePropertyDefinitionRequest {
+  parse(json: any, path = "$"): UpdatePropertyDefinitionRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "data_type",
@@ -27,12 +29,30 @@ export const UpdatePropertyDefinitionRequestSerializer = {
         "is_title",
         "source_column",
       ]),
-      dataType: json["data_type"],
-      description: json["description"],
-      displayName: json["display_name"],
-      isPrimaryKey: json["is_primary_key"],
-      isTitle: json["is_title"],
-      sourceColumn: json["source_column"],
+      dataType:
+        json["data_type"] != null
+          ? decodeString(json["data_type"], path, "data_type")
+          : json["data_type"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName:
+        json["display_name"] != null
+          ? decodeString(json["display_name"], path, "display_name")
+          : json["display_name"],
+      isPrimaryKey:
+        json["is_primary_key"] != null
+          ? decodeBoolean(json["is_primary_key"], path, "is_primary_key")
+          : json["is_primary_key"],
+      isTitle:
+        json["is_title"] != null
+          ? decodeBoolean(json["is_title"], path, "is_title")
+          : json["is_title"],
+      sourceColumn:
+        json["source_column"] != null
+          ? decodeString(json["source_column"], path, "source_column")
+          : json["source_column"],
     };
   },
 

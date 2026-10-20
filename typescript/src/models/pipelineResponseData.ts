@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeDateTime, decodeObject, decodeString } from "../decode.js";
 
 export interface PipelineResponseData {
   createdAt: Date;
@@ -28,7 +28,8 @@ export interface PipelineResponseData {
 
 /** Converts `PipelineResponseData` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineResponseDataSerializer = {
-  parse(json: any): PipelineResponseData {
+  parse(json: any, path = "$"): PipelineResponseData {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -40,14 +41,14 @@ export const PipelineResponseDataSerializer = {
         "suspended",
         "type",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      harborId: json["harbor_id"],
-      id: json["id"],
-      name: json["name"],
-      orgId: json["org_id"],
-      status: json["status"],
-      suspended: json["suspended"],
-      type: json["type"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      orgId: decodeString(json["org_id"], path, "org_id"),
+      status: decodeBoolean(json["status"], path, "status"),
+      suspended: decodeBoolean(json["suspended"], path, "suspended"),
+      type: decodeString(json["type"], path, "type"),
     };
   },
 

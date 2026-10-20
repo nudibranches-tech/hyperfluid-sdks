@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Partial update of a workstation's egress network settings. Every field is
  * optional; only present fields are applied to the CR `spec.network`.
@@ -20,7 +21,8 @@ export interface UpdateDevWorkstationNetworkRequest {
 
 /** Converts `UpdateDevWorkstationNetworkRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateDevWorkstationNetworkRequestSerializer = {
-  parse(json: any): UpdateDevWorkstationNetworkRequest {
+  parse(json: any, path = "$"): UpdateDevWorkstationNetworkRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "allowlists",
@@ -28,10 +30,37 @@ export const UpdateDevWorkstationNetworkRequestSerializer = {
         "extra_fqdns",
         "llm_providers",
       ]),
-      allowlists: json["allowlists"],
-      egressProfile: json["egress_profile"],
-      extraFqdns: json["extra_fqdns"],
-      llmProviders: json["llm_providers"],
+      allowlists:
+        json["allowlists"] != null
+          ? decodeList(
+              json["allowlists"],
+              path,
+              "allowlists",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["allowlists"],
+      egressProfile:
+        json["egress_profile"] != null
+          ? decodeString(json["egress_profile"], path, "egress_profile")
+          : json["egress_profile"],
+      extraFqdns:
+        json["extra_fqdns"] != null
+          ? decodeList(
+              json["extra_fqdns"],
+              path,
+              "extra_fqdns",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["extra_fqdns"],
+      llmProviders:
+        json["llm_providers"] != null
+          ? decodeList(
+              json["llm_providers"],
+              path,
+              "llm_providers",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["llm_providers"],
     };
   },
 

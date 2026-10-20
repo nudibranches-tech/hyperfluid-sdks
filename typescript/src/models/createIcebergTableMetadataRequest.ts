@@ -1,24 +1,23 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type IcebergColumnDefinition,
   IcebergColumnDefinitionSerializer,
 } from "./icebergColumnDefinition.js";
 import { type MedallionTier, MedallionTierSerializer } from "./medallionTier.js";
 /**
- * Request to create Iceberg table metadata.
- *
- * The modern flow is structured: the client sends `columns`,
- * `medallion_tier`, and optional partitioning/sort/properties; the backend
- * generates the DDL, executes it, saves metadata, and materializes the
- * TrinoTable CRD from the same structured input.
- *
- * `ddl_statement` is kept as an optional backward-compatibility field for
- * callers that still generate DDL client-side. When both are present,
- * structured fields win and `ddl_statement` is ignored.
+ * Request to create an Iceberg table. The backend renders the DDL from
+ * `columns`, saves the metadata and materializes the TrinoTable CRD from the
+ * same input. `columns` is required: a request without it gets a 400.
  */
 export interface CreateIcebergTableMetadataRequest {
   columns?: IcebergColumnDefinition[] | null | undefined;
+  /**
+   * Ignored: the DDL is rendered from `columns`.
+   *
+   * @deprecated
+   */
   ddlStatement?: string | null | undefined;
   description: string;
   medallionTier?: MedallionTier | null | undefined;
@@ -32,7 +31,8 @@ export interface CreateIcebergTableMetadataRequest {
 
 /** Converts `CreateIcebergTableMetadataRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateIcebergTableMetadataRequestSerializer = {
-  parse(json: any): CreateIcebergTableMetadataRequest {
+  parse(json: any, path = "$"): CreateIcebergTableMetadataRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "columns",
@@ -48,21 +48,55 @@ export const CreateIcebergTableMetadataRequestSerializer = {
       ]),
       columns:
         json["columns"] != null
-          ? json["columns"].map((item: any) =>
-              IcebergColumnDefinitionSerializer.parse(item)
+          ? decodeList(
+              json["columns"],
+              path,
+              "columns",
+              (item: any, p: string, i: number) =>
+                IcebergColumnDefinitionSerializer.parse(item, decodePath(p, i))
             )
           : json["columns"],
-      ddlStatement: json["ddl_statement"],
-      description: json["description"],
+      ddlStatement:
+        json["ddl_statement"] != null
+          ? decodeString(json["ddl_statement"], path, "ddl_statement")
+          : json["ddl_statement"],
+      description: decodeString(json["description"], path, "description"),
       medallionTier:
         json["medallion_tier"] != null
-          ? MedallionTierSerializer.parse(json["medallion_tier"])
+          ? MedallionTierSerializer.parse(
+              json["medallion_tier"],
+              decodePath(path, "medallion_tier")
+            )
           : json["medallion_tier"],
-      partitionBy: json["partition_by"],
-      primaryKey: json["primary_key"],
-      schemaId: json["schema_id"],
-      sortOrder: json["sort_order"],
-      tableName: json["table_name"],
+      partitionBy:
+        json["partition_by"] != null
+          ? decodeList(
+              json["partition_by"],
+              path,
+              "partition_by",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["partition_by"],
+      primaryKey:
+        json["primary_key"] != null
+          ? decodeList(
+              json["primary_key"],
+              path,
+              "primary_key",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["primary_key"],
+      schemaId: decodeString(json["schema_id"], path, "schema_id"),
+      sortOrder:
+        json["sort_order"] != null
+          ? decodeList(
+              json["sort_order"],
+              path,
+              "sort_order",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["sort_order"],
+      tableName: decodeString(json["table_name"], path, "table_name"),
       tableProperties: json["table_properties"],
     };
   },

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreateRegistryProjectRequestBody {
   description?: string | null | undefined;
@@ -9,11 +10,15 @@ export interface CreateRegistryProjectRequestBody {
 
 /** Converts `CreateRegistryProjectRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateRegistryProjectRequestBodySerializer = {
-  parse(json: any): CreateRegistryProjectRequestBody {
+  parse(json: any, path = "$"): CreateRegistryProjectRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["description", "name"]),
-      description: json["description"],
-      name: json["name"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

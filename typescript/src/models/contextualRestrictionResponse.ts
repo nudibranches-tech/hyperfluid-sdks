@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 /** Response for a contextual restriction. */
 export interface ContextualRestrictionResponse {
   createdAt: Date;
@@ -18,7 +24,8 @@ export interface ContextualRestrictionResponse {
 
 /** Converts `ContextualRestrictionResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ContextualRestrictionResponseSerializer = {
-  parse(json: any): ContextualRestrictionResponse {
+  parse(json: any, path = "$"): ContextualRestrictionResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -33,16 +40,22 @@ export const ContextualRestrictionResponseSerializer = {
         "updated_at",
         "user_requirement",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      dataDockId: json["data_dock_id"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      dataDockId:
+        json["data_dock_id"] != null
+          ? decodeString(json["data_dock_id"], path, "data_dock_id")
+          : json["data_dock_id"],
       dataSelector: json["data_selector"],
-      description: json["description"],
-      enabled: json["enabled"],
-      id: json["id"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      priority: json["priority"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      priority: decodeInteger(json["priority"], path, "priority"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
       userRequirement: json["user_requirement"],
     };
   },

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Role of a pod inside a Nextflow environment's task namespace (ADR-0050 §3),
  * the value of the `hyperfluid.nudibranches.tech/nextflow-role` pod label the
@@ -17,8 +18,8 @@ export type NextflowPodRole =
 
 /** Converts `NextflowPodRole` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NextflowPodRoleSerializer = {
-  parse(json: any): NextflowPodRole {
-    return json;
+  parse(json: any, path = "$"): NextflowPodRole {
+    return decodeString(json, path);
   },
 
   serialize(value: NextflowPodRole): any {

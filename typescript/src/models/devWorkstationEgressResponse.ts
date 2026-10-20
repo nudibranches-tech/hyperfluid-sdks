@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type DevWorkstationNetworkResponse,
   DevWorkstationNetworkResponseSerializer,
 } from "./devWorkstationNetworkResponse.js";
@@ -22,12 +29,21 @@ export interface DevWorkstationEgressResponse {
 
 /** Converts `DevWorkstationEgressResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DevWorkstationEgressResponseSerializer = {
-  parse(json: any): DevWorkstationEgressResponse {
+  parse(json: any, path = "$"): DevWorkstationEgressResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["effective_fqdns", "network", "pending"]),
-      effectiveFqdns: json["effective_fqdns"],
-      network: DevWorkstationNetworkResponseSerializer.parse(json["network"]),
-      pending: json["pending"],
+      effectiveFqdns: decodeList(
+        json["effective_fqdns"],
+        path,
+        "effective_fqdns",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      network: DevWorkstationNetworkResponseSerializer.parse(
+        json["network"],
+        decodePath(path, "network")
+      ),
+      pending: decodeBoolean(json["pending"], path, "pending"),
     };
   },
 

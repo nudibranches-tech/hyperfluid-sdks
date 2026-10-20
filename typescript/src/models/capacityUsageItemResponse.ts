@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeInteger,
+  decodeNumber,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type QuotaCapacityDimension,
   QuotaCapacityDimensionSerializer,
 } from "./quotaCapacityDimension.js";
@@ -23,7 +30,8 @@ export interface CapacityUsageItemResponse {
 
 /** Converts `CapacityUsageItemResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CapacityUsageItemResponseSerializer = {
-  parse(json: any): CapacityUsageItemResponse {
+  parse(json: any, path = "$"): CapacityUsageItemResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "current",
@@ -34,13 +42,16 @@ export const CapacityUsageItemResponseSerializer = {
         "status",
         "unit",
       ]),
-      current: json["current"],
-      dimension: QuotaCapacityDimensionSerializer.parse(json["dimension"]),
-      limit: json["limit"],
-      percentage: json["percentage"],
-      requested: json["requested"],
-      status: QuotaStatusSerializer.parse(json["status"]),
-      unit: json["unit"],
+      current: decodeInteger(json["current"], path, "current"),
+      dimension: QuotaCapacityDimensionSerializer.parse(
+        json["dimension"],
+        decodePath(path, "dimension")
+      ),
+      limit: decodeInteger(json["limit"], path, "limit"),
+      percentage: decodeNumber(json["percentage"], path, "percentage"),
+      requested: decodeInteger(json["requested"], path, "requested"),
+      status: QuotaStatusSerializer.parse(json["status"], decodePath(path, "status")),
+      unit: decodeString(json["unit"], path, "unit"),
     };
   },
 

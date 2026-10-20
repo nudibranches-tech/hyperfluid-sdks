@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type AtlasAssistantSource,
   AtlasAssistantSourceSerializer,
@@ -18,15 +19,26 @@ export interface AtlasAssistantResponse {
 
 /** Converts `AtlasAssistantResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasAssistantResponseSerializer = {
-  parse(json: any): AtlasAssistantResponse {
+  parse(json: any, path = "$"): AtlasAssistantResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["answer", "model", "sources", "status"]),
-      answer: json["answer"],
-      model: json["model"],
-      sources: json["sources"].map((item: any) =>
-        AtlasAssistantSourceSerializer.parse(item)
+      answer: decodeString(json["answer"], path, "answer"),
+      model:
+        json["model"] != null
+          ? decodeString(json["model"], path, "model")
+          : json["model"],
+      sources: decodeList(
+        json["sources"],
+        path,
+        "sources",
+        (item: any, p: string, i: number) =>
+          AtlasAssistantSourceSerializer.parse(item, decodePath(p, i))
       ),
-      status: AtlasAssistantStatusSerializer.parse(json["status"]),
+      status: AtlasAssistantStatusSerializer.parse(
+        json["status"],
+        decodePath(path, "status")
+      ),
     };
   },
 

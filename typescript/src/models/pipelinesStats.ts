@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type PipelineResponseData,
   PipelineResponseDataSerializer,
@@ -35,16 +36,27 @@ export interface PipelinesStats {
 
 /** Converts `PipelinesStats` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelinesStatsSerializer = {
-  parse(json: any): PipelinesStats {
+  parse(json: any, path = "$"): PipelinesStats {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["active", "by_type", "recent", "suspended", "total"]),
-      active: json["active"],
-      byType: json["by_type"].map((item: any) => PipelineTypeCountSerializer.parse(item)),
-      recent: json["recent"].map((item: any) =>
-        PipelineResponseDataSerializer.parse(item)
+      active: decodeInteger(json["active"], path, "active"),
+      byType: decodeList(
+        json["by_type"],
+        path,
+        "by_type",
+        (item: any, p: string, i: number) =>
+          PipelineTypeCountSerializer.parse(item, decodePath(p, i))
       ),
-      suspended: json["suspended"],
-      total: json["total"],
+      recent: decodeList(
+        json["recent"],
+        path,
+        "recent",
+        (item: any, p: string, i: number) =>
+          PipelineResponseDataSerializer.parse(item, decodePath(p, i))
+      ),
+      suspended: decodeInteger(json["suspended"], path, "suspended"),
+      total: decodeInteger(json["total"], path, "total"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type CatalogExposureTableEntry,
   CatalogExposureTableEntrySerializer,
@@ -16,7 +17,8 @@ export interface CatalogExposureResponse {
 
 /** Converts `CatalogExposureResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CatalogExposureResponseSerializer = {
-  parse(json: any): CatalogExposureResponse {
+  parse(json: any, path = "$"): CatalogExposureResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "exposed_tables",
@@ -24,12 +26,19 @@ export const CatalogExposureResponseSerializer = {
         "tables",
         "total_tables",
       ]),
-      exposedTables: json["exposed_tables"],
-      exposureMode: ExposureModeSerializer.parse(json["exposure_mode"]),
-      tables: json["tables"].map((item: any) =>
-        CatalogExposureTableEntrySerializer.parse(item)
+      exposedTables: decodeInteger(json["exposed_tables"], path, "exposed_tables"),
+      exposureMode: ExposureModeSerializer.parse(
+        json["exposure_mode"],
+        decodePath(path, "exposure_mode")
       ),
-      totalTables: json["total_tables"],
+      tables: decodeList(
+        json["tables"],
+        path,
+        "tables",
+        (item: any, p: string, i: number) =>
+          CatalogExposureTableEntrySerializer.parse(item, decodePath(p, i))
+      ),
+      totalTables: decodeInteger(json["total_tables"], path, "total_tables"),
     };
   },
 

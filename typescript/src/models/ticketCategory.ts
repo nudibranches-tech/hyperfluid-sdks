@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * What the ticket is about, chosen by the reporter. Used to route triage, not
  * to change behaviour.
@@ -17,8 +18,8 @@ export type TicketCategory =
 
 /** Converts `TicketCategory` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TicketCategorySerializer = {
-  parse(json: any): TicketCategory {
-    return json;
+  parse(json: any, path = "$"): TicketCategory {
+    return decodeString(json, path);
   },
 
   serialize(value: TicketCategory): any {

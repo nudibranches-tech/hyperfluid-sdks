@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type AnalyticsTrendPoint,
   AnalyticsTrendPointSerializer,
@@ -12,12 +13,17 @@ export interface AnalyticsTrends {
 
 /** Converts `AnalyticsTrends` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AnalyticsTrendsSerializer = {
-  parse(json: any): AnalyticsTrends {
+  parse(json: any, path = "$"): AnalyticsTrends {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["granularity", "points"]),
-      granularity: json["granularity"],
-      points: json["points"].map((item: any) =>
-        AnalyticsTrendPointSerializer.parse(item)
+      granularity: decodeString(json["granularity"], path, "granularity"),
+      points: decodeList(
+        json["points"],
+        path,
+        "points",
+        (item: any, p: string, i: number) =>
+          AnalyticsTrendPointSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

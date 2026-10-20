@@ -4,6 +4,7 @@ import {
   type IcebergSchemaMetadata,
   IcebergSchemaMetadataSerializer,
 } from "../models/icebergSchemaMetadata.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -29,7 +30,10 @@ export class IcebergGetSchemas {
     request.setStyledPathParam("data_container_id", dataContainerId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => IcebergSchemaMetadataSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          IcebergSchemaMetadataSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

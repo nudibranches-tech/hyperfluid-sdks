@@ -1,5 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeNumber,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type KpiThreshold, KpiThresholdSerializer } from "./kpiThreshold.js";
 import { type ValueFormat, ValueFormatSerializer } from "./valueFormat.js";
 
@@ -23,7 +31,8 @@ export interface ChartOptions {
 
 /** Converts `ChartOptions` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ChartOptionsSerializer = {
-  parse(json: any): ChartOptions {
+  parse(json: any, path = "$"): ChartOptions {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "format",
@@ -37,18 +46,38 @@ export const ChartOptionsSerializer = {
       ]),
       format:
         json["format"] != null
-          ? ValueFormatSerializer.parse(json["format"])
+          ? ValueFormatSerializer.parse(json["format"], decodePath(path, "format"))
           : json["format"],
-      legend: json["legend"],
-      stacked: json["stacked"],
-      target: json["target"],
-      text: json["text"],
+      legend:
+        json["legend"] != null
+          ? decodeBoolean(json["legend"], path, "legend")
+          : json["legend"],
+      stacked:
+        json["stacked"] != null
+          ? decodeBoolean(json["stacked"], path, "stacked")
+          : json["stacked"],
+      target:
+        json["target"] != null
+          ? decodeNumber(json["target"], path, "target")
+          : json["target"],
+      text:
+        json["text"] != null ? decodeString(json["text"], path, "text") : json["text"],
       thresholds:
         json["thresholds"] != null
-          ? json["thresholds"].map((item: any) => KpiThresholdSerializer.parse(item))
+          ? decodeList(
+              json["thresholds"],
+              path,
+              "thresholds",
+              (item: any, p: string, i: number) =>
+                KpiThresholdSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
-      unit: json["unit"],
-      xIsTime: json["x_is_time"],
+      unit:
+        json["unit"] != null ? decodeString(json["unit"], path, "unit") : json["unit"],
+      xIsTime:
+        json["x_is_time"] != null
+          ? decodeBoolean(json["x_is_time"], path, "x_is_time")
+          : json["x_is_time"],
     };
   },
 

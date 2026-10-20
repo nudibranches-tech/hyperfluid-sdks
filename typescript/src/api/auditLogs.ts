@@ -5,25 +5,21 @@ import {
   type AuditLogFreshness,
   AuditLogFreshnessSerializer,
 } from "../models/auditLogFreshness.js";
+import type { AuditLogPageAuditEntryDataItem } from "../models/auditLogPageAuditEntryDataItem.js";
+import type { AuditLogPageListAuditLogItemDataItem } from "../models/auditLogPageListAuditLogItemDataItem.js";
+import {
+  type AuditLogPageAuditEntry,
+  AuditLogPageAuditEntrySerializer,
+} from "../models/auditLogPageAuditEntry.js";
+import {
+  type AuditLogPageListAuditLogItem,
+  AuditLogPageListAuditLogItemSerializer,
+} from "../models/auditLogPageListAuditLogItem.js";
 import type { DataDockType } from "../models/dataDockType.js";
-import {
-  type ListSecurityDecisionsResponse,
-  ListSecurityDecisionsResponseSerializer,
-} from "../models/listSecurityDecisionsResponse.js";
 import { type LiveAuditLog, LiveAuditLogSerializer } from "../models/liveAuditLog.js";
-import {
-  type PaginatedResponseAuditEntry,
-  PaginatedResponseAuditEntrySerializer,
-} from "../models/paginatedResponseAuditEntry.js";
-import {
-  type PaginatedResponseListAuditLogItem,
-  PaginatedResponseListAuditLogItemSerializer,
-} from "../models/paginatedResponseListAuditLogItem.js";
-import {
-  type SecuritySummaryResponse,
-  SecuritySummaryResponseSerializer,
-} from "../models/securitySummaryResponse.js";
+import { AuditLogsSecurityDecisions } from "./auditLogsSecurityDecisions.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -42,7 +38,7 @@ export interface AuditLogsGetAuditLogsHandlerOptions {
   dataDockId?: string | undefined;
   /** Actor, as a console user id (not an OIDC subject) */
   userId?: string | undefined;
-  /** Start of the time window (ISO 8601) */
+  /** Start of the time window (ISO 8601). Defaults to 7 days before `end_date` (or now); the response's `window_start` says what was applied */
   startDate?: string | undefined;
   /** End of the time window (ISO 8601) */
   endDate?: string | undefined;
@@ -50,8 +46,8 @@ export interface AuditLogsGetAuditLogsHandlerOptions {
   resourceId?: string | undefined;
   /** Drill through to one Trino query's raw decisions; reads bronze, so only within its retention window */
   queryId?: string | undefined;
-  /** Zero-based page index (default 0) */
-  page?: number | undefined;
+  /** The `next_cursor` of the previous page, unchanged; omit for the newest page */
+  cursor?: string | undefined;
   /** Page size (default 50, clamped to 1..=200) */
   limit?: number | undefined;
 }
@@ -68,12 +64,12 @@ export interface AuditLogsGetAuditLogHandlerOptions {
   serviceAccountId?: string | undefined;
   /** Actor: all of the platform's own provisioned clients in this org; ignored if `user_id` or `service_account_id` is set */
   platform?: boolean | undefined;
-  /** Start of the time window (ISO 8601) */
+  /** Start of the time window (ISO 8601). Defaults to 7 days before `to` (or now); the response's `window_start` says what was applied */
   from?: string | undefined;
   /** End of the time window (ISO 8601) */
   to?: string | undefined;
-  /** Zero-based page index (default 0) */
-  page?: number | undefined;
+  /** The `next_cursor` of the previous page, unchanged; omit for the newest page */
+  cursor?: string | undefined;
   /** Page size (default 50, clamped to 1..=200) */
   limit?: number | undefined;
 }
@@ -92,44 +88,51 @@ export interface AuditLogsRetrieveLiveOptions {
   limit?: number | undefined;
 }
 
-/** The query and header parameters of `listSecurityDecisions`. */
-export interface AuditLogsListSecurityDecisionsOptions {
-  /** Filter by user ID */
-  userId?: string | undefined;
-  /** Filter by data dock ID */
-  dataDockId?: string | undefined;
-  /** Filter by resource path prefix */
-  resourcePath?: string | undefined;
-  /** Filter by decision (allow/deny) */
-  decision?: string | undefined;
-  /** Start timestamp (ISO 8601) */
-  from?: string | undefined;
-  /** End timestamp (ISO 8601) */
-  to?: string | undefined;
-  /** Maximum results (default 100) */
-  limit?: number | undefined;
-  /** Pagination offset */
-  offset?: number | undefined;
-}
-
-/** The query and header parameters of `retrieveSecurityDecisionsSummary`. */
-export interface AuditLogsRetrieveSecurityDecisionsSummaryOptions {
-  /** Start timestamp (ISO 8601) */
-  from: string;
-  /** End timestamp (ISO 8601) */
-  to: string;
-}
-
 /** The audit logs operations, reached through the client's `auditLogs`. */
 export class AuditLogs {
+  private _securityDecisions?: AuditLogsSecurityDecisions;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
-  /** List audit-log entries for an organization. */
+  /** The security decisions operations. */
+  public get securityDecisions(): AuditLogsSecurityDecisions {
+    this._securityDecisions ??= new AuditLogsSecurityDecisions(this.requestCtx);
+    return this._securityDecisions;
+  }
+
+  /**
+   * List audit-log entries for an organization.
+   *
+   * Await it for the first page: the response body, its properties read on the page, with
+   * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
+   * over every item of every page, fetched on demand.
+   */
   public getAuditLogsHandler(
     options: AuditLogsGetAuditLogsHandlerOptions,
     requestOptions?: RequestOptions
-  ): APIPromise<PaginatedResponseListAuditLogItem> {
+  ): PagePromise<AuditLogPageListAuditLogItem, AuditLogPageListAuditLogItemDataItem> {
+    return new PagePromise<
+      AuditLogPageListAuditLogItem,
+      AuditLogPageListAuditLogItemDataItem
+    >(
+      {
+        style: "cursor",
+        items: (page) => page.data,
+        nextCursor: (page) => page.nextCursor,
+        fetch: (cursor) =>
+          this.#getAuditLogsHandler(
+            cursor === undefined ? options : { ...options, cursor: cursor },
+            requestOptions
+          ),
+      },
+      options?.cursor
+    );
+  }
+
+  #getAuditLogsHandler(
+    options: AuditLogsGetAuditLogsHandlerOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<AuditLogPageListAuditLogItem> {
     const request = new HyperfluidRequest("GET", "/api/v1/audit-logs");
 
     request.setQueryParam("organization_id", options.organizationId);
@@ -141,21 +144,48 @@ export class AuditLogs {
     request.setQueryParam("end_date", options?.endDate);
     request.setQueryParam("resource_id", options?.resourceId);
     request.setQueryParam("query_id", options?.queryId);
-    request.setQueryParam("page", options?.page);
+    request.setQueryParam("cursor", options?.cursor);
     request.setQueryParam("limit", options?.limit);
     return request.send(
       this.requestCtx,
-      PaginatedResponseListAuditLogItemSerializer.parse,
+      AuditLogPageListAuditLogItemSerializer.parse,
       requestOptions
     );
   }
 
-  /** List the unified audit log for an organization. */
+  /**
+   * List the unified audit log for an organization.
+   *
+   * Await it for the first page: the response body, its properties read on the page, with
+   * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
+   * over every item of every page, fetched on demand.
+   */
   public getAuditLogHandler(
     organizationId: string,
     options?: AuditLogsGetAuditLogHandlerOptions,
     requestOptions?: RequestOptions
-  ): APIPromise<PaginatedResponseAuditEntry> {
+  ): PagePromise<AuditLogPageAuditEntry, AuditLogPageAuditEntryDataItem> {
+    return new PagePromise<AuditLogPageAuditEntry, AuditLogPageAuditEntryDataItem>(
+      {
+        style: "cursor",
+        items: (page) => page.data,
+        nextCursor: (page) => page.nextCursor,
+        fetch: (cursor) =>
+          this.#getAuditLogHandler(
+            organizationId,
+            cursor === undefined ? options : { ...options, cursor: cursor },
+            requestOptions
+          ),
+      },
+      options?.cursor
+    );
+  }
+
+  #getAuditLogHandler(
+    organizationId: string,
+    options?: AuditLogsGetAuditLogHandlerOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<AuditLogPageAuditEntry> {
     const request = new HyperfluidRequest(
       "GET",
       "/api/v1/orgs/{organization_id}/audit-log"
@@ -169,11 +199,11 @@ export class AuditLogs {
     request.setQueryParam("platform", options?.platform);
     request.setQueryParam("from", options?.from);
     request.setQueryParam("to", options?.to);
-    request.setQueryParam("page", options?.page);
+    request.setQueryParam("cursor", options?.cursor);
     request.setQueryParam("limit", options?.limit);
     return request.send(
       this.requestCtx,
-      PaginatedResponseAuditEntrySerializer.parse,
+      AuditLogPageAuditEntrySerializer.parse,
       requestOptions
     );
   }
@@ -214,53 +244,5 @@ export class AuditLogs {
     request.setQueryParam("platform", options?.platform);
     request.setQueryParam("limit", options?.limit);
     return request.send(this.requestCtx, LiveAuditLogSerializer.parse, requestOptions);
-  }
-
-  /** Query security decision audit logs. */
-  public listSecurityDecisions(
-    organizationId: string,
-    options?: AuditLogsListSecurityDecisionsOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<ListSecurityDecisionsResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/orgs/{organization_id}/audit-logs/security-decisions"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setQueryParam("user_id", options?.userId);
-    request.setQueryParam("data_dock_id", options?.dataDockId);
-    request.setQueryParam("resource_path", options?.resourcePath);
-    request.setQueryParam("decision", options?.decision);
-    request.setQueryParam("from", options?.from);
-    request.setQueryParam("to", options?.to);
-    request.setQueryParam("limit", options?.limit);
-    request.setQueryParam("offset", options?.offset);
-    return request.send(
-      this.requestCtx,
-      ListSecurityDecisionsResponseSerializer.parse,
-      requestOptions
-    );
-  }
-
-  /** Get security decision summary statistics. */
-  public retrieveSecurityDecisionsSummary(
-    organizationId: string,
-    options: AuditLogsRetrieveSecurityDecisionsSummaryOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<SecuritySummaryResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setQueryParam("from", options.from);
-    request.setQueryParam("to", options.to);
-    return request.send(
-      this.requestCtx,
-      SecuritySummaryResponseSerializer.parse,
-      requestOptions
-    );
   }
 }

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Partial update of a workstation's inference settings. Every field is
  * optional; only present fields are applied to the CR `spec.inference`.
@@ -26,16 +27,30 @@ export interface UpdateDevWorkstationRequest {
 
 /** Converts `UpdateDevWorkstationRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateDevWorkstationRequestSerializer = {
-  parse(json: any): UpdateDevWorkstationRequest {
+  parse(json: any, path = "$"): UpdateDevWorkstationRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "inference_model",
         "inference_provider",
         "openrouter_key_secret_id",
       ]),
-      inferenceModel: json["inference_model"],
-      inferenceProvider: json["inference_provider"],
-      openrouterKeySecretId: json["openrouter_key_secret_id"],
+      inferenceModel:
+        json["inference_model"] != null
+          ? decodeString(json["inference_model"], path, "inference_model")
+          : json["inference_model"],
+      inferenceProvider:
+        json["inference_provider"] != null
+          ? decodeString(json["inference_provider"], path, "inference_provider")
+          : json["inference_provider"],
+      openrouterKeySecretId:
+        json["openrouter_key_secret_id"] != null
+          ? decodeString(
+              json["openrouter_key_secret_id"],
+              path,
+              "openrouter_key_secret_id"
+            )
+          : json["openrouter_key_secret_id"],
     };
   },
 

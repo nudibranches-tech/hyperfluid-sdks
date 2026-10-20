@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Dump format. Declared by the caller rather than sniffed server-side; the
  * Job's pre-flight still checks the magic bytes and fails fast on a mismatch.
@@ -14,8 +15,8 @@ export type ManagedPostgresqlImportFormat =
 
 /** Converts `ManagedPostgresqlImportFormat` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlImportFormatSerializer = {
-  parse(json: any): ManagedPostgresqlImportFormat {
-    return json;
+  parse(json: any, path = "$"): ManagedPostgresqlImportFormat {
+    return decodeString(json, path);
   },
 
   serialize(value: ManagedPostgresqlImportFormat): any {

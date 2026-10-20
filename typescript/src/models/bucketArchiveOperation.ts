@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ArchiveFileType, ArchiveFileTypeSerializer } from "./archiveFileType.js";
 import {
   type ArchiveOperationStatus,
@@ -45,7 +52,8 @@ export interface BucketArchiveOperation {
 
 /** Converts `BucketArchiveOperation` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BucketArchiveOperationSerializer = {
-  parse(json: any): BucketArchiveOperation {
+  parse(json: any, path = "$"): BucketArchiveOperation {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bucket_name",
@@ -66,26 +74,54 @@ export const BucketArchiveOperationSerializer = {
         "strip_prefix",
         "updated_at",
       ]),
-      bucketName: json["bucket_name"],
-      createdAt: parseDateTime(json["created_at"]),
+      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
       dedupingStrategy:
         json["deduping_strategy"] != null
-          ? DedupingStrategySerializer.parse(json["deduping_strategy"])
+          ? DedupingStrategySerializer.parse(
+              json["deduping_strategy"],
+              decodePath(path, "deduping_strategy")
+            )
           : json["deduping_strategy"],
-      destinationBucketName: json["destination_bucket_name"],
-      errorMessage: json["error_message"],
-      fileName: json["file_name"],
-      filePath: json["file_path"],
-      fileSize: json["file_size"],
-      fileType: ArchiveFileTypeSerializer.parse(json["file_type"]),
-      harborId: json["harbor_id"],
-      id: json["id"],
-      operationType: ArchiveOperationTypeSerializer.parse(json["operation_type"]),
-      organizationId: json["organization_id"],
-      prefix: json["prefix"],
-      status: ArchiveOperationStatusSerializer.parse(json["status"]),
-      stripPrefix: json["strip_prefix"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      destinationBucketName: decodeString(
+        json["destination_bucket_name"],
+        path,
+        "destination_bucket_name"
+      ),
+      errorMessage:
+        json["error_message"] != null
+          ? decodeString(json["error_message"], path, "error_message")
+          : json["error_message"],
+      fileName: decodeString(json["file_name"], path, "file_name"),
+      filePath:
+        json["file_path"] != null
+          ? decodeString(json["file_path"], path, "file_path")
+          : json["file_path"],
+      fileSize:
+        json["file_size"] != null
+          ? decodeInteger(json["file_size"], path, "file_size")
+          : json["file_size"],
+      fileType: ArchiveFileTypeSerializer.parse(
+        json["file_type"],
+        decodePath(path, "file_type")
+      ),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      operationType: ArchiveOperationTypeSerializer.parse(
+        json["operation_type"],
+        decodePath(path, "operation_type")
+      ),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      prefix:
+        json["prefix"] != null
+          ? decodeString(json["prefix"], path, "prefix")
+          : json["prefix"],
+      status: ArchiveOperationStatusSerializer.parse(
+        json["status"],
+        decodePath(path, "status")
+      ),
+      stripPrefix: decodeBoolean(json["strip_prefix"], path, "strip_prefix"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

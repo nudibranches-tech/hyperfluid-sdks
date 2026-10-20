@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import {
   type IcebergHealthScan,
   IcebergHealthScanSerializer,
@@ -11,10 +12,11 @@ export interface StartHealthScanResponse {
 
 /** Converts `StartHealthScanResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const StartHealthScanResponseSerializer = {
-  parse(json: any): StartHealthScanResponse {
+  parse(json: any, path = "$"): StartHealthScanResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["scan"]),
-      scan: IcebergHealthScanSerializer.parse(json["scan"]),
+      scan: IcebergHealthScanSerializer.parse(json["scan"], decodePath(path, "scan")),
     };
   },
 

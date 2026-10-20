@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface SecurityDecisionLogResponse {
   clientIp?: string | null | undefined;
@@ -20,7 +21,8 @@ export interface SecurityDecisionLogResponse {
 
 /** Converts `SecurityDecisionLogResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SecurityDecisionLogResponseSerializer = {
-  parse(json: any): SecurityDecisionLogResponse {
+  parse(json: any, path = "$"): SecurityDecisionLogResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "client_ip",
@@ -38,20 +40,38 @@ export const SecurityDecisionLogResponseSerializer = {
         "user_context",
         "user_id",
       ]),
-      clientIp: json["client_ip"],
-      dataDockId: json["data_dock_id"],
-      decision: json["decision"],
-      decisionReason: json["decision_reason"],
+      clientIp:
+        json["client_ip"] != null
+          ? decodeString(json["client_ip"], path, "client_ip")
+          : json["client_ip"],
+      dataDockId:
+        json["data_dock_id"] != null
+          ? decodeString(json["data_dock_id"], path, "data_dock_id")
+          : json["data_dock_id"],
+      decision: decodeString(json["decision"], path, "decision"),
+      decisionReason:
+        json["decision_reason"] != null
+          ? decodeString(json["decision_reason"], path, "decision_reason")
+          : json["decision_reason"],
       evaluatedRestrictions: json["evaluated_restrictions"],
       evaluatedSwitches: json["evaluated_switches"],
-      operation: json["operation"],
-      queryHash: json["query_hash"],
-      requestId: json["request_id"],
-      resourcePath: json["resource_path"],
-      resourceType: json["resource_type"],
-      userAgent: json["user_agent"],
+      operation: decodeString(json["operation"], path, "operation"),
+      queryHash:
+        json["query_hash"] != null
+          ? decodeString(json["query_hash"], path, "query_hash")
+          : json["query_hash"],
+      requestId:
+        json["request_id"] != null
+          ? decodeString(json["request_id"], path, "request_id")
+          : json["request_id"],
+      resourcePath: decodeString(json["resource_path"], path, "resource_path"),
+      resourceType: decodeString(json["resource_type"], path, "resource_type"),
+      userAgent:
+        json["user_agent"] != null
+          ? decodeString(json["user_agent"], path, "user_agent")
+          : json["user_agent"],
       userContext: json["user_context"],
-      userId: json["user_id"],
+      userId: decodeString(json["user_id"], path, "user_id"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface QuotaProfileResponse {
   description?: string | null | undefined;
@@ -35,7 +36,8 @@ export interface QuotaProfileResponse {
 
 /** Converts `QuotaProfileResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const QuotaProfileResponseSerializer = {
-  parse(json: any): QuotaProfileResponse {
+  parse(json: any, path = "$"): QuotaProfileResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "description",
@@ -61,28 +63,59 @@ export const QuotaProfileResponseSerializer = {
         "name",
         "slug",
       ]),
-      description: json["description"],
-      id: json["id"],
-      maxApiCallsDaily: json["max_api_calls_daily"],
-      maxApiKeys: json["max_api_keys"],
-      maxDataDocks: json["max_data_docks"],
-      maxGpus: json["max_gpus"],
-      maxHarbors: json["max_harbors"],
-      maxKafkaServices: json["max_kafka_services"],
-      maxLlmRpm: json["max_llm_rpm"],
-      maxLlmTokensMonthly: json["max_llm_tokens_monthly"],
-      maxLlmTpm: json["max_llm_tpm"],
-      maxModelServings: json["max_model_servings"],
-      maxNextflowEnvironments: json["max_nextflow_environments"],
-      maxPipelineRunsMonthly: json["max_pipeline_runs_monthly"],
-      maxPipelines: json["max_pipelines"],
-      maxRamGb: json["max_ram_gb"],
-      maxServiceAccounts: json["max_service_accounts"],
-      maxStorageGb: json["max_storage_gb"],
-      maxUsers: json["max_users"],
-      maxVcpu: json["max_vcpu"],
-      name: json["name"],
-      slug: json["slug"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      id: decodeString(json["id"], path, "id"),
+      maxApiCallsDaily: decodeInteger(
+        json["max_api_calls_daily"],
+        path,
+        "max_api_calls_daily"
+      ),
+      maxApiKeys: decodeInteger(json["max_api_keys"], path, "max_api_keys"),
+      maxDataDocks: decodeInteger(json["max_data_docks"], path, "max_data_docks"),
+      maxGpus: decodeInteger(json["max_gpus"], path, "max_gpus"),
+      maxHarbors: decodeInteger(json["max_harbors"], path, "max_harbors"),
+      maxKafkaServices: decodeInteger(
+        json["max_kafka_services"],
+        path,
+        "max_kafka_services"
+      ),
+      maxLlmRpm: decodeInteger(json["max_llm_rpm"], path, "max_llm_rpm"),
+      maxLlmTokensMonthly: decodeInteger(
+        json["max_llm_tokens_monthly"],
+        path,
+        "max_llm_tokens_monthly"
+      ),
+      maxLlmTpm: decodeInteger(json["max_llm_tpm"], path, "max_llm_tpm"),
+      maxModelServings: decodeInteger(
+        json["max_model_servings"],
+        path,
+        "max_model_servings"
+      ),
+      maxNextflowEnvironments: decodeInteger(
+        json["max_nextflow_environments"],
+        path,
+        "max_nextflow_environments"
+      ),
+      maxPipelineRunsMonthly: decodeInteger(
+        json["max_pipeline_runs_monthly"],
+        path,
+        "max_pipeline_runs_monthly"
+      ),
+      maxPipelines: decodeInteger(json["max_pipelines"], path, "max_pipelines"),
+      maxRamGb: decodeInteger(json["max_ram_gb"], path, "max_ram_gb"),
+      maxServiceAccounts: decodeInteger(
+        json["max_service_accounts"],
+        path,
+        "max_service_accounts"
+      ),
+      maxStorageGb: decodeInteger(json["max_storage_gb"], path, "max_storage_gb"),
+      maxUsers: decodeInteger(json["max_users"], path, "max_users"),
+      maxVcpu: decodeInteger(json["max_vcpu"], path, "max_vcpu"),
+      name: decodeString(json["name"], path, "name"),
+      slug: decodeString(json["slug"], path, "slug"),
     };
   },
 

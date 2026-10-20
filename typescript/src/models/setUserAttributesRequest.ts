@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /** Request to set all attributes for a user (replaces existing). */
 export interface SetUserAttributesRequest {
   /**
@@ -16,10 +17,16 @@ export interface SetUserAttributesRequest {
 
 /** Converts `SetUserAttributesRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SetUserAttributesRequestSerializer = {
-  parse(json: any): SetUserAttributesRequest {
+  parse(json: any, path = "$"): SetUserAttributesRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["attributes"]),
-      attributes: json["attributes"],
+      attributes: decodeList(
+        json["attributes"],
+        path,
+        "attributes",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

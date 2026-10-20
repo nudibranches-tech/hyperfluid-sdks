@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface KafkaHfServiceResponse {
   bootstrapServers?: string | null | undefined;
@@ -32,7 +38,8 @@ export interface KafkaHfServiceResponse {
 
 /** Converts `KafkaHfServiceResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const KafkaHfServiceResponseSerializer = {
-  parse(json: any): KafkaHfServiceResponse {
+  parse(json: any, path = "$"): KafkaHfServiceResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bootstrap_servers",
@@ -61,34 +68,87 @@ export const KafkaHfServiceResponseSerializer = {
         "token_issuer_endpoint",
         "updated_at",
       ]),
-      bootstrapServers: json["bootstrap_servers"],
-      brokerReplicas: json["broker_replicas"],
-      cpuLimit: json["cpu_limit"],
-      cpuRequest: json["cpu_request"],
-      createdAt: parseDateTime(json["created_at"]),
-      description: json["description"],
-      externalBootstrapServers: json["external_bootstrap_servers"],
-      harborId: json["harbor_id"],
-      id: json["id"],
-      internalBootstrapServers: json["internal_bootstrap_servers"],
-      keycloakClientId: json["keycloak_client_id"],
-      memoryLimit: json["memory_limit"],
-      memoryRequest: json["memory_request"],
-      minInsyncReplicas: json["min_insync_replicas"],
-      name: json["name"],
-      opaUri: json["opa_uri"],
+      bootstrapServers:
+        json["bootstrap_servers"] != null
+          ? decodeString(json["bootstrap_servers"], path, "bootstrap_servers")
+          : json["bootstrap_servers"],
+      brokerReplicas: decodeInteger(json["broker_replicas"], path, "broker_replicas"),
+      cpuLimit:
+        json["cpu_limit"] != null
+          ? decodeString(json["cpu_limit"], path, "cpu_limit")
+          : json["cpu_limit"],
+      cpuRequest:
+        json["cpu_request"] != null
+          ? decodeString(json["cpu_request"], path, "cpu_request")
+          : json["cpu_request"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      description: decodeString(json["description"], path, "description"),
+      externalBootstrapServers:
+        json["external_bootstrap_servers"] != null
+          ? decodeString(
+              json["external_bootstrap_servers"],
+              path,
+              "external_bootstrap_servers"
+            )
+          : json["external_bootstrap_servers"],
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      internalBootstrapServers:
+        json["internal_bootstrap_servers"] != null
+          ? decodeString(
+              json["internal_bootstrap_servers"],
+              path,
+              "internal_bootstrap_servers"
+            )
+          : json["internal_bootstrap_servers"],
+      keycloakClientId:
+        json["keycloak_client_id"] != null
+          ? decodeString(json["keycloak_client_id"], path, "keycloak_client_id")
+          : json["keycloak_client_id"],
+      memoryLimit:
+        json["memory_limit"] != null
+          ? decodeString(json["memory_limit"], path, "memory_limit")
+          : json["memory_limit"],
+      memoryRequest:
+        json["memory_request"] != null
+          ? decodeString(json["memory_request"], path, "memory_request")
+          : json["memory_request"],
+      minInsyncReplicas: decodeInteger(
+        json["min_insync_replicas"],
+        path,
+        "min_insync_replicas"
+      ),
+      name: decodeString(json["name"], path, "name"),
+      opaUri:
+        json["opa_uri"] != null
+          ? decodeString(json["opa_uri"], path, "opa_uri")
+          : json["opa_uri"],
       refreshedAt:
         json["refreshed_at"] != null
-          ? parseDateTime(json["refreshed_at"])
+          ? decodeDateTime(json["refreshed_at"], path, "refreshed_at")
           : json["refreshed_at"],
-      replicationFactor: json["replication_factor"],
-      schemaRegistryEnabled: json["schema_registry_enabled"],
-      schemaRegistryUrl: json["schema_registry_url"],
-      slug: json["slug"],
-      status: json["status"],
-      storageSizeGb: json["storage_size_gb"],
-      tokenIssuerEndpoint: json["token_issuer_endpoint"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      replicationFactor: decodeInteger(
+        json["replication_factor"],
+        path,
+        "replication_factor"
+      ),
+      schemaRegistryEnabled: decodeBoolean(
+        json["schema_registry_enabled"],
+        path,
+        "schema_registry_enabled"
+      ),
+      schemaRegistryUrl:
+        json["schema_registry_url"] != null
+          ? decodeString(json["schema_registry_url"], path, "schema_registry_url")
+          : json["schema_registry_url"],
+      slug: decodeString(json["slug"], path, "slug"),
+      status: decodeString(json["status"], path, "status"),
+      storageSizeGb: decodeInteger(json["storage_size_gb"], path, "storage_size_gb"),
+      tokenIssuerEndpoint:
+        json["token_issuer_endpoint"] != null
+          ? decodeString(json["token_issuer_endpoint"], path, "token_issuer_endpoint")
+          : json["token_issuer_endpoint"],
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

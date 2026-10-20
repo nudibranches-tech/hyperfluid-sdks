@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import {
   type TrinoResourceGroups,
   TrinoResourceGroupsSerializer,
@@ -11,12 +12,16 @@ export interface UpdateDataDockResourceGroupsRequestBody {
 
 /** Converts `UpdateDataDockResourceGroupsRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateDataDockResourceGroupsRequestBodySerializer = {
-  parse(json: any): UpdateDataDockResourceGroupsRequestBody {
+  parse(json: any, path = "$"): UpdateDataDockResourceGroupsRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["resource_groups"]),
       resourceGroups:
         json["resource_groups"] != null
-          ? TrinoResourceGroupsSerializer.parse(json["resource_groups"])
+          ? TrinoResourceGroupsSerializer.parse(
+              json["resource_groups"],
+              decodePath(path, "resource_groups")
+            )
           : json["resource_groups"],
     };
   },

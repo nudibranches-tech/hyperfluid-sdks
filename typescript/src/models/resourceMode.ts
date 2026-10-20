@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Governs what happens with the CPU rightsizing recommendation (#3635)
  * computed for this app every 6h from its measured p95 CPU usage.
@@ -29,8 +30,8 @@ export type ResourceMode =
 
 /** Converts `ResourceMode` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceModeSerializer = {
-  parse(json: any): ResourceMode {
-    return json;
+  parse(json: any, path = "$"): ResourceMode {
+    return decodeString(json, path);
   },
 
   serialize(value: ResourceMode): any {

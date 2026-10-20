@@ -1,6 +1,15 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeMap,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type AirflowEgressRequest,
   AirflowEgressRequestSerializer,
 } from "./airflowEgressRequest.js";
@@ -36,7 +45,8 @@ export interface PatchAirflowCrdRequestBody {
 
 /** Converts `PatchAirflowCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PatchAirflowCrdRequestBodySerializer = {
-  parse(json: any): PatchAirflowCrdRequestBody {
+  parse(json: any, path = "$"): PatchAirflowCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "config",
@@ -49,21 +59,55 @@ export const PatchAirflowCrdRequestBodySerializer = {
         "task_quota_max_pods",
         "triggerer_enabled",
       ]),
-      config: json["config"],
-      description: json["description"],
+      config:
+        json["config"] != null
+          ? decodeMap(
+              json["config"],
+              path,
+              "config",
+              (entry: any, p: string, key: string) => decodeString(entry, p, key)
+            )
+          : json["config"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
       egress:
         json["egress"] != null
-          ? AirflowEgressRequestSerializer.parse(json["egress"])
+          ? AirflowEgressRequestSerializer.parse(
+              json["egress"],
+              decodePath(path, "egress")
+            )
           : json["egress"],
       nodeTier:
         json["node_tier"] != null
-          ? AirflowNodeTierSerializer.parse(json["node_tier"])
+          ? AirflowNodeTierSerializer.parse(
+              json["node_tier"],
+              decodePath(path, "node_tier")
+            )
           : json["node_tier"],
-      runtimeImage: json["runtime_image"],
-      sleepMode: json["sleep_mode"],
-      tags: json["tags"],
-      taskQuotaMaxPods: json["task_quota_max_pods"],
-      triggererEnabled: json["triggerer_enabled"],
+      runtimeImage:
+        json["runtime_image"] != null
+          ? decodeString(json["runtime_image"], path, "runtime_image")
+          : json["runtime_image"],
+      sleepMode:
+        json["sleep_mode"] != null
+          ? decodeBoolean(json["sleep_mode"], path, "sleep_mode")
+          : json["sleep_mode"],
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : json["tags"],
+      taskQuotaMaxPods:
+        json["task_quota_max_pods"] != null
+          ? decodeInteger(json["task_quota_max_pods"], path, "task_quota_max_pods")
+          : json["task_quota_max_pods"],
+      triggererEnabled:
+        json["triggerer_enabled"] != null
+          ? decodeBoolean(json["triggerer_enabled"], path, "triggerer_enabled")
+          : json["triggerer_enabled"],
     };
   },
 

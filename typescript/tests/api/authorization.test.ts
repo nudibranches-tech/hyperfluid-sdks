@@ -17,12 +17,12 @@ test("authorization.check_access", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"action":"hf_key_value_cache:read","allowed":true,"resource_id":"sample"}]',
+    body: '[{"action":"dashboard:write","allowed":true,"resource_id":"sample"}]',
   });
   await client.authorization.checkAccess(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     AccessCheckRequestBodySerializer.parse(
-      parseJson('{"checks":[{"action":"docs:read"}]}')
+      parseJson('{"checks":[{"action":"label:delete"}]}')
     )
   );
   assert.deepEqual(requests, [

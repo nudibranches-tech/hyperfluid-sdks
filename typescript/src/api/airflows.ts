@@ -5,10 +5,6 @@ import {
   AirflowCrdSpecResponseSerializer,
 } from "../models/airflowCrdSpecResponse.js";
 import {
-  type AirflowPodResponse,
-  AirflowPodResponseSerializer,
-} from "../models/airflowPodResponse.js";
-import {
   type AirflowResponse,
   AirflowResponseSerializer,
 } from "../models/airflowResponse.js";
@@ -20,6 +16,8 @@ import {
   type PatchAirflowCrdRequestBody,
   PatchAirflowCrdRequestBodySerializer,
 } from "../models/patchAirflowCrdRequestBody.js";
+import { decodeList, decodePath } from "../decode.js";
+import { AirflowsPods } from "./airflowsPods.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -34,20 +32,17 @@ export interface AirflowsListLogsOptions {
   tailLines?: number | undefined;
 }
 
-/** The query and header parameters of `listPodLogs`. */
-export interface AirflowsListPodLogsOptions {
-  /** Number of tail lines to start from (default: 100) */
-  tailLines?: number | undefined;
-  /** Read logs from the previous (last terminated) container instance so crash-loop output survives a restart (default: false) */
-  previous?: boolean | undefined;
-  /** Container to read. Defaults to the component's own container (`airflow-scheduler` and friends, `base` on a task pod); name one explicitly to read a component pod's `dag-sync` sidecar or an init container. */
-  container?: string | undefined;
-}
-
 /** The airflows operations, reached through the client's `airflows`. */
 export class Airflows {
+  private _pods?: AirflowsPods;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The pods operations. */
+  public get pods(): AirflowsPods {
+    this._pods ??= new AirflowsPods(this.requestCtx);
+    return this._pods;
+  }
 
   /** `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}`. */
   public retrieve(
@@ -139,48 +134,6 @@ export class Airflows {
     return request.sendEventStream(this.requestCtx, requestOptions);
   }
 
-  /** `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods`. */
-  public listPods(
-    organizationId: string,
-    instanceId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<AirflowPodResponse[]> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/airflows/{instance_id}/pods"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("instance_id", instanceId, "simple", false);
-    return request.send(
-      this.requestCtx,
-      (json: any[]) => json.map((item) => AirflowPodResponseSerializer.parse(item)),
-      requestOptions
-    );
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs`. */
-  public listPodLogs(
-    organizationId: string,
-    instanceId: string,
-    podName: string,
-    options?: AirflowsListPodLogsOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<EventStream> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("instance_id", instanceId, "simple", false);
-    request.setPathParam("pod_name", podName);
-    request.setQueryParam("tail_lines", options?.tailLines);
-    request.setQueryParam("previous", options?.previous);
-    request.setQueryParam("container", options?.container);
-    return request.sendEventStream(this.requestCtx, requestOptions);
-  }
-
   /** `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/restart`. */
   public restart(
     organizationId: string,
@@ -212,7 +165,10 @@ export class Airflows {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => AirflowResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          AirflowResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

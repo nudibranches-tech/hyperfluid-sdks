@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Security decision outcome. */
 export const SecurityDecision = {
   Allow: "allow",
@@ -10,8 +11,8 @@ export type SecurityDecision =
 
 /** Converts `SecurityDecision` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SecurityDecisionSerializer = {
-  parse(json: any): SecurityDecision {
-    return json;
+  parse(json: any, path = "$"): SecurityDecision {
+    return decodeString(json, path);
   },
 
   serialize(value: SecurityDecision): any {

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Bounded chart vocabulary, kept close to Vega-Lite mark semantics so the
  * renderer can be swapped without respecifying every dashboard.
@@ -18,8 +19,8 @@ export type ChartType = (typeof ChartType)[keyof typeof ChartType] | (string & {
 
 /** Converts `ChartType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ChartTypeSerializer = {
-  parse(json: any): ChartType {
-    return json;
+  parse(json: any, path = "$"): ChartType {
+    return decodeString(json, path);
   },
 
   serialize(value: ChartType): any {

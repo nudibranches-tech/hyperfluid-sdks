@@ -4,6 +4,7 @@ import {
   type IcebergTableResponseData,
   IcebergTableResponseDataSerializer,
 } from "../models/icebergTableResponseData.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -29,7 +30,10 @@ export class IcebergGetTables {
     request.setStyledPathParam("data_container_id", dataContainerId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => IcebergTableResponseDataSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          IcebergTableResponseDataSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

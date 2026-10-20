@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Never add `SecretAccessKey` or `SessionToken` here — the same line
  * `outbound::sts_service::redact::SECRET_ELEMENTS` draws.
@@ -26,7 +27,8 @@ export interface S3GatewaySessionIssuedLog {
 
 /** Converts `S3GatewaySessionIssuedLog` values from (`parse`) and to (`serialize`) their JSON form. */
 export const S3GatewaySessionIssuedLogSerializer = {
-  parse(json: any): S3GatewaySessionIssuedLog {
+  parse(json: any, path = "$"): S3GatewaySessionIssuedLog {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "access_key_id",
@@ -37,13 +39,16 @@ export const S3GatewaySessionIssuedLogSerializer = {
         "subject_key",
         "tenant",
       ]),
-      accessKeyId: json["access_key_id"],
-      endpoint: json["endpoint"],
-      expiresAt: json["expires_at"],
-      principalType: json["principal_type"],
-      resourceId: json["resource_id"],
-      subjectKey: json["subject_key"],
-      tenant: json["tenant"],
+      accessKeyId: decodeString(json["access_key_id"], path, "access_key_id"),
+      endpoint: decodeString(json["endpoint"], path, "endpoint"),
+      expiresAt:
+        json["expires_at"] != null
+          ? decodeString(json["expires_at"], path, "expires_at")
+          : json["expires_at"],
+      principalType: decodeString(json["principal_type"], path, "principal_type"),
+      resourceId: decodeString(json["resource_id"], path, "resource_id"),
+      subjectKey: decodeString(json["subject_key"], path, "subject_key"),
+      tenant: decodeString(json["tenant"], path, "tenant"),
     };
   },
 

@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type AgentRequestKind, AgentRequestKindSerializer } from "./agentRequestKind.js";
 /**
  * Audit payload for a request made of the agent inside a dev workstation.
@@ -40,7 +47,8 @@ export interface WorkstationAgentRequestLog {
 
 /** Converts `WorkstationAgentRequestLog` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkstationAgentRequestLogSerializer = {
-  parse(json: any): WorkstationAgentRequestLog {
+  parse(json: any, path = "$"): WorkstationAgentRequestLog {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "agent",
@@ -54,16 +62,29 @@ export const WorkstationAgentRequestLogSerializer = {
         "workstation_id",
         "workstation_name",
       ]),
-      agent: json["agent"],
-      attachmentCount: json["attachment_count"],
-      content: json["content"],
-      contentTruncated: json["content_truncated"],
-      kind: AgentRequestKindSerializer.parse(json["kind"]),
-      model: json["model"],
-      resourceId: json["resource_id"],
-      sessionId: json["session_id"],
-      workstationId: json["workstation_id"],
-      workstationName: json["workstation_name"],
+      agent:
+        json["agent"] != null
+          ? decodeString(json["agent"], path, "agent")
+          : json["agent"],
+      attachmentCount: decodeInteger(json["attachment_count"], path, "attachment_count"),
+      content: decodeString(json["content"], path, "content"),
+      contentTruncated: decodeBoolean(
+        json["content_truncated"],
+        path,
+        "content_truncated"
+      ),
+      kind: AgentRequestKindSerializer.parse(json["kind"], decodePath(path, "kind")),
+      model:
+        json["model"] != null
+          ? decodeString(json["model"], path, "model")
+          : json["model"],
+      resourceId: decodeString(json["resource_id"], path, "resource_id"),
+      sessionId:
+        json["session_id"] != null
+          ? decodeString(json["session_id"], path, "session_id")
+          : json["session_id"],
+      workstationId: decodeString(json["workstation_id"], path, "workstation_id"),
+      workstationName: decodeString(json["workstation_name"], path, "workstation_name"),
     };
   },
 

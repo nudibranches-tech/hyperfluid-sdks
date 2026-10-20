@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 /** Response for a context provider. */
 export interface ContextProviderResponse {
   createdAt: Date;
@@ -19,7 +25,8 @@ export interface ContextProviderResponse {
 
 /** Converts `ContextProviderResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ContextProviderResponseSerializer = {
-  parse(json: any): ContextProviderResponse {
+  parse(json: any, path = "$"): ContextProviderResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -35,21 +42,34 @@ export const ContextProviderResponseSerializer = {
         "sync_interval_seconds",
         "updated_at",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      enabled: json["enabled"],
-      id: json["id"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      id: decodeString(json["id"], path, "id"),
       lastSyncAt:
         json["last_sync_at"] != null
-          ? parseDateTime(json["last_sync_at"])
+          ? decodeDateTime(json["last_sync_at"], path, "last_sync_at")
           : json["last_sync_at"],
-      lastSyncError: json["last_sync_error"],
-      lastSyncStatus: json["last_sync_status"],
-      lastSyncUserCount: json["last_sync_user_count"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      providerType: json["provider_type"],
-      syncIntervalSeconds: json["sync_interval_seconds"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      lastSyncError:
+        json["last_sync_error"] != null
+          ? decodeString(json["last_sync_error"], path, "last_sync_error")
+          : json["last_sync_error"],
+      lastSyncStatus:
+        json["last_sync_status"] != null
+          ? decodeString(json["last_sync_status"], path, "last_sync_status")
+          : json["last_sync_status"],
+      lastSyncUserCount:
+        json["last_sync_user_count"] != null
+          ? decodeInteger(json["last_sync_user_count"], path, "last_sync_user_count")
+          : json["last_sync_user_count"],
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      providerType: decodeString(json["provider_type"], path, "provider_type"),
+      syncIntervalSeconds: decodeInteger(
+        json["sync_interval_seconds"],
+        path,
+        "sync_interval_seconds"
+      ),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type CreateSharePointPipelineRequest,
   CreateSharePointPipelineRequestSerializer,
@@ -12,7 +13,8 @@ export interface CreatePipelineRequestV2SharePointVariant
 
 /** Converts `CreatePipelineRequestV2SharePointVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePipelineRequestV2SharePointVariantSerializer = {
-  parse(json: any): CreatePipelineRequestV2SharePointVariant {
+  parse(json: any, path = "$"): CreatePipelineRequestV2SharePointVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "type",
@@ -23,7 +25,7 @@ export const CreatePipelineRequestV2SharePointVariantSerializer = {
         "pipeline",
         "source",
       ]),
-      ...pickProperties(CreateSharePointPipelineRequestSerializer.parse(json), [
+      ...pickProperties(CreateSharePointPipelineRequestSerializer.parse(json, path), [
         "bucketName",
         "destinationPrefix",
         "extraction",
@@ -31,7 +33,10 @@ export const CreatePipelineRequestV2SharePointVariantSerializer = {
         "pipeline",
         "source",
       ]),
-      type: json["type"] ?? "share_point",
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "share_point")
+          : "share_point",
     };
   },
 

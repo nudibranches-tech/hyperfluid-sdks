@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** What the requester intends to use the trial for. */
 export const IntendedUse = {
   Production: "production",
@@ -8,8 +9,8 @@ export type IntendedUse = (typeof IntendedUse)[keyof typeof IntendedUse] | (stri
 
 /** Converts `IntendedUse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IntendedUseSerializer = {
-  parse(json: any): IntendedUse {
-    return json;
+  parse(json: any, path = "$"): IntendedUse {
+    return decodeString(json, path);
   },
 
   serialize(value: IntendedUse): any {

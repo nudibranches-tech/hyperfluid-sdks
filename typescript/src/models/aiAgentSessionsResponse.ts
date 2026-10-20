@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type AiAgentSessionSummary,
   AiAgentSessionSummarySerializer,
@@ -11,11 +12,16 @@ export interface AiAgentSessionsResponse {
 
 /** Converts `AiAgentSessionsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentSessionsResponseSerializer = {
-  parse(json: any): AiAgentSessionsResponse {
+  parse(json: any, path = "$"): AiAgentSessionsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["sessions"]),
-      sessions: json["sessions"].map((item: any) =>
-        AiAgentSessionSummarySerializer.parse(item)
+      sessions: decodeList(
+        json["sessions"],
+        path,
+        "sessions",
+        (item: any, p: string, i: number) =>
+          AiAgentSessionSummarySerializer.parse(item, decodePath(p, i))
       ),
     };
   },

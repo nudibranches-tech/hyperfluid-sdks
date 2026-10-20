@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Which counter `GET .../bifrost/timeseries` buckets over time. */
 export const TimeseriesMetric = {
   Queries: "queries",
@@ -11,8 +12,8 @@ export type TimeseriesMetric =
 
 /** Converts `TimeseriesMetric` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TimeseriesMetricSerializer = {
-  parse(json: any): TimeseriesMetric {
-    return json;
+  parse(json: any, path = "$"): TimeseriesMetric {
+    return decodeString(json, path);
   },
 
   serialize(value: TimeseriesMetric): any {

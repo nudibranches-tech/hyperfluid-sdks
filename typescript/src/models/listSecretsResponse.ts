@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type SecretMetadataResponse,
   SecretMetadataResponseSerializer,
 } from "./secretMetadataResponse.js";
@@ -17,15 +24,28 @@ export interface ListSecretsResponse {
 
 /** Converts `ListSecretsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ListSecretsResponseSerializer = {
-  parse(json: any): ListSecretsResponse {
+  parse(json: any, path = "$"): ListSecretsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["common_prefixes", "current_path", "secrets", "total"]),
-      commonPrefixes: json["common_prefixes"],
-      currentPath: json["current_path"],
-      secrets: json["secrets"].map((item: any) =>
-        SecretMetadataResponseSerializer.parse(item)
+      commonPrefixes:
+        json["common_prefixes"] != null
+          ? decodeList(
+              json["common_prefixes"],
+              path,
+              "common_prefixes",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      currentPath: decodeString(json["current_path"], path, "current_path"),
+      secrets: decodeList(
+        json["secrets"],
+        path,
+        "secrets",
+        (item: any, p: string, i: number) =>
+          SecretMetadataResponseSerializer.parse(item, decodePath(p, i))
       ),
-      total: json["total"],
+      total: decodeInteger(json["total"], path, "total"),
     };
   },
 

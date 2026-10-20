@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** One sweep of a catalog. */
 export interface IcebergHealthScan {
   completedAt?: Date | null | undefined;
@@ -19,7 +19,8 @@ export interface IcebergHealthScan {
 
 /** Converts `IcebergHealthScan` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IcebergHealthScanSerializer = {
-  parse(json: any): IcebergHealthScan {
+  parse(json: any, path = "$"): IcebergHealthScan {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "completed_at",
@@ -35,17 +36,26 @@ export const IcebergHealthScanSerializer = {
       ]),
       completedAt:
         json["completed_at"] != null
-          ? parseDateTime(json["completed_at"])
+          ? decodeDateTime(json["completed_at"], path, "completed_at")
           : json["completed_at"],
-      dataContainerId: json["data_container_id"],
-      error: json["error"],
-      id: json["id"],
-      startedAt: parseDateTime(json["started_at"]),
-      status: json["status"],
-      tablesFailed: json["tables_failed"],
-      tablesScanned: json["tables_scanned"],
-      tablesTotal: json["tables_total"],
-      triggeredBy: json["triggered_by"],
+      dataContainerId: decodeString(json["data_container_id"], path, "data_container_id"),
+      error:
+        json["error"] != null
+          ? decodeString(json["error"], path, "error")
+          : json["error"],
+      id: decodeString(json["id"], path, "id"),
+      startedAt: decodeDateTime(json["started_at"], path, "started_at"),
+      status: decodeString(json["status"], path, "status"),
+      tablesFailed: decodeInteger(json["tables_failed"], path, "tables_failed"),
+      tablesScanned: decodeInteger(json["tables_scanned"], path, "tables_scanned"),
+      tablesTotal:
+        json["tables_total"] != null
+          ? decodeInteger(json["tables_total"], path, "tables_total")
+          : json["tables_total"],
+      triggeredBy:
+        json["triggered_by"] != null
+          ? decodeString(json["triggered_by"], path, "triggered_by")
+          : json["triggered_by"],
     };
   },
 

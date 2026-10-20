@@ -4,6 +4,7 @@ import {
   type DataContainerOverview,
   DataContainerOverviewSerializer,
 } from "../models/dataContainerOverview.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -37,7 +38,10 @@ export class CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers {
     request.setQueryParam("name", options?.name);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => DataContainerOverviewSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          DataContainerOverviewSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

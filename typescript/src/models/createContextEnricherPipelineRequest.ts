@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import {
   type ClassificationConfig,
   ClassificationConfigSerializer,
@@ -23,13 +24,26 @@ export interface CreateContextEnricherPipelineRequest {
 
 /** Converts `CreateContextEnricherPipelineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateContextEnricherPipelineRequestSerializer = {
-  parse(json: any): CreateContextEnricherPipelineRequest {
+  parse(json: any, path = "$"): CreateContextEnricherPipelineRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["classification", "destination", "pipeline", "source"]),
-      classification: ClassificationConfigSerializer.parse(json["classification"]),
-      destination: MetadataStorageConfigSerializer.parse(json["destination"]),
-      pipeline: PipelineMetadataSerializer.parse(json["pipeline"]),
-      source: MetadataStorageConfigSerializer.parse(json["source"]),
+      classification: ClassificationConfigSerializer.parse(
+        json["classification"],
+        decodePath(path, "classification")
+      ),
+      destination: MetadataStorageConfigSerializer.parse(
+        json["destination"],
+        decodePath(path, "destination")
+      ),
+      pipeline: PipelineMetadataSerializer.parse(
+        json["pipeline"],
+        decodePath(path, "pipeline")
+      ),
+      source: MetadataStorageConfigSerializer.parse(
+        json["source"],
+        decodePath(path, "source")
+      ),
     };
   },
 

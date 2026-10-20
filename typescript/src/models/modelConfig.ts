@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodeString } from "../decode.js";
 /** Extra configuration for the model serving instance. */
 export interface ModelConfig {
   /** Extra CLI arguments passed to the runtime */
@@ -14,7 +15,8 @@ export interface ModelConfig {
 
 /** Converts `ModelConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ModelConfigSerializer = {
-  parse(json: any): ModelConfig {
+  parse(json: any, path = "$"): ModelConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "extraArgs",
@@ -22,10 +24,27 @@ export const ModelConfigSerializer = {
         "servedModelName",
         "storageUri",
       ]),
-      extraArgs: json["extraArgs"],
-      maxModelLen: json["maxModelLen"],
-      servedModelName: json["servedModelName"],
-      storageUri: json["storageUri"],
+      extraArgs:
+        json["extraArgs"] != null
+          ? decodeList(
+              json["extraArgs"],
+              path,
+              "extraArgs",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      maxModelLen:
+        json["maxModelLen"] != null
+          ? decodeInteger(json["maxModelLen"], path, "maxModelLen")
+          : json["maxModelLen"],
+      servedModelName:
+        json["servedModelName"] != null
+          ? decodeString(json["servedModelName"], path, "servedModelName")
+          : json["servedModelName"],
+      storageUri:
+        json["storageUri"] != null
+          ? decodeString(json["storageUri"], path, "storageUri")
+          : json["storageUri"],
     };
   },
 

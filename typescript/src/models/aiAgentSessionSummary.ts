@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** One chat conversation in the list. */
 export interface AiAgentSessionSummary {
   createdAt: Date;
@@ -22,7 +22,8 @@ export interface AiAgentSessionSummary {
 
 /** Converts `AiAgentSessionSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentSessionSummarySerializer = {
-  parse(json: any): AiAgentSessionSummary {
+  parse(json: any, path = "$"): AiAgentSessionSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -32,12 +33,15 @@ export const AiAgentSessionSummarySerializer = {
         "title",
         "turns",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      id: json["id"],
-      interface: json["interface"],
-      lastActivityAt: parseDateTime(json["last_activity_at"]),
-      title: json["title"],
-      turns: json["turns"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      id: decodeString(json["id"], path, "id"),
+      interface: decodeString(json["interface"], path, "interface"),
+      lastActivityAt: decodeDateTime(json["last_activity_at"], path, "last_activity_at"),
+      title:
+        json["title"] != null
+          ? decodeString(json["title"], path, "title")
+          : json["title"],
+      turns: decodeInteger(json["turns"], path, "turns"),
     };
   },
 

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Which fact about a bucket an environment variable receives. */
 export const BucketField = {
   Endpoint: "endpoint",
@@ -13,8 +14,8 @@ export type BucketField = (typeof BucketField)[keyof typeof BucketField] | (stri
 
 /** Converts `BucketField` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BucketFieldSerializer = {
-  parse(json: any): BucketField {
-    return json;
+  parse(json: any, path = "$"): BucketField {
+    return decodeString(json, path);
   },
 
   serialize(value: BucketField): any {

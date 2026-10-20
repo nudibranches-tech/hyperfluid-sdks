@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type SecretValueJsonVariant,
   SecretValueJsonVariantSerializer,
@@ -30,21 +31,22 @@ export type SecretValue =
 
 /** Converts `SecretValue` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SecretValueSerializer = {
-  parse(json: any): SecretValue {
+  parse(json: any, path = "$"): SecretValue {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "plaintext":
         return {
-          ...SecretValuePlaintextVariantSerializer.parse(json),
+          ...SecretValuePlaintextVariantSerializer.parse(json, path),
           type: "plaintext",
         };
       case "json":
         return {
-          ...SecretValueJsonVariantSerializer.parse(json),
+          ...SecretValueJsonVariantSerializer.parse(json, path),
           type: "json",
         };
       case "oci_registry_config":
         return {
-          ...SecretValueOciRegistryConfigVariantSerializer.parse(json),
+          ...SecretValueOciRegistryConfigVariantSerializer.parse(json, path),
           type: "oci_registry_config",
         };
       default:

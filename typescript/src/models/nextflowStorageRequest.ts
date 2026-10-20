@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * The environment's shared work volume (ADR-0050 §2). Omitted fields resolve
  * to the platform defaults.
@@ -19,11 +20,16 @@ export interface NextflowStorageRequest {
 
 /** Converts `NextflowStorageRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NextflowStorageRequestSerializer = {
-  parse(json: any): NextflowStorageRequest {
+  parse(json: any, path = "$"): NextflowStorageRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["size", "storage_class_name"]),
-      size: json["size"],
-      storageClassName: json["storage_class_name"],
+      size:
+        json["size"] != null ? decodeString(json["size"], path, "size") : json["size"],
+      storageClassName:
+        json["storage_class_name"] != null
+          ? decodeString(json["storage_class_name"], path, "storage_class_name")
+          : json["storage_class_name"],
     };
   },
 

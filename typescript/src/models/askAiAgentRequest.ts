@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface AskAiAgentRequest {
   /** Natural-language question for the agent. */
@@ -22,11 +23,15 @@ export interface AskAiAgentRequest {
 
 /** Converts `AskAiAgentRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AskAiAgentRequestSerializer = {
-  parse(json: any): AskAiAgentRequest {
+  parse(json: any, path = "$"): AskAiAgentRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["question", "session_id"]),
-      question: json["question"],
-      sessionId: json["session_id"],
+      question: decodeString(json["question"], path, "question"),
+      sessionId:
+        json["session_id"] != null
+          ? decodeString(json["session_id"], path, "session_id")
+          : json["session_id"],
     };
   },
 

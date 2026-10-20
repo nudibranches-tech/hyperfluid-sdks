@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type ScheduledRunStatus,
   ScheduledRunStatusSerializer,
@@ -14,6 +21,11 @@ import {
  * otherwise only ever read once that's `Some`.
  */
 export interface ScheduleState {
+  /**
+   * Whether the query has its default "keeps failing" alert rule. The
+   * rule itself lives on the Alerting page, where it can be tuned.
+   */
+  alertOnFailure: boolean;
   /**
    * Consecutive scheduled-run failures, reset to 0 on a successful run.
    * Lets the UI distinguish a single blip from a schedule that's been
@@ -84,9 +96,11 @@ export interface ScheduleState {
 
 /** Converts `ScheduleState` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ScheduleStateSerializer = {
-  parse(json: any): ScheduleState {
+  parse(json: any, path = "$"): ScheduleState {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "alert_on_failure",
         "consecutive_failures",
         "cron",
         "last_error",
@@ -97,33 +111,48 @@ export const ScheduleStateSerializer = {
         "service_account_id",
         "suspended",
       ]),
-      consecutiveFailures: json["consecutive_failures"],
-      cron: json["cron"],
-      lastError: json["last_error"],
+      alertOnFailure: decodeBoolean(json["alert_on_failure"], path, "alert_on_failure"),
+      consecutiveFailures: decodeInteger(
+        json["consecutive_failures"],
+        path,
+        "consecutive_failures"
+      ),
+      cron: decodeString(json["cron"], path, "cron"),
+      lastError:
+        json["last_error"] != null
+          ? decodeString(json["last_error"], path, "last_error")
+          : json["last_error"],
       lastRunAt:
         json["last_run_at"] != null
-          ? parseDateTime(json["last_run_at"])
+          ? decodeDateTime(json["last_run_at"], path, "last_run_at")
           : json["last_run_at"],
       lastStatus:
         json["last_status"] != null
-          ? ScheduledRunStatusSerializer.parse(json["last_status"])
+          ? ScheduledRunStatusSerializer.parse(
+              json["last_status"],
+              decodePath(path, "last_status")
+            )
           : json["last_status"],
       lastSuccessAt:
         json["last_success_at"] != null
-          ? parseDateTime(json["last_success_at"])
+          ? decodeDateTime(json["last_success_at"], path, "last_success_at")
           : json["last_success_at"],
       nextRunAt:
         json["next_run_at"] != null
-          ? parseDateTime(json["next_run_at"])
+          ? decodeDateTime(json["next_run_at"], path, "next_run_at")
           : json["next_run_at"],
-      serviceAccountId: json["service_account_id"],
-      suspended: json["suspended"],
+      serviceAccountId:
+        json["service_account_id"] != null
+          ? decodeString(json["service_account_id"], path, "service_account_id")
+          : json["service_account_id"],
+      suspended: decodeBoolean(json["suspended"], path, "suspended"),
     };
   },
 
   serialize(value: ScheduleState): any {
     return {
       ...extraProperties(value, [
+        "alertOnFailure",
         "consecutiveFailures",
         "cron",
         "lastError",
@@ -134,6 +163,7 @@ export const ScheduleStateSerializer = {
         "serviceAccountId",
         "suspended",
       ]),
+      alert_on_failure: value.alertOnFailure,
       consecutive_failures: value.consecutiveFailures,
       cron: value.cron,
       last_error: value.lastError,

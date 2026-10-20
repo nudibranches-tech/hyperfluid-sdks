@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Quantities of your own, inside the platform bounds. Kubernetes quantity
  * strings: CPU as cores (`"2"`) or millicores (`"1500m"`), memory and
@@ -21,13 +22,17 @@ export interface RunnerFlavorDtoCustomVariant {
 
 /** Converts `RunnerFlavorDtoCustomVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RunnerFlavorDtoCustomVariantSerializer = {
-  parse(json: any): RunnerFlavorDtoCustomVariant {
+  parse(json: any, path = "$"): RunnerFlavorDtoCustomVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["cpu", "disk", "kind", "memory"]),
-      cpu: json["cpu"],
-      disk: json["disk"],
-      kind: json["kind"] ?? "custom",
-      memory: json["memory"],
+      cpu: decodeString(json["cpu"], path, "cpu"),
+      disk: decodeString(json["disk"], path, "disk"),
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "custom")
+          : "custom",
+      memory: decodeString(json["memory"], path, "memory"),
     };
   },
 

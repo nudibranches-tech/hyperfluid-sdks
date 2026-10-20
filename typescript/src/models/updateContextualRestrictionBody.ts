@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Request to update a contextual restriction. */
 export interface UpdateContextualRestrictionBody {
   dataSelector?: unknown | undefined;
@@ -12,7 +13,8 @@ export interface UpdateContextualRestrictionBody {
 
 /** Converts `UpdateContextualRestrictionBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateContextualRestrictionBodySerializer = {
-  parse(json: any): UpdateContextualRestrictionBody {
+  parse(json: any, path = "$"): UpdateContextualRestrictionBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "data_selector",
@@ -23,10 +25,20 @@ export const UpdateContextualRestrictionBodySerializer = {
         "user_requirement",
       ]),
       dataSelector: json["data_selector"],
-      description: json["description"],
-      enabled: json["enabled"],
-      name: json["name"],
-      priority: json["priority"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      enabled:
+        json["enabled"] != null
+          ? decodeBoolean(json["enabled"], path, "enabled")
+          : json["enabled"],
+      name:
+        json["name"] != null ? decodeString(json["name"], path, "name") : json["name"],
+      priority:
+        json["priority"] != null
+          ? decodeInteger(json["priority"], path, "priority")
+          : json["priority"],
       userRequirement: json["user_requirement"],
     };
   },

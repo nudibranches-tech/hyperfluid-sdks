@@ -1,5 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ObjectInstance, ObjectInstanceSerializer } from "./objectInstance.js";
 /** A page of instances plus the cursor echoed back and whether more rows exist. */
 export interface InstancePage {
@@ -16,7 +24,8 @@ export interface InstancePage {
 
 /** Converts `InstancePage` values from (`parse`) and to (`serialize`) their JSON form. */
 export const InstancePageSerializer = {
-  parse(json: any): InstancePage {
+  parse(json: any, path = "$"): InstancePage {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "has_more",
@@ -25,13 +34,17 @@ export const InstancePageSerializer = {
         "object_type_id",
         "offset",
       ]),
-      hasMore: json["has_more"],
-      instances: json["instances"].map((item: any) =>
-        ObjectInstanceSerializer.parse(item)
+      hasMore: decodeBoolean(json["has_more"], path, "has_more"),
+      instances: decodeList(
+        json["instances"],
+        path,
+        "instances",
+        (item: any, p: string, i: number) =>
+          ObjectInstanceSerializer.parse(item, decodePath(p, i))
       ),
-      limit: json["limit"],
-      objectTypeId: json["object_type_id"],
-      offset: json["offset"],
+      limit: decodeInteger(json["limit"], path, "limit"),
+      objectTypeId: decodeString(json["object_type_id"], path, "object_type_id"),
+      offset: decodeInteger(json["offset"], path, "offset"),
     };
   },
 

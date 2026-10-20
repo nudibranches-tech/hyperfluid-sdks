@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type DataDockCatalogKind,
   DataDockCatalogKindSerializer,
@@ -62,7 +63,8 @@ export interface CreateDataDockCatalogRequest {
 
 /** Converts `CreateDataDockCatalogRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateDataDockCatalogRequestSerializer = {
-  parse(json: any): CreateDataDockCatalogRequest {
+  parse(json: any, path = "$"): CreateDataDockCatalogRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bucket_name",
@@ -71,11 +73,24 @@ export const CreateDataDockCatalogRequestSerializer = {
         "managed_postgresql_user_id",
         "name",
       ]),
-      bucketName: json["bucket_name"],
-      connectionSecretName: json["connection_secret_name"],
-      kind: DataDockCatalogKindSerializer.parse(json["kind"]),
-      managedPostgresqlUserId: json["managed_postgresql_user_id"],
-      name: json["name"],
+      bucketName:
+        json["bucket_name"] != null
+          ? decodeString(json["bucket_name"], path, "bucket_name")
+          : json["bucket_name"],
+      connectionSecretName:
+        json["connection_secret_name"] != null
+          ? decodeString(json["connection_secret_name"], path, "connection_secret_name")
+          : json["connection_secret_name"],
+      kind: DataDockCatalogKindSerializer.parse(json["kind"], decodePath(path, "kind")),
+      managedPostgresqlUserId:
+        json["managed_postgresql_user_id"] != null
+          ? decodeString(
+              json["managed_postgresql_user_id"],
+              path,
+              "managed_postgresql_user_id"
+            )
+          : json["managed_postgresql_user_id"],
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

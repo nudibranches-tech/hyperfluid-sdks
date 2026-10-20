@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * A persisted authorization grant. Exactly one of `role_id` / `permission_id`
  * is set (role-bundle grant vs fine-grained grant). The resource *type* is not
@@ -36,7 +37,8 @@ export interface Grant {
 
 /** Converts `Grant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GrantSerializer = {
-  parse(json: any): Grant {
+  parse(json: any, path = "$"): Grant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "condition",
@@ -51,15 +53,27 @@ export const GrantSerializer = {
         "scope_path",
       ]),
       condition: json["condition"],
-      effect: json["effect"],
-      id: json["id"],
-      organizationId: json["organization_id"],
-      permissionId: json["permission_id"],
-      principalId: json["principal_id"],
-      principalType: json["principal_type"],
-      resourceUuid: json["resource_uuid"],
-      roleId: json["role_id"],
-      scopePath: json["scope_path"],
+      effect: decodeString(json["effect"], path, "effect"),
+      id: decodeString(json["id"], path, "id"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      permissionId:
+        json["permission_id"] != null
+          ? decodeString(json["permission_id"], path, "permission_id")
+          : json["permission_id"],
+      principalId: decodeString(json["principal_id"], path, "principal_id"),
+      principalType: decodeString(json["principal_type"], path, "principal_type"),
+      resourceUuid:
+        json["resource_uuid"] != null
+          ? decodeString(json["resource_uuid"], path, "resource_uuid")
+          : json["resource_uuid"],
+      roleId:
+        json["role_id"] != null
+          ? decodeString(json["role_id"], path, "role_id")
+          : json["role_id"],
+      scopePath:
+        json["scope_path"] != null
+          ? decodeString(json["scope_path"], path, "scope_path")
+          : json["scope_path"],
     };
   },
 

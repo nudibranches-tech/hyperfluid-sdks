@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type SessionWorkspaceRequest,
   SessionWorkspaceRequestSerializer,
@@ -13,13 +14,17 @@ export interface CreateSessionRequest {
 
 /** Converts `CreateSessionRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateSessionRequestSerializer = {
-  parse(json: any): CreateSessionRequest {
+  parse(json: any, path = "$"): CreateSessionRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["catalog_id", "workspace"]),
-      catalogId: json["catalog_id"],
+      catalogId: decodeString(json["catalog_id"], path, "catalog_id"),
       workspace:
         json["workspace"] != null
-          ? SessionWorkspaceRequestSerializer.parse(json["workspace"])
+          ? SessionWorkspaceRequestSerializer.parse(
+              json["workspace"],
+              decodePath(path, "workspace")
+            )
           : json["workspace"],
     };
   },

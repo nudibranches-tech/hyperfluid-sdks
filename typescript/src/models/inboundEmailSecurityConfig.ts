@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type AntivirusConfig, AntivirusConfigSerializer } from "./antivirusConfig.js";
 import { type EmailAuthPolicy, EmailAuthPolicySerializer } from "./emailAuthPolicy.js";
 /**
@@ -28,7 +35,8 @@ export interface InboundEmailSecurityConfig {
 
 /** Converts `InboundEmailSecurityConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const InboundEmailSecurityConfigSerializer = {
-  parse(json: any): InboundEmailSecurityConfig {
+  parse(json: any, path = "$"): InboundEmailSecurityConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "allowed_content_types",
@@ -38,18 +46,46 @@ export const InboundEmailSecurityConfigSerializer = {
         "max_attachment_bytes",
         "max_email_bytes",
       ]),
-      allowedContentTypes: json["allowed_content_types"],
+      allowedContentTypes:
+        json["allowed_content_types"] != null
+          ? decodeList(
+              json["allowed_content_types"],
+              path,
+              "allowed_content_types",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["allowed_content_types"],
       antivirus:
         json["antivirus"] != null
-          ? AntivirusConfigSerializer.parse(json["antivirus"])
+          ? AntivirusConfigSerializer.parse(
+              json["antivirus"],
+              decodePath(path, "antivirus")
+            )
           : undefined,
       authPolicy:
         json["auth_policy"] != null
-          ? EmailAuthPolicySerializer.parse(json["auth_policy"])
+          ? EmailAuthPolicySerializer.parse(
+              json["auth_policy"],
+              decodePath(path, "auth_policy")
+            )
           : undefined,
-      blockedContentTypes: json["blocked_content_types"],
-      maxAttachmentBytes: json["max_attachment_bytes"],
-      maxEmailBytes: json["max_email_bytes"],
+      blockedContentTypes:
+        json["blocked_content_types"] != null
+          ? decodeList(
+              json["blocked_content_types"],
+              path,
+              "blocked_content_types",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      maxAttachmentBytes:
+        json["max_attachment_bytes"] != null
+          ? decodeInteger(json["max_attachment_bytes"], path, "max_attachment_bytes")
+          : json["max_attachment_bytes"],
+      maxEmailBytes:
+        json["max_email_bytes"] != null
+          ? decodeInteger(json["max_email_bytes"], path, "max_email_bytes")
+          : json["max_email_bytes"],
     };
   },
 

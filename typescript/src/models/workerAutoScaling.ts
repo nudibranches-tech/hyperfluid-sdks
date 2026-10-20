@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject } from "../decode.js";
 
 export interface WorkerAutoScaling {
   enabled?: boolean | undefined;
@@ -11,7 +12,8 @@ export interface WorkerAutoScaling {
 
 /** Converts `WorkerAutoScaling` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkerAutoScalingSerializer = {
-  parse(json: any): WorkerAutoScaling {
+  parse(json: any, path = "$"): WorkerAutoScaling {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "enabled",
@@ -20,11 +22,30 @@ export const WorkerAutoScalingSerializer = {
         "target_cpu_utilization",
         "target_memory_utilization",
       ]),
-      enabled: json["enabled"],
-      maxReplicas: json["max_replicas"],
-      minReplicas: json["min_replicas"],
-      targetCpuUtilization: json["target_cpu_utilization"],
-      targetMemoryUtilization: json["target_memory_utilization"],
+      enabled:
+        json["enabled"] != null
+          ? decodeBoolean(json["enabled"], path, "enabled")
+          : undefined,
+      maxReplicas:
+        json["max_replicas"] != null
+          ? decodeInteger(json["max_replicas"], path, "max_replicas")
+          : undefined,
+      minReplicas:
+        json["min_replicas"] != null
+          ? decodeInteger(json["min_replicas"], path, "min_replicas")
+          : undefined,
+      targetCpuUtilization:
+        json["target_cpu_utilization"] != null
+          ? decodeInteger(json["target_cpu_utilization"], path, "target_cpu_utilization")
+          : undefined,
+      targetMemoryUtilization:
+        json["target_memory_utilization"] != null
+          ? decodeInteger(
+              json["target_memory_utilization"],
+              path,
+              "target_memory_utilization"
+            )
+          : json["target_memory_utilization"],
     };
   },
 

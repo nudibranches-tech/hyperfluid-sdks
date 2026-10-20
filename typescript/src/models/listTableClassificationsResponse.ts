@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type TableClassificationResponse,
   TableClassificationResponseSerializer,
@@ -11,11 +12,16 @@ export interface ListTableClassificationsResponse {
 
 /** Converts `ListTableClassificationsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ListTableClassificationsResponseSerializer = {
-  parse(json: any): ListTableClassificationsResponse {
+  parse(json: any, path = "$"): ListTableClassificationsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["classifications"]),
-      classifications: json["classifications"].map((item: any) =>
-        TableClassificationResponseSerializer.parse(item)
+      classifications: decodeList(
+        json["classifications"],
+        path,
+        "classifications",
+        (item: any, p: string, i: number) =>
+          TableClassificationResponseSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

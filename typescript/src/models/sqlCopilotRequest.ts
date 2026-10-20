@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type SqlCopilotRepairContext,
   SqlCopilotRepairContextSerializer,
@@ -21,15 +22,23 @@ export interface SqlCopilotRequest {
 
 /** Converts `SqlCopilotRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SqlCopilotRequestSerializer = {
-  parse(json: any): SqlCopilotRequest {
+  parse(json: any, path = "$"): SqlCopilotRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data_dock_id", "model", "prompt", "repair"]),
-      dataDockId: json["data_dock_id"],
-      model: json["model"],
-      prompt: json["prompt"],
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      model:
+        json["model"] != null
+          ? decodeString(json["model"], path, "model")
+          : json["model"],
+      prompt:
+        json["prompt"] != null ? decodeString(json["prompt"], path, "prompt") : undefined,
       repair:
         json["repair"] != null
-          ? SqlCopilotRepairContextSerializer.parse(json["repair"])
+          ? SqlCopilotRepairContextSerializer.parse(
+              json["repair"],
+              decodePath(path, "repair")
+            )
           : json["repair"],
     };
   },

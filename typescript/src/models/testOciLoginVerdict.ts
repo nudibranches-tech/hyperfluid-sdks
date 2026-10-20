@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const TestOciLoginVerdict = {
   Authenticated: "AUTHENTICATED",
@@ -10,8 +11,8 @@ export type TestOciLoginVerdict =
 
 /** Converts `TestOciLoginVerdict` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TestOciLoginVerdictSerializer = {
-  parse(json: any): TestOciLoginVerdict {
-    return json;
+  parse(json: any, path = "$"): TestOciLoginVerdict {
+    return decodeString(json, path);
   },
 
   serialize(value: TestOciLoginVerdict): any {

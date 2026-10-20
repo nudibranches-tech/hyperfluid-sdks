@@ -15,34 +15,6 @@ test("iceberg_health.check_health", async () => {
   ]);
 });
 
-test("iceberg_health.health_scan_data_container", async () => {
-  const { client, requests } = mock({
-    status: 200,
-    contentType: "application/json",
-    body: '{"scan":{"data_container_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","started_at":"2023-12-31T23:59:59.999-05:30","status":"sample","tables_failed":2147483647,"tables_scanned":-123456789}}',
-  });
-  await client.icebergHealth.healthScanDataContainer(
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-  );
-  assert.deepEqual(requests, [
-    "POST /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/health/scan",
-  ]);
-});
-
-test("iceberg_health.retrieve_data_container_health_scan_latest", async () => {
-  const { client, requests } = mock({
-    status: 200,
-    contentType: "application/json",
-    body: '{"data_container_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","started_at":"2023-12-31T23:59:59.999-05:30","status":"sample","tables_failed":-123456789,"tables_scanned":123456789}',
-  });
-  await client.icebergHealth.retrieveDataContainerHealthScanLatest(
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-  );
-  assert.deepEqual(requests, [
-    "GET /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/health/scan/latest",
-  ]);
-});
-
 test("iceberg_health.retrieve_data_container_health_table", async () => {
   const { client, requests } = mock({
     status: 200,

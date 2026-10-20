@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject } from "../decode.js";
 
 export interface Sha256HashDedupingStrategy {
   /** Whether to flatten directory structure (true) or preserve it (false) */
@@ -10,11 +11,12 @@ export interface Sha256HashDedupingStrategy {
 
 /** Converts `Sha256HashDedupingStrategy` values from (`parse`) and to (`serialize`) their JSON form. */
 export const Sha256HashDedupingStrategySerializer = {
-  parse(json: any): Sha256HashDedupingStrategy {
+  parse(json: any, path = "$"): Sha256HashDedupingStrategy {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["flatten", "length"]),
-      flatten: json["flatten"],
-      length: json["length"],
+      flatten: decodeBoolean(json["flatten"], path, "flatten"),
+      length: decodeInteger(json["length"], path, "length"),
     };
   },
 

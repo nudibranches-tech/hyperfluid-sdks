@@ -12,6 +12,7 @@ import {
   type UpdateKafkaHfTopicRequest,
   UpdateKafkaHfTopicRequestSerializer,
 } from "../models/updateKafkaHfTopicRequest.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -46,7 +47,10 @@ export class KafkaTopics {
     request.setQueryParam("offset", options?.offset);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => KafkaHfTopicResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          KafkaHfTopicResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

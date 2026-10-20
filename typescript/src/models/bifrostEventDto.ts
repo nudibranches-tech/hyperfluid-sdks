@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface BifrostEventDto {
   bytesScanned?: number | null | undefined;
@@ -21,7 +22,8 @@ export interface BifrostEventDto {
 
 /** Converts `BifrostEventDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BifrostEventDtoSerializer = {
-  parse(json: any): BifrostEventDto {
+  parse(json: any, path = "$"): BifrostEventDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bytes_scanned",
@@ -39,20 +41,59 @@ export const BifrostEventDtoSerializer = {
         "table",
         "ts",
       ]),
-      bytesScanned: json["bytes_scanned"],
-      dataDockId: json["data_dock_id"],
-      durationMs: json["duration_ms"],
-      errorType: json["error_type"],
-      principalId: json["principal_id"],
-      principalName: json["principal_name"],
-      principalType: json["principal_type"],
-      protocol: json["protocol"],
-      queryFingerprint: json["query_fingerprint"],
-      queryId: json["query_id"],
-      rowsReturned: json["rows_returned"],
-      status: json["status"],
-      table: json["table"],
-      ts: json["ts"],
+      bytesScanned:
+        json["bytes_scanned"] != null
+          ? decodeInteger(json["bytes_scanned"], path, "bytes_scanned")
+          : json["bytes_scanned"],
+      dataDockId:
+        json["data_dock_id"] != null
+          ? decodeString(json["data_dock_id"], path, "data_dock_id")
+          : json["data_dock_id"],
+      durationMs:
+        json["duration_ms"] != null
+          ? decodeInteger(json["duration_ms"], path, "duration_ms")
+          : json["duration_ms"],
+      errorType:
+        json["error_type"] != null
+          ? decodeString(json["error_type"], path, "error_type")
+          : json["error_type"],
+      principalId:
+        json["principal_id"] != null
+          ? decodeString(json["principal_id"], path, "principal_id")
+          : json["principal_id"],
+      principalName:
+        json["principal_name"] != null
+          ? decodeString(json["principal_name"], path, "principal_name")
+          : json["principal_name"],
+      principalType:
+        json["principal_type"] != null
+          ? decodeString(json["principal_type"], path, "principal_type")
+          : json["principal_type"],
+      protocol:
+        json["protocol"] != null
+          ? decodeString(json["protocol"], path, "protocol")
+          : json["protocol"],
+      queryFingerprint:
+        json["query_fingerprint"] != null
+          ? decodeString(json["query_fingerprint"], path, "query_fingerprint")
+          : json["query_fingerprint"],
+      queryId:
+        json["query_id"] != null
+          ? decodeString(json["query_id"], path, "query_id")
+          : json["query_id"],
+      rowsReturned:
+        json["rows_returned"] != null
+          ? decodeInteger(json["rows_returned"], path, "rows_returned")
+          : json["rows_returned"],
+      status:
+        json["status"] != null
+          ? decodeString(json["status"], path, "status")
+          : json["status"],
+      table:
+        json["table"] != null
+          ? decodeString(json["table"], path, "table")
+          : json["table"],
+      ts: decodeString(json["ts"], path, "ts"),
     };
   },
 

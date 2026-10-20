@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface VerifySignupRequestBody {
   code: string;
@@ -7,10 +8,11 @@ export interface VerifySignupRequestBody {
 
 /** Converts `VerifySignupRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const VerifySignupRequestBodySerializer = {
-  parse(json: any): VerifySignupRequestBody {
+  parse(json: any, path = "$"): VerifySignupRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["code"]),
-      code: json["code"],
+      code: decodeString(json["code"], path, "code"),
     };
   },
 

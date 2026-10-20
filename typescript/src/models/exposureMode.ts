@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * How a Trino catalog is surfaced through Bifrost and the unified catalog.
  *
@@ -16,8 +17,8 @@ export type ExposureMode =
 
 /** Converts `ExposureMode` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ExposureModeSerializer = {
-  parse(json: any): ExposureMode {
-    return json;
+  parse(json: any, path = "$"): ExposureMode {
+    return decodeString(json, path);
   },
 
   serialize(value: ExposureMode): any {

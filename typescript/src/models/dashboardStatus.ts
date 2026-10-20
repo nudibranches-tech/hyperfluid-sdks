@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Draft dashboards are visible to their author and org editors only;
  * published ones to everyone with read access (issue #2952).
@@ -13,8 +14,8 @@ export type DashboardStatus =
 
 /** Converts `DashboardStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DashboardStatusSerializer = {
-  parse(json: any): DashboardStatus {
-    return json;
+  parse(json: any, path = "$"): DashboardStatus {
+    return decodeString(json, path);
   },
 
   serialize(value: DashboardStatus): any {

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /** Per-widget result of a dashboard health check (issue #2961). */
 export interface WidgetHealth {
   /** The Trino validation error when `ok` is false. */
@@ -11,13 +12,17 @@ export interface WidgetHealth {
 
 /** Converts `WidgetHealth` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WidgetHealthSerializer = {
-  parse(json: any): WidgetHealth {
+  parse(json: any, path = "$"): WidgetHealth {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["error", "ok", "title", "widget_id"]),
-      error: json["error"],
-      ok: json["ok"],
-      title: json["title"],
-      widgetId: json["widget_id"],
+      error:
+        json["error"] != null
+          ? decodeString(json["error"], path, "error")
+          : json["error"],
+      ok: decodeBoolean(json["ok"], path, "ok"),
+      title: decodeString(json["title"], path, "title"),
+      widgetId: decodeString(json["widget_id"], path, "widget_id"),
     };
   },
 

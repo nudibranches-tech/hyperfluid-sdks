@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Server-side status filter for `GET .../pipelines`, over the `suspended`
  * column (persisted from the CRD — see the `pipelines.suspended` migration).
@@ -14,8 +15,8 @@ export type PipelineStatusFilter =
 
 /** Converts `PipelineStatusFilter` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineStatusFilterSerializer = {
-  parse(json: any): PipelineStatusFilter {
-    return json;
+  parse(json: any, path = "$"): PipelineStatusFilter {
+    return decodeString(json, path);
   },
 
   serialize(value: PipelineStatusFilter): any {

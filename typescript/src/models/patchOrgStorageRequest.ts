@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject } from "../decode.js";
 
 export interface PatchOrgStorageRequest {
   /** New default per-bucket quota in GB. Applied to *new* buckets. */
@@ -17,7 +18,8 @@ export interface PatchOrgStorageRequest {
 
 /** Converts `PatchOrgStorageRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PatchOrgStorageRequestSerializer = {
-  parse(json: any): PatchOrgStorageRequest {
+  parse(json: any, path = "$"): PatchOrgStorageRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "default_per_bucket_quota_gb",
@@ -25,10 +27,26 @@ export const PatchOrgStorageRequestSerializer = {
         "rgw_instances",
         "storage_quota_gb",
       ]),
-      defaultPerBucketQuotaGb: json["default_per_bucket_quota_gb"],
-      freezeWrites: json["freeze_writes"],
-      rgwInstances: json["rgw_instances"],
-      storageQuotaGb: json["storage_quota_gb"],
+      defaultPerBucketQuotaGb:
+        json["default_per_bucket_quota_gb"] != null
+          ? decodeInteger(
+              json["default_per_bucket_quota_gb"],
+              path,
+              "default_per_bucket_quota_gb"
+            )
+          : json["default_per_bucket_quota_gb"],
+      freezeWrites:
+        json["freeze_writes"] != null
+          ? decodeBoolean(json["freeze_writes"], path, "freeze_writes")
+          : json["freeze_writes"],
+      rgwInstances:
+        json["rgw_instances"] != null
+          ? decodeInteger(json["rgw_instances"], path, "rgw_instances")
+          : json["rgw_instances"],
+      storageQuotaGb:
+        json["storage_quota_gb"] != null
+          ? decodeInteger(json["storage_quota_gb"], path, "storage_quota_gb")
+          : json["storage_quota_gb"],
     };
   },
 

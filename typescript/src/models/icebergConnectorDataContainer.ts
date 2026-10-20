@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface IcebergConnectorDataContainer {
   dataDockId: string;
@@ -10,13 +11,14 @@ export interface IcebergConnectorDataContainer {
 
 /** Converts `IcebergConnectorDataContainer` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IcebergConnectorDataContainerSerializer = {
-  parse(json: any): IcebergConnectorDataContainer {
+  parse(json: any, path = "$"): IcebergConnectorDataContainer {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data_dock_id", "id", "name", "s3_bucket"]),
-      dataDockId: json["data_dock_id"],
-      id: json["id"],
-      name: json["name"],
-      s3Bucket: json["s3_bucket"],
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      s3Bucket: decodeString(json["s3_bucket"], path, "s3_bucket"),
     };
   },
 

@@ -1,6 +1,7 @@
 // this file is @generated
 
 import { type UserWithRoles, UserWithRolesSerializer } from "../models/userWithRoles.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -26,7 +27,10 @@ export class SuperOrganizationsListUsers {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => UserWithRolesSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          UserWithRolesSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

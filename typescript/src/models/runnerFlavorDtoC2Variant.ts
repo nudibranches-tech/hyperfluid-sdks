@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface RunnerFlavorDtoC2Variant {
   kind: "c2";
@@ -7,10 +8,12 @@ export interface RunnerFlavorDtoC2Variant {
 
 /** Converts `RunnerFlavorDtoC2Variant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RunnerFlavorDtoC2VariantSerializer = {
-  parse(json: any): RunnerFlavorDtoC2Variant {
+  parse(json: any, path = "$"): RunnerFlavorDtoC2Variant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["kind"]),
-      kind: json["kind"] ?? "c2",
+      kind:
+        json["kind"] != null ? (decodeString(json["kind"], path, "kind") as "c2") : "c2",
     };
   },
 

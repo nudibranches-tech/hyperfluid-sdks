@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * A natural-language question about the org's ontology. The assistant is
  * grounded ONLY on the semantic definitions (object types, properties, links,
@@ -20,11 +21,15 @@ export interface AssistantRequest {
 
 /** Converts `AssistantRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AssistantRequestSerializer = {
-  parse(json: any): AssistantRequest {
+  parse(json: any, path = "$"): AssistantRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["model", "question"]),
-      model: json["model"],
-      question: json["question"],
+      model:
+        json["model"] != null
+          ? decodeString(json["model"], path, "model")
+          : json["model"],
+      question: decodeString(json["question"], path, "question"),
     };
   },
 

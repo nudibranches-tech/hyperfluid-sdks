@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Which monitoring target family a rule watches. One variant per
  * `MonitoringTarget`, because that is what decides how `resource_ref` is
@@ -21,6 +22,7 @@ export const ResourceKind = {
   HfKeyValueCache: "hf_key_value_cache",
   DevWorkstation: "dev_workstation",
   GithubRunnerPool: "github_runner_pool",
+  ScheduledQuery: "scheduled_query",
 } as const;
 export type ResourceKind =
   | (typeof ResourceKind)[keyof typeof ResourceKind]
@@ -28,8 +30,8 @@ export type ResourceKind =
 
 /** Converts `ResourceKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceKindSerializer = {
-  parse(json: any): ResourceKind {
-    return json;
+  parse(json: any, path = "$"): ResourceKind {
+    return decodeString(json, path);
   },
 
   serialize(value: ResourceKind): any {

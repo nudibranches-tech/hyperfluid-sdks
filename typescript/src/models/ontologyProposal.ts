@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ProposedLinkType, ProposedLinkTypeSerializer } from "./proposedLinkType.js";
 import {
   type ProposedObjectType,
@@ -18,16 +19,30 @@ export interface OntologyProposal {
 
 /** Converts `OntologyProposal` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OntologyProposalSerializer = {
-  parse(json: any): OntologyProposal {
+  parse(json: any, path = "$"): OntologyProposal {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["link_types", "notes", "object_types"]),
       linkTypes:
         json["link_types"] != null
-          ? json["link_types"].map((item: any) => ProposedLinkTypeSerializer.parse(item))
+          ? decodeList(
+              json["link_types"],
+              path,
+              "link_types",
+              (item: any, p: string, i: number) =>
+                ProposedLinkTypeSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
-      notes: json["notes"],
-      objectTypes: json["object_types"].map((item: any) =>
-        ProposedObjectTypeSerializer.parse(item)
+      notes:
+        json["notes"] != null
+          ? decodeString(json["notes"], path, "notes")
+          : json["notes"],
+      objectTypes: decodeList(
+        json["object_types"],
+        path,
+        "object_types",
+        (item: any, p: string, i: number) =>
+          ProposedObjectTypeSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

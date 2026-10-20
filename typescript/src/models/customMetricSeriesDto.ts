@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeList,
+  decodeMap,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type MetricPointDto, MetricPointDtoSerializer } from "./metricPointDto.js";
 /**
  * One series of a custom-metrics query: a panel series (`label` + `points`)
@@ -15,12 +22,24 @@ export interface CustomMetricSeriesDto {
 
 /** Converts `CustomMetricSeriesDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CustomMetricSeriesDtoSerializer = {
-  parse(json: any): CustomMetricSeriesDto {
+  parse(json: any, path = "$"): CustomMetricSeriesDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["label", "labels", "points"]),
-      label: json["label"],
-      labels: json["labels"],
-      points: json["points"].map((item: any) => MetricPointDtoSerializer.parse(item)),
+      label: decodeString(json["label"], path, "label"),
+      labels: decodeMap(
+        json["labels"],
+        path,
+        "labels",
+        (entry: any, p: string, key: string) => decodeString(entry, p, key)
+      ),
+      points: decodeList(
+        json["points"],
+        path,
+        "points",
+        (item: any, p: string, i: number) =>
+          MetricPointDtoSerializer.parse(item, decodePath(p, i))
+      ),
     };
   },
 

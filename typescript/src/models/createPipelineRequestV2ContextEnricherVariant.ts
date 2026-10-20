@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type CreateContextEnricherPipelineRequest,
   CreateContextEnricherPipelineRequestSerializer,
@@ -12,7 +13,8 @@ export interface CreatePipelineRequestV2ContextEnricherVariant
 
 /** Converts `CreatePipelineRequestV2ContextEnricherVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePipelineRequestV2ContextEnricherVariantSerializer = {
-  parse(json: any): CreatePipelineRequestV2ContextEnricherVariant {
+  parse(json: any, path = "$"): CreatePipelineRequestV2ContextEnricherVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "type",
@@ -21,13 +23,14 @@ export const CreatePipelineRequestV2ContextEnricherVariantSerializer = {
         "pipeline",
         "source",
       ]),
-      ...pickProperties(CreateContextEnricherPipelineRequestSerializer.parse(json), [
-        "classification",
-        "destination",
-        "pipeline",
-        "source",
-      ]),
-      type: json["type"] ?? "context_enricher",
+      ...pickProperties(
+        CreateContextEnricherPipelineRequestSerializer.parse(json, path),
+        ["classification", "destination", "pipeline", "source"]
+      ),
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "context_enricher")
+          : "context_enricher",
     };
   },
 

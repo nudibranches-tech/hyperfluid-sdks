@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import { type PipelineRun, PipelineRunSerializer } from "./pipelineRun.js";
 
 export interface GetRunResponse {
@@ -8,10 +9,11 @@ export interface GetRunResponse {
 
 /** Converts `GetRunResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GetRunResponseSerializer = {
-  parse(json: any): GetRunResponse {
+  parse(json: any, path = "$"): GetRunResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["run"]),
-      run: PipelineRunSerializer.parse(json["run"]),
+      run: PipelineRunSerializer.parse(json["run"], decodePath(path, "run")),
     };
   },
 

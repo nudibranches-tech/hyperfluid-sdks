@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface BucketCredentials {
   accessKey: string;
@@ -9,12 +10,13 @@ export interface BucketCredentials {
 
 /** Converts `BucketCredentials` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BucketCredentialsSerializer = {
-  parse(json: any): BucketCredentials {
+  parse(json: any, path = "$"): BucketCredentials {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["access_key", "endpoint", "secret_key"]),
-      accessKey: json["access_key"],
-      endpoint: json["endpoint"],
-      secretKey: json["secret_key"],
+      accessKey: decodeString(json["access_key"], path, "access_key"),
+      endpoint: decodeString(json["endpoint"], path, "endpoint"),
+      secretKey: decodeString(json["secret_key"], path, "secret_key"),
     };
   },
 

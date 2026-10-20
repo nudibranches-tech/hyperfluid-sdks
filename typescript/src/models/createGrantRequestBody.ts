@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type Effect, EffectSerializer } from "./effect.js";
 
 export interface CreateGrantRequestBody {
@@ -25,7 +26,8 @@ export interface CreateGrantRequestBody {
 
 /** Converts `CreateGrantRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateGrantRequestBodySerializer = {
-  parse(json: any): CreateGrantRequestBody {
+  parse(json: any, path = "$"): CreateGrantRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "effect",
@@ -33,10 +35,19 @@ export const CreateGrantRequestBodySerializer = {
         "resource_uuid",
         "scope_path",
       ]),
-      effect: json["effect"] != null ? EffectSerializer.parse(json["effect"]) : undefined,
-      permissionId: json["permission_id"],
-      resourceUuid: json["resource_uuid"],
-      scopePath: json["scope_path"],
+      effect:
+        json["effect"] != null
+          ? EffectSerializer.parse(json["effect"], decodePath(path, "effect"))
+          : undefined,
+      permissionId: decodeString(json["permission_id"], path, "permission_id"),
+      resourceUuid:
+        json["resource_uuid"] != null
+          ? decodeString(json["resource_uuid"], path, "resource_uuid")
+          : json["resource_uuid"],
+      scopePath:
+        json["scope_path"] != null
+          ? decodeString(json["scope_path"], path, "scope_path")
+          : json["scope_path"],
     };
   },
 

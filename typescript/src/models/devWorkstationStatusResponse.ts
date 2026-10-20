@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface DevWorkstationStatusResponse {
   message?: string | null | undefined;
@@ -15,7 +16,8 @@ export interface DevWorkstationStatusResponse {
 
 /** Converts `DevWorkstationStatusResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DevWorkstationStatusResponseSerializer = {
-  parse(json: any): DevWorkstationStatusResponse {
+  parse(json: any, path = "$"): DevWorkstationStatusResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "message",
@@ -24,11 +26,23 @@ export const DevWorkstationStatusResponseSerializer = {
         "pod_namespace",
         "template_ref",
       ]),
-      message: json["message"],
-      phase: json["phase"],
-      podName: json["pod_name"],
-      podNamespace: json["pod_namespace"],
-      templateRef: json["template_ref"],
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      phase: decodeString(json["phase"], path, "phase"),
+      podName:
+        json["pod_name"] != null
+          ? decodeString(json["pod_name"], path, "pod_name")
+          : json["pod_name"],
+      podNamespace:
+        json["pod_namespace"] != null
+          ? decodeString(json["pod_namespace"], path, "pod_namespace")
+          : json["pod_namespace"],
+      templateRef:
+        json["template_ref"] != null
+          ? decodeString(json["template_ref"], path, "template_ref")
+          : json["template_ref"],
     };
   },
 

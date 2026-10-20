@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * Per-harbor posture rollup within one [`OrganizationWorkloadView`] — the
  * SAME field shape as [`OrgPosture`]'s scan-derived counts, scoped one level
@@ -20,7 +21,8 @@ export interface HarborPosture {
 
 /** Converts `HarborPosture` values from (`parse`) and to (`serialize`) their JSON form. */
 export const HarborPostureSerializer = {
-  parse(json: any): HarborPosture {
+  parse(json: any, path = "$"): HarborPosture {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "critical",
@@ -34,16 +36,23 @@ export const HarborPostureSerializer = {
         "stale_scans",
         "workloads",
       ]),
-      critical: json["critical"],
-      exposedWithCritical: json["exposed_with_critical"],
-      fixable: json["fixable"],
-      harborId: json["harbor_id"],
-      harborSlug: json["harbor_slug"],
-      high: json["high"],
-      images: json["images"],
-      noPolicy: json["no_policy"],
-      staleScans: json["stale_scans"],
-      workloads: json["workloads"],
+      critical: decodeInteger(json["critical"], path, "critical"),
+      exposedWithCritical: decodeInteger(
+        json["exposed_with_critical"],
+        path,
+        "exposed_with_critical"
+      ),
+      fixable: decodeInteger(json["fixable"], path, "fixable"),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      harborSlug:
+        json["harbor_slug"] != null
+          ? decodeString(json["harbor_slug"], path, "harbor_slug")
+          : json["harbor_slug"],
+      high: decodeInteger(json["high"], path, "high"),
+      images: decodeInteger(json["images"], path, "images"),
+      noPolicy: decodeInteger(json["no_policy"], path, "no_policy"),
+      staleScans: decodeInteger(json["stale_scans"], path, "stale_scans"),
+      workloads: decodeInteger(json["workloads"], path, "workloads"),
     };
   },
 

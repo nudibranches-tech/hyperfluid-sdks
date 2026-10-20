@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type ResourceDenialCount,
   ResourceDenialCountSerializer,
@@ -16,7 +17,8 @@ export interface SecuritySummaryResponse {
 
 /** Converts `SecuritySummaryResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SecuritySummaryResponseSerializer = {
-  parse(json: any): SecuritySummaryResponse {
+  parse(json: any, path = "$"): SecuritySummaryResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "allowed",
@@ -25,15 +27,23 @@ export const SecuritySummaryResponseSerializer = {
         "top_denied_users",
         "total_attempts",
       ]),
-      allowed: json["allowed"],
-      denied: json["denied"],
-      topDeniedResources: json["top_denied_resources"].map((item: any) =>
-        ResourceDenialCountSerializer.parse(item)
+      allowed: decodeInteger(json["allowed"], path, "allowed"),
+      denied: decodeInteger(json["denied"], path, "denied"),
+      topDeniedResources: decodeList(
+        json["top_denied_resources"],
+        path,
+        "top_denied_resources",
+        (item: any, p: string, i: number) =>
+          ResourceDenialCountSerializer.parse(item, decodePath(p, i))
       ),
-      topDeniedUsers: json["top_denied_users"].map((item: any) =>
-        UserDenialCountSerializer.parse(item)
+      topDeniedUsers: decodeList(
+        json["top_denied_users"],
+        path,
+        "top_denied_users",
+        (item: any, p: string, i: number) =>
+          UserDenialCountSerializer.parse(item, decodePath(p, i))
       ),
-      totalAttempts: json["total_attempts"],
+      totalAttempts: decodeInteger(json["total_attempts"], path, "total_attempts"),
     };
   },
 

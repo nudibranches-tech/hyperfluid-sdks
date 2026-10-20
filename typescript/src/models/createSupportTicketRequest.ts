@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type TicketCategory, TicketCategorySerializer } from "./ticketCategory.js";
 import { type TicketPriority, TicketPrioritySerializer } from "./ticketPriority.js";
 /**
@@ -24,7 +25,8 @@ export interface CreateSupportTicketRequest {
 
 /** Converts `CreateSupportTicketRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateSupportTicketRequestSerializer = {
-  parse(json: any): CreateSupportTicketRequest {
+  parse(json: any, path = "$"): CreateSupportTicketRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "body_markdown",
@@ -36,20 +38,32 @@ export const CreateSupportTicketRequestSerializer = {
         "resource_kind",
         "subject",
       ]),
-      bodyMarkdown: json["body_markdown"],
+      bodyMarkdown: decodeString(json["body_markdown"], path, "body_markdown"),
       category:
         json["category"] != null
-          ? TicketCategorySerializer.parse(json["category"])
+          ? TicketCategorySerializer.parse(json["category"], decodePath(path, "category"))
           : json["category"],
-      harborId: json["harbor_id"],
-      hyperfluidVersion: json["hyperfluid_version"],
+      harborId:
+        json["harbor_id"] != null
+          ? decodeString(json["harbor_id"], path, "harbor_id")
+          : json["harbor_id"],
+      hyperfluidVersion:
+        json["hyperfluid_version"] != null
+          ? decodeString(json["hyperfluid_version"], path, "hyperfluid_version")
+          : json["hyperfluid_version"],
       priority:
         json["priority"] != null
-          ? TicketPrioritySerializer.parse(json["priority"])
+          ? TicketPrioritySerializer.parse(json["priority"], decodePath(path, "priority"))
           : json["priority"],
-      resourceId: json["resource_id"],
-      resourceKind: json["resource_kind"],
-      subject: json["subject"],
+      resourceId:
+        json["resource_id"] != null
+          ? decodeString(json["resource_id"], path, "resource_id")
+          : json["resource_id"],
+      resourceKind:
+        json["resource_kind"] != null
+          ? decodeString(json["resource_kind"], path, "resource_kind")
+          : json["resource_kind"],
+      subject: decodeString(json["subject"], path, "subject"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 
 export interface AtlasVerification {
   reviewedAt: string;
@@ -9,12 +10,13 @@ export interface AtlasVerification {
 
 /** Converts `AtlasVerification` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasVerificationSerializer = {
-  parse(json: any): AtlasVerification {
+  parse(json: any, path = "$"): AtlasVerification {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["reviewed_at", "runtime_verified", "status"]),
-      reviewedAt: json["reviewed_at"],
-      runtimeVerified: json["runtime_verified"],
-      status: json["status"],
+      reviewedAt: decodeString(json["reviewed_at"], path, "reviewed_at"),
+      runtimeVerified: decodeBoolean(json["runtime_verified"], path, "runtime_verified"),
+      status: decodeString(json["status"], path, "status"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** Add a skill to a registry. */
 export interface CreateSkillRequest {
   /** Markdown body, without YAML front matter. */
@@ -15,12 +16,16 @@ export interface CreateSkillRequest {
 
 /** Converts `CreateSkillRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateSkillRequestSerializer = {
-  parse(json: any): CreateSkillRequest {
+  parse(json: any, path = "$"): CreateSkillRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["content", "description", "name"]),
-      content: json["content"],
-      description: json["description"],
-      name: json["name"],
+      content: decodeString(json["content"], path, "content"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

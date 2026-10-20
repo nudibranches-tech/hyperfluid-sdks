@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import {
   type Sha256HashDedupingStrategy,
   Sha256HashDedupingStrategySerializer,
@@ -11,10 +12,14 @@ export interface DedupingStrategy {
 
 /** Converts `DedupingStrategy` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DedupingStrategySerializer = {
-  parse(json: any): DedupingStrategy {
+  parse(json: any, path = "$"): DedupingStrategy {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["Suffix"]),
-      suffix: Sha256HashDedupingStrategySerializer.parse(json["Suffix"]),
+      suffix: Sha256HashDedupingStrategySerializer.parse(
+        json["Suffix"],
+        decodePath(path, "Suffix")
+      ),
     };
   },
 

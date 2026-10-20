@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 
 export interface PatchComputeDockCrdResponse {
   /**
@@ -17,10 +18,16 @@ export interface PatchComputeDockCrdResponse {
 
 /** Converts `PatchComputeDockCrdResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PatchComputeDockCrdResponseSerializer = {
-  parse(json: any): PatchComputeDockCrdResponse {
+  parse(json: any, path = "$"): PatchComputeDockCrdResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["orphaned_partitions"]),
-      orphanedPartitions: json["orphaned_partitions"],
+      orphanedPartitions: decodeList(
+        json["orphaned_partitions"],
+        path,
+        "orphaned_partitions",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type TrinoResourceGroups,
   TrinoResourceGroupsSerializer,
@@ -21,13 +22,17 @@ export interface DataDockResourceGroupsResponse {
 
 /** Converts `DataDockResourceGroupsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockResourceGroupsResponseSerializer = {
-  parse(json: any): DataDockResourceGroupsResponse {
+  parse(json: any, path = "$"): DataDockResourceGroupsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["catch_all_group", "resource_groups"]),
-      catchAllGroup: json["catch_all_group"],
+      catchAllGroup: decodeString(json["catch_all_group"], path, "catch_all_group"),
       resourceGroups:
         json["resource_groups"] != null
-          ? TrinoResourceGroupsSerializer.parse(json["resource_groups"])
+          ? TrinoResourceGroupsSerializer.parse(
+              json["resource_groups"],
+              decodePath(path, "resource_groups")
+            )
           : json["resource_groups"],
     };
   },

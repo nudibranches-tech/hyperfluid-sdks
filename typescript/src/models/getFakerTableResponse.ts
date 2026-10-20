@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import {
   type FakerTableOverview,
   FakerTableOverviewSerializer,
@@ -11,10 +12,11 @@ export interface GetFakerTableResponse {
 
 /** Converts `GetFakerTableResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GetFakerTableResponseSerializer = {
-  parse(json: any): GetFakerTableResponse {
+  parse(json: any, path = "$"): GetFakerTableResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data"]),
-      data: FakerTableOverviewSerializer.parse(json["data"]),
+      data: FakerTableOverviewSerializer.parse(json["data"], decodePath(path, "data")),
     };
   },
 

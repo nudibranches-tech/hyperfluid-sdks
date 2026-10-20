@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type GithubConnectionCredentialDto,
   GithubConnectionCredentialDtoSerializer,
@@ -23,12 +24,19 @@ export interface CreateGithubConnectionRequest {
 
 /** Converts `CreateGithubConnectionRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateGithubConnectionRequestSerializer = {
-  parse(json: any): CreateGithubConnectionRequest {
+  parse(json: any, path = "$"): CreateGithubConnectionRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["base_url", "credential", "name"]),
-      baseUrl: json["base_url"],
-      credential: GithubConnectionCredentialDtoSerializer.parse(json["credential"]),
-      name: json["name"],
+      baseUrl:
+        json["base_url"] != null
+          ? decodeString(json["base_url"], path, "base_url")
+          : json["base_url"],
+      credential: GithubConnectionCredentialDtoSerializer.parse(
+        json["credential"],
+        decodePath(path, "credential")
+      ),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Any ArgoCD/Flux/Helm marker detected. Deleting here is almost
  * always pointless — the GitOps reconciler will recreate the CRD
@@ -18,12 +19,19 @@ export interface CrdOwnerGitopsVariant {
 
 /** Converts `CrdOwnerGitopsVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CrdOwnerGitopsVariantSerializer = {
-  parse(json: any): CrdOwnerGitopsVariant {
+  parse(json: any, path = "$"): CrdOwnerGitopsVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["kind", "reference", "tool"]),
-      kind: json["kind"] ?? "gitops",
-      reference: json["reference"],
-      tool: json["tool"],
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "gitops")
+          : "gitops",
+      reference:
+        json["reference"] != null
+          ? decodeString(json["reference"], path, "reference")
+          : json["reference"],
+      tool: decodeString(json["tool"], path, "tool"),
     };
   },
 

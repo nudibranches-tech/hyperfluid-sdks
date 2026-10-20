@@ -4,6 +4,7 @@ import {
   type TrinoConnectorDescriptorResponse,
   TrinoConnectorDescriptorResponseSerializer,
 } from "../models/trinoConnectorDescriptorResponse.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -29,8 +30,10 @@ export class TrinoConnectors {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) =>
-        json.map((item) => TrinoConnectorDescriptorResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          TrinoConnectorDescriptorResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

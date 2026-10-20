@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type NextflowCrdStatusResponse,
   NextflowCrdStatusResponseSerializer,
@@ -43,7 +44,8 @@ export interface NextflowCrdResponse {
 
 /** Converts `NextflowCrdResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NextflowCrdResponseSerializer = {
-  parse(json: any): NextflowCrdResponse {
+  parse(json: any, path = "$"): NextflowCrdResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "buckets",
@@ -56,29 +58,49 @@ export const NextflowCrdResponseSerializer = {
         "storage",
         "task_quota",
       ]),
-      buckets: json["buckets"],
-      config: json["config"],
+      buckets: decodeList(
+        json["buckets"],
+        path,
+        "buckets",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      config: decodeString(json["config"], path, "config"),
       egress:
         json["egress"] != null
-          ? NextflowEgressRequestSerializer.parse(json["egress"])
+          ? NextflowEgressRequestSerializer.parse(
+              json["egress"],
+              decodePath(path, "egress")
+            )
           : json["egress"],
       head:
         json["head"] != null
-          ? NextflowHeadRequestSerializer.parse(json["head"])
+          ? NextflowHeadRequestSerializer.parse(json["head"], decodePath(path, "head"))
           : json["head"],
-      runtimeImage: json["runtime_image"],
+      runtimeImage:
+        json["runtime_image"] != null
+          ? decodeString(json["runtime_image"], path, "runtime_image")
+          : json["runtime_image"],
       scm:
         json["scm"] != null
-          ? NextflowScmRequestSerializer.parse(json["scm"])
+          ? NextflowScmRequestSerializer.parse(json["scm"], decodePath(path, "scm"))
           : json["scm"],
-      status: NextflowCrdStatusResponseSerializer.parse(json["status"]),
+      status: NextflowCrdStatusResponseSerializer.parse(
+        json["status"],
+        decodePath(path, "status")
+      ),
       storage:
         json["storage"] != null
-          ? NextflowStorageRequestSerializer.parse(json["storage"])
+          ? NextflowStorageRequestSerializer.parse(
+              json["storage"],
+              decodePath(path, "storage")
+            )
           : json["storage"],
       taskQuota:
         json["task_quota"] != null
-          ? NextflowTaskQuotaRequestSerializer.parse(json["task_quota"])
+          ? NextflowTaskQuotaRequestSerializer.parse(
+              json["task_quota"],
+              decodePath(path, "task_quota")
+            )
           : json["task_quota"],
     };
   },

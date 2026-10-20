@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface CreateKafkaHfServiceRequest {
   brokerReplicas?: number | undefined;
@@ -17,7 +18,8 @@ export interface CreateKafkaHfServiceRequest {
 
 /** Converts `CreateKafkaHfServiceRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateKafkaHfServiceRequestSerializer = {
-  parse(json: any): CreateKafkaHfServiceRequest {
+  parse(json: any, path = "$"): CreateKafkaHfServiceRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "broker_replicas",
@@ -32,17 +34,51 @@ export const CreateKafkaHfServiceRequestSerializer = {
         "schema_registry_enabled",
         "storage_size_gb",
       ]),
-      brokerReplicas: json["broker_replicas"],
-      cpuLimit: json["cpu_limit"],
-      cpuRequest: json["cpu_request"],
-      description: json["description"],
-      memoryLimit: json["memory_limit"],
-      memoryRequest: json["memory_request"],
-      minInsyncReplicas: json["min_insync_replicas"],
-      name: json["name"],
-      replicationFactor: json["replication_factor"],
-      schemaRegistryEnabled: json["schema_registry_enabled"],
-      storageSizeGb: json["storage_size_gb"],
+      brokerReplicas:
+        json["broker_replicas"] != null
+          ? decodeInteger(json["broker_replicas"], path, "broker_replicas")
+          : undefined,
+      cpuLimit:
+        json["cpu_limit"] != null
+          ? decodeString(json["cpu_limit"], path, "cpu_limit")
+          : json["cpu_limit"],
+      cpuRequest:
+        json["cpu_request"] != null
+          ? decodeString(json["cpu_request"], path, "cpu_request")
+          : json["cpu_request"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : undefined,
+      memoryLimit:
+        json["memory_limit"] != null
+          ? decodeString(json["memory_limit"], path, "memory_limit")
+          : json["memory_limit"],
+      memoryRequest:
+        json["memory_request"] != null
+          ? decodeString(json["memory_request"], path, "memory_request")
+          : json["memory_request"],
+      minInsyncReplicas:
+        json["min_insync_replicas"] != null
+          ? decodeInteger(json["min_insync_replicas"], path, "min_insync_replicas")
+          : undefined,
+      name: decodeString(json["name"], path, "name"),
+      replicationFactor:
+        json["replication_factor"] != null
+          ? decodeInteger(json["replication_factor"], path, "replication_factor")
+          : undefined,
+      schemaRegistryEnabled:
+        json["schema_registry_enabled"] != null
+          ? decodeBoolean(
+              json["schema_registry_enabled"],
+              path,
+              "schema_registry_enabled"
+            )
+          : undefined,
+      storageSizeGb:
+        json["storage_size_gb"] != null
+          ? decodeInteger(json["storage_size_gb"], path, "storage_size_gb")
+          : undefined,
     };
   },
 

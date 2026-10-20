@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /** A repository the user can pick to clone into a dev-workstation. */
 export interface ScmRepository {
   /**
@@ -35,7 +36,8 @@ export interface ScmRepository {
 
 /** Converts `ScmRepository` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ScmRepositorySerializer = {
-  parse(json: any): ScmRepository {
+  parse(json: any, path = "$"): ScmRepository {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "clone_url",
@@ -46,13 +48,16 @@ export const ScmRepositorySerializer = {
         "private",
         "updated_at",
       ]),
-      cloneUrl: json["clone_url"],
-      defaultBranch: json["default_branch"],
-      description: json["description"],
-      fullName: json["full_name"],
-      htmlUrl: json["html_url"],
-      private: json["private"],
-      updatedAt: json["updated_at"],
+      cloneUrl: decodeString(json["clone_url"], path, "clone_url"),
+      defaultBranch: decodeString(json["default_branch"], path, "default_branch"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      fullName: decodeString(json["full_name"], path, "full_name"),
+      htmlUrl: decodeString(json["html_url"], path, "html_url"),
+      private: decodeBoolean(json["private"], path, "private"),
+      updatedAt: decodeString(json["updated_at"], path, "updated_at"),
     };
   },
 

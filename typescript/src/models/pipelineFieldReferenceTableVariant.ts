@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** One Iceberg table, in the data container its catalog belongs to. */
 export interface PipelineFieldReferenceTableVariant {
   dataContainerId: string;
@@ -10,13 +11,17 @@ export interface PipelineFieldReferenceTableVariant {
 
 /** Converts `PipelineFieldReferenceTableVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineFieldReferenceTableVariantSerializer = {
-  parse(json: any): PipelineFieldReferenceTableVariant {
+  parse(json: any, path = "$"): PipelineFieldReferenceTableVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data_container_id", "kind", "schema", "table"]),
-      dataContainerId: json["data_container_id"],
-      kind: json["kind"] ?? "table",
-      schema: json["schema"],
-      table: json["table"],
+      dataContainerId: decodeString(json["data_container_id"], path, "data_container_id"),
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "table")
+          : "table",
+      schema: decodeString(json["schema"], path, "schema"),
+      table: decodeString(json["table"], path, "table"),
     };
   },
 

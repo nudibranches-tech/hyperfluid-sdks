@@ -1,10 +1,6 @@
 // this file is @generated
 
 import {
-  type CreateHarborCrdRequestBody,
-  CreateHarborCrdRequestBodySerializer,
-} from "../models/createHarborCrdRequestBody.js";
-import {
   type DataDockExternalResponseData,
   DataDockExternalResponseDataSerializer,
 } from "../models/dataDockExternalResponseData.js";
@@ -21,6 +17,8 @@ import {
   type HarborNetworkIsolationResponse,
   HarborNetworkIsolationResponseSerializer,
 } from "../models/harborNetworkIsolationResponse.js";
+import { decodeList, decodePath } from "../decode.js";
+import { HarborsCrd } from "./harborsCrd.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -44,8 +42,15 @@ export interface HarborsListOptions {
 
 /** The harbors operations, reached through the client's `harbors`. */
 export class Harbors {
+  private _crd?: HarborsCrd;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The crd operations. */
+  public get crd(): HarborsCrd {
+    this._crd ??= new HarborsCrd(this.requestCtx);
+    return this._crd;
+  }
 
   /** `GET /api/v1/harbors/{harbor_id}/data-docks`. */
   public listDataDocks(
@@ -62,8 +67,10 @@ export class Harbors {
     request.setQueryParam("slug", options?.slug);
     return request.send(
       this.requestCtx,
-      (json: any[]) =>
-        json.map((item) => DataDockExternalResponseDataSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          DataDockExternalResponseDataSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -88,7 +95,10 @@ export class Harbors {
     );
   }
 
-  /** `GET /api/v1/organizations/{organization_id}/harbors`. */
+  /**
+   * Lists the harbors the caller may read: all of them with an org-wide
+   * `harbor:read`, otherwise only those a harbor-scoped grant reaches.
+   */
   public list(
     organizationId: string,
     options?: HarborsListOptions,
@@ -100,50 +110,18 @@ export class Harbors {
     );
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setSecurity([["shared_secret"]]);
     request.setQueryParam("name", options?.name);
     request.setQueryParam("slug", options?.slug);
     request.setQueryParam("limit", options?.limit);
     request.setQueryParam("offset", options?.offset);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => HarborSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          HarborSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
-  }
-
-  /** `POST /api/v1/organizations/{organization_id}/harbors/crd`. */
-  public createCrd(
-    organizationId: string,
-    createHarborCrdRequestBody: CreateHarborCrdRequestBody,
-    requestOptions?: RequestOptions
-  ): APIPromise<Harbor> {
-    const request = new HyperfluidRequest(
-      "POST",
-      "/api/v1/organizations/{organization_id}/harbors/crd"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setBody(
-      CreateHarborCrdRequestBodySerializer.serialize(createHarborCrdRequestBody)
-    );
-    return request.send(this.requestCtx, HarborSerializer.parse, requestOptions);
-  }
-
-  /** `DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}`. */
-  public deleteCrd(
-    organizationId: string,
-    harborSlug: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "DELETE",
-      "/api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setPathParam("harbor_slug", harborSlug);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation`. */

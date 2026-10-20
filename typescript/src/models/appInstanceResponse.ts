@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeList, decodeObject, decodeString } from "../decode.js";
 
 export interface AppInstanceResponse {
   components: unknown;
@@ -21,7 +21,8 @@ export interface AppInstanceResponse {
 
 /** Converts `AppInstanceResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AppInstanceResponseSerializer = {
-  parse(json: any): AppInstanceResponse {
+  parse(json: any, path = "$"): AppInstanceResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "components",
@@ -40,19 +41,24 @@ export const AppInstanceResponseSerializer = {
         "updated_at",
       ]),
       components: json["components"],
-      createdAt: parseDateTime(json["created_at"]),
-      description: json["description"],
-      harborId: json["harbor_id"],
-      id: json["id"],
-      name: json["name"],
-      organizationId: json["organization_id"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
       parameters: json["parameters"],
-      phase: json["phase"],
-      slug: json["slug"],
-      tags: json["tags"],
-      templateName: json["template_name"],
-      templateVersion: json["template_version"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      phase: decodeString(json["phase"], path, "phase"),
+      slug: decodeString(json["slug"], path, "slug"),
+      tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      templateName: decodeString(json["template_name"], path, "template_name"),
+      templateVersion: decodeString(json["template_version"], path, "template_version"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

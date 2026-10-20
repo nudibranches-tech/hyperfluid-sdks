@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type CreatePageSplitterPipelineRequest,
   CreatePageSplitterPipelineRequestSerializer,
@@ -12,15 +13,19 @@ export interface CreatePipelineRequestV2PageSplitterVariant
 
 /** Converts `CreatePipelineRequestV2PageSplitterVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePipelineRequestV2PageSplitterVariantSerializer = {
-  parse(json: any): CreatePipelineRequestV2PageSplitterVariant {
+  parse(json: any, path = "$"): CreatePipelineRequestV2PageSplitterVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["type", "destination", "pipeline", "source"]),
-      ...pickProperties(CreatePageSplitterPipelineRequestSerializer.parse(json), [
+      ...pickProperties(CreatePageSplitterPipelineRequestSerializer.parse(json, path), [
         "destination",
         "pipeline",
         "source",
       ]),
-      type: json["type"] ?? "page_splitter",
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "page_splitter")
+          : "page_splitter",
     };
   },
 

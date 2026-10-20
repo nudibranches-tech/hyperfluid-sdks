@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type DevWorkstationStatusResponse,
   DevWorkstationStatusResponseSerializer,
@@ -50,7 +57,8 @@ export interface DevWorkstationResponse {
 
 /** Converts `DevWorkstationResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DevWorkstationResponseSerializer = {
-  parse(json: any): DevWorkstationResponse {
+  parse(json: any, path = "$"): DevWorkstationResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -67,21 +75,39 @@ export const DevWorkstationResponseSerializer = {
         "scm_secret_id",
         "status",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      harborId: json["harbor_id"],
-      id: json["id"],
-      inferenceProvider: json["inference_provider"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      ownerUserId: json["owner_user_id"],
-      previewPorts: json["preview_ports"],
-      repoRef: json["repo_ref"],
-      repoUrl: json["repo_url"],
-      repositories: json["repositories"].map((item: any) =>
-        WorkstationRepositoryResponseSerializer.parse(item)
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      inferenceProvider:
+        json["inference_provider"] != null
+          ? decodeString(json["inference_provider"], path, "inference_provider")
+          : json["inference_provider"],
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      ownerUserId: decodeString(json["owner_user_id"], path, "owner_user_id"),
+      previewPorts: decodeList(
+        json["preview_ports"],
+        path,
+        "preview_ports",
+        (item: any, p: string, i: number) => decodeInteger(item, p, i)
       ),
-      scmSecretId: json["scm_secret_id"],
-      status: DevWorkstationStatusResponseSerializer.parse(json["status"]),
+      repoRef: decodeString(json["repo_ref"], path, "repo_ref"),
+      repoUrl: decodeString(json["repo_url"], path, "repo_url"),
+      repositories: decodeList(
+        json["repositories"],
+        path,
+        "repositories",
+        (item: any, p: string, i: number) =>
+          WorkstationRepositoryResponseSerializer.parse(item, decodePath(p, i))
+      ),
+      scmSecretId:
+        json["scm_secret_id"] != null
+          ? decodeString(json["scm_secret_id"], path, "scm_secret_id")
+          : json["scm_secret_id"],
+      status: DevWorkstationStatusResponseSerializer.parse(
+        json["status"],
+        decodePath(path, "status")
+      ),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeNumber, decodeObject, decodePath } from "../decode.js";
 import { type MetricsRange, MetricsRangeSerializer } from "./metricsRange.js";
 
 export interface BifrostOverviewResponse {
@@ -26,7 +27,8 @@ export interface BifrostOverviewResponse {
 
 /** Converts `BifrostOverviewResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BifrostOverviewResponseSerializer = {
-  parse(json: any): BifrostOverviewResponse {
+  parse(json: any, path = "$"): BifrostOverviewResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "distinct_principals",
@@ -42,18 +44,37 @@ export const BifrostOverviewResponseSerializer = {
         "total_queries",
         "total_rows",
       ]),
-      distinctPrincipals: json["distinct_principals"],
-      distinctTables: json["distinct_tables"],
-      end: json["end"],
-      errorRate: json["error_rate"],
-      p50DurationMs: json["p50_duration_ms"],
-      p95DurationMs: json["p95_duration_ms"],
-      p99DurationMs: json["p99_duration_ms"],
-      range: MetricsRangeSerializer.parse(json["range"]),
-      start: json["start"],
-      totalBytes: json["total_bytes"],
-      totalQueries: json["total_queries"],
-      totalRows: json["total_rows"],
+      distinctPrincipals: decodeInteger(
+        json["distinct_principals"],
+        path,
+        "distinct_principals"
+      ),
+      distinctTables: decodeInteger(json["distinct_tables"], path, "distinct_tables"),
+      end: decodeInteger(json["end"], path, "end"),
+      errorRate: decodeNumber(json["error_rate"], path, "error_rate"),
+      p50DurationMs:
+        json["p50_duration_ms"] != null
+          ? decodeNumber(json["p50_duration_ms"], path, "p50_duration_ms")
+          : json["p50_duration_ms"],
+      p95DurationMs:
+        json["p95_duration_ms"] != null
+          ? decodeNumber(json["p95_duration_ms"], path, "p95_duration_ms")
+          : json["p95_duration_ms"],
+      p99DurationMs:
+        json["p99_duration_ms"] != null
+          ? decodeNumber(json["p99_duration_ms"], path, "p99_duration_ms")
+          : json["p99_duration_ms"],
+      range: MetricsRangeSerializer.parse(json["range"], decodePath(path, "range")),
+      start: decodeInteger(json["start"], path, "start"),
+      totalBytes:
+        json["total_bytes"] != null
+          ? decodeInteger(json["total_bytes"], path, "total_bytes")
+          : json["total_bytes"],
+      totalQueries: decodeInteger(json["total_queries"], path, "total_queries"),
+      totalRows:
+        json["total_rows"] != null
+          ? decodeInteger(json["total_rows"], path, "total_rows")
+          : json["total_rows"],
     };
   },
 

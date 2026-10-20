@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type KafkaConsumerGroup,
   KafkaConsumerGroupSerializer,
@@ -14,19 +15,33 @@ export interface KafkaMetadata {
 
 /** Converts `KafkaMetadata` values from (`parse`) and to (`serialize`) their JSON form. */
 export const KafkaMetadataSerializer = {
-  parse(json: any): KafkaMetadata {
+  parse(json: any, path = "$"): KafkaMetadata {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["cluster_id", "consumer_groups", "topics"]),
-      clusterId: json["cluster_id"],
+      clusterId:
+        json["cluster_id"] != null
+          ? decodeString(json["cluster_id"], path, "cluster_id")
+          : json["cluster_id"],
       consumerGroups:
         json["consumer_groups"] != null
-          ? json["consumer_groups"].map((item: any) =>
-              KafkaConsumerGroupSerializer.parse(item)
+          ? decodeList(
+              json["consumer_groups"],
+              path,
+              "consumer_groups",
+              (item: any, p: string, i: number) =>
+                KafkaConsumerGroupSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
       topics:
         json["topics"] != null
-          ? json["topics"].map((item: any) => KafkaTopicInfoSerializer.parse(item))
+          ? decodeList(
+              json["topics"],
+              path,
+              "topics",
+              (item: any, p: string, i: number) =>
+                KafkaTopicInfoSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
     };
   },

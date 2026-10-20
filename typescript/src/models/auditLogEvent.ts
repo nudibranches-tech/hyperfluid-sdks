@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type AuditLogEventAuthzBreakGlassUsedVariant,
   AuditLogEventAuthzBreakGlassUsedVariantSerializer,
@@ -12,6 +13,10 @@ import {
   AuditLogEventConsoleAuthzDecisionVariantSerializer,
 } from "./auditLogEventConsoleAuthzDecisionVariant.js";
 import {
+  type AuditLogEventContainerAppImageSyncedVariant,
+  AuditLogEventContainerAppImageSyncedVariantSerializer,
+} from "./auditLogEventContainerAppImageSyncedVariant.js";
+import {
   type AuditLogEventDataDockOpaEvaluationVariant,
   AuditLogEventDataDockOpaEvaluationVariantSerializer,
 } from "./auditLogEventDataDockOpaEvaluationVariant.js";
@@ -19,6 +24,14 @@ import {
   type AuditLogEventManagedPostgresqlImportCreatedVariant,
   AuditLogEventManagedPostgresqlImportCreatedVariantSerializer,
 } from "./auditLogEventManagedPostgresqlImportCreatedVariant.js";
+import {
+  type AuditLogEventObjectStorageOwnerKeyRevealedVariant,
+  AuditLogEventObjectStorageOwnerKeyRevealedVariantSerializer,
+} from "./auditLogEventObjectStorageOwnerKeyRevealedVariant.js";
+import {
+  type AuditLogEventObjectStorageUsageCollectedVariant,
+  AuditLogEventObjectStorageUsageCollectedVariantSerializer,
+} from "./auditLogEventObjectStorageUsageCollectedVariant.js";
 import {
   type AuditLogEventPlatformAdminActionVariant,
   AuditLogEventPlatformAdminActionVariantSerializer,
@@ -47,6 +60,10 @@ import {
   type AuditLogEventTrinoQueryCompletedVariant,
   AuditLogEventTrinoQueryCompletedVariantSerializer,
 } from "./auditLogEventTrinoQueryCompletedVariant.js";
+import {
+  type AuditLogEventVirtualMachineConsoleSessionVariant,
+  AuditLogEventVirtualMachineConsoleSessionVariantSerializer,
+} from "./auditLogEventVirtualMachineConsoleSessionVariant.js";
 import {
   type AuditLogEventWorkstationAgentRequestVariant,
   AuditLogEventWorkstationAgentRequestVariantSerializer,
@@ -120,6 +137,22 @@ export interface AuditLogEventManagedPostgresqlImportCreated
   extends AuditLogEventManagedPostgresqlImportCreatedVariant {
   type: "managed_postgresql_import_created";
 }
+export interface AuditLogEventVirtualMachineConsoleSession
+  extends AuditLogEventVirtualMachineConsoleSessionVariant {
+  type: "virtual_machine_console_session";
+}
+export interface AuditLogEventContainerAppImageSynced
+  extends AuditLogEventContainerAppImageSyncedVariant {
+  type: "container_app_image_synced";
+}
+export interface AuditLogEventObjectStorageOwnerKeyRevealed
+  extends AuditLogEventObjectStorageOwnerKeyRevealedVariant {
+  type: "object_storage_owner_key_revealed";
+}
+export interface AuditLogEventObjectStorageUsageCollected
+  extends AuditLogEventObjectStorageUsageCollectedVariant {
+  type: "object_storage_usage_collected";
+}
 
 export type AuditLogEvent =
   | AuditLogEventDataDockOpaEvaluation
@@ -136,86 +169,120 @@ export type AuditLogEvent =
   | AuditLogEventWorkstationAgentRequest
   | AuditLogEventWorkstationTerminalCommand
   | AuditLogEventWorkstationPreviewSession
-  | AuditLogEventManagedPostgresqlImportCreated;
+  | AuditLogEventManagedPostgresqlImportCreated
+  | AuditLogEventVirtualMachineConsoleSession
+  | AuditLogEventContainerAppImageSynced
+  | AuditLogEventObjectStorageOwnerKeyRevealed
+  | AuditLogEventObjectStorageUsageCollected;
 
 /** Converts `AuditLogEvent` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventSerializer = {
-  parse(json: any): AuditLogEvent {
+  parse(json: any, path = "$"): AuditLogEvent {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "data_dock_opa_evaluation":
         return {
-          ...AuditLogEventDataDockOpaEvaluationVariantSerializer.parse(json),
+          ...AuditLogEventDataDockOpaEvaluationVariantSerializer.parse(json, path),
           type: "data_dock_opa_evaluation",
         };
       case "security_decision":
         return {
-          ...AuditLogEventSecurityDecisionVariantSerializer.parse(json),
+          ...AuditLogEventSecurityDecisionVariantSerializer.parse(json, path),
           type: "security_decision",
         };
       case "console_authz_decision":
         return {
-          ...AuditLogEventConsoleAuthzDecisionVariantSerializer.parse(json),
+          ...AuditLogEventConsoleAuthzDecisionVariantSerializer.parse(json, path),
           type: "console_authz_decision",
         };
       case "s3_gateway_decision":
         return {
-          ...AuditLogEventS3GatewayDecisionVariantSerializer.parse(json),
+          ...AuditLogEventS3GatewayDecisionVariantSerializer.parse(json, path),
           type: "s3_gateway_decision",
         };
       case "s3_gateway_session_issued":
         return {
-          ...AuditLogEventS3GatewaySessionIssuedVariantSerializer.parse(json),
+          ...AuditLogEventS3GatewaySessionIssuedVariantSerializer.parse(json, path),
           type: "s3_gateway_session_issued",
         };
       case "s3_gateway_gate_denied":
         return {
-          ...AuditLogEventS3GatewayGateDeniedVariantSerializer.parse(json),
+          ...AuditLogEventS3GatewayGateDeniedVariantSerializer.parse(json, path),
           type: "s3_gateway_gate_denied",
         };
       case "authz_organization_policy_revoked":
         return {
-          ...AuditLogEventAuthzOrganizationPolicyRevokedVariantSerializer.parse(json),
+          ...AuditLogEventAuthzOrganizationPolicyRevokedVariantSerializer.parse(
+            json,
+            path
+          ),
           type: "authz_organization_policy_revoked",
         };
       case "authz_break_glass_used":
         return {
-          ...AuditLogEventAuthzBreakGlassUsedVariantSerializer.parse(json),
+          ...AuditLogEventAuthzBreakGlassUsedVariantSerializer.parse(json, path),
           type: "authz_break_glass_used",
         };
       case "platform_admin_action":
         return {
-          ...AuditLogEventPlatformAdminActionVariantSerializer.parse(json),
+          ...AuditLogEventPlatformAdminActionVariantSerializer.parse(json, path),
           type: "platform_admin_action",
         };
       case "runtime_security_alert":
         return {
-          ...AuditLogEventRuntimeSecurityAlertVariantSerializer.parse(json),
+          ...AuditLogEventRuntimeSecurityAlertVariantSerializer.parse(json, path),
           type: "runtime_security_alert",
         };
       case "trino_query_completed":
         return {
-          ...AuditLogEventTrinoQueryCompletedVariantSerializer.parse(json),
+          ...AuditLogEventTrinoQueryCompletedVariantSerializer.parse(json, path),
           type: "trino_query_completed",
         };
       case "workstation_agent_request":
         return {
-          ...AuditLogEventWorkstationAgentRequestVariantSerializer.parse(json),
+          ...AuditLogEventWorkstationAgentRequestVariantSerializer.parse(json, path),
           type: "workstation_agent_request",
         };
       case "workstation_terminal_command":
         return {
-          ...AuditLogEventWorkstationTerminalCommandVariantSerializer.parse(json),
+          ...AuditLogEventWorkstationTerminalCommandVariantSerializer.parse(json, path),
           type: "workstation_terminal_command",
         };
       case "workstation_preview_session":
         return {
-          ...AuditLogEventWorkstationPreviewSessionVariantSerializer.parse(json),
+          ...AuditLogEventWorkstationPreviewSessionVariantSerializer.parse(json, path),
           type: "workstation_preview_session",
         };
       case "managed_postgresql_import_created":
         return {
-          ...AuditLogEventManagedPostgresqlImportCreatedVariantSerializer.parse(json),
+          ...AuditLogEventManagedPostgresqlImportCreatedVariantSerializer.parse(
+            json,
+            path
+          ),
           type: "managed_postgresql_import_created",
+        };
+      case "virtual_machine_console_session":
+        return {
+          ...AuditLogEventVirtualMachineConsoleSessionVariantSerializer.parse(json, path),
+          type: "virtual_machine_console_session",
+        };
+      case "container_app_image_synced":
+        return {
+          ...AuditLogEventContainerAppImageSyncedVariantSerializer.parse(json, path),
+          type: "container_app_image_synced",
+        };
+      case "object_storage_owner_key_revealed":
+        return {
+          ...AuditLogEventObjectStorageOwnerKeyRevealedVariantSerializer.parse(
+            json,
+            path
+          ),
+          type: "object_storage_owner_key_revealed",
+        };
+      case "object_storage_usage_collected":
+        return {
+          ...AuditLogEventObjectStorageUsageCollectedVariantSerializer.parse(json, path),
+          type: "object_storage_usage_collected",
         };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
@@ -303,6 +370,26 @@ export const AuditLogEventSerializer = {
             value
           ),
           type: "managed_postgresql_import_created",
+        };
+      case "virtual_machine_console_session":
+        return {
+          ...AuditLogEventVirtualMachineConsoleSessionVariantSerializer.serialize(value),
+          type: "virtual_machine_console_session",
+        };
+      case "container_app_image_synced":
+        return {
+          ...AuditLogEventContainerAppImageSyncedVariantSerializer.serialize(value),
+          type: "container_app_image_synced",
+        };
+      case "object_storage_owner_key_revealed":
+        return {
+          ...AuditLogEventObjectStorageOwnerKeyRevealedVariantSerializer.serialize(value),
+          type: "object_storage_owner_key_revealed",
+        };
+      case "object_storage_usage_collected":
+        return {
+          ...AuditLogEventObjectStorageUsageCollectedVariantSerializer.serialize(value),
+          type: "object_storage_usage_collected",
         };
       default:
         return value;

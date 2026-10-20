@@ -8,6 +8,7 @@ import {
   type RegistryProjectResponse,
   RegistryProjectResponseSerializer,
 } from "../models/registryProjectResponse.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -35,7 +36,10 @@ export class RegistryProjects {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => RegistryProjectResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          RegistryProjectResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

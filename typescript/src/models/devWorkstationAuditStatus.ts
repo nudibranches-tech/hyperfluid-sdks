@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodePath } from "../decode.js";
 import { type PreviewPosture, PreviewPostureSerializer } from "./previewPosture.js";
 /**
  * What this workstation's user is told. Carries no transcript content: a
@@ -19,7 +20,8 @@ export interface DevWorkstationAuditStatus {
 
 /** Converts `DevWorkstationAuditStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DevWorkstationAuditStatusSerializer = {
-  parse(json: any): DevWorkstationAuditStatus {
+  parse(json: any, path = "$"): DevWorkstationAuditStatus {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "agent_requests_recorded",
@@ -28,11 +30,25 @@ export const DevWorkstationAuditStatusSerializer = {
         "retention_days",
         "terminal_commands_recorded",
       ]),
-      agentRequestsRecorded: json["agent_requests_recorded"],
-      previewPosture: PreviewPostureSerializer.parse(json["preview_posture"]),
-      recording: json["recording"],
-      retentionDays: json["retention_days"],
-      terminalCommandsRecorded: json["terminal_commands_recorded"],
+      agentRequestsRecorded: decodeBoolean(
+        json["agent_requests_recorded"],
+        path,
+        "agent_requests_recorded"
+      ),
+      previewPosture: PreviewPostureSerializer.parse(
+        json["preview_posture"],
+        decodePath(path, "preview_posture")
+      ),
+      recording: decodeBoolean(json["recording"], path, "recording"),
+      retentionDays:
+        json["retention_days"] != null
+          ? decodeInteger(json["retention_days"], path, "retention_days")
+          : json["retention_days"],
+      terminalCommandsRecorded: decodeBoolean(
+        json["terminal_commands_recorded"],
+        path,
+        "terminal_commands_recorded"
+      ),
     };
   },
 

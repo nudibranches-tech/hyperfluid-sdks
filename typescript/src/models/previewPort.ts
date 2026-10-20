@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject } from "../decode.js";
 /**
  * One previewable port. `declared` and `detected` are independent: a declared
  * port with nothing listening is still offered (the user may be about to start
@@ -19,12 +20,13 @@ export interface PreviewPort {
 
 /** Converts `PreviewPort` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PreviewPortSerializer = {
-  parse(json: any): PreviewPort {
+  parse(json: any, path = "$"): PreviewPort {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["declared", "detected", "port"]),
-      declared: json["declared"],
-      detected: json["detected"],
-      port: json["port"],
+      declared: decodeBoolean(json["declared"], path, "declared"),
+      detected: decodeBoolean(json["detected"], path, "detected"),
+      port: decodeInteger(json["port"], path, "port"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type ImapTransportConfig,
   ImapTransportConfigSerializer,
@@ -11,7 +12,8 @@ export interface InboundEmailSourceConfigImapVariant extends ImapTransportConfig
 
 /** Converts `InboundEmailSourceConfigImapVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const InboundEmailSourceConfigImapVariantSerializer = {
-  parse(json: any): InboundEmailSourceConfigImapVariant {
+  parse(json: any, path = "$"): InboundEmailSourceConfigImapVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "transport",
@@ -25,7 +27,7 @@ export const InboundEmailSourceConfigImapVariantSerializer = {
         "use_tls",
         "username",
       ]),
-      ...pickProperties(ImapTransportConfigSerializer.parse(json), [
+      ...pickProperties(ImapTransportConfigSerializer.parse(json, path), [
         "caCert",
         "catchAll",
         "folder",
@@ -36,7 +38,10 @@ export const InboundEmailSourceConfigImapVariantSerializer = {
         "useTls",
         "username",
       ]),
-      transport: json["transport"] ?? "imap",
+      transport:
+        json["transport"] != null
+          ? (decodeString(json["transport"], path, "transport") as "imap")
+          : "imap",
     };
   },
 

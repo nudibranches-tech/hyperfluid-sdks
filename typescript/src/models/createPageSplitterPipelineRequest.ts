@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import {
   type MetadataStorageConfig,
   MetadataStorageConfigSerializer,
@@ -14,12 +15,22 @@ export interface CreatePageSplitterPipelineRequest {
 
 /** Converts `CreatePageSplitterPipelineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePageSplitterPipelineRequestSerializer = {
-  parse(json: any): CreatePageSplitterPipelineRequest {
+  parse(json: any, path = "$"): CreatePageSplitterPipelineRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["destination", "pipeline", "source"]),
-      destination: MetadataStorageConfigSerializer.parse(json["destination"]),
-      pipeline: PipelineMetadataSerializer.parse(json["pipeline"]),
-      source: MetadataStorageConfigSerializer.parse(json["source"]),
+      destination: MetadataStorageConfigSerializer.parse(
+        json["destination"],
+        decodePath(path, "destination")
+      ),
+      pipeline: PipelineMetadataSerializer.parse(
+        json["pipeline"],
+        decodePath(path, "pipeline")
+      ),
+      source: MetadataStorageConfigSerializer.parse(
+        json["source"],
+        decodePath(path, "source")
+      ),
     };
   },
 

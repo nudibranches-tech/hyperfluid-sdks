@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type GithubConnectionTargetKind,
   GithubConnectionTargetKindSerializer,
 } from "./githubConnectionTargetKind.js";
@@ -39,7 +46,8 @@ export interface GithubConnectionTarget {
 
 /** Converts `GithubConnectionTarget` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GithubConnectionTargetSerializer = {
-  parse(json: any): GithubConnectionTarget {
+  parse(json: any, path = "$"): GithubConnectionTarget {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "can_manage_runners",
@@ -47,10 +55,20 @@ export const GithubConnectionTargetSerializer = {
         "kind",
         "login",
       ]),
-      canManageRunners: json["can_manage_runners"],
-      installationId: json["installation_id"],
-      kind: GithubConnectionTargetKindSerializer.parse(json["kind"]),
-      login: json["login"],
+      canManageRunners: decodeBoolean(
+        json["can_manage_runners"],
+        path,
+        "can_manage_runners"
+      ),
+      installationId:
+        json["installation_id"] != null
+          ? decodeInteger(json["installation_id"], path, "installation_id")
+          : json["installation_id"],
+      kind: GithubConnectionTargetKindSerializer.parse(
+        json["kind"],
+        decodePath(path, "kind")
+      ),
+      login: decodeString(json["login"], path, "login"),
     };
   },
 

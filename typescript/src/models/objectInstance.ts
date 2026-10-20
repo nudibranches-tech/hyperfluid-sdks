@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * One resolved row of an object type's backing table, keyed by property
  * `api_name` (not physical column) so the shape matches the semantic model.
@@ -21,12 +22,16 @@ export interface ObjectInstance {
 
 /** Converts `ObjectInstance` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ObjectInstanceSerializer = {
-  parse(json: any): ObjectInstance {
+  parse(json: any, path = "$"): ObjectInstance {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["primary_key", "properties", "title"]),
       primaryKey: json["primary_key"],
       properties: json["properties"],
-      title: json["title"],
+      title:
+        json["title"] != null
+          ? decodeString(json["title"], path, "title")
+          : json["title"],
     };
   },
 

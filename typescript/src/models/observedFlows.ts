@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ObservedFlow, ObservedFlowSerializer } from "./observedFlow.js";
 
 export interface ObservedFlows {
@@ -16,12 +23,15 @@ export interface ObservedFlows {
 
 /** Converts `ObservedFlows` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ObservedFlowsSerializer = {
-  parse(json: any): ObservedFlows {
+  parse(json: any, path = "$"): ObservedFlows {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["available", "flows", "window"]),
-      available: json["available"],
-      flows: json["flows"].map((item: any) => ObservedFlowSerializer.parse(item)),
-      window: json["window"],
+      available: decodeBoolean(json["available"], path, "available"),
+      flows: decodeList(json["flows"], path, "flows", (item: any, p: string, i: number) =>
+        ObservedFlowSerializer.parse(item, decodePath(p, i))
+      ),
+      window: decodeString(json["window"], path, "window"),
     };
   },
 

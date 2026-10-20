@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type BackupTargetSourceRequestExternalVariant,
   BackupTargetSourceRequestExternalVariantSerializer,
@@ -24,16 +25,17 @@ export type BackupTargetSourceRequest =
 
 /** Converts `BackupTargetSourceRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BackupTargetSourceRequestSerializer = {
-  parse(json: any): BackupTargetSourceRequest {
+  parse(json: any, path = "$"): BackupTargetSourceRequest {
+    decodeObject(json, path);
     switch (json["mode"]) {
       case "internal":
         return {
-          ...BackupTargetSourceRequestInternalVariantSerializer.parse(json),
+          ...BackupTargetSourceRequestInternalVariantSerializer.parse(json, path),
           mode: "internal",
         };
       case "external":
         return {
-          ...BackupTargetSourceRequestExternalVariantSerializer.parse(json),
+          ...BackupTargetSourceRequestExternalVariantSerializer.parse(json, path),
           mode: "external",
         };
       default:

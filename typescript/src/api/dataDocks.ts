@@ -8,11 +8,11 @@ import {
   type DataDockExternalResponseData,
   DataDockExternalResponseDataSerializer,
 } from "../models/dataDockExternalResponseData.js";
-import { type TrinoMetadata, TrinoMetadataSerializer } from "../models/trinoMetadata.js";
 import {
   type UpdateDataDockRequest,
   UpdateDataDockRequestSerializer,
 } from "../models/updateDataDockRequest.js";
+import { DataDocksCatalog } from "./dataDocksCatalog.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -22,8 +22,15 @@ import {
 
 /** The data docks operations, reached through the client's `dataDocks`. */
 export class DataDocks {
+  private _catalog?: DataDocksCatalog;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The catalog operations. */
+  public get catalog(): DataDocksCatalog {
+    this._catalog ??= new DataDocksCatalog(this.requestCtx);
+    return this._catalog;
+  }
 
   /** `POST /api/v1/data-docks/crd`. */
   public createCrd(
@@ -57,34 +64,6 @@ export class DataDocks {
       DataDockExternalResponseDataSerializer.parse,
       requestOptions
     );
-  }
-
-  /** `GET /api/v1/data-docks/{data_dock_id}/catalog`. */
-  public retrieveCatalog(
-    dataDockId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<TrinoMetadata> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/data-docks/{data_dock_id}/catalog"
-    );
-
-    request.setStyledPathParam("data_dock_id", dataDockId, "simple", false);
-    return request.send(this.requestCtx, TrinoMetadataSerializer.parse, requestOptions);
-  }
-
-  /** `POST /api/v1/data-docks/{data_dock_id}/catalog/refresh`. */
-  public refreshCatalog(
-    dataDockId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "POST",
-      "/api/v1/data-docks/{data_dock_id}/catalog/refresh"
-    );
-
-    request.setStyledPathParam("data_dock_id", dataDockId, "simple", false);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
   /** `DELETE /api/v1/data-docks/{data_dock_id}/crd`. */

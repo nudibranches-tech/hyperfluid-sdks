@@ -25,6 +25,7 @@ export class RegisterInvitation {
     const request = new HyperfluidRequest("POST", "/api/v1/invitations/{token}/register");
 
     request.setPathParam("token", token);
+    request.setSecurity([]);
     request.setBody(
       RegisterInvitationRequestSerializer.serialize(registerInvitationRequest)
     );

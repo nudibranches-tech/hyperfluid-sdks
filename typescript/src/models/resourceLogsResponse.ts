@@ -1,6 +1,14 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type HistogramBucketDto,
   HistogramBucketDtoSerializer,
 } from "./histogramBucketDto.js";
@@ -40,7 +48,8 @@ export interface ResourceLogsResponse {
 
 /** Converts `ResourceLogsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceLogsResponseSerializer = {
-  parse(json: any): ResourceLogsResponse {
+  parse(json: any, path = "$"): ResourceLogsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "end",
@@ -54,18 +63,34 @@ export const ResourceLogsResponseSerializer = {
         "start",
         "truncated",
       ]),
-      end: json["end"],
-      entries: json["entries"].map((item: any) => LogEntryDtoSerializer.parse(item)),
-      histogram: json["histogram"].map((item: any) =>
-        HistogramBucketDtoSerializer.parse(item)
+      end: decodeInteger(json["end"], path, "end"),
+      entries: decodeList(
+        json["entries"],
+        path,
+        "entries",
+        (item: any, p: string, i: number) =>
+          LogEntryDtoSerializer.parse(item, decodePath(p, i))
       ),
-      limit: json["limit"],
-      range: MetricsRangeSerializer.parse(json["range"]),
-      resourceId: json["resource_id"],
-      resourceType: json["resource_type"],
-      sources: json["sources"].map((item: any) => LogSourceDtoSerializer.parse(item)),
-      start: json["start"],
-      truncated: json["truncated"],
+      histogram: decodeList(
+        json["histogram"],
+        path,
+        "histogram",
+        (item: any, p: string, i: number) =>
+          HistogramBucketDtoSerializer.parse(item, decodePath(p, i))
+      ),
+      limit: decodeInteger(json["limit"], path, "limit"),
+      range: MetricsRangeSerializer.parse(json["range"], decodePath(path, "range")),
+      resourceId: decodeString(json["resource_id"], path, "resource_id"),
+      resourceType: decodeString(json["resource_type"], path, "resource_type"),
+      sources: decodeList(
+        json["sources"],
+        path,
+        "sources",
+        (item: any, p: string, i: number) =>
+          LogSourceDtoSerializer.parse(item, decodePath(p, i))
+      ),
+      start: decodeInteger(json["start"], path, "start"),
+      truncated: decodeBoolean(json["truncated"], path, "truncated"),
     };
   },
 

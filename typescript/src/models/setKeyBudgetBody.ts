@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SpendWindow, SpendWindowSerializer } from "./spendWindow.js";
 /**
  * Set one ceiling on one API key.
@@ -17,12 +18,13 @@ export interface SetKeyBudgetBody {
 
 /** Converts `SetKeyBudgetBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SetKeyBudgetBodySerializer = {
-  parse(json: any): SetKeyBudgetBody {
+  parse(json: any, path = "$"): SetKeyBudgetBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["api_key_id", "credits", "window"]),
-      apiKeyId: json["api_key_id"],
-      credits: json["credits"],
-      window: SpendWindowSerializer.parse(json["window"]),
+      apiKeyId: decodeString(json["api_key_id"], path, "api_key_id"),
+      credits: decodeInteger(json["credits"], path, "credits"),
+      window: SpendWindowSerializer.parse(json["window"], decodePath(path, "window")),
     };
   },
 

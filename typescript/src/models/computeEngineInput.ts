@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Compute engine backing the dock. v1 ships `Slurm` only; the enum is the
  * extension point for a future engine, mirroring the CRD's `ComputeEngine`.
@@ -12,8 +13,8 @@ export type ComputeEngineInput =
 
 /** Converts `ComputeEngineInput` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ComputeEngineInputSerializer = {
-  parse(json: any): ComputeEngineInput {
-    return json;
+  parse(json: any, path = "$"): ComputeEngineInput {
+    return decodeString(json, path);
   },
 
   serialize(value: ComputeEngineInput): any {

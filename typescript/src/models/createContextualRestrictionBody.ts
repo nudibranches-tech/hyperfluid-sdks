@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Request to create a contextual restriction. */
 export interface CreateContextualRestrictionBody {
   dataSelector: unknown;
@@ -12,7 +13,8 @@ export interface CreateContextualRestrictionBody {
 
 /** Converts `CreateContextualRestrictionBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateContextualRestrictionBodySerializer = {
-  parse(json: any): CreateContextualRestrictionBody {
+  parse(json: any, path = "$"): CreateContextualRestrictionBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "data_selector",
@@ -23,10 +25,19 @@ export const CreateContextualRestrictionBodySerializer = {
         "user_requirement",
       ]),
       dataSelector: json["data_selector"],
-      description: json["description"],
-      enabled: json["enabled"],
-      name: json["name"],
-      priority: json["priority"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      enabled:
+        json["enabled"] != null
+          ? decodeBoolean(json["enabled"], path, "enabled")
+          : json["enabled"],
+      name: decodeString(json["name"], path, "name"),
+      priority:
+        json["priority"] != null
+          ? decodeInteger(json["priority"], path, "priority")
+          : json["priority"],
       userRequirement: json["user_requirement"],
     };
   },

@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /**
  * One release note as tenants see it. Deliberately narrower than the stored
  * row: `published` is always true here, and `created_at`/`updated_at` are
@@ -26,7 +26,8 @@ export interface ChangelogEntryResponse {
 
 /** Converts `ChangelogEntryResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ChangelogEntryResponseSerializer = {
-  parse(json: any): ChangelogEntryResponse {
+  parse(json: any, path = "$"): ChangelogEntryResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "announce",
@@ -36,12 +37,12 @@ export const ChangelogEntryResponseSerializer = {
         "title",
         "version",
       ]),
-      announce: json["announce"],
-      bodyMarkdown: json["body_markdown"],
-      id: json["id"],
-      publishedAt: parseDateTime(json["published_at"]),
-      title: json["title"],
-      version: json["version"],
+      announce: decodeBoolean(json["announce"], path, "announce"),
+      bodyMarkdown: decodeString(json["body_markdown"], path, "body_markdown"),
+      id: decodeString(json["id"], path, "id"),
+      publishedAt: decodeDateTime(json["published_at"], path, "published_at"),
+      title: decodeString(json["title"], path, "title"),
+      version: decodeString(json["version"], path, "version"),
     };
   },
 

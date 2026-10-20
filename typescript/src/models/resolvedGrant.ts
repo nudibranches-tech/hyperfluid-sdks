@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /**
  * One fully-resolved effective permission for a principal: a permission the
  * principal can exercise — directly, expanded from a role bundle, or inherited
@@ -28,7 +29,8 @@ export interface ResolvedGrant {
 
 /** Converts `ResolvedGrant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResolvedGrantSerializer = {
-  parse(json: any): ResolvedGrant {
+  parse(json: any, path = "$"): ResolvedGrant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "conditional",
@@ -37,11 +39,17 @@ export const ResolvedGrantSerializer = {
         "resource_id",
         "resource_type",
       ]),
-      conditional: json["conditional"],
-      effect: json["effect"],
-      permissionKey: json["permission_key"],
-      resourceId: json["resource_id"],
-      resourceType: json["resource_type"],
+      conditional: decodeBoolean(json["conditional"], path, "conditional"),
+      effect: decodeString(json["effect"], path, "effect"),
+      permissionKey: decodeString(json["permission_key"], path, "permission_key"),
+      resourceId:
+        json["resource_id"] != null
+          ? decodeString(json["resource_id"], path, "resource_id")
+          : json["resource_id"],
+      resourceType:
+        json["resource_type"] != null
+          ? decodeString(json["resource_type"], path, "resource_type")
+          : json["resource_type"],
     };
   },
 

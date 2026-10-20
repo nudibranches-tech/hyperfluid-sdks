@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Curated request: the Bifrost hybrid-search knobs (fusion strategy,
  * per-leg candidate limits, precomputed vectors, column weights) stay behind
@@ -35,7 +36,8 @@ export interface DataDockSearchRequest {
 
 /** Converts `DataDockSearchRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockSearchRequestSerializer = {
-  parse(json: any): DataDockSearchRequest {
+  parse(json: any, path = "$"): DataDockSearchRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "catalog",
@@ -46,13 +48,24 @@ export const DataDockSearchRequestSerializer = {
         "schema",
         "table",
       ]),
-      catalog: json["catalog"],
-      columns: json["columns"],
-      limit: json["limit"],
-      maxBytes: json["max_bytes"],
-      query: json["query"],
-      schema: json["schema"],
-      table: json["table"],
+      catalog: decodeString(json["catalog"], path, "catalog"),
+      columns: decodeList(
+        json["columns"],
+        path,
+        "columns",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      limit:
+        json["limit"] != null
+          ? decodeInteger(json["limit"], path, "limit")
+          : json["limit"],
+      maxBytes:
+        json["max_bytes"] != null
+          ? decodeInteger(json["max_bytes"], path, "max_bytes")
+          : json["max_bytes"],
+      query: decodeString(json["query"], path, "query"),
+      schema: decodeString(json["schema"], path, "schema"),
+      table: decodeString(json["table"], path, "table"),
     };
   },
 

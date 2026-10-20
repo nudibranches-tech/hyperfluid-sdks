@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type AiAgentBudgetsDto,
   AiAgentBudgetsDtoSerializer,
@@ -65,7 +71,8 @@ export interface AiAgentResponse {
 
 /** Converts `AiAgentResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentResponseSerializer = {
-  parse(json: any): AiAgentResponse {
+  parse(json: any, path = "$"): AiAgentResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "budgets",
@@ -93,35 +100,81 @@ export const AiAgentResponseSerializer = {
         "tools",
         "updated_at",
       ]),
-      budgets: AiAgentBudgetsDtoSerializer.parse(json["budgets"]),
-      context: json["context"],
-      createdAt: parseDateTime(json["created_at"]),
-      dataSources: json["data_sources"].map((item: any) =>
-        AiAgentDataSourceDtoSerializer.parse(item)
+      budgets: AiAgentBudgetsDtoSerializer.parse(
+        json["budgets"],
+        decodePath(path, "budgets")
       ),
-      description: json["description"],
-      desiredState: AiAgentDesiredStateDtoSerializer.parse(json["desired_state"]),
-      harborId: json["harbor_id"],
-      id: json["id"],
-      inference: AiAgentInferenceDtoSerializer.parse(json["inference"]),
-      interfaces: json["interfaces"],
+      context:
+        json["context"] != null
+          ? decodeString(json["context"], path, "context")
+          : json["context"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      dataSources: decodeList(
+        json["data_sources"],
+        path,
+        "data_sources",
+        (item: any, p: string, i: number) =>
+          AiAgentDataSourceDtoSerializer.parse(item, decodePath(p, i))
+      ),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      desiredState: AiAgentDesiredStateDtoSerializer.parse(
+        json["desired_state"],
+        decodePath(path, "desired_state")
+      ),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      inference: AiAgentInferenceDtoSerializer.parse(
+        json["inference"],
+        decodePath(path, "inference")
+      ),
+      interfaces: decodeList(
+        json["interfaces"],
+        path,
+        "interfaces",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
       mail:
         json["mail"] != null
-          ? AiAgentMailDtoSerializer.parse(json["mail"])
+          ? AiAgentMailDtoSerializer.parse(json["mail"], decodePath(path, "mail"))
           : json["mail"],
-      mission: json["mission"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      ownerUserId: json["owner_user_id"],
-      questionSet: json["question_set"],
-      serviceAccountId: json["service_account_id"],
-      slug: json["slug"],
-      speciality: json["speciality"],
-      status: AiAgentStatusResponseSerializer.parse(json["status"]),
-      subagentOf: json["subagent_of"],
-      systemPrompt: json["system_prompt"],
-      tools: json["tools"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      mission:
+        json["mission"] != null
+          ? decodeString(json["mission"], path, "mission")
+          : json["mission"],
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      ownerUserId: decodeString(json["owner_user_id"], path, "owner_user_id"),
+      questionSet: decodeList(
+        json["question_set"],
+        path,
+        "question_set",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      serviceAccountId:
+        json["service_account_id"] != null
+          ? decodeString(json["service_account_id"], path, "service_account_id")
+          : json["service_account_id"],
+      slug: decodeString(json["slug"], path, "slug"),
+      speciality:
+        json["speciality"] != null
+          ? decodeString(json["speciality"], path, "speciality")
+          : json["speciality"],
+      status: AiAgentStatusResponseSerializer.parse(
+        json["status"],
+        decodePath(path, "status")
+      ),
+      subagentOf:
+        json["subagent_of"] != null
+          ? decodeString(json["subagent_of"], path, "subagent_of")
+          : json["subagent_of"],
+      systemPrompt: decodeString(json["system_prompt"], path, "system_prompt"),
+      tools: decodeList(json["tools"], path, "tools", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

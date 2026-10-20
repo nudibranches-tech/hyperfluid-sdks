@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type FakerTableFields, FakerTableFieldsSerializer } from "./fakerTableFields.js";
 
 export interface CreateFakerTableStructuredRequest {
@@ -9,11 +10,18 @@ export interface CreateFakerTableStructuredRequest {
 
 /** Converts `CreateFakerTableStructuredRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateFakerTableStructuredRequestSerializer = {
-  parse(json: any): CreateFakerTableStructuredRequest {
+  parse(json: any, path = "$"): CreateFakerTableStructuredRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["fields", "table_name"]),
-      fields: json["fields"].map((item: any) => FakerTableFieldsSerializer.parse(item)),
-      tableName: json["table_name"],
+      fields: decodeList(
+        json["fields"],
+        path,
+        "fields",
+        (item: any, p: string, i: number) =>
+          FakerTableFieldsSerializer.parse(item, decodePath(p, i))
+      ),
+      tableName: decodeString(json["table_name"], path, "table_name"),
     };
   },
 

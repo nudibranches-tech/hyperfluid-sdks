@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Projection of a Hyperfluid CRD's `.status` subresource, suitable for
  * surfacing in list endpoints so the UI can render a live status badge
@@ -32,13 +33,33 @@ export interface CrdStatusSnapshot {
 
 /** Converts `CrdStatusSnapshot` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CrdStatusSnapshotSerializer = {
-  parse(json: any): CrdStatusSnapshot {
+  parse(json: any, path = "$"): CrdStatusSnapshot {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["extraColumns", "message", "missingColumns", "phase"]),
-      extraColumns: json["extraColumns"],
-      message: json["message"],
-      missingColumns: json["missingColumns"],
-      phase: json["phase"],
+      extraColumns:
+        json["extraColumns"] != null
+          ? decodeList(
+              json["extraColumns"],
+              path,
+              "extraColumns",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      missingColumns:
+        json["missingColumns"] != null
+          ? decodeList(
+              json["missingColumns"],
+              path,
+              "missingColumns",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      phase: decodeString(json["phase"], path, "phase"),
     };
   },
 

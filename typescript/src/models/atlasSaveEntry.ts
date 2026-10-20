@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type AtlasEntryKind, AtlasEntryKindSerializer } from "./atlasEntryKind.js";
 import { type AtlasStatus, AtlasStatusSerializer } from "./atlasStatus.js";
 import { type AtlasVisibility, AtlasVisibilitySerializer } from "./atlasVisibility.js";
@@ -18,7 +25,8 @@ export interface AtlasSaveEntry {
 
 /** Converts `AtlasSaveEntry` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasSaveEntrySerializer = {
-  parse(json: any): AtlasSaveEntry {
+  parse(json: any, path = "$"): AtlasSaveEntry {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "body",
@@ -31,18 +39,40 @@ export const AtlasSaveEntrySerializer = {
         "title",
         "visibility",
       ]),
-      body: json["body"],
-      docId: json["doc_id"],
-      docIds: json["doc_ids"],
-      expectedRevision: json["expected_revision"],
-      kind: AtlasEntryKindSerializer.parse(json["kind"]),
-      sectionId: json["section_id"],
+      body: json["body"] != null ? decodeString(json["body"], path, "body") : undefined,
+      docId:
+        json["doc_id"] != null ? decodeString(json["doc_id"], path, "doc_id") : undefined,
+      docIds:
+        json["doc_ids"] != null
+          ? decodeList(
+              json["doc_ids"],
+              path,
+              "doc_ids",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      expectedRevision: decodeInteger(
+        json["expected_revision"],
+        path,
+        "expected_revision"
+      ),
+      kind: AtlasEntryKindSerializer.parse(json["kind"], decodePath(path, "kind")),
+      sectionId:
+        json["section_id"] != null
+          ? decodeString(json["section_id"], path, "section_id")
+          : undefined,
       status:
-        json["status"] != null ? AtlasStatusSerializer.parse(json["status"]) : undefined,
-      title: json["title"],
+        json["status"] != null
+          ? AtlasStatusSerializer.parse(json["status"], decodePath(path, "status"))
+          : undefined,
+      title:
+        json["title"] != null ? decodeString(json["title"], path, "title") : undefined,
       visibility:
         json["visibility"] != null
-          ? AtlasVisibilitySerializer.parse(json["visibility"])
+          ? AtlasVisibilitySerializer.parse(
+              json["visibility"],
+              decodePath(path, "visibility")
+            )
           : undefined,
     };
   },

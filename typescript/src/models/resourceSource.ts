@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Whether a schema / table was declared via a Hyperfluid CRD
  * (`TrinoSchema`, `TrinoTable`) or materialized ad-hoc through Trino DDL.
@@ -16,8 +17,8 @@ export type ResourceSource =
 
 /** Converts `ResourceSource` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceSourceSerializer = {
-  parse(json: any): ResourceSource {
-    return json;
+  parse(json: any, path = "$"): ResourceSource {
+    return decodeString(json, path);
   },
 
   serialize(value: ResourceSource): any {

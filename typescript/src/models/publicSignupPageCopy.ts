@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeMap, decodeObject, decodeString } from "../decode.js";
 /**
  * The public read: overrides already shaped as i18next resource bundles,
  * keyed by console namespace (`signup`, `invite`, `system`) and nested exactly
@@ -17,11 +18,12 @@ export interface PublicSignupPageCopy {
 
 /** Converts `PublicSignupPageCopy` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PublicSignupPageCopySerializer = {
-  parse(json: any): PublicSignupPageCopy {
+  parse(json: any, path = "$"): PublicSignupPageCopy {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["bundles", "locale"]),
-      bundles: json["bundles"],
-      locale: json["locale"],
+      bundles: decodeMap(json["bundles"], path, "bundles", (entry: any) => entry),
+      locale: decodeString(json["locale"], path, "locale"),
     };
   },
 

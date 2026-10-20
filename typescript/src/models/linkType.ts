@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /**
  * A typed, directed relationship between two Object Types — the analogue of
  * a JOIN between their backing tables. Relationships are modelled
@@ -24,7 +24,8 @@ export interface LinkType {
 
 /** Converts `LinkType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const LinkTypeSerializer = {
-  parse(json: any): LinkType {
+  parse(json: any, path = "$"): LinkType {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "api_name",
@@ -40,18 +41,35 @@ export const LinkTypeSerializer = {
         "target_property",
         "updated_at",
       ]),
-      apiName: json["api_name"],
-      cardinality: json["cardinality"],
-      createdAt: parseDateTime(json["created_at"]),
-      description: json["description"],
-      displayName: json["display_name"],
-      id: json["id"],
-      organizationId: json["organization_id"],
-      sourceObjectTypeId: json["source_object_type_id"],
-      sourceProperty: json["source_property"],
-      targetObjectTypeId: json["target_object_type_id"],
-      targetProperty: json["target_property"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      apiName: decodeString(json["api_name"], path, "api_name"),
+      cardinality: decodeString(json["cardinality"], path, "cardinality"),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName: decodeString(json["display_name"], path, "display_name"),
+      id: decodeString(json["id"], path, "id"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      sourceObjectTypeId: decodeString(
+        json["source_object_type_id"],
+        path,
+        "source_object_type_id"
+      ),
+      sourceProperty:
+        json["source_property"] != null
+          ? decodeString(json["source_property"], path, "source_property")
+          : json["source_property"],
+      targetObjectTypeId: decodeString(
+        json["target_object_type_id"],
+        path,
+        "target_object_type_id"
+      ),
+      targetProperty:
+        json["target_property"] != null
+          ? decodeString(json["target_property"], path, "target_property")
+          : json["target_property"],
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

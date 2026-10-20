@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * A file attached to the turn — today the images a user pastes or drops
  * in the composer. The BYTES stay out of the message list: opencode stores
@@ -27,15 +28,23 @@ export interface MessagePartFileVariant {
 
 /** Converts `MessagePartFileVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MessagePartFileVariantSerializer = {
-  parse(json: any): MessagePartFileVariant {
+  parse(json: any, path = "$"): MessagePartFileVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["embedded", "filename", "id", "kind", "mime", "size"]),
-      embedded: json["embedded"],
-      filename: json["filename"],
-      id: json["id"],
-      kind: json["kind"] ?? "file",
-      mime: json["mime"],
-      size: json["size"],
+      embedded: decodeBoolean(json["embedded"], path, "embedded"),
+      filename:
+        json["filename"] != null
+          ? decodeString(json["filename"], path, "filename")
+          : json["filename"],
+      id: json["id"] != null ? decodeString(json["id"], path, "id") : json["id"],
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "file")
+          : "file",
+      mime: decodeString(json["mime"], path, "mime"),
+      size:
+        json["size"] != null ? decodeInteger(json["size"], path, "size") : json["size"],
     };
   },
 

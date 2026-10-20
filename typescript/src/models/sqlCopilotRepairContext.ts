@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Carries a previously-generated SQL statement back to the model along with
  * why it didn't validate, so the copilot can fix it instead of starting
@@ -15,11 +16,12 @@ export interface SqlCopilotRepairContext {
 
 /** Converts `SqlCopilotRepairContext` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SqlCopilotRepairContextSerializer = {
-  parse(json: any): SqlCopilotRepairContext {
+  parse(json: any, path = "$"): SqlCopilotRepairContext {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["error", "sql"]),
-      error: json["error"],
-      sql: json["sql"],
+      error: decodeString(json["error"], path, "error"),
+      sql: decodeString(json["sql"], path, "sql"),
     };
   },
 

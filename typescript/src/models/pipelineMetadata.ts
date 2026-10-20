@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Pipeline metadata configuration (common to all pipeline types) */
 export interface PipelineMetadata {
   /**
@@ -45,7 +46,8 @@ export interface PipelineMetadata {
 
 /** Converts `PipelineMetadata` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineMetadataSerializer = {
-  parse(json: any): PipelineMetadata {
+  parse(json: any, path = "$"): PipelineMetadata {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "enabled",
@@ -57,14 +59,30 @@ export const PipelineMetadataSerializer = {
         "schedule",
         "trigger_immediate_run",
       ]),
-      enabled: json["enabled"],
-      harborId: json["harbor_id"],
-      maxDurationMinutes: json["max_duration_minutes"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      organizationSlug: json["organization_slug"],
-      schedule: json["schedule"],
-      triggerImmediateRun: json["trigger_immediate_run"],
+      enabled:
+        json["enabled"] != null
+          ? decodeBoolean(json["enabled"], path, "enabled")
+          : undefined,
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      maxDurationMinutes:
+        json["max_duration_minutes"] != null
+          ? decodeInteger(json["max_duration_minutes"], path, "max_duration_minutes")
+          : json["max_duration_minutes"],
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      organizationSlug: decodeString(
+        json["organization_slug"],
+        path,
+        "organization_slug"
+      ),
+      schedule:
+        json["schedule"] != null
+          ? decodeString(json["schedule"], path, "schedule")
+          : json["schedule"],
+      triggerImmediateRun:
+        json["trigger_immediate_run"] != null
+          ? decodeBoolean(json["trigger_immediate_run"], path, "trigger_immediate_run")
+          : undefined,
     };
   },
 

@@ -1,5 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeMap,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface OpaDecisionLog {
   bundles?: { [key: string]: unknown } | undefined;
@@ -25,7 +33,8 @@ export interface OpaDecisionLog {
 
 /** Converts `OpaDecisionLog` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OpaDecisionLogSerializer = {
-  parse(json: any): OpaDecisionLog {
+  parse(json: any, path = "$"): OpaDecisionLog {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bundles",
@@ -48,25 +57,82 @@ export const OpaDecisionLogSerializer = {
         "timestamp",
         "trace_id",
       ]),
-      bundles: json["bundles"],
-      decisionId: json["decision_id"],
-      erased: json["erased"],
-      gate: json["gate"],
-      gateway: json["gateway"],
-      input: json["input"],
-      labels: json["labels"],
-      masked: json["masked"],
-      metrics: json["metrics"],
-      ndBuiltinCache: json["nd_builtin_cache"],
-      path: json["path"],
-      query: json["query"],
-      reqId: json["req_id"],
-      requestContext: json["request_context"],
-      requestedBy: json["requested_by"],
-      result: json["result"],
-      spanId: json["span_id"],
-      timestamp: json["timestamp"],
-      traceId: json["trace_id"],
+      bundles:
+        json["bundles"] != null
+          ? decodeMap(json["bundles"], path, "bundles", (entry: any) => entry)
+          : undefined,
+      decisionId: decodeString(json["decision_id"], path, "decision_id"),
+      erased:
+        json["erased"] != null
+          ? decodeList(
+              json["erased"],
+              path,
+              "erased",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["erased"],
+      gate:
+        json["gate"] != null
+          ? decodeMap(json["gate"], path, "gate", (entry: any) => entry)
+          : json["gate"],
+      gateway:
+        json["gateway"] != null
+          ? decodeMap(json["gateway"], path, "gateway", (entry: any) => entry)
+          : json["gateway"],
+      input:
+        json["input"] != null
+          ? decodeMap(json["input"], path, "input", (entry: any) => entry)
+          : undefined,
+      labels: decodeMap(json["labels"], path, "labels", (entry: any) => entry),
+      masked:
+        json["masked"] != null
+          ? decodeList(
+              json["masked"],
+              path,
+              "masked",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["masked"],
+      metrics:
+        json["metrics"] != null
+          ? decodeMap(json["metrics"], path, "metrics", (entry: any) => entry)
+          : json["metrics"],
+      ndBuiltinCache:
+        json["nd_builtin_cache"] != null
+          ? decodeBoolean(json["nd_builtin_cache"], path, "nd_builtin_cache")
+          : json["nd_builtin_cache"],
+      path: decodeString(json["path"], path, "path"),
+      query:
+        json["query"] != null
+          ? decodeString(json["query"], path, "query")
+          : json["query"],
+      reqId:
+        json["req_id"] != null
+          ? decodeInteger(json["req_id"], path, "req_id")
+          : json["req_id"],
+      requestContext:
+        json["request_context"] != null
+          ? decodeMap(
+              json["request_context"],
+              path,
+              "request_context",
+              (entry: any) => entry
+            )
+          : json["request_context"],
+      requestedBy: decodeString(json["requested_by"], path, "requested_by"),
+      result:
+        json["result"] != null
+          ? decodeMap(json["result"], path, "result", (entry: any) => entry)
+          : json["result"],
+      spanId:
+        json["span_id"] != null
+          ? decodeString(json["span_id"], path, "span_id")
+          : json["span_id"],
+      timestamp: decodeString(json["timestamp"], path, "timestamp"),
+      traceId:
+        json["trace_id"] != null
+          ? decodeString(json["trace_id"], path, "trace_id")
+          : json["trace_id"],
     };
   },
 

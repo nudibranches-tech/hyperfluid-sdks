@@ -1,6 +1,14 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeMap,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type AirflowCrdStatusResponse,
   AirflowCrdStatusResponseSerializer,
 } from "./airflowCrdStatusResponse.js";
@@ -38,7 +46,8 @@ export interface AirflowCrdSpecResponse {
 
 /** Converts `AirflowCrdSpecResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AirflowCrdSpecResponseSerializer = {
-  parse(json: any): AirflowCrdSpecResponse {
+  parse(json: any, path = "$"): AirflowCrdSpecResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "config",
@@ -55,22 +64,64 @@ export const AirflowCrdSpecResponseSerializer = {
         "task_quota_max_pods",
         "triggerer_enabled",
       ]),
-      config: json["config"],
-      cpuLimit: json["cpu_limit"],
-      cpuRequest: json["cpu_request"],
-      dagBucketRef: json["dag_bucket_ref"],
+      config:
+        json["config"] != null
+          ? decodeMap(
+              json["config"],
+              path,
+              "config",
+              (entry: any, p: string, key: string) => decodeString(entry, p, key)
+            )
+          : json["config"],
+      cpuLimit:
+        json["cpu_limit"] != null
+          ? decodeString(json["cpu_limit"], path, "cpu_limit")
+          : json["cpu_limit"],
+      cpuRequest:
+        json["cpu_request"] != null
+          ? decodeString(json["cpu_request"], path, "cpu_request")
+          : json["cpu_request"],
+      dagBucketRef:
+        json["dag_bucket_ref"] != null
+          ? decodeString(json["dag_bucket_ref"], path, "dag_bucket_ref")
+          : json["dag_bucket_ref"],
       egress:
         json["egress"] != null
-          ? AirflowEgressRequestSerializer.parse(json["egress"])
+          ? AirflowEgressRequestSerializer.parse(
+              json["egress"],
+              decodePath(path, "egress")
+            )
           : json["egress"],
-      memoryLimit: json["memory_limit"],
-      memoryRequest: json["memory_request"],
-      postgresRef: json["postgres_ref"],
-      runtimeImage: json["runtime_image"],
-      sleepMode: json["sleep_mode"],
-      status: AirflowCrdStatusResponseSerializer.parse(json["status"]),
-      taskQuotaMaxPods: json["task_quota_max_pods"],
-      triggererEnabled: json["triggerer_enabled"],
+      memoryLimit:
+        json["memory_limit"] != null
+          ? decodeString(json["memory_limit"], path, "memory_limit")
+          : json["memory_limit"],
+      memoryRequest:
+        json["memory_request"] != null
+          ? decodeString(json["memory_request"], path, "memory_request")
+          : json["memory_request"],
+      postgresRef:
+        json["postgres_ref"] != null
+          ? decodeString(json["postgres_ref"], path, "postgres_ref")
+          : json["postgres_ref"],
+      runtimeImage:
+        json["runtime_image"] != null
+          ? decodeString(json["runtime_image"], path, "runtime_image")
+          : json["runtime_image"],
+      sleepMode: decodeBoolean(json["sleep_mode"], path, "sleep_mode"),
+      status: AirflowCrdStatusResponseSerializer.parse(
+        json["status"],
+        decodePath(path, "status")
+      ),
+      taskQuotaMaxPods:
+        json["task_quota_max_pods"] != null
+          ? decodeInteger(json["task_quota_max_pods"], path, "task_quota_max_pods")
+          : json["task_quota_max_pods"],
+      triggererEnabled: decodeBoolean(
+        json["triggerer_enabled"],
+        path,
+        "triggerer_enabled"
+      ),
     };
   },
 

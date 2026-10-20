@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 
 export interface IssueS3KeyRequest {
   label?: string | null | undefined;
@@ -14,13 +15,27 @@ export interface IssueS3KeyRequest {
 
 /** Converts `IssueS3KeyRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IssueS3KeyRequestSerializer = {
-  parse(json: any): IssueS3KeyRequest {
+  parse(json: any, path = "$"): IssueS3KeyRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["label", "rotate", "service_account_id", "zone_id"]),
-      label: json["label"],
-      rotate: json["rotate"],
-      serviceAccountId: json["service_account_id"],
-      zoneId: json["zone_id"],
+      label:
+        json["label"] != null
+          ? decodeString(json["label"], path, "label")
+          : json["label"],
+      rotate:
+        json["rotate"] != null
+          ? decodeBoolean(json["rotate"], path, "rotate")
+          : undefined,
+      serviceAccountId: decodeString(
+        json["service_account_id"],
+        path,
+        "service_account_id"
+      ),
+      zoneId:
+        json["zone_id"] != null
+          ? decodeString(json["zone_id"], path, "zone_id")
+          : json["zone_id"],
     };
   },
 

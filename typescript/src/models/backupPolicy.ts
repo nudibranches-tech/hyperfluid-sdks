@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const BackupPolicy = {
   Automated: "automated",
@@ -10,8 +11,8 @@ export type BackupPolicy =
 
 /** Converts `BackupPolicy` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BackupPolicySerializer = {
-  parse(json: any): BackupPolicy {
-    return json;
+  parse(json: any, path = "$"): BackupPolicy {
+    return decodeString(json, path);
   },
 
   serialize(value: BackupPolicy): any {

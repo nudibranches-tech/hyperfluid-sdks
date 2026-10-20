@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type WorkstationRepositoryResponse,
   WorkstationRepositoryResponseSerializer,
@@ -20,12 +21,19 @@ export interface AddWorkstationRepositoryResponse {
 
 /** Converts `AddWorkstationRepositoryResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AddWorkstationRepositoryResponseSerializer = {
-  parse(json: any): AddWorkstationRepositoryResponse {
+  parse(json: any, path = "$"): AddWorkstationRepositoryResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["cloned", "message", "repository"]),
-      cloned: json["cloned"],
-      message: json["message"],
-      repository: WorkstationRepositoryResponseSerializer.parse(json["repository"]),
+      cloned: decodeBoolean(json["cloned"], path, "cloned"),
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      repository: WorkstationRepositoryResponseSerializer.parse(
+        json["repository"],
+        decodePath(path, "repository")
+      ),
     };
   },
 

@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface IcebergOptimizeRun {
   completedAt?: Date | null | undefined;
@@ -43,7 +43,8 @@ export interface IcebergOptimizeRun {
 
 /** Converts `IcebergOptimizeRun` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IcebergOptimizeRunSerializer = {
-  parse(json: any): IcebergOptimizeRun {
+  parse(json: any, path = "$"): IcebergOptimizeRun {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "completed_at",
@@ -68,26 +69,57 @@ export const IcebergOptimizeRunSerializer = {
       ]),
       completedAt:
         json["completed_at"] != null
-          ? parseDateTime(json["completed_at"])
+          ? decodeDateTime(json["completed_at"], path, "completed_at")
           : json["completed_at"],
-      createdAt: parseDateTime(json["created_at"]),
-      durationMs: json["duration_ms"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      durationMs:
+        json["duration_ms"] != null
+          ? decodeInteger(json["duration_ms"], path, "duration_ms")
+          : json["duration_ms"],
       errorDetails: json["error_details"],
-      finishedReason: json["finished_reason"],
-      id: json["id"],
-      jobName: json["job_name"],
-      logOutput: json["log_output"],
+      finishedReason:
+        json["finished_reason"] != null
+          ? decodeString(json["finished_reason"], path, "finished_reason")
+          : json["finished_reason"],
+      id: decodeString(json["id"], path, "id"),
+      jobName:
+        json["job_name"] != null
+          ? decodeString(json["job_name"], path, "job_name")
+          : json["job_name"],
+      logOutput:
+        json["log_output"] != null
+          ? decodeString(json["log_output"], path, "log_output")
+          : json["log_output"],
       metrics: json["metrics"],
-      namespace: json["namespace"],
-      optimizeConfigId: json["optimize_config_id"],
-      podName: json["pod_name"],
-      startedAt: parseDateTime(json["started_at"]),
-      status: json["status"],
+      namespace:
+        json["namespace"] != null
+          ? decodeString(json["namespace"], path, "namespace")
+          : json["namespace"],
+      optimizeConfigId: decodeString(
+        json["optimize_config_id"],
+        path,
+        "optimize_config_id"
+      ),
+      podName:
+        json["pod_name"] != null
+          ? decodeString(json["pod_name"], path, "pod_name")
+          : json["pod_name"],
+      startedAt: decodeDateTime(json["started_at"], path, "started_at"),
+      status: decodeString(json["status"], path, "status"),
       tableResults: json["table_results"],
-      tablesFailed: json["tables_failed"],
-      tablesProcessed: json["tables_processed"],
-      tablesSucceeded: json["tables_succeeded"],
-      triggerSource: json["trigger_source"],
+      tablesFailed:
+        json["tables_failed"] != null
+          ? decodeInteger(json["tables_failed"], path, "tables_failed")
+          : json["tables_failed"],
+      tablesProcessed:
+        json["tables_processed"] != null
+          ? decodeInteger(json["tables_processed"], path, "tables_processed")
+          : json["tables_processed"],
+      tablesSucceeded:
+        json["tables_succeeded"] != null
+          ? decodeInteger(json["tables_succeeded"], path, "tables_succeeded")
+          : json["tables_succeeded"],
+      triggerSource: decodeString(json["trigger_source"], path, "trigger_source"),
     };
   },
 

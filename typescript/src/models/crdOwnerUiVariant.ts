@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** Stamped with `source=ui`. Deleting from the UI is the normal path. */
 export interface CrdOwnerUiVariant {
   kind: "ui";
@@ -7,10 +8,12 @@ export interface CrdOwnerUiVariant {
 
 /** Converts `CrdOwnerUiVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CrdOwnerUiVariantSerializer = {
-  parse(json: any): CrdOwnerUiVariant {
+  parse(json: any, path = "$"): CrdOwnerUiVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["kind"]),
-      kind: json["kind"] ?? "ui",
+      kind:
+        json["kind"] != null ? (decodeString(json["kind"], path, "kind") as "ui") : "ui",
     };
   },
 

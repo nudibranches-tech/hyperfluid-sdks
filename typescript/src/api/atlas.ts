@@ -9,16 +9,7 @@ import {
   type AtlasAssistantResponse,
   AtlasAssistantResponseSerializer,
 } from "../models/atlasAssistantResponse.js";
-import { type AtlasEntry, AtlasEntrySerializer } from "../models/atlasEntry.js";
 import { type AtlasManifest, AtlasManifestSerializer } from "../models/atlasManifest.js";
-import {
-  type AtlasProcedureRevision,
-  AtlasProcedureRevisionSerializer,
-} from "../models/atlasProcedureRevision.js";
-import {
-  type AtlasSaveEntry,
-  AtlasSaveEntrySerializer,
-} from "../models/atlasSaveEntry.js";
 import {
   type AtlasSearchRequest,
   AtlasSearchRequestSerializer,
@@ -31,6 +22,7 @@ import {
   type AtlasWorkspace,
   AtlasWorkspaceSerializer,
 } from "../models/atlasWorkspace.js";
+import { AtlasEntries } from "./atlasEntries.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -43,16 +35,6 @@ export interface AtlasRetrieveOrganizationDocArticleOptions {
   locale?: string | undefined;
 }
 
-/** The query and header parameters of `deleteOrganizationDocEntry`. */
-export interface AtlasDeleteOrganizationDocEntryOptions {
-  revision: number;
-}
-
-/** The query and header parameters of `listOrganizationDocEntryHistory`. */
-export interface AtlasListOrganizationDocEntryHistoryOptions {
-  before?: number | undefined;
-}
-
 /** The query and header parameters of `retrieveOrganizationDocsManifest`. */
 export interface AtlasRetrieveOrganizationDocsManifestOptions {
   locale?: string | undefined;
@@ -60,8 +42,15 @@ export interface AtlasRetrieveOrganizationDocsManifestOptions {
 
 /** The atlas operations, reached through the client's `atlas`. */
 export class Atlas {
+  private _entries?: AtlasEntries;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The entries operations. */
+  public get entries(): AtlasEntries {
+    this._entries ??= new AtlasEntries(this.requestCtx);
+    return this._entries;
+  }
 
   /** `GET /api/v1/organizations/{organization_id}/docs/articles/{doc_id}`. */
   public retrieveOrganizationDocArticle(
@@ -113,64 +102,6 @@ export class Atlas {
     return request.send(
       this.requestCtx,
       AtlasAssistantResponseSerializer.parse,
-      requestOptions
-    );
-  }
-
-  /** `PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}`. */
-  public updateOrganizationDocEntry(
-    organizationId: string,
-    entryId: string,
-    atlasSaveEntry: AtlasSaveEntry,
-    requestOptions?: RequestOptions
-  ): APIPromise<AtlasEntry> {
-    const request = new HyperfluidRequest(
-      "PUT",
-      "/api/v1/organizations/{organization_id}/docs/entries/{entry_id}"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("entry_id", entryId, "simple", false);
-    request.setBody(AtlasSaveEntrySerializer.serialize(atlasSaveEntry));
-    return request.send(this.requestCtx, AtlasEntrySerializer.parse, requestOptions);
-  }
-
-  /** `DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}`. */
-  public deleteOrganizationDocEntry(
-    organizationId: string,
-    entryId: string,
-    options: AtlasDeleteOrganizationDocEntryOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "DELETE",
-      "/api/v1/organizations/{organization_id}/docs/entries/{entry_id}"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("entry_id", entryId, "simple", false);
-    request.setQueryParam("revision", options.revision);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history`. */
-  public listOrganizationDocEntryHistory(
-    organizationId: string,
-    entryId: string,
-    options?: AtlasListOrganizationDocEntryHistoryOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<AtlasProcedureRevision[]> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("entry_id", entryId, "simple", false);
-    request.setQueryParam("before", options?.before);
-    return request.send(
-      this.requestCtx,
-      (json: any[]) => json.map((item) => AtlasProcedureRevisionSerializer.parse(item)),
       requestOptions
     );
   }

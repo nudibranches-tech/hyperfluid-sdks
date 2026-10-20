@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const QuotaResourceType = {
   Harbor: "harbor",
@@ -10,6 +11,7 @@ export const QuotaResourceType = {
   ServiceAccount: "service_account",
   KafkaService: "kafka_service",
   NextflowEnvironment: "nextflow_environment",
+  VirtualMachine: "virtual_machine",
 } as const;
 export type QuotaResourceType =
   | (typeof QuotaResourceType)[keyof typeof QuotaResourceType]
@@ -17,8 +19,8 @@ export type QuotaResourceType =
 
 /** Converts `QuotaResourceType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const QuotaResourceTypeSerializer = {
-  parse(json: any): QuotaResourceType {
-    return json;
+  parse(json: any, path = "$"): QuotaResourceType {
+    return decodeString(json, path);
   },
 
   serialize(value: QuotaResourceType): any {

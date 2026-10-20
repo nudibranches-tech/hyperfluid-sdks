@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const SortDir = {
   Asc: "asc",
@@ -8,8 +9,8 @@ export type SortDir = (typeof SortDir)[keyof typeof SortDir] | (string & {});
 
 /** Converts `SortDir` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SortDirSerializer = {
-  parse(json: any): SortDir {
-    return json;
+  parse(json: any, path = "$"): SortDir {
+    return decodeString(json, path);
   },
 
   serialize(value: SortDir): any {

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import { type ExposedTableRef, ExposedTableRefSerializer } from "./exposedTableRef.js";
 import { type ExposureMode, ExposureModeSerializer } from "./exposureMode.js";
 
@@ -14,13 +15,23 @@ export interface UpdateCatalogExposureRequestBody {
 
 /** Converts `UpdateCatalogExposureRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateCatalogExposureRequestBodySerializer = {
-  parse(json: any): UpdateCatalogExposureRequestBody {
+  parse(json: any, path = "$"): UpdateCatalogExposureRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["exposure_mode", "tables"]),
-      exposureMode: ExposureModeSerializer.parse(json["exposure_mode"]),
+      exposureMode: ExposureModeSerializer.parse(
+        json["exposure_mode"],
+        decodePath(path, "exposure_mode")
+      ),
       tables:
         json["tables"] != null
-          ? json["tables"].map((item: any) => ExposedTableRefSerializer.parse(item))
+          ? decodeList(
+              json["tables"],
+              path,
+              "tables",
+              (item: any, p: string, i: number) =>
+                ExposedTableRefSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
     };
   },

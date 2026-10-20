@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ChannelKind, ChannelKindSerializer } from "./channelKind.js";
 
 export interface NotificationChannelDto {
@@ -21,7 +28,8 @@ export interface NotificationChannelDto {
 
 /** Converts `NotificationChannelDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NotificationChannelDtoSerializer = {
-  parse(json: any): NotificationChannelDto {
+  parse(json: any, path = "$"): NotificationChannelDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -33,14 +41,22 @@ export const NotificationChannelDtoSerializer = {
         "updated_at",
         "url_masked",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      enabled: json["enabled"],
-      id: json["id"],
-      kind: ChannelKindSerializer.parse(json["kind"]),
-      name: json["name"],
-      recipients: json["recipients"],
-      updatedAt: parseDateTime(json["updated_at"]),
-      urlMasked: json["url_masked"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      id: decodeString(json["id"], path, "id"),
+      kind: ChannelKindSerializer.parse(json["kind"], decodePath(path, "kind")),
+      name: decodeString(json["name"], path, "name"),
+      recipients: decodeList(
+        json["recipients"],
+        path,
+        "recipients",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
+      urlMasked:
+        json["url_masked"] != null
+          ? decodeString(json["url_masked"], path, "url_masked")
+          : json["url_masked"],
     };
   },
 

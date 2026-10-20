@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Role of a normalized chat message. Opencode emits `user` / `assistant`;
  * anything else (system, tool) is collapsed to `assistant` for the MVP
@@ -12,8 +13,8 @@ export type MessageRole = (typeof MessageRole)[keyof typeof MessageRole] | (stri
 
 /** Converts `MessageRole` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MessageRoleSerializer = {
-  parse(json: any): MessageRole {
-    return json;
+  parse(json: any, path = "$"): MessageRole {
+    return decodeString(json, path);
   },
 
   serialize(value: MessageRole): any {

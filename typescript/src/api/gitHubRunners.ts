@@ -28,6 +28,7 @@ import {
   type UpdateGithubRunnerRequest,
   UpdateGithubRunnerRequestSerializer,
 } from "../models/updateGithubRunnerRequest.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -53,7 +54,10 @@ export class GitHubRunners {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => GithubConnectionResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          GithubConnectionResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -196,7 +200,10 @@ export class GitHubRunners {
     request.setPathParam("name", name);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => GithubConnectionTargetSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          GithubConnectionTargetSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -216,7 +223,10 @@ export class GitHubRunners {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => GithubRunnerResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          GithubRunnerResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

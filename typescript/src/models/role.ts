@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeDateTime, decodeObject, decodeString } from "../decode.js";
 
 export interface Role {
   color?: string | null | undefined;
@@ -15,7 +15,8 @@ export interface Role {
 
 /** Converts `Role` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RoleSerializer = {
-  parse(json: any): Role {
+  parse(json: any, path = "$"): Role {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "color",
@@ -27,14 +28,20 @@ export const RoleSerializer = {
         "organization_id",
         "updated_at",
       ]),
-      color: json["color"],
-      createdAt: parseDateTime(json["created_at"]),
-      description: json["description"],
-      id: json["id"],
-      isSystem: json["is_system"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      color:
+        json["color"] != null
+          ? decodeString(json["color"], path, "color")
+          : json["color"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      id: decodeString(json["id"], path, "id"),
+      isSystem: decodeBoolean(json["is_system"], path, "is_system"),
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

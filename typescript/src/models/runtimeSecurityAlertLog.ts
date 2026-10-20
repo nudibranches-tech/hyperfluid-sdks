@@ -1,6 +1,14 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type RuntimeAlertPriority,
   RuntimeAlertPrioritySerializer,
@@ -46,7 +54,8 @@ export interface RuntimeSecurityAlertLog {
 
 /** Converts `RuntimeSecurityAlertLog` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RuntimeSecurityAlertLogSerializer = {
-  parse(json: any): RuntimeSecurityAlertLog {
+  parse(json: any, path = "$"): RuntimeSecurityAlertLog {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "container_id",
@@ -68,24 +77,54 @@ export const RuntimeSecurityAlertLogSerializer = {
         "source",
         "tags",
       ]),
-      containerId: json["container_id"],
-      containerImage: json["container_image"],
-      falcoUuid: json["falco_uuid"],
-      firstSeen: parseDateTime(json["first_seen"]),
-      harborId: json["harbor_id"],
-      isPlatformNamespace: json["is_platform_namespace"],
-      lastSeen: parseDateTime(json["last_seen"]),
-      namespace: json["namespace"],
-      node: json["node"],
-      occurrences: json["occurrences"],
-      output: json["output"],
-      pod: json["pod"],
-      priority: RuntimeAlertPrioritySerializer.parse(json["priority"]),
-      process: json["process"],
-      processCmdline: json["process_cmdline"],
-      rule: json["rule"],
-      source: json["source"],
-      tags: json["tags"],
+      containerId:
+        json["container_id"] != null
+          ? decodeString(json["container_id"], path, "container_id")
+          : json["container_id"],
+      containerImage:
+        json["container_image"] != null
+          ? decodeString(json["container_image"], path, "container_image")
+          : json["container_image"],
+      falcoUuid:
+        json["falco_uuid"] != null
+          ? decodeString(json["falco_uuid"], path, "falco_uuid")
+          : json["falco_uuid"],
+      firstSeen: decodeDateTime(json["first_seen"], path, "first_seen"),
+      harborId:
+        json["harbor_id"] != null
+          ? decodeString(json["harbor_id"], path, "harbor_id")
+          : json["harbor_id"],
+      isPlatformNamespace: decodeBoolean(
+        json["is_platform_namespace"],
+        path,
+        "is_platform_namespace"
+      ),
+      lastSeen: decodeDateTime(json["last_seen"], path, "last_seen"),
+      namespace:
+        json["namespace"] != null
+          ? decodeString(json["namespace"], path, "namespace")
+          : json["namespace"],
+      node: decodeString(json["node"], path, "node"),
+      occurrences: decodeInteger(json["occurrences"], path, "occurrences"),
+      output: decodeString(json["output"], path, "output"),
+      pod: json["pod"] != null ? decodeString(json["pod"], path, "pod") : json["pod"],
+      priority: RuntimeAlertPrioritySerializer.parse(
+        json["priority"],
+        decodePath(path, "priority")
+      ),
+      process:
+        json["process"] != null
+          ? decodeString(json["process"], path, "process")
+          : json["process"],
+      processCmdline:
+        json["process_cmdline"] != null
+          ? decodeString(json["process_cmdline"], path, "process_cmdline")
+          : json["process_cmdline"],
+      rule: decodeString(json["rule"], path, "rule"),
+      source: decodeString(json["source"], path, "source"),
+      tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type InboundEmailDestinationConfig,
   InboundEmailDestinationConfigSerializer,
@@ -38,7 +39,8 @@ export interface CreateInboundEmailPipelineRequest {
 
 /** Converts `CreateInboundEmailPipelineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateInboundEmailPipelineRequestSerializer = {
-  parse(json: any): CreateInboundEmailPipelineRequest {
+  parse(json: any, path = "$"): CreateInboundEmailPipelineRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "allowed_senders",
@@ -50,21 +52,40 @@ export const CreateInboundEmailPipelineRequestSerializer = {
       ]),
       allowedSenders:
         json["allowed_senders"] != null
-          ? json["allowed_senders"].map((item: any) =>
-              SenderPatternSerializer.parse(item)
+          ? decodeList(
+              json["allowed_senders"],
+              path,
+              "allowed_senders",
+              (item: any, p: string, i: number) =>
+                SenderPatternSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
-      destination: InboundEmailDestinationConfigSerializer.parse(json["destination"]),
+      destination: InboundEmailDestinationConfigSerializer.parse(
+        json["destination"],
+        decodePath(path, "destination")
+      ),
       extraction:
         json["extraction"] != null
-          ? InboundEmailExtractionConfigSerializer.parse(json["extraction"])
+          ? InboundEmailExtractionConfigSerializer.parse(
+              json["extraction"],
+              decodePath(path, "extraction")
+            )
           : json["extraction"],
-      pipeline: PipelineMetadataSerializer.parse(json["pipeline"]),
+      pipeline: PipelineMetadataSerializer.parse(
+        json["pipeline"],
+        decodePath(path, "pipeline")
+      ),
       security:
         json["security"] != null
-          ? InboundEmailSecurityConfigSerializer.parse(json["security"])
+          ? InboundEmailSecurityConfigSerializer.parse(
+              json["security"],
+              decodePath(path, "security")
+            )
           : undefined,
-      source: InboundEmailSourceConfigSerializer.parse(json["source"]),
+      source: InboundEmailSourceConfigSerializer.parse(
+        json["source"],
+        decodePath(path, "source")
+      ),
     };
   },
 

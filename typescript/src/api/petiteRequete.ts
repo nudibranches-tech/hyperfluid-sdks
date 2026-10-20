@@ -25,6 +25,7 @@ import {
   QueryHistoryPageSerializer,
 } from "../models/queryHistoryPage.js";
 import { type QueryResult, QueryResultSerializer } from "../models/queryResult.js";
+import { type QueryRun, QueryRunSerializer } from "../models/queryRun.js";
 import { type ResultsPage, ResultsPageSerializer } from "../models/resultsPage.js";
 import {
   type SavedQueriesPage,
@@ -41,12 +42,18 @@ import {
   type SqlCopilotResponse,
   SqlCopilotResponseSerializer,
 } from "../models/sqlCopilotResponse.js";
+import {
+  type TinyQueryLimitsResponse,
+  TinyQueryLimitsResponseSerializer,
+} from "../models/tinyQueryLimitsResponse.js";
 import { type TrinoMetadata, TrinoMetadataSerializer } from "../models/trinoMetadata.js";
 import {
   type UpdateSavedQueryRequest,
   UpdateSavedQueryRequestSerializer,
 } from "../models/updateSavedQueryRequest.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -127,18 +134,21 @@ export interface PetiteRequeteListHarborTinyQueryQueriesOptions {
   limit?: number | undefined;
 }
 
-/** The query and header parameters of `cancelQueryHandler`. */
-export interface PetiteRequeteCancelQueryHandlerOptions {
-  /** Data Dock ID */
-  dataDockId: string;
-}
-
 /** The query and header parameters of `retrieveTinyQueryResult`. */
 export interface PetiteRequeteRetrieveTinyQueryResultOptions {
   /** Row offset (default 0) */
   offset?: number | undefined;
   /** Number of rows (default 500) */
   limit?: number | undefined;
+}
+
+/** The query and header parameters of `retrieveTinyQueryRun`. */
+export interface PetiteRequeteRetrieveTinyQueryRunOptions {
+  /**
+   * Seconds to wait for the run to finish before answering `running`
+   * (0 to 30, default 0).
+   */
+  waitSeconds?: number | undefined;
 }
 
 /** The query and header parameters of `retrieveTinyQuerySchema`. */
@@ -175,7 +185,10 @@ export class PetiteRequete {
     request.setQueryParam("sort_by", options?.sortBy);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => QueryHistoryEntrySerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          QueryHistoryEntrySerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -218,8 +231,35 @@ export class PetiteRequete {
     return request.send(this.requestCtx, AnalyticsTrendsSerializer.parse, requestOptions);
   }
 
-  /** `GET /api/v1/harbors/{harbor_id}/tiny-query/history`. */
+  /**
+   * `GET /api/v1/harbors/{harbor_id}/tiny-query/history`.
+   *
+   * Await it for the first page: the response body, its properties read on the page, with
+   * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
+   * over every item of every page, fetched on demand.
+   */
   public listHarborTinyQueryHistory(
+    harborId: string,
+    options?: PetiteRequeteListHarborTinyQueryHistoryOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<QueryHistoryPage, QueryHistoryEntry> {
+    return new PagePromise<QueryHistoryPage, QueryHistoryEntry>(
+      {
+        style: "page",
+        items: (page) => page.data,
+        firstPage: 0,
+        fetch: (page) =>
+          this.#listHarborTinyQueryHistory(
+            harborId,
+            { ...options, page: page },
+            requestOptions
+          ),
+      },
+      options?.page
+    );
+  }
+
+  #listHarborTinyQueryHistory(
     harborId: string,
     options?: PetiteRequeteListHarborTinyQueryHistoryOptions,
     requestOptions?: RequestOptions
@@ -244,8 +284,53 @@ export class PetiteRequete {
     );
   }
 
-  /** `GET /api/v1/harbors/{harbor_id}/tiny-query/queries`. */
+  /** `GET /api/v1/harbors/{harbor_id}/tiny-query/limits`. */
+  public listHarborTinyQueryLimits(
+    harborId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<TinyQueryLimitsResponse> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/harbors/{harbor_id}/tiny-query/limits"
+    );
+
+    request.setStyledPathParam("harbor_id", harborId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      TinyQueryLimitsResponseSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /**
+   * `GET /api/v1/harbors/{harbor_id}/tiny-query/queries`.
+   *
+   * Await it for the first page: the response body, its properties read on the page, with
+   * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
+   * over every item of every page, fetched on demand.
+   */
   public listHarborTinyQueryQueries(
+    harborId: string,
+    options?: PetiteRequeteListHarborTinyQueryQueriesOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<SavedQueriesPage, SavedQuery> {
+    return new PagePromise<SavedQueriesPage, SavedQuery>(
+      {
+        style: "page",
+        items: (page) => page.data,
+        firstPage: 0,
+        fetch: (page) =>
+          this.#listHarborTinyQueryQueries(
+            harborId,
+            { ...options, page: page },
+            requestOptions
+          ),
+      },
+      options?.page
+    );
+  }
+
+  #listHarborTinyQueryQueries(
     harborId: string,
     options?: PetiteRequeteListHarborTinyQueryQueriesOptions,
     requestOptions?: RequestOptions
@@ -275,22 +360,6 @@ export class PetiteRequete {
     );
   }
 
-  /** `POST /api/v1/tiny-query/cancel/{trino_query_id}`. */
-  public cancelQueryHandler(
-    trinoQueryId: string,
-    options: PetiteRequeteCancelQueryHandlerOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "POST",
-      "/api/v1/tiny-query/cancel/{trino_query_id}"
-    );
-
-    request.setPathParam("trino_query_id", trinoQueryId);
-    request.setQueryParam("data_dock_id", options.dataDockId);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
-  }
-
   /**
    * NL → SQL. The schema grounding is fetched with the *caller's* JWT (same
    * trust boundary as the SQL editor and `execute_query_handler`). Unlike the
@@ -316,7 +385,13 @@ export class PetiteRequete {
     );
   }
 
-  /** `POST /api/v1/tiny-query/execute`. */
+  /**
+   * Run a query and wait for its result
+   *
+   * The request stays silent for the whole run, so a gateway idle timeout
+   * (300 s on Cilium) cuts off a longer one: start those with
+   * `POST /api/v1/tiny-query/runs` and poll instead.
+   */
   public tinyQueryExecute(
     executeRequest: ExecuteRequest,
     requestOptions?: RequestOptions
@@ -350,6 +425,23 @@ export class PetiteRequete {
       QueryHistoryEntrySerializer.parse,
       requestOptions
     );
+  }
+
+  /**
+   * Cancel a running query by its history id — the `query_id` the caller sent
+   * to `/execute`, so it is known while the query runs.
+   */
+  public cancelTinyQueryHistory(
+    historyId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/tiny-query/history/{history_id}/cancel"
+    );
+
+    request.setStyledPathParam("history_id", historyId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
   /** `POST /api/v1/tiny-query/queries`. */
@@ -434,6 +526,41 @@ export class PetiteRequete {
     request.setQueryParam("offset", options?.offset);
     request.setQueryParam("limit", options?.limit);
     return request.send(this.requestCtx, ResultsPageSerializer.parse, requestOptions);
+  }
+
+  /**
+   * Start a query run
+   *
+   * Answers at once with the run's id; poll `GET /api/v1/tiny-query/runs/{query_id}`
+   * for its outcome. Takes the same body as `POST /api/v1/tiny-query/execute`.
+   */
+  public createTinyQueryRun(
+    executeRequest: ExecuteRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<QueryRun> {
+    const request = new HyperfluidRequest("POST", "/api/v1/tiny-query/runs");
+
+    request.setBody(ExecuteRequestSerializer.serialize(executeRequest));
+    return request.send(this.requestCtx, QueryRunSerializer.parse, requestOptions);
+  }
+
+  /**
+   * Poll a query run
+   *
+   * Waits up to `wait_seconds` for the run to end, then answers where it stands:
+   * `running`, `completed` with the first page of rows, or `failed` with the
+   * status and message `POST /api/v1/tiny-query/execute` would have returned.
+   */
+  public retrieveTinyQueryRun(
+    queryId: string,
+    options?: PetiteRequeteRetrieveTinyQueryRunOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<QueryRun> {
+    const request = new HyperfluidRequest("GET", "/api/v1/tiny-query/runs/{query_id}");
+
+    request.setStyledPathParam("query_id", queryId, "simple", false);
+    request.setQueryParam("wait_seconds", options?.waitSeconds);
+    return request.send(this.requestCtx, QueryRunSerializer.parse, requestOptions);
   }
 
   /** `GET /api/v1/tiny-query/schema/{data_dock_id}`. */

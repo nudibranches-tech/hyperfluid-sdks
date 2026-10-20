@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * One repo file surfaced by the read-only file finder. `path` is repo-relative
  * (the shape opencode's `/find/file` returns); `name` is the basename, derived
@@ -14,11 +15,12 @@ export interface WorkstationFile {
 
 /** Converts `WorkstationFile` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkstationFileSerializer = {
-  parse(json: any): WorkstationFile {
+  parse(json: any, path = "$"): WorkstationFile {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["name", "path"]),
-      name: json["name"],
-      path: json["path"],
+      name: decodeString(json["name"], path, "name"),
+      path: decodeString(json["path"], path, "path"),
     };
   },
 

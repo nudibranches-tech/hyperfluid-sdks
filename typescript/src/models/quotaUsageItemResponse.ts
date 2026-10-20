@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeNumber, decodeObject, decodePath } from "../decode.js";
 import {
   type QuotaResourceType,
   QuotaResourceTypeSerializer,
@@ -17,7 +18,8 @@ export interface QuotaUsageItemResponse {
 
 /** Converts `QuotaUsageItemResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const QuotaUsageItemResponseSerializer = {
-  parse(json: any): QuotaUsageItemResponse {
+  parse(json: any, path = "$"): QuotaUsageItemResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "current",
@@ -26,11 +28,14 @@ export const QuotaUsageItemResponseSerializer = {
         "resource_type",
         "status",
       ]),
-      current: json["current"],
-      limit: json["limit"],
-      percentage: json["percentage"],
-      resourceType: QuotaResourceTypeSerializer.parse(json["resource_type"]),
-      status: QuotaStatusSerializer.parse(json["status"]),
+      current: decodeInteger(json["current"], path, "current"),
+      limit: decodeInteger(json["limit"], path, "limit"),
+      percentage: decodeNumber(json["percentage"], path, "percentage"),
+      resourceType: QuotaResourceTypeSerializer.parse(
+        json["resource_type"],
+        decodePath(path, "resource_type")
+      ),
+      status: QuotaStatusSerializer.parse(json["status"], decodePath(path, "status")),
     };
   },
 

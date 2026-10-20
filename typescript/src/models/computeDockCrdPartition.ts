@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface ComputeDockCrdPartition {
   cpu: string;
@@ -14,7 +15,8 @@ export interface ComputeDockCrdPartition {
 
 /** Converts `ComputeDockCrdPartition` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ComputeDockCrdPartitionSerializer = {
-  parse(json: any): ComputeDockCrdPartition {
+  parse(json: any, path = "$"): ComputeDockCrdPartition {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "cpu",
@@ -26,14 +28,17 @@ export const ComputeDockCrdPartitionSerializer = {
         "node_min",
         "walltime_max",
       ]),
-      cpu: json["cpu"],
-      default: json["default"],
-      gpu: json["gpu"],
-      memory: json["memory"],
-      name: json["name"],
-      nodeMax: json["node_max"],
-      nodeMin: json["node_min"],
-      walltimeMax: json["walltime_max"],
+      cpu: decodeString(json["cpu"], path, "cpu"),
+      default: decodeBoolean(json["default"], path, "default"),
+      gpu: json["gpu"] != null ? decodeInteger(json["gpu"], path, "gpu") : json["gpu"],
+      memory: decodeString(json["memory"], path, "memory"),
+      name: decodeString(json["name"], path, "name"),
+      nodeMax: decodeInteger(json["node_max"], path, "node_max"),
+      nodeMin: decodeInteger(json["node_min"], path, "node_min"),
+      walltimeMax:
+        json["walltime_max"] != null
+          ? decodeString(json["walltime_max"], path, "walltime_max")
+          : json["walltime_max"],
     };
   },
 

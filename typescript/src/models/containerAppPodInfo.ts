@@ -1,7 +1,30 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface ContainerAppPodInfo {
+  /**
+   * Name of the container `status_reason`/`status_message` describe, when
+   * it names an init container specifically (e.g. `Init:0/1` surfaces as
+   * "blocked on init container `bootstrap-oidc`" rather than a bare
+   * phase). `None` when the app has no init containers, every init
+   * container has already completed, or the pod is ready.
+   */
+  blockingContainer?: string | null | undefined;
+  /**
+   * Every container this pod actually has, app container first then init
+   * containers in declared order (`pod_container_names`). The log-picker
+   * UI builds its options from here, not from the CRD's current spec, so
+   * an older or newer pod mid-rollout only ever offers containers it
+   * really has.
+   */
+  containers: string[];
   /**
    * The main container's image reference as Kubernetes resolved it. May
    * still be a tag rather than a digest. Empty until the container has
@@ -41,9 +64,12 @@ export interface ContainerAppPodInfo {
 
 /** Converts `ContainerAppPodInfo` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ContainerAppPodInfoSerializer = {
-  parse(json: any): ContainerAppPodInfo {
+  parse(json: any, path = "$"): ContainerAppPodInfo {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "blocking_container",
+        "containers",
         "image",
         "image_id",
         "name",
@@ -55,22 +81,49 @@ export const ContainerAppPodInfoSerializer = {
         "status_message",
         "status_reason",
       ]),
-      image: json["image"],
-      imageId: json["image_id"],
-      name: json["name"],
-      phase: json["phase"],
-      ready: json["ready"],
-      restarts: json["restarts"],
-      startedAt: json["started_at"],
-      starting: json["starting"],
-      statusMessage: json["status_message"],
-      statusReason: json["status_reason"],
+      blockingContainer:
+        json["blocking_container"] != null
+          ? decodeString(json["blocking_container"], path, "blocking_container")
+          : json["blocking_container"],
+      containers: decodeList(
+        json["containers"],
+        path,
+        "containers",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      image: decodeString(json["image"], path, "image"),
+      imageId:
+        json["image_id"] != null
+          ? decodeString(json["image_id"], path, "image_id")
+          : json["image_id"],
+      name: decodeString(json["name"], path, "name"),
+      phase: decodeString(json["phase"], path, "phase"),
+      ready: decodeBoolean(json["ready"], path, "ready"),
+      restarts: decodeInteger(json["restarts"], path, "restarts"),
+      startedAt:
+        json["started_at"] != null
+          ? decodeString(json["started_at"], path, "started_at")
+          : json["started_at"],
+      starting:
+        json["starting"] != null
+          ? decodeBoolean(json["starting"], path, "starting")
+          : json["starting"],
+      statusMessage:
+        json["status_message"] != null
+          ? decodeString(json["status_message"], path, "status_message")
+          : json["status_message"],
+      statusReason:
+        json["status_reason"] != null
+          ? decodeString(json["status_reason"], path, "status_reason")
+          : json["status_reason"],
     };
   },
 
   serialize(value: ContainerAppPodInfo): any {
     return {
       ...extraProperties(value, [
+        "blockingContainer",
+        "containers",
         "image",
         "imageId",
         "name",
@@ -82,6 +135,8 @@ export const ContainerAppPodInfoSerializer = {
         "statusMessage",
         "statusReason",
       ]),
+      blocking_container: value.blockingContainer,
+      containers: value.containers,
       image: value.image,
       image_id: value.imageId,
       name: value.name,

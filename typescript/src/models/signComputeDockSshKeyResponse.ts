@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface SignComputeDockSshKeyResponse {
   /**
@@ -18,12 +19,13 @@ export interface SignComputeDockSshKeyResponse {
 
 /** Converts `SignComputeDockSshKeyResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SignComputeDockSshKeyResponseSerializer = {
-  parse(json: any): SignComputeDockSshKeyResponse {
+  parse(json: any, path = "$"): SignComputeDockSshKeyResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["certificate", "principal", "ttl_seconds"]),
-      certificate: json["certificate"],
-      principal: json["principal"],
-      ttlSeconds: json["ttl_seconds"],
+      certificate: decodeString(json["certificate"], path, "certificate"),
+      principal: decodeString(json["principal"], path, "principal"),
+      ttlSeconds: decodeInteger(json["ttl_seconds"], path, "ttl_seconds"),
     };
   },
 

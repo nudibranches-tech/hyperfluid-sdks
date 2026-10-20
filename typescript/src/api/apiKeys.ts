@@ -16,6 +16,7 @@ import {
   type SetApiKeyRateLimitsRequest,
   SetApiKeyRateLimitsRequestSerializer,
 } from "../models/setApiKeyRateLimitsRequest.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -41,7 +42,10 @@ export class ApiKeys {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => ApiKeyResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          ApiKeyResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

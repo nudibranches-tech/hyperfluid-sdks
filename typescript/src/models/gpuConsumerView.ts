@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * A GPU consumer on a node. Attribution (workload name, namespace, org) is
  * present only when the caller may see it; otherwise `redacted` is `true` and
@@ -29,7 +30,8 @@ export interface GpuConsumerView {
 
 /** Converts `GpuConsumerView` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GpuConsumerViewSerializer = {
-  parse(json: any): GpuConsumerView {
+  parse(json: any, path = "$"): GpuConsumerView {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "gpu_count",
@@ -39,12 +41,24 @@ export const GpuConsumerViewSerializer = {
         "owner_name",
         "redacted",
       ]),
-      gpuCount: json["gpu_count"],
-      namespace: json["namespace"],
-      organizationId: json["organization_id"],
-      ownerKind: json["owner_kind"],
-      ownerName: json["owner_name"],
-      redacted: json["redacted"],
+      gpuCount: decodeInteger(json["gpu_count"], path, "gpu_count"),
+      namespace:
+        json["namespace"] != null
+          ? decodeString(json["namespace"], path, "namespace")
+          : json["namespace"],
+      organizationId:
+        json["organization_id"] != null
+          ? decodeString(json["organization_id"], path, "organization_id")
+          : json["organization_id"],
+      ownerKind:
+        json["owner_kind"] != null
+          ? decodeString(json["owner_kind"], path, "owner_kind")
+          : json["owner_kind"],
+      ownerName:
+        json["owner_name"] != null
+          ? decodeString(json["owner_name"], path, "owner_name")
+          : json["owner_name"],
+      redacted: decodeBoolean(json["redacted"], path, "redacted"),
     };
   },
 

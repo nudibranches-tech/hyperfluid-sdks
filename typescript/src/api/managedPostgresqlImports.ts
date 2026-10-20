@@ -37,6 +37,7 @@ import {
   UploadManagedPostgresqlImportResponseSerializer,
 } from "../models/uploadManagedPostgresqlImportResponse.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -129,8 +130,37 @@ export class ManagedPostgresqlImports {
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
-  /** `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports`. */
+  /**
+   * `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports`.
+   *
+   * Await it for the first page: the response body, its properties read on the page, with
+   * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
+   * over every item of every page, fetched on demand.
+   */
   public listOrganizationManagedPostgresqlImports(
+    organizationId: string,
+    managedPostgresqlId: string,
+    options?: ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<ManagedPostgresqlImportsPage, ManagedPostgresqlImportResponse> {
+    return new PagePromise<ManagedPostgresqlImportsPage, ManagedPostgresqlImportResponse>(
+      {
+        style: "page",
+        items: (page) => page.data,
+        firstPage: 0,
+        fetch: (page) =>
+          this.#listOrganizationManagedPostgresqlImports(
+            organizationId,
+            managedPostgresqlId,
+            { ...options, page: page },
+            requestOptions
+          ),
+      },
+      options?.page
+    );
+  }
+
+  #listOrganizationManagedPostgresqlImports(
     organizationId: string,
     managedPostgresqlId: string,
     options?: ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions,

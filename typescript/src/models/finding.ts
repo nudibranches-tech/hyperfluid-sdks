@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface Finding {
   fixedVersion?: string | null | undefined;
@@ -14,7 +15,8 @@ export interface Finding {
 
 /** Converts `Finding` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FindingSerializer = {
-  parse(json: any): Finding {
+  parse(json: any, path = "$"): Finding {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "fixed_version",
@@ -26,14 +28,27 @@ export const FindingSerializer = {
         "target",
         "title",
       ]),
-      fixedVersion: json["fixed_version"],
-      id: json["id"],
-      installedVersion: json["installed_version"],
-      pkgName: json["pkg_name"],
-      primaryUrl: json["primary_url"],
-      severity: json["severity"],
-      target: json["target"],
-      title: json["title"],
+      fixedVersion:
+        json["fixed_version"] != null
+          ? decodeString(json["fixed_version"], path, "fixed_version")
+          : json["fixed_version"],
+      id: decodeString(json["id"], path, "id"),
+      installedVersion: decodeString(
+        json["installed_version"],
+        path,
+        "installed_version"
+      ),
+      pkgName: decodeString(json["pkg_name"], path, "pkg_name"),
+      primaryUrl:
+        json["primary_url"] != null
+          ? decodeString(json["primary_url"], path, "primary_url")
+          : json["primary_url"],
+      severity: decodeString(json["severity"], path, "severity"),
+      target: decodeString(json["target"], path, "target"),
+      title:
+        json["title"] != null
+          ? decodeString(json["title"], path, "title")
+          : json["title"],
     };
   },
 

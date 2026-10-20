@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 
 export interface TestImapConnectionResponse {
   message: string;
@@ -8,11 +9,12 @@ export interface TestImapConnectionResponse {
 
 /** Converts `TestImapConnectionResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TestImapConnectionResponseSerializer = {
-  parse(json: any): TestImapConnectionResponse {
+  parse(json: any, path = "$"): TestImapConnectionResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["message", "success"]),
-      message: json["message"],
-      success: json["success"],
+      message: decodeString(json["message"], path, "message"),
+      success: decodeBoolean(json["success"], path, "success"),
     };
   },
 

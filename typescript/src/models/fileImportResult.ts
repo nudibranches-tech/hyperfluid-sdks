@@ -1,5 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ImportFileFormat, ImportFileFormatSerializer } from "./importFileFormat.js";
 import { type ImportedColumn, ImportedColumnSerializer } from "./importedColumn.js";
 
@@ -18,7 +26,8 @@ export interface FileImportResult {
 
 /** Converts `FileImportResult` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FileImportResultSerializer = {
-  parse(json: any): FileImportResult {
+  parse(json: any, path = "$"): FileImportResult {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "appended",
@@ -29,13 +38,25 @@ export const FileImportResultSerializer = {
         "sheet",
         "table_name",
       ]),
-      appended: json["appended"],
-      columns: json["columns"].map((item: any) => ImportedColumnSerializer.parse(item)),
-      format: ImportFileFormatSerializer.parse(json["format"]),
-      rowsImported: json["rows_imported"],
-      schemaFullName: json["schema_full_name"],
-      sheet: json["sheet"],
-      tableName: json["table_name"],
+      appended: decodeBoolean(json["appended"], path, "appended"),
+      columns: decodeList(
+        json["columns"],
+        path,
+        "columns",
+        (item: any, p: string, i: number) =>
+          ImportedColumnSerializer.parse(item, decodePath(p, i))
+      ),
+      format: ImportFileFormatSerializer.parse(
+        json["format"],
+        decodePath(path, "format")
+      ),
+      rowsImported: decodeInteger(json["rows_imported"], path, "rows_imported"),
+      schemaFullName: decodeString(json["schema_full_name"], path, "schema_full_name"),
+      sheet:
+        json["sheet"] != null
+          ? decodeString(json["sheet"], path, "sheet")
+          : json["sheet"],
+      tableName: decodeString(json["table_name"], path, "table_name"),
     };
   },
 

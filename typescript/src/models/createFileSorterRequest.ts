@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import {
   type ClassificationConfig,
   ClassificationConfigSerializer,
@@ -33,7 +34,8 @@ export interface CreateFileSorterRequest {
 
 /** Converts `CreateFileSorterRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateFileSorterRequestSerializer = {
-  parse(json: any): CreateFileSorterRequest {
+  parse(json: any, path = "$"): CreateFileSorterRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "classification",
@@ -43,12 +45,30 @@ export const CreateFileSorterRequestSerializer = {
         "routing",
         "source",
       ]),
-      classification: ClassificationConfigSerializer.parse(json["classification"]),
-      destination: FileSorterDestinationConfigSerializer.parse(json["destination"]),
-      metadataStorage: MetadataStorageConfigSerializer.parse(json["metadata_storage"]),
-      pipeline: PipelineMetadataSerializer.parse(json["pipeline"]),
-      routing: FileSorterRoutingConfigSerializer.parse(json["routing"]),
-      source: FileSorterSourceConfigSerializer.parse(json["source"]),
+      classification: ClassificationConfigSerializer.parse(
+        json["classification"],
+        decodePath(path, "classification")
+      ),
+      destination: FileSorterDestinationConfigSerializer.parse(
+        json["destination"],
+        decodePath(path, "destination")
+      ),
+      metadataStorage: MetadataStorageConfigSerializer.parse(
+        json["metadata_storage"],
+        decodePath(path, "metadata_storage")
+      ),
+      pipeline: PipelineMetadataSerializer.parse(
+        json["pipeline"],
+        decodePath(path, "pipeline")
+      ),
+      routing: FileSorterRoutingConfigSerializer.parse(
+        json["routing"],
+        decodePath(path, "routing")
+      ),
+      source: FileSorterSourceConfigSerializer.parse(
+        json["source"],
+        decodePath(path, "source")
+      ),
     };
   },
 

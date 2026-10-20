@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type ConditionPrincipalAttributeEqualsVariant,
   ConditionPrincipalAttributeEqualsVariantSerializer,
@@ -34,16 +35,17 @@ export type Condition =
 
 /** Converts `Condition` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ConditionSerializer = {
-  parse(json: any): Condition {
+  parse(json: any, path = "$"): Condition {
+    decodeObject(json, path);
     switch (json["kind"]) {
       case "principal_attribute_equals":
         return {
-          ...ConditionPrincipalAttributeEqualsVariantSerializer.parse(json),
+          ...ConditionPrincipalAttributeEqualsVariantSerializer.parse(json, path),
           kind: "principal_attribute_equals",
         };
       case "request_attribute_equals":
         return {
-          ...ConditionRequestAttributeEqualsVariantSerializer.parse(json),
+          ...ConditionRequestAttributeEqualsVariantSerializer.parse(json, path),
           kind: "request_attribute_equals",
         };
       default:

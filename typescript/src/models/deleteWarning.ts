@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type WarningSeverity, WarningSeveritySerializer } from "./warningSeverity.js";
 
 export interface DeleteWarning {
@@ -9,11 +10,15 @@ export interface DeleteWarning {
 
 /** Converts `DeleteWarning` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DeleteWarningSerializer = {
-  parse(json: any): DeleteWarning {
+  parse(json: any, path = "$"): DeleteWarning {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["message", "severity"]),
-      message: json["message"],
-      severity: WarningSeveritySerializer.parse(json["severity"]),
+      message: decodeString(json["message"], path, "message"),
+      severity: WarningSeveritySerializer.parse(
+        json["severity"],
+        decodePath(path, "severity")
+      ),
     };
   },
 

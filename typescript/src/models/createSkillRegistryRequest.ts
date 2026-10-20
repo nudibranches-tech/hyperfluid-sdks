@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type CreateSkillRequest,
   CreateSkillRequestSerializer,
 } from "./createSkillRequest.js";
@@ -27,7 +34,8 @@ export interface CreateSkillRegistryRequest {
 
 /** Converts `CreateSkillRegistryRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateSkillRegistryRequestSerializer = {
-  parse(json: any): CreateSkillRegistryRequest {
+  parse(json: any, path = "$"): CreateSkillRegistryRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "auto_attach",
@@ -37,14 +45,32 @@ export const CreateSkillRegistryRequestSerializer = {
         "root_doc",
         "skills",
       ]),
-      autoAttach: json["auto_attach"],
-      description: json["description"],
-      displayName: json["display_name"],
-      name: json["name"],
-      rootDoc: json["root_doc"],
+      autoAttach:
+        json["auto_attach"] != null
+          ? decodeBoolean(json["auto_attach"], path, "auto_attach")
+          : undefined,
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName:
+        json["display_name"] != null
+          ? decodeString(json["display_name"], path, "display_name")
+          : json["display_name"],
+      name: decodeString(json["name"], path, "name"),
+      rootDoc:
+        json["root_doc"] != null
+          ? decodeString(json["root_doc"], path, "root_doc")
+          : json["root_doc"],
       skills:
         json["skills"] != null
-          ? json["skills"].map((item: any) => CreateSkillRequestSerializer.parse(item))
+          ? decodeList(
+              json["skills"],
+              path,
+              "skills",
+              (item: any, p: string, i: number) =>
+                CreateSkillRequestSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
     };
   },

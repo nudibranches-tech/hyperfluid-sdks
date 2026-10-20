@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type MetricsRange, MetricsRangeSerializer } from "./metricsRange.js";
 /** Body of a custom-metrics query. */
 export interface CustomMetricsQueryRequest {
@@ -13,11 +14,12 @@ export interface CustomMetricsQueryRequest {
 
 /** Converts `CustomMetricsQueryRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CustomMetricsQueryRequestSerializer = {
-  parse(json: any): CustomMetricsQueryRequest {
+  parse(json: any, path = "$"): CustomMetricsQueryRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["query", "range"]),
-      query: json["query"],
-      range: MetricsRangeSerializer.parse(json["range"]),
+      query: decodeString(json["query"], path, "query"),
+      range: MetricsRangeSerializer.parse(json["range"], decodePath(path, "range")),
     };
   },
 

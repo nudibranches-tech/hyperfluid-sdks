@@ -12,6 +12,7 @@ import {
   type ServiceLinkResponse,
   ServiceLinkResponseSerializer,
 } from "../models/serviceLinkResponse.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -59,7 +60,10 @@ export class ServiceLinks {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => ServiceLinkResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          ServiceLinkResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

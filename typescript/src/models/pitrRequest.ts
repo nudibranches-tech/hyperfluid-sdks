@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject } from "../decode.js";
 /**
  * Opt in to point-in-time recovery, and choose how tight it is.
  *
@@ -37,11 +38,19 @@ export interface PitrRequest {
 
 /** Converts `PitrRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PitrRequestSerializer = {
-  parse(json: any): PitrRequest {
+  parse(json: any, path = "$"): PitrRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["archive_interval_seconds", "enabled"]),
-      archiveIntervalSeconds: json["archive_interval_seconds"],
-      enabled: json["enabled"],
+      archiveIntervalSeconds:
+        json["archive_interval_seconds"] != null
+          ? decodeInteger(
+              json["archive_interval_seconds"],
+              path,
+              "archive_interval_seconds"
+            )
+          : json["archive_interval_seconds"],
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
     };
   },
 

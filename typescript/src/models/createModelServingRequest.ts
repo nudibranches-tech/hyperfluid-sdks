@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ModelRuntime, ModelRuntimeSerializer } from "./modelRuntime.js";
 import { type ModelType, ModelTypeSerializer } from "./modelType.js";
 
@@ -20,7 +21,8 @@ export interface CreateModelServingRequest {
 
 /** Converts `CreateModelServingRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateModelServingRequestSerializer = {
-  parse(json: any): CreateModelServingRequest {
+  parse(json: any, path = "$"): CreateModelServingRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "display_name",
@@ -31,13 +33,20 @@ export const CreateModelServingRequestSerializer = {
         "model_type",
         "runtime",
       ]),
-      displayName: json["display_name"],
-      gpu: json["gpu"],
-      maxModelLen: json["max_model_len"],
-      memory: json["memory"],
-      modelId: json["model_id"],
-      modelType: ModelTypeSerializer.parse(json["model_type"]),
-      runtime: ModelRuntimeSerializer.parse(json["runtime"]),
+      displayName: decodeString(json["display_name"], path, "display_name"),
+      gpu: json["gpu"] != null ? decodeInteger(json["gpu"], path, "gpu") : undefined,
+      maxModelLen:
+        json["max_model_len"] != null
+          ? decodeInteger(json["max_model_len"], path, "max_model_len")
+          : json["max_model_len"],
+      memory:
+        json["memory"] != null ? decodeString(json["memory"], path, "memory") : undefined,
+      modelId: decodeString(json["model_id"], path, "model_id"),
+      modelType: ModelTypeSerializer.parse(
+        json["model_type"],
+        decodePath(path, "model_type")
+      ),
+      runtime: ModelRuntimeSerializer.parse(json["runtime"], decodePath(path, "runtime")),
     };
   },
 

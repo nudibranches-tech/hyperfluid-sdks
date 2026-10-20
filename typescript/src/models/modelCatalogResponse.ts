@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type CatalogModel, CatalogModelSerializer } from "./catalogModel.js";
 
 export interface ModelCatalogResponse {
@@ -10,12 +17,24 @@ export interface ModelCatalogResponse {
 
 /** Converts `ModelCatalogResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ModelCatalogResponseSerializer = {
-  parse(json: any): ModelCatalogResponse {
+  parse(json: any, path = "$"): ModelCatalogResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["models", "total", "vendors"]),
-      models: json["models"].map((item: any) => CatalogModelSerializer.parse(item)),
-      total: json["total"],
-      vendors: json["vendors"],
+      models: decodeList(
+        json["models"],
+        path,
+        "models",
+        (item: any, p: string, i: number) =>
+          CatalogModelSerializer.parse(item, decodePath(p, i))
+      ),
+      total: decodeInteger(json["total"], path, "total"),
+      vendors: decodeList(
+        json["vendors"],
+        path,
+        "vendors",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

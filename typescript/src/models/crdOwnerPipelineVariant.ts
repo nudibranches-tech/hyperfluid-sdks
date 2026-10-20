@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Stamped with `source=pipeline`. Deleting is legit (one-shot
  * imports, cleanup after a bad run) but should be explicit —
@@ -12,11 +13,16 @@ export interface CrdOwnerPipelineVariant {
 
 /** Converts `CrdOwnerPipelineVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CrdOwnerPipelineVariantSerializer = {
-  parse(json: any): CrdOwnerPipelineVariant {
+  parse(json: any, path = "$"): CrdOwnerPipelineVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["kind", "name"]),
-      kind: json["kind"] ?? "pipeline",
-      name: json["name"],
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "pipeline")
+          : "pipeline",
+      name:
+        json["name"] != null ? decodeString(json["name"], path, "name") : json["name"],
     };
   },
 

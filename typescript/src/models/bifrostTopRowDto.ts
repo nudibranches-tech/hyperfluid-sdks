@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface BifrostTopRowDto {
   /**
@@ -14,12 +15,14 @@ export interface BifrostTopRowDto {
 
 /** Converts `BifrostTopRowDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BifrostTopRowDtoSerializer = {
-  parse(json: any): BifrostTopRowDto {
+  parse(json: any, path = "$"): BifrostTopRowDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["key", "queries", "rows"]),
-      key: json["key"],
-      queries: json["queries"],
-      rows: json["rows"],
+      key: decodeString(json["key"], path, "key"),
+      queries: decodeInteger(json["queries"], path, "queries"),
+      rows:
+        json["rows"] != null ? decodeInteger(json["rows"], path, "rows") : json["rows"],
     };
   },
 

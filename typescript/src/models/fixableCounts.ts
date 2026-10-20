@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 
 export interface FixableCounts {
   critical: number;
@@ -9,12 +10,13 @@ export interface FixableCounts {
 
 /** Converts `FixableCounts` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FixableCountsSerializer = {
-  parse(json: any): FixableCounts {
+  parse(json: any, path = "$"): FixableCounts {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["critical", "high", "total"]),
-      critical: json["critical"],
-      high: json["high"],
-      total: json["total"],
+      critical: decodeInteger(json["critical"], path, "critical"),
+      high: decodeInteger(json["high"], path, "high"),
+      total: decodeInteger(json["total"], path, "total"),
     };
   },
 

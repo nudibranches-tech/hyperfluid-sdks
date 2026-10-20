@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type WorkloadKind, WorkloadKindSerializer } from "./workloadKind.js";
 /**
  * A `(namespace, kind, name)` identity for cross-referencing a workload
@@ -16,7 +17,8 @@ export interface WorkloadRef {
 
 /** Converts `WorkloadRef` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkloadRefSerializer = {
-  parse(json: any): WorkloadRef {
+  parse(json: any, path = "$"): WorkloadRef {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "harbor_id",
@@ -26,12 +28,21 @@ export const WorkloadRefSerializer = {
         "namespace",
         "organization_id",
       ]),
-      harborId: json["harbor_id"],
-      harborSlug: json["harbor_slug"],
-      kind: WorkloadKindSerializer.parse(json["kind"]),
-      name: json["name"],
-      namespace: json["namespace"],
-      organizationId: json["organization_id"],
+      harborId:
+        json["harbor_id"] != null
+          ? decodeString(json["harbor_id"], path, "harbor_id")
+          : json["harbor_id"],
+      harborSlug:
+        json["harbor_slug"] != null
+          ? decodeString(json["harbor_slug"], path, "harbor_slug")
+          : json["harbor_slug"],
+      kind: WorkloadKindSerializer.parse(json["kind"], decodePath(path, "kind")),
+      name: decodeString(json["name"], path, "name"),
+      namespace: decodeString(json["namespace"], path, "namespace"),
+      organizationId:
+        json["organization_id"] != null
+          ? decodeString(json["organization_id"], path, "organization_id")
+          : json["organization_id"],
     };
   },
 

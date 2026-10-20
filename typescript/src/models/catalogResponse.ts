@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type CatalogRepositoryResponse,
   CatalogRepositoryResponseSerializer,
@@ -11,11 +12,16 @@ export interface CatalogResponse {
 
 /** Converts `CatalogResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CatalogResponseSerializer = {
-  parse(json: any): CatalogResponse {
+  parse(json: any, path = "$"): CatalogResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["repositories"]),
-      repositories: json["repositories"].map((item: any) =>
-        CatalogRepositoryResponseSerializer.parse(item)
+      repositories: decodeList(
+        json["repositories"],
+        path,
+        "repositories",
+        (item: any, p: string, i: number) =>
+          CatalogRepositoryResponseSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

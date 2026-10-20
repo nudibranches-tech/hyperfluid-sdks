@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type EnvironmentMapNode,
   EnvironmentMapNodeSerializer,
@@ -19,12 +20,19 @@ export interface EnvironmentMapResponse {
 
 /** Converts `EnvironmentMapResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const EnvironmentMapResponseSerializer = {
-  parse(json: any): EnvironmentMapResponse {
+  parse(json: any, path = "$"): EnvironmentMapResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["links", "services"]),
-      links: json["links"].map((item: any) => ServiceLinkResponseSerializer.parse(item)),
-      services: json["services"].map((item: any) =>
-        EnvironmentMapNodeSerializer.parse(item)
+      links: decodeList(json["links"], path, "links", (item: any, p: string, i: number) =>
+        ServiceLinkResponseSerializer.parse(item, decodePath(p, i))
+      ),
+      services: decodeList(
+        json["services"],
+        path,
+        "services",
+        (item: any, p: string, i: number) =>
+          EnvironmentMapNodeSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

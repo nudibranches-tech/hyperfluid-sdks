@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type PipelineDetailGroup,
   PipelineDetailGroupSerializer,
@@ -30,7 +37,8 @@ export interface PipelineDetailResponse {
 
 /** Converts `PipelineDetailResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineDetailResponseSerializer = {
-  parse(json: any): PipelineDetailResponse {
+  parse(json: any, path = "$"): PipelineDetailResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -44,18 +52,25 @@ export const PipelineDetailResponseSerializer = {
         "suspended",
         "type",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      destinationPrefix: json["destination_prefix"],
-      groups: json["groups"].map((item: any) =>
-        PipelineDetailGroupSerializer.parse(item)
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      destinationPrefix:
+        json["destination_prefix"] != null
+          ? decodeString(json["destination_prefix"], path, "destination_prefix")
+          : json["destination_prefix"],
+      groups: decodeList(
+        json["groups"],
+        path,
+        "groups",
+        (item: any, p: string, i: number) =>
+          PipelineDetailGroupSerializer.parse(item, decodePath(p, i))
       ),
-      harborId: json["harbor_id"],
-      id: json["id"],
-      name: json["name"],
-      schedule: json["schedule"],
-      status: json["status"],
-      suspended: json["suspended"],
-      type: json["type"],
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      schedule: decodeString(json["schedule"], path, "schedule"),
+      status: decodeBoolean(json["status"], path, "status"),
+      suspended: decodeBoolean(json["suspended"], path, "suspended"),
+      type: decodeString(json["type"], path, "type"),
     };
   },
 

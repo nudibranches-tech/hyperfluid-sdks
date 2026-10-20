@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * One pipeline type's share of the organization's pipelines, for the "types
  * in use" breakdown on the pipelines overview page.
@@ -12,11 +13,12 @@ export interface PipelineTypeCount {
 
 /** Converts `PipelineTypeCount` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineTypeCountSerializer = {
-  parse(json: any): PipelineTypeCount {
+  parse(json: any, path = "$"): PipelineTypeCount {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["count", "type"]),
-      count: json["count"],
-      type: json["type"],
+      count: decodeInteger(json["count"], path, "count"),
+      type: decodeString(json["type"], path, "type"),
     };
   },
 

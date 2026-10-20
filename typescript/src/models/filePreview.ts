@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ImportFileFormat, ImportFileFormatSerializer } from "./importFileFormat.js";
 import { type SheetPreview, SheetPreviewSerializer } from "./sheetPreview.js";
 
@@ -16,12 +17,25 @@ export interface FilePreview {
 
 /** Converts `FilePreview` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FilePreviewSerializer = {
-  parse(json: any): FilePreview {
+  parse(json: any, path = "$"): FilePreview {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["format", "separator", "sheets"]),
-      format: ImportFileFormatSerializer.parse(json["format"]),
-      separator: json["separator"],
-      sheets: json["sheets"].map((item: any) => SheetPreviewSerializer.parse(item)),
+      format: ImportFileFormatSerializer.parse(
+        json["format"],
+        decodePath(path, "format")
+      ),
+      separator:
+        json["separator"] != null
+          ? decodeString(json["separator"], path, "separator")
+          : json["separator"],
+      sheets: decodeList(
+        json["sheets"],
+        path,
+        "sheets",
+        (item: any, p: string, i: number) =>
+          SheetPreviewSerializer.parse(item, decodePath(p, i))
+      ),
     };
   },
 

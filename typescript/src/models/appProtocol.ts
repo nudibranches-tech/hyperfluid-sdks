@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * L7 protocol of a `ContainerApp` port, mapping to `ServicePort.appProtocol`
  * using the values gateways recognise.
@@ -14,8 +15,8 @@ export type AppProtocol = (typeof AppProtocol)[keyof typeof AppProtocol] | (stri
 
 /** Converts `AppProtocol` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AppProtocolSerializer = {
-  parse(json: any): AppProtocol {
-    return json;
+  parse(json: any, path = "$"): AppProtocol {
+    return decodeString(json, path);
   },
 
   serialize(value: AppProtocol): any {

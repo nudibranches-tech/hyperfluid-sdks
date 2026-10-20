@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type AiAgentCapabilityResponse,
   AiAgentCapabilityResponseSerializer,
@@ -11,11 +12,16 @@ export interface AiAgentCapabilitiesResponse {
 
 /** Converts `AiAgentCapabilitiesResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentCapabilitiesResponseSerializer = {
-  parse(json: any): AiAgentCapabilitiesResponse {
+  parse(json: any, path = "$"): AiAgentCapabilitiesResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["capabilities"]),
-      capabilities: json["capabilities"].map((item: any) =>
-        AiAgentCapabilityResponseSerializer.parse(item)
+      capabilities: decodeList(
+        json["capabilities"],
+        path,
+        "capabilities",
+        (item: any, p: string, i: number) =>
+          AiAgentCapabilityResponseSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

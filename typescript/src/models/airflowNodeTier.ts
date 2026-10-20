@@ -1,14 +1,13 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Predefined resource tiers for the Airflow api-server/scheduler/dag-processor/
- * triggerer pods. Memory request and limit are always equal. Near-clone of the
- * Dagster webserver/daemon `NodeTier` (`handlers::dagsters::create_crd`)
- * — kept as its own type rather than shared because it is independently
- * user-facing API surface for a different resource family (same precedent as
- * `handlers::managed_postgresqls::tier::NodeTier` coexisting with Dagster's).
+ * triggerer pods. Memory request and limit are always equal. Kept as its own
+ * type rather than shared with `handlers::managed_postgresqls::tier::NodeTier`
+ * because it is independently user-facing API surface for a different
+ * resource family.
  *
- * The catalogue starts at `Micro`, one tier above Dagster's: there is no
- * `Nano`. 512Mi cannot hold an Airflow 3 triggerer, which pairs an asyncio
+ * The catalogue starts at `Micro`: there is no `Nano`. 512Mi cannot hold an Airflow 3 triggerer, which pairs an asyncio
  * loop with its own uvicorn log server and settles at ~620Mi *idle, with zero
  * DAGs loaded* (measured against a 1Gi limit; under a 512Mi one it was simply
  * OOMKilled on the way there, at ~490Mi). Every environment created at Nano
@@ -17,12 +16,11 @@
  * a trap. Keep the smallest tier clear of the triggerer's idle floor when
  * revising these numbers.
  *
- * Published as `AirflowNodeTier`, not `NodeTier`: Dagster
- * (`handlers::dagsters::create_crd`) and ManagedPostgreSQL
- * (`handlers::managed_postgresqls::tier`) each declare an enum of that same
+ * Published as `AirflowNodeTier`, not `NodeTier`: ManagedPostgreSQL
+ * (`handlers::managed_postgresqls::tier`) declares an enum of that same
  * name, and utoipa keys `components.schemas` by the type's short name — so
- * the three silently collapsed into one schema and Dagster's won. That was
- * invisible while all three listed the same variants; dropping `Nano` here
+ * the two silently collapsed into one schema and the other's won. That was
+ * invisible while both listed the same variants; dropping `Nano` here
  * makes it load-bearing, because the shared schema would otherwise keep
  * advertising a tier this endpoint now rejects with a 422.
  */
@@ -38,8 +36,8 @@ export type AirflowNodeTier =
 
 /** Converts `AirflowNodeTier` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AirflowNodeTierSerializer = {
-  parse(json: any): AirflowNodeTier {
-    return json;
+  parse(json: any, path = "$"): AirflowNodeTier {
+    return decodeString(json, path);
   },
 
   serialize(value: AirflowNodeTier): any {

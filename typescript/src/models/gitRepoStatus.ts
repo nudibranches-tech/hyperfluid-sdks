@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /**
  * A workstation repository with the live state of its clone. This is what the
  * Source Control panel's repo switcher renders: one entry per repo, each with
@@ -26,7 +27,8 @@ export interface GitRepoStatus {
 
 /** Converts `GitRepoStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GitRepoStatusSerializer = {
-  parse(json: any): GitRepoStatus {
+  parse(json: any, path = "$"): GitRepoStatus {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "branch",
@@ -37,13 +39,13 @@ export const GitRepoStatusSerializer = {
         "is_primary",
         "url",
       ]),
-      branch: json["branch"],
-      cloned: json["cloned"],
-      dir: json["dir"],
-      dirty: json["dirty"],
-      id: json["id"],
-      isPrimary: json["is_primary"],
-      url: json["url"],
+      branch: decodeString(json["branch"], path, "branch"),
+      cloned: decodeBoolean(json["cloned"], path, "cloned"),
+      dir: decodeString(json["dir"], path, "dir"),
+      dirty: decodeBoolean(json["dirty"], path, "dirty"),
+      id: json["id"] != null ? decodeString(json["id"], path, "id") : json["id"],
+      isPrimary: decodeBoolean(json["is_primary"], path, "is_primary"),
+      url: decodeString(json["url"], path, "url"),
     };
   },
 

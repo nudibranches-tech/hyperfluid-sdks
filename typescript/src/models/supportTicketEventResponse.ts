@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type MessageAuthorKind,
   MessageAuthorKindSerializer,
@@ -27,7 +27,8 @@ export interface SupportTicketEventResponse {
 
 /** Converts `SupportTicketEventResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SupportTicketEventResponseSerializer = {
-  parse(json: any): SupportTicketEventResponse {
+  parse(json: any, path = "$"): SupportTicketEventResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "actor_display",
@@ -38,13 +39,22 @@ export const SupportTicketEventResponseSerializer = {
         "kind",
         "to_value",
       ]),
-      actorDisplay: json["actor_display"],
-      actorKind: MessageAuthorKindSerializer.parse(json["actor_kind"]),
-      createdAt: parseDateTime(json["created_at"]),
-      fromValue: json["from_value"],
-      id: json["id"],
-      kind: json["kind"],
-      toValue: json["to_value"],
+      actorDisplay: decodeString(json["actor_display"], path, "actor_display"),
+      actorKind: MessageAuthorKindSerializer.parse(
+        json["actor_kind"],
+        decodePath(path, "actor_kind")
+      ),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      fromValue:
+        json["from_value"] != null
+          ? decodeString(json["from_value"], path, "from_value")
+          : json["from_value"],
+      id: decodeString(json["id"], path, "id"),
+      kind: decodeString(json["kind"], path, "kind"),
+      toValue:
+        json["to_value"] != null
+          ? decodeString(json["to_value"], path, "to_value")
+          : json["to_value"],
     };
   },
 

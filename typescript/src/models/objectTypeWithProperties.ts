@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import { type ObjectType, ObjectTypeSerializer } from "./objectType.js";
 import {
   type PropertyDefinition,
@@ -16,12 +17,20 @@ export interface ObjectTypeWithProperties {
 
 /** Converts `ObjectTypeWithProperties` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ObjectTypeWithPropertiesSerializer = {
-  parse(json: any): ObjectTypeWithProperties {
+  parse(json: any, path = "$"): ObjectTypeWithProperties {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["object_type", "properties"]),
-      objectType: ObjectTypeSerializer.parse(json["object_type"]),
-      properties: json["properties"].map((item: any) =>
-        PropertyDefinitionSerializer.parse(item)
+      objectType: ObjectTypeSerializer.parse(
+        json["object_type"],
+        decodePath(path, "object_type")
+      ),
+      properties: decodeList(
+        json["properties"],
+        path,
+        "properties",
+        (item: any, p: string, i: number) =>
+          PropertyDefinitionSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

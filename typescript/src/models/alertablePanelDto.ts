@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ResourceKind, ResourceKindSerializer } from "./resourceKind.js";
 import { type Unit, UnitSerializer } from "./unit.js";
 /**
@@ -15,13 +16,17 @@ export interface AlertablePanelDto {
 
 /** Converts `AlertablePanelDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AlertablePanelDtoSerializer = {
-  parse(json: any): AlertablePanelDto {
+  parse(json: any, path = "$"): AlertablePanelDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["panel_id", "resource_kind", "title", "unit"]),
-      panelId: json["panel_id"],
-      resourceKind: ResourceKindSerializer.parse(json["resource_kind"]),
-      title: json["title"],
-      unit: UnitSerializer.parse(json["unit"]),
+      panelId: decodeString(json["panel_id"], path, "panel_id"),
+      resourceKind: ResourceKindSerializer.parse(
+        json["resource_kind"],
+        decodePath(path, "resource_kind")
+      ),
+      title: decodeString(json["title"], path, "title"),
+      unit: UnitSerializer.parse(json["unit"], decodePath(path, "unit")),
     };
   },
 

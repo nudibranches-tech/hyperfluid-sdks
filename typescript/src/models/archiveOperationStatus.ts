@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const ArchiveOperationStatus = {
   Pending: "pending",
@@ -12,8 +13,8 @@ export type ArchiveOperationStatus =
 
 /** Converts `ArchiveOperationStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ArchiveOperationStatusSerializer = {
-  parse(json: any): ArchiveOperationStatus {
-    return json;
+  parse(json: any, path = "$"): ArchiveOperationStatus {
+    return decodeString(json, path);
   },
 
   serialize(value: ArchiveOperationStatus): any {

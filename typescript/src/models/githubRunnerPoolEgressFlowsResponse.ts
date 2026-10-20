@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type EgressFlowSummaryDto,
   EgressFlowSummaryDtoSerializer,
 } from "./egressFlowSummaryDto.js";
@@ -29,13 +36,16 @@ export interface GithubRunnerPoolEgressFlowsResponse {
 
 /** Converts `GithubRunnerPoolEgressFlowsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GithubRunnerPoolEgressFlowsResponseSerializer = {
-  parse(json: any): GithubRunnerPoolEgressFlowsResponse {
+  parse(json: any, path = "$"): GithubRunnerPoolEgressFlowsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["flows", "resource_id", "resource_type", "window_secs"]),
-      flows: json["flows"].map((item: any) => EgressFlowSummaryDtoSerializer.parse(item)),
-      resourceId: json["resource_id"],
-      resourceType: json["resource_type"],
-      windowSecs: json["window_secs"],
+      flows: decodeList(json["flows"], path, "flows", (item: any, p: string, i: number) =>
+        EgressFlowSummaryDtoSerializer.parse(item, decodePath(p, i))
+      ),
+      resourceId: decodeString(json["resource_id"], path, "resource_id"),
+      resourceType: decodeString(json["resource_type"], path, "resource_type"),
+      windowSecs: decodeInteger(json["window_secs"], path, "window_secs"),
     };
   },
 

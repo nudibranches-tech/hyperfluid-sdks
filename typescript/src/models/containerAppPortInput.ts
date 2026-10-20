@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type AppProtocol, AppProtocolSerializer } from "./appProtocol.js";
 import { type PortProtocol, PortProtocolSerializer } from "./portProtocol.js";
 /** One port the container listens on. */
@@ -22,7 +29,8 @@ export interface ContainerAppPortInput {
 
 /** Converts `ContainerAppPortInput` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ContainerAppPortInputSerializer = {
-  parse(json: any): ContainerAppPortInput {
+  parse(json: any, path = "$"): ContainerAppPortInput {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "app_protocol",
@@ -33,14 +41,20 @@ export const ContainerAppPortInputSerializer = {
       ]),
       appProtocol:
         json["app_protocol"] != null
-          ? AppProtocolSerializer.parse(json["app_protocol"])
+          ? AppProtocolSerializer.parse(
+              json["app_protocol"],
+              decodePath(path, "app_protocol")
+            )
           : json["app_protocol"],
-      containerPort: json["container_port"],
-      name: json["name"],
-      primary: json["primary"],
+      containerPort: decodeInteger(json["container_port"], path, "container_port"),
+      name: decodeString(json["name"], path, "name"),
+      primary:
+        json["primary"] != null
+          ? decodeBoolean(json["primary"], path, "primary")
+          : undefined,
       protocol:
         json["protocol"] != null
-          ? PortProtocolSerializer.parse(json["protocol"])
+          ? PortProtocolSerializer.parse(json["protocol"], decodePath(path, "protocol"))
           : undefined,
     };
   },

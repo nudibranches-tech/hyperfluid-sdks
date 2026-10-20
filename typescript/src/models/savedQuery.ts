@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ScheduleState, ScheduleStateSerializer } from "./scheduleState.js";
 
 export interface SavedQuery {
@@ -20,7 +26,8 @@ export interface SavedQuery {
 
 /** Converts `SavedQuery` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SavedQuerySerializer = {
-  parse(json: any): SavedQuery {
+  parse(json: any, path = "$"): SavedQuery {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -36,21 +43,26 @@ export const SavedQuerySerializer = {
         "updated_at",
         "visibility",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      createdBy: json["created_by"],
-      dataDockId: json["data_dock_id"],
-      description: json["description"],
-      id: json["id"],
-      organizationId: json["organization_id"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      createdBy: decodeString(json["created_by"], path, "created_by"),
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      id: decodeString(json["id"], path, "id"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
       schedule:
         json["schedule"] != null
-          ? ScheduleStateSerializer.parse(json["schedule"])
+          ? ScheduleStateSerializer.parse(json["schedule"], decodePath(path, "schedule"))
           : json["schedule"],
-      sqlText: json["sql_text"],
-      tags: json["tags"],
-      title: json["title"],
-      updatedAt: parseDateTime(json["updated_at"]),
-      visibility: json["visibility"],
+      sqlText: decodeString(json["sql_text"], path, "sql_text"),
+      tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      title: decodeString(json["title"], path, "title"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
+      visibility: decodeString(json["visibility"], path, "visibility"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeMap, decodeObject, decodeString } from "../decode.js";
 /**
  * Static description of one opendata connector: slug, human title, a one-line
  * summary, catalog facets (category + region), and the JSON Schema of the
@@ -20,7 +21,8 @@ export interface ConnectorDescriptorResponse {
 
 /** Converts `ConnectorDescriptorResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ConnectorDescriptorResponseSerializer = {
-  parse(json: any): ConnectorDescriptorResponse {
+  parse(json: any, path = "$"): ConnectorDescriptorResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "category",
@@ -30,12 +32,17 @@ export const ConnectorDescriptorResponseSerializer = {
         "slug",
         "title",
       ]),
-      category: json["category"],
-      description: json["description"],
-      paramsSchema: json["params_schema"],
-      region: json["region"],
-      slug: json["slug"],
-      title: json["title"],
+      category: decodeString(json["category"], path, "category"),
+      description: decodeString(json["description"], path, "description"),
+      paramsSchema: decodeMap(
+        json["params_schema"],
+        path,
+        "params_schema",
+        (entry: any) => entry
+      ),
+      region: decodeString(json["region"], path, "region"),
+      slug: decodeString(json["slug"], path, "slug"),
+      title: decodeString(json["title"], path, "title"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * One member of a [`Group`]: a polymorphic principal (a user or a service
  * account), keyed the same way `grants` keys a principal. Carries the
@@ -16,12 +17,13 @@ export interface GroupMember {
 
 /** Converts `GroupMember` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GroupMemberSerializer = {
-  parse(json: any): GroupMember {
+  parse(json: any, path = "$"): GroupMember {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["principal_id", "principal_name", "principal_type"]),
-      principalId: json["principal_id"],
-      principalName: json["principal_name"],
-      principalType: json["principal_type"],
+      principalId: decodeString(json["principal_id"], path, "principal_id"),
+      principalName: decodeString(json["principal_name"], path, "principal_name"),
+      principalType: decodeString(json["principal_type"], path, "principal_type"),
     };
   },
 

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const Engine = {
   Postgresql: "postgresql",
@@ -9,8 +10,8 @@ export type Engine = (typeof Engine)[keyof typeof Engine] | (string & {});
 
 /** Converts `Engine` values from (`parse`) and to (`serialize`) their JSON form. */
 export const EngineSerializer = {
-  parse(json: any): Engine {
-    return json;
+  parse(json: any, path = "$"): Engine {
+    return decodeString(json, path);
   },
 
   serialize(value: Engine): any {

@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeNumber,
+  decodeObject,
+  decodePath,
+} from "../decode.js";
 import { type ResourceTier, ResourceTierSerializer } from "./resourceTier.js";
 import {
   type RightsizingDirection,
@@ -48,7 +54,8 @@ export interface RightsizingSuggestionResponse {
 
 /** Converts `RightsizingSuggestionResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RightsizingSuggestionResponseSerializer = {
-  parse(json: any): RightsizingSuggestionResponse {
+  parse(json: any, path = "$"): RightsizingSuggestionResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "direction",
@@ -62,20 +69,47 @@ export const RightsizingSuggestionResponseSerializer = {
       ]),
       direction:
         json["direction"] != null
-          ? RightsizingDirectionSerializer.parse(json["direction"])
+          ? RightsizingDirectionSerializer.parse(
+              json["direction"],
+              decodePath(path, "direction")
+            )
           : json["direction"],
-      entitlementCpuMillisAtMeasurement: json["entitlement_cpu_millis_at_measurement"],
-      measuredAt: parseDateTime(json["measured_at"]),
-      p95CpuMillis: json["p95_cpu_millis"],
+      entitlementCpuMillisAtMeasurement: decodeInteger(
+        json["entitlement_cpu_millis_at_measurement"],
+        path,
+        "entitlement_cpu_millis_at_measurement"
+      ),
+      measuredAt: decodeDateTime(json["measured_at"], path, "measured_at"),
+      p95CpuMillis:
+        json["p95_cpu_millis"] != null
+          ? decodeNumber(json["p95_cpu_millis"], path, "p95_cpu_millis")
+          : json["p95_cpu_millis"],
       recommendedAt:
         json["recommended_at"] != null
-          ? parseDateTime(json["recommended_at"])
+          ? decodeDateTime(json["recommended_at"], path, "recommended_at")
           : json["recommended_at"],
-      recommendedReservedCpuMillis: json["recommended_reserved_cpu_millis"],
-      reservationCpuMillisAtMeasurement: json["reservation_cpu_millis_at_measurement"],
+      recommendedReservedCpuMillis:
+        json["recommended_reserved_cpu_millis"] != null
+          ? decodeInteger(
+              json["recommended_reserved_cpu_millis"],
+              path,
+              "recommended_reserved_cpu_millis"
+            )
+          : json["recommended_reserved_cpu_millis"],
+      reservationCpuMillisAtMeasurement:
+        json["reservation_cpu_millis_at_measurement"] != null
+          ? decodeInteger(
+              json["reservation_cpu_millis_at_measurement"],
+              path,
+              "reservation_cpu_millis_at_measurement"
+            )
+          : json["reservation_cpu_millis_at_measurement"],
       suggestedTier:
         json["suggested_tier"] != null
-          ? ResourceTierSerializer.parse(json["suggested_tier"])
+          ? ResourceTierSerializer.parse(
+              json["suggested_tier"],
+              decodePath(path, "suggested_tier")
+            )
           : json["suggested_tier"],
     };
   },

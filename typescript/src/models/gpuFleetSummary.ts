@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Fleet-wide GPU aggregates — always visible to any authenticated org member
  * (shared physical infra, ADR-0023 §5).
@@ -24,7 +25,8 @@ export interface GpuFleetSummary {
 
 /** Converts `GpuFleetSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GpuFleetSummarySerializer = {
-  parse(json: any): GpuFleetSummary {
+  parse(json: any, path = "$"): GpuFleetSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "allocated",
@@ -34,12 +36,21 @@ export const GpuFleetSummarySerializer = {
         "schedulable_count",
         "total",
       ]),
-      allocated: json["allocated"],
-      free: json["free"],
-      nodeCount: json["node_count"],
-      productModels: json["product_models"],
-      schedulableCount: json["schedulable_count"],
-      total: json["total"],
+      allocated: decodeInteger(json["allocated"], path, "allocated"),
+      free: decodeInteger(json["free"], path, "free"),
+      nodeCount: decodeInteger(json["node_count"], path, "node_count"),
+      productModels: decodeList(
+        json["product_models"],
+        path,
+        "product_models",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      schedulableCount: decodeInteger(
+        json["schedulable_count"],
+        path,
+        "schedulable_count"
+      ),
+      total: decodeInteger(json["total"], path, "total"),
     };
   },
 

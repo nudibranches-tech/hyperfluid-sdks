@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** A summary of a data container */
 export interface DataContainerOverview {
   dataDockId: string;
@@ -10,13 +11,14 @@ export interface DataContainerOverview {
 
 /** Converts `DataContainerOverview` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataContainerOverviewSerializer = {
-  parse(json: any): DataContainerOverview {
+  parse(json: any, path = "$"): DataContainerOverview {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data_dock_id", "id", "kind", "name"]),
-      dataDockId: json["data_dock_id"],
-      id: json["id"],
-      kind: json["kind"],
-      name: json["name"],
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      id: decodeString(json["id"], path, "id"),
+      kind: decodeString(json["kind"], path, "kind"),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

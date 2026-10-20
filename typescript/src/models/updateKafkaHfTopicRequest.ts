@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeMap, decodeObject, decodeString } from "../decode.js";
 
 export interface UpdateKafkaHfTopicRequest {
   /** Whole-map replace when present (not a deep merge). */
@@ -16,12 +17,27 @@ export interface UpdateKafkaHfTopicRequest {
 
 /** Converts `UpdateKafkaHfTopicRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateKafkaHfTopicRequestSerializer = {
-  parse(json: any): UpdateKafkaHfTopicRequest {
+  parse(json: any, path = "$"): UpdateKafkaHfTopicRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["config", "partitions", "replicas"]),
-      config: json["config"],
-      partitions: json["partitions"],
-      replicas: json["replicas"],
+      config:
+        json["config"] != null
+          ? decodeMap(
+              json["config"],
+              path,
+              "config",
+              (entry: any, p: string, key: string) => decodeString(entry, p, key)
+            )
+          : json["config"],
+      partitions:
+        json["partitions"] != null
+          ? decodeInteger(json["partitions"], path, "partitions")
+          : json["partitions"],
+      replicas:
+        json["replicas"] != null
+          ? decodeInteger(json["replicas"], path, "replicas")
+          : json["replicas"],
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type GDriveExtractionType,
   GDriveExtractionTypeSerializer,
@@ -28,7 +29,8 @@ export interface GDriveExtractionConfig {
 
 /** Converts `GDriveExtractionConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GDriveExtractionConfigSerializer = {
-  parse(json: any): GDriveExtractionConfig {
+  parse(json: any, path = "$"): GDriveExtractionConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "extraction_type",
@@ -37,16 +39,31 @@ export const GDriveExtractionConfigSerializer = {
         "ocr_api_key_secret",
         "ocr_provider",
       ]),
-      extractionType: GDriveExtractionTypeSerializer.parse(json["extraction_type"]),
-      metadataStorage: MetadataStorageConfigSerializer.parse(json["metadata_storage"]),
-      ocrApiKey: json["ocr_api_key"],
+      extractionType: GDriveExtractionTypeSerializer.parse(
+        json["extraction_type"],
+        decodePath(path, "extraction_type")
+      ),
+      metadataStorage: MetadataStorageConfigSerializer.parse(
+        json["metadata_storage"],
+        decodePath(path, "metadata_storage")
+      ),
+      ocrApiKey:
+        json["ocr_api_key"] != null
+          ? decodeString(json["ocr_api_key"], path, "ocr_api_key")
+          : json["ocr_api_key"],
       ocrApiKeySecret:
         json["ocr_api_key_secret"] != null
-          ? SecretRefSerializer.parse(json["ocr_api_key_secret"])
+          ? SecretRefSerializer.parse(
+              json["ocr_api_key_secret"],
+              decodePath(path, "ocr_api_key_secret")
+            )
           : json["ocr_api_key_secret"],
       ocrProvider:
         json["ocr_provider"] != null
-          ? OcrProviderConfigSerializer.parse(json["ocr_provider"])
+          ? OcrProviderConfigSerializer.parse(
+              json["ocr_provider"],
+              decodePath(path, "ocr_provider")
+            )
           : json["ocr_provider"],
     };
   },

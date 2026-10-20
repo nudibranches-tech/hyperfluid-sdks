@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * A harbor is a collection of [DataDocks](super::datadock::Datadock)
  * Each harbor belongs to an [Org](super::org::Org)
@@ -22,7 +23,8 @@ export interface Harbor {
 
 /** Converts `Harbor` values from (`parse`) and to (`serialize`) their JSON form. */
 export const HarborSerializer = {
-  parse(json: any): Harbor {
+  parse(json: any, path = "$"): Harbor {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "id",
@@ -32,12 +34,15 @@ export const HarborSerializer = {
         "owner_id",
         "slug",
       ]),
-      id: json["id"],
-      name: json["name"],
-      namespace: json["namespace"],
-      organizationId: json["organization_id"],
-      ownerId: json["owner_id"],
-      slug: json["slug"],
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      namespace: decodeString(json["namespace"], path, "namespace"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      ownerId:
+        json["owner_id"] != null
+          ? decodeString(json["owner_id"], path, "owner_id")
+          : json["owner_id"],
+      slug: decodeString(json["slug"], path, "slug"),
     };
   },
 

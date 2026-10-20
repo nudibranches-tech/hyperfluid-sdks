@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Resolved OAuth credentials for a service account, plus the contextual
  * fields (`org`, `org_id`, `api_url`) required by
@@ -42,7 +43,8 @@ export interface DownloadServiceAccountResponse {
 
 /** Converts `DownloadServiceAccountResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DownloadServiceAccountResponseSerializer = {
-  parse(json: any): DownloadServiceAccountResponse {
+  parse(json: any, path = "$"): DownloadServiceAccountResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "api_url",
@@ -54,14 +56,14 @@ export const DownloadServiceAccountResponseSerializer = {
         "org_id",
         "token_uri",
       ]),
-      apiUrl: json["api_url"],
-      authUri: json["auth_uri"],
-      clientId: json["client_id"],
-      clientSecret: json["client_secret"],
-      issuer: json["issuer"],
-      org: json["org"],
-      orgId: json["org_id"],
-      tokenUri: json["token_uri"],
+      apiUrl: decodeString(json["api_url"], path, "api_url"),
+      authUri: decodeString(json["auth_uri"], path, "auth_uri"),
+      clientId: decodeString(json["client_id"], path, "client_id"),
+      clientSecret: decodeString(json["client_secret"], path, "client_secret"),
+      issuer: decodeString(json["issuer"], path, "issuer"),
+      org: decodeString(json["org"], path, "org"),
+      orgId: decodeString(json["org_id"], path, "org_id"),
+      tokenUri: decodeString(json["token_uri"], path, "token_uri"),
     };
   },
 

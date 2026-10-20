@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Detail view of a PostgreSQL connector with the linked DBaaS context
  * resolved (cluster + user), as served to the catalog detail page.
@@ -20,7 +21,8 @@ export interface PostgresqlConnectorDetail {
 
 /** Converts `PostgresqlConnectorDetail` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PostgresqlConnectorDetailSerializer = {
-  parse(json: any): PostgresqlConnectorDetail {
+  parse(json: any, path = "$"): PostgresqlConnectorDetail {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "cluster_id",
@@ -33,15 +35,34 @@ export const PostgresqlConnectorDetailSerializer = {
         "secret_name",
         "username",
       ]),
-      clusterId: json["cluster_id"],
-      clusterName: json["cluster_name"],
-      dataDockId: json["data_dock_id"],
-      id: json["id"],
-      managedPostgresqlUserId: json["managed_postgresql_user_id"],
-      name: json["name"],
-      permissionLevel: json["permission_level"],
-      secretName: json["secret_name"],
-      username: json["username"],
+      clusterId:
+        json["cluster_id"] != null
+          ? decodeString(json["cluster_id"], path, "cluster_id")
+          : json["cluster_id"],
+      clusterName:
+        json["cluster_name"] != null
+          ? decodeString(json["cluster_name"], path, "cluster_name")
+          : json["cluster_name"],
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      id: decodeString(json["id"], path, "id"),
+      managedPostgresqlUserId:
+        json["managed_postgresql_user_id"] != null
+          ? decodeString(
+              json["managed_postgresql_user_id"],
+              path,
+              "managed_postgresql_user_id"
+            )
+          : json["managed_postgresql_user_id"],
+      name: decodeString(json["name"], path, "name"),
+      permissionLevel:
+        json["permission_level"] != null
+          ? decodeString(json["permission_level"], path, "permission_level")
+          : json["permission_level"],
+      secretName: decodeString(json["secret_name"], path, "secret_name"),
+      username:
+        json["username"] != null
+          ? decodeString(json["username"], path, "username")
+          : json["username"],
     };
   },
 

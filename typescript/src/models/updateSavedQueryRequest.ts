@@ -1,7 +1,10 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeList, decodeObject, decodeString } from "../decode.js";
 
 export interface UpdateSavedQueryRequest {
+  /** Omitted leaves the alert choice unchanged. */
+  alertOnFailure?: boolean | null | undefined;
   description?: string | null | undefined;
   /**
    * Absent = keep the current schedule; `null` = unschedule the query;
@@ -36,9 +39,11 @@ export interface UpdateSavedQueryRequest {
 
 /** Converts `UpdateSavedQueryRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateSavedQueryRequestSerializer = {
-  parse(json: any): UpdateSavedQueryRequest {
+  parse(json: any, path = "$"): UpdateSavedQueryRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "alert_on_failure",
         "description",
         "schedule",
         "service_account_id",
@@ -48,20 +53,51 @@ export const UpdateSavedQueryRequestSerializer = {
         "title",
         "visibility",
       ]),
-      description: json["description"],
-      schedule: json["schedule"],
-      serviceAccountId: json["service_account_id"],
-      sqlText: json["sql_text"],
-      suspended: json["suspended"],
-      tags: json["tags"],
-      title: json["title"],
-      visibility: json["visibility"],
+      alertOnFailure:
+        json["alert_on_failure"] != null
+          ? decodeBoolean(json["alert_on_failure"], path, "alert_on_failure")
+          : json["alert_on_failure"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      schedule:
+        json["schedule"] != null
+          ? decodeString(json["schedule"], path, "schedule")
+          : json["schedule"],
+      serviceAccountId:
+        json["service_account_id"] != null
+          ? decodeString(json["service_account_id"], path, "service_account_id")
+          : json["service_account_id"],
+      sqlText:
+        json["sql_text"] != null
+          ? decodeString(json["sql_text"], path, "sql_text")
+          : json["sql_text"],
+      suspended:
+        json["suspended"] != null
+          ? decodeBoolean(json["suspended"], path, "suspended")
+          : json["suspended"],
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : json["tags"],
+      title:
+        json["title"] != null
+          ? decodeString(json["title"], path, "title")
+          : json["title"],
+      visibility:
+        json["visibility"] != null
+          ? decodeString(json["visibility"], path, "visibility")
+          : json["visibility"],
     };
   },
 
   serialize(value: UpdateSavedQueryRequest): any {
     return {
       ...extraProperties(value, [
+        "alertOnFailure",
         "description",
         "schedule",
         "serviceAccountId",
@@ -71,6 +107,7 @@ export const UpdateSavedQueryRequestSerializer = {
         "title",
         "visibility",
       ]),
+      alert_on_failure: value.alertOnFailure,
       description: value.description,
       schedule: value.schedule,
       service_account_id: value.serviceAccountId,

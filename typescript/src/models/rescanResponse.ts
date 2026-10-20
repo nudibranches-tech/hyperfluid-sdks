@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 
 export interface RescanResponse {
   queued: number;
@@ -7,10 +8,11 @@ export interface RescanResponse {
 
 /** Converts `RescanResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RescanResponseSerializer = {
-  parse(json: any): RescanResponse {
+  parse(json: any, path = "$"): RescanResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["queued"]),
-      queued: json["queued"],
+      queued: decodeInteger(json["queued"], path, "queued"),
     };
   },
 

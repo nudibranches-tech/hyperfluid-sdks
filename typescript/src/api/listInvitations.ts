@@ -4,6 +4,7 @@ import {
   type OrganizationInvitation,
   OrganizationInvitationSerializer,
 } from "../models/organizationInvitation.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -29,7 +30,10 @@ export class ListInvitations {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => OrganizationInvitationSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          OrganizationInvitationSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

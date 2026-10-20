@@ -1,6 +1,15 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeNumber,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type TableHealthFinding,
   TableHealthFindingSerializer,
@@ -75,7 +84,8 @@ export interface IcebergTableHealth {
 
 /** Converts `IcebergTableHealth` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IcebergTableHealthSerializer = {
-  parse(json: any): IcebergTableHealth {
+  parse(json: any, path = "$"): IcebergTableHealth {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "avg_data_file_bytes",
@@ -105,40 +115,108 @@ export const IcebergTableHealthSerializer = {
         "table_name",
         "total_bytes",
       ]),
-      avgDataFileBytes: json["avg_data_file_bytes"],
-      compactedFileEstimate: json["compacted_file_estimate"],
-      dataBytes: json["data_bytes"],
-      dataFileCount: json["data_file_count"],
-      deleteBytes: json["delete_bytes"],
-      deleteFileCount: json["delete_file_count"],
-      fileCount: json["file_count"],
-      findings: json["findings"].map((item: any) =>
-        TableHealthFindingSerializer.parse(item)
+      avgDataFileBytes:
+        json["avg_data_file_bytes"] != null
+          ? decodeInteger(json["avg_data_file_bytes"], path, "avg_data_file_bytes")
+          : json["avg_data_file_bytes"],
+      compactedFileEstimate:
+        json["compacted_file_estimate"] != null
+          ? decodeInteger(
+              json["compacted_file_estimate"],
+              path,
+              "compacted_file_estimate"
+            )
+          : json["compacted_file_estimate"],
+      dataBytes:
+        json["data_bytes"] != null
+          ? decodeInteger(json["data_bytes"], path, "data_bytes")
+          : json["data_bytes"],
+      dataFileCount:
+        json["data_file_count"] != null
+          ? decodeInteger(json["data_file_count"], path, "data_file_count")
+          : json["data_file_count"],
+      deleteBytes:
+        json["delete_bytes"] != null
+          ? decodeInteger(json["delete_bytes"], path, "delete_bytes")
+          : json["delete_bytes"],
+      deleteFileCount:
+        json["delete_file_count"] != null
+          ? decodeInteger(json["delete_file_count"], path, "delete_file_count")
+          : json["delete_file_count"],
+      fileCount:
+        json["file_count"] != null
+          ? decodeInteger(json["file_count"], path, "file_count")
+          : json["file_count"],
+      findings: decodeList(
+        json["findings"],
+        path,
+        "findings",
+        (item: any, p: string, i: number) =>
+          TableHealthFindingSerializer.parse(item, decodePath(p, i))
       ),
-      inMaintenanceScope: json["in_maintenance_scope"],
+      inMaintenanceScope: decodeBoolean(
+        json["in_maintenance_scope"],
+        path,
+        "in_maintenance_scope"
+      ),
       lastCommitAt:
         json["last_commit_at"] != null
-          ? parseDateTime(json["last_commit_at"])
+          ? decodeDateTime(json["last_commit_at"], path, "last_commit_at")
           : json["last_commit_at"],
-      maxDataFileBytes: json["max_data_file_bytes"],
-      measuredAt: parseDateTime(json["measured_at"]),
-      measuredBy: json["measured_by"],
-      minDataFileBytes: json["min_data_file_bytes"],
+      maxDataFileBytes:
+        json["max_data_file_bytes"] != null
+          ? decodeInteger(json["max_data_file_bytes"], path, "max_data_file_bytes")
+          : json["max_data_file_bytes"],
+      measuredAt: decodeDateTime(json["measured_at"], path, "measured_at"),
+      measuredBy: decodeString(json["measured_by"], path, "measured_by"),
+      minDataFileBytes:
+        json["min_data_file_bytes"] != null
+          ? decodeInteger(json["min_data_file_bytes"], path, "min_data_file_bytes")
+          : json["min_data_file_bytes"],
       oldestSnapshotAt:
         json["oldest_snapshot_at"] != null
-          ? parseDateTime(json["oldest_snapshot_at"])
+          ? decodeDateTime(json["oldest_snapshot_at"], path, "oldest_snapshot_at")
           : json["oldest_snapshot_at"],
-      partialMeasurement: json["partial_measurement"],
-      recordCount: json["record_count"],
-      schemaName: json["schema_name"],
-      severity: TableHealthSeveritySerializer.parse(json["severity"]),
-      shortName: json["short_name"],
-      smallDataFileCount: json["small_data_file_count"],
-      smallFileRatio: json["small_file_ratio"],
-      smallFileThresholdBytes: json["small_file_threshold_bytes"],
-      snapshotCount: json["snapshot_count"],
-      tableName: json["table_name"],
-      totalBytes: json["total_bytes"],
+      partialMeasurement: decodeBoolean(
+        json["partial_measurement"],
+        path,
+        "partial_measurement"
+      ),
+      recordCount:
+        json["record_count"] != null
+          ? decodeInteger(json["record_count"], path, "record_count")
+          : json["record_count"],
+      schemaName: decodeString(json["schema_name"], path, "schema_name"),
+      severity: TableHealthSeveritySerializer.parse(
+        json["severity"],
+        decodePath(path, "severity")
+      ),
+      shortName: decodeString(json["short_name"], path, "short_name"),
+      smallDataFileCount:
+        json["small_data_file_count"] != null
+          ? decodeInteger(json["small_data_file_count"], path, "small_data_file_count")
+          : json["small_data_file_count"],
+      smallFileRatio:
+        json["small_file_ratio"] != null
+          ? decodeNumber(json["small_file_ratio"], path, "small_file_ratio")
+          : json["small_file_ratio"],
+      smallFileThresholdBytes:
+        json["small_file_threshold_bytes"] != null
+          ? decodeInteger(
+              json["small_file_threshold_bytes"],
+              path,
+              "small_file_threshold_bytes"
+            )
+          : json["small_file_threshold_bytes"],
+      snapshotCount:
+        json["snapshot_count"] != null
+          ? decodeInteger(json["snapshot_count"], path, "snapshot_count")
+          : json["snapshot_count"],
+      tableName: decodeString(json["table_name"], path, "table_name"),
+      totalBytes:
+        json["total_bytes"] != null
+          ? decodeInteger(json["total_bytes"], path, "total_bytes")
+          : json["total_bytes"],
     };
   },
 

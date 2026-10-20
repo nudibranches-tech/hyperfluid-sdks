@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Operator-owned runtime state read straight off the `Nextflow` CR status -
  * the fields the console DB does not cache (granted buckets, unresolved
@@ -24,7 +25,8 @@ export interface NextflowCrdStatusResponse {
 
 /** Converts `NextflowCrdStatusResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NextflowCrdStatusResponseSerializer = {
-  parse(json: any): NextflowCrdStatusResponse {
+  parse(json: any, path = "$"): NextflowCrdStatusResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "granted_buckets",
@@ -36,14 +38,36 @@ export const NextflowCrdStatusResponseSerializer = {
         "unresolved_allowlists",
         "work_volume_capacity",
       ]),
-      grantedBuckets: json["granted_buckets"],
-      message: json["message"],
-      phase: json["phase"],
-      runtimeImage: json["runtime_image"],
-      specObserved: json["spec_observed"],
-      taskNamespace: json["task_namespace"],
-      unresolvedAllowlists: json["unresolved_allowlists"],
-      workVolumeCapacity: json["work_volume_capacity"],
+      grantedBuckets: decodeList(
+        json["granted_buckets"],
+        path,
+        "granted_buckets",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      phase: decodeString(json["phase"], path, "phase"),
+      runtimeImage:
+        json["runtime_image"] != null
+          ? decodeString(json["runtime_image"], path, "runtime_image")
+          : json["runtime_image"],
+      specObserved: decodeBoolean(json["spec_observed"], path, "spec_observed"),
+      taskNamespace:
+        json["task_namespace"] != null
+          ? decodeString(json["task_namespace"], path, "task_namespace")
+          : json["task_namespace"],
+      unresolvedAllowlists: decodeList(
+        json["unresolved_allowlists"],
+        path,
+        "unresolved_allowlists",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      workVolumeCapacity:
+        json["work_volume_capacity"] != null
+          ? decodeString(json["work_volume_capacity"], path, "work_volume_capacity")
+          : json["work_volume_capacity"],
     };
   },
 

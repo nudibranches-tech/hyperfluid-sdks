@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SessionWorkspace, SessionWorkspaceSerializer } from "./sessionWorkspace.js";
 /**
  * A session row for the chat session rail. `title` is whatever opencode
@@ -26,7 +27,8 @@ export interface SessionSummary {
 
 /** Converts `SessionSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SessionSummarySerializer = {
-  parse(json: any): SessionSummary {
+  parse(json: any, path = "$"): SessionSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -36,14 +38,23 @@ export const SessionSummarySerializer = {
         "title",
         "workspace",
       ]),
-      createdAt: json["created_at"],
-      directory: json["directory"],
-      id: json["id"],
-      parentId: json["parent_id"],
-      title: json["title"],
+      createdAt: decodeString(json["created_at"], path, "created_at"),
+      directory:
+        json["directory"] != null
+          ? decodeString(json["directory"], path, "directory")
+          : json["directory"],
+      id: decodeString(json["id"], path, "id"),
+      parentId:
+        json["parent_id"] != null
+          ? decodeString(json["parent_id"], path, "parent_id")
+          : json["parent_id"],
+      title: decodeString(json["title"], path, "title"),
       workspace:
         json["workspace"] != null
-          ? SessionWorkspaceSerializer.parse(json["workspace"])
+          ? SessionWorkspaceSerializer.parse(
+              json["workspace"],
+              decodePath(path, "workspace")
+            )
           : json["workspace"],
     };
   },

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type Condition, ConditionSerializer } from "./condition.js";
 
 export interface CreateOrganizationPolicyRequestBody {
@@ -23,16 +24,26 @@ export interface CreateOrganizationPolicyRequestBody {
 
 /** Converts `CreateOrganizationPolicyRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateOrganizationPolicyRequestBodySerializer = {
-  parse(json: any): CreateOrganizationPolicyRequestBody {
+  parse(json: any, path = "$"): CreateOrganizationPolicyRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["action", "description", "requirements", "resource_id"]),
-      action: json["action"],
-      description: json["description"],
+      action: decodeString(json["action"], path, "action"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
       requirements:
         json["requirements"] != null
-          ? json["requirements"].map((item: any) => ConditionSerializer.parse(item))
+          ? decodeList(
+              json["requirements"],
+              path,
+              "requirements",
+              (item: any, p: string, i: number) =>
+                ConditionSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
-      resourceId: json["resource_id"],
+      resourceId: decodeString(json["resource_id"], path, "resource_id"),
     };
   },
 

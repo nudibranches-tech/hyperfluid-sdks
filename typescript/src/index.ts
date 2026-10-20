@@ -21,12 +21,12 @@ import { Cli } from "./api/cli.js";
 import { ComputeDocks } from "./api/computeDocks.js";
 import { ConsoleConfig } from "./api/consoleConfig.js";
 import { ContainerApps } from "./api/containerApps.js";
+import { ContainerAppsGitSource } from "./api/containerAppsGitSource.js";
 import { Converters } from "./api/converters.js";
 import { CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable } from "./api/crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable.js";
 import { CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers } from "./api/crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers.js";
 import { CreateInvitation } from "./api/createInvitation.js";
 import { CreateSignupRequest } from "./api/createSignupRequest.js";
-import { Dagsters } from "./api/dagsters.js";
 import { Dashboards } from "./api/dashboards.js";
 import { DataDocks } from "./api/dataDocks.js";
 import { DeclineInvitation } from "./api/declineInvitation.js";
@@ -90,7 +90,6 @@ import { ManagedPostgresqlImports } from "./api/managedPostgresqlImports.js";
 import { ModelCatalog } from "./api/modelCatalog.js";
 import { ModelServing } from "./api/modelServing.js";
 import { Monitoring } from "./api/monitoring.js";
-import { Newsletter } from "./api/newsletter.js";
 import { Nextflow } from "./api/nextflow.js";
 import { Ontology } from "./api/ontology.js";
 import { OpenData } from "./api/openData.js";
@@ -106,7 +105,6 @@ import { Quotas } from "./api/quotas.js";
 import { RedeemInvitation } from "./api/redeemInvitation.js";
 import { RegisterInvitation } from "./api/registerInvitation.js";
 import { Registries } from "./api/registries.js";
-import { Registry } from "./api/registry.js";
 import { RegistryProjects } from "./api/registryProjects.js";
 import { RegistryViews } from "./api/registryViews.js";
 import { ResendInvitation } from "./api/resendInvitation.js";
@@ -116,11 +114,13 @@ import { S3Sessions } from "./api/s3Sessions.js";
 import { SapienceResources } from "./api/sapienceResources.js";
 import { Secrets } from "./api/secrets.js";
 import { SecurityApi } from "./api/securityApi.js";
+import { SecurityPolicies } from "./api/securityPolicies.js";
 import { ServiceAccounts } from "./api/serviceAccounts.js";
 import { ServiceLinks } from "./api/serviceLinks.js";
 import { SharedModels } from "./api/sharedModels.js";
 import { SuperCatalogExposureHandlers } from "./api/superCatalogExposureHandlers.js";
 import { SuperCatalogHandlers } from "./api/superCatalogHandlers.js";
+import { SuperDataAccessHandlers } from "./api/superDataAccessHandlers.js";
 import { SuperInternetExposureHandlers } from "./api/superInternetExposureHandlers.js";
 import { SuperOrganizationsListUsers } from "./api/superOrganizationsListUsers.js";
 import { SuperResourceGroupsHandlers } from "./api/superResourceGroupsHandlers.js";
@@ -133,6 +133,8 @@ import { TrinoConnectors } from "./api/trinoConnectors.js";
 import { UnifiedCatalog } from "./api/unifiedCatalog.js";
 import { UserAttributes } from "./api/userAttributes.js";
 import { VerifySignupRequest } from "./api/verifySignupRequest.js";
+import { VirtualMachineUsers } from "./api/virtualMachineUsers.js";
+import { VirtualMachines } from "./api/virtualMachines.js";
 import { WorkloadSecurity } from "./api/workloadSecurity.js";
 import { WorkstationTemplates } from "./api/workstationTemplates.js";
 import type { Security, SecurityScheme } from "./auth.js";
@@ -187,27 +189,35 @@ export type { SseEvent, Upload, UploadBody } from "./streaming.js";
 
 export { AcceptInvitation } from "./api/acceptInvitation.js";
 export { AiAgents } from "./api/aiAgents.js";
+export { AiAgentsSessions } from "./api/aiAgentsSessions.js";
 export { AirflowConnections } from "./api/airflowConnections.js";
 export { Airflows } from "./api/airflows.js";
 export type { AirflowsListLogsOptions } from "./api/airflows.js";
-export type { AirflowsListPodLogsOptions } from "./api/airflows.js";
+export { AirflowsPods } from "./api/airflowsPods.js";
+export type { AirflowsPodsListLogsOptions } from "./api/airflowsPods.js";
 export { AlertRules } from "./api/alertRules.js";
+export { AlertRulesRules } from "./api/alertRulesRules.js";
 export { AlertingSettings } from "./api/alertingSettings.js";
 export type { AlertingSettingsListOrganizationAlertingEventsOptions } from "./api/alertingSettings.js";
+export { AlertingSettingsBindings } from "./api/alertingSettingsBindings.js";
+export { AlertingSettingsChannels } from "./api/alertingSettingsChannels.js";
+export { AlertingSettingsThresholds } from "./api/alertingSettingsThresholds.js";
 export { ApiKeys } from "./api/apiKeys.js";
 export { AppInstances } from "./api/appInstances.js";
 export { AppTemplates } from "./api/appTemplates.js";
 export { Atlas } from "./api/atlas.js";
 export type { AtlasRetrieveOrganizationDocArticleOptions } from "./api/atlas.js";
-export type { AtlasDeleteOrganizationDocEntryOptions } from "./api/atlas.js";
-export type { AtlasListOrganizationDocEntryHistoryOptions } from "./api/atlas.js";
 export type { AtlasRetrieveOrganizationDocsManifestOptions } from "./api/atlas.js";
+export { AtlasEntries } from "./api/atlasEntries.js";
+export type { AtlasEntriesDeleteOptions } from "./api/atlasEntries.js";
+export type { AtlasEntriesListHistoryOptions } from "./api/atlasEntries.js";
 export { AuditLogs } from "./api/auditLogs.js";
 export type { AuditLogsGetAuditLogsHandlerOptions } from "./api/auditLogs.js";
 export type { AuditLogsGetAuditLogHandlerOptions } from "./api/auditLogs.js";
 export type { AuditLogsRetrieveLiveOptions } from "./api/auditLogs.js";
-export type { AuditLogsListSecurityDecisionsOptions } from "./api/auditLogs.js";
-export type { AuditLogsRetrieveSecurityDecisionsSummaryOptions } from "./api/auditLogs.js";
+export { AuditLogsSecurityDecisions } from "./api/auditLogsSecurityDecisions.js";
+export type { AuditLogsSecurityDecisionsListOptions } from "./api/auditLogsSecurityDecisions.js";
+export type { AuditLogsSecurityDecisionsRetrieveSummaryOptions } from "./api/auditLogsSecurityDecisions.js";
 export { Authorization } from "./api/authorization.js";
 export type { AuthorizationListOrganizationAccessOptions } from "./api/authorization.js";
 export type { AuthorizationUpdateOrganizationGroupRoleOptions } from "./api/authorization.js";
@@ -218,12 +228,15 @@ export { BackupTargets } from "./api/backupTargets.js";
 export { Bifrost } from "./api/bifrost.js";
 export { Buckets } from "./api/buckets.js";
 export type { BucketsListOptions } from "./api/buckets.js";
-export type { BucketsArchiveOperationsOptions } from "./api/buckets.js";
-export type { BucketsDownloadArchiveOperationOptions } from "./api/buckets.js";
-export type { BucketsListObjectsOptions } from "./api/buckets.js";
-export type { BucketsDeleteObjectsOptions } from "./api/buckets.js";
-export type { BucketsDownloadObjectOptions } from "./api/buckets.js";
-export type { BucketsUploadObjectOptions } from "./api/buckets.js";
+export { BucketsArchiveOperations } from "./api/bucketsArchiveOperations.js";
+export type { BucketsArchiveOperationsListOptions } from "./api/bucketsArchiveOperations.js";
+export type { BucketsArchiveOperationsDownloadOptions } from "./api/bucketsArchiveOperations.js";
+export { BucketsObjects } from "./api/bucketsObjects.js";
+export type { BucketsObjectsListOptions } from "./api/bucketsObjects.js";
+export type { BucketsObjectsDeleteOptions } from "./api/bucketsObjects.js";
+export type { BucketsObjectsDownloadOptions } from "./api/bucketsObjects.js";
+export type { BucketsObjectsDeletePrefixOptions } from "./api/bucketsObjects.js";
+export type { BucketsObjectsUploadOptions } from "./api/bucketsObjects.js";
 export { Changelogs } from "./api/changelogs.js";
 export { CheckNameAvailability } from "./api/checkNameAvailability.js";
 export { CiRunners } from "./api/ciRunners.js";
@@ -231,9 +244,17 @@ export { Cli } from "./api/cli.js";
 export { ComputeDocks } from "./api/computeDocks.js";
 export { ConsoleConfig } from "./api/consoleConfig.js";
 export { ContainerApps } from "./api/containerApps.js";
-export type { ContainerAppsListPodLogsOptions } from "./api/containerApps.js";
 export type { ContainerAppsCheckCustomDomainAvailabilityOptions } from "./api/containerApps.js";
 export type { ContainerAppsRetrievePlatformUrlOptions } from "./api/containerApps.js";
+export { ContainerAppsCrd } from "./api/containerAppsCrd.js";
+export { ContainerAppsPods } from "./api/containerAppsPods.js";
+export type { ContainerAppsPodsListLogsOptions } from "./api/containerAppsPods.js";
+export { ContainerAppsGitSource } from "./api/containerAppsGitSource.js";
+export { ContainerAppsGitSourceContainerApps } from "./api/containerAppsGitSourceContainerApps.js";
+export { ContainerAppsGitSourceContainerAppsImageSource } from "./api/containerAppsGitSourceContainerAppsImageSource.js";
+export type { ContainerAppsGitSourceContainerAppsImageSourceListSyncsOptions } from "./api/containerAppsGitSourceContainerAppsImageSource.js";
+export { ContainerAppsGitSourceHarbors } from "./api/containerAppsGitSourceHarbors.js";
+export { ContainerAppsGitSourceHarborsContainerApps } from "./api/containerAppsGitSourceHarborsContainerApps.js";
 export { Converters } from "./api/converters.js";
 export type { ConvertersFilePreviewBody } from "./api/converters.js";
 export type { ConvertersFileToTableBody } from "./api/converters.js";
@@ -242,15 +263,22 @@ export { CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers } from
 export type { CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlersListDataDockDataContainersOptions } from "./api/crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers.js";
 export { CreateInvitation } from "./api/createInvitation.js";
 export { CreateSignupRequest } from "./api/createSignupRequest.js";
-export { Dagsters } from "./api/dagsters.js";
 export { Dashboards } from "./api/dashboards.js";
 export type { DashboardsListOptions } from "./api/dashboards.js";
+export { DashboardsVersions } from "./api/dashboardsVersions.js";
 export { DataDocks } from "./api/dataDocks.js";
+export { DataDocksCatalog } from "./api/dataDocksCatalog.js";
 export { DeclineInvitation } from "./api/declineInvitation.js";
 export { DevWorkstations } from "./api/devWorkstations.js";
+export { DevWorkstationsTerminals } from "./api/devWorkstationsTerminals.js";
 export { DevWorkstationsAgentChat } from "./api/devWorkstationsAgentChat.js";
 export type { DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions } from "./api/devWorkstationsAgentChat.js";
-export type { DevWorkstationsAgentChatListDevWorkstationAgentWorkspacesOptions } from "./api/devWorkstationsAgentChat.js";
+export { DevWorkstationsAgentChatPermissionPolicy } from "./api/devWorkstationsAgentChatPermissionPolicy.js";
+export { DevWorkstationsAgentChatQuestions } from "./api/devWorkstationsAgentChatQuestions.js";
+export { DevWorkstationsAgentChatSessions } from "./api/devWorkstationsAgentChatSessions.js";
+export { DevWorkstationsAgentChatSessionsMessages } from "./api/devWorkstationsAgentChatSessionsMessages.js";
+export { DevWorkstationsAgentChatWorkspaces } from "./api/devWorkstationsAgentChatWorkspaces.js";
+export type { DevWorkstationsAgentChatWorkspacesListOptions } from "./api/devWorkstationsAgentChatWorkspaces.js";
 export { DevWorkstationsAi } from "./api/devWorkstationsAi.js";
 export { DevWorkstationsAudit } from "./api/devWorkstationsAudit.js";
 export type { DevWorkstationsAuditListDevWorkstationAuditTranscriptOptions } from "./api/devWorkstationsAudit.js";
@@ -276,7 +304,10 @@ export { DevWorkstationsRepositories } from "./api/devWorkstationsRepositories.j
 export { DevWorkstationsScm } from "./api/devWorkstationsScm.js";
 export type { DevWorkstationsScmListDevScmBranchesOptions } from "./api/devWorkstationsScm.js";
 export type { DevWorkstationsScmListDevScmRepositoriesOptions } from "./api/devWorkstationsScm.js";
+export type { DevWorkstationsScmListScmBranchesOptions } from "./api/devWorkstationsScm.js";
+export type { DevWorkstationsScmListScmRepositoriesOptions } from "./api/devWorkstationsScm.js";
 export { DevWorkstationsSkillRegistries } from "./api/devWorkstationsSkillRegistries.js";
+export { DevWorkstationsSkillRegistriesSkills } from "./api/devWorkstationsSkillRegistriesSkills.js";
 export { DomainVerifications } from "./api/domainVerifications.js";
 export { FakerCreateSchema } from "./api/fakerCreateSchema.js";
 export { FakerCreateTable } from "./api/fakerCreateTable.js";
@@ -299,6 +330,7 @@ export { Handlers } from "./api/handlers.js";
 export { Harbors } from "./api/harbors.js";
 export type { HarborsListDataDocksOptions } from "./api/harbors.js";
 export type { HarborsListOptions } from "./api/harbors.js";
+export { HarborsCrd } from "./api/harborsCrd.js";
 export { HfKeyValueCaches } from "./api/hfKeyValueCaches.js";
 export { IcebergCreateIcebergDataContainer } from "./api/icebergCreateIcebergDataContainer.js";
 export { IcebergCreateSchema } from "./api/icebergCreateSchema.js";
@@ -310,9 +342,11 @@ export { IcebergGetSchemas } from "./api/icebergGetSchemas.js";
 export { IcebergGetTableColumns } from "./api/icebergGetTableColumns.js";
 export { IcebergGetTables } from "./api/icebergGetTables.js";
 export { IcebergHealth } from "./api/icebergHealth.js";
+export { IcebergHealthScanApi } from "./api/icebergHealthScanApi.js";
 export { IcebergOptimize } from "./api/icebergOptimize.js";
 export type { IcebergOptimizeListDataContainerOptimizeHistoryOptions } from "./api/icebergOptimize.js";
-export type { IcebergOptimizeListDataContainerOptimizeRunLogsOptions } from "./api/icebergOptimize.js";
+export { IcebergOptimizeRuns } from "./api/icebergOptimizeRuns.js";
+export type { IcebergOptimizeRunsListLogsOptions } from "./api/icebergOptimizeRuns.js";
 export { IdentityProviders } from "./api/identityProviders.js";
 export { KafkaServices } from "./api/kafkaServices.js";
 export type { KafkaServicesListOptions } from "./api/kafkaServices.js";
@@ -322,8 +356,12 @@ export { ListIdentityProviders } from "./api/listIdentityProviders.js";
 export { ListInvitations } from "./api/listInvitations.js";
 export { LlmCredits } from "./api/llmCredits.js";
 export type { LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions } from "./api/llmCredits.js";
+export { LlmCreditsBudgets } from "./api/llmCreditsBudgets.js";
 export { ManagedPostgreSqLs } from "./api/managedPostgreSqLs.js";
-export type { ManagedPostgreSqLsListOrganizationManagedPostgresqlLogsOptions } from "./api/managedPostgreSqLs.js";
+export { ManagedPostgreSqLsHarbors } from "./api/managedPostgreSqLsHarbors.js";
+export { ManagedPostgreSqLsHarborsManagedPostgresqls } from "./api/managedPostgreSqLsHarborsManagedPostgresqls.js";
+export { ManagedPostgreSqLsManagedPostgresqls } from "./api/managedPostgreSqLsManagedPostgresqls.js";
+export type { ManagedPostgreSqLsManagedPostgresqlsListLogsOptions } from "./api/managedPostgreSqLsManagedPostgresqls.js";
 export { ManagedPostgreSqlUsers } from "./api/managedPostgreSqlUsers.js";
 export { ManagedPostgresqlBackups } from "./api/managedPostgresqlBackups.js";
 export type { ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions } from "./api/managedPostgresqlBackups.js";
@@ -336,80 +374,107 @@ export { ModelServing } from "./api/modelServing.js";
 export { Monitoring } from "./api/monitoring.js";
 export type { MonitoringListAiAgentMetricsOptions } from "./api/monitoring.js";
 export type { MonitoringListAirflowLogsOptions } from "./api/monitoring.js";
-export type { MonitoringListBifrostEventsOptions } from "./api/monitoring.js";
-export type { MonitoringRetrieveBifrostOverviewOptions } from "./api/monitoring.js";
-export type { MonitoringListBifrostTimeseriesOptions } from "./api/monitoring.js";
-export type { MonitoringRetrieveBifrostTopOptions } from "./api/monitoring.js";
-export type { MonitoringListComputeDockLogsOptions } from "./api/monitoring.js";
-export type { MonitoringListComputeDockMetricsOptions } from "./api/monitoring.js";
-export type { MonitoringListContainerAppCustomMetricsNamesOptions } from "./api/monitoring.js";
-export type { MonitoringListContainerAppLogsOptions } from "./api/monitoring.js";
-export type { MonitoringListContainerAppMetricsOptions } from "./api/monitoring.js";
-export type { MonitoringListDataDockLogsOptions } from "./api/monitoring.js";
-export type { MonitoringListDataDockMetricsOptions } from "./api/monitoring.js";
-export type { MonitoringListDevWorkstationLogsOptions } from "./api/monitoring.js";
-export type { MonitoringListDevWorkstationMetricsOptions } from "./api/monitoring.js";
-export type { MonitoringListHarborGithubRunnerEgressFlowsOptions } from "./api/monitoring.js";
-export type { MonitoringListHarborGithubRunnerLogsOptions } from "./api/monitoring.js";
-export type { MonitoringListHarborGithubRunnerMetricsOptions } from "./api/monitoring.js";
-export type { MonitoringListHfKeyValueCachLogsOptions } from "./api/monitoring.js";
-export type { MonitoringListHfKeyValueCachMetricsOptions } from "./api/monitoring.js";
-export type { MonitoringListKafkaServiceLogsOptions } from "./api/monitoring.js";
-export type { MonitoringListKafkaServiceMetricsOptions } from "./api/monitoring.js";
 export type { MonitoringListLogsOptions } from "./api/monitoring.js";
-export type { MonitoringListManagedPostgresqlLogsOptions } from "./api/monitoring.js";
-export type { MonitoringListManagedPostgresqlMetricsOptions } from "./api/monitoring.js";
-export type { MonitoringListModelServingLogsOptions } from "./api/monitoring.js";
-export type { MonitoringListModelServingMetricsOptions } from "./api/monitoring.js";
 export type { MonitoringListNextflowRunLogsOptions } from "./api/monitoring.js";
 export type { MonitoringRetrieveOverviewOptions } from "./api/monitoring.js";
-export { Newsletter } from "./api/newsletter.js";
+export type { MonitoringListScheduledQueryMetricsOptions } from "./api/monitoring.js";
+export { MonitoringBifrost } from "./api/monitoringBifrost.js";
+export type { MonitoringBifrostListEventsOptions } from "./api/monitoringBifrost.js";
+export type { MonitoringBifrostRetrieveOverviewOptions } from "./api/monitoringBifrost.js";
+export type { MonitoringBifrostListTimeseriesOptions } from "./api/monitoringBifrost.js";
+export type { MonitoringBifrostRetrieveTopOptions } from "./api/monitoringBifrost.js";
+export { MonitoringComputeDocks } from "./api/monitoringComputeDocks.js";
+export type { MonitoringComputeDocksListLogsOptions } from "./api/monitoringComputeDocks.js";
+export type { MonitoringComputeDocksListMetricsOptions } from "./api/monitoringComputeDocks.js";
+export { MonitoringContainerApps } from "./api/monitoringContainerApps.js";
+export type { MonitoringContainerAppsListLogsOptions } from "./api/monitoringContainerApps.js";
+export type { MonitoringContainerAppsListMetricsOptions } from "./api/monitoringContainerApps.js";
+export { MonitoringContainerAppsCustomMetrics } from "./api/monitoringContainerAppsCustomMetrics.js";
+export type { MonitoringContainerAppsCustomMetricsListNamesOptions } from "./api/monitoringContainerAppsCustomMetrics.js";
+export { MonitoringDataDocks } from "./api/monitoringDataDocks.js";
+export type { MonitoringDataDocksListLogsOptions } from "./api/monitoringDataDocks.js";
+export type { MonitoringDataDocksListMetricsOptions } from "./api/monitoringDataDocks.js";
+export { MonitoringDevWorkstations } from "./api/monitoringDevWorkstations.js";
+export type { MonitoringDevWorkstationsListLogsOptions } from "./api/monitoringDevWorkstations.js";
+export type { MonitoringDevWorkstationsListMetricsOptions } from "./api/monitoringDevWorkstations.js";
+export { MonitoringHarbors } from "./api/monitoringHarbors.js";
+export type { MonitoringHarborsRetrieveContainerAppsUsageOptions } from "./api/monitoringHarbors.js";
+export { MonitoringHarborsGithubRunners } from "./api/monitoringHarborsGithubRunners.js";
+export type { MonitoringHarborsGithubRunnersListEgressFlowsOptions } from "./api/monitoringHarborsGithubRunners.js";
+export type { MonitoringHarborsGithubRunnersListLogsOptions } from "./api/monitoringHarborsGithubRunners.js";
+export type { MonitoringHarborsGithubRunnersListMetricsOptions } from "./api/monitoringHarborsGithubRunners.js";
+export { MonitoringHfKeyValueCaches } from "./api/monitoringHfKeyValueCaches.js";
+export type { MonitoringHfKeyValueCachesListLogsOptions } from "./api/monitoringHfKeyValueCaches.js";
+export type { MonitoringHfKeyValueCachesListMetricsOptions } from "./api/monitoringHfKeyValueCaches.js";
+export { MonitoringKafkaServices } from "./api/monitoringKafkaServices.js";
+export type { MonitoringKafkaServicesListLogsOptions } from "./api/monitoringKafkaServices.js";
+export type { MonitoringKafkaServicesListMetricsOptions } from "./api/monitoringKafkaServices.js";
+export { MonitoringManagedPostgresqls } from "./api/monitoringManagedPostgresqls.js";
+export type { MonitoringManagedPostgresqlsListLogsOptions } from "./api/monitoringManagedPostgresqls.js";
+export type { MonitoringManagedPostgresqlsListMetricsOptions } from "./api/monitoringManagedPostgresqls.js";
+export { MonitoringModelServings } from "./api/monitoringModelServings.js";
+export type { MonitoringModelServingsListLogsOptions } from "./api/monitoringModelServings.js";
+export type { MonitoringModelServingsListMetricsOptions } from "./api/monitoringModelServings.js";
 export { Nextflow } from "./api/nextflow.js";
-export type { NextflowListRunLogsOptions } from "./api/nextflow.js";
-export type { NextflowListRunTaskLogsOptions } from "./api/nextflow.js";
+export { NextflowRuns } from "./api/nextflowRuns.js";
+export type { NextflowRunsListLogsOptions } from "./api/nextflowRuns.js";
+export { NextflowRunsTasks } from "./api/nextflowRunsTasks.js";
+export type { NextflowRunsTasksListLogsOptions } from "./api/nextflowRunsTasks.js";
 export { Ontology } from "./api/ontology.js";
-export type { OntologyListObjectTypeInstancesOptions } from "./api/ontology.js";
-export type { OntologyRetrieveObjectTypeInstanceLinkOptions } from "./api/ontology.js";
+export { OntologyActionTypes } from "./api/ontologyActionTypes.js";
+export { OntologyLinkTypes } from "./api/ontologyLinkTypes.js";
+export { OntologyObjectTypes } from "./api/ontologyObjectTypes.js";
+export { OntologyObjectTypesInstances } from "./api/ontologyObjectTypesInstances.js";
+export type { OntologyObjectTypesInstancesListOptions } from "./api/ontologyObjectTypesInstances.js";
+export type { OntologyObjectTypesInstancesRetrieveLinkOptions } from "./api/ontologyObjectTypesInstances.js";
+export { OntologyProperties } from "./api/ontologyProperties.js";
 export { OpenData } from "./api/openData.js";
 export { OrgStorage } from "./api/orgStorage.js";
+export { OrgStorageHarbors } from "./api/orgStorageHarbors.js";
+export { OrgStorageHarborsZones } from "./api/orgStorageHarborsZones.js";
+export { OrgStorageZones } from "./api/orgStorageZones.js";
 export { OrganizationFeatures } from "./api/organizationFeatures.js";
 export { Organizations } from "./api/organizations.js";
 export type { OrganizationsListOptions } from "./api/organizations.js";
 export type { OrganizationsCheckNameAvailabilityOptions } from "./api/organizations.js";
 export { Orgs } from "./api/orgs.js";
-export type { OrgsListDataDocksOptions } from "./api/orgs.js";
+export { OrgsDataDocks } from "./api/orgsDataDocks.js";
+export type { OrgsDataDocksListOptions } from "./api/orgsDataDocks.js";
 export { PetiteRequete } from "./api/petiteRequete.js";
 export type { PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions } from "./api/petiteRequete.js";
 export type { PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions } from "./api/petiteRequete.js";
 export type { PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions } from "./api/petiteRequete.js";
 export type { PetiteRequeteListHarborTinyQueryHistoryOptions } from "./api/petiteRequete.js";
 export type { PetiteRequeteListHarborTinyQueryQueriesOptions } from "./api/petiteRequete.js";
-export type { PetiteRequeteCancelQueryHandlerOptions } from "./api/petiteRequete.js";
 export type { PetiteRequeteRetrieveTinyQueryResultOptions } from "./api/petiteRequete.js";
+export type { PetiteRequeteRetrieveTinyQueryRunOptions } from "./api/petiteRequete.js";
 export type { PetiteRequeteRetrieveTinyQuerySchemaOptions } from "./api/petiteRequete.js";
 export { Pipelines } from "./api/pipelines.js";
 export type { PipelinesListOptions } from "./api/pipelines.js";
-export type { PipelinesGetPipelinesStatsOptions } from "./api/pipelines.js";
 export type { PipelinesCountPipelineRefsOptions } from "./api/pipelines.js";
-export type { PipelinesListRunLogsOptions } from "./api/pipelines.js";
 export type { PipelinesListRefsListOptions } from "./api/pipelines.js";
+export { PipelinesRuns } from "./api/pipelinesRuns.js";
+export type { PipelinesRunsListLogsOptions } from "./api/pipelinesRuns.js";
+export { PipelinesStatsApi } from "./api/pipelinesStatsApi.js";
+export type { PipelinesStatsApiGetPipelinesStatsOptions } from "./api/pipelinesStatsApi.js";
 export { PostgresqlCreatePostgresqlDataContainer } from "./api/postgresqlCreatePostgresqlDataContainer.js";
 export { PostgresqlGetPostgresqlDataContainer } from "./api/postgresqlGetPostgresqlDataContainer.js";
 export { Quotas } from "./api/quotas.js";
 export { RedeemInvitation } from "./api/redeemInvitation.js";
 export { RegisterInvitation } from "./api/registerInvitation.js";
 export { Registries } from "./api/registries.js";
-export { Registry } from "./api/registry.js";
-export type { RegistryRetrieveTokenOptions } from "./api/registry.js";
 export { RegistryProjects } from "./api/registryProjects.js";
 export { RegistryViews } from "./api/registryViews.js";
-export type { RegistryViewsRetrieveOrganizationHarborRegistryProjectImageScanOptions } from "./api/registryViews.js";
-export type { RegistryViewsScanOrganizationHarborRegistryProjectImageOptions } from "./api/registryViews.js";
+export { RegistryViewsProjects } from "./api/registryViewsProjects.js";
+export { RegistryViewsProjectsImages } from "./api/registryViewsProjectsImages.js";
+export type { RegistryViewsProjectsImagesRetrieveScanOptions } from "./api/registryViewsProjectsImages.js";
+export type { RegistryViewsProjectsImagesScanOptions } from "./api/registryViewsProjectsImages.js";
 export { ResendInvitation } from "./api/resendInvitation.js";
 export { RevokeInvitation } from "./api/revokeInvitation.js";
 export { S3LongLivedKeys } from "./api/s3LongLivedKeys.js";
-export type { S3LongLivedKeysListHarborS3KeysOptions } from "./api/s3LongLivedKeys.js";
-export type { S3LongLivedKeysRevokeS3KeyOptions } from "./api/s3LongLivedKeys.js";
+export { S3LongLivedKeysS3Keys } from "./api/s3LongLivedKeysS3Keys.js";
+export type { S3LongLivedKeysS3KeysListOptions } from "./api/s3LongLivedKeysS3Keys.js";
+export type { S3LongLivedKeysS3KeysRevokeOptions } from "./api/s3LongLivedKeysS3Keys.js";
 export { S3Sessions } from "./api/s3Sessions.js";
 export type { S3SessionsCreateOptions } from "./api/s3Sessions.js";
 export { SapienceResources } from "./api/sapienceResources.js";
@@ -420,18 +485,26 @@ export type { SecretsDeleteDirectoryOptions } from "./api/secrets.js";
 export { SecurityApi } from "./api/securityApi.js";
 export type { SecurityApiListOrgContextualRestrictionsOptions } from "./api/securityApi.js";
 export type { SecurityApiCreateOrgContextualRestrictionOptions } from "./api/securityApi.js";
+export { SecuritySettings } from "./api/securitySettings.js";
+export { SecurityPolicies } from "./api/securityPolicies.js";
 export { ServiceAccounts } from "./api/serviceAccounts.js";
 export type { ServiceAccountsListOptions } from "./api/serviceAccounts.js";
+export { ServiceAccountsAttributes } from "./api/serviceAccountsAttributes.js";
+export { ServiceAccountsCrd } from "./api/serviceAccountsCrd.js";
 export { ServiceLinks } from "./api/serviceLinks.js";
 export { SharedModels } from "./api/sharedModels.js";
 export { SuperCatalogExposureHandlers } from "./api/superCatalogExposureHandlers.js";
 export { SuperCatalogHandlers } from "./api/superCatalogHandlers.js";
+export { SuperDataAccessHandlers } from "./api/superDataAccessHandlers.js";
+export type { SuperDataAccessHandlersRetrieveOrgDataDockDataAccessEffectiveOptions } from "./api/superDataAccessHandlers.js";
 export { SuperInternetExposureHandlers } from "./api/superInternetExposureHandlers.js";
 export { SuperOrganizationsListUsers } from "./api/superOrganizationsListUsers.js";
 export { SuperResourceGroupsHandlers } from "./api/superResourceGroupsHandlers.js";
 export { SuperSearchHandlers } from "./api/superSearchHandlers.js";
 export { Support } from "./api/support.js";
-export type { SupportListTicketsOptions } from "./api/support.js";
+export { SupportTickets } from "./api/supportTickets.js";
+export type { SupportTicketsListOptions } from "./api/supportTickets.js";
+export { SupportTicketsMessages } from "./api/supportTicketsMessages.js";
 export { TableClassifications } from "./api/tableClassifications.js";
 export { TerraformRegistry } from "./api/terraformRegistry.js";
 export { TokenUsage } from "./api/tokenUsage.js";
@@ -439,15 +512,22 @@ export type { TokenUsageListByModelOptions } from "./api/tokenUsage.js";
 export type { TokenUsageListByPrincipalOptions } from "./api/tokenUsage.js";
 export type { TokenUsageRetrieveReportOptions } from "./api/tokenUsage.js";
 export type { TokenUsageRetrieveSummaryOptions } from "./api/tokenUsage.js";
-export type { TokenUsageListTimeseriesByModelOptions } from "./api/tokenUsage.js";
-export type { TokenUsageListTimeseriesByPrincipalOptions } from "./api/tokenUsage.js";
+export { TokenUsageTimeseries } from "./api/tokenUsageTimeseries.js";
+export type { TokenUsageTimeseriesListByModelOptions } from "./api/tokenUsageTimeseries.js";
+export type { TokenUsageTimeseriesListByPrincipalOptions } from "./api/tokenUsageTimeseries.js";
 export { TrinoConnectors } from "./api/trinoConnectors.js";
 export { UnifiedCatalog } from "./api/unifiedCatalog.js";
 export type { UnifiedCatalogRetrieveOptions } from "./api/unifiedCatalog.js";
 export { UserAttributes } from "./api/userAttributes.js";
 export { VerifySignupRequest } from "./api/verifySignupRequest.js";
+export { VirtualMachineUsers } from "./api/virtualMachineUsers.js";
+export type { VirtualMachineUsersListOrganizationVirtualMachineUsersOptions } from "./api/virtualMachineUsers.js";
+export { VirtualMachines } from "./api/virtualMachines.js";
+export type { VirtualMachinesListOptions } from "./api/virtualMachines.js";
 export { WorkloadSecurity } from "./api/workloadSecurity.js";
 export type { WorkloadSecurityListRestartsOptions } from "./api/workloadSecurity.js";
+export { WorkloadSecuritySettings } from "./api/workloadSecuritySettings.js";
+export { WorkloadSecurityWorkloads } from "./api/workloadSecurityWorkloads.js";
 export { WorkstationTemplates } from "./api/workstationTemplates.js";
 
 export type HyperfluidOptions = {
@@ -546,12 +626,12 @@ export class Hyperfluid {
   private _computeDocks?: ComputeDocks;
   private _consoleConfig?: ConsoleConfig;
   private _containerApps?: ContainerApps;
+  private _containerAppsGitSource?: ContainerAppsGitSource;
   private _converters?: Converters;
   private _crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable?: CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable;
   private _crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers?: CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers;
   private _createInvitation?: CreateInvitation;
   private _createSignupRequest?: CreateSignupRequest;
-  private _dagsters?: Dagsters;
   private _dashboards?: Dashboards;
   private _dataDocks?: DataDocks;
   private _declineInvitation?: DeclineInvitation;
@@ -615,7 +695,6 @@ export class Hyperfluid {
   private _modelCatalog?: ModelCatalog;
   private _modelServing?: ModelServing;
   private _monitoring?: Monitoring;
-  private _newsletter?: Newsletter;
   private _nextflow?: Nextflow;
   private _ontology?: Ontology;
   private _openData?: OpenData;
@@ -631,7 +710,6 @@ export class Hyperfluid {
   private _redeemInvitation?: RedeemInvitation;
   private _registerInvitation?: RegisterInvitation;
   private _registries?: Registries;
-  private _registry?: Registry;
   private _registryProjects?: RegistryProjects;
   private _registryViews?: RegistryViews;
   private _resendInvitation?: ResendInvitation;
@@ -641,11 +719,13 @@ export class Hyperfluid {
   private _sapienceResources?: SapienceResources;
   private _secrets?: Secrets;
   private _securityApi?: SecurityApi;
+  private _securityPolicies?: SecurityPolicies;
   private _serviceAccounts?: ServiceAccounts;
   private _serviceLinks?: ServiceLinks;
   private _sharedModels?: SharedModels;
   private _superCatalogExposureHandlers?: SuperCatalogExposureHandlers;
   private _superCatalogHandlers?: SuperCatalogHandlers;
+  private _superDataAccessHandlers?: SuperDataAccessHandlers;
   private _superInternetExposureHandlers?: SuperInternetExposureHandlers;
   private _superOrganizationsListUsers?: SuperOrganizationsListUsers;
   private _superResourceGroupsHandlers?: SuperResourceGroupsHandlers;
@@ -658,6 +738,8 @@ export class Hyperfluid {
   private _unifiedCatalog?: UnifiedCatalog;
   private _userAttributes?: UserAttributes;
   private _verifySignupRequest?: VerifySignupRequest;
+  private _virtualMachineUsers?: VirtualMachineUsers;
+  private _virtualMachines?: VirtualMachines;
   private _workloadSecurity?: WorkloadSecurity;
   private _workstationTemplates?: WorkstationTemplates;
 
@@ -823,6 +905,12 @@ export class Hyperfluid {
     return this._containerApps;
   }
 
+  /** The container apps git source API. */
+  public get containerAppsGitSource(): ContainerAppsGitSource {
+    this._containerAppsGitSource ??= new ContainerAppsGitSource(this.requestCtx);
+    return this._containerAppsGitSource;
+  }
+
   /** The converters API. */
   public get converters(): Converters {
     this._converters ??= new Converters(this.requestCtx);
@@ -857,12 +945,6 @@ export class Hyperfluid {
   public get createSignupRequest(): CreateSignupRequest {
     this._createSignupRequest ??= new CreateSignupRequest(this.requestCtx);
     return this._createSignupRequest;
-  }
-
-  /** The dagsters API. */
-  public get dagsters(): Dagsters {
-    this._dagsters ??= new Dagsters(this.requestCtx);
-    return this._dagsters;
   }
 
   /** The dashboards API. */
@@ -1257,12 +1339,6 @@ export class Hyperfluid {
     return this._monitoring;
   }
 
-  /** The newsletter API. */
-  public get newsletter(): Newsletter {
-    this._newsletter ??= new Newsletter(this.requestCtx);
-    return this._newsletter;
-  }
-
   /** The nextflow API. */
   public get nextflow(): Nextflow {
     this._nextflow ??= new Nextflow(this.requestCtx);
@@ -1355,12 +1431,6 @@ export class Hyperfluid {
     return this._registries;
   }
 
-  /** The registry API. */
-  public get registry(): Registry {
-    this._registry ??= new Registry(this.requestCtx);
-    return this._registry;
-  }
-
   /** The registry projects API. */
   public get registryProjects(): RegistryProjects {
     this._registryProjects ??= new RegistryProjects(this.requestCtx);
@@ -1415,6 +1485,12 @@ export class Hyperfluid {
     return this._securityApi;
   }
 
+  /** The security policies API. */
+  public get securityPolicies(): SecurityPolicies {
+    this._securityPolicies ??= new SecurityPolicies(this.requestCtx);
+    return this._securityPolicies;
+  }
+
   /** The service accounts API. */
   public get serviceAccounts(): ServiceAccounts {
     this._serviceAccounts ??= new ServiceAccounts(this.requestCtx);
@@ -1445,6 +1521,12 @@ export class Hyperfluid {
   public get superCatalogHandlers(): SuperCatalogHandlers {
     this._superCatalogHandlers ??= new SuperCatalogHandlers(this.requestCtx);
     return this._superCatalogHandlers;
+  }
+
+  /** The super data access handlers API. */
+  public get superDataAccessHandlers(): SuperDataAccessHandlers {
+    this._superDataAccessHandlers ??= new SuperDataAccessHandlers(this.requestCtx);
+    return this._superDataAccessHandlers;
   }
 
   /** The super internet exposure handlers API. */
@@ -1523,6 +1605,18 @@ export class Hyperfluid {
   public get verifySignupRequest(): VerifySignupRequest {
     this._verifySignupRequest ??= new VerifySignupRequest(this.requestCtx);
     return this._verifySignupRequest;
+  }
+
+  /** The virtual machine users API. */
+  public get virtualMachineUsers(): VirtualMachineUsers {
+    this._virtualMachineUsers ??= new VirtualMachineUsers(this.requestCtx);
+    return this._virtualMachineUsers;
+  }
+
+  /** The virtual machines API. */
+  public get virtualMachines(): VirtualMachines {
+    this._virtualMachines ??= new VirtualMachines(this.requestCtx);
+    return this._virtualMachines;
   }
 
   /** The workload security API. */

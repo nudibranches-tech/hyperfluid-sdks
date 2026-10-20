@@ -26,6 +26,7 @@ export class Bifrost {
   ): APIPromise<BifrostFeatureStatusResponse> {
     const request = new HyperfluidRequest("GET", "/api/v1/bifrost/features");
 
+    request.setSecurity([]);
     return request.send(
       this.requestCtx,
       BifrostFeatureStatusResponseSerializer.parse,
@@ -37,6 +38,7 @@ export class Bifrost {
   public retrieveInfo(requestOptions?: RequestOptions): APIPromise<BifrostInfoResponse> {
     const request = new HyperfluidRequest("GET", "/api/v1/bifrost/info");
 
+    request.setSecurity([]);
     return request.send(
       this.requestCtx,
       BifrostInfoResponseSerializer.parse,

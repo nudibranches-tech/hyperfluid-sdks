@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface RevokedS3Key {
   /**
@@ -16,7 +22,8 @@ export interface RevokedS3Key {
 
 /** Converts `RevokedS3Key` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RevokedS3KeySerializer = {
-  parse(json: any): RevokedS3Key {
+  parse(json: any, path = "$"): RevokedS3Key {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "also_revoked",
@@ -24,10 +31,19 @@ export const RevokedS3KeySerializer = {
         "id",
         "revoked_at",
       ]),
-      alsoRevoked: json["also_revoked"],
-      effectiveWithinSeconds: json["effective_within_seconds"],
-      id: json["id"],
-      revokedAt: parseDateTime(json["revoked_at"]),
+      alsoRevoked: decodeList(
+        json["also_revoked"],
+        path,
+        "also_revoked",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      effectiveWithinSeconds: decodeInteger(
+        json["effective_within_seconds"],
+        path,
+        "effective_within_seconds"
+      ),
+      id: decodeString(json["id"], path, "id"),
+      revokedAt: decodeDateTime(json["revoked_at"], path, "revoked_at"),
     };
   },
 

@@ -1,6 +1,14 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type QueryResultColumn,
   QueryResultColumnSerializer,
 } from "./queryResultColumn.js";
@@ -17,7 +25,8 @@ export interface QueryResult {
 
 /** Converts `QueryResult` values from (`parse`) and to (`serialize`) their JSON form. */
 export const QueryResultSerializer = {
-  parse(json: any): QueryResult {
+  parse(json: any, path = "$"): QueryResult {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "columns",
@@ -28,15 +37,28 @@ export const QueryResultSerializer = {
         "total_rows",
         "trino_query_id",
       ]),
-      columns: json["columns"].map((item: any) =>
-        QueryResultColumnSerializer.parse(item)
+      columns: decodeList(
+        json["columns"],
+        path,
+        "columns",
+        (item: any, p: string, i: number) =>
+          QueryResultColumnSerializer.parse(item, decodePath(p, i))
       ),
-      executionTimeMs: json["execution_time_ms"],
-      hasMore: json["has_more"],
-      queryId: json["query_id"],
-      rows: json["rows"],
-      totalRows: json["total_rows"],
-      trinoQueryId: json["trino_query_id"],
+      executionTimeMs: decodeInteger(
+        json["execution_time_ms"],
+        path,
+        "execution_time_ms"
+      ),
+      hasMore: decodeBoolean(json["has_more"], path, "has_more"),
+      queryId: decodeString(json["query_id"], path, "query_id"),
+      rows: decodeList(json["rows"], path, "rows", (item: any, p: string, i: number) =>
+        decodeList(item, p, i, (item: any) => item)
+      ),
+      totalRows: decodeInteger(json["total_rows"], path, "total_rows"),
+      trinoQueryId:
+        json["trino_query_id"] != null
+          ? decodeString(json["trino_query_id"], path, "trino_query_id")
+          : json["trino_query_id"],
     };
   },
 

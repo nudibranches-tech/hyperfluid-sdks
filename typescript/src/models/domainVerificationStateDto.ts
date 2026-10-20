@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const DomainVerificationStateDto = {
   Pending: "pending",
@@ -10,8 +11,8 @@ export type DomainVerificationStateDto =
 
 /** Converts `DomainVerificationStateDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DomainVerificationStateDtoSerializer = {
-  parse(json: any): DomainVerificationStateDto {
-    return json;
+  parse(json: any, path = "$"): DomainVerificationStateDto {
+    return decodeString(json, path);
   },
 
   serialize(value: DomainVerificationStateDto): any {

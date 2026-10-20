@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface PrepareArchiveImportRequest {
   /** Staging bucket the archive object is uploaded to (same Harbor). */
@@ -14,7 +15,8 @@ export interface PrepareArchiveImportRequest {
 
 /** Converts `PrepareArchiveImportRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PrepareArchiveImportRequestSerializer = {
-  parse(json: any): PrepareArchiveImportRequest {
+  parse(json: any, path = "$"): PrepareArchiveImportRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "destination_bucket_name",
@@ -22,10 +24,21 @@ export const PrepareArchiveImportRequestSerializer = {
         "destination_file_path",
         "file_size",
       ]),
-      destinationBucketName: json["destination_bucket_name"],
-      destinationFileName: json["destination_file_name"],
-      destinationFilePath: json["destination_file_path"],
-      fileSize: json["file_size"],
+      destinationBucketName: decodeString(
+        json["destination_bucket_name"],
+        path,
+        "destination_bucket_name"
+      ),
+      destinationFileName: decodeString(
+        json["destination_file_name"],
+        path,
+        "destination_file_name"
+      ),
+      destinationFilePath:
+        json["destination_file_path"] != null
+          ? decodeString(json["destination_file_path"], path, "destination_file_path")
+          : json["destination_file_path"],
+      fileSize: decodeInteger(json["file_size"], path, "file_size"),
     };
   },
 

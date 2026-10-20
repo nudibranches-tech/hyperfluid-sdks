@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type PipelineFieldReferenceBucketVariant,
   PipelineFieldReferenceBucketVariantSerializer,
@@ -53,26 +54,27 @@ export type PipelineFieldReference =
 
 /** Converts `PipelineFieldReference` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineFieldReferenceSerializer = {
-  parse(json: any): PipelineFieldReference {
+  parse(json: any, path = "$"): PipelineFieldReference {
+    decodeObject(json, path);
     switch (json["kind"]) {
       case "bucket":
         return {
-          ...PipelineFieldReferenceBucketVariantSerializer.parse(json),
+          ...PipelineFieldReferenceBucketVariantSerializer.parse(json, path),
           kind: "bucket",
         };
       case "shared_model":
         return {
-          ...PipelineFieldReferenceSharedModelVariantSerializer.parse(json),
+          ...PipelineFieldReferenceSharedModelVariantSerializer.parse(json, path),
           kind: "shared_model",
         };
       case "table":
         return {
-          ...PipelineFieldReferenceTableVariantSerializer.parse(json),
+          ...PipelineFieldReferenceTableVariantSerializer.parse(json, path),
           kind: "table",
         };
       case "credential":
         return {
-          ...PipelineFieldReferenceCredentialVariantSerializer.parse(json),
+          ...PipelineFieldReferenceCredentialVariantSerializer.parse(json, path),
           kind: "credential",
         };
       default:

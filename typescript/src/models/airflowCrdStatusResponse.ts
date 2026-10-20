@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Operator-owned runtime state read straight off the `Airflow` CR status —
  * the fields the console DB does not cache (task namespace, network mode,
@@ -40,7 +41,8 @@ export interface AirflowCrdStatusResponse {
 
 /** Converts `AirflowCrdStatusResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AirflowCrdStatusResponseSerializer = {
-  parse(json: any): AirflowCrdStatusResponse {
+  parse(json: any, path = "$"): AirflowCrdStatusResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "dag_bucket",
@@ -54,16 +56,42 @@ export const AirflowCrdStatusResponseSerializer = {
         "unresolved_allowlists",
         "web_url",
       ]),
-      dagBucket: json["dag_bucket"],
-      message: json["message"],
-      networkMode: json["network_mode"],
-      phase: json["phase"],
-      publicHost: json["public_host"],
-      serviceAccount: json["service_account"],
-      specObserved: json["spec_observed"],
-      taskNamespace: json["task_namespace"],
-      unresolvedAllowlists: json["unresolved_allowlists"],
-      webUrl: json["web_url"],
+      dagBucket:
+        json["dag_bucket"] != null
+          ? decodeString(json["dag_bucket"], path, "dag_bucket")
+          : json["dag_bucket"],
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      networkMode:
+        json["network_mode"] != null
+          ? decodeString(json["network_mode"], path, "network_mode")
+          : json["network_mode"],
+      phase: decodeString(json["phase"], path, "phase"),
+      publicHost:
+        json["public_host"] != null
+          ? decodeString(json["public_host"], path, "public_host")
+          : json["public_host"],
+      serviceAccount:
+        json["service_account"] != null
+          ? decodeString(json["service_account"], path, "service_account")
+          : json["service_account"],
+      specObserved: decodeBoolean(json["spec_observed"], path, "spec_observed"),
+      taskNamespace:
+        json["task_namespace"] != null
+          ? decodeString(json["task_namespace"], path, "task_namespace")
+          : json["task_namespace"],
+      unresolvedAllowlists: decodeList(
+        json["unresolved_allowlists"],
+        path,
+        "unresolved_allowlists",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      webUrl:
+        json["web_url"] != null
+          ? decodeString(json["web_url"], path, "web_url")
+          : json["web_url"],
     };
   },
 

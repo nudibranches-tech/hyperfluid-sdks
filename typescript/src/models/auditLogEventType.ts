@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const AuditLogEventType = {
   DataDockOpaEvaluation: "data_dock_opa_evaluation",
@@ -16,6 +17,10 @@ export const AuditLogEventType = {
   WorkstationTerminalCommand: "workstation_terminal_command",
   WorkstationPreviewSession: "workstation_preview_session",
   ManagedPostgresqlImportCreated: "managed_postgresql_import_created",
+  VirtualMachineConsoleSession: "virtual_machine_console_session",
+  ContainerAppImageSynced: "container_app_image_synced",
+  ObjectStorageOwnerKeyRevealed: "object_storage_owner_key_revealed",
+  ObjectStorageUsageCollected: "object_storage_usage_collected",
 } as const;
 export type AuditLogEventType =
   | (typeof AuditLogEventType)[keyof typeof AuditLogEventType]
@@ -23,8 +28,8 @@ export type AuditLogEventType =
 
 /** Converts `AuditLogEventType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventTypeSerializer = {
-  parse(json: any): AuditLogEventType {
-    return json;
+  parse(json: any, path = "$"): AuditLogEventType {
+    return decodeString(json, path);
   },
 
   serialize(value: AuditLogEventType): any {

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreateFakerSchemaRequest {
   description: string;
@@ -8,11 +9,12 @@ export interface CreateFakerSchemaRequest {
 
 /** Converts `CreateFakerSchemaRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateFakerSchemaRequestSerializer = {
-  parse(json: any): CreateFakerSchemaRequest {
+  parse(json: any, path = "$"): CreateFakerSchemaRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["description", "name"]),
-      description: json["description"],
-      name: json["name"],
+      description: decodeString(json["description"], path, "description"),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

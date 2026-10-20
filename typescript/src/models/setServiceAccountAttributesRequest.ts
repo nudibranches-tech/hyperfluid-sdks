@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /** Replaces the account's whole attribute set. */
 export interface SetServiceAccountAttributesRequest {
   /**
@@ -11,10 +12,16 @@ export interface SetServiceAccountAttributesRequest {
 
 /** Converts `SetServiceAccountAttributesRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SetServiceAccountAttributesRequestSerializer = {
-  parse(json: any): SetServiceAccountAttributesRequest {
+  parse(json: any, path = "$"): SetServiceAccountAttributesRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["attributes"]),
-      attributes: json["attributes"],
+      attributes: decodeList(
+        json["attributes"],
+        path,
+        "attributes",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

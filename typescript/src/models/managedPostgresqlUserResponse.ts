@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeList, decodeObject, decodeString } from "../decode.js";
 
 export interface ManagedPostgresqlUserResponse {
   conditions?: unknown | undefined;
@@ -20,7 +20,8 @@ export interface ManagedPostgresqlUserResponse {
 
 /** Converts `ManagedPostgresqlUserResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlUserResponseSerializer = {
-  parse(json: any): ManagedPostgresqlUserResponse {
+  parse(json: any, path = "$"): ManagedPostgresqlUserResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "conditions",
@@ -38,18 +39,37 @@ export const ManagedPostgresqlUserResponseSerializer = {
         "username",
       ]),
       conditions: json["conditions"],
-      createdAt: parseDateTime(json["created_at"]),
-      description: json["description"],
-      id: json["id"],
-      managedPostgresqlId: json["managed_postgresql_id"],
-      observedPermissionLevel: json["observed_permission_level"],
-      organizationId: json["organization_id"],
-      permissionLevel: json["permission_level"],
-      phase: json["phase"],
-      slug: json["slug"],
-      tags: json["tags"],
-      updatedAt: parseDateTime(json["updated_at"]),
-      username: json["username"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      id: decodeString(json["id"], path, "id"),
+      managedPostgresqlId: decodeString(
+        json["managed_postgresql_id"],
+        path,
+        "managed_postgresql_id"
+      ),
+      observedPermissionLevel:
+        json["observed_permission_level"] != null
+          ? decodeString(
+              json["observed_permission_level"],
+              path,
+              "observed_permission_level"
+            )
+          : json["observed_permission_level"],
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      permissionLevel: decodeString(json["permission_level"], path, "permission_level"),
+      phase:
+        json["phase"] != null
+          ? decodeString(json["phase"], path, "phase")
+          : json["phase"],
+      slug: decodeString(json["slug"], path, "slug"),
+      tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
+      username: decodeString(json["username"], path, "username"),
     };
   },
 

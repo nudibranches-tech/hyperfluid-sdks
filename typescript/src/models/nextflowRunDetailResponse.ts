@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 /**
  * A run's DB row plus the fields only the CR carries: the spec's
  * pipeline-execution parameters (never mirrored to the DB) and the status
@@ -40,7 +47,8 @@ export interface NextflowRunDetailResponse {
 
 /** Converts `NextflowRunDetailResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NextflowRunDetailResponseSerializer = {
-  parse(json: any): NextflowRunDetailResponse {
+  parse(json: any, path = "$"): NextflowRunDetailResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "cleanup",
@@ -67,35 +75,73 @@ export const NextflowRunDetailResponseSerializer = {
         "timeout_minutes",
         "updated_at",
       ]),
-      cleanup: json["cleanup"],
-      createdAt: parseDateTime(json["created_at"]),
-      exitCode: json["exit_code"],
+      cleanup:
+        json["cleanup"] != null
+          ? decodeBoolean(json["cleanup"], path, "cleanup")
+          : json["cleanup"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      exitCode:
+        json["exit_code"] != null
+          ? decodeInteger(json["exit_code"], path, "exit_code")
+          : json["exit_code"],
       finishedAt:
         json["finished_at"] != null
-          ? parseDateTime(json["finished_at"])
+          ? decodeDateTime(json["finished_at"], path, "finished_at")
           : json["finished_at"],
-      harborId: json["harbor_id"],
-      headJob: json["head_job"],
-      id: json["id"],
-      launchRoot: json["launch_root"],
-      launchedBy: json["launched_by"],
-      message: json["message"],
-      name: json["name"],
-      nextflowId: json["nextflow_id"],
-      organizationId: json["organization_id"],
-      params: json["params"],
-      pipeline: json["pipeline"],
-      profiles: json["profiles"],
-      resumeFrom: json["resume_from"],
-      revision: json["revision"],
-      sessionId: json["session_id"],
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      headJob:
+        json["head_job"] != null
+          ? decodeString(json["head_job"], path, "head_job")
+          : json["head_job"],
+      id: decodeString(json["id"], path, "id"),
+      launchRoot:
+        json["launch_root"] != null
+          ? decodeString(json["launch_root"], path, "launch_root")
+          : json["launch_root"],
+      launchedBy:
+        json["launched_by"] != null
+          ? decodeString(json["launched_by"], path, "launched_by")
+          : json["launched_by"],
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      name: decodeString(json["name"], path, "name"),
+      nextflowId: decodeString(json["nextflow_id"], path, "nextflow_id"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      params:
+        json["params"] != null
+          ? decodeString(json["params"], path, "params")
+          : json["params"],
+      pipeline: decodeString(json["pipeline"], path, "pipeline"),
+      profiles: decodeList(
+        json["profiles"],
+        path,
+        "profiles",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      resumeFrom:
+        json["resume_from"] != null
+          ? decodeString(json["resume_from"], path, "resume_from")
+          : json["resume_from"],
+      revision:
+        json["revision"] != null
+          ? decodeString(json["revision"], path, "revision")
+          : json["revision"],
+      sessionId:
+        json["session_id"] != null
+          ? decodeString(json["session_id"], path, "session_id")
+          : json["session_id"],
       startedAt:
         json["started_at"] != null
-          ? parseDateTime(json["started_at"])
+          ? decodeDateTime(json["started_at"], path, "started_at")
           : json["started_at"],
-      status: json["status"],
-      timeoutMinutes: json["timeout_minutes"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      status: decodeString(json["status"], path, "status"),
+      timeoutMinutes:
+        json["timeout_minutes"] != null
+          ? decodeInteger(json["timeout_minutes"], path, "timeout_minutes")
+          : json["timeout_minutes"],
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

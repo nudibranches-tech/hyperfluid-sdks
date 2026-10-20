@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeList,
+  decodeNumber,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type SensitivityLevel, SensitivityLevelSerializer } from "./sensitivityLevel.js";
 /** Response for AI classification result. */
 export interface AiClassificationResultResponse {
@@ -12,7 +19,8 @@ export interface AiClassificationResultResponse {
 
 /** Converts `AiClassificationResultResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiClassificationResultResponseSerializer = {
-  parse(json: any): AiClassificationResultResponse {
+  parse(json: any, path = "$"): AiClassificationResultResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "compliance_tags",
@@ -21,11 +29,19 @@ export const AiClassificationResultResponseSerializer = {
         "sensitivity",
         "table_fqdn",
       ]),
-      complianceTags: json["compliance_tags"],
-      confidence: json["confidence"],
-      reasoning: json["reasoning"],
-      sensitivity: SensitivityLevelSerializer.parse(json["sensitivity"]),
-      tableFqdn: json["table_fqdn"],
+      complianceTags: decodeList(
+        json["compliance_tags"],
+        path,
+        "compliance_tags",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      confidence: decodeNumber(json["confidence"], path, "confidence"),
+      reasoning: decodeString(json["reasoning"], path, "reasoning"),
+      sensitivity: SensitivityLevelSerializer.parse(
+        json["sensitivity"],
+        decodePath(path, "sensitivity")
+      ),
+      tableFqdn: decodeString(json["table_fqdn"], path, "table_fqdn"),
     };
   },
 

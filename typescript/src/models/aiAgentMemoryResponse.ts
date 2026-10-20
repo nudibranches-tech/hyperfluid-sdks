@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject } from "../decode.js";
 /**
  * Whether this agent has its conversation memory, as the POD reports it.
  *
@@ -34,11 +35,18 @@ export interface AiAgentMemoryResponse {
 
 /** Converts `AiAgentMemoryResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentMemoryResponseSerializer = {
-  parse(json: any): AiAgentMemoryResponse {
+  parse(json: any, path = "$"): AiAgentMemoryResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["configured", "connected"]),
-      configured: json["configured"],
-      connected: json["connected"],
+      configured:
+        json["configured"] != null
+          ? decodeBoolean(json["configured"], path, "configured")
+          : undefined,
+      connected:
+        json["connected"] != null
+          ? decodeBoolean(json["connected"], path, "connected")
+          : undefined,
     };
   },
 

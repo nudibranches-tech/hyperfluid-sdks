@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type AtlasVerification,
   AtlasVerificationSerializer,
 } from "./atlasVerification.js";
@@ -25,7 +32,8 @@ export interface AtlasArticleSummary {
 
 /** Converts `AtlasArticleSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasArticleSummarySerializer = {
-  parse(json: any): AtlasArticleSummary {
+  parse(json: any, path = "$"): AtlasArticleSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "aliases",
@@ -44,21 +52,65 @@ export const AtlasArticleSummarySerializer = {
         "title",
         "verification",
       ]),
-      aliases: json["aliases"],
-      capabilityIds: json["capability_ids"],
-      id: json["id"],
-      kind: json["kind"],
-      locale: json["locale"],
-      path: json["path"],
-      personas: json["personas"],
-      readingMinutes: json["reading_minutes"],
-      related: json["related"],
-      routeRefs: json["route_refs"],
-      services: json["services"],
-      sourcePaths: json["source_paths"],
-      summary: json["summary"],
-      title: json["title"],
-      verification: AtlasVerificationSerializer.parse(json["verification"]),
+      aliases:
+        json["aliases"] != null
+          ? decodeList(
+              json["aliases"],
+              path,
+              "aliases",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      capabilityIds: decodeList(
+        json["capability_ids"],
+        path,
+        "capability_ids",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      id: decodeString(json["id"], path, "id"),
+      kind: decodeString(json["kind"], path, "kind"),
+      locale: decodeString(json["locale"], path, "locale"),
+      path: decodeString(json["path"], path, "path"),
+      personas: decodeList(
+        json["personas"],
+        path,
+        "personas",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      readingMinutes: decodeInteger(json["reading_minutes"], path, "reading_minutes"),
+      related: decodeList(
+        json["related"],
+        path,
+        "related",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      routeRefs:
+        json["route_refs"] != null
+          ? decodeList(
+              json["route_refs"],
+              path,
+              "route_refs",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      services: decodeList(
+        json["services"],
+        path,
+        "services",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      sourcePaths: decodeList(
+        json["source_paths"],
+        path,
+        "source_paths",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      summary: decodeString(json["summary"], path, "summary"),
+      title: decodeString(json["title"], path, "title"),
+      verification: AtlasVerificationSerializer.parse(
+        json["verification"],
+        decodePath(path, "verification")
+      ),
     };
   },
 

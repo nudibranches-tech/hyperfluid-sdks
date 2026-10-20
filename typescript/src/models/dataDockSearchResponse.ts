@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type DataDockSearchResultItem,
   DataDockSearchResultItemSerializer,
@@ -13,14 +14,19 @@ export interface DataDockSearchResponse {
 
 /** Converts `DataDockSearchResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockSearchResponseSerializer = {
-  parse(json: any): DataDockSearchResponse {
+  parse(json: any, path = "$"): DataDockSearchResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["results", "took_ms", "total"]),
-      results: json["results"].map((item: any) =>
-        DataDockSearchResultItemSerializer.parse(item)
+      results: decodeList(
+        json["results"],
+        path,
+        "results",
+        (item: any, p: string, i: number) =>
+          DataDockSearchResultItemSerializer.parse(item, decodePath(p, i))
       ),
-      tookMs: json["took_ms"],
-      total: json["total"],
+      tookMs: decodeInteger(json["took_ms"], path, "took_ms"),
+      total: decodeInteger(json["total"], path, "total"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type Condition, ConditionSerializer } from "./condition.js";
 /**
  * An org-global authorization guardrail (the restrictive counterpart to a
@@ -31,7 +32,8 @@ export interface OrganizationPolicy {
 
 /** Converts `OrganizationPolicy` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OrganizationPolicySerializer = {
-  parse(json: any): OrganizationPolicy {
+  parse(json: any, path = "$"): OrganizationPolicy {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "action",
@@ -43,16 +45,26 @@ export const OrganizationPolicySerializer = {
         "resource_type",
         "resource_uuid",
       ]),
-      action: json["action"],
-      description: json["description"],
-      id: json["id"],
-      organizationId: json["organization_id"],
-      requirements: json["requirements"].map((item: any) =>
-        ConditionSerializer.parse(item)
+      action: decodeString(json["action"], path, "action"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      id: decodeString(json["id"], path, "id"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      requirements: decodeList(
+        json["requirements"],
+        path,
+        "requirements",
+        (item: any, p: string, i: number) =>
+          ConditionSerializer.parse(item, decodePath(p, i))
       ),
-      resourceId: json["resource_id"],
-      resourceType: json["resource_type"],
-      resourceUuid: json["resource_uuid"],
+      resourceId: decodeString(json["resource_id"], path, "resource_id"),
+      resourceType: decodeString(json["resource_type"], path, "resource_type"),
+      resourceUuid:
+        json["resource_uuid"] != null
+          ? decodeString(json["resource_uuid"], path, "resource_uuid")
+          : json["resource_uuid"],
     };
   },
 

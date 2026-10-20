@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface PrResponse {
   /** Branch the changes were pushed to. */
@@ -24,13 +25,17 @@ export interface PrResponse {
 
 /** Converts `PrResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PrResponseSerializer = {
-  parse(json: any): PrResponse {
+  parse(json: any, path = "$"): PrResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["branch", "number", "state", "url"]),
-      branch: json["branch"],
-      number: json["number"],
-      state: json["state"],
-      url: json["url"],
+      branch: decodeString(json["branch"], path, "branch"),
+      number:
+        json["number"] != null
+          ? decodeInteger(json["number"], path, "number")
+          : json["number"],
+      state: decodeString(json["state"], path, "state"),
+      url: decodeString(json["url"], path, "url"),
     };
   },
 

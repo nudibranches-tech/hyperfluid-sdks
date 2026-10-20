@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Visibility scope of a workstation template. */
 export const WorkstationTemplateScopeDto = {
   Platform: "platform",
@@ -11,8 +12,8 @@ export type WorkstationTemplateScopeDto =
 
 /** Converts `WorkstationTemplateScopeDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkstationTemplateScopeDtoSerializer = {
-  parse(json: any): WorkstationTemplateScopeDto {
-    return json;
+  parse(json: any, path = "$"): WorkstationTemplateScopeDto {
+    return decodeString(json, path);
   },
 
   serialize(value: WorkstationTemplateScopeDto): any {

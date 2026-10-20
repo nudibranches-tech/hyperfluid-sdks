@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type PipelineRunStatus,
   PipelineRunStatusSerializer,
@@ -46,7 +53,8 @@ export interface PipelineRun {
 
 /** Converts `PipelineRun` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineRunSerializer = {
-  parse(json: any): PipelineRun {
+  parse(json: any, path = "$"): PipelineRun {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "average_step_duration_millis",
@@ -64,20 +72,41 @@ export const PipelineRunSerializer = {
         "status",
         "updated_at",
       ]),
-      averageStepDurationMillis: json["average_step_duration_millis"],
-      createdAt: parseDateTime(json["created_at"]),
-      failures: json["failures"],
-      filesProcessed: json["files_processed"],
-      filesScanned: json["files_scanned"],
-      heartbeatLost: json["heartbeat_lost"],
-      id: json["id"],
-      lastHeartbeatAt: parseDateTime(json["last_heartbeat_at"]),
-      organizationId: json["organization_id"],
-      pipelineId: json["pipeline_id"],
-      podName: json["pod_name"],
-      runDurationMillis: json["run_duration_millis"],
-      status: PipelineRunStatusSerializer.parse(json["status"]),
-      updatedAt: parseDateTime(json["updated_at"]),
+      averageStepDurationMillis: decodeInteger(
+        json["average_step_duration_millis"],
+        path,
+        "average_step_duration_millis"
+      ),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      failures: decodeInteger(json["failures"], path, "failures"),
+      filesProcessed: decodeInteger(json["files_processed"], path, "files_processed"),
+      filesScanned: decodeInteger(json["files_scanned"], path, "files_scanned"),
+      heartbeatLost:
+        json["heartbeat_lost"] != null
+          ? decodeBoolean(json["heartbeat_lost"], path, "heartbeat_lost")
+          : undefined,
+      id: decodeString(json["id"], path, "id"),
+      lastHeartbeatAt: decodeDateTime(
+        json["last_heartbeat_at"],
+        path,
+        "last_heartbeat_at"
+      ),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      pipelineId: decodeString(json["pipeline_id"], path, "pipeline_id"),
+      podName:
+        json["pod_name"] != null
+          ? decodeString(json["pod_name"], path, "pod_name")
+          : json["pod_name"],
+      runDurationMillis: decodeInteger(
+        json["run_duration_millis"],
+        path,
+        "run_duration_millis"
+      ),
+      status: PipelineRunStatusSerializer.parse(
+        json["status"],
+        decodePath(path, "status")
+      ),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

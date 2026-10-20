@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Which workstation surface a recorded agent request came through. */
 export const AgentRequestKind = {
   Prompt: "prompt",
@@ -13,8 +14,8 @@ export type AgentRequestKind =
 
 /** Converts `AgentRequestKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AgentRequestKindSerializer = {
-  parse(json: any): AgentRequestKind {
-    return json;
+  parse(json: any, path = "$"): AgentRequestKind {
+    return decodeString(json, path);
   },
 
   serialize(value: AgentRequestKind): any {

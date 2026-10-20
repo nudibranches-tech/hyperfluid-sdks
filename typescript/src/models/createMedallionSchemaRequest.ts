@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 
 export interface CreateMedallionSchemaRequest {
   cdcEnabled?: boolean | null | undefined;
@@ -10,13 +11,21 @@ export interface CreateMedallionSchemaRequest {
 
 /** Converts `CreateMedallionSchemaRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateMedallionSchemaRequestSerializer = {
-  parse(json: any): CreateMedallionSchemaRequest {
+  parse(json: any, path = "$"): CreateMedallionSchemaRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["cdc_enabled", "description", "name", "tier"]),
-      cdcEnabled: json["cdc_enabled"],
-      description: json["description"],
-      name: json["name"],
-      tier: json["tier"],
+      cdcEnabled:
+        json["cdc_enabled"] != null
+          ? decodeBoolean(json["cdc_enabled"], path, "cdc_enabled")
+          : json["cdc_enabled"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      name: decodeString(json["name"], path, "name"),
+      tier:
+        json["tier"] != null ? decodeString(json["tier"], path, "tier") : json["tier"],
     };
   },
 

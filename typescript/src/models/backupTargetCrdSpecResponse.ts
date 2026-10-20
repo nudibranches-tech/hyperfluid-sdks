@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface BackupTargetCrdSpecResponse {
   accessKeySecretName: string;
@@ -15,7 +16,8 @@ export interface BackupTargetCrdSpecResponse {
 
 /** Converts `BackupTargetCrdSpecResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BackupTargetCrdSpecResponseSerializer = {
-  parse(json: any): BackupTargetCrdSpecResponse {
+  parse(json: any, path = "$"): BackupTargetCrdSpecResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "access_key_secret_name",
@@ -24,11 +26,19 @@ export const BackupTargetCrdSpecResponseSerializer = {
         "retention_days",
         "secret_access_key_secret_name",
       ]),
-      accessKeySecretName: json["access_key_secret_name"],
-      destinationPath: json["destination_path"],
-      endpointUrl: json["endpoint_url"],
-      retentionDays: json["retention_days"],
-      secretAccessKeySecretName: json["secret_access_key_secret_name"],
+      accessKeySecretName: decodeString(
+        json["access_key_secret_name"],
+        path,
+        "access_key_secret_name"
+      ),
+      destinationPath: decodeString(json["destination_path"], path, "destination_path"),
+      endpointUrl: decodeString(json["endpoint_url"], path, "endpoint_url"),
+      retentionDays: decodeInteger(json["retention_days"], path, "retention_days"),
+      secretAccessKeySecretName: decodeString(
+        json["secret_access_key_secret_name"],
+        path,
+        "secret_access_key_secret_name"
+      ),
     };
   },
 

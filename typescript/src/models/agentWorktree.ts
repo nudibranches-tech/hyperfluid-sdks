@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 
 export interface AgentWorktree {
   branch: string;
@@ -9,12 +10,13 @@ export interface AgentWorktree {
 
 /** Converts `AgentWorktree` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AgentWorktreeSerializer = {
-  parse(json: any): AgentWorktree {
+  parse(json: any, path = "$"): AgentWorktree {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["branch", "is_main", "path"]),
-      branch: json["branch"],
-      isMain: json["is_main"],
-      path: json["path"],
+      branch: decodeString(json["branch"], path, "branch"),
+      isMain: decodeBoolean(json["is_main"], path, "is_main"),
+      path: decodeString(json["path"], path, "path"),
     };
   },
 

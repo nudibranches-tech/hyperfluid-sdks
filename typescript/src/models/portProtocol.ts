@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** L4 protocol of a `ContainerApp` port, mapping 1:1 to `ServicePort.protocol`. */
 export const PortProtocol = {
   Tcp: "TCP",
@@ -11,8 +12,8 @@ export type PortProtocol =
 
 /** Converts `PortProtocol` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PortProtocolSerializer = {
-  parse(json: any): PortProtocol {
-    return json;
+  parse(json: any, path = "$"): PortProtocol {
+    return decodeString(json, path);
   },
 
   serialize(value: PortProtocol): any {

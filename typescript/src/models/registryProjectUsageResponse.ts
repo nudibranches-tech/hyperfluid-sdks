@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Per-project usage rollup within the registry (counts + best-effort size). */
 export interface RegistryProjectUsageResponse {
   /**
@@ -18,7 +19,8 @@ export interface RegistryProjectUsageResponse {
 
 /** Converts `RegistryProjectUsageResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RegistryProjectUsageResponseSerializer = {
-  parse(json: any): RegistryProjectUsageResponse {
+  parse(json: any, path = "$"): RegistryProjectUsageResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "approximate_size_bytes",
@@ -26,10 +28,14 @@ export const RegistryProjectUsageResponseSerializer = {
         "repository_count",
         "tag_count",
       ]),
-      approximateSizeBytes: json["approximate_size_bytes"],
-      project: json["project"],
-      repositoryCount: json["repository_count"],
-      tagCount: json["tag_count"],
+      approximateSizeBytes: decodeInteger(
+        json["approximate_size_bytes"],
+        path,
+        "approximate_size_bytes"
+      ),
+      project: decodeString(json["project"], path, "project"),
+      repositoryCount: decodeInteger(json["repository_count"], path, "repository_count"),
+      tagCount: decodeInteger(json["tag_count"], path, "tag_count"),
     };
   },
 

@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type AirflowConnectionConditionResponse,
   AirflowConnectionConditionResponseSerializer,
 } from "./airflowConnectionConditionResponse.js";
@@ -128,7 +135,8 @@ export interface AirflowConnectionResponse {
 
 /** Converts `AirflowConnectionResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AirflowConnectionResponseSerializer = {
-  parse(json: any): AirflowConnectionResponse {
+  parse(json: any, path = "$"): AirflowConnectionResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "airflow_name",
@@ -157,33 +165,92 @@ export const AirflowConnectionResponseSerializer = {
         "trino_ref",
         "updated_at",
       ]),
-      airflowName: json["airflow_name"],
-      bucketRef: json["bucket_ref"],
-      catalog: json["catalog"],
-      collision: json["collision"],
-      collisionExistingConnectionType: json["collision_existing_connection_type"],
-      conditions: json["conditions"].map((item: any) =>
-        AirflowConnectionConditionResponseSerializer.parse(item)
+      airflowName: decodeString(json["airflow_name"], path, "airflow_name"),
+      bucketRef:
+        json["bucket_ref"] != null
+          ? decodeString(json["bucket_ref"], path, "bucket_ref")
+          : json["bucket_ref"],
+      catalog:
+        json["catalog"] != null
+          ? decodeString(json["catalog"], path, "catalog")
+          : json["catalog"],
+      collision: decodeBoolean(json["collision"], path, "collision"),
+      collisionExistingConnectionType:
+        json["collision_existing_connection_type"] != null
+          ? decodeString(
+              json["collision_existing_connection_type"],
+              path,
+              "collision_existing_connection_type"
+            )
+          : json["collision_existing_connection_type"],
+      conditions: decodeList(
+        json["conditions"],
+        path,
+        "conditions",
+        (item: any, p: string, i: number) =>
+          AirflowConnectionConditionResponseSerializer.parse(item, decodePath(p, i))
       ),
-      connId: json["conn_id"],
-      connectionType: json["connection_type"],
-      connectivityTestable: json["connectivity_testable"],
-      createdAt: json["created_at"],
-      id: json["id"],
-      lastConnectionTest: json["last_connection_test"],
-      lastConnectionTestAt: json["last_connection_test_at"],
-      lastDriftCheckAt: json["last_drift_check_at"],
-      managedPostgresqlRef: json["managed_postgresql_ref"],
-      name: json["name"],
-      permissionLevel: json["permission_level"],
-      permissionLevelApplies: json["permission_level_applies"],
-      phase: json["phase"],
-      resolvedPermissionLevel: json["resolved_permission_level"],
-      sourceApplied: json["source_applied"],
-      specObserved: json["spec_observed"],
-      takeoverChallenge: json["takeover_challenge"],
-      trinoRef: json["trino_ref"],
-      updatedAt: json["updated_at"],
+      connId: decodeString(json["conn_id"], path, "conn_id"),
+      connectionType: decodeString(json["connection_type"], path, "connection_type"),
+      connectivityTestable: decodeBoolean(
+        json["connectivity_testable"],
+        path,
+        "connectivity_testable"
+      ),
+      createdAt:
+        json["created_at"] != null
+          ? decodeString(json["created_at"], path, "created_at")
+          : json["created_at"],
+      id: json["id"] != null ? decodeString(json["id"], path, "id") : json["id"],
+      lastConnectionTest:
+        json["last_connection_test"] != null
+          ? decodeString(json["last_connection_test"], path, "last_connection_test")
+          : json["last_connection_test"],
+      lastConnectionTestAt:
+        json["last_connection_test_at"] != null
+          ? decodeString(json["last_connection_test_at"], path, "last_connection_test_at")
+          : json["last_connection_test_at"],
+      lastDriftCheckAt:
+        json["last_drift_check_at"] != null
+          ? decodeString(json["last_drift_check_at"], path, "last_drift_check_at")
+          : json["last_drift_check_at"],
+      managedPostgresqlRef:
+        json["managed_postgresql_ref"] != null
+          ? decodeString(json["managed_postgresql_ref"], path, "managed_postgresql_ref")
+          : json["managed_postgresql_ref"],
+      name: decodeString(json["name"], path, "name"),
+      permissionLevel:
+        json["permission_level"] != null
+          ? decodeString(json["permission_level"], path, "permission_level")
+          : json["permission_level"],
+      permissionLevelApplies: decodeBoolean(
+        json["permission_level_applies"],
+        path,
+        "permission_level_applies"
+      ),
+      phase: decodeString(json["phase"], path, "phase"),
+      resolvedPermissionLevel: decodeString(
+        json["resolved_permission_level"],
+        path,
+        "resolved_permission_level"
+      ),
+      sourceApplied:
+        json["source_applied"] != null
+          ? decodeBoolean(json["source_applied"], path, "source_applied")
+          : json["source_applied"],
+      specObserved: decodeBoolean(json["spec_observed"], path, "spec_observed"),
+      takeoverChallenge:
+        json["takeover_challenge"] != null
+          ? decodeString(json["takeover_challenge"], path, "takeover_challenge")
+          : json["takeover_challenge"],
+      trinoRef:
+        json["trino_ref"] != null
+          ? decodeString(json["trino_ref"], path, "trino_ref")
+          : json["trino_ref"],
+      updatedAt:
+        json["updated_at"] != null
+          ? decodeString(json["updated_at"], path, "updated_at")
+          : json["updated_at"],
     };
   },
 

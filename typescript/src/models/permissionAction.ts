@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * The standing permission policy for a tool, as opencode evaluates it before
  * each invocation. `ask` prompts the user (surfaced as a `PendingPermission`),
@@ -15,8 +16,8 @@ export type PermissionAction =
 
 /** Converts `PermissionAction` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PermissionActionSerializer = {
-  parse(json: any): PermissionAction {
-    return json;
+  parse(json: any, path = "$"): PermissionAction {
+    return decodeString(json, path);
   },
 
   serialize(value: PermissionAction): any {

@@ -22,6 +22,7 @@ export class ConsoleConfig {
   ): APIPromise<GetConsoleConfigResponse> {
     const request = new HyperfluidRequest("GET", "/api/v1/config");
 
+    request.setSecurity([]);
     return request.send(
       this.requestCtx,
       GetConsoleConfigResponseSerializer.parse,

@@ -1,33 +1,17 @@
 // this file is @generated
 
 import {
-  type ContainerAppCrdSpecResponse,
-  ContainerAppCrdSpecResponseSerializer,
-} from "../models/containerAppCrdSpecResponse.js";
-import {
   type ContainerAppPlatformUrlResponse,
   ContainerAppPlatformUrlResponseSerializer,
 } from "../models/containerAppPlatformUrlResponse.js";
-import {
-  type ContainerAppPodInfo,
-  ContainerAppPodInfoSerializer,
-} from "../models/containerAppPodInfo.js";
 import {
   type ContainerAppResponse,
   ContainerAppResponseSerializer,
 } from "../models/containerAppResponse.js";
 import {
-  type CreateContainerAppCrdRequestBody,
-  CreateContainerAppCrdRequestBodySerializer,
-} from "../models/createContainerAppCrdRequestBody.js";
-import {
   type CustomDomainAvailabilityResponse,
   CustomDomainAvailabilityResponseSerializer,
 } from "../models/customDomainAvailabilityResponse.js";
-import {
-  type PatchContainerAppCrdRequestBody,
-  PatchContainerAppCrdRequestBodySerializer,
-} from "../models/patchContainerAppCrdRequestBody.js";
 import {
   type PatchContainerAppRequestBody,
   PatchContainerAppRequestBodySerializer,
@@ -52,6 +36,9 @@ import {
   type TestOciLoginResponse,
   TestOciLoginResponseSerializer,
 } from "../models/testOciLoginResponse.js";
+import { decodeList, decodePath } from "../decode.js";
+import { ContainerAppsCrd } from "./containerAppsCrd.js";
+import { ContainerAppsPods } from "./containerAppsPods.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -59,14 +46,6 @@ import {
   type RequestOptions,
 } from "../request.js";
 import type { EventStream } from "../streaming.js";
-
-/** The query and header parameters of `listPodLogs`. */
-export interface ContainerAppsListPodLogsOptions {
-  /** Number of tail lines to start from (default: 100) */
-  tailLines?: number | undefined;
-  /** Read logs from the previous (last terminated) container instance so crash-loop output survives a restart (default: false) */
-  previous?: boolean | undefined;
-}
 
 /** The query and header parameters of `checkCustomDomainAvailability`. */
 export interface ContainerAppsCheckCustomDomainAvailabilityOptions {
@@ -88,8 +67,22 @@ export interface ContainerAppsRetrievePlatformUrlOptions {
 
 /** The container apps operations, reached through the client's `containerApps`. */
 export class ContainerApps {
+  private _crd?: ContainerAppsCrd;
+  private _pods?: ContainerAppsPods;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The crd operations. */
+  public get crd(): ContainerAppsCrd {
+    this._crd ??= new ContainerAppsCrd(this.requestCtx);
+    return this._crd;
+  }
+
+  /** The pods operations. */
+  public get pods(): ContainerAppsPods {
+    this._pods ??= new ContainerAppsPods(this.requestCtx);
+    return this._pods;
+  }
 
   /** `GET /api/v1/caas/resource-tiers`. */
   public listCaasResourceTiers(
@@ -168,78 +161,6 @@ export class ContainerApps {
     );
   }
 
-  /** `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`. */
-  public retrieveCrd(
-    organizationId: string,
-    appId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<ContainerAppCrdSpecResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("app_id", appId, "simple", false);
-    return request.send(
-      this.requestCtx,
-      ContainerAppCrdSpecResponseSerializer.parse,
-      requestOptions
-    );
-  }
-
-  /** `DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`. */
-  public deleteCrd(
-    organizationId: string,
-    appId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "DELETE",
-      "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("app_id", appId, "simple", false);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
-  }
-
-  /** `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd`. */
-  public updateCrd(
-    organizationId: string,
-    appId: string,
-    patchContainerAppCrdRequestBody: PatchContainerAppCrdRequestBody,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "PATCH",
-      "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("app_id", appId, "simple", false);
-    request.setBody(
-      PatchContainerAppCrdRequestBodySerializer.serialize(patchContainerAppCrdRequestBody)
-    );
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
-  }
-
-  /** `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart`. */
-  public crdRestart(
-    organizationId: string,
-    appId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "POST",
-      "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("app_id", appId, "simple", false);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
-  }
-
   /** `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs`. */
   public listLogs(
     organizationId: string,
@@ -253,47 +174,6 @@ export class ContainerApps {
 
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setStyledPathParam("app_id", appId, "simple", false);
-    return request.sendEventStream(this.requestCtx, requestOptions);
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods`. */
-  public listPods(
-    organizationId: string,
-    appId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<ContainerAppPodInfo[]> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/container-apps/{app_id}/pods"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("app_id", appId, "simple", false);
-    return request.send(
-      this.requestCtx,
-      (json: any[]) => json.map((item) => ContainerAppPodInfoSerializer.parse(item)),
-      requestOptions
-    );
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs`. */
-  public listPodLogs(
-    organizationId: string,
-    appId: string,
-    podName: string,
-    options?: ContainerAppsListPodLogsOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<EventStream> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("app_id", appId, "simple", false);
-    request.setPathParam("pod_name", podName);
-    request.setQueryParam("tail_lines", options?.tailLines);
-    request.setQueryParam("previous", options?.previous);
     return request.sendEventStream(this.requestCtx, requestOptions);
   }
 
@@ -333,31 +213,12 @@ export class ContainerApps {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => ContainerAppResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          ContainerAppResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
-  }
-
-  /** `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd`. */
-  public createCrd(
-    organizationId: string,
-    harborId: string,
-    createContainerAppCrdRequestBody: CreateContainerAppCrdRequestBody,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "POST",
-      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("harbor_id", harborId, "simple", false);
-    request.setBody(
-      CreateContainerAppCrdRequestBodySerializer.serialize(
-        createContainerAppCrdRequestBody
-      )
-    );
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
   /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url`. */

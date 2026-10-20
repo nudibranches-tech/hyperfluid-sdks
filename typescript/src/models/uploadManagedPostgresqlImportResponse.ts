@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface UploadManagedPostgresqlImportResponse {
   bucketName: string;
@@ -15,7 +16,8 @@ export interface UploadManagedPostgresqlImportResponse {
 
 /** Converts `UploadManagedPostgresqlImportResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UploadManagedPostgresqlImportResponseSerializer = {
-  parse(json: any): UploadManagedPostgresqlImportResponse {
+  parse(json: any, path = "$"): UploadManagedPostgresqlImportResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bucket_name",
@@ -24,11 +26,12 @@ export const UploadManagedPostgresqlImportResponseSerializer = {
         "object_key",
         "size_bytes",
       ]),
-      bucketName: json["bucket_name"],
-      etag: json["etag"],
-      fileName: json["file_name"],
-      objectKey: json["object_key"],
-      sizeBytes: json["size_bytes"],
+      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
+      etag:
+        json["etag"] != null ? decodeString(json["etag"], path, "etag") : json["etag"],
+      fileName: decodeString(json["file_name"], path, "file_name"),
+      objectKey: decodeString(json["object_key"], path, "object_key"),
+      sizeBytes: decodeInteger(json["size_bytes"], path, "size_bytes"),
     };
   },
 

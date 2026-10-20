@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const CustomDomainTlsModeInput = {
   Acme: "acme",
@@ -10,8 +11,8 @@ export type CustomDomainTlsModeInput =
 
 /** Converts `CustomDomainTlsModeInput` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CustomDomainTlsModeInputSerializer = {
-  parse(json: any): CustomDomainTlsModeInput {
-    return json;
+  parse(json: any, path = "$"): CustomDomainTlsModeInput {
+    return decodeString(json, path);
   },
 
   serialize(value: CustomDomainTlsModeInput): any {

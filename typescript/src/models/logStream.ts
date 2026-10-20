@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * CRI log stream a line was emitted on. Maps to a STATIC exact `stream:="…"`
  * LogsQL filter (the value comes from this closed enum, never user text).
@@ -11,8 +12,8 @@ export type LogStream = (typeof LogStream)[keyof typeof LogStream] | (string & {
 
 /** Converts `LogStream` values from (`parse`) and to (`serialize`) their JSON form. */
 export const LogStreamSerializer = {
-  parse(json: any): LogStream {
-    return json;
+  parse(json: any, path = "$"): LogStream {
+    return decodeString(json, path);
   },
 
   serialize(value: LogStream): any {

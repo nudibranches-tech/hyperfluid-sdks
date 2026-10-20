@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * What a ceiling is measured over.
  *
@@ -19,8 +20,8 @@ export type SpendWindow = (typeof SpendWindow)[keyof typeof SpendWindow] | (stri
 
 /** Converts `SpendWindow` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SpendWindowSerializer = {
-  parse(json: any): SpendWindow {
-    return json;
+  parse(json: any, path = "$"): SpendWindow {
+    return decodeString(json, path);
   },
 
   serialize(value: SpendWindow): any {

@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type TableColumnResponse,
   TableColumnResponseSerializer,
@@ -24,7 +31,8 @@ export interface TableDataProductResponse {
 
 /** Converts `TableDataProductResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TableDataProductResponseSerializer = {
-  parse(json: any): TableDataProductResponse {
+  parse(json: any, path = "$"): TableDataProductResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "catalog_name",
@@ -41,24 +49,28 @@ export const TableDataProductResponseSerializer = {
         "status",
         "table_name",
       ]),
-      catalogName: json["catalog_name"],
-      columnCount: json["column_count"],
-      columns: json["columns"].map((item: any) =>
-        TableColumnResponseSerializer.parse(item)
+      catalogName: decodeString(json["catalog_name"], path, "catalog_name"),
+      columnCount: decodeInteger(json["column_count"], path, "column_count"),
+      columns: decodeList(
+        json["columns"],
+        path,
+        "columns",
+        (item: any, p: string, i: number) =>
+          TableColumnResponseSerializer.parse(item, decodePath(p, i))
       ),
-      dataDockHost: json["data_dock_host"],
-      dataDockId: json["data_dock_id"],
-      dataDockName: json["data_dock_name"],
-      dataDockPort: json["data_dock_port"],
-      dataDockType: json["data_dock_type"],
-      id: json["id"],
+      dataDockHost: decodeString(json["data_dock_host"], path, "data_dock_host"),
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      dataDockName: decodeString(json["data_dock_name"], path, "data_dock_name"),
+      dataDockPort: decodeInteger(json["data_dock_port"], path, "data_dock_port"),
+      dataDockType: decodeString(json["data_dock_type"], path, "data_dock_type"),
+      id: decodeString(json["id"], path, "id"),
       lastRefreshed:
         json["last_refreshed"] != null
-          ? parseDateTime(json["last_refreshed"])
+          ? decodeDateTime(json["last_refreshed"], path, "last_refreshed")
           : json["last_refreshed"],
-      schemaName: json["schema_name"],
-      status: json["status"],
-      tableName: json["table_name"],
+      schemaName: decodeString(json["schema_name"], path, "schema_name"),
+      status: decodeString(json["status"], path, "status"),
+      tableName: decodeString(json["table_name"], path, "table_name"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * The two endpoints (`source_object_type_id`/`target_object_type_id`) are
  * absent — like `ObjectType::api_name`, they are the link's structural
@@ -19,7 +20,8 @@ export interface UpdateLinkTypeRequest {
 
 /** Converts `UpdateLinkTypeRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateLinkTypeRequestSerializer = {
-  parse(json: any): UpdateLinkTypeRequest {
+  parse(json: any, path = "$"): UpdateLinkTypeRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "cardinality",
@@ -28,11 +30,26 @@ export const UpdateLinkTypeRequestSerializer = {
         "source_property",
         "target_property",
       ]),
-      cardinality: json["cardinality"],
-      description: json["description"],
-      displayName: json["display_name"],
-      sourceProperty: json["source_property"],
-      targetProperty: json["target_property"],
+      cardinality:
+        json["cardinality"] != null
+          ? decodeString(json["cardinality"], path, "cardinality")
+          : json["cardinality"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName:
+        json["display_name"] != null
+          ? decodeString(json["display_name"], path, "display_name")
+          : json["display_name"],
+      sourceProperty:
+        json["source_property"] != null
+          ? decodeString(json["source_property"], path, "source_property")
+          : json["source_property"],
+      targetProperty:
+        json["target_property"] != null
+          ? decodeString(json["target_property"], path, "target_property")
+          : json["target_property"],
     };
   },
 

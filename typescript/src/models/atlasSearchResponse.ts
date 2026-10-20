@@ -1,6 +1,14 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type AtlasSearchResult,
   AtlasSearchResultSerializer,
 } from "./atlasSearchResult.js";
@@ -15,7 +23,8 @@ export interface AtlasSearchResponse {
 
 /** Converts `AtlasSearchResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasSearchResponseSerializer = {
-  parse(json: any): AtlasSearchResponse {
+  parse(json: any, path = "$"): AtlasSearchResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "organization_content_available",
@@ -23,12 +32,20 @@ export const AtlasSearchResponseSerializer = {
         "results",
         "total",
       ]),
-      organizationContentAvailable: json["organization_content_available"],
-      query: json["query"],
-      results: json["results"].map((item: any) =>
-        AtlasSearchResultSerializer.parse(item)
+      organizationContentAvailable: decodeBoolean(
+        json["organization_content_available"],
+        path,
+        "organization_content_available"
       ),
-      total: json["total"],
+      query: decodeString(json["query"], path, "query"),
+      results: decodeList(
+        json["results"],
+        path,
+        "results",
+        (item: any, p: string, i: number) =>
+          AtlasSearchResultSerializer.parse(item, decodePath(p, i))
+      ),
+      total: decodeInteger(json["total"], path, "total"),
     };
   },
 

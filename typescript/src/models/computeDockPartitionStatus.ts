@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * Live node counts for one partition, mirrored from the CRD status by the
  * operator. Deliberately typed rather than passed through as raw JSON: this is
@@ -23,12 +24,13 @@ export interface ComputeDockPartitionStatus {
 
 /** Converts `ComputeDockPartitionStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ComputeDockPartitionStatusSerializer = {
-  parse(json: any): ComputeDockPartitionStatus {
+  parse(json: any, path = "$"): ComputeDockPartitionStatus {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["name", "ready_nodes", "total_nodes"]),
-      name: json["name"],
-      readyNodes: json["ready_nodes"],
-      totalNodes: json["total_nodes"],
+      name: decodeString(json["name"], path, "name"),
+      readyNodes: decodeInteger(json["ready_nodes"], path, "ready_nodes"),
+      totalNodes: decodeInteger(json["total_nodes"], path, "total_nodes"),
     };
   },
 

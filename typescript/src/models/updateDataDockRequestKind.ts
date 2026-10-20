@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type UpdateDataDockRequestKindTrinoInternalVariant,
   UpdateDataDockRequestKindTrinoInternalVariantSerializer,
@@ -13,11 +14,12 @@ export type UpdateDataDockRequestKind = UpdateDataDockRequestKindTrinoInternal;
 
 /** Converts `UpdateDataDockRequestKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateDataDockRequestKindSerializer = {
-  parse(json: any): UpdateDataDockRequestKind {
+  parse(json: any, path = "$"): UpdateDataDockRequestKind {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "TrinoInternal":
         return {
-          ...UpdateDataDockRequestKindTrinoInternalVariantSerializer.parse(json),
+          ...UpdateDataDockRequestKindTrinoInternalVariantSerializer.parse(json, path),
           type: "TrinoInternal",
         };
       default:

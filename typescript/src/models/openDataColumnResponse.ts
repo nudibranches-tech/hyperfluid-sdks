@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface OpenDataColumnResponse {
   description: string;
@@ -9,12 +10,13 @@ export interface OpenDataColumnResponse {
 
 /** Converts `OpenDataColumnResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OpenDataColumnResponseSerializer = {
-  parse(json: any): OpenDataColumnResponse {
+  parse(json: any, path = "$"): OpenDataColumnResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["description", "name", "trino_type"]),
-      description: json["description"],
-      name: json["name"],
-      trinoType: json["trino_type"],
+      description: decodeString(json["description"], path, "description"),
+      name: decodeString(json["name"], path, "name"),
+      trinoType: decodeString(json["trino_type"], path, "trino_type"),
     };
   },
 

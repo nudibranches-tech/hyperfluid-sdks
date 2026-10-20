@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeNumber, decodeObject, decodeString } from "../decode.js";
 
 export interface DataDockSearchResultItem {
   /** The matching record (columns as indexed). */
@@ -12,12 +13,18 @@ export interface DataDockSearchResultItem {
 
 /** Converts `DataDockSearchResultItem` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockSearchResultItemSerializer = {
-  parse(json: any): DataDockSearchResultItem {
+  parse(json: any, path = "$"): DataDockSearchResultItem {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["record", "score", "sources"]),
       record: json["record"],
-      score: json["score"],
-      sources: json["sources"],
+      score: decodeNumber(json["score"], path, "score"),
+      sources: decodeList(
+        json["sources"],
+        path,
+        "sources",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

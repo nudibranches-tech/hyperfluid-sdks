@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CephZoneResponse {
   /** Human-readable description */
@@ -12,12 +13,16 @@ export interface CephZoneResponse {
 
 /** Converts `CephZoneResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CephZoneResponseSerializer = {
-  parse(json: any): CephZoneResponse {
+  parse(json: any, path = "$"): CephZoneResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["description", "id", "name"]),
-      description: json["description"],
-      id: json["id"],
-      name: json["name"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

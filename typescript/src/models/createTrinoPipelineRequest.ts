@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodePath } from "../decode.js";
 import {
   type ClassificationConfig,
   ClassificationConfigSerializer,
@@ -35,7 +36,8 @@ export interface CreateTrinoPipelineRequest {
 
 /** Converts `CreateTrinoPipelineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateTrinoPipelineRequestSerializer = {
-  parse(json: any): CreateTrinoPipelineRequest {
+  parse(json: any, path = "$"): CreateTrinoPipelineRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "classification",
@@ -48,17 +50,38 @@ export const CreateTrinoPipelineRequestSerializer = {
       ]),
       classification:
         json["classification"] != null
-          ? ClassificationConfigSerializer.parse(json["classification"])
+          ? ClassificationConfigSerializer.parse(
+              json["classification"],
+              decodePath(path, "classification")
+            )
           : json["classification"],
-      metadataStorage: MetadataStorageConfigSerializer.parse(json["metadata_storage"]),
+      metadataStorage: MetadataStorageConfigSerializer.parse(
+        json["metadata_storage"],
+        decodePath(path, "metadata_storage")
+      ),
       ocrProvider:
         json["ocr_provider"] != null
-          ? OcrProviderConfigSerializer.parse(json["ocr_provider"])
+          ? OcrProviderConfigSerializer.parse(
+              json["ocr_provider"],
+              decodePath(path, "ocr_provider")
+            )
           : json["ocr_provider"],
-      pipeline: PipelineMetadataSerializer.parse(json["pipeline"]),
-      pipelineType: PipelineTypeSerializer.parse(json["pipeline_type"]),
-      source: FileSorterSourceConfigSerializer.parse(json["source"]),
-      splitByPage: json["split_by_page"],
+      pipeline: PipelineMetadataSerializer.parse(
+        json["pipeline"],
+        decodePath(path, "pipeline")
+      ),
+      pipelineType: PipelineTypeSerializer.parse(
+        json["pipeline_type"],
+        decodePath(path, "pipeline_type")
+      ),
+      source: FileSorterSourceConfigSerializer.parse(
+        json["source"],
+        decodePath(path, "source")
+      ),
+      splitByPage:
+        json["split_by_page"] != null
+          ? decodeBoolean(json["split_by_page"], path, "split_by_page")
+          : undefined,
     };
   },
 
