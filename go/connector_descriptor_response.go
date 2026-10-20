@@ -37,7 +37,11 @@ func (v *ConnectorDescriptorResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "category", "description", "params_schema", "region", "slug", "title")
+	fields, err := objectFields(data, "ConnectorDescriptorResponse", "category", "description", "params_schema", "region", "slug", "title")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "category", "description", "params_schema", "region", "slug", "title")
 	return nil
 }
 

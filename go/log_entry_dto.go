@@ -31,7 +31,11 @@ func (v *LogEntryDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "container", "message", "namespace", "pod", "stream", "ts")
+	fields, err := objectFields(data, "LogEntryDto", "message", "ts")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "container", "message", "namespace", "pod", "stream", "ts")
 	return nil
 }
 

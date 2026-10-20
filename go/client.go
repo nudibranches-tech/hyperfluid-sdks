@@ -161,6 +161,11 @@ func (c *Client) ContainerApps() *ContainerApps {
 	return &ContainerApps{client: c}
 }
 
+// ContainerAppsGitSource returns the container apps git source API.
+func (c *Client) ContainerAppsGitSource() *ContainerAppsGitSource {
+	return &ContainerAppsGitSource{client: c}
+}
+
 // Converters returns the converters API.
 func (c *Client) Converters() *Converters {
 	return &Converters{client: c}
@@ -184,11 +189,6 @@ func (c *Client) CreateInvitation() *CreateInvitation {
 // CreateSignupRequest returns the create signup request API.
 func (c *Client) CreateSignupRequest() *CreateSignupRequest {
 	return &CreateSignupRequest{client: c}
-}
-
-// Dagsters returns the dagsters API.
-func (c *Client) Dagsters() *Dagsters {
-	return &Dagsters{client: c}
 }
 
 // Dashboards returns the dashboards API.
@@ -506,11 +506,6 @@ func (c *Client) Monitoring() *Monitoring {
 	return &Monitoring{client: c}
 }
 
-// Newsletter returns the newsletter API.
-func (c *Client) Newsletter() *Newsletter {
-	return &Newsletter{client: c}
-}
-
 // Nextflow returns the nextflow API.
 func (c *Client) Nextflow() *Nextflow {
 	return &Nextflow{client: c}
@@ -586,11 +581,6 @@ func (c *Client) Registries() *Registries {
 	return &Registries{client: c}
 }
 
-// Registry returns the registry API.
-func (c *Client) Registry() *Registry {
-	return &Registry{client: c}
-}
-
 // RegistryProjects returns the registry projects API.
 func (c *Client) RegistryProjects() *RegistryProjects {
 	return &RegistryProjects{client: c}
@@ -636,6 +626,11 @@ func (c *Client) Security() *Security {
 	return &Security{client: c}
 }
 
+// SecurityPolicies returns the security policies API.
+func (c *Client) SecurityPolicies() *SecurityPolicies {
+	return &SecurityPolicies{client: c}
+}
+
 // ServiceAccounts returns the service accounts API.
 func (c *Client) ServiceAccounts() *ServiceAccounts {
 	return &ServiceAccounts{client: c}
@@ -659,6 +654,11 @@ func (c *Client) SuperCatalogExposureHandlers() *SuperCatalogExposureHandlers {
 // SuperCatalogHandlers returns the super catalog handlers API.
 func (c *Client) SuperCatalogHandlers() *SuperCatalogHandlers {
 	return &SuperCatalogHandlers{client: c}
+}
+
+// SuperDataAccessHandlers returns the super data access handlers API.
+func (c *Client) SuperDataAccessHandlers() *SuperDataAccessHandlers {
+	return &SuperDataAccessHandlers{client: c}
 }
 
 // SuperInternetExposureHandlers returns the super internet exposure handlers API.
@@ -719,6 +719,16 @@ func (c *Client) UserAttributes() *UserAttributes {
 // VerifySignupRequest returns the verify signup request API.
 func (c *Client) VerifySignupRequest() *VerifySignupRequest {
 	return &VerifySignupRequest{client: c}
+}
+
+// VirtualMachineUsers returns the virtual machine users API.
+func (c *Client) VirtualMachineUsers() *VirtualMachineUsers {
+	return &VirtualMachineUsers{client: c}
+}
+
+// VirtualMachines returns the virtual machines API.
+func (c *Client) VirtualMachines() *VirtualMachines {
+	return &VirtualMachines{client: c}
 }
 
 // WorkloadSecurity returns the workload security API.

@@ -41,7 +41,11 @@ func (v *DevWorkstationMetrics) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cpu_limit_millicores", "cpu_millicores", "disk_total_bytes", "disk_used_bytes", "memory_bytes", "memory_limit_bytes")
+	fields, err := objectFields(data, "DevWorkstationMetrics")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cpu_limit_millicores", "cpu_millicores", "disk_total_bytes", "disk_used_bytes", "memory_bytes", "memory_limit_bytes")
 	return nil
 }
 

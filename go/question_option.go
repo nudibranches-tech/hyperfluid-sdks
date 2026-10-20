@@ -25,7 +25,11 @@ func (v *QuestionOption) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "label")
+	fields, err := objectFields(data, "QuestionOption", "description", "label")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "description", "label")
 	return nil
 }
 

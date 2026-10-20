@@ -25,6 +25,10 @@ const (
 	AuditLogEventTypeWorkstationTerminalCommand     AuditLogEventType = "workstation_terminal_command"
 	AuditLogEventTypeWorkstationPreviewSession      AuditLogEventType = "workstation_preview_session"
 	AuditLogEventTypeManagedPostgresqlImportCreated AuditLogEventType = "managed_postgresql_import_created"
+	AuditLogEventTypeVirtualMachineConsoleSession   AuditLogEventType = "virtual_machine_console_session"
+	AuditLogEventTypeContainerAppImageSynced        AuditLogEventType = "container_app_image_synced"
+	AuditLogEventTypeObjectStorageOwnerKeyRevealed  AuditLogEventType = "object_storage_owner_key_revealed"
+	AuditLogEventTypeObjectStorageUsageCollected    AuditLogEventType = "object_storage_usage_collected"
 )
 
 // AllAuditLogEventTypeValues lists every AuditLogEventType value known to this SDK version.
@@ -44,6 +48,10 @@ var AllAuditLogEventTypeValues = []AuditLogEventType{
 	AuditLogEventTypeWorkstationTerminalCommand,
 	AuditLogEventTypeWorkstationPreviewSession,
 	AuditLogEventTypeManagedPostgresqlImportCreated,
+	AuditLogEventTypeVirtualMachineConsoleSession,
+	AuditLogEventTypeContainerAppImageSynced,
+	AuditLogEventTypeObjectStorageOwnerKeyRevealed,
+	AuditLogEventTypeObjectStorageUsageCollected,
 }
 
 // String returns the wire representation of the value.

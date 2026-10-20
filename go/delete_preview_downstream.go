@@ -31,7 +31,11 @@ func (v *DeletePreviewDownstream) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "detail", "kind", "name")
+	fields, err := objectFields(data, "DeletePreviewDownstream", "kind", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "detail", "kind", "name")
 	return nil
 }
 

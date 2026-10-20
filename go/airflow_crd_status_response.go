@@ -55,7 +55,11 @@ func (v *AirflowCrdStatusResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "dag_bucket", "message", "network_mode", "phase", "public_host", "service_account", "spec_observed", "task_namespace", "unresolved_allowlists", "web_url")
+	fields, err := objectFields(data, "AirflowCrdStatusResponse", "phase", "spec_observed", "unresolved_allowlists")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "dag_bucket", "message", "network_mode", "phase", "public_host", "service_account", "spec_observed", "task_namespace", "unresolved_allowlists", "web_url")
 	return nil
 }
 

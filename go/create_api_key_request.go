@@ -30,7 +30,11 @@ func (v *CreateAPIKeyRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "expires_in_days", "max_llm_rpm", "max_llm_tpm", "name", "scopes")
+	fields, err := objectFields(data, "CreateAPIKeyRequest", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "expires_in_days", "max_llm_rpm", "max_llm_tpm", "name", "scopes")
 	return nil
 }
 

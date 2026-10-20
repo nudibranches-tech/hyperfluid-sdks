@@ -9,24 +9,6 @@ import (
 )
 import "github.com/google/uuid"
 
-func TestIcebergOptimize_CreateRun(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"previous_snapshots":{"alpha":"sample"},"run_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}`)
-	call(t, client.IcebergOptimize().CreateRun, "optimize_name", decode[hyperfluid.RegisterOptimizeRunRequest](t, `{}`))
-	expect(t, requests, "POST /api/internal/iceberg-optimize/optimize_name/runs")
-}
-
-func TestIcebergOptimize_UpdateRunStatus(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"updated":false}`)
-	call(t, client.IcebergOptimize().UpdateRunStatus, "optimize_name", uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateOptimizeRunStatusRequest](t, `{"status":"sample"}`))
-	expect(t, requests, "PATCH /api/internal/iceberg-optimize/optimize_name/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6/status")
-}
-
-func TestIcebergOptimize_UpdateStatus(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"updated":false}`)
-	call(t, client.IcebergOptimize().UpdateStatus, "optimize_name", decode[hyperfluid.UpdateOptimizeRunStatusRequest](t, `{"status":"sample"}`))
-	expect(t, requests, "PATCH /api/internal/iceberg-optimize/optimize_name/status")
-}
-
 func TestIcebergOptimize_RetrieveDataContainerOptimize(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"analyze_statistics_enabled":false,"compact_files_enabled":true,"created_at":"2024-03-15T10:30:45.123+02:00","data_container_id":"00000000-0000-0000-0000-000000000000","exclude_patterns":["sample"],"expire_snapshots_enabled":false,"id":"00000000-0000-0000-0000-000000000000","include_patterns":["sample"],"max_parallel_tables":-2147483648,"remove_orphan_files_enabled":false,"schedule":"sample","skip_unchanged":true,"suspend":true,"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
 	call(t, client.IcebergOptimize().RetrieveDataContainerOptimize, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
@@ -46,21 +28,9 @@ func TestIcebergOptimize_DeleteDataContainerOptimize(t *testing.T) {
 }
 
 func TestIcebergOptimize_ListDataContainerOptimizeHistory(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","optimize_config_id":"00000000-0000-0000-0000-000000000000","started_at":"2023-12-31T23:59:59.999-05:30","status":"sample","trigger_source":"sample"}]`)
+	client, requests := mock(200, "application/json", `{"data":[{"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","optimize_config_id":"00000000-0000-0000-0000-000000000000","started_at":"2023-12-31T23:59:59.999-05:30","status":"sample","trigger_source":"sample"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}`)
 	call(t, client.IcebergOptimize().ListDataContainerOptimizeHistory, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/optimize/history")
-}
-
-func TestIcebergOptimize_RetrieveDataContainerOptimizeRun(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","optimize_config_id":"00000000-0000-0000-0000-000000000000","started_at":"2023-12-31T23:59:59.999-05:30","status":"sample","trigger_source":"sample"}`)
-	call(t, client.IcebergOptimize().RetrieveDataContainerOptimizeRun, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/optimize/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6")
-}
-
-func TestIcebergOptimize_ListDataContainerOptimizeRunLogs(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"end":-9007199254740993,"entries":[{"message":"sample","ts":"sample"}],"histogram":[{"count":9007199254740993,"ts":-9007199254740993}],"limit":123456789,"range":"1h","resource_id":"sample","resource_type":"sample","sources":[{"hits":9007199254740993}],"start":-9007199254740993,"truncated":true}`)
-	call(t, client.IcebergOptimize().ListDataContainerOptimizeRunLogs, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
-	expect(t, requests, "GET /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/optimize/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6/logs")
 }
 
 func TestIcebergOptimize_RetrieveDataContainerOptimizeSummary(t *testing.T) {

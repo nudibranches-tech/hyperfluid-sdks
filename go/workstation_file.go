@@ -27,7 +27,11 @@ func (v *WorkstationFile) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "name", "path")
+	fields, err := objectFields(data, "WorkstationFile", "name", "path")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "name", "path")
 	return nil
 }
 

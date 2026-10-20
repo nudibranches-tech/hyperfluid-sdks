@@ -22,7 +22,11 @@ func (v *VettedBaseResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "image")
+	fields, err := objectFields(data, "VettedBaseResponse", "image")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "image")
 	return nil
 }
 

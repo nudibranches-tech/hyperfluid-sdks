@@ -37,7 +37,11 @@ func (v *OpenDataDatasetResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "columns", "csv_delimiter", "description", "estimated_size_mb", "id", "license", "name", "provider", "update_frequency", "url")
+	fields, err := objectFields(data, "OpenDataDatasetResponse", "columns", "csv_delimiter", "description", "estimated_size_mb", "id", "license", "name", "provider", "update_frequency", "url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "columns", "csv_delimiter", "description", "estimated_size_mb", "id", "license", "name", "provider", "update_frequency", "url")
 	return nil
 }
 

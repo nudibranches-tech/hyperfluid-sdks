@@ -19,24 +19,24 @@ type OrgFeature string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	OrgFeatureDagsterEnabled           OrgFeature = "dagster_enabled"
-	OrgFeatureAirflowEnabled           OrgFeature = "airflow_enabled"
-	OrgFeatureSapienceAgentEnabled     OrgFeature = "sapience_agent_enabled"
-	OrgFeatureSapienceResourcesEnabled OrgFeature = "sapience_resources_enabled"
-	OrgFeatureOntologyEnabled          OrgFeature = "ontology_enabled"
-	OrgFeatureAlertingEnabled          OrgFeature = "alerting_enabled"
-	OrgFeatureModelServingEnabled      OrgFeature = "model_serving_enabled"
-	OrgFeatureCiFarmEnabled            OrgFeature = "ci_farm_enabled"
-	OrgFeatureKafkaEnabled             OrgFeature = "kafka_enabled"
-	OrgFeatureScheduledQueriesEnabled  OrgFeature = "scheduled_queries_enabled"
-	OrgFeatureComputeDocksEnabled      OrgFeature = "compute_docks_enabled"
-	OrgFeatureModelCatalogEnabled      OrgFeature = "model_catalog_enabled"
-	OrgFeatureNextflowEnabled          OrgFeature = "nextflow_enabled"
+	OrgFeatureAirflowEnabled                  OrgFeature = "airflow_enabled"
+	OrgFeatureSapienceAgentEnabled            OrgFeature = "sapience_agent_enabled"
+	OrgFeatureSapienceResourcesEnabled        OrgFeature = "sapience_resources_enabled"
+	OrgFeatureOntologyEnabled                 OrgFeature = "ontology_enabled"
+	OrgFeatureAlertingEnabled                 OrgFeature = "alerting_enabled"
+	OrgFeatureModelServingEnabled             OrgFeature = "model_serving_enabled"
+	OrgFeatureCiFarmEnabled                   OrgFeature = "ci_farm_enabled"
+	OrgFeatureKafkaEnabled                    OrgFeature = "kafka_enabled"
+	OrgFeatureScheduledQueriesEnabled         OrgFeature = "scheduled_queries_enabled"
+	OrgFeatureComputeDocksEnabled             OrgFeature = "compute_docks_enabled"
+	OrgFeatureModelCatalogEnabled             OrgFeature = "model_catalog_enabled"
+	OrgFeatureNextflowEnabled                 OrgFeature = "nextflow_enabled"
+	OrgFeatureVirtualMachinesEnabled          OrgFeature = "virtual_machines_enabled"
+	OrgFeatureContainerCommandOverrideEnabled OrgFeature = "container_command_override_enabled"
 )
 
 // AllOrgFeatureValues lists every OrgFeature value known to this SDK version.
 var AllOrgFeatureValues = []OrgFeature{
-	OrgFeatureDagsterEnabled,
 	OrgFeatureAirflowEnabled,
 	OrgFeatureSapienceAgentEnabled,
 	OrgFeatureSapienceResourcesEnabled,
@@ -49,6 +49,8 @@ var AllOrgFeatureValues = []OrgFeature{
 	OrgFeatureComputeDocksEnabled,
 	OrgFeatureModelCatalogEnabled,
 	OrgFeatureNextflowEnabled,
+	OrgFeatureVirtualMachinesEnabled,
+	OrgFeatureContainerCommandOverrideEnabled,
 }
 
 // String returns the wire representation of the value.

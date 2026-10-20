@@ -23,7 +23,11 @@ func (v *OpenDataColumnResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "name", "trino_type")
+	fields, err := objectFields(data, "OpenDataColumnResponse", "description", "name", "trino_type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "description", "name", "trino_type")
 	return nil
 }
 

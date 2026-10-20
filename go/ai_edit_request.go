@@ -41,7 +41,11 @@ func (v *AiEditRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "context", "instruction", "language", "model", "provider", "selection")
+	fields, err := objectFields(data, "AiEditRequest", "instruction", "selection")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "context", "instruction", "language", "model", "provider", "selection")
 	return nil
 }
 

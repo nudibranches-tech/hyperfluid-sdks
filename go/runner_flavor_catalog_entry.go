@@ -23,7 +23,11 @@ func (v *RunnerFlavorCatalogEntry) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "flavor", "resources")
+	fields, err := objectFields(data, "RunnerFlavorCatalogEntry", "flavor", "resources")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "flavor", "resources")
 	return nil
 }
 

@@ -5,8 +5,8 @@ package hyperfluid
 // NodeTier is one of [AllNodeTierValues], or a value this SDK version
 // does not know.
 //
-// Predefined resource tiers for the Dagster webserver/daemon pods.
-// Memory request and limit are always equal.
+// Predefined resource tiers for managed PostgreSQL instances.
+// Memory limits are always equal to memory requests.
 type NodeTier string
 
 // Known values of NodeTier.
@@ -18,6 +18,7 @@ const (
 	NodeTierSmall  NodeTier = "small"
 	NodeTierMedium NodeTier = "medium"
 	NodeTierLarge  NodeTier = "large"
+	NodeTierXlarge NodeTier = "xlarge"
 )
 
 // AllNodeTierValues lists every NodeTier value known to this SDK version.
@@ -27,6 +28,7 @@ var AllNodeTierValues = []NodeTier{
 	NodeTierSmall,
 	NodeTierMedium,
 	NodeTierLarge,
+	NodeTierXlarge,
 }
 
 // String returns the wire representation of the value.

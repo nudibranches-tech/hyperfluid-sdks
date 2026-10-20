@@ -63,7 +63,11 @@ func (v *ConsoleAuthzDecisionLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "action", "allow", "client_id", "decision_id", "organization_id", "principal_kind", "resource_hrn", "resource_id", "resource_type", "span_id", "subject", "trace_id")
+	fields, err := objectFields(data, "ConsoleAuthzDecisionLog", "action", "allow", "decision_id", "organization_id", "principal_kind", "resource_hrn", "subject")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "action", "allow", "client_id", "decision_id", "organization_id", "principal_kind", "resource_hrn", "resource_id", "resource_type", "span_id", "subject", "trace_id")
 	return nil
 }
 

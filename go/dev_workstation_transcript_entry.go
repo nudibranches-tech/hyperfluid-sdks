@@ -36,7 +36,11 @@ func (v *DevWorkstationTranscriptEntry) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "actor", "event", "id", "recorded_at")
+	fields, err := objectFields(data, "DevWorkstationTranscriptEntry", "actor", "event", "id", "recorded_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "actor", "event", "id", "recorded_at")
 	return nil
 }
 

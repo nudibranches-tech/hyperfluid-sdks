@@ -10,29 +10,29 @@ type ConsoleConfigFeatureFlag string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	ConsoleConfigFeatureFlagShowDemoBanner           ConsoleConfigFeatureFlag = "show_demo_banner"
-	ConsoleConfigFeatureFlagVaubanPreview            ConsoleConfigFeatureFlag = "vauban_preview"
-	ConsoleConfigFeatureFlagDagsterEnabled           ConsoleConfigFeatureFlag = "dagster_enabled"
-	ConsoleConfigFeatureFlagAirflowEnabled           ConsoleConfigFeatureFlag = "airflow_enabled"
-	ConsoleConfigFeatureFlagShowMarketing            ConsoleConfigFeatureFlag = "show_marketing"
-	ConsoleConfigFeatureFlagSapienceAgentEnabled     ConsoleConfigFeatureFlag = "sapience_agent_enabled"
-	ConsoleConfigFeatureFlagSapienceResourcesEnabled ConsoleConfigFeatureFlag = "sapience_resources_enabled"
-	ConsoleConfigFeatureFlagOntologyEnabled          ConsoleConfigFeatureFlag = "ontology_enabled"
-	ConsoleConfigFeatureFlagAlertingEnabled          ConsoleConfigFeatureFlag = "alerting_enabled"
-	ConsoleConfigFeatureFlagModelServingEnabled      ConsoleConfigFeatureFlag = "model_serving_enabled"
-	ConsoleConfigFeatureFlagCiFarmEnabled            ConsoleConfigFeatureFlag = "ci_farm_enabled"
-	ConsoleConfigFeatureFlagKafkaEnabled             ConsoleConfigFeatureFlag = "kafka_enabled"
-	ConsoleConfigFeatureFlagScheduledQueriesEnabled  ConsoleConfigFeatureFlag = "scheduled_queries_enabled"
-	ConsoleConfigFeatureFlagComputeDocksEnabled      ConsoleConfigFeatureFlag = "compute_docks_enabled"
-	ConsoleConfigFeatureFlagNextflowEnabled          ConsoleConfigFeatureFlag = "nextflow_enabled"
-	ConsoleConfigFeatureFlagModelCatalogEnabled      ConsoleConfigFeatureFlag = "model_catalog_enabled"
+	ConsoleConfigFeatureFlagShowDemoBanner                  ConsoleConfigFeatureFlag = "show_demo_banner"
+	ConsoleConfigFeatureFlagVaubanPreview                   ConsoleConfigFeatureFlag = "vauban_preview"
+	ConsoleConfigFeatureFlagAirflowEnabled                  ConsoleConfigFeatureFlag = "airflow_enabled"
+	ConsoleConfigFeatureFlagShowMarketing                   ConsoleConfigFeatureFlag = "show_marketing"
+	ConsoleConfigFeatureFlagSapienceAgentEnabled            ConsoleConfigFeatureFlag = "sapience_agent_enabled"
+	ConsoleConfigFeatureFlagSapienceResourcesEnabled        ConsoleConfigFeatureFlag = "sapience_resources_enabled"
+	ConsoleConfigFeatureFlagOntologyEnabled                 ConsoleConfigFeatureFlag = "ontology_enabled"
+	ConsoleConfigFeatureFlagAlertingEnabled                 ConsoleConfigFeatureFlag = "alerting_enabled"
+	ConsoleConfigFeatureFlagModelServingEnabled             ConsoleConfigFeatureFlag = "model_serving_enabled"
+	ConsoleConfigFeatureFlagCiFarmEnabled                   ConsoleConfigFeatureFlag = "ci_farm_enabled"
+	ConsoleConfigFeatureFlagKafkaEnabled                    ConsoleConfigFeatureFlag = "kafka_enabled"
+	ConsoleConfigFeatureFlagScheduledQueriesEnabled         ConsoleConfigFeatureFlag = "scheduled_queries_enabled"
+	ConsoleConfigFeatureFlagComputeDocksEnabled             ConsoleConfigFeatureFlag = "compute_docks_enabled"
+	ConsoleConfigFeatureFlagNextflowEnabled                 ConsoleConfigFeatureFlag = "nextflow_enabled"
+	ConsoleConfigFeatureFlagModelCatalogEnabled             ConsoleConfigFeatureFlag = "model_catalog_enabled"
+	ConsoleConfigFeatureFlagVirtualMachinesEnabled          ConsoleConfigFeatureFlag = "virtual_machines_enabled"
+	ConsoleConfigFeatureFlagContainerCommandOverrideEnabled ConsoleConfigFeatureFlag = "container_command_override_enabled"
 )
 
 // AllConsoleConfigFeatureFlagValues lists every ConsoleConfigFeatureFlag value known to this SDK version.
 var AllConsoleConfigFeatureFlagValues = []ConsoleConfigFeatureFlag{
 	ConsoleConfigFeatureFlagShowDemoBanner,
 	ConsoleConfigFeatureFlagVaubanPreview,
-	ConsoleConfigFeatureFlagDagsterEnabled,
 	ConsoleConfigFeatureFlagAirflowEnabled,
 	ConsoleConfigFeatureFlagShowMarketing,
 	ConsoleConfigFeatureFlagSapienceAgentEnabled,
@@ -46,6 +46,8 @@ var AllConsoleConfigFeatureFlagValues = []ConsoleConfigFeatureFlag{
 	ConsoleConfigFeatureFlagComputeDocksEnabled,
 	ConsoleConfigFeatureFlagNextflowEnabled,
 	ConsoleConfigFeatureFlagModelCatalogEnabled,
+	ConsoleConfigFeatureFlagVirtualMachinesEnabled,
+	ConsoleConfigFeatureFlagContainerCommandOverrideEnabled,
 }
 
 // String returns the wire representation of the value.

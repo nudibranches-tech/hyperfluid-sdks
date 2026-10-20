@@ -45,7 +45,11 @@ func (v *ClassificationStatsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "ai_classified_count", "classified_count", "confidential_count", "financial_count", "internal_count", "legal_count", "manual_classified_count", "pci_count", "phi_count", "pii_count", "public_count", "restricted_count", "total_tables")
+	fields, err := objectFields(data, "ClassificationStatsResponse", "ai_classified_count", "classified_count", "confidential_count", "financial_count", "internal_count", "legal_count", "manual_classified_count", "pci_count", "phi_count", "pii_count", "public_count", "restricted_count", "total_tables")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "ai_classified_count", "classified_count", "confidential_count", "financial_count", "internal_count", "legal_count", "manual_classified_count", "pci_count", "phi_count", "pii_count", "public_count", "restricted_count", "total_tables")
 	return nil
 }
 

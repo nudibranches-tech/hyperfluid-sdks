@@ -25,7 +25,11 @@ func (v *TemplateFakerField) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "field_type", "generator", "name", "type_name")
+	fields, err := objectFields(data, "TemplateFakerField", "field_type", "name", "type_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "field_type", "generator", "name", "type_name")
 	return nil
 }
 

@@ -20,7 +20,11 @@ func (v *DuplicateDashboardRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "name")
+	fields, err := objectFields(data, "DuplicateDashboardRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "name")
 	return nil
 }
 

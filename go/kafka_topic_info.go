@@ -27,7 +27,11 @@ func (v *KafkaTopicInfo) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cleanup_policy", "name", "partitions", "replication_factor", "retention_ms")
+	fields, err := objectFields(data, "KafkaTopicInfo", "name", "partitions", "replication_factor")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cleanup_policy", "name", "partitions", "replication_factor", "retention_ms")
 	return nil
 }
 

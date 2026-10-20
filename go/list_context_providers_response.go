@@ -21,7 +21,11 @@ func (v *ListContextProvidersResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "providers")
+	fields, err := objectFields(data, "ListContextProvidersResponse", "providers")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "providers")
 	return nil
 }
 

@@ -35,7 +35,11 @@ func (v *SQLCopilotResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "model", "notes", "sql", "statement_type")
+	fields, err := objectFields(data, "SQLCopilotResponse", "model", "sql", "statement_type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "model", "notes", "sql", "statement_type")
 	return nil
 }
 

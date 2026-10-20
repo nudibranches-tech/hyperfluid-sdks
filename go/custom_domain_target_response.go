@@ -25,7 +25,11 @@ func (v *CustomDomainTargetResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "record_type", "value")
+	fields, err := objectFields(data, "CustomDomainTargetResponse", "record_type", "value")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "record_type", "value")
 	return nil
 }
 

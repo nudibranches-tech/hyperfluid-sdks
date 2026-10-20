@@ -12,7 +12,8 @@ import "encoding/json"
 // ([`Self`]'s sibling `create_gdrive_pipeline_crd`/`create_sharepoint_pipeline_crd`
 // are deliberately identical, differing only in `source`).
 type UpdateGDrivePipelineRequest struct {
-	// HFBucket CRD name (must be Ready), within the pipeline's existing Harbor
+	// HFBucket CRD name (must be Ready). The destination is resolved in the
+	// harbor that owns the bucket, which may differ from the pipeline's.
 	BucketName string `json:"bucket_name"`
 
 	// Optional prefix path within the destination bucket
@@ -36,7 +37,11 @@ func (v *UpdateGDrivePipelineRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "destination_prefix", "schedule", "source")
+	fields, err := objectFields(data, "UpdateGDrivePipelineRequest", "bucket_name", "source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "destination_prefix", "schedule", "source")
 	return nil
 }
 

@@ -58,7 +58,11 @@ func (v *CreateAirflowConnectionRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_ref", "catalog", "conn_id", "managed_postgresql_ref", "permission_level", "trino_ref")
+	fields, err := objectFields(data, "CreateAirflowConnectionRequest", "conn_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_ref", "catalog", "conn_id", "managed_postgresql_ref", "permission_level", "trino_ref")
 	return nil
 }
 

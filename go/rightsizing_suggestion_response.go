@@ -58,7 +58,11 @@ func (v *RightsizingSuggestionResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "direction", "entitlement_cpu_millis_at_measurement", "measured_at", "p95_cpu_millis", "recommended_at", "recommended_reserved_cpu_millis", "reservation_cpu_millis_at_measurement", "suggested_tier")
+	fields, err := objectFields(data, "RightsizingSuggestionResponse", "entitlement_cpu_millis_at_measurement", "measured_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "direction", "entitlement_cpu_millis_at_measurement", "measured_at", "p95_cpu_millis", "recommended_at", "recommended_reserved_cpu_millis", "reservation_cpu_millis_at_measurement", "suggested_tier")
 	return nil
 }
 

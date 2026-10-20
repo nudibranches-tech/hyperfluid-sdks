@@ -23,7 +23,11 @@ func (v *WidgetChart) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "chart_type", "encodings", "options")
+	fields, err := objectFields(data, "WidgetChart", "chart_type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "chart_type", "encodings", "options")
 	return nil
 }
 

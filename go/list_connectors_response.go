@@ -19,7 +19,11 @@ func (v *ListConnectorsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "connectors")
+	fields, err := objectFields(data, "ListConnectorsResponse", "connectors")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "connectors")
 	return nil
 }
 

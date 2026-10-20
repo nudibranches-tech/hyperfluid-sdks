@@ -40,7 +40,11 @@ func (v *PendingQuestion) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "call_id", "id", "message_id", "questions", "session_id")
+	fields, err := objectFields(data, "PendingQuestion", "id", "questions", "session_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "call_id", "id", "message_id", "questions", "session_id")
 	return nil
 }
 

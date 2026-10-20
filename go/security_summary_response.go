@@ -27,7 +27,11 @@ func (v *SecuritySummaryResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "allowed", "denied", "top_denied_resources", "top_denied_users", "total_attempts")
+	fields, err := objectFields(data, "SecuritySummaryResponse", "allowed", "denied", "top_denied_resources", "top_denied_users", "total_attempts")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "allowed", "denied", "top_denied_resources", "top_denied_users", "total_attempts")
 	return nil
 }
 

@@ -12,6 +12,8 @@ type UpdateDataDockSecuritySettingsBody struct {
 
 	ContextualRestrictionsEnabled *bool `json:"contextual_restrictions_enabled,omitempty"`
 
+	DataAccessBaseline *DataAccessBaseline `json:"data_access_baseline,omitempty"`
+
 	// Office hours override: "inherit", "enabled", or "disabled"
 	OfficeHoursOverride *string `json:"office_hours_override,omitempty"`
 
@@ -40,7 +42,11 @@ func (v *UpdateDataDockSecuritySettingsBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "column_label_matching", "contextual_restrictions_enabled", "office_hours_override", "read_only_mode", "rls_enabled_catalogs", "rls_enabled_schemas", "rls_enabled_tables", "rls_label_column", "sensitivity_enforcement", "table_label_matching")
+	fields, err := objectFields(data, "UpdateDataDockSecuritySettingsBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "column_label_matching", "contextual_restrictions_enabled", "data_access_baseline", "office_hours_override", "read_only_mode", "rls_enabled_catalogs", "rls_enabled_schemas", "rls_enabled_tables", "rls_label_column", "sensitivity_enforcement", "table_label_matching")
 	return nil
 }
 

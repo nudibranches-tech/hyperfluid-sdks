@@ -35,7 +35,11 @@ func (v *BackupTargetSourceRequestExternalVariant) UnmarshalJSON(data []byte) er
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "access_key_secret_name", "destination_path", "endpoint_url", "mode", "secret_access_key_secret_name")
+	fields, err := objectFields(data, "BackupTargetSourceRequestExternalVariant", "access_key_secret_name", "destination_path", "endpoint_url", "secret_access_key_secret_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "access_key_secret_name", "destination_path", "endpoint_url", "mode", "secret_access_key_secret_name")
 	return nil
 }
 

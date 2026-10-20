@@ -42,7 +42,11 @@ func (v *ResourceTierCatalogEntry) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bonus_cpu_millis", "cpu_limit_millis", "cpu_request_millis", "entitlement_cpu_millis", "memory", "tier")
+	fields, err := objectFields(data, "ResourceTierCatalogEntry", "bonus_cpu_millis", "cpu_limit_millis", "cpu_request_millis", "entitlement_cpu_millis", "memory", "tier")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bonus_cpu_millis", "cpu_limit_millis", "cpu_request_millis", "entitlement_cpu_millis", "memory", "tier")
 	return nil
 }
 

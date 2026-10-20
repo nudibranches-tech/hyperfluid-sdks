@@ -48,7 +48,11 @@ func (v *ContextualRestrictionResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "data_dock_id", "data_selector", "description", "enabled", "id", "name", "organization_id", "priority", "updated_at", "user_requirement")
+	fields, err := objectFields(data, "ContextualRestrictionResponse", "created_at", "enabled", "id", "name", "organization_id", "priority", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "data_dock_id", "data_selector", "description", "enabled", "id", "name", "organization_id", "priority", "updated_at", "user_requirement")
 	return nil
 }
 

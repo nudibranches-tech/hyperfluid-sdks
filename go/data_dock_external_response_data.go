@@ -47,7 +47,11 @@ func (v *DataDockExternalResponseData) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "connection_kind", "description", "harbor_id", "host", "id", "name", "port", "refresh_interval", "refreshed_at", "slug", "status")
+	fields, err := objectFields(data, "DataDockExternalResponseData", "connection_kind", "description", "harbor_id", "host", "id", "name", "port", "refresh_interval", "slug", "status")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "connection_kind", "description", "harbor_id", "host", "id", "name", "port", "refresh_interval", "refreshed_at", "slug", "status")
 	return nil
 }
 

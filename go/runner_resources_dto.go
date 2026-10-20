@@ -31,7 +31,11 @@ func (v *RunnerResourcesDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "dind_cpu", "dind_memory", "disk", "runner_cpu", "runner_memory")
+	fields, err := objectFields(data, "RunnerResourcesDto", "dind_cpu", "dind_memory", "disk", "runner_cpu", "runner_memory")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "dind_cpu", "dind_memory", "disk", "runner_cpu", "runner_memory")
 	return nil
 }
 

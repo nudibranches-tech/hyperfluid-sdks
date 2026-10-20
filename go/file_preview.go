@@ -26,7 +26,11 @@ func (v *FilePreview) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "format", "separator", "sheets")
+	fields, err := objectFields(data, "FilePreview", "format", "sheets")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "format", "separator", "sheets")
 	return nil
 }
 

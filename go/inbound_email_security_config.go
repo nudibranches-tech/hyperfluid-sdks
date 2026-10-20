@@ -39,7 +39,11 @@ func (v *InboundEmailSecurityConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "allowed_content_types", "antivirus", "auth_policy", "blocked_content_types", "max_attachment_bytes", "max_email_bytes")
+	fields, err := objectFields(data, "InboundEmailSecurityConfig")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "allowed_content_types", "antivirus", "auth_policy", "blocked_content_types", "max_attachment_bytes", "max_email_bytes")
 	return nil
 }
 

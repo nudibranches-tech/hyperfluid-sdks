@@ -35,7 +35,11 @@ func (v *InboundEmailDestinationConfigHarborBucketVariant) UnmarshalJSON(data []
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "destination_prefix", "harbor_id", "type")
+	fields, err := objectFields(data, "InboundEmailDestinationConfigHarborBucketVariant", "bucket_name", "harbor_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "destination_prefix", "harbor_id", "type")
 	return nil
 }
 

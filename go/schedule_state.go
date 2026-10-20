@@ -18,6 +18,10 @@ import (
 // `SavedQuery.schedule` means on-demand execution only; every field here is
 // otherwise only ever read once that's `Some`.
 type ScheduleState struct {
+	// Whether the query has its default "keeps failing" alert rule. The
+	// rule itself lives on the Alerting page, where it can be tuned.
+	AlertOnFailure bool `json:"alert_on_failure"`
+
 	// Consecutive scheduled-run failures, reset to 0 on a successful run.
 	// Lets the UI distinguish a single blip from a schedule that's been
 	// failing repeatedly.
@@ -93,7 +97,11 @@ func (v *ScheduleState) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "consecutive_failures", "cron", "last_error", "last_run_at", "last_status", "last_success_at", "next_run_at", "service_account_id", "suspended")
+	fields, err := objectFields(data, "ScheduleState", "alert_on_failure", "consecutive_failures", "cron", "suspended")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "alert_on_failure", "consecutive_failures", "cron", "last_error", "last_run_at", "last_status", "last_success_at", "next_run_at", "service_account_id", "suspended")
 	return nil
 }
 

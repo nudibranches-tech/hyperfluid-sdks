@@ -34,6 +34,13 @@ type ContainerAppResponse struct {
 
 	ID uuid.UUID `json:"id"`
 
+	// The image reference the app runs, from its CRD: `spec.image`, or the
+	// image its Git source resolved. Populated on list only. Absent when the
+	// CRD could not be read, when a Git source has resolved nothing yet, and
+	// for a freshly created app until the operator has written its console id
+	// back to the CRD status (that id is what the CRD is matched on).
+	Image *string `json:"image,omitempty"`
+
 	Name string `json:"name"`
 
 	OrganizationID uuid.UUID `json:"organization_id"`
@@ -72,7 +79,11 @@ func (v *ContainerAppResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "available_replicas", "conditions", "created_at", "description", "desired_replicas", "endpoint", "endpoints", "harbor_id", "id", "name", "organization_id", "phase", "ram_mib", "replicas", "slug", "source", "storage_gib", "tags", "updated_at", "updated_ready_replicas", "updated_replicas", "vcpu_millis")
+	fields, err := objectFields(data, "ContainerAppResponse", "available_replicas", "created_at", "desired_replicas", "harbor_id", "id", "name", "organization_id", "ram_mib", "replicas", "slug", "storage_gib", "tags", "updated_at", "updated_ready_replicas", "updated_replicas", "vcpu_millis")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "available_replicas", "conditions", "created_at", "description", "desired_replicas", "endpoint", "endpoints", "harbor_id", "id", "image", "name", "organization_id", "phase", "ram_mib", "replicas", "slug", "source", "storage_gib", "tags", "updated_at", "updated_ready_replicas", "updated_replicas", "vcpu_millis")
 	return nil
 }
 

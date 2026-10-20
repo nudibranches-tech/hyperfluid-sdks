@@ -21,7 +21,11 @@ func (v *AtlasLocalizedText) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "en", "fr")
+	fields, err := objectFields(data, "AtlasLocalizedText", "en", "fr")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "en", "fr")
 	return nil
 }
 

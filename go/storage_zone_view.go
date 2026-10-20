@@ -10,11 +10,32 @@ import "encoding/json"
 type StorageZoneView struct {
 	Description *string `json:"description,omitempty"`
 
+	Driver BackendDriver `json:"driver"`
+
 	// Whether an OrgStorage exists for this org in this zone.
 	Enabled bool `json:"enabled"`
 
-	// External S3 endpoint of the zone's OrgStorage, once provisioned.
+	// The backend's own declared endpoint, present only for an `s3`-driver
+	// backend (its `spec.s3.endpoint`) — known even before the organization
+	// enables it. A `cephRgw` backend has no endpoint of its own; once
+	// enabled its per-organization endpoint is `external_endpoint`.
+	Endpoint *string `json:"endpoint,omitempty"`
+
+	// External S3 endpoint of the zone's OrgStorage, once provisioned. s0's
+	// own external endpoint (ADR-0048 Amendment 1 / decommission PR 7,
+	// decision 7, 2026-09-30: RGW no longer has one at all).
 	ExternalEndpoint *string `json:"external_endpoint,omitempty"`
+
+	// The organization's `ObjectStorageGrant` on this zone marks it
+	// `spec.primary` (ADR-0048, plan item 3.4a): the bucket-creation picker
+	// defaults to it. Distinct from [`StorageZoneView::primary`], which
+	// marks the platform's `default` zone, not an organization's choice.
+	GrantPrimary bool `json:"grant_primary"`
+
+	// Always `true`: this listing already excludes every zone the
+	// organization's grant does not cover (ADR-0048 D4). Kept explicit so a
+	// client never has to infer "granted" from list membership alone.
+	Granted bool `json:"granted"`
 
 	Name string `json:"name"`
 
@@ -29,6 +50,17 @@ type StorageZoneView struct {
 	// than offer one that can only 409.
 	S3GatewayEnabled bool `json:"s3_gateway_enabled"`
 
+	// The fixed prefix every bucket's S3 name gets on this zone, present only
+	// when its driver is `s3` (ADR-0048 D6): the console always prepends it,
+	// so the create form shows it as a non-editable part of the name instead
+	// of letting the tenant type a name the backend would refuse.
+	S3NamePrefix *string `json:"s3_name_prefix,omitempty"`
+
+	// The backend's free-form tier label (`standard`, `archive`, `nvme-hot`,
+	// ...), presentation only (ADR-0048 decision 43). Absent when the backend
+	// declares none: no default is resolved, and no tier is shown.
+	Tier *string `json:"tier,omitempty"`
+
 	ZoneID string `json:"zone_id"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -42,7 +74,11 @@ func (v *StorageZoneView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "enabled", "external_endpoint", "name", "primary", "ready", "s3_gateway_enabled", "zone_id")
+	fields, err := objectFields(data, "StorageZoneView", "driver", "enabled", "grant_primary", "granted", "name", "primary", "ready", "s3_gateway_enabled", "zone_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "description", "driver", "enabled", "endpoint", "external_endpoint", "grant_primary", "granted", "name", "primary", "ready", "s3_gateway_enabled", "s3_name_prefix", "tier", "zone_id")
 	return nil
 }
 

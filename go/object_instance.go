@@ -31,7 +31,11 @@ func (v *ObjectInstance) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "primary_key", "properties", "title")
+	fields, err := objectFields(data, "ObjectInstance")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "primary_key", "properties", "title")
 	return nil
 }
 

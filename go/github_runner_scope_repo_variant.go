@@ -29,7 +29,11 @@ func (v *GithubRunnerScopeRepoVariant) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "kind", "name", "owner")
+	fields, err := objectFields(data, "GithubRunnerScopeRepoVariant", "name", "owner")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "kind", "name", "owner")
 	return nil
 }
 

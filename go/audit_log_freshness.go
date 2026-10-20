@@ -28,7 +28,11 @@ func (v *AuditLogFreshness) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "complete_as_of")
+	fields, err := objectFields(data, "AuditLogFreshness")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "complete_as_of")
 	return nil
 }
 

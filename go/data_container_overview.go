@@ -31,7 +31,11 @@ func (v *DataContainerOverview) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_dock_id", "id", "kind", "name")
+	fields, err := objectFields(data, "DataContainerOverview", "data_dock_id", "id", "kind", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_dock_id", "id", "kind", "name")
 	return nil
 }
 

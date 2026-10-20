@@ -20,7 +20,11 @@ func (v *DeleteDirectoryResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "deleted")
+	fields, err := objectFields(data, "DeleteDirectoryResponse", "deleted")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "deleted")
 	return nil
 }
 

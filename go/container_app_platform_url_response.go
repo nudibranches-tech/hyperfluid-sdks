@@ -32,7 +32,11 @@ func (v *ContainerAppPlatformURLResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "fqdn", "host", "url")
+	fields, err := objectFields(data, "ContainerAppPlatformURLResponse", "host")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "fqdn", "host", "url")
 	return nil
 }
 

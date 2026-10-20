@@ -25,7 +25,11 @@ func (v *UpdateDataDockInternetExposureRequestBody) UnmarshalJSON(data []byte) e
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "expose_to_internet")
+	fields, err := objectFields(data, "UpdateDataDockInternetExposureRequestBody", "expose_to_internet")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "expose_to_internet")
 	return nil
 }
 

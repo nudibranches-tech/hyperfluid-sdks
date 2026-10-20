@@ -56,7 +56,11 @@ func (v *APIKeyResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "effective_max_llm_rpm", "effective_max_llm_tpm", "expires_at", "id", "key_prefix", "last_used_at", "max_llm_rpm", "max_llm_tpm", "name", "platform_max_llm_rpm", "platform_max_llm_tpm", "scopes")
+	fields, err := objectFields(data, "APIKeyResponse", "created_at", "id", "key_prefix", "name", "scopes")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "effective_max_llm_rpm", "effective_max_llm_tpm", "expires_at", "id", "key_prefix", "last_used_at", "max_llm_rpm", "max_llm_tpm", "name", "platform_max_llm_rpm", "platform_max_llm_tpm", "scopes")
 	return nil
 }
 

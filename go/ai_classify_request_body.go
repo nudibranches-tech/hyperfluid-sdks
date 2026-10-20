@@ -31,7 +31,11 @@ func (v *AiClassifyRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_dock_id", "model_name", "table_fqdns")
+	fields, err := objectFields(data, "AiClassifyRequestBody", "data_dock_id", "table_fqdns")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_dock_id", "model_name", "table_fqdns")
 	return nil
 }
 

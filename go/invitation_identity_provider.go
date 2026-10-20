@@ -25,7 +25,11 @@ func (v *InvitationIdentityProvider) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "alias", "display_name")
+	fields, err := objectFields(data, "InvitationIdentityProvider", "alias", "display_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "alias", "display_name")
 	return nil
 }
 

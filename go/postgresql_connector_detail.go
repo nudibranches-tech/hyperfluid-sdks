@@ -44,7 +44,11 @@ func (v *PostgresqlConnectorDetail) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cluster_id", "cluster_name", "data_dock_id", "id", "managed_postgresql_user_id", "name", "permission_level", "secret_name", "username")
+	fields, err := objectFields(data, "PostgresqlConnectorDetail", "data_dock_id", "id", "name", "secret_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cluster_id", "cluster_name", "data_dock_id", "id", "managed_postgresql_user_id", "name", "permission_level", "secret_name", "username")
 	return nil
 }
 

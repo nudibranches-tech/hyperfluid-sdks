@@ -29,7 +29,11 @@ func (v *FileSorterDestinationConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "base_prefix", "data_container_id")
+	fields, err := objectFields(data, "FileSorterDestinationConfig")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "base_prefix", "data_container_id")
 	return nil
 }
 

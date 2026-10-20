@@ -41,7 +41,11 @@ func (v *CrdStatusSnapshot) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "extraColumns", "message", "missingColumns", "phase")
+	fields, err := objectFields(data, "CrdStatusSnapshot", "phase")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "extraColumns", "message", "missingColumns", "phase")
 	return nil
 }
 

@@ -62,7 +62,11 @@ func (v *ForgejoRunnerResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "allowlists", "extra_egress_fqdns", "flavor", "generation", "harbor_id", "labels", "name", "organization_id", "registry_host", "replicas", "resources", "runner_image", "status")
+	fields, err := objectFields(data, "ForgejoRunnerResponse", "allowlists", "extra_egress_fqdns", "flavor", "harbor_id", "name", "organization_id", "replicas", "resources", "status")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "allowlists", "extra_egress_fqdns", "flavor", "generation", "harbor_id", "labels", "name", "organization_id", "registry_host", "replicas", "resources", "runner_image", "status")
 	return nil
 }
 

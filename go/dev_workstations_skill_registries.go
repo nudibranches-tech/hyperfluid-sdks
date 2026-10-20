@@ -14,6 +14,11 @@ type DevWorkstationsSkillRegistries struct {
 	client *Client
 }
 
+// Skills returns the skills API.
+func (a *DevWorkstationsSkillRegistries) Skills() *DevWorkstationsSkillRegistriesSkills {
+	return &DevWorkstationsSkillRegistriesSkills{client: a.client}
+}
+
 // ListDevHarborSkillRegistries sends GET /api/dev/harbors/{harbor_id}/skill-registries.
 //
 // The registry catalog for a harbor: its own registries first, then the
@@ -138,68 +143,6 @@ func (a *DevWorkstationsSkillRegistries) UpdateDevHarborSkillRegistry(ctx contex
 	}
 	req.SetJSONBody(updateSkillRegistryRequest)
 	var out SkillRegistryResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CreateDevHarborSkillRegistrySkill sends POST /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills.
-//
-// Add a skill to a harbor registry. The body is markdown without front
-// matter — the operator composes it when rendering the file into the pod.
-func (a *DevWorkstationsSkillRegistries) CreateDevHarborSkillRegistrySkill(ctx context.Context, harborID uuid.UUID, registryID uuid.UUID, createSkillRequest CreateSkillRequest, opts ...RequestOption) (*SkillResponse, error) {
-	req := newRequest(http.MethodPost, "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetStyledPathParam("registry_id", registryID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(createSkillRequest)
-	var out SkillResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteDevHarborSkillRegistrySkill sends DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}.
-//
-// Delete a skill. The registry's revision is bumped and the CR re-applied, so
-// the skill stops reaching attached pods on the operator's next pass.
-func (a *DevWorkstationsSkillRegistries) DeleteDevHarborSkillRegistrySkill(ctx context.Context, harborID uuid.UUID, registryID uuid.UUID, skillID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetStyledPathParam("registry_id", registryID, "simple", false)
-	req.SetStyledPathParam("skill_id", skillID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
-}
-
-// UpdateDevHarborSkillRegistrySkill sends PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}.
-//
-// Patch a skill's description or body. `name` is immutable.
-func (a *DevWorkstationsSkillRegistries) UpdateDevHarborSkillRegistrySkill(ctx context.Context, harborID uuid.UUID, registryID uuid.UUID, skillID uuid.UUID, updateSkillRequest UpdateSkillRequest, opts ...RequestOption) (*SkillResponse, error) {
-	req := newRequest(http.MethodPatch, "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetStyledPathParam("registry_id", registryID, "simple", false)
-	req.SetStyledPathParam("skill_id", skillID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(updateSkillRequest)
-	var out SkillResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

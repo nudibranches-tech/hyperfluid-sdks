@@ -31,7 +31,11 @@ func (v *ObservedFlow) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "count", "declared", "direction", "peer_namespace", "peer_workload", "verdict")
+	fields, err := objectFields(data, "ObservedFlow", "count", "declared", "direction", "peer_namespace", "peer_workload", "verdict")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "count", "declared", "direction", "peer_namespace", "peer_workload", "verdict")
 	return nil
 }
 

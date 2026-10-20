@@ -59,7 +59,11 @@ func (v *BackupTargetResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "access_key_secret_name", "conditions", "created_at", "description", "destination_path", "endpoint_url", "harbor_id", "id", "insecure", "name", "organization_id", "phase", "retention_days", "secret_access_key_secret_name", "slug", "tags", "updated_at")
+	fields, err := objectFields(data, "BackupTargetResponse", "created_at", "destination_path", "endpoint_url", "harbor_id", "id", "insecure", "name", "organization_id", "phase", "retention_days", "slug", "tags", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "access_key_secret_name", "conditions", "created_at", "description", "destination_path", "endpoint_url", "harbor_id", "id", "insecure", "name", "organization_id", "phase", "retention_days", "secret_access_key_secret_name", "slug", "tags", "updated_at")
 	return nil
 }
 

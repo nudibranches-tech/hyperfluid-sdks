@@ -29,7 +29,11 @@ func (v *DeclaredLink) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "name", "peer_kind", "peer_name", "ports", "ready")
+	fields, err := objectFields(data, "DeclaredLink", "name", "peer_kind", "peer_name", "ports", "ready")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "name", "peer_kind", "peer_name", "ports", "ready")
 	return nil
 }
 

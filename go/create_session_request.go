@@ -22,7 +22,11 @@ func (v *CreateSessionRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "catalog_id", "workspace")
+	fields, err := objectFields(data, "CreateSessionRequest", "catalog_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "catalog_id", "workspace")
 	return nil
 }
 

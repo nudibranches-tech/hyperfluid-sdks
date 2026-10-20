@@ -27,7 +27,11 @@ func (v *TrinoResourceGroups) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "groups", "selectors")
+	fields, err := objectFields(data, "TrinoResourceGroups")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "groups", "selectors")
 	return nil
 }
 

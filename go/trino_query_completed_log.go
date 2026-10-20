@@ -97,7 +97,11 @@ func (v *TrinoQueryCompletedLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "client_source", "client_trace_tag", "columns_accessed", "completed_at", "cpu_time_ms", "created_at", "data_dock_id", "error_code", "event", "failure_message", "input_bytes", "input_rows", "output_bytes", "output_rows", "peak_memory_bytes", "query_id", "query_state", "query_type", "queued_time_ms", "sql", "sql_fingerprint", "sql_truncated", "tables_touched", "update_type", "wall_time_ms")
+	fields, err := objectFields(data, "TrinoQueryCompletedLog", "columns_accessed", "completed_at", "created_at", "data_dock_id", "event", "query_id", "query_state", "sql", "sql_fingerprint", "sql_truncated", "tables_touched")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "client_source", "client_trace_tag", "columns_accessed", "completed_at", "cpu_time_ms", "created_at", "data_dock_id", "error_code", "event", "failure_message", "input_bytes", "input_rows", "output_bytes", "output_rows", "peak_memory_bytes", "query_id", "query_state", "query_type", "queued_time_ms", "sql", "sql_fingerprint", "sql_truncated", "tables_touched", "update_type", "wall_time_ms")
 	return nil
 }
 

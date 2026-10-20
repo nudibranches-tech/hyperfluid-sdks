@@ -32,7 +32,11 @@ func (v *MetadataStorageConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_container_id", "schema_name", "table_name")
+	fields, err := objectFields(data, "MetadataStorageConfig", "data_container_id", "schema_name", "table_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_container_id", "schema_name", "table_name")
 	return nil
 }
 

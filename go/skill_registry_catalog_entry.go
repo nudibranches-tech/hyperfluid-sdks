@@ -50,7 +50,11 @@ func (v *SkillRegistryCatalogEntry) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "auto_attach", "description", "display_name", "has_root_doc", "id", "name", "read_only", "revision", "scope", "skill_count", "updated_at")
+	fields, err := objectFields(data, "SkillRegistryCatalogEntry", "auto_attach", "has_root_doc", "name", "read_only", "revision", "scope", "skill_count")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "auto_attach", "description", "display_name", "has_root_doc", "id", "name", "read_only", "revision", "scope", "skill_count", "updated_at")
 	return nil
 }
 

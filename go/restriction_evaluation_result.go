@@ -36,7 +36,11 @@ func (v *RestrictionEvaluationResult) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "reason", "restriction_id", "restriction_name", "satisfied", "triggered")
+	fields, err := objectFields(data, "RestrictionEvaluationResult", "restriction_id", "restriction_name", "satisfied", "triggered")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "reason", "restriction_id", "restriction_name", "satisfied", "triggered")
 	return nil
 }
 

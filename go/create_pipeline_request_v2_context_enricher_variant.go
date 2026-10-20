@@ -30,7 +30,11 @@ func (v *CreatePipelineRequestV2ContextEnricherVariant) UnmarshalJSON(data []byt
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "classification", "destination", "pipeline", "source", "type")
+	fields, err := objectFields(data, "CreatePipelineRequestV2ContextEnricherVariant", "classification", "destination", "pipeline", "source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "classification", "destination", "pipeline", "source", "type")
 	return nil
 }
 

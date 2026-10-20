@@ -24,7 +24,11 @@ func (v *ImageRef) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "digest", "image_ref")
+	fields, err := objectFields(data, "ImageRef", "digest", "image_ref")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "digest", "image_ref")
 	return nil
 }
 

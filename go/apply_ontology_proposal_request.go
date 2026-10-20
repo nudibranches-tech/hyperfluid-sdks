@@ -33,7 +33,11 @@ func (v *ApplyOntologyProposalRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "catalog", "data_dock_id", "proposal", "schema")
+	fields, err := objectFields(data, "ApplyOntologyProposalRequest", "catalog", "data_dock_id", "proposal", "schema")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "catalog", "data_dock_id", "proposal", "schema")
 	return nil
 }
 

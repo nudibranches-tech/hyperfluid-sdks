@@ -54,7 +54,11 @@ func (v *ComputeDockResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "description", "enabled", "engine", "harbor_id", "id", "name", "organization_id", "partitions", "phase", "rest_endpoint", "slug", "ssh_endpoint", "tags", "updated_at")
+	fields, err := objectFields(data, "ComputeDockResponse", "created_at", "enabled", "engine", "harbor_id", "id", "name", "organization_id", "slug", "tags", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "description", "enabled", "engine", "harbor_id", "id", "name", "organization_id", "partitions", "phase", "rest_endpoint", "slug", "ssh_endpoint", "tags", "updated_at")
 	return nil
 }
 

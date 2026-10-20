@@ -32,7 +32,11 @@ func (v *DynamicLabelPlaceholder) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "format", "id", "rules", "source")
+	fields, err := objectFields(data, "DynamicLabelPlaceholder", "format", "id", "source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "format", "id", "rules", "source")
 	return nil
 }
 

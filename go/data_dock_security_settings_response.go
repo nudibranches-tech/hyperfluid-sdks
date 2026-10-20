@@ -20,6 +20,8 @@ type DataDockSecuritySettingsResponse struct {
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
+	DataAccessBaseline *DataAccessBaseline `json:"data_access_baseline,omitempty"`
+
 	DataDockID uuid.UUID `json:"data_dock_id"`
 
 	OfficeHoursEnabled *bool `json:"office_hours_enabled,omitempty"`
@@ -52,7 +54,11 @@ func (v *DataDockSecuritySettingsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "column_label_matching", "contextual_restrictions_enabled", "created_at", "data_dock_id", "office_hours_enabled", "read_only_mode", "rls_enabled_catalogs", "rls_enabled_schemas", "rls_enabled_tables", "rls_label_column", "sensitivity_enforcement", "table_label_matching", "updated_at")
+	fields, err := objectFields(data, "DataDockSecuritySettingsResponse", "column_label_matching", "contextual_restrictions_enabled", "created_at", "data_dock_id", "read_only_mode", "rls_enabled_catalogs", "rls_enabled_schemas", "rls_enabled_tables", "rls_label_column", "sensitivity_enforcement", "table_label_matching", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "column_label_matching", "contextual_restrictions_enabled", "created_at", "data_access_baseline", "data_dock_id", "office_hours_enabled", "read_only_mode", "rls_enabled_catalogs", "rls_enabled_schemas", "rls_enabled_tables", "rls_label_column", "sensitivity_enforcement", "table_label_matching", "updated_at")
 	return nil
 }
 

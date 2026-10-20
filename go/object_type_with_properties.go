@@ -24,7 +24,11 @@ func (v *ObjectTypeWithProperties) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "object_type", "properties")
+	fields, err := objectFields(data, "ObjectTypeWithProperties", "object_type", "properties")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "object_type", "properties")
 	return nil
 }
 

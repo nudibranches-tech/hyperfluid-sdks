@@ -53,7 +53,11 @@ func (v *InboundEmailSourceConfigImapVariant) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "ca_cert", "catch_all", "folder", "host", "password", "password_secret", "port", "use_tls", "username", "transport")
+	fields, err := objectFields(data, "InboundEmailSourceConfigImapVariant", "folder", "host", "port", "username")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "ca_cert", "catch_all", "folder", "host", "password", "password_secret", "port", "use_tls", "username", "transport")
 	return nil
 }
 

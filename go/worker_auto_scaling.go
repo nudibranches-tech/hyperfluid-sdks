@@ -27,7 +27,11 @@ func (v *WorkerAutoScaling) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "enabled", "max_replicas", "min_replicas", "target_cpu_utilization", "target_memory_utilization")
+	fields, err := objectFields(data, "WorkerAutoScaling")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "enabled", "max_replicas", "min_replicas", "target_cpu_utilization", "target_memory_utilization")
 	return nil
 }
 

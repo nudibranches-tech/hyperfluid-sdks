@@ -67,7 +67,11 @@ func (v *BucketArchiveOperation) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "created_at", "deduping_strategy", "destination_bucket_name", "error_message", "file_name", "file_path", "file_size", "file_type", "harbor_id", "id", "operation_type", "organization_id", "prefix", "status", "strip_prefix", "updated_at")
+	fields, err := objectFields(data, "BucketArchiveOperation", "bucket_name", "created_at", "destination_bucket_name", "file_name", "file_type", "harbor_id", "id", "operation_type", "organization_id", "status", "strip_prefix", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "created_at", "deduping_strategy", "destination_bucket_name", "error_message", "file_name", "file_path", "file_size", "file_type", "harbor_id", "id", "operation_type", "organization_id", "prefix", "status", "strip_prefix", "updated_at")
 	return nil
 }
 

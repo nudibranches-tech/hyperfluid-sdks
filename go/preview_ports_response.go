@@ -25,7 +25,11 @@ func (v *PreviewPortsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "ports", "skipped")
+	fields, err := objectFields(data, "PreviewPortsResponse", "ports", "skipped")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "ports", "skipped")
 	return nil
 }
 

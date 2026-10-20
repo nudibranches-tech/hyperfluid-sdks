@@ -9,7 +9,8 @@ import "encoding/json"
 // SharePoint: update the site, library, folder, Entra ID credential or
 // destination of an existing connector.
 type UpdatePipelineConfigRequestSharePointVariant struct {
-	// HFBucket CRD name (must be Ready), within the pipeline's existing Harbor
+	// HFBucket CRD name (must be Ready). The destination is resolved in the
+	// harbor that owns the bucket, which may differ from the pipeline's.
 	BucketName string `json:"bucket_name"`
 
 	// Optional prefix path within the destination bucket
@@ -40,7 +41,11 @@ func (v *UpdatePipelineConfigRequestSharePointVariant) UnmarshalJSON(data []byte
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "destination_prefix", "schedule", "source", "type")
+	fields, err := objectFields(data, "UpdatePipelineConfigRequestSharePointVariant", "bucket_name", "source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "destination_prefix", "schedule", "source", "type")
 	return nil
 }
 

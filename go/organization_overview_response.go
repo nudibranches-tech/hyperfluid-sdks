@@ -21,8 +21,6 @@ type OrganizationOverviewResponse struct {
 
 	ContainerApps ResourceOverviewResponse `json:"container_apps"`
 
-	Dagster ResourceOverviewResponse `json:"dagster"`
-
 	Dashboards ResourceOverviewResponse `json:"dashboards"`
 
 	Databases ResourceOverviewResponse `json:"databases"`
@@ -54,7 +52,11 @@ func (v *OrganizationOverviewResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "ai_agents", "app_instances", "catalogs", "container_apps", "dagster", "dashboards", "databases", "dev_workstations", "key_value_caches", "message_queues", "model_servings", "nextflow", "pipelines", "registry_projects", "sql_clusters")
+	fields, err := objectFields(data, "OrganizationOverviewResponse", "ai_agents", "app_instances", "catalogs", "container_apps", "dashboards", "databases", "dev_workstations", "key_value_caches", "message_queues", "model_servings", "nextflow", "pipelines", "registry_projects", "sql_clusters")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "ai_agents", "app_instances", "catalogs", "container_apps", "dashboards", "databases", "dev_workstations", "key_value_caches", "message_queues", "model_servings", "nextflow", "pipelines", "registry_projects", "sql_clusters")
 	return nil
 }
 

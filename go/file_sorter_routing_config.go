@@ -25,7 +25,11 @@ func (v *FileSorterRoutingConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "default_category", "source_prefix_regex")
+	fields, err := objectFields(data, "FileSorterRoutingConfig")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "default_category", "source_prefix_regex")
 	return nil
 }
 

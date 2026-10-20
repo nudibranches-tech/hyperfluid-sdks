@@ -25,7 +25,11 @@ func (v *CustomMetricsQueryRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "query", "range")
+	fields, err := objectFields(data, "CustomMetricsQueryRequest", "query", "range")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "query", "range")
 	return nil
 }
 

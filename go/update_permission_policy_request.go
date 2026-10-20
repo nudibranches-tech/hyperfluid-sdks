@@ -26,7 +26,11 @@ func (v *UpdatePermissionPolicyRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "preset", "tools")
+	fields, err := objectFields(data, "UpdatePermissionPolicyRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "preset", "tools")
 	return nil
 }
 

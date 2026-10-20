@@ -35,7 +35,11 @@ func (v *CopyS3SourceConfigHarborBucketVariant) UnmarshalJSON(data []byte) error
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "harbor_id", "source_prefix", "type")
+	fields, err := objectFields(data, "CopyS3SourceConfigHarborBucketVariant", "bucket_name", "harbor_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "harbor_id", "source_prefix", "type")
 	return nil
 }
 

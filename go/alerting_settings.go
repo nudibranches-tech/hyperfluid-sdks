@@ -20,101 +20,19 @@ type AlertingSettings struct {
 	client *Client
 }
 
-// ListOrganizationAlertingBindings sends GET /api/v1/organizations/{organization_id}/alerting/bindings.
-func (a *AlertingSettings) ListOrganizationAlertingBindings(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) ([]SignalBindingsDto, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/alerting/bindings", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	var out []SignalBindingsDto
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
+// Bindings returns the bindings API.
+func (a *AlertingSettings) Bindings() *AlertingSettingsBindings {
+	return &AlertingSettingsBindings{client: a.client}
 }
 
-// UpdateOrganizationAlertingBinding sends PUT /api/v1/organizations/{organization_id}/alerting/bindings/{signal}.
-func (a *AlertingSettings) UpdateOrganizationAlertingBinding(ctx context.Context, organizationID uuid.UUID, signal string, setBindingsBody SetBindingsBody, opts ...RequestOption) error {
-	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/alerting/bindings/{signal}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetPathParam("signal", signal)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(setBindingsBody)
-	return a.client.execute(ctx, req, nil)
+// Channels returns the channels API.
+func (a *AlertingSettings) Channels() *AlertingSettingsChannels {
+	return &AlertingSettingsChannels{client: a.client}
 }
 
-// ListOrganizationAlertingChannels sends GET /api/v1/organizations/{organization_id}/alerting/channels.
-func (a *AlertingSettings) ListOrganizationAlertingChannels(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) ([]NotificationChannelDto, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/alerting/channels", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	var out []NotificationChannelDto
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// CreateOrganizationAlertingChannel sends POST /api/v1/organizations/{organization_id}/alerting/channels.
-func (a *AlertingSettings) CreateOrganizationAlertingChannel(ctx context.Context, organizationID uuid.UUID, channelBody ChannelBody, opts ...RequestOption) (*NotificationChannelDto, error) {
-	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/alerting/channels", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(channelBody)
-	var out NotificationChannelDto
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// UpdateOrganizationAlertingChannel sends PUT /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}.
-func (a *AlertingSettings) UpdateOrganizationAlertingChannel(ctx context.Context, organizationID uuid.UUID, channelID uuid.UUID, channelBody ChannelBody, opts ...RequestOption) (*NotificationChannelDto, error) {
-	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/alerting/channels/{channel_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("channel_id", channelID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(channelBody)
-	var out NotificationChannelDto
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteOrganizationAlertingChannel sends DELETE /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}.
-func (a *AlertingSettings) DeleteOrganizationAlertingChannel(ctx context.Context, organizationID uuid.UUID, channelID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/alerting/channels/{channel_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("channel_id", channelID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
-}
-
-// TestOrganizationAlertingChannel sends POST /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}/test.
-func (a *AlertingSettings) TestOrganizationAlertingChannel(ctx context.Context, organizationID uuid.UUID, channelID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/alerting/channels/{channel_id}/test", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("channel_id", channelID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
+// Thresholds returns the thresholds API.
+func (a *AlertingSettings) Thresholds() *AlertingSettingsThresholds {
+	return &AlertingSettingsThresholds{client: a.client}
 }
 
 // ListOrganizationAlertingEvents sends GET /api/v1/organizations/{organization_id}/alerting/events.
@@ -132,50 +50,4 @@ func (a *AlertingSettings) ListOrganizationAlertingEvents(ctx context.Context, o
 		return nil, err
 	}
 	return out, nil
-}
-
-// ListOrganizationAlertingThresholds sends GET /api/v1/organizations/{organization_id}/alerting/thresholds.
-func (a *AlertingSettings) ListOrganizationAlertingThresholds(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) ([]SignalThresholdsDto, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/alerting/thresholds", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	var out []SignalThresholdsDto
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// UpdateOrganizationAlertingThreshold sends PUT /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}.
-func (a *AlertingSettings) UpdateOrganizationAlertingThreshold(ctx context.Context, organizationID uuid.UUID, signal string, setThresholdsBody SetThresholdsBody, opts ...RequestOption) (*SignalThresholdsDto, error) {
-	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/alerting/thresholds/{signal}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetPathParam("signal", signal)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(setThresholdsBody)
-	var out SignalThresholdsDto
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteOrganizationAlertingThreshold sends DELETE /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}.
-func (a *AlertingSettings) DeleteOrganizationAlertingThreshold(ctx context.Context, organizationID uuid.UUID, signal string, opts ...RequestOption) (*SignalThresholdsDto, error) {
-	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/alerting/thresholds/{signal}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetPathParam("signal", signal)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	var out SignalThresholdsDto
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
 }

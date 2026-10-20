@@ -23,7 +23,6 @@ const (
 	WorkloadKindAppInstance       WorkloadKind = "AppInstance"
 	WorkloadKindPipeline          WorkloadKind = "Pipeline"
 	WorkloadKindAirflow           WorkloadKind = "Airflow"
-	WorkloadKindDagster           WorkloadKind = "Dagster"
 	WorkloadKindComputeDock       WorkloadKind = "ComputeDock"
 	WorkloadKindDevWorkstation    WorkloadKind = "DevWorkstation"
 	WorkloadKindAiAgent           WorkloadKind = "AiAgent"
@@ -46,7 +45,6 @@ var AllWorkloadKindValues = []WorkloadKind{
 	WorkloadKindAppInstance,
 	WorkloadKindPipeline,
 	WorkloadKindAirflow,
-	WorkloadKindDagster,
 	WorkloadKindComputeDock,
 	WorkloadKindDevWorkstation,
 	WorkloadKindAiAgent,

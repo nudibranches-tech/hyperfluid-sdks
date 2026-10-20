@@ -40,7 +40,11 @@ func (v *ConditionView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "last_transition_time", "message", "reason", "status", "type")
+	fields, err := objectFields(data, "ConditionView", "status", "type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "last_transition_time", "message", "reason", "status", "type")
 	return nil
 }
 

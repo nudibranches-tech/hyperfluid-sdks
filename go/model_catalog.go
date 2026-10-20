@@ -4,6 +4,7 @@ package hyperfluid
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 
 	"github.com/google/uuid"
@@ -26,15 +27,12 @@ type ModelCatalog struct {
 	client *Client
 }
 
-// Retrieve sends GET /api/v1/organizations/{organization_id}/sapience/model-catalog.
-//
-// The models this organization may add, cheapest first.
-func (a *ModelCatalog) Retrieve(ctx context.Context, organizationID uuid.UUID, options *ModelCatalogRetrieveOptions, opts ...RequestOption) (*ModelCatalogResponse, error) {
+// fetchRetrieve sends GET /api/v1/organizations/{organization_id}/sapience/model-catalog and decodes the response, for [ModelCatalog.Retrieve].
+func (a *ModelCatalog) fetchRetrieve(ctx context.Context, organizationID uuid.UUID, options *ModelCatalogRetrieveOptions, opts ...RequestOption) (*ModelCatalogResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/model-catalog", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.Search != nil {
 		req.SetQueryParam("search", *options.Search)
@@ -53,4 +51,78 @@ func (a *ModelCatalog) Retrieve(ctx context.Context, organizationID uuid.UUID, o
 		return nil, err
 	}
 	return &out, nil
+}
+
+// ModelCatalogRetrievePage is a page of [ModelCatalog.Retrieve]. It embeds the
+// decoded [ModelCatalogResponse], promoting its fields, with the Items of the page; a field
+// named like a page member stays reachable through the embedded ModelCatalogResponse.
+type ModelCatalogRetrievePage struct {
+	ModelCatalogResponse
+
+	// Items holds the items of this page.
+	Items []CatalogModel
+
+	next func(ctx context.Context) (*ModelCatalogRetrievePage, error)
+}
+
+// HasNextPage reports whether another page follows this one.
+func (p *ModelCatalogRetrievePage) HasNextPage() bool {
+	return p != nil && p.next != nil
+}
+
+// NextPage fetches the page after this one. It returns nil and no error after
+// the last page.
+func (p *ModelCatalogRetrievePage) NextPage(ctx context.Context) (*ModelCatalogRetrievePage, error) {
+	if !p.HasNextPage() {
+		return nil, nil
+	}
+	return p.next(ctx)
+}
+
+// MarshalJSON encodes the ModelCatalogResponse of the page, as received.
+func (p ModelCatalogRetrievePage) MarshalJSON() ([]byte, error) {
+	return json.Marshal(&p.ModelCatalogResponse)
+}
+
+func (p *ModelCatalogRetrievePage) pageItems() []CatalogModel { return p.Items }
+
+// Retrieve sends GET /api/v1/organizations/{organization_id}/sapience/model-catalog and returns the first page of results.
+//
+// The models this organization may add, cheapest first.
+//
+// [ModelCatalog.RetrieveAutoPaging] iterates over every item instead.
+func (a *ModelCatalog) Retrieve(ctx context.Context, organizationID uuid.UUID, options *ModelCatalogRetrieveOptions, opts ...RequestOption) (*ModelCatalogRetrievePage, error) {
+	var params ModelCatalogRetrieveOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchRetrieve(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &ModelCatalogRetrievePage{ModelCatalogResponse: *resp, Items: resp.Models}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	var next int64
+	if params.Offset != nil {
+		next = *params.Offset
+	}
+	next += int64(len(page.Items))
+	if reached(next, resp.Total) {
+		return page, nil
+	}
+	params.Offset = &next
+	page.next = func(ctx context.Context) (*ModelCatalogRetrievePage, error) {
+		return a.Retrieve(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// RetrieveAutoPaging iterates over every item of [ModelCatalog.Retrieve], fetching
+// further pages on demand.
+func (a *ModelCatalog) RetrieveAutoPaging(ctx context.Context, organizationID uuid.UUID, options *ModelCatalogRetrieveOptions, opts ...RequestOption) *AutoPager[CatalogModel] {
+	return newAutoPager[CatalogModel](ctx, func(ctx context.Context) (*ModelCatalogRetrievePage, error) {
+		return a.Retrieve(ctx, organizationID, options, opts...)
+	})
 }

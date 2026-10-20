@@ -24,7 +24,11 @@ func (v *TransferDashboardRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "new_owner_id")
+	fields, err := objectFields(data, "TransferDashboardRequest", "new_owner_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "new_owner_id")
 	return nil
 }
 

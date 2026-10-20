@@ -41,7 +41,11 @@ func (v *TrinoResourceGroup) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "hardConcurrencyLimit", "maxQueued", "name", "schedulingPolicy", "softMemoryLimit")
+	fields, err := objectFields(data, "TrinoResourceGroup", "hardConcurrencyLimit", "maxQueued", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "hardConcurrencyLimit", "maxQueued", "name", "schedulingPolicy", "softMemoryLimit")
 	return nil
 }
 

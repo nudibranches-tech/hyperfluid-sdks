@@ -11,13 +11,15 @@ import "encoding/json"
 // All fields are optional; omitting a field leaves the stored value unchanged.
 // To explicitly clear `description`, pass `"description": null`.
 type PatchContainerAppRequestBody struct {
-	// Optional free-text description. Pass `null` to clear an existing description.
+	// Optional free-text description, at most 1000 characters. Pass `null` (or a
+	// blank value) to clear an existing description.
 	Description *Nullable[string] `json:"description,omitempty"`
 
-	// Human-readable display name. Must not be empty when provided.
+	// Human-readable display name. Must not be empty when provided; at most 255 characters.
 	Name *Nullable[string] `json:"name,omitempty"`
 
-	// Replacement tag list. Pass an empty array to clear all tags.
+	// Replacement tag list: at most 20, none blank, each at most 64 characters.
+	// Pass an empty array to clear all tags.
 	Tags *Nullable[[]string] `json:"tags,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -31,7 +33,11 @@ func (v *PatchContainerAppRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "name", "tags")
+	fields, err := objectFields(data, "PatchContainerAppRequestBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "description", "name", "tags")
 	return nil
 }
 

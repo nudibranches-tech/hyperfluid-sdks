@@ -45,7 +45,11 @@ func (v *PatchAirflowCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "config", "description", "egress", "node_tier", "runtime_image", "sleep_mode", "tags", "task_quota_max_pods", "triggerer_enabled")
+	fields, err := objectFields(data, "PatchAirflowCrdRequestBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "config", "description", "egress", "node_tier", "runtime_image", "sleep_mode", "tags", "task_quota_max_pods", "triggerer_enabled")
 	return nil
 }
 

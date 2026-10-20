@@ -28,7 +28,6 @@ func (a *S3Sessions) Create(ctx context.Context, harborID uuid.UUID, options *S3
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
 	}
 	if options != nil && options.ZoneID != nil {
 		req.SetQueryParam("zone_id", *options.ZoneID)

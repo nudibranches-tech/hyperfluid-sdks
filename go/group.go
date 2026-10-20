@@ -39,7 +39,11 @@ func (v *Group) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "id", "member_count", "name", "organization_id")
+	fields, err := objectFields(data, "Group", "id", "member_count", "name", "organization_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "description", "id", "member_count", "name", "organization_id")
 	return nil
 }
 

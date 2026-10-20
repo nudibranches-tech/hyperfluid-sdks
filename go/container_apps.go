@@ -9,16 +9,6 @@ import (
 	"github.com/google/uuid"
 )
 
-// ContainerAppsListPodLogsOptions carries the optional query and header parameters of
-// [ContainerApps.ListPodLogs]. Leave a field nil to omit it.
-type ContainerAppsListPodLogsOptions struct {
-	// Number of tail lines to start from (default: 100)
-	TailLines *int64
-
-	// Read logs from the previous (last terminated) container instance so crash-loop output survives a restart (default: false)
-	Previous *bool
-}
-
 // ContainerAppsCheckCustomDomainAvailabilityOptions carries the optional query and header parameters of
 // [ContainerApps.CheckCustomDomainAvailability]. Leave a field nil to omit it.
 type ContainerAppsCheckCustomDomainAvailabilityOptions struct {
@@ -31,6 +21,16 @@ type ContainerAppsCheckCustomDomainAvailabilityOptions struct {
 // ContainerApps groups the container apps operations of the Hyperfluid API.
 type ContainerApps struct {
 	client *Client
+}
+
+// Crd returns the crd API.
+func (a *ContainerApps) Crd() *ContainerAppsCrd {
+	return &ContainerAppsCrd{client: a.client}
+}
+
+// Pods returns the pods API.
+func (a *ContainerApps) Pods() *ContainerAppsPods {
+	return &ContainerAppsPods{client: a.client}
 }
 
 // ListCaasResourceTiers sends GET /api/v1/caas/resource-tiers.
@@ -99,65 +99,6 @@ func (a *ContainerApps) Update(ctx context.Context, organizationID uuid.UUID, ap
 	return &out, nil
 }
 
-// RetrieveCrd sends GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd.
-func (a *ContainerApps) RetrieveCrd(ctx context.Context, organizationID uuid.UUID, appID uuid.UUID, opts ...RequestOption) (*ContainerAppCrdSpecResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("app_id", appID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out ContainerAppCrdSpecResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteCrd sends DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd.
-func (a *ContainerApps) DeleteCrd(ctx context.Context, organizationID uuid.UUID, appID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("app_id", appID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
-}
-
-// UpdateCrd sends PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd.
-func (a *ContainerApps) UpdateCrd(ctx context.Context, organizationID uuid.UUID, appID uuid.UUID, patchContainerAppCrdRequestBody PatchContainerAppCrdRequestBody, opts ...RequestOption) error {
-	req := newRequest(http.MethodPatch, "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("app_id", appID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(patchContainerAppCrdRequestBody)
-	return a.client.execute(ctx, req, nil)
-}
-
-// CrdRestart sends POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart.
-func (a *ContainerApps) CrdRestart(ctx context.Context, organizationID uuid.UUID, appID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("app_id", appID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
-}
-
 // ListLogs sends GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs and streams its events.
 func (a *ContainerApps) ListLogs(ctx context.Context, organizationID uuid.UUID, appID uuid.UUID, opts ...RequestOption) (*EventStream, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/container-apps/{app_id}/logs", opts)
@@ -167,43 +108,6 @@ func (a *ContainerApps) ListLogs(ctx context.Context, organizationID uuid.UUID, 
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
-	}
-	return a.client.executeEventStream(ctx, req)
-}
-
-// ListPods sends GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods.
-func (a *ContainerApps) ListPods(ctx context.Context, organizationID uuid.UUID, appID uuid.UUID, opts ...RequestOption) ([]ContainerAppPodInfo, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/container-apps/{app_id}/pods", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("app_id", appID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out []ContainerAppPodInfo
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// ListPodLogs sends GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs and streams its events.
-func (a *ContainerApps) ListPodLogs(ctx context.Context, organizationID uuid.UUID, appID uuid.UUID, podName string, options *ContainerAppsListPodLogsOptions, opts ...RequestOption) (*EventStream, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("app_id", appID, "simple", false)
-	req.SetPathParam("pod_name", podName)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.TailLines != nil {
-		req.SetQueryParam("tail_lines", formatInt(*options.TailLines))
-	}
-	if options != nil && options.Previous != nil {
-		req.SetQueryParam("previous", formatBool(*options.Previous))
 	}
 	return a.client.executeEventStream(ctx, req)
 }
@@ -242,22 +146,6 @@ func (a *ContainerApps) List(ctx context.Context, organizationID uuid.UUID, harb
 		return nil, err
 	}
 	return out, nil
-}
-
-// CreateCrd sends POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd.
-func (a *ContainerApps) CreateCrd(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, createContainerAppCrdRequestBody CreateContainerAppCrdRequestBody, opts ...RequestOption) error {
-	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(createContainerAppCrdRequestBody)
-	return a.client.execute(ctx, req, nil)
 }
 
 // RetrievePlatformURL sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url.

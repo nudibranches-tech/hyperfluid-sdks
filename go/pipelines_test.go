@@ -15,12 +15,6 @@ func TestPipelines_List(t *testing.T) {
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines")
 }
 
-func TestPipelines_GetPipelinesStats(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"active":-9007199254740993,"by_type":[{"count":-9007199254740993,"type":"sample"}],"recent":[{"created_at":"2024-03-15T10:30:45.123+02:00","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","org_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","status":false,"suspended":false,"type":"sample"}],"suspended":9007199254740993,"total":-9007199254740993}`)
-	call(t, client.Pipelines().GetPipelinesStats, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/stats")
-}
-
 func TestPipelines_TestImapConnection(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"message":"sample","success":true}`)
 	call(t, client.Pipelines().TestImapConnection, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.TestImapConnectionRequest](t, `{"folder":"sample","host":"sample","port":2147483647,"username":"sample"}`))
@@ -69,30 +63,6 @@ func TestPipelines_Resume(t *testing.T) {
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/resume")
 }
 
-func TestPipelines_ListRuns(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"runs":[{"average_step_duration_millis":-9007199254740993,"created_at":"2023-12-31T23:59:59.999-05:30","failures":9007199254740993,"files_processed":9007199254740993,"files_scanned":-9007199254740993,"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","last_heartbeat_at":"2023-12-31T23:59:59.999-05:30","organization_id":"00000000-0000-0000-0000-000000000000","pipeline_id":"00000000-0000-0000-0000-000000000000","run_duration_millis":-9007199254740993,"status":"failed","updated_at":"2023-12-31T23:59:59.999-05:30"}]}`)
-	call(t, client.Pipelines().ListRuns, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/runs")
-}
-
-func TestPipelines_RetrieveRun(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"run":{"average_step_duration_millis":-9007199254740993,"created_at":"2023-12-31T23:59:59.999-05:30","failures":9007199254740993,"files_processed":9007199254740993,"files_scanned":-9007199254740993,"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","last_heartbeat_at":"2023-12-31T23:59:59.999-05:30","organization_id":"00000000-0000-0000-0000-000000000000","pipeline_id":"00000000-0000-0000-0000-000000000000","run_duration_millis":-9007199254740993,"status":"failed","updated_at":"2023-12-31T23:59:59.999-05:30"}}`)
-	call(t, client.Pipelines().RetrieveRun, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6")
-}
-
-func TestPipelines_ListRunLogs(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"end":-9007199254740993,"entries":[{"message":"sample","ts":"sample"}],"histogram":[{"count":9007199254740993,"ts":-9007199254740993}],"limit":123456789,"range":"1h","resource_id":"sample","resource_type":"sample","sources":[{"hits":9007199254740993}],"start":-9007199254740993,"truncated":true}`)
-	call(t, client.Pipelines().ListRunLogs, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6/logs")
-}
-
-func TestPipelines_GetPipelineStats(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"completed_runs":-9007199254740993,"failed_runs":9007199254740993,"total_failures":9007199254740993,"total_runs":-9007199254740993}`)
-	call(t, client.Pipelines().GetPipelineStats, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/stats")
-}
-
 func TestPipelines_Suspend(t *testing.T) {
 	client, requests := mock(204, "", ``)
 	call(t, client.Pipelines().Suspend, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
@@ -108,7 +78,7 @@ func TestPipelines_Trigger(t *testing.T) {
 func TestPipelines_CountRefs(t *testing.T) {
 	client, requests := mock(200, "text/plain", `sample`)
 	call(t, client.Pipelines().CountRefs, decode[hyperfluid.CountRefRequest](t, `{}`))
-	expect(t, requests, "GET /api/v1/refs/count")
+	expect(t, requests, "POST /api/v1/refs/count")
 }
 
 func TestPipelines_ListRefsList(t *testing.T) {

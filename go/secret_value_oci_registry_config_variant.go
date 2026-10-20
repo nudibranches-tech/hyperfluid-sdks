@@ -22,7 +22,11 @@ func (v *SecretValueOciRegistryConfigVariant) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "type", "value")
+	fields, err := objectFields(data, "SecretValueOciRegistryConfigVariant", "value")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "type", "value")
 	return nil
 }
 

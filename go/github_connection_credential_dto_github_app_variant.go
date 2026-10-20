@@ -39,7 +39,11 @@ func (v *GithubConnectionCredentialDtoGithubAppVariant) UnmarshalJSON(data []byt
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "app_id", "installation_id", "kind", "private_key")
+	fields, err := objectFields(data, "GithubConnectionCredentialDtoGithubAppVariant", "app_id", "private_key")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "app_id", "installation_id", "kind", "private_key")
 	return nil
 }
 

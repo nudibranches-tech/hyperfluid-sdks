@@ -39,7 +39,11 @@ func (v *WorkstationRepositoryResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "dir", "id", "is_primary", "provider", "repo_ref", "url")
+	fields, err := objectFields(data, "WorkstationRepositoryResponse", "dir", "is_primary", "provider", "repo_ref", "url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "dir", "id", "is_primary", "provider", "repo_ref", "url")
 	return nil
 }
 

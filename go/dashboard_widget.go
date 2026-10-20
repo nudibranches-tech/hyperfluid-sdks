@@ -58,7 +58,11 @@ func (v *DashboardWidget) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "chart", "container_app_id", "data_dock_id", "id", "layout", "promql", "sql", "title")
+	fields, err := objectFields(data, "DashboardWidget", "chart", "id", "layout", "title")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "chart", "container_app_id", "data_dock_id", "id", "layout", "promql", "sql", "title")
 	return nil
 }
 

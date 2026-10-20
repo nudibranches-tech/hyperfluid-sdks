@@ -25,7 +25,11 @@ func (v *PipelineTypeCount) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "count", "type")
+	fields, err := objectFields(data, "PipelineTypeCount", "count", "type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "count", "type")
 	return nil
 }
 

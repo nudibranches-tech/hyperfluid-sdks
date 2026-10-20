@@ -19,6 +19,7 @@ const (
 	QuotaResourceTypeServiceAccount      QuotaResourceType = "service_account"
 	QuotaResourceTypeKafkaService        QuotaResourceType = "kafka_service"
 	QuotaResourceTypeNextflowEnvironment QuotaResourceType = "nextflow_environment"
+	QuotaResourceTypeVirtualMachine      QuotaResourceType = "virtual_machine"
 )
 
 // AllQuotaResourceTypeValues lists every QuotaResourceType value known to this SDK version.
@@ -32,6 +33,7 @@ var AllQuotaResourceTypeValues = []QuotaResourceType{
 	QuotaResourceTypeServiceAccount,
 	QuotaResourceTypeKafkaService,
 	QuotaResourceTypeNextflowEnvironment,
+	QuotaResourceTypeVirtualMachine,
 }
 
 // String returns the wire representation of the value.

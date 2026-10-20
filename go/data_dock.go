@@ -42,6 +42,9 @@ type DataDock struct {
 
 	OpaURI *string `json:"opa_uri,omitempty"`
 
+	// JWT `sub` of the dock's `<dock>-trino-oauth-sa`, written by the operator.
+	OperatorIdentitySubject *string `json:"operator_identity_subject,omitempty"`
+
 	// This is i16 to match the sqlx type for port but this should never be negative (constraints are already in place in the db)
 	Port int32 `json:"port"`
 
@@ -73,7 +76,11 @@ func (v *DataDock) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "catalog", "description", "harbor_id", "host", "id", "internal_host", "internal_port", "kind", "maintenance_identity_subject", "name", "opa_uri", "port", "refresh_interval", "refreshed_at", "service_account_id", "service_account_secret", "slug", "status", "token_issuer_endpoint")
+	fields, err := objectFields(data, "DataDock", "description", "harbor_id", "host", "id", "kind", "name", "port", "refresh_interval", "service_account_id", "service_account_secret", "slug", "status", "token_issuer_endpoint")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "catalog", "description", "harbor_id", "host", "id", "internal_host", "internal_port", "kind", "maintenance_identity_subject", "name", "opa_uri", "operator_identity_subject", "port", "refresh_interval", "refreshed_at", "service_account_id", "service_account_secret", "slug", "status", "token_issuer_endpoint")
 	return nil
 }
 

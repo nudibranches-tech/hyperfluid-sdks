@@ -26,7 +26,11 @@ func (v *TestImagePullRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "image_pull_secret", "image_repository", "image_tag")
+	fields, err := objectFields(data, "TestImagePullRequestBody", "image_repository", "image_tag")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "image_pull_secret", "image_repository", "image_tag")
 	return nil
 }
 

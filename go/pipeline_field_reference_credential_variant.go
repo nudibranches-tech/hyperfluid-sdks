@@ -33,7 +33,11 @@ func (v *PipelineFieldReferenceCredentialVariant) UnmarshalJSON(data []byte) err
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "kind", "location")
+	fields, err := objectFields(data, "PipelineFieldReferenceCredentialVariant", "location")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "kind", "location")
 	return nil
 }
 

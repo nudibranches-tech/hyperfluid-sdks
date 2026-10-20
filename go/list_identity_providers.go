@@ -16,6 +16,7 @@ type ListIdentityProviders struct {
 func (a *ListIdentityProviders) ListInvitationIdentityProviders(ctx context.Context, token string, opts ...RequestOption) ([]InvitationIdentityProvider, error) {
 	req := newRequest(http.MethodGet, "/api/v1/invitations/{token}/identity-providers", opts)
 	req.SetPathParam("token", token)
+	req.SetSecurity([][]string{})
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],

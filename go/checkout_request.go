@@ -24,7 +24,11 @@ func (v *CheckoutRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "branch", "create")
+	fields, err := objectFields(data, "CheckoutRequest", "branch")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "branch", "create")
 	return nil
 }
 

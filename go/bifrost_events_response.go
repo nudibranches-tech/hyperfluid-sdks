@@ -28,7 +28,11 @@ func (v *BifrostEventsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "end", "events", "next_cursor", "range", "start")
+	fields, err := objectFields(data, "BifrostEventsResponse", "end", "events", "range", "start")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "end", "events", "next_cursor", "range", "start")
 	return nil
 }
 

@@ -26,7 +26,11 @@ func (v *NextflowTaskQuotaRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cpu", "max_pods", "memory")
+	fields, err := objectFields(data, "NextflowTaskQuotaRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cpu", "max_pods", "memory")
 	return nil
 }
 

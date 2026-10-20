@@ -21,7 +21,11 @@ func (v *SetThresholdsBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "critical_pct", "warning_pct")
+	fields, err := objectFields(data, "SetThresholdsBody", "critical_pct", "warning_pct")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "critical_pct", "warning_pct")
 	return nil
 }
 

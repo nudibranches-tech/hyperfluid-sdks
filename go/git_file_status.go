@@ -23,7 +23,11 @@ func (v *GitFileStatus) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "path", "status")
+	fields, err := objectFields(data, "GitFileStatus", "path", "status")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "path", "status")
 	return nil
 }
 

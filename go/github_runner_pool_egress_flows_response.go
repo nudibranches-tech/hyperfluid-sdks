@@ -40,7 +40,11 @@ func (v *GithubRunnerPoolEgressFlowsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "flows", "resource_id", "resource_type", "window_secs")
+	fields, err := objectFields(data, "GithubRunnerPoolEgressFlowsResponse", "flows", "resource_id", "resource_type", "window_secs")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "flows", "resource_id", "resource_type", "window_secs")
 	return nil
 }
 

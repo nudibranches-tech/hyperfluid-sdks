@@ -21,7 +21,11 @@ func (v *EnvVarInput) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "name", "value")
+	fields, err := objectFields(data, "EnvVarInput", "name", "value")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "name", "value")
 	return nil
 }
 

@@ -33,7 +33,11 @@ func (v *AnalyticsSummary) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "avg_execution_time_ms", "avg_peak_memory_bytes", "failed_queries", "p95_execution_time_ms", "success_rate", "successful_queries", "total_bytes_scanned", "total_queries")
+	fields, err := objectFields(data, "AnalyticsSummary", "failed_queries", "success_rate", "successful_queries", "total_queries")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "avg_execution_time_ms", "avg_peak_memory_bytes", "failed_queries", "p95_execution_time_ms", "success_rate", "successful_queries", "total_bytes_scanned", "total_queries")
 	return nil
 }
 

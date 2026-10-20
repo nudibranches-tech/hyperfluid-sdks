@@ -10,6 +10,9 @@ import (
 
 // UpdateSavedQueryRequest is the UpdateSavedQueryRequest object of the Hyperfluid API.
 type UpdateSavedQueryRequest struct {
+	// Omitted leaves the alert choice unchanged.
+	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
+
 	Description *string `json:"description,omitempty"`
 
 	// Absent = keep the current schedule; `null` = unschedule the query;
@@ -53,7 +56,11 @@ func (v *UpdateSavedQueryRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "schedule", "service_account_id", "sql_text", "suspended", "tags", "title", "visibility")
+	fields, err := objectFields(data, "UpdateSavedQueryRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "alert_on_failure", "description", "schedule", "service_account_id", "sql_text", "suspended", "tags", "title", "visibility")
 	return nil
 }
 

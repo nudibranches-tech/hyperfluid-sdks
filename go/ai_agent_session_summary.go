@@ -43,7 +43,11 @@ func (v *AiAgentSessionSummary) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "id", "interface", "last_activity_at", "title", "turns")
+	fields, err := objectFields(data, "AiAgentSessionSummary", "created_at", "id", "interface", "last_activity_at", "turns")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "id", "interface", "last_activity_at", "title", "turns")
 	return nil
 }
 

@@ -29,7 +29,11 @@ func (v *IcebergConnectorDataContainer) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_dock_id", "id", "name", "s3_bucket")
+	fields, err := objectFields(data, "IcebergConnectorDataContainer", "data_dock_id", "id", "name", "s3_bucket")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_dock_id", "id", "name", "s3_bucket")
 	return nil
 }
 

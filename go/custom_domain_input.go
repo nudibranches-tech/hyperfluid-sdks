@@ -25,7 +25,11 @@ func (v *CustomDomainInput) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "fqdn", "tls_mode", "tls_secret_name")
+	fields, err := objectFields(data, "CustomDomainInput", "fqdn", "tls_mode")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "fqdn", "tls_mode", "tls_secret_name")
 	return nil
 }
 

@@ -37,7 +37,11 @@ func (v *UpdateKafkaHfServiceRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "broker_replicas", "cpu_limit", "cpu_request", "description", "memory_limit", "memory_request", "min_insync_replicas", "replication_factor", "schema_registry_enabled", "storage_size_gb")
+	fields, err := objectFields(data, "UpdateKafkaHfServiceRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "broker_replicas", "cpu_limit", "cpu_request", "description", "memory_limit", "memory_request", "min_insync_replicas", "replication_factor", "schema_registry_enabled", "storage_size_gb")
 	return nil
 }
 

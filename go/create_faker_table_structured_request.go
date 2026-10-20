@@ -21,7 +21,11 @@ func (v *CreateFakerTableStructuredRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "fields", "table_name")
+	fields, err := objectFields(data, "CreateFakerTableStructuredRequest", "fields", "table_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "fields", "table_name")
 	return nil
 }
 

@@ -36,7 +36,11 @@ func (v *EnvironmentMapNode) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "exposed", "id", "kind", "name")
+	fields, err := objectFields(data, "EnvironmentMapNode", "exposed", "kind", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "exposed", "id", "kind", "name")
 	return nil
 }
 

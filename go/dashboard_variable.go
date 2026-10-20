@@ -37,7 +37,11 @@ func (v *DashboardVariable) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "default", "label", "name", "options_sql", "var_type")
+	fields, err := objectFields(data, "DashboardVariable", "name", "var_type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "default", "label", "name", "options_sql", "var_type")
 	return nil
 }
 

@@ -12,17 +12,16 @@ import (
 // RefreshCredentialsSummary is the RefreshCredentialsSummary object of the Hyperfluid API.
 //
 // Summary returned by `PipelineCrdPublisher::refresh_pipeline_credentials`.
-// Lists which backing source (`legacy` per-DataDock Vault, `shared_rgw` per-Org
-// RGW) supplied creds for each S3 connection that was rewritten.
+// Lists which backing source supplied creds for each S3 connection that was
+// rewritten: always `s0`, the org's S3 gateway.
 type RefreshCredentialsSummary struct {
 	PipelineID uuid.UUID `json:"pipeline_id"`
 
 	// RFC 3339 timestamp.
 	RefreshedAt time.Time `json:"refreshed_at"`
 
-	// Backing source per refreshed S3 connection. Values are `"legacy"` or
-	// `"shared_rgw"`. Duplicates are kept so callers can see one entry per
-	// connection that was patched.
+	// Backing source per refreshed S3 connection: `"s0"`. Duplicates are kept
+	// so callers can see one entry per connection that was patched.
 	Sources RequiredSlice[string] `json:"sources"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -36,7 +35,11 @@ func (v *RefreshCredentialsSummary) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "pipeline_id", "refreshed_at", "sources")
+	fields, err := objectFields(data, "RefreshCredentialsSummary", "pipeline_id", "refreshed_at", "sources")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "pipeline_id", "refreshed_at", "sources")
 	return nil
 }
 

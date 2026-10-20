@@ -38,7 +38,11 @@ func (v *UpdateDevWorkstationRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "inference_model", "inference_provider", "openrouter_key_secret_id")
+	fields, err := objectFields(data, "UpdateDevWorkstationRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "inference_model", "inference_provider", "openrouter_key_secret_id")
 	return nil
 }
 

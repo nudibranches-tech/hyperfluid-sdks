@@ -28,7 +28,11 @@ func (v *CreatePipelineRequestV2PageSplitterVariant) UnmarshalJSON(data []byte) 
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "destination", "pipeline", "source", "type")
+	fields, err := objectFields(data, "CreatePipelineRequestV2PageSplitterVariant", "destination", "pipeline", "source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "destination", "pipeline", "source", "type")
 	return nil
 }
 

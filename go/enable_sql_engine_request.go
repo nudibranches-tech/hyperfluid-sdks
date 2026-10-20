@@ -61,7 +61,11 @@ func (v *EnableSQLEngineRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "catalog_name", "expose_to_internet", "name", "seed_demo_catalog", "slug", "worker_replicas")
+	fields, err := objectFields(data, "EnableSQLEngineRequest", "name", "slug")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "catalog_name", "expose_to_internet", "name", "seed_demo_catalog", "slug", "worker_replicas")
 	return nil
 }
 

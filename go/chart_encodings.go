@@ -33,7 +33,11 @@ func (v *ChartEncodings) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "category", "value", "x", "y")
+	fields, err := objectFields(data, "ChartEncodings")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "category", "value", "x", "y")
 	return nil
 }
 

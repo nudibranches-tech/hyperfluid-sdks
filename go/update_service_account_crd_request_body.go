@@ -32,7 +32,11 @@ func (v *UpdateServiceAccountCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "enabled", "public_client", "redirect_uris", "web_origins")
+	fields, err := objectFields(data, "UpdateServiceAccountCrdRequestBody", "enabled", "public_client", "redirect_uris", "web_origins")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "description", "enabled", "public_client", "redirect_uris", "web_origins")
 	return nil
 }
 

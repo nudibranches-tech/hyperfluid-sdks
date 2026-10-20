@@ -36,7 +36,11 @@ func (v *CreateModelServingRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "display_name", "gpu", "max_model_len", "memory", "model_id", "model_type", "runtime")
+	fields, err := objectFields(data, "CreateModelServingRequest", "display_name", "model_id", "model_type", "runtime")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "display_name", "gpu", "max_model_len", "memory", "model_id", "model_type", "runtime")
 	return nil
 }
 

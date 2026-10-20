@@ -28,7 +28,11 @@ func (v *PatchModelServingRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "enabled", "replicas")
+	fields, err := objectFields(data, "PatchModelServingRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "enabled", "replicas")
 	return nil
 }
 

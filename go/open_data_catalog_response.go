@@ -19,7 +19,11 @@ func (v *OpenDataCatalogResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "datasets")
+	fields, err := objectFields(data, "OpenDataCatalogResponse", "datasets")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "datasets")
 	return nil
 }
 

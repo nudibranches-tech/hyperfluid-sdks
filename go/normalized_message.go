@@ -58,7 +58,11 @@ func (v *NormalizedMessage) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "completed", "content", "cost", "created_at", "error", "id", "parts", "role", "session_id", "tokens")
+	fields, err := objectFields(data, "NormalizedMessage", "completed", "content", "created_at", "id", "parts", "role", "session_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "completed", "content", "cost", "created_at", "error", "id", "parts", "role", "session_id", "tokens")
 	return nil
 }
 

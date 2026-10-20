@@ -105,7 +105,11 @@ func (v *ManagedPostgresqlResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "archive_interval_seconds", "backup_policy", "backup_schedule", "backup_schedule_suspend", "backup_schedule_target", "conditions", "configuration", "created_at", "current_primary", "database_name", "description", "engine", "external_endpoint", "first_recoverability_point", "harbor_id", "id", "instances", "last_failed_backup_time", "last_successful_backup_time", "name", "node_tier", "organization_id", "phase", "read_endpoint", "ready_instances", "slug", "source", "storage_size", "tags", "updated_at", "version", "write_endpoint")
+	fields, err := objectFields(data, "ManagedPostgresqlResponse", "backup_policy", "backup_schedule_suspend", "configuration", "created_at", "database_name", "engine", "harbor_id", "id", "instances", "name", "node_tier", "organization_id", "ready_instances", "slug", "storage_size", "tags", "updated_at", "version")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "archive_interval_seconds", "backup_policy", "backup_schedule", "backup_schedule_suspend", "backup_schedule_target", "conditions", "configuration", "created_at", "current_primary", "database_name", "description", "engine", "external_endpoint", "first_recoverability_point", "harbor_id", "id", "instances", "last_failed_backup_time", "last_successful_backup_time", "name", "node_tier", "organization_id", "phase", "read_endpoint", "ready_instances", "slug", "source", "storage_size", "tags", "updated_at", "version", "write_endpoint")
 	return nil
 }
 

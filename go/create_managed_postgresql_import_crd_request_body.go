@@ -35,7 +35,11 @@ func (v *CreateManagedPostgresqlImportCrdRequestBody) UnmarshalJSON(data []byte)
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "compression", "format", "managed_postgresql_user_id", "object_key")
+	fields, err := objectFields(data, "CreateManagedPostgresqlImportCrdRequestBody", "bucket_name", "format", "managed_postgresql_user_id", "object_key")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "compression", "format", "managed_postgresql_user_id", "object_key")
 	return nil
 }
 

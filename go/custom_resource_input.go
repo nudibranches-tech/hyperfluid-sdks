@@ -35,7 +35,11 @@ func (v *CustomResourceInput) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cpu_millis", "memory_mib")
+	fields, err := objectFields(data, "CustomResourceInput", "cpu_millis", "memory_mib")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cpu_millis", "memory_mib")
 	return nil
 }
 

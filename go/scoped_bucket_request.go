@@ -23,7 +23,11 @@ func (v *ScopedBucketRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket", "prefixes")
+	fields, err := objectFields(data, "ScopedBucketRequest", "bucket")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket", "prefixes")
 	return nil
 }
 

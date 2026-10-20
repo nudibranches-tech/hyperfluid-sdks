@@ -10,6 +10,10 @@ import (
 
 // CreateSavedQueryRequest is the CreateSavedQueryRequest object of the Hyperfluid API.
 type CreateSavedQueryRequest struct {
+	// Whether the schedule gets its default "keeps failing" alert rule.
+	// Omitted means yes.
+	AlertOnFailure *bool `json:"alert_on_failure,omitempty"`
+
 	DataDockID uuid.UUID `json:"data_dock_id"`
 
 	Description *string `json:"description,omitempty"`
@@ -41,7 +45,11 @@ func (v *CreateSavedQueryRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_dock_id", "description", "schedule", "service_account_id", "sql_text", "tags", "title", "visibility")
+	fields, err := objectFields(data, "CreateSavedQueryRequest", "data_dock_id", "sql_text", "title")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "alert_on_failure", "data_dock_id", "description", "schedule", "service_account_id", "sql_text", "tags", "title", "visibility")
 	return nil
 }
 

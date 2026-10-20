@@ -54,7 +54,11 @@ func (v *ManagedPostgresqlImportCreatedLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "compression", "db_username", "format", "import_id", "managed_postgresql_id", "object_key", "resource_id", "size_bytes", "target_database")
+	fields, err := objectFields(data, "ManagedPostgresqlImportCreatedLog", "bucket_name", "compression", "db_username", "format", "import_id", "managed_postgresql_id", "object_key", "resource_id", "size_bytes", "target_database")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "compression", "db_username", "format", "import_id", "managed_postgresql_id", "object_key", "resource_id", "size_bytes", "target_database")
 	return nil
 }
 

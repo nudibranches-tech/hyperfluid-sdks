@@ -58,7 +58,11 @@ func (v *TagResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "digest", "image_created_at", "platforms", "scan", "size_bytes", "tag")
+	fields, err := objectFields(data, "TagResponse", "digest", "size_bytes", "tag")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "digest", "image_created_at", "platforms", "scan", "size_bytes", "tag")
 	return nil
 }
 

@@ -23,7 +23,11 @@ func (v *FixableCounts) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "critical", "high", "total")
+	fields, err := objectFields(data, "FixableCounts", "critical", "high", "total")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "critical", "high", "total")
 	return nil
 }
 

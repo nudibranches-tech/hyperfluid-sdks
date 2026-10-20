@@ -45,7 +45,11 @@ func (v *RestartRow) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "container", "exit_code", "finished_at", "kind", "last_termination_reason", "name", "namespace", "pod", "restart_count", "restarts_1h", "restarts_24h", "waiting_reason")
+	fields, err := objectFields(data, "RestartRow", "container", "kind", "name", "namespace", "pod", "restart_count")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "container", "exit_code", "finished_at", "kind", "last_termination_reason", "name", "namespace", "pod", "restart_count", "restarts_1h", "restarts_24h", "waiting_reason")
 	return nil
 }
 

@@ -21,7 +21,11 @@ func (v *CreditLedgerResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "lines", "total")
+	fields, err := objectFields(data, "CreditLedgerResponse", "lines", "total")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "lines", "total")
 	return nil
 }
 

@@ -55,7 +55,11 @@ func (v *RestoreFromBackup) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "backup_id", "exclusive", "source_instance_id", "target_time")
+	fields, err := objectFields(data, "RestoreFromBackup")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "backup_id", "exclusive", "source_instance_id", "target_time")
 	return nil
 }
 

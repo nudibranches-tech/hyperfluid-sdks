@@ -40,7 +40,11 @@ func (v *ChartOptions) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "format", "legend", "stacked", "target", "text", "thresholds", "unit", "x_is_time")
+	fields, err := objectFields(data, "ChartOptions")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "format", "legend", "stacked", "target", "text", "thresholds", "unit", "x_is_time")
 	return nil
 }
 

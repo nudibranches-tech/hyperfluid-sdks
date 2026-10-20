@@ -36,7 +36,11 @@ func (v *CountRefRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "key", "locked", "pipeline_id", "status", "updated_at_after", "updated_at_before")
+	fields, err := objectFields(data, "CountRefRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "key", "locked", "pipeline_id", "status", "updated_at_after", "updated_at_before")
 	return nil
 }
 

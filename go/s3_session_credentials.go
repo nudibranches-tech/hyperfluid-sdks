@@ -39,7 +39,11 @@ func (v *S3SessionCredentials) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "access_key_id", "endpoint", "expires_at", "internal_endpoint", "region", "secret_access_key", "session_token", "tenant")
+	fields, err := objectFields(data, "S3SessionCredentials", "access_key_id", "endpoint", "internal_endpoint", "region", "secret_access_key", "session_token", "tenant")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "access_key_id", "endpoint", "expires_at", "internal_endpoint", "region", "secret_access_key", "session_token", "tenant")
 	return nil
 }
 

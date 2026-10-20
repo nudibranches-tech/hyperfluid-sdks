@@ -21,7 +21,11 @@ func (v *TrinoSchema) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "schema_name", "tables")
+	fields, err := objectFields(data, "TrinoSchema", "schema_name", "tables")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "schema_name", "tables")
 	return nil
 }
 

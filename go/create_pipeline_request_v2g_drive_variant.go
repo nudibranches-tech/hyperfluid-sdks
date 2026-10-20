@@ -41,7 +41,11 @@ func (v *CreatePipelineRequestV2gDriveVariant) UnmarshalJSON(data []byte) error 
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "destination_prefix", "extraction", "harbor_id", "pipeline", "source", "type")
+	fields, err := objectFields(data, "CreatePipelineRequestV2gDriveVariant", "bucket_name", "harbor_id", "pipeline", "source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "destination_prefix", "extraction", "harbor_id", "pipeline", "source", "type")
 	return nil
 }
 

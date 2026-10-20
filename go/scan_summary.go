@@ -34,7 +34,11 @@ func (v *ScanSummary) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "counts", "digest", "scanned_at", "severity_max", "status")
+	fields, err := objectFields(data, "ScanSummary", "counts", "digest", "status")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "counts", "digest", "scanned_at", "severity_max", "status")
 	return nil
 }
 

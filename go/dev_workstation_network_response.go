@@ -27,7 +27,11 @@ func (v *DevWorkstationNetworkResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "allowlists", "egress_profile", "extra_fqdns", "llm_providers")
+	fields, err := objectFields(data, "DevWorkstationNetworkResponse", "allowlists", "egress_profile", "extra_fqdns", "llm_providers")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "allowlists", "egress_profile", "extra_fqdns", "llm_providers")
 	return nil
 }
 

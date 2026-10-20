@@ -28,7 +28,11 @@ func (v *ModelResources) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cpu", "gpu", "memory")
+	fields, err := objectFields(data, "ModelResources")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cpu", "gpu", "memory")
 	return nil
 }
 

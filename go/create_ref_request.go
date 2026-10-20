@@ -29,7 +29,11 @@ func (v *CreateRefRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "key", "pipeline_checksum", "pipeline_id", "status")
+	fields, err := objectFields(data, "CreateRefRequest", "key", "pipeline_checksum", "pipeline_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "key", "pipeline_checksum", "pipeline_id", "status")
 	return nil
 }
 

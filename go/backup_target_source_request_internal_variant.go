@@ -6,13 +6,15 @@ import "encoding/json"
 
 // BackupTargetSourceRequestInternalVariant is the BackupTargetSourceRequestInternalVariant object of the Hyperfluid API.
 //
-// Backup written to the harbor's default per-org Ceph bucket. The operator
-// resolves the endpoint, bucket name, and credentials at reconcile time from
-// the OrgStorage → HarborStorageBinding chain. The named HFBucket CR must
-// exist in the harbor's org namespace.
+// Backup written to a bucket of this environment, on whichever storage
+// backend the bucket lives. The operator resolves the endpoint, bucket
+// name, and credentials at reconcile time, through the bucket's own
+// storage gateway. The bucket must already exist, belong to this
+// environment, and sit on a backend the organization's grant covers for
+// it (403 otherwise).
 type BackupTargetSourceRequestInternalVariant struct {
-	// Name of the HFBucket CR in the harbor's org namespace
-	// (e.g. `"my-harbor-backup"`). The bucket must already exist.
+	// The bucket's object name (e.g. `"my-harbor-backup"`), as the
+	// bucket routes and `HFBucket` name it. The bucket must already exist.
 	BucketName string `json:"bucket_name"`
 
 	// Encodes as "internal" when left empty.
@@ -29,7 +31,11 @@ func (v *BackupTargetSourceRequestInternalVariant) UnmarshalJSON(data []byte) er
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "mode")
+	fields, err := objectFields(data, "BackupTargetSourceRequestInternalVariant", "bucket_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "mode")
 	return nil
 }
 

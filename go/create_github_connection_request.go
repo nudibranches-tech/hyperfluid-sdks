@@ -31,7 +31,11 @@ func (v *CreateGithubConnectionRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "base_url", "credential", "name")
+	fields, err := objectFields(data, "CreateGithubConnectionRequest", "credential", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "base_url", "credential", "name")
 	return nil
 }
 

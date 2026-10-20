@@ -19,7 +19,11 @@ func (v *ResourceTierCatalogResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "tiers")
+	fields, err := objectFields(data, "ResourceTierCatalogResponse", "tiers")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "tiers")
 	return nil
 }
 

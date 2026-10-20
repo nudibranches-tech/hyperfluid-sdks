@@ -32,7 +32,11 @@ func (v *UpdatePipelineRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "max_duration_minutes", "suspend")
+	fields, err := objectFields(data, "UpdatePipelineRequest", "suspend")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "max_duration_minutes", "suspend")
 	return nil
 }
 

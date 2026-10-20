@@ -52,7 +52,11 @@ func (v *PropertyDefinition) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "api_name", "created_at", "data_type", "description", "display_name", "id", "is_primary_key", "is_title", "object_type_id", "source_column", "updated_at")
+	fields, err := objectFields(data, "PropertyDefinition", "api_name", "created_at", "data_type", "display_name", "id", "is_primary_key", "is_title", "object_type_id", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "api_name", "created_at", "data_type", "description", "display_name", "id", "is_primary_key", "is_title", "object_type_id", "source_column", "updated_at")
 	return nil
 }
 

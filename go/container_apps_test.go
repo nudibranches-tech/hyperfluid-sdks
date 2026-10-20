@@ -22,39 +22,15 @@ func TestContainerApps_TestOciLogin(t *testing.T) {
 }
 
 func TestContainerApps_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"available_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","desired_replicas":-2147483648,"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","ram_mib":-2147483648,"replicas":-2147483648,"slug":"sample","storage_gib":-123456789,"tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00","updated_ready_replicas":123456789,"updated_replicas":-2147483648,"vcpu_millis":-123456789}`)
+	client, requests := mock(200, "application/json", `{"available_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","desired_replicas":-2147483648,"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ram_mib":-2147483648,"replicas":-123456789,"slug":"sample","storage_gib":2147483647,"tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00","updated_ready_replicas":-2147483648,"updated_replicas":-123456789,"vcpu_millis":2147483647}`)
 	call(t, client.ContainerApps().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
 
 func TestContainerApps_Update(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"available_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","desired_replicas":-2147483648,"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","ram_mib":-2147483648,"replicas":-2147483648,"slug":"sample","storage_gib":-123456789,"tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00","updated_ready_replicas":123456789,"updated_replicas":-2147483648,"vcpu_millis":-123456789}`)
+	client, requests := mock(200, "application/json", `{"available_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","desired_replicas":-2147483648,"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ram_mib":-2147483648,"replicas":-123456789,"slug":"sample","storage_gib":2147483647,"tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00","updated_ready_replicas":-2147483648,"updated_replicas":-123456789,"vcpu_millis":2147483647}`)
 	call(t, client.ContainerApps().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.PatchContainerAppRequestBody](t, `{}`))
 	expect(t, requests, "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6")
-}
-
-func TestContainerApps_RetrieveCrd(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"bucket_refs":[{"bucket_name":"sample","env_var_name":"sample","field":"accessKeyId"}],"custom_domains":[{"fqdn":"sample","tls_mode":"sample"}],"enabled":true,"env":[{"name":"sample","value":"sample"}],"expose_to_internet":false,"file_mounts":[{"mount_path":"sample","source":{"type":"Inline","content":"sample"}}],"image_pull_secrets":["sample"],"image_repository":"sample","image_tag":"sample","persistence":[{"mount_path":"sample","name":"sample","size":"sample"}],"ports":[{"container_port":2147483647,"primary":true,"protocol":"UDP"}],"replicas":123456789,"resource_mode":"manual","resource_version":"sample","secret_refs":[{"env_var_name":"sample","secret_name":"sample"}],"tag_is_floating":true}`)
-	call(t, client.ContainerApps().RetrieveCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
-}
-
-func TestContainerApps_DeleteCrd(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.ContainerApps().DeleteCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
-}
-
-func TestContainerApps_UpdateCrd(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.ContainerApps().UpdateCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.PatchContainerAppCrdRequestBody](t, `{}`))
-	expect(t, requests, "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd")
-}
-
-func TestContainerApps_CrdRestart(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.ContainerApps().CrdRestart, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd/restart")
 }
 
 func TestContainerApps_ListLogs(t *testing.T) {
@@ -63,28 +39,10 @@ func TestContainerApps_ListLogs(t *testing.T) {
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/logs")
 }
 
-func TestContainerApps_ListPods(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"image":"sample","name":"sample","phase":"sample","ready":false,"restarts":2147483647}]`)
-	call(t, client.ContainerApps().ListPods, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/pods")
-}
-
-func TestContainerApps_ListPodLogs(t *testing.T) {
-	client, requests := mock(200, "text/event-stream", "data: sample\n\n")
-	call(t, client.ContainerApps().ListPodLogs, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "pod_name", nil)
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/pods/pod_name/logs")
-}
-
 func TestContainerApps_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"available_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","desired_replicas":-2147483648,"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","ram_mib":-2147483648,"replicas":-2147483648,"slug":"sample","storage_gib":-123456789,"tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00","updated_ready_replicas":123456789,"updated_replicas":-2147483648,"vcpu_millis":-123456789}]`)
+	client, requests := mock(200, "application/json", `[{"available_replicas":-2147483648,"created_at":"2023-12-31T23:59:59.999-05:30","desired_replicas":-2147483648,"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","ram_mib":-2147483648,"replicas":-123456789,"slug":"sample","storage_gib":2147483647,"tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00","updated_ready_replicas":-2147483648,"updated_replicas":-123456789,"vcpu_millis":2147483647}]`)
 	call(t, client.ContainerApps().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps")
-}
-
-func TestContainerApps_CreateCrd(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.ContainerApps().CreateCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateContainerAppCrdRequestBody](t, `{"enabled":false,"image_repository":"sample","image_tag":"sample","name":"sample"}`))
-	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/crd")
 }
 
 func TestContainerApps_TestImagePull(t *testing.T) {

@@ -24,7 +24,11 @@ func (v *ManagedPostgresqlImportUploadSimpleVariant) UnmarshalJSON(data []byte) 
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "upload_type", "upload_url")
+	fields, err := objectFields(data, "ManagedPostgresqlImportUploadSimpleVariant", "upload_url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "upload_type", "upload_url")
 	return nil
 }
 

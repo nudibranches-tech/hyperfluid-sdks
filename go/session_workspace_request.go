@@ -27,7 +27,11 @@ func (v *SessionWorkspaceRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "branch", "create_worktree", "mode", "repo", "worktree")
+	fields, err := objectFields(data, "SessionWorkspaceRequest", "mode", "repo")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "branch", "create_worktree", "mode", "repo", "worktree")
 	return nil
 }
 

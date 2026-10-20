@@ -49,7 +49,11 @@ func (v *SecurityDecisionLogResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "client_ip", "data_dock_id", "decision", "decision_reason", "evaluated_restrictions", "evaluated_switches", "operation", "query_hash", "request_id", "resource_path", "resource_type", "user_agent", "user_context", "user_id")
+	fields, err := objectFields(data, "SecurityDecisionLogResponse", "decision", "operation", "resource_path", "resource_type", "user_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "client_ip", "data_dock_id", "decision", "decision_reason", "evaluated_restrictions", "evaluated_switches", "operation", "query_hash", "request_id", "resource_path", "resource_type", "user_agent", "user_context", "user_id")
 	return nil
 }
 

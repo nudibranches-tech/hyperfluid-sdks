@@ -31,7 +31,11 @@ func (v *CreateContextProviderBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "config", "enabled", "name", "provider_type", "sync_interval_seconds")
+	fields, err := objectFields(data, "CreateContextProviderBody", "name", "provider_type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "config", "enabled", "name", "provider_type", "sync_interval_seconds")
 	return nil
 }
 

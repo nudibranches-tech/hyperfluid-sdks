@@ -33,6 +33,11 @@ type Harbors struct {
 	client *Client
 }
 
+// Crd returns the crd API.
+func (a *Harbors) Crd() *HarborsCrd {
+	return &HarborsCrd{client: a.client}
+}
+
 // ListDataDocks sends GET /api/v1/harbors/{harbor_id}/data-docks.
 func (a *Harbors) ListDataDocks(ctx context.Context, harborID uuid.UUID, options *HarborsListDataDocksOptions, opts ...RequestOption) ([]DataDockExternalResponseData, error) {
 	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/data-docks", opts)
@@ -70,10 +75,12 @@ func (a *Harbors) EnableSQLEngine(ctx context.Context, harborID uuid.UUID, enabl
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/harbors.
+//
+// Lists the harbors the caller may read: all of them with an org-wide
+// `harbor:read`, otherwise only those a harbor-scoped grant reaches.
 func (a *Harbors) List(ctx context.Context, organizationID uuid.UUID, options *HarborsListOptions, opts ...RequestOption) ([]Harbor, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetSecurity([][]string{{"shared_secret"}})
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
@@ -95,37 +102,6 @@ func (a *Harbors) List(ctx context.Context, organizationID uuid.UUID, options *H
 		return nil, err
 	}
 	return out, nil
-}
-
-// CreateCrd sends POST /api/v1/organizations/{organization_id}/harbors/crd.
-func (a *Harbors) CreateCrd(ctx context.Context, organizationID uuid.UUID, createHarborCrdRequestBody CreateHarborCrdRequestBody, opts ...RequestOption) (*Harbor, error) {
-	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/harbors/crd", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(createHarborCrdRequestBody)
-	var out Harbor
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteCrd sends DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}.
-func (a *Harbors) DeleteCrd(ctx context.Context, organizationID uuid.UUID, harborSlug string, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetPathParam("harbor_slug", harborSlug)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
 }
 
 // RetrieveNetworkIsolation sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation.

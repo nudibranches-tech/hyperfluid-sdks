@@ -62,7 +62,11 @@ func (v *CreateManagedPostgresqlCrdRequestBody) UnmarshalJSON(data []byte) error
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "backup_policy", "backup_target_id", "configuration", "database_name", "description", "engine", "expose_to_internet", "name", "node_tier", "pitr", "restore", "storage_capacity", "tags", "version")
+	fields, err := objectFields(data, "CreateManagedPostgresqlCrdRequestBody", "database_name", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "backup_policy", "backup_target_id", "configuration", "database_name", "description", "engine", "expose_to_internet", "name", "node_tier", "pitr", "restore", "storage_capacity", "tags", "version")
 	return nil
 }
 

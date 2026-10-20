@@ -31,7 +31,11 @@ func (v *DeclaredNetwork) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "egress_policy", "exposed", "exposure_hosts", "ingress_policy", "links_in", "links_out", "network_isolation")
+	fields, err := objectFields(data, "DeclaredNetwork", "egress_policy", "exposed", "exposure_hosts", "ingress_policy", "links_in", "links_out")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "egress_policy", "exposed", "exposure_hosts", "ingress_policy", "links_in", "links_out", "network_isolation")
 	return nil
 }
 

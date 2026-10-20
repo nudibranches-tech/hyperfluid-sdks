@@ -27,7 +27,11 @@ func (v *ManagedPostgresqlImportCondition) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "message", "reason", "status", "type")
+	fields, err := objectFields(data, "ManagedPostgresqlImportCondition", "message", "reason", "status", "type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "message", "reason", "status", "type")
 	return nil
 }
 

@@ -46,7 +46,11 @@ func (v *MessagePartToolVariant) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "call_id", "id", "input", "kind", "output", "status", "title", "tool")
+	fields, err := objectFields(data, "MessagePartToolVariant", "input", "output", "status", "title", "tool")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "call_id", "id", "input", "kind", "output", "status", "title", "tool")
 	return nil
 }
 

@@ -46,7 +46,11 @@ func (v *UpdateRefRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "attempts", "error_message", "key", "labels", "locked_at", "locked_by", "pipeline_checksum", "pipeline_id", "status")
+	fields, err := objectFields(data, "UpdateRefRequest", "attempts", "key", "pipeline_checksum", "pipeline_id", "status")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "attempts", "error_message", "key", "labels", "locked_at", "locked_by", "pipeline_checksum", "pipeline_id", "status")
 	return nil
 }
 

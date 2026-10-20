@@ -19,7 +19,11 @@ func (v *CommitResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "sha")
+	fields, err := objectFields(data, "CommitResponse", "sha")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "sha")
 	return nil
 }
 

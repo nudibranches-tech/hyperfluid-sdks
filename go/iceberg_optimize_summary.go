@@ -63,7 +63,11 @@ func (v *IcebergOptimizeSummary) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "avg_duration_ms", "bytes_reclaimed", "files_removed", "last_run_at", "last_run_status", "last_success_at", "runs_failed", "runs_running", "runs_succeeded", "runs_total", "snapshots_expired", "tables_last_run", "window_days")
+	fields, err := objectFields(data, "IcebergOptimizeSummary", "bytes_reclaimed", "files_removed", "runs_failed", "runs_running", "runs_succeeded", "runs_total", "snapshots_expired", "window_days")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "avg_duration_ms", "bytes_reclaimed", "files_removed", "last_run_at", "last_run_status", "last_success_at", "runs_failed", "runs_running", "runs_succeeded", "runs_total", "snapshots_expired", "tables_last_run", "window_days")
 	return nil
 }
 

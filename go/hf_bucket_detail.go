@@ -15,6 +15,11 @@ type HfBucketDetail struct {
 
 	CreatedAt string `json:"created_at"`
 
+	// True once the bucket is being deleted (the HFBucket has a
+	// `deletionTimestamp`) and the operator's finalizer has not let it go
+	// yet: whatever `ready` says, the bucket is on its way out.
+	Deleting *bool `json:"deleting,omitempty"`
+
 	// External HTTPS S3 endpoint URL clients use to reach this bucket.
 	Endpoint *string `json:"endpoint,omitempty"`
 
@@ -25,7 +30,7 @@ type HfBucketDetail struct {
 
 	Name string `json:"name"`
 
-	// Object count. `None` if storage stats are temporarily unavailable.
+	// Object count from the same reading. `None` likewise.
 	ObjectCount *int64 `json:"object_count,omitempty"`
 
 	// Effective per-bucket quota in GB actually enforced on RGW: an explicit
@@ -39,7 +44,29 @@ type HfBucketDetail struct {
 	// inherited value without pinning it as an override on save.
 	QuotaIsDefault bool `json:"quota_is_default"`
 
+	// True when the bucket's grant on its backend is gone (ADR-0048 D4, the
+	// HFBucket's `GrantRevoked` condition): the bucket is kept and readable,
+	// but writes are refused and nothing new is created on it.
+	ReadOnly *bool `json:"read_only,omitempty"`
+
+	// Why the bucket is read-only: the `GrantRevoked` condition's message,
+	// in the operator's words (it names CRD fields). Secondary detail: a
+	// tenant-facing UI words `read_only_reason_code` instead.
+	ReadOnlyReason *string `json:"read_only_reason,omitempty"`
+
+	// The `GrantRevoked` condition's reason, a stable code for why the
+	// bucket is read-only: `NoGrant`, `HarborNotGranted`, `DuplicateGrant`,
+	// `BackendNotFound`, `PlatformBackend`, `SharedIsolationNotAccepted`
+	// (the operator's `GrantRefusal` reasons), or `GrantRevoked` when it
+	// gave none.
+	ReadOnlyReasonCode *string `json:"read_only_reason_code,omitempty"`
+
 	Ready bool `json:"ready"`
+
+	// The `Ready` condition's reason (`BucketProvisioned`, `NotGranted`,
+	// `Conflict`, `BackendNotReady`, ...), so a caller can tell a refused
+	// bucket from one still provisioning.
+	ReadyReason *string `json:"ready_reason,omitempty"`
 
 	// S3-protocol region clients must sign with. This is the RGW zonegroup
 	// `api_name` the backend signs SigV4 against (`"default"`), not a
@@ -52,8 +79,10 @@ type HfBucketDetail struct {
 	// server would refuse — nor hide one it would grant.
 	S3GatewayEnabled bool `json:"s3_gateway_enabled"`
 
-	// Cumulative size in bytes. `None` if storage stats are temporarily
-	// unavailable.
+	// Bytes the bucket holds on its backend, unfinished multipart uploads
+	// and noncurrent versions included, as the platform's usage sweep last
+	// read it (every 15 minutes). `None` until the bucket has a reading less
+	// than an hour old.
 	SizeBytes *int64 `json:"size_bytes,omitempty"`
 
 	Source *ResourceOrigin `json:"source,omitempty"`
@@ -62,6 +91,15 @@ type HfBucketDetail struct {
 
 	// Storage zone the bucket lives in (`"default"` for the primary).
 	ZoneID string `json:"zone_id"`
+
+	// The zone's display name, from the backend catalogue — present even
+	// while the zone is not granted (and so absent from the zone list).
+	// `None` when no backend serves the zone any more.
+	ZoneName *string `json:"zone_name,omitempty"`
+
+	// The zone backend's free-form tier label (`spec.tier`), from the same
+	// catalogue; `None` when it has none or no backend serves the zone.
+	ZoneTier *string `json:"zone_tier,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -74,7 +112,11 @@ func (v *HfBucketDetail) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "created_at", "endpoint", "freeze_writes", "harbor_name", "name", "object_count", "quota_gb", "quota_is_default", "ready", "region", "s3_gateway_enabled", "size_bytes", "source", "status_message", "zone_id")
+	fields, err := objectFields(data, "HfBucketDetail", "created_at", "freeze_writes", "harbor_name", "name", "quota_is_default", "ready", "region", "s3_gateway_enabled", "zone_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "created_at", "deleting", "endpoint", "freeze_writes", "harbor_name", "name", "object_count", "quota_gb", "quota_is_default", "read_only", "read_only_reason", "read_only_reason_code", "ready", "ready_reason", "region", "s3_gateway_enabled", "size_bytes", "source", "status_message", "zone_id", "zone_name", "zone_tier")
 	return nil
 }
 

@@ -23,7 +23,11 @@ func (v *ResourceDenialCount) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "count", "resource_path")
+	fields, err := objectFields(data, "ResourceDenialCount", "count", "resource_path")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "count", "resource_path")
 	return nil
 }
 

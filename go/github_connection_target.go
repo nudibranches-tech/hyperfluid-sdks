@@ -44,7 +44,11 @@ func (v *GithubConnectionTarget) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "can_manage_runners", "installation_id", "kind", "login")
+	fields, err := objectFields(data, "GithubConnectionTarget", "can_manage_runners", "kind", "login")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "can_manage_runners", "installation_id", "kind", "login")
 	return nil
 }
 

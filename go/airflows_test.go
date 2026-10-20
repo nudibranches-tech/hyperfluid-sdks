@@ -39,18 +39,6 @@ func TestAirflows_ListLogs(t *testing.T) {
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/logs")
 }
 
-func TestAirflows_ListPods(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"component":"sample","name":"sample","namespace":"sample","phase":"sample","ready":false,"restarts":2147483647}]`)
-	call(t, client.Airflows().ListPods, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/pods")
-}
-
-func TestAirflows_ListPodLogs(t *testing.T) {
-	client, requests := mock(200, "text/event-stream", "data: sample\n\n")
-	call(t, client.Airflows().ListPodLogs, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "pod_name", nil)
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/pods/pod_name/logs")
-}
-
 func TestAirflows_Restart(t *testing.T) {
 	client, requests := mock(204, "", ``)
 	call(t, client.Airflows().Restart, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))

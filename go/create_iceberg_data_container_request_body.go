@@ -12,6 +12,9 @@ import (
 type CreateIcebergDataContainerRequestBody struct {
 	DataDockID uuid.UUID `json:"data_dock_id"`
 
+	// Becomes the `metadata.name` of the `TrinoCatalog` CR and the Trino
+	// catalog name: lowercase letters, digits and `-`, starting and ending
+	// with a letter or digit (e.g. `open-data-catalog`).
 	Name string `json:"name"`
 
 	S3Bucket string `json:"s3_bucket"`
@@ -27,7 +30,11 @@ func (v *CreateIcebergDataContainerRequestBody) UnmarshalJSON(data []byte) error
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_dock_id", "name", "s3_bucket")
+	fields, err := objectFields(data, "CreateIcebergDataContainerRequestBody", "data_dock_id", "name", "s3_bucket")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_dock_id", "name", "s3_bucket")
 	return nil
 }
 

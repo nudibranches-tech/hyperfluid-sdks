@@ -61,7 +61,11 @@ func (v *S3GatewayDecisionLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "action", "allow", "backend_id", "backend_kind", "backend_status", "bucket", "copy_source", "decision_id", "delete_keys", "denied_keys", "object", "obligations", "organization_id", "outcome", "prefix", "reason", "span_id", "subject", "tenant", "trace_id")
+	fields, err := objectFields(data, "S3GatewayDecisionLog", "action", "allow", "backend_id", "backend_kind", "bucket", "decision_id", "denied_keys", "obligations", "organization_id", "outcome", "reason", "subject", "tenant")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "action", "allow", "backend_id", "backend_kind", "backend_status", "bucket", "copy_source", "decision_id", "delete_keys", "denied_keys", "object", "obligations", "organization_id", "outcome", "prefix", "reason", "span_id", "subject", "tenant", "trace_id")
 	return nil
 }
 

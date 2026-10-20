@@ -29,7 +29,11 @@ func (v *CatalogIntrospectionFailure) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "catalog_name", "error", "kind")
+	fields, err := objectFields(data, "CatalogIntrospectionFailure", "catalog_name", "error", "kind")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "catalog_name", "error", "kind")
 	return nil
 }
 

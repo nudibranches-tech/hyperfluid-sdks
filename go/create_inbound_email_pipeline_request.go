@@ -35,7 +35,11 @@ func (v *CreateInboundEmailPipelineRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "allowed_senders", "destination", "extraction", "pipeline", "security", "source")
+	fields, err := objectFields(data, "CreateInboundEmailPipelineRequest", "destination", "pipeline", "source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "allowed_senders", "destination", "extraction", "pipeline", "security", "source")
 	return nil
 }
 

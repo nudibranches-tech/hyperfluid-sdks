@@ -33,7 +33,11 @@ func (v *CreateIdentityProviderRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "alias", "client_id", "client_secret", "display_name", "enabled", "kind", "oidc_base_url")
+	fields, err := objectFields(data, "CreateIdentityProviderRequest", "alias", "client_id", "client_secret", "display_name", "kind")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "alias", "client_id", "client_secret", "display_name", "enabled", "kind", "oidc_base_url")
 	return nil
 }
 

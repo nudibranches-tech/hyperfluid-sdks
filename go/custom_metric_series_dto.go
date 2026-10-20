@@ -28,7 +28,11 @@ func (v *CustomMetricSeriesDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "label", "labels", "points")
+	fields, err := objectFields(data, "CustomMetricSeriesDto", "label", "labels", "points")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "label", "labels", "points")
 	return nil
 }
 

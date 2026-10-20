@@ -33,7 +33,11 @@ func (v *SignalThresholdsDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "critical_is_override", "critical_pct", "signal", "warning_is_override", "warning_pct")
+	fields, err := objectFields(data, "SignalThresholdsDto", "critical_is_override", "critical_pct", "signal", "warning_is_override", "warning_pct")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "critical_is_override", "critical_pct", "signal", "warning_is_override", "warning_pct")
 	return nil
 }
 

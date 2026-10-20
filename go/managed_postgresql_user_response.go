@@ -50,7 +50,11 @@ func (v *ManagedPostgresqlUserResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "conditions", "created_at", "description", "id", "managed_postgresql_id", "observed_permission_level", "organization_id", "permission_level", "phase", "slug", "tags", "updated_at", "username")
+	fields, err := objectFields(data, "ManagedPostgresqlUserResponse", "created_at", "id", "managed_postgresql_id", "organization_id", "permission_level", "slug", "tags", "updated_at", "username")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "conditions", "created_at", "description", "id", "managed_postgresql_id", "observed_permission_level", "organization_id", "permission_level", "phase", "slug", "tags", "updated_at", "username")
 	return nil
 }
 

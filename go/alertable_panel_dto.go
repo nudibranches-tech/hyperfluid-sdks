@@ -28,7 +28,11 @@ func (v *AlertablePanelDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "panel_id", "resource_kind", "title", "unit")
+	fields, err := objectFields(data, "AlertablePanelDto", "panel_id", "resource_kind", "title", "unit")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "panel_id", "resource_kind", "title", "unit")
 	return nil
 }
 

@@ -21,7 +21,11 @@ func (v *ListTableClassificationsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "classifications")
+	fields, err := objectFields(data, "ListTableClassificationsResponse", "classifications")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "classifications")
 	return nil
 }
 

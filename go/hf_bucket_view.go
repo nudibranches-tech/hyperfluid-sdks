@@ -9,14 +9,41 @@ type HfBucketView struct {
 	// RFC 3339 timestamp of when the HFBucket CR was created in the cluster.
 	CreatedAt *string `json:"created_at,omitempty"`
 
+	// True once the bucket is being deleted (the HFBucket has a
+	// `deletionTimestamp`) and the operator's finalizer has not let it go
+	// yet: whatever `ready` says, the bucket is on its way out.
+	Deleting *bool `json:"deleting,omitempty"`
+
 	HarborName string `json:"harbor_name"`
 
 	Name string `json:"name"`
 
 	Namespace string `json:"namespace"`
 
+	// True when the bucket's grant on its backend is gone (ADR-0048 D4, the
+	// HFBucket's `GrantRevoked` condition): the bucket is kept and readable,
+	// but writes are refused and nothing new is created on it.
+	ReadOnly *bool `json:"read_only,omitempty"`
+
+	// Why the bucket is read-only: the `GrantRevoked` condition's message,
+	// in the operator's words (it names CRD fields). Secondary detail: a
+	// tenant-facing UI words `read_only_reason_code` instead.
+	ReadOnlyReason *string `json:"read_only_reason,omitempty"`
+
+	// The `GrantRevoked` condition's reason, a stable code for why the
+	// bucket is read-only: `NoGrant`, `HarborNotGranted`, `DuplicateGrant`,
+	// `BackendNotFound`, `PlatformBackend`, `SharedIsolationNotAccepted`
+	// (the operator's `GrantRefusal` reasons), or `GrantRevoked` when it
+	// gave none.
+	ReadOnlyReasonCode *string `json:"read_only_reason_code,omitempty"`
+
 	// True when the operator has marked the bucket as Ready in `.status`.
 	Ready bool `json:"ready"`
+
+	// The `Ready` condition's reason (`BucketProvisioned`, `NotGranted`,
+	// `Conflict`, `BackendNotReady`, ...), so a caller can tell a refused
+	// bucket from one still provisioning.
+	ReadyReason *string `json:"ready_reason,omitempty"`
 
 	Source *ResourceOrigin `json:"source,omitempty"`
 
@@ -24,6 +51,15 @@ type HfBucketView struct {
 
 	// Storage zone the bucket lives in (`"default"` for the primary).
 	ZoneID string `json:"zone_id"`
+
+	// The zone's display name, from the backend catalogue — present even
+	// while the zone is not granted (and so absent from the zone list).
+	// `None` when no backend serves the zone any more.
+	ZoneName *string `json:"zone_name,omitempty"`
+
+	// The zone backend's free-form tier label (`spec.tier`), from the same
+	// catalogue; `None` when it has none or no backend serves the zone.
+	ZoneTier *string `json:"zone_tier,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -36,7 +72,11 @@ func (v *HfBucketView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "harbor_name", "name", "namespace", "ready", "source", "status_message", "zone_id")
+	fields, err := objectFields(data, "HfBucketView", "harbor_name", "name", "namespace", "ready", "zone_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "deleting", "harbor_name", "name", "namespace", "read_only", "read_only_reason", "read_only_reason_code", "ready", "ready_reason", "source", "status_message", "zone_id", "zone_name", "zone_tier")
 	return nil
 }
 

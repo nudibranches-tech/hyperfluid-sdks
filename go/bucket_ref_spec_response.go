@@ -29,7 +29,11 @@ func (v *BucketRefSpecResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "env_var_name", "field")
+	fields, err := objectFields(data, "BucketRefSpecResponse", "bucket_name", "env_var_name", "field")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "env_var_name", "field")
 	return nil
 }
 

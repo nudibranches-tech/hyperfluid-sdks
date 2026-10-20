@@ -34,7 +34,11 @@ func (v *CapacityUsageItemResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "current", "dimension", "limit", "percentage", "requested", "status", "unit")
+	fields, err := objectFields(data, "CapacityUsageItemResponse", "current", "dimension", "limit", "percentage", "requested", "status", "unit")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "current", "dimension", "limit", "percentage", "requested", "status", "unit")
 	return nil
 }
 

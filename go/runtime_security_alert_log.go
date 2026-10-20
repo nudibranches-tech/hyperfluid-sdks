@@ -73,7 +73,11 @@ func (v *RuntimeSecurityAlertLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "container_id", "container_image", "falco_uuid", "first_seen", "harbor_id", "is_platform_namespace", "last_seen", "namespace", "node", "occurrences", "output", "pod", "priority", "process", "process_cmdline", "rule", "source", "tags")
+	fields, err := objectFields(data, "RuntimeSecurityAlertLog", "first_seen", "is_platform_namespace", "last_seen", "node", "occurrences", "output", "priority", "rule", "source", "tags")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "container_id", "container_image", "falco_uuid", "first_seen", "harbor_id", "is_platform_namespace", "last_seen", "namespace", "node", "occurrences", "output", "pod", "priority", "process", "process_cmdline", "rule", "source", "tags")
 	return nil
 }
 

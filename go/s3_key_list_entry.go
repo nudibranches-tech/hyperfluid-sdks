@@ -72,7 +72,11 @@ func (v *S3KeyListEntry) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "access_key_id", "active", "created_at", "id", "is_generated", "is_platform_managed", "key_epoch", "label", "permissions", "revoked_at", "scopes", "service_account_id", "subject", "tenant")
+	fields, err := objectFields(data, "S3KeyListEntry", "access_key_id", "active", "created_at", "id", "is_generated", "is_platform_managed", "key_epoch", "permissions", "scopes", "subject", "tenant")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "access_key_id", "active", "created_at", "id", "is_generated", "is_platform_managed", "key_epoch", "label", "permissions", "revoked_at", "scopes", "service_account_id", "subject", "tenant")
 	return nil
 }
 

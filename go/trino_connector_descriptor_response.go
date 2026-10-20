@@ -51,7 +51,11 @@ func (v *TrinoConnectorDescriptorResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "catalog_kind", "connector_kind", "docs_url", "family", "params_schema", "supports_managed_credentials")
+	fields, err := objectFields(data, "TrinoConnectorDescriptorResponse", "connector_kind", "docs_url", "family", "supports_managed_credentials")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "catalog_kind", "connector_kind", "docs_url", "family", "params_schema", "supports_managed_credentials")
 	return nil
 }
 

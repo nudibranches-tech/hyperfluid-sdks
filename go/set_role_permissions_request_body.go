@@ -28,7 +28,11 @@ func (v *SetRolePermissionsRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "permission_ids")
+	fields, err := objectFields(data, "SetRolePermissionsRequestBody", "permission_ids")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "permission_ids")
 	return nil
 }
 

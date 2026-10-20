@@ -58,7 +58,11 @@ func (v *NextflowDefaultsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "head_cpu", "head_memory", "max_buckets", "max_config_bytes", "max_params_bytes", "max_run_name_len", "nextflow_version", "run_timeout_minutes", "task_cpu", "task_max_pods", "task_memory", "work_volume_size")
+	fields, err := objectFields(data, "NextflowDefaultsResponse", "head_cpu", "head_memory", "max_buckets", "max_config_bytes", "max_params_bytes", "max_run_name_len", "nextflow_version", "run_timeout_minutes", "task_cpu", "task_max_pods", "task_memory", "work_volume_size")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "head_cpu", "head_memory", "max_buckets", "max_config_bytes", "max_params_bytes", "max_run_name_len", "nextflow_version", "run_timeout_minutes", "task_cpu", "task_max_pods", "task_memory", "work_volume_size")
 	return nil
 }
 

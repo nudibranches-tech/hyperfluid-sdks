@@ -34,7 +34,11 @@ func (v *EgressAllowlistResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "description", "display_name", "fqdns", "name")
+	fields, err := objectFields(data, "EgressAllowlistResponse", "fqdns", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "description", "display_name", "fqdns", "name")
 	return nil
 }
 

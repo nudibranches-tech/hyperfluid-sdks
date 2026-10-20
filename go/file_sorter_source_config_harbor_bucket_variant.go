@@ -35,7 +35,11 @@ func (v *FileSorterSourceConfigHarborBucketVariant) UnmarshalJSON(data []byte) e
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "folder_prefix", "harbor_id", "type")
+	fields, err := objectFields(data, "FileSorterSourceConfigHarborBucketVariant", "bucket_name", "harbor_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "folder_prefix", "harbor_id", "type")
 	return nil
 }
 

@@ -19,6 +19,13 @@ type EnableSQLEngineResponse struct {
 	// Slug of the DataDock CRD that was created.
 	DataDockSlug string `json:"data_dock_slug"`
 
+	// ADR-0048 D6/P10: set when the demo bucket name is already taken by a
+	// DIFFERENT (harbor, zone) — the slug of the harbor that actually owns
+	// it. The demo catalog is skipped (no catalog, best-effort), but the
+	// `/enable` call itself still succeeds. `null` on a clean create, or on
+	// an idempotent re-run of this harbor's own `default`-zone demo bucket.
+	DemoBucketConflict *string `json:"demo_bucket_conflict,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -30,7 +37,11 @@ func (v *EnableSQLEngineResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "catalog_name", "data_dock_slug")
+	fields, err := objectFields(data, "EnableSQLEngineResponse", "data_dock_slug")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "catalog_name", "data_dock_slug", "demo_bucket_conflict")
 	return nil
 }
 

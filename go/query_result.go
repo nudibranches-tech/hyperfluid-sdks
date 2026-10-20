@@ -35,7 +35,11 @@ func (v *QueryResult) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "columns", "execution_time_ms", "has_more", "query_id", "rows", "total_rows", "trino_query_id")
+	fields, err := objectFields(data, "QueryResult", "columns", "execution_time_ms", "has_more", "query_id", "rows", "total_rows")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "columns", "execution_time_ms", "has_more", "query_id", "rows", "total_rows", "trino_query_id")
 	return nil
 }
 

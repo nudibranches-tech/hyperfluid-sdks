@@ -28,7 +28,11 @@ func (v *ExecuteActionRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "parameters", "primary_key")
+	fields, err := objectFields(data, "ExecuteActionRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "parameters", "primary_key")
 	return nil
 }
 

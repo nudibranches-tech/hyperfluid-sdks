@@ -19,7 +19,7 @@ type PostMessageRequest struct {
 	Content string `json:"content"`
 
 	// Model to run this turn on, as "providerID/modelID" (e.g.
-	// "openrouter/anthropic/claude-3.5-sonnet"). Split on the FIRST slash.
+	// "openrouter/<provider>/<model>"). Split on the FIRST slash.
 	// Omitted → opencode uses the workstation default model.
 	Model *string `json:"model,omitempty"`
 
@@ -34,7 +34,11 @@ func (v *PostMessageRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "agent", "attachments", "content", "model")
+	fields, err := objectFields(data, "PostMessageRequest", "content")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "agent", "attachments", "content", "model")
 	return nil
 }
 

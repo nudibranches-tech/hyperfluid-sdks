@@ -14,6 +14,11 @@ type AlertRules struct {
 	client *Client
 }
 
+// Rules returns the rules API.
+func (a *AlertRules) Rules() *AlertRulesRules {
+	return &AlertRulesRules{client: a.client}
+}
+
 // ListOrganizationAlertingAlertablePanels sends GET /api/v1/organizations/{organization_id}/alerting/alertable-panels.
 func (a *AlertRules) ListOrganizationAlertingAlertablePanels(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) ([]AlertablePanelDto, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/alerting/alertable-panels", opts)
@@ -26,65 +31,4 @@ func (a *AlertRules) ListOrganizationAlertingAlertablePanels(ctx context.Context
 		return nil, err
 	}
 	return out, nil
-}
-
-// ListOrganizationAlertingRules sends GET /api/v1/organizations/{organization_id}/alerting/rules.
-func (a *AlertRules) ListOrganizationAlertingRules(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) ([]AlertRuleDto, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/alerting/rules", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	var out []AlertRuleDto
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// CreateOrganizationAlertingRule sends POST /api/v1/organizations/{organization_id}/alerting/rules.
-func (a *AlertRules) CreateOrganizationAlertingRule(ctx context.Context, organizationID uuid.UUID, alertRuleBody AlertRuleBody, opts ...RequestOption) (*AlertRuleDto, error) {
-	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/alerting/rules", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(alertRuleBody)
-	var out AlertRuleDto
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// UpdateOrganizationAlertingRule sends PUT /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}.
-func (a *AlertRules) UpdateOrganizationAlertingRule(ctx context.Context, organizationID uuid.UUID, ruleID uuid.UUID, alertRuleBody AlertRuleBody, opts ...RequestOption) (*AlertRuleDto, error) {
-	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/alerting/rules/{rule_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("rule_id", ruleID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(alertRuleBody)
-	var out AlertRuleDto
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteOrganizationAlertingRule sends DELETE /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}.
-func (a *AlertRules) DeleteOrganizationAlertingRule(ctx context.Context, organizationID uuid.UUID, ruleID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/alerting/rules/{rule_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("rule_id", ruleID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
 }

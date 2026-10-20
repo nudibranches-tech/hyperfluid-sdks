@@ -64,7 +64,11 @@ func (v *AirflowResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cpu_limit", "cpu_request", "created_at", "dag_bucket", "description", "harbor_id", "id", "managed_postgresql_name", "memory_limit", "memory_request", "name", "organization_id", "runtime_image", "service_account", "slug", "status", "tags", "triggerer_enabled", "updated_at", "web_url")
+	fields, err := objectFields(data, "AirflowResponse", "created_at", "description", "harbor_id", "id", "name", "organization_id", "slug", "status", "tags", "triggerer_enabled", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cpu_limit", "cpu_request", "created_at", "dag_bucket", "description", "harbor_id", "id", "managed_postgresql_name", "memory_limit", "memory_request", "name", "organization_id", "runtime_image", "service_account", "slug", "status", "tags", "triggerer_enabled", "updated_at", "web_url")
 	return nil
 }
 

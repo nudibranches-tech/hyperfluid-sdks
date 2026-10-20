@@ -19,7 +19,11 @@ func (v *OciRegistryConfigValue) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "auths")
+	fields, err := objectFields(data, "OciRegistryConfigValue", "auths")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "auths")
 	return nil
 }
 

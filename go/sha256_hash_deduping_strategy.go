@@ -23,7 +23,11 @@ func (v *Sha256HashDedupingStrategy) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "flatten", "length")
+	fields, err := objectFields(data, "Sha256HashDedupingStrategy", "flatten", "length")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "flatten", "length")
 	return nil
 }
 

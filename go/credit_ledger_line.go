@@ -51,7 +51,11 @@ func (v *CreditLedgerLine) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "actor", "amount_micro_credits", "balance_after_micro_credits", "completion_tokens", "created_at", "id", "kind", "model_id", "note", "principal_id", "principal_type", "prompt_tokens")
+	fields, err := objectFields(data, "CreditLedgerLine", "amount_micro_credits", "balance_after_micro_credits", "created_at", "id", "kind")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "actor", "amount_micro_credits", "balance_after_micro_credits", "completion_tokens", "created_at", "id", "kind", "model_id", "note", "principal_id", "principal_type", "prompt_tokens")
 	return nil
 }
 

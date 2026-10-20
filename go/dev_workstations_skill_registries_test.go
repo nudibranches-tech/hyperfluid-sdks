@@ -44,21 +44,3 @@ func TestDevWorkstationsSkillRegistries_UpdateDevHarborSkillRegistry(t *testing.
 	call(t, client.DevWorkstationsSkillRegistries().UpdateDevHarborSkillRegistry, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateSkillRegistryRequest](t, `{}`))
 	expect(t, requests, "PATCH /api/dev/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/skill-registries/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
-
-func TestDevWorkstationsSkillRegistries_CreateDevHarborSkillRegistrySkill(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"content":"sample","name":"sample"}`)
-	call(t, client.DevWorkstationsSkillRegistries().CreateDevHarborSkillRegistrySkill, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateSkillRequest](t, `{"content":"sample","name":"sample"}`))
-	expect(t, requests, "POST /api/dev/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/skill-registries/3fa85f64-5717-4562-b3fc-2c963f66afa6/skills")
-}
-
-func TestDevWorkstationsSkillRegistries_DeleteDevHarborSkillRegistrySkill(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.DevWorkstationsSkillRegistries().DeleteDevHarborSkillRegistrySkill, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "DELETE /api/dev/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/skill-registries/3fa85f64-5717-4562-b3fc-2c963f66afa6/skills/3fa85f64-5717-4562-b3fc-2c963f66afa6")
-}
-
-func TestDevWorkstationsSkillRegistries_UpdateDevHarborSkillRegistrySkill(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"content":"sample","name":"sample"}`)
-	call(t, client.DevWorkstationsSkillRegistries().UpdateDevHarborSkillRegistrySkill, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateSkillRequest](t, `{}`))
-	expect(t, requests, "PATCH /api/dev/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/skill-registries/3fa85f64-5717-4562-b3fc-2c963f66afa6/skills/3fa85f64-5717-4562-b3fc-2c963f66afa6")
-}

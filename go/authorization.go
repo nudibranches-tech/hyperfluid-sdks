@@ -17,6 +17,10 @@ type AuthorizationListOrganizationAccessOptions struct {
 	// `inherited` — the GCP/Azure "inherited from a parent" rows. Defaults to
 	// `false`, returning only the bindings attached to exactly this path.
 	IncludeInherited *bool
+
+	// When `true`, also return the bindings attached beneath this path
+	// (`scope_path/...`, wildcard patterns included). Defaults to `false`.
+	IncludeDescendants *bool
 }
 
 // AuthorizationUpdateOrganizationGroupRoleOptions carries the optional query and header parameters of
@@ -86,6 +90,9 @@ func (a *Authorization) ListOrganizationAccess(ctx context.Context, organization
 	req.SetQueryParam("scope_path", scopePath)
 	if options != nil && options.IncludeInherited != nil {
 		req.SetQueryParam("include_inherited", formatBool(*options.IncludeInherited))
+	}
+	if options != nil && options.IncludeDescendants != nil {
+		req.SetQueryParam("include_descendants", formatBool(*options.IncludeDescendants))
 	}
 	var out []AccessBinding
 	if err := a.client.execute(ctx, req, &out); err != nil {

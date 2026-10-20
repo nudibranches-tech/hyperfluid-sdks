@@ -23,7 +23,11 @@ func (v *BranchList) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "branches", "current")
+	fields, err := objectFields(data, "BranchList", "branches", "current")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "branches", "current")
 	return nil
 }
 

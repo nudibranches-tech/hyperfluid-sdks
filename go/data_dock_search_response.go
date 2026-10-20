@@ -23,7 +23,11 @@ func (v *DataDockSearchResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "results", "took_ms", "total")
+	fields, err := objectFields(data, "DataDockSearchResponse", "results", "took_ms", "total")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "results", "took_ms", "total")
 	return nil
 }
 

@@ -63,7 +63,11 @@ func (v *DevWorkstationResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "harbor_id", "id", "inference_provider", "name", "organization_id", "owner_user_id", "preview_ports", "repo_ref", "repo_url", "repositories", "scm_secret_id", "status")
+	fields, err := objectFields(data, "DevWorkstationResponse", "created_at", "harbor_id", "id", "name", "organization_id", "owner_user_id", "preview_ports", "repo_ref", "repo_url", "repositories", "status")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "harbor_id", "id", "inference_provider", "name", "organization_id", "owner_user_id", "preview_ports", "repo_ref", "repo_url", "repositories", "scm_secret_id", "status")
 	return nil
 }
 

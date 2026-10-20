@@ -27,7 +27,11 @@ func (v *AuditLogEventManagedPostgresqlImportCreatedVariant) UnmarshalJSON(data 
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data", "type")
+	fields, err := objectFields(data, "AuditLogEventManagedPostgresqlImportCreatedVariant", "data")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data", "type")
 	return nil
 }
 

@@ -23,7 +23,11 @@ func (v *OrgWorkloadScanSettingsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "effective_hours", "org_override_hours", "platform_effective_hours")
+	fields, err := objectFields(data, "OrgWorkloadScanSettingsResponse", "effective_hours", "platform_effective_hours")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "effective_hours", "org_override_hours", "platform_effective_hours")
 	return nil
 }
 

@@ -26,7 +26,11 @@ func (v *AddGroupMemberRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "principal_id", "principal_type")
+	fields, err := objectFields(data, "AddGroupMemberRequestBody", "principal_id", "principal_type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "principal_id", "principal_type")
 	return nil
 }
 

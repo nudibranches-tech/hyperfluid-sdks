@@ -39,7 +39,11 @@ func (v *CatalogItem) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "default_system_prompt", "description", "id", "layout", "name", "scan_prompt")
+	fields, err := objectFields(data, "CatalogItem", "default_system_prompt", "description", "id", "layout", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "default_system_prompt", "description", "id", "layout", "name", "scan_prompt")
 	return nil
 }
 

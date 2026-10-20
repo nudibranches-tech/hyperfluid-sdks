@@ -21,7 +21,11 @@ func (v *SignComputeDockSSHKeyRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "public_key")
+	fields, err := objectFields(data, "SignComputeDockSSHKeyRequest", "public_key")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "public_key")
 	return nil
 }
 

@@ -4,8 +4,6 @@ package hyperfluid_test
 
 import (
 	"testing"
-
-	"github.com/nudibranches-tech/sdks/go"
 )
 import "github.com/google/uuid"
 
@@ -13,24 +11,6 @@ func TestLlmCredits_ListOrganizationSapienceCredits(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"balance_micro_credits":-9007199254740993,"lifetime_granted_micro_credits":9007199254740993,"organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}`)
 	call(t, client.LlmCredits().ListOrganizationSapienceCredits, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/sapience/credits")
-}
-
-func TestLlmCredits_ListOrganizationSapienceCreditsBudgets(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"budgets":[{"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","limit_micro_credits":9007199254740993,"organization_id":"00000000-0000-0000-0000-000000000000","set_by":"platform","updated_at":"2024-03-15T10:30:45.123+02:00","window":"daily"}]}`)
-	call(t, client.LlmCredits().ListOrganizationSapienceCreditsBudgets, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/sapience/credits/budgets")
-}
-
-func TestLlmCredits_UpdateOrganizationSapienceCreditsBudgets(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"2024-03-15T10:30:45.123+02:00","id":"00000000-0000-0000-0000-000000000000","limit_micro_credits":9007199254740993,"organization_id":"00000000-0000-0000-0000-000000000000","set_by":"platform","updated_at":"2023-12-31T23:59:59.999-05:30","window":"rolling4h"}`)
-	call(t, client.LlmCredits().UpdateOrganizationSapienceCreditsBudgets, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.SetKeyBudgetBody](t, `{"api_key_id":"00000000-0000-0000-0000-000000000000","credits":9007199254740993,"window":"monthly"}`))
-	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/sapience/credits/budgets")
-}
-
-func TestLlmCredits_DeleteOrganizationSapienceCreditBudget(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.LlmCredits().DeleteOrganizationSapienceCreditBudget, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/sapience/credits/budgets/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
 
 func TestLlmCredits_RetrieveOrganizationSapienceCreditsByModel(t *testing.T) {

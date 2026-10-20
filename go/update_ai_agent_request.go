@@ -62,7 +62,11 @@ func (v *UpdateAiAgentRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "budgets", "context", "data_sources", "description", "desired_state", "detach_service_account", "inference", "interfaces", "mail", "mission", "question_set", "service_account_id", "speciality", "subagent_of", "system_prompt", "tools")
+	fields, err := objectFields(data, "UpdateAiAgentRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "budgets", "context", "data_sources", "description", "desired_state", "detach_service_account", "inference", "interfaces", "mail", "mission", "question_set", "service_account_id", "speciality", "subagent_of", "system_prompt", "tools")
 	return nil
 }
 

@@ -39,7 +39,11 @@ func (v *GpuFleetSummary) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "allocated", "free", "node_count", "product_models", "schedulable_count", "total")
+	fields, err := objectFields(data, "GpuFleetSummary", "allocated", "free", "node_count", "product_models", "schedulable_count", "total")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "allocated", "free", "node_count", "product_models", "schedulable_count", "total")
 	return nil
 }
 

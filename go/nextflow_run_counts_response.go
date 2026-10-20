@@ -25,7 +25,11 @@ func (v *NextflowRunCountsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "active", "total")
+	fields, err := objectFields(data, "NextflowRunCountsResponse", "active", "total")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "active", "total")
 	return nil
 }
 

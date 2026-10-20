@@ -51,7 +51,11 @@ func (v *GithubRunnerStatusResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "current_runners", "failed_runners", "message", "pending_runners", "phase", "runner_scale_set_name", "running_runners")
+	fields, err := objectFields(data, "GithubRunnerStatusResponse", "current_runners", "failed_runners", "pending_runners", "running_runners")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "current_runners", "failed_runners", "message", "pending_runners", "phase", "runner_scale_set_name", "running_runners")
 	return nil
 }
 

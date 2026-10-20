@@ -26,7 +26,11 @@ func (v *InboundEmailExtractionConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "metadata_storage", "ocr_api_key", "ocr_provider")
+	fields, err := objectFields(data, "InboundEmailExtractionConfig", "metadata_storage")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "metadata_storage", "ocr_api_key", "ocr_provider")
 	return nil
 }
 

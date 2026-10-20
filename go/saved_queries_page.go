@@ -34,7 +34,11 @@ func (v *SavedQueriesPage) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data", "limit", "page", "total")
+	fields, err := objectFields(data, "SavedQueriesPage", "data", "limit", "page", "total")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data", "limit", "page", "total")
 	return nil
 }
 

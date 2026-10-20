@@ -38,7 +38,11 @@ func (v *EgressFlowSummaryDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "count", "destination", "kind", "last_seen", "port", "verdict")
+	fields, err := objectFields(data, "EgressFlowSummaryDto", "count", "destination", "kind", "last_seen", "verdict")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "count", "destination", "kind", "last_seen", "port", "verdict")
 	return nil
 }
 

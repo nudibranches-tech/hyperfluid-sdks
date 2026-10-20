@@ -16,22 +16,14 @@ type AirflowsListLogsOptions struct {
 	TailLines *int64
 }
 
-// AirflowsListPodLogsOptions carries the optional query and header parameters of
-// [Airflows.ListPodLogs]. Leave a field nil to omit it.
-type AirflowsListPodLogsOptions struct {
-	// Number of tail lines to start from (default: 100)
-	TailLines *int64
-
-	// Read logs from the previous (last terminated) container instance so crash-loop output survives a restart (default: false)
-	Previous *bool
-
-	// Container to read. Defaults to the component's own container (`airflow-scheduler` and friends, `base` on a task pod); name one explicitly to read a component pod's `dag-sync` sidecar or an init container.
-	Container *string
-}
-
 // Airflows groups the airflows operations of the Hyperfluid API.
 type Airflows struct {
 	client *Client
+}
+
+// Pods returns the pods API.
+func (a *Airflows) Pods() *AirflowsPods {
+	return &AirflowsPods{client: a.client}
 }
 
 // Retrieve sends GET /api/v1/organizations/{organization_id}/airflows/{instance_id}.
@@ -108,46 +100,6 @@ func (a *Airflows) ListLogs(ctx context.Context, organizationID uuid.UUID, insta
 	}
 	if options != nil && options.TailLines != nil {
 		req.SetQueryParam("tail_lines", formatInt(*options.TailLines))
-	}
-	return a.client.executeEventStream(ctx, req)
-}
-
-// ListPods sends GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods.
-func (a *Airflows) ListPods(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, opts ...RequestOption) ([]AirflowPodResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/airflows/{instance_id}/pods", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out []AirflowPodResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// ListPodLogs sends GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs and streams its events.
-func (a *Airflows) ListPodLogs(ctx context.Context, organizationID uuid.UUID, instanceID uuid.UUID, podName string, options *AirflowsListPodLogsOptions, opts ...RequestOption) (*EventStream, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("instance_id", instanceID, "simple", false)
-	req.SetPathParam("pod_name", podName)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.TailLines != nil {
-		req.SetQueryParam("tail_lines", formatInt(*options.TailLines))
-	}
-	if options != nil && options.Previous != nil {
-		req.SetQueryParam("previous", formatBool(*options.Previous))
-	}
-	if options != nil && options.Container != nil {
-		req.SetQueryParam("container", *options.Container)
 	}
 	return a.client.executeEventStream(ctx, req)
 }

@@ -31,7 +31,11 @@ func (v *ModelConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "extraArgs", "maxModelLen", "servedModelName", "storageUri")
+	fields, err := objectFields(data, "ModelConfig")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "extraArgs", "maxModelLen", "servedModelName", "storageUri")
 	return nil
 }
 

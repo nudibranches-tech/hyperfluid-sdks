@@ -33,7 +33,11 @@ func (v *Finding) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "fixed_version", "id", "installed_version", "pkg_name", "primary_url", "severity", "target", "title")
+	fields, err := objectFields(data, "Finding", "id", "installed_version", "pkg_name", "severity", "target")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "fixed_version", "id", "installed_version", "pkg_name", "primary_url", "severity", "target", "title")
 	return nil
 }
 

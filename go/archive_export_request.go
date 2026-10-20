@@ -30,7 +30,11 @@ func (v *ArchiveExportRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "destination_bucket_name", "destination_file_name", "destination_file_path", "prefix", "strip_prefix")
+	fields, err := objectFields(data, "ArchiveExportRequest", "destination_bucket_name", "destination_file_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "destination_bucket_name", "destination_file_name", "destination_file_path", "prefix", "strip_prefix")
 	return nil
 }
 

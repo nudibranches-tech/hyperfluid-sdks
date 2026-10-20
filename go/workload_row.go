@@ -33,6 +33,12 @@ type WorkloadRow struct {
 
 	IngressPolicy bool `json:"ingress_policy"`
 
+	// Every container of this workload is platform machinery (the per-org
+	// OPA, the DataDock's Trino, Strimzi's entity operator…). Only ever
+	// `true` in a cockpit ([`Audience::Platform`]) response — an
+	// organization never sees such a workload at all.
+	Internal bool `json:"internal"`
+
 	Kind WorkloadKind `json:"kind"`
 
 	LastTerminationReason *string `json:"last_termination_reason,omitempty"`
@@ -62,7 +68,11 @@ func (v *WorkloadRow) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "containers", "counts", "egress_policy", "exposed", "exposure_hosts", "fixable", "harbor_id", "harbor_slug", "images", "ingress_policy", "kind", "last_termination_reason", "name", "namespace", "organization_id", "restart_count", "risk_tier", "scan_state", "severity_max")
+	fields, err := objectFields(data, "WorkloadRow", "containers", "counts", "egress_policy", "exposed", "exposure_hosts", "fixable", "images", "ingress_policy", "internal", "kind", "name", "namespace", "restart_count", "risk_tier", "scan_state")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "containers", "counts", "egress_policy", "exposed", "exposure_hosts", "fixable", "harbor_id", "harbor_slug", "images", "ingress_policy", "internal", "kind", "last_termination_reason", "name", "namespace", "organization_id", "restart_count", "risk_tier", "scan_state", "severity_max")
 	return nil
 }
 

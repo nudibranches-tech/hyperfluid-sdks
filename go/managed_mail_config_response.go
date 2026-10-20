@@ -30,7 +30,11 @@ func (v *ManagedMailConfigResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "domain", "enabled")
+	fields, err := objectFields(data, "ManagedMailConfigResponse", "enabled")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "domain", "enabled")
 	return nil
 }
 

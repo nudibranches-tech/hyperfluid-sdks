@@ -25,7 +25,11 @@ func (v *HfKeyValueCacheCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "image", "maxmemory", "maxmemory_policy", "resources")
+	fields, err := objectFields(data, "HfKeyValueCacheCrdSpecResponse", "image")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "image", "maxmemory", "maxmemory_policy", "resources")
 	return nil
 }
 

@@ -16,34 +16,19 @@ type BucketsListOptions struct {
 	Name *string
 }
 
-// BucketsArchiveOperationsOptions carries the optional query and header parameters of
-// [Buckets.ArchiveOperations]. Leave a field nil to omit it.
-type BucketsArchiveOperationsOptions struct {
-	Limit *int64
-
-	Offset *int64
-}
-
-// BucketsDownloadArchiveOperationOptions carries the optional query and header parameters of
-// [Buckets.DownloadArchiveOperation]. Leave a field nil to omit it.
-type BucketsDownloadArchiveOperationOptions struct {
-	// URL expiration in seconds (default 3600, max 86400).
-	ExpiresIn *int64
-}
-
-// BucketsListObjectsOptions carries the optional query and header parameters of
-// [Buckets.ListObjects]. Leave a field nil to omit it.
-type BucketsListObjectsOptions struct {
-	Prefix *string
-
-	Delimiter *string
-
-	ContinuationToken *string
-}
-
 // Buckets groups the buckets operations of the Hyperfluid API.
 type Buckets struct {
 	client *Client
+}
+
+// ArchiveOperations returns the archive operations API.
+func (a *Buckets) ArchiveOperations() *BucketsArchiveOperations {
+	return &BucketsArchiveOperations{client: a.client}
+}
+
+// Objects returns the objects API.
+func (a *Buckets) Objects() *BucketsObjects {
+	return &BucketsObjects{client: a.client}
 }
 
 // List sends GET /api/v1/harbors/{harbor_id}/buckets.
@@ -73,6 +58,7 @@ func (a *Buckets) Create(ctx context.Context, harborID uuid.UUID, createHfBucket
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"503": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createHfBucketRequest)
 	var out HfBucketView
@@ -207,72 +193,18 @@ func (a *Buckets) ArchiveImportPrepare(ctx context.Context, harborID uuid.UUID, 
 	return &out, nil
 }
 
-// ArchiveOperations sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations.
-func (a *Buckets) ArchiveOperations(ctx context.Context, harborID uuid.UUID, bucketName string, options *BucketsArchiveOperationsOptions, opts ...RequestOption) ([]BucketArchiveOperation, error) {
-	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetPathParam("bucket_name", bucketName)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.Limit != nil {
-		req.SetQueryParam("limit", formatInt(*options.Limit))
-	}
-	if options != nil && options.Offset != nil {
-		req.SetQueryParam("offset", formatInt(*options.Offset))
-	}
-	var out []BucketArchiveOperation
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// RetrieveArchiveOperation sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}.
-func (a *Buckets) RetrieveArchiveOperation(ctx context.Context, harborID uuid.UUID, bucketName string, operationID uuid.UUID, opts ...RequestOption) (*BucketArchiveOperation, error) {
-	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetPathParam("bucket_name", bucketName)
-	req.SetStyledPathParam("operation_id", operationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	var out BucketArchiveOperation
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DownloadArchiveOperation sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download.
-func (a *Buckets) DownloadArchiveOperation(ctx context.Context, harborID uuid.UUID, bucketName string, operationID uuid.UUID, options *BucketsDownloadArchiveOperationOptions, opts ...RequestOption) (*ArchiveDownloadResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetPathParam("bucket_name", bucketName)
-	req.SetStyledPathParam("operation_id", operationID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.ExpiresIn != nil {
-		req.SetQueryParam("expires_in", formatInt(*options.ExpiresIn))
-	}
-	var out ArchiveDownloadResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // ListCredentials sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials.
 //
-// Returns the harbor RGW tenant-owner access/secret key
-// (`s3:*` on every bucket in the tenant, not just this one). Requires
-// `bucket:credentials_read` (Owner tier) — deliberately stricter than
-// `bucket:read`, which only gates metadata.
+// Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned
+// identity (`PlatformS3Consumer::BucketCredentialsReveal`) holding the full
+// data-plane verb set on this ONE bucket, in place of the harbor-wide RGW
+// tenant-owner key this replaced. Requires `bucket:credentials_read` (Owner
+// tier) — deliberately stricter than `bucket:read`, which only gates
+// metadata.
+//
+// Idempotent, like the static secret it replaces: the identity and its key
+// are ensured, not recreated, so a repeat call returns the SAME credential
+// until it is rotated or revoked.
 func (a *Buckets) ListCredentials(ctx context.Context, harborID uuid.UUID, bucketName string, opts ...RequestOption) (*BucketCredentials, error) {
 	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
@@ -280,75 +212,11 @@ func (a *Buckets) ListCredentials(ctx context.Context, harborID uuid.UUID, bucke
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 	}
 	var out BucketCredentials
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
-}
-
-// ListObjects sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects.
-func (a *Buckets) ListObjects(ctx context.Context, harborID uuid.UUID, bucketName string, options *BucketsListObjectsOptions, opts ...RequestOption) (*BucketObjectListing, error) {
-	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetPathParam("bucket_name", bucketName)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.Prefix != nil {
-		req.SetQueryParam("prefix", *options.Prefix)
-	}
-	if options != nil && options.Delimiter != nil {
-		req.SetQueryParam("delimiter", *options.Delimiter)
-	}
-	if options != nil && options.ContinuationToken != nil {
-		req.SetQueryParam("continuation_token", *options.ContinuationToken)
-	}
-	var out BucketObjectListing
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteObjects sends DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects.
-func (a *Buckets) DeleteObjects(ctx context.Context, harborID uuid.UUID, bucketName string, key string, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetPathParam("bucket_name", bucketName)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	req.SetQueryParam("key", key)
-	return a.client.execute(ctx, req, nil)
-}
-
-// DownloadObject sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download.
-func (a *Buckets) DownloadObject(ctx context.Context, harborID uuid.UUID, bucketName string, key string, opts ...RequestOption) ([]byte, error) {
-	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetPathParam("bucket_name", bucketName)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	req.SetQueryParam("key", key)
-	return a.client.executeBinary(ctx, req)
-}
-
-// UploadObject sends POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload.
-func (a *Buckets) UploadObject(ctx context.Context, harborID uuid.UUID, bucketName string, key string, opts ...RequestOption) error {
-	req := newRequest(http.MethodPost, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetPathParam("bucket_name", bucketName)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"413": errorSchema[APIErrorBody],
-	}
-	req.SetQueryParam("key", key)
-	return a.client.execute(ctx, req, nil)
 }

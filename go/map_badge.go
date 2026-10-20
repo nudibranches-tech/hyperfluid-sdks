@@ -39,7 +39,11 @@ func (v *MapBadge) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "critical", "exposed", "fixable", "fixable_high", "high", "kind", "name", "scan_state", "severity_max")
+	fields, err := objectFields(data, "MapBadge", "critical", "exposed", "fixable", "fixable_high", "high", "kind", "name", "scan_state")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "critical", "exposed", "fixable", "fixable_high", "high", "kind", "name", "scan_state", "severity_max")
 	return nil
 }
 

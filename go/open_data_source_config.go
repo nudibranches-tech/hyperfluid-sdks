@@ -22,7 +22,11 @@ func (v *OpenDataSourceConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "dataset_id")
+	fields, err := objectFields(data, "OpenDataSourceConfig", "dataset_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "dataset_id")
 	return nil
 }
 

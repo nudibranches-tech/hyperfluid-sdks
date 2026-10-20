@@ -16,6 +16,7 @@ type RegisterInvitation struct {
 func (a *RegisterInvitation) RegisterInvitation(ctx context.Context, token string, registerInvitationRequest RegisterInvitationRequest, opts ...RequestOption) error {
 	req := newRequest(http.MethodPost, "/api/v1/invitations/{token}/register", opts)
 	req.SetPathParam("token", token)
+	req.SetSecurity([][]string{})
 	req.errors = errorSchemas{
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],

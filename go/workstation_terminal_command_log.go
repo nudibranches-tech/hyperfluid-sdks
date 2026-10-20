@@ -66,7 +66,11 @@ func (v *WorkstationTerminalCommandLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "agent_cli", "approximate", "connection_id", "resource_id", "sequence", "tmux_session", "visible_len", "workstation_id", "workstation_name")
+	fields, err := objectFields(data, "WorkstationTerminalCommandLog", "approximate", "connection_id", "resource_id", "sequence", "visible_len", "workstation_id", "workstation_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "agent_cli", "approximate", "connection_id", "resource_id", "sequence", "tmux_session", "visible_len", "workstation_id", "workstation_name")
 	return nil
 }
 

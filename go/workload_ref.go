@@ -36,7 +36,11 @@ func (v *WorkloadRef) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "harbor_id", "harbor_slug", "kind", "name", "namespace", "organization_id")
+	fields, err := objectFields(data, "WorkloadRef", "kind", "name", "namespace")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "harbor_id", "harbor_slug", "kind", "name", "namespace", "organization_id")
 	return nil
 }
 

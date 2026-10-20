@@ -8,6 +8,8 @@ import "encoding/json"
 //
 // One persistent volume attached to the container, as returned to the UI.
 type PersistenceResponse struct {
+	Access PersistenceAccess `json:"access"`
+
 	MountPath string `json:"mount_path"`
 
 	Name string `json:"name"`
@@ -27,7 +29,11 @@ func (v *PersistenceResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "mount_path", "name", "size", "storage_class")
+	fields, err := objectFields(data, "PersistenceResponse", "access", "mount_path", "name", "size")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "access", "mount_path", "name", "size", "storage_class")
 	return nil
 }
 

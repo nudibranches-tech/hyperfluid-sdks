@@ -27,7 +27,11 @@ func (v *IcebergColumnDefinition) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "comment", "data_type", "name", "nullable")
+	fields, err := objectFields(data, "IcebergColumnDefinition", "data_type", "name", "nullable")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "comment", "data_type", "name", "nullable")
 	return nil
 }
 

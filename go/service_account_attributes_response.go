@@ -21,7 +21,11 @@ func (v *ServiceAccountAttributesResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "attributes")
+	fields, err := objectFields(data, "ServiceAccountAttributesResponse", "attributes")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "attributes")
 	return nil
 }
 

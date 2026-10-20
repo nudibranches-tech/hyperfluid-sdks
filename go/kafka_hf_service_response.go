@@ -75,7 +75,11 @@ func (v *KafkaHfServiceResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bootstrap_servers", "broker_replicas", "cpu_limit", "cpu_request", "created_at", "description", "external_bootstrap_servers", "harbor_id", "id", "internal_bootstrap_servers", "keycloak_client_id", "memory_limit", "memory_request", "min_insync_replicas", "name", "opa_uri", "refreshed_at", "replication_factor", "schema_registry_enabled", "schema_registry_url", "slug", "status", "storage_size_gb", "token_issuer_endpoint", "updated_at")
+	fields, err := objectFields(data, "KafkaHfServiceResponse", "broker_replicas", "created_at", "description", "harbor_id", "id", "min_insync_replicas", "name", "replication_factor", "schema_registry_enabled", "slug", "status", "storage_size_gb", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bootstrap_servers", "broker_replicas", "cpu_limit", "cpu_request", "created_at", "description", "external_bootstrap_servers", "harbor_id", "id", "internal_bootstrap_servers", "keycloak_client_id", "memory_limit", "memory_request", "min_insync_replicas", "name", "opa_uri", "refreshed_at", "replication_factor", "schema_registry_enabled", "schema_registry_url", "slug", "status", "storage_size_gb", "token_issuer_endpoint", "updated_at")
 	return nil
 }
 

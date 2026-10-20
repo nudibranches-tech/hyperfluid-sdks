@@ -28,7 +28,11 @@ func (v *PrepareManagedPostgresqlImportUploadRequestBody) UnmarshalJSON(data []b
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "file_name", "size_bytes")
+	fields, err := objectFields(data, "PrepareManagedPostgresqlImportUploadRequestBody", "bucket_name", "file_name", "size_bytes")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "file_name", "size_bytes")
 	return nil
 }
 

@@ -43,7 +43,11 @@ func (v *PartitionInput) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cpu", "default", "gpu", "memory", "name", "node_max", "node_min", "walltime_max")
+	fields, err := objectFields(data, "PartitionInput", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cpu", "default", "gpu", "memory", "name", "node_max", "node_min", "walltime_max")
 	return nil
 }
 

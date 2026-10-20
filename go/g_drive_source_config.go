@@ -37,7 +37,11 @@ func (v *GDriveSourceConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "prefix", "private_key", "private_key_secret", "service_account_email", "shared_drive_id")
+	fields, err := objectFields(data, "GDriveSourceConfig", "service_account_email")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "prefix", "private_key", "private_key_secret", "service_account_email", "shared_drive_id")
 	return nil
 }
 

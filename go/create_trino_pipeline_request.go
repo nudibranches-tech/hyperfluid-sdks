@@ -35,7 +35,11 @@ func (v *CreateTrinoPipelineRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "classification", "metadata_storage", "ocr_provider", "pipeline", "pipeline_type", "source", "split_by_page")
+	fields, err := objectFields(data, "CreateTrinoPipelineRequest", "metadata_storage", "pipeline", "pipeline_type", "source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "classification", "metadata_storage", "ocr_provider", "pipeline", "pipeline_type", "source", "split_by_page")
 	return nil
 }
 

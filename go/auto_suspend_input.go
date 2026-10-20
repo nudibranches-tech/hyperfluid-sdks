@@ -23,7 +23,11 @@ func (v *AutoSuspendInput) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "enabled", "idle_minutes")
+	fields, err := objectFields(data, "AutoSuspendInput")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "enabled", "idle_minutes")
 	return nil
 }
 

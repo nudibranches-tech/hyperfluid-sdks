@@ -32,7 +32,11 @@ func (v *CopilotWidgetProposal) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "chart", "data_dock_id", "sql", "title")
+	fields, err := objectFields(data, "CopilotWidgetProposal", "chart", "data_dock_id", "sql", "title")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "chart", "data_dock_id", "sql", "title")
 	return nil
 }
 

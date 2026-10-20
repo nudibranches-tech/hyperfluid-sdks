@@ -41,7 +41,11 @@ func (v *AirflowConnectionS3Session) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "access_key_id", "endpoint", "expires_at", "region", "secret_access_key", "session_token")
+	fields, err := objectFields(data, "AirflowConnectionS3Session", "access_key_id", "endpoint", "region", "secret_access_key", "session_token")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "access_key_id", "endpoint", "expires_at", "region", "secret_access_key", "session_token")
 	return nil
 }
 

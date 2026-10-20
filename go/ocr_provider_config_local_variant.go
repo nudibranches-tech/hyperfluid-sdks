@@ -34,7 +34,11 @@ func (v *OcrProviderConfigLocalVariant) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "api_key", "api_key_secret", "model", "text_layer_fastpath", "type", "url")
+	fields, err := objectFields(data, "OcrProviderConfigLocalVariant", "url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "api_key", "api_key_secret", "model", "text_layer_fastpath", "type", "url")
 	return nil
 }
 

@@ -31,7 +31,11 @@ func (v *IssueS3KeyRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "label", "rotate", "service_account_id", "zone_id")
+	fields, err := objectFields(data, "IssueS3KeyRequest", "service_account_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "label", "rotate", "service_account_id", "zone_id")
 	return nil
 }
 

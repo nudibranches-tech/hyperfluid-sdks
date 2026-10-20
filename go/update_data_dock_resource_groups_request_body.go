@@ -19,7 +19,11 @@ func (v *UpdateDataDockResourceGroupsRequestBody) UnmarshalJSON(data []byte) err
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "resource_groups")
+	fields, err := objectFields(data, "UpdateDataDockResourceGroupsRequestBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "resource_groups")
 	return nil
 }
 

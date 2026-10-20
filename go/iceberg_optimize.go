@@ -4,6 +4,7 @@ package hyperfluid
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 
 	"github.com/google/uuid"
@@ -12,57 +13,11 @@ import (
 // IcebergOptimizeListDataContainerOptimizeHistoryOptions carries the optional query and header parameters of
 // [IcebergOptimize.ListDataContainerOptimizeHistory]. Leave a field nil to omit it.
 type IcebergOptimizeListDataContainerOptimizeHistoryOptions struct {
+	// Zero-based page index (default 0).
+	Page *int64
+
+	// Page size, clamped to 1–200 (default 20).
 	Limit *int64
-
-	Offset *int64
-}
-
-// IcebergOptimizeListDataContainerOptimizeRunLogsOptions carries the optional query and header parameters of
-// [IcebergOptimize.ListDataContainerOptimizeRunLogs]. Leave a field nil to omit it.
-type IcebergOptimizeListDataContainerOptimizeRunLogsOptions struct {
-	Range *MetricsRange
-
-	// Optional free-text search term, matched against the log message.
-	// Embedded as an escaped, case-insensitive LogsQL regex filter — never
-	// raw query syntax. Interpreted according to `search_mode`.
-	Search *string
-
-	// How to interpret `search`: `text` (default, case-insensitive substring)
-	// or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
-	SearchMode *SearchMode
-
-	// Optional exact `kubernetes.pod_name` source filter (one entry from the
-	// `sources` facet). Validated as a plausible k8s name and embedded as an
-	// exact `:=` filter.
-	Pod *string
-
-	// Optional exact `kubernetes.container_name` source filter (one entry from
-	// the `sources` facet). Validated as a plausible k8s name and embedded as
-	// an exact `:=` filter.
-	Container *string
-
-	// Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-	// `stream:="…"` LogsQL filter.
-	Stream *LogStream
-
-	// Optional severity filter. Maps to a static case-insensitive
-	// prefix-token LogsQL clause over the unstructured message text
-	// (heuristic — see ADR-0020; false positives accepted).
-	Level *LogLevel
-
-	// Optional custom window start (unix epoch SECONDS). When BOTH `start`
-	// and `end` are provided they define the query window and `range` is
-	// ignored; otherwise `range` applies. The effective (possibly
-	// org-retention-clamped) window is echoed back in the response
-	// `start`/`end` fields.
-	Start *int64
-
-	// Optional custom window end (unix epoch SECONDS). See `start`. May be
-	// slightly in the future (client clock slack); it is clamped to "now".
-	End *int64
-
-	// Maximum number of entries to return (clamped to 1..=1000, default 500).
-	Limit *int32
 }
 
 // IcebergOptimize groups the iceberg optimize operations of the Hyperfluid API.
@@ -70,77 +25,9 @@ type IcebergOptimize struct {
 	client *Client
 }
 
-// CreateRun sends POST /api/internal/iceberg-optimize/{optimize_name}/runs.
-//
-// The runner announcing itself before it touches a table.
-//
-// This is what makes a SCHEDULED run visible: nothing else creates a row for
-// it. It also hands the runner back the snapshot each table was left at by the
-// last successful run, which is what `skip_unchanged` compares against.
-func (a *IcebergOptimize) CreateRun(ctx context.Context, optimizeName string, registerOptimizeRunRequest RegisterOptimizeRunRequest, opts ...RequestOption) (*RegisterOptimizeRunResponse, error) {
-	req := newRequest(http.MethodPost, "/api/internal/iceberg-optimize/{optimize_name}/runs", opts)
-	req.SetPathParam("optimize_name", optimizeName)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(registerOptimizeRunRequest)
-	var out RegisterOptimizeRunResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// UpdateRunStatus sends PATCH /api/internal/iceberg-optimize/{optimize_name}/runs/{run_id}/status.
-//
-// A runner report for ONE run.
-//
-// Writes are ignored once the row is terminal, so a pod that comes back after
-// the reaper settled its run cannot rewrite the outcome. That case answers 200
-// with `updated: false` rather than an error: the runner has nothing to retry.
-func (a *IcebergOptimize) UpdateRunStatus(ctx context.Context, optimizeName string, runID uuid.UUID, updateOptimizeRunStatusRequest UpdateOptimizeRunStatusRequest, opts ...RequestOption) (*OptimizeStatusAck, error) {
-	req := newRequest(http.MethodPatch, "/api/internal/iceberg-optimize/{optimize_name}/runs/{run_id}/status", opts)
-	req.SetPathParam("optimize_name", optimizeName)
-	req.SetStyledPathParam("run_id", runID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(updateOptimizeRunStatusRequest)
-	var out OptimizeStatusAck
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// UpdateStatus sends PATCH /api/internal/iceberg-optimize/{optimize_name}/status.
-//
-// DEPRECATED — the run-less callback a pre-registration runner sends.
-//
-// Kept only so a Job already in flight across an upgrade can still report
-// instead of being reaped. It resolves to the newest run of this config that
-// is still `running`, and does nothing when there is none — which is the
-// honest answer: without a run id there is no row such a report belongs to.
-// Delete once no cluster runs an optimizer image older than the registration
-// endpoint.
-func (a *IcebergOptimize) UpdateStatus(ctx context.Context, optimizeName string, updateOptimizeRunStatusRequest UpdateOptimizeRunStatusRequest, opts ...RequestOption) (*OptimizeStatusAck, error) {
-	req := newRequest(http.MethodPatch, "/api/internal/iceberg-optimize/{optimize_name}/status", opts)
-	req.SetPathParam("optimize_name", optimizeName)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(updateOptimizeRunStatusRequest)
-	var out OptimizeStatusAck
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
+// Runs returns the runs API.
+func (a *IcebergOptimize) Runs() *IcebergOptimizeRuns {
+	return &IcebergOptimizeRuns{client: a.client}
 }
 
 // RetrieveDataContainerOptimize sends GET /api/v1/data-containers/{data_container_id}/optimize.
@@ -186,100 +73,96 @@ func (a *IcebergOptimize) DeleteDataContainerOptimize(ctx context.Context, dataC
 	return a.client.execute(ctx, req, nil)
 }
 
-// ListDataContainerOptimizeHistory sends GET /api/v1/data-containers/{data_container_id}/optimize/history.
-func (a *IcebergOptimize) ListDataContainerOptimizeHistory(ctx context.Context, dataContainerID uuid.UUID, options *IcebergOptimizeListDataContainerOptimizeHistoryOptions, opts ...RequestOption) ([]IcebergOptimizeRun, error) {
+// fetchListDataContainerOptimizeHistory sends GET /api/v1/data-containers/{data_container_id}/optimize/history and decodes the response, for [IcebergOptimize.ListDataContainerOptimizeHistory].
+func (a *IcebergOptimize) fetchListDataContainerOptimizeHistory(ctx context.Context, dataContainerID uuid.UUID, options *IcebergOptimizeListDataContainerOptimizeHistoryOptions, opts ...RequestOption) (*IcebergOptimizeRunsPage, error) {
 	req := newRequest(http.MethodGet, "/api/v1/data-containers/{data_container_id}/optimize/history", opts)
 	req.SetStyledPathParam("data_container_id", dataContainerID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 	}
+	if options != nil && options.Page != nil {
+		req.SetQueryParam("page", formatInt(*options.Page))
+	}
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(*options.Limit))
 	}
-	if options != nil && options.Offset != nil {
-		req.SetQueryParam("offset", formatInt(*options.Offset))
-	}
-	var out []IcebergOptimizeRun
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// RetrieveDataContainerOptimizeRun sends GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}.
-func (a *IcebergOptimize) RetrieveDataContainerOptimizeRun(ctx context.Context, dataContainerID uuid.UUID, runID uuid.UUID, opts ...RequestOption) (*IcebergOptimizeRun, error) {
-	req := newRequest(http.MethodGet, "/api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}", opts)
-	req.SetStyledPathParam("data_container_id", dataContainerID, "simple", false)
-	req.SetStyledPathParam("run_id", runID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	var out IcebergOptimizeRun
+	var out IcebergOptimizeRunsPage
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
 }
 
-// ListDataContainerOptimizeRunLogs sends GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs.
+// IcebergOptimizeListDataContainerOptimizeHistoryPage is a page of [IcebergOptimize.ListDataContainerOptimizeHistory]. It embeds the
+// decoded [IcebergOptimizeRunsPage], promoting its fields, with the Items of the page; a field
+// named like a page member stays reachable through the embedded IcebergOptimizeRunsPage.
+type IcebergOptimizeListDataContainerOptimizeHistoryPage struct {
+	IcebergOptimizeRunsPage
+
+	// Items holds the items of this page.
+	Items []IcebergOptimizeRun
+
+	next func(ctx context.Context) (*IcebergOptimizeListDataContainerOptimizeHistoryPage, error)
+}
+
+// HasNextPage reports whether another page follows this one.
+func (p *IcebergOptimizeListDataContainerOptimizeHistoryPage) HasNextPage() bool {
+	return p != nil && p.next != nil
+}
+
+// NextPage fetches the page after this one. It returns nil and no error after
+// the last page.
+func (p *IcebergOptimizeListDataContainerOptimizeHistoryPage) NextPage(ctx context.Context) (*IcebergOptimizeListDataContainerOptimizeHistoryPage, error) {
+	if !p.HasNextPage() {
+		return nil, nil
+	}
+	return p.next(ctx)
+}
+
+// MarshalJSON encodes the IcebergOptimizeRunsPage of the page, as received.
+func (p IcebergOptimizeListDataContainerOptimizeHistoryPage) MarshalJSON() ([]byte, error) {
+	return json.Marshal(&p.IcebergOptimizeRunsPage)
+}
+
+func (p *IcebergOptimizeListDataContainerOptimizeHistoryPage) pageItems() []IcebergOptimizeRun {
+	return p.Items
+}
+
+// ListDataContainerOptimizeHistory sends GET /api/v1/data-containers/{data_container_id}/optimize/history and returns the first page of results.
 //
-// The logs of one maintenance run, read from the collected pod stream
-// (ADR-0020), newest first.
-//
-// A run is exactly one pod, whose name it recorded when it registered, so this
-// route resolves `run → pod` and hands off to `MonitoringService::resource_logs`
-// like every other `/logs` route. The `pod` query parameter is accepted (the
-// shared logs parameter set) but ignored — the run already pins one pod.
-//
-// The query window defaults to the run's own span, so no `range` or
-// `start`/`end` is needed to read an old run; supplying both overrides it.
-func (a *IcebergOptimize) ListDataContainerOptimizeRunLogs(ctx context.Context, dataContainerID uuid.UUID, runID uuid.UUID, options *IcebergOptimizeListDataContainerOptimizeRunLogsOptions, opts ...RequestOption) (*ResourceLogsResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs", opts)
-	req.SetStyledPathParam("data_container_id", dataContainerID, "simple", false)
-	req.SetStyledPathParam("run_id", runID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
+// [IcebergOptimize.ListDataContainerOptimizeHistoryAutoPaging] iterates over every item instead.
+func (a *IcebergOptimize) ListDataContainerOptimizeHistory(ctx context.Context, dataContainerID uuid.UUID, options *IcebergOptimizeListDataContainerOptimizeHistoryOptions, opts ...RequestOption) (*IcebergOptimizeListDataContainerOptimizeHistoryPage, error) {
+	var params IcebergOptimizeListDataContainerOptimizeHistoryOptions
+	if options != nil {
+		params = *options
 	}
-	if options != nil && options.Range != nil {
-		req.SetQueryParam("range", formatValue(*options.Range))
-	}
-	if options != nil && options.Search != nil {
-		req.SetQueryParam("search", *options.Search)
-	}
-	if options != nil && options.SearchMode != nil {
-		req.SetQueryParam("search_mode", formatValue(*options.SearchMode))
-	}
-	if options != nil && options.Pod != nil {
-		req.SetQueryParam("pod", *options.Pod)
-	}
-	if options != nil && options.Container != nil {
-		req.SetQueryParam("container", *options.Container)
-	}
-	if options != nil && options.Stream != nil {
-		req.SetQueryParam("stream", formatValue(*options.Stream))
-	}
-	if options != nil && options.Level != nil {
-		req.SetQueryParam("level", formatValue(*options.Level))
-	}
-	if options != nil && options.Start != nil {
-		req.SetQueryParam("start", formatInt(*options.Start))
-	}
-	if options != nil && options.End != nil {
-		req.SetQueryParam("end", formatInt(*options.End))
-	}
-	if options != nil && options.Limit != nil {
-		req.SetQueryParam("limit", formatInt(int64(*options.Limit)))
-	}
-	var out ResourceLogsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
+	resp, err := a.fetchListDataContainerOptimizeHistory(ctx, dataContainerID, &params, opts...)
+	if err != nil {
 		return nil, err
 	}
-	return &out, nil
+	page := &IcebergOptimizeListDataContainerOptimizeHistoryPage{IcebergOptimizeRunsPage: *resp, Items: resp.Data}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	current := int64(0)
+	if params.Page != nil {
+		current = *params.Page
+	}
+	next := current + 1
+	params.Page = &next
+	page.next = func(ctx context.Context) (*IcebergOptimizeListDataContainerOptimizeHistoryPage, error) {
+		return a.ListDataContainerOptimizeHistory(ctx, dataContainerID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListDataContainerOptimizeHistoryAutoPaging iterates over every item of [IcebergOptimize.ListDataContainerOptimizeHistory], fetching
+// further pages on demand.
+func (a *IcebergOptimize) ListDataContainerOptimizeHistoryAutoPaging(ctx context.Context, dataContainerID uuid.UUID, options *IcebergOptimizeListDataContainerOptimizeHistoryOptions, opts ...RequestOption) *AutoPager[IcebergOptimizeRun] {
+	return newAutoPager[IcebergOptimizeRun](ctx, func(ctx context.Context) (*IcebergOptimizeListDataContainerOptimizeHistoryPage, error) {
+		return a.ListDataContainerOptimizeHistory(ctx, dataContainerID, options, opts...)
+	})
 }
 
 // RetrieveDataContainerOptimizeSummary sends GET /api/v1/data-containers/{data_container_id}/optimize/summary.

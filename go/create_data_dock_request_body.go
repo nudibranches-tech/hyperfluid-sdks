@@ -29,7 +29,11 @@ func (v *CreateDataDockRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "connection_kind", "harbor_id", "name", "slug")
+	fields, err := objectFields(data, "CreateDataDockRequestBody", "connection_kind", "harbor_id", "name", "slug")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "connection_kind", "harbor_id", "name", "slug")
 	return nil
 }
 

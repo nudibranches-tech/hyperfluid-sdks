@@ -15,12 +15,6 @@ type AtlasRetrieveOrganizationDocArticleOptions struct {
 	Locale *string
 }
 
-// AtlasListOrganizationDocEntryHistoryOptions carries the optional query and header parameters of
-// [Atlas.ListOrganizationDocEntryHistory]. Leave a field nil to omit it.
-type AtlasListOrganizationDocEntryHistoryOptions struct {
-	Before *int64
-}
-
 // AtlasRetrieveOrganizationDocsManifestOptions carries the optional query and header parameters of
 // [Atlas.RetrieveOrganizationDocsManifest]. Leave a field nil to omit it.
 type AtlasRetrieveOrganizationDocsManifestOptions struct {
@@ -30,6 +24,11 @@ type AtlasRetrieveOrganizationDocsManifestOptions struct {
 // Atlas groups the atlas operations of the Hyperfluid API.
 type Atlas struct {
 	client *Client
+}
+
+// Entries returns the entries API.
+func (a *Atlas) Entries() *AtlasEntries {
+	return &AtlasEntries{client: a.client}
 }
 
 // RetrieveOrganizationDocArticle sends GET /api/v1/organizations/{organization_id}/docs/articles/{doc_id}.
@@ -78,55 +77,6 @@ func (a *Atlas) DocsAssistantOrganization(ctx context.Context, organizationID uu
 		return nil, err
 	}
 	return &out, nil
-}
-
-// UpdateOrganizationDocEntry sends PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}.
-func (a *Atlas) UpdateOrganizationDocEntry(ctx context.Context, organizationID uuid.UUID, entryID uuid.UUID, atlasSaveEntry AtlasSaveEntry, opts ...RequestOption) (*AtlasEntry, error) {
-	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/docs/entries/{entry_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("entry_id", entryID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(atlasSaveEntry)
-	var out AtlasEntry
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteOrganizationDocEntry sends DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}.
-func (a *Atlas) DeleteOrganizationDocEntry(ctx context.Context, organizationID uuid.UUID, entryID uuid.UUID, revision int64, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/docs/entries/{entry_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("entry_id", entryID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-	}
-	req.SetQueryParam("revision", formatInt(revision))
-	return a.client.execute(ctx, req, nil)
-}
-
-// ListOrganizationDocEntryHistory sends GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history.
-func (a *Atlas) ListOrganizationDocEntryHistory(ctx context.Context, organizationID uuid.UUID, entryID uuid.UUID, options *AtlasListOrganizationDocEntryHistoryOptions, opts ...RequestOption) ([]AtlasProcedureRevision, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("entry_id", entryID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.Before != nil {
-		req.SetQueryParam("before", formatInt(*options.Before))
-	}
-	var out []AtlasProcedureRevision
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
 // RetrieveOrganizationDocsManifest sends GET /api/v1/organizations/{organization_id}/docs/manifest.

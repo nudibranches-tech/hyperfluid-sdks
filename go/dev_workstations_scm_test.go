@@ -12,3 +12,9 @@ func TestDevWorkstationsScm_ListDevScmRepositories(t *testing.T) {
 	call(t, client.DevWorkstationsScm().ListDevScmRepositories, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/dev/scm/3fa85f64-5717-4562-b3fc-2c963f66afa6/repositories")
 }
+
+func TestDevWorkstationsScm_ListScmRepositories(t *testing.T) {
+	client, requests := mock(200, "application/json", `[{"clone_url":"sample","default_branch":"sample","full_name":"sample","html_url":"sample","private":true,"updated_at":"sample"}]`)
+	call(t, client.DevWorkstationsScm().ListScmRepositories, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
+	expect(t, requests, "GET /api/v1/scm/3fa85f64-5717-4562-b3fc-2c963f66afa6/repositories")
+}

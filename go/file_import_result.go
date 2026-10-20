@@ -34,7 +34,11 @@ func (v *FileImportResult) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "appended", "columns", "format", "rows_imported", "schema_full_name", "sheet", "table_name")
+	fields, err := objectFields(data, "FileImportResult", "appended", "columns", "format", "rows_imported", "schema_full_name", "table_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "appended", "columns", "format", "rows_imported", "schema_full_name", "sheet", "table_name")
 	return nil
 }
 

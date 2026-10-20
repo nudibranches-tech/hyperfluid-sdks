@@ -31,7 +31,11 @@ func (v *AtlasProcedureRevision) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "actor_id", "content", "created_at", "revision")
+	fields, err := objectFields(data, "AtlasProcedureRevision", "content", "created_at", "revision")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "actor_id", "content", "created_at", "revision")
 	return nil
 }
 

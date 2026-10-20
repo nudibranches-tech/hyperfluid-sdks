@@ -10,6 +10,9 @@ type HfTable struct {
 
 	Columns RequiredSlice[HfCollumn] `json:"columns"`
 
+	// The relation is a view, not a base table.
+	IsView *bool `json:"is_view,omitempty"`
+
 	SchemaName string `json:"schema_name"`
 
 	TableName string `json:"table_name"`
@@ -25,7 +28,11 @@ func (v *HfTable) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "catalog_name", "columns", "schema_name", "table_name")
+	fields, err := objectFields(data, "HfTable", "catalog_name", "columns", "schema_name", "table_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "catalog_name", "columns", "is_view", "schema_name", "table_name")
 	return nil
 }
 

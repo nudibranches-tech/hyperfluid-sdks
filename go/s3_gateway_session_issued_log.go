@@ -40,7 +40,11 @@ func (v *S3GatewaySessionIssuedLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "access_key_id", "endpoint", "expires_at", "principal_type", "resource_id", "subject_key", "tenant")
+	fields, err := objectFields(data, "S3GatewaySessionIssuedLog", "access_key_id", "endpoint", "principal_type", "resource_id", "subject_key", "tenant")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "access_key_id", "endpoint", "expires_at", "principal_type", "resource_id", "subject_key", "tenant")
 	return nil
 }
 

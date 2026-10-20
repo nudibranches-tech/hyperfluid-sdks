@@ -24,7 +24,11 @@ func (v *TestOciLoginRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "password", "registry_url", "username")
+	fields, err := objectFields(data, "TestOciLoginRequestBody", "password", "registry_url", "username")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "password", "registry_url", "username")
 	return nil
 }
 

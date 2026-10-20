@@ -55,7 +55,11 @@ func (v *OpaDecisionLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bundles", "decision_id", "erased", "gate", "gateway", "input", "labels", "masked", "metrics", "nd_builtin_cache", "path", "query", "req_id", "request_context", "requested_by", "result", "span_id", "timestamp", "trace_id")
+	fields, err := objectFields(data, "OpaDecisionLog", "decision_id", "labels", "path", "requested_by", "timestamp")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bundles", "decision_id", "erased", "gate", "gateway", "input", "labels", "masked", "metrics", "nd_builtin_cache", "path", "query", "req_id", "request_context", "requested_by", "result", "span_id", "timestamp", "trace_id")
 	return nil
 }
 

@@ -27,7 +27,11 @@ func (v *MessagePartPatchVariant) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "files", "id", "kind")
+	fields, err := objectFields(data, "MessagePartPatchVariant", "files")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "files", "id", "kind")
 	return nil
 }
 

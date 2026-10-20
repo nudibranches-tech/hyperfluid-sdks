@@ -47,7 +47,11 @@ func (v *ScmRepository) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "clone_url", "default_branch", "description", "full_name", "html_url", "private", "updated_at")
+	fields, err := objectFields(data, "ScmRepository", "clone_url", "default_branch", "full_name", "html_url", "private", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "clone_url", "default_branch", "description", "full_name", "html_url", "private", "updated_at")
 	return nil
 }
 

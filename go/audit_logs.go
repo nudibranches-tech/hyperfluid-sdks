@@ -4,6 +4,7 @@ package hyperfluid
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 
 	"github.com/google/uuid"
@@ -24,7 +25,7 @@ type AuditLogsGetAuditLogsHandlerOptions struct {
 	// Actor, as a console user id (not an OIDC subject)
 	UserID *uuid.UUID
 
-	// Start of the time window (ISO 8601)
+	// Start of the time window (ISO 8601). Defaults to 7 days before `end_date` (or now); the response's `window_start` says what was applied
 	StartDate *string
 
 	// End of the time window (ISO 8601)
@@ -36,8 +37,8 @@ type AuditLogsGetAuditLogsHandlerOptions struct {
 	// Drill through to one Trino query's raw decisions; reads bronze, so only within its retention window
 	QueryID *string
 
-	// Zero-based page index (default 0)
-	Page *int64
+	// The `next_cursor` of the previous page, unchanged; omit for the newest page
+	Cursor *string
 
 	// Page size (default 50, clamped to 1..=200)
 	Limit *int64
@@ -61,14 +62,14 @@ type AuditLogsGetAuditLogHandlerOptions struct {
 	// Actor: all of the platform's own provisioned clients in this org; ignored if `user_id` or `service_account_id` is set
 	Platform *bool
 
-	// Start of the time window (ISO 8601)
+	// Start of the time window (ISO 8601). Defaults to 7 days before `to` (or now); the response's `window_start` says what was applied
 	From *string
 
 	// End of the time window (ISO 8601)
 	To *string
 
-	// Zero-based page index (default 0)
-	Page *int64
+	// The `next_cursor` of the previous page, unchanged; omit for the newest page
+	Cursor *string
 
 	// Page size (default 50, clamped to 1..=200)
 	Limit *int64
@@ -93,45 +94,21 @@ type AuditLogsRetrieveLiveOptions struct {
 	Limit *int64
 }
 
-// AuditLogsListSecurityDecisionsOptions carries the optional query and header parameters of
-// [AuditLogs.ListSecurityDecisions]. Leave a field nil to omit it.
-type AuditLogsListSecurityDecisionsOptions struct {
-	// Filter by user ID
-	UserID *string
-
-	// Filter by data dock ID
-	DataDockID *uuid.UUID
-
-	// Filter by resource path prefix
-	ResourcePath *string
-
-	// Filter by decision (allow/deny)
-	Decision *string
-
-	// Start timestamp (ISO 8601)
-	From *string
-
-	// End timestamp (ISO 8601)
-	To *string
-
-	// Maximum results (default 100)
-	Limit *int64
-
-	// Pagination offset
-	Offset *int64
-}
-
 // AuditLogs groups the audit logs operations of the Hyperfluid API.
 type AuditLogs struct {
 	client *Client
 }
 
-// GetAuditLogsHandler sends GET /api/v1/audit-logs.
-//
-// List audit-log entries for an organization.
-func (a *AuditLogs) GetAuditLogsHandler(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogsHandlerOptions, opts ...RequestOption) (*PaginatedResponseListAuditLogItem, error) {
+// SecurityDecisions returns the security decisions API.
+func (a *AuditLogs) SecurityDecisions() *AuditLogsSecurityDecisions {
+	return &AuditLogsSecurityDecisions{client: a.client}
+}
+
+// fetchGetAuditLogsHandler sends GET /api/v1/audit-logs and decodes the response, for [AuditLogs.GetAuditLogsHandler].
+func (a *AuditLogs) fetchGetAuditLogsHandler(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogsHandlerOptions, opts ...RequestOption) (*AuditLogPageListAuditLogItem, error) {
 	req := newRequest(http.MethodGet, "/api/v1/audit-logs", opts)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 	}
 	req.SetQueryParam("organization_id", organizationID.String())
@@ -159,23 +136,97 @@ func (a *AuditLogs) GetAuditLogsHandler(ctx context.Context, organizationID uuid
 	if options != nil && options.QueryID != nil {
 		req.SetQueryParam("query_id", *options.QueryID)
 	}
-	if options != nil && options.Page != nil {
-		req.SetQueryParam("page", formatInt(*options.Page))
+	if options != nil && options.Cursor != nil {
+		req.SetQueryParam("cursor", *options.Cursor)
 	}
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(*options.Limit))
 	}
-	var out PaginatedResponseListAuditLogItem
+	var out AuditLogPageListAuditLogItem
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
 }
 
-// GetAuditLogHandler sends GET /api/v1/orgs/{organization_id}/audit-log.
+// AuditLogsGetAuditLogsHandlerPage is a page of [AuditLogs.GetAuditLogsHandler]. It embeds the
+// decoded [AuditLogPageListAuditLogItem], promoting its fields, with the Items of the page; a field
+// named like a page member stays reachable through the embedded AuditLogPageListAuditLogItem.
+type AuditLogsGetAuditLogsHandlerPage struct {
+	AuditLogPageListAuditLogItem
+
+	// Items holds the items of this page.
+	Items []AuditLogPageListAuditLogItemDataItem
+
+	next func(ctx context.Context) (*AuditLogsGetAuditLogsHandlerPage, error)
+}
+
+// HasNextPage reports whether another page follows this one.
+func (p *AuditLogsGetAuditLogsHandlerPage) HasNextPage() bool {
+	return p != nil && p.next != nil
+}
+
+// NextPage fetches the page after this one. It returns nil and no error after
+// the last page.
+func (p *AuditLogsGetAuditLogsHandlerPage) NextPage(ctx context.Context) (*AuditLogsGetAuditLogsHandlerPage, error) {
+	if !p.HasNextPage() {
+		return nil, nil
+	}
+	return p.next(ctx)
+}
+
+// MarshalJSON encodes the AuditLogPageListAuditLogItem of the page, as received.
+func (p AuditLogsGetAuditLogsHandlerPage) MarshalJSON() ([]byte, error) {
+	return json.Marshal(&p.AuditLogPageListAuditLogItem)
+}
+
+func (p *AuditLogsGetAuditLogsHandlerPage) pageItems() []AuditLogPageListAuditLogItemDataItem {
+	return p.Items
+}
+
+// GetAuditLogsHandler sends GET /api/v1/audit-logs and returns the first page of results.
 //
-// List the unified audit log for an organization.
-func (a *AuditLogs) GetAuditLogHandler(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogHandlerOptions, opts ...RequestOption) (*PaginatedResponseAuditEntry, error) {
+// List audit-log entries for an organization.
+//
+// [AuditLogs.GetAuditLogsHandlerAutoPaging] iterates over every item instead.
+func (a *AuditLogs) GetAuditLogsHandler(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogsHandlerOptions, opts ...RequestOption) (*AuditLogsGetAuditLogsHandlerPage, error) {
+	var params AuditLogsGetAuditLogsHandlerOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchGetAuditLogsHandler(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &AuditLogsGetAuditLogsHandlerPage{AuditLogPageListAuditLogItem: *resp, Items: resp.Data}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	if resp.NextCursor == nil {
+		return page, nil
+	}
+	next := *resp.NextCursor
+	if next == "" || (params.Cursor != nil && *params.Cursor == next) {
+		return page, nil
+	}
+	params.Cursor = &next
+
+	page.next = func(ctx context.Context) (*AuditLogsGetAuditLogsHandlerPage, error) {
+		return a.GetAuditLogsHandler(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// GetAuditLogsHandlerAutoPaging iterates over every item of [AuditLogs.GetAuditLogsHandler], fetching
+// further pages on demand.
+func (a *AuditLogs) GetAuditLogsHandlerAutoPaging(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogsHandlerOptions, opts ...RequestOption) *AutoPager[AuditLogPageListAuditLogItemDataItem] {
+	return newAutoPager[AuditLogPageListAuditLogItemDataItem](ctx, func(ctx context.Context) (*AuditLogsGetAuditLogsHandlerPage, error) {
+		return a.GetAuditLogsHandler(ctx, organizationID, options, opts...)
+	})
+}
+
+// fetchGetAuditLogHandler sends GET /api/v1/orgs/{organization_id}/audit-log and decodes the response, for [AuditLogs.GetAuditLogHandler].
+func (a *AuditLogs) fetchGetAuditLogHandler(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogHandlerOptions, opts ...RequestOption) (*AuditLogPageAuditEntry, error) {
 	req := newRequest(http.MethodGet, "/api/v1/orgs/{organization_id}/audit-log", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
@@ -203,17 +254,93 @@ func (a *AuditLogs) GetAuditLogHandler(ctx context.Context, organizationID uuid.
 	if options != nil && options.To != nil {
 		req.SetQueryParam("to", *options.To)
 	}
-	if options != nil && options.Page != nil {
-		req.SetQueryParam("page", formatInt(*options.Page))
+	if options != nil && options.Cursor != nil {
+		req.SetQueryParam("cursor", *options.Cursor)
 	}
 	if options != nil && options.Limit != nil {
 		req.SetQueryParam("limit", formatInt(*options.Limit))
 	}
-	var out PaginatedResponseAuditEntry
+	var out AuditLogPageAuditEntry
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}
 	return &out, nil
+}
+
+// AuditLogsGetAuditLogHandlerPage is a page of [AuditLogs.GetAuditLogHandler]. It embeds the
+// decoded [AuditLogPageAuditEntry], promoting its fields, with the Items of the page; a field
+// named like a page member stays reachable through the embedded AuditLogPageAuditEntry.
+type AuditLogsGetAuditLogHandlerPage struct {
+	AuditLogPageAuditEntry
+
+	// Items holds the items of this page.
+	Items []AuditLogPageAuditEntryDataItem
+
+	next func(ctx context.Context) (*AuditLogsGetAuditLogHandlerPage, error)
+}
+
+// HasNextPage reports whether another page follows this one.
+func (p *AuditLogsGetAuditLogHandlerPage) HasNextPage() bool {
+	return p != nil && p.next != nil
+}
+
+// NextPage fetches the page after this one. It returns nil and no error after
+// the last page.
+func (p *AuditLogsGetAuditLogHandlerPage) NextPage(ctx context.Context) (*AuditLogsGetAuditLogHandlerPage, error) {
+	if !p.HasNextPage() {
+		return nil, nil
+	}
+	return p.next(ctx)
+}
+
+// MarshalJSON encodes the AuditLogPageAuditEntry of the page, as received.
+func (p AuditLogsGetAuditLogHandlerPage) MarshalJSON() ([]byte, error) {
+	return json.Marshal(&p.AuditLogPageAuditEntry)
+}
+
+func (p *AuditLogsGetAuditLogHandlerPage) pageItems() []AuditLogPageAuditEntryDataItem {
+	return p.Items
+}
+
+// GetAuditLogHandler sends GET /api/v1/orgs/{organization_id}/audit-log and returns the first page of results.
+//
+// List the unified audit log for an organization.
+//
+// [AuditLogs.GetAuditLogHandlerAutoPaging] iterates over every item instead.
+func (a *AuditLogs) GetAuditLogHandler(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogHandlerOptions, opts ...RequestOption) (*AuditLogsGetAuditLogHandlerPage, error) {
+	var params AuditLogsGetAuditLogHandlerOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchGetAuditLogHandler(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &AuditLogsGetAuditLogHandlerPage{AuditLogPageAuditEntry: *resp, Items: resp.Data}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	if resp.NextCursor == nil {
+		return page, nil
+	}
+	next := *resp.NextCursor
+	if next == "" || (params.Cursor != nil && *params.Cursor == next) {
+		return page, nil
+	}
+	params.Cursor = &next
+
+	page.next = func(ctx context.Context) (*AuditLogsGetAuditLogHandlerPage, error) {
+		return a.GetAuditLogHandler(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// GetAuditLogHandlerAutoPaging iterates over every item of [AuditLogs.GetAuditLogHandler], fetching
+// further pages on demand.
+func (a *AuditLogs) GetAuditLogHandlerAutoPaging(ctx context.Context, organizationID uuid.UUID, options *AuditLogsGetAuditLogHandlerOptions, opts ...RequestOption) *AutoPager[AuditLogPageAuditEntryDataItem] {
+	return newAutoPager[AuditLogPageAuditEntryDataItem](ctx, func(ctx context.Context) (*AuditLogsGetAuditLogHandlerPage, error) {
+		return a.GetAuditLogHandler(ctx, organizationID, options, opts...)
+	})
 }
 
 // RetrieveFreshness sends GET /api/v1/orgs/{organization_id}/audit-log/freshness.
@@ -258,64 +385,6 @@ func (a *AuditLogs) RetrieveLive(ctx context.Context, organizationID uuid.UUID, 
 		req.SetQueryParam("limit", formatInt(*options.Limit))
 	}
 	var out LiveAuditLog
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListSecurityDecisions sends GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions.
-//
-// Query security decision audit logs.
-func (a *AuditLogs) ListSecurityDecisions(ctx context.Context, organizationID uuid.UUID, options *AuditLogsListSecurityDecisionsOptions, opts ...RequestOption) (*ListSecurityDecisionsResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/orgs/{organization_id}/audit-logs/security-decisions", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.UserID != nil {
-		req.SetQueryParam("user_id", *options.UserID)
-	}
-	if options != nil && options.DataDockID != nil {
-		req.SetQueryParam("data_dock_id", (*options.DataDockID).String())
-	}
-	if options != nil && options.ResourcePath != nil {
-		req.SetQueryParam("resource_path", *options.ResourcePath)
-	}
-	if options != nil && options.Decision != nil {
-		req.SetQueryParam("decision", *options.Decision)
-	}
-	if options != nil && options.From != nil {
-		req.SetQueryParam("from", *options.From)
-	}
-	if options != nil && options.To != nil {
-		req.SetQueryParam("to", *options.To)
-	}
-	if options != nil && options.Limit != nil {
-		req.SetQueryParam("limit", formatInt(*options.Limit))
-	}
-	if options != nil && options.Offset != nil {
-		req.SetQueryParam("offset", formatInt(*options.Offset))
-	}
-	var out ListSecurityDecisionsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RetrieveSecurityDecisionsSummary sends GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary.
-//
-// Get security decision summary statistics.
-func (a *AuditLogs) RetrieveSecurityDecisionsSummary(ctx context.Context, organizationID uuid.UUID, from string, to string, opts ...RequestOption) (*SecuritySummaryResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	req.SetQueryParam("from", from)
-	req.SetQueryParam("to", to)
-	var out SecuritySummaryResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

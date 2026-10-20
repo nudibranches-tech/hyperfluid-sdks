@@ -47,7 +47,11 @@ func (v *GenerateOntologyRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "catalog", "data_dock_id", "instructions", "model", "schema", "tables")
+	fields, err := objectFields(data, "GenerateOntologyRequest", "data_dock_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "catalog", "data_dock_id", "instructions", "model", "schema", "tables")
 	return nil
 }
 

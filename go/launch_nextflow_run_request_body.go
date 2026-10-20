@@ -46,7 +46,11 @@ func (v *LaunchNextflowRunRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cleanup", "name", "params", "pipeline", "profiles", "resume_from", "revision", "timeout_minutes")
+	fields, err := objectFields(data, "LaunchNextflowRunRequestBody", "pipeline")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cleanup", "name", "params", "pipeline", "profiles", "resume_from", "revision", "timeout_minutes")
 	return nil
 }
 
