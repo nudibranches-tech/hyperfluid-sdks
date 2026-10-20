@@ -254,7 +254,7 @@ class AsyncBackupTargets(ApiBaseAsync):
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets/crd`.
 
         :param description: Optional description (DB-only, not stored in CRD)
-        :param insecure: Skip TLS certificate verification when probing the S3 endpoint. Intended for development (self-signed certs). Defaults to false. Ignored for `internal` source — credentials resolved from OrgStorage go to a cluster-local plaintext RGW endpoint.
+        :param insecure: Skip TLS certificate verification when probing the S3 endpoint. Intended for development (self-signed certs). Defaults to false. Ignored for `internal` source, which is reached through the bucket's own in-cluster storage gateway.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
         :param retention_days: Days of backups and WAL archives to keep before expiring them, 1..=35. Omitted means the platform default (7 days).
         :param tags: User-defined tags (DB-only, not stored in CRD)"""
@@ -533,7 +533,7 @@ class BackupTargets(ApiBaseSync):
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets/crd`.
 
         :param description: Optional description (DB-only, not stored in CRD)
-        :param insecure: Skip TLS certificate verification when probing the S3 endpoint. Intended for development (self-signed certs). Defaults to false. Ignored for `internal` source — credentials resolved from OrgStorage go to a cluster-local plaintext RGW endpoint.
+        :param insecure: Skip TLS certificate verification when probing the S3 endpoint. Intended for development (self-signed certs). Defaults to false. Ignored for `internal` source, which is reached through the bucket's own in-cluster storage gateway.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
         :param retention_days: Days of backups and WAL archives to keep before expiring them, 1..=35. Omitted means the platform default (7 days).
         :param tags: User-defined tags (DB-only, not stored in CRD)"""

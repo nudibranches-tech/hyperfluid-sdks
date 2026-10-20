@@ -36,6 +36,12 @@ class WorkloadRow(BaseModel):
 
     ingress_policy: bool
 
+    internal: bool
+    """Every container of this workload is platform machinery (the per-org
+    OPA, the DataDock's Trino, Strimzi's entity operator…). Only ever
+    `true` in a cockpit ([`Audience::Platform`]) response — an
+    organization never sees such a workload at all."""
+
     kind: WorkloadKind
 
     name: str

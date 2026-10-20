@@ -21,3 +21,6 @@ class HfTable(BaseModel):
     schema_name: str
 
     table_name: str
+
+    is_view: bool | None = None
+    """The relation is a view, not a base table."""

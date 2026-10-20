@@ -3,17 +3,14 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
 from .. import models as _models
 from ..models import (
-    IssuedS3Key,
     IssuedScopedS3Key,
-    IssueS3KeyRequest,
     IssueScopedS3KeyRequest,
-    RevokedS3Key,
-    S3KeyListEntry,
     ScopedBucketRequest,
 )
 from ..serialization import UNSET, Unset, to_json_value
@@ -25,7 +22,12 @@ from .common import (
     Timeout,
     decode_response,
     encode_path_param,
-    serialize_query_params,
+)
+from .s3_long_lived_keys_s3_keys import (
+    AsyncS3LongLivedKeysS3Keys,
+    AsyncS3LongLivedKeysS3KeysWithRawResponse,
+    S3LongLivedKeysS3Keys,
+    S3LongLivedKeysS3KeysWithRawResponse,
 )
 
 
@@ -37,130 +39,10 @@ class AsyncS3LongLivedKeys(ApiBaseAsync):
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncS3LongLivedKeysWithRawResponse(self)
 
-    async def list_harbor_s3_keys(
-        self,
-        harbor_id: UUID,
-        *,
-        zone_id: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> list[S3KeyListEntry]:
-        """`GET /api/v1/harbors/{harbor_id}/s3-keys`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/s3-keys",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "zone_id": zone_id,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[S3KeyListEntry])
-
-    async def create_harbor_s3_key(
-        self,
-        harbor_id: UUID,
-        *,
-        service_account_id: UUID,
-        label: str | None | Unset = UNSET,
-        rotate: bool | None = None,
-        zone_id: str | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> IssuedS3Key:
-        """`POST /api/v1/harbors/{harbor_id}/s3-keys`.
-
-        :param rotate: Without this a re-issue returns the same credential: a derived key is a pure function of `(ring, tenant, subject, epoch)`."""
-        response = await self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/harbors/{harbor_id}/s3-keys",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    IssueS3KeyRequest(
-                        label=label,
-                        rotate=rotate,
-                        service_account_id=service_account_id,
-                        zone_id=zone_id,
-                    ),
-                    IssueS3KeyRequest,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, IssuedS3Key)
-
-    async def revoke_s3_key(
-        self,
-        harbor_id: UUID,
-        key_id: UUID,
-        *,
-        zone_id: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> RevokedS3Key:
-        """`DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}`."""
-        response = await self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/v1/harbors/{harbor_id}/s3-keys/{key_id}",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "key_id": encode_path_param("key_id", key_id, "simple", False),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "zone_id": zone_id,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, RevokedS3Key)
+    @functools.cached_property
+    def s3_keys(self) -> AsyncS3LongLivedKeysS3Keys:
+        """The s3 keys API."""
+        return AsyncS3LongLivedKeysS3Keys(self._cfg, self._httpx_client)
 
     async def create_harbor_scoped_s3_key(
         self,
@@ -233,16 +115,15 @@ class AsyncS3LongLivedKeysWithRawResponse:
     """The methods of :class:`AsyncS3LongLivedKeys`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncS3LongLivedKeys) -> None:
-        self.list_harbor_s3_keys = async_to_raw_response_wrapper(
-            resource.list_harbor_s3_keys
-        )
-        self.create_harbor_s3_key = async_to_raw_response_wrapper(
-            resource.create_harbor_s3_key
-        )
-        self.revoke_s3_key = async_to_raw_response_wrapper(resource.revoke_s3_key)
+        self._resource = resource
         self.create_harbor_scoped_s3_key = async_to_raw_response_wrapper(
             resource.create_harbor_scoped_s3_key
         )
+
+    @property
+    def s3_keys(self) -> AsyncS3LongLivedKeysS3KeysWithRawResponse:
+        """The s3 keys API."""
+        return AsyncS3LongLivedKeysS3KeysWithRawResponse(self._resource.s3_keys)
 
 
 class S3LongLivedKeys(ApiBaseSync):
@@ -253,130 +134,10 @@ class S3LongLivedKeys(ApiBaseSync):
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return S3LongLivedKeysWithRawResponse(self)
 
-    def list_harbor_s3_keys(
-        self,
-        harbor_id: UUID,
-        *,
-        zone_id: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> list[S3KeyListEntry]:
-        """`GET /api/v1/harbors/{harbor_id}/s3-keys`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/s3-keys",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "zone_id": zone_id,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[S3KeyListEntry])
-
-    def create_harbor_s3_key(
-        self,
-        harbor_id: UUID,
-        *,
-        service_account_id: UUID,
-        label: str | None | Unset = UNSET,
-        rotate: bool | None = None,
-        zone_id: str | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> IssuedS3Key:
-        """`POST /api/v1/harbors/{harbor_id}/s3-keys`.
-
-        :param rotate: Without this a re-issue returns the same credential: a derived key is a pure function of `(ring, tenant, subject, epoch)`."""
-        response = self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/harbors/{harbor_id}/s3-keys",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    IssueS3KeyRequest(
-                        label=label,
-                        rotate=rotate,
-                        service_account_id=service_account_id,
-                        zone_id=zone_id,
-                    ),
-                    IssueS3KeyRequest,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, IssuedS3Key)
-
-    def revoke_s3_key(
-        self,
-        harbor_id: UUID,
-        key_id: UUID,
-        *,
-        zone_id: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> RevokedS3Key:
-        """`DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}`."""
-        response = self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/v1/harbors/{harbor_id}/s3-keys/{key_id}",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "key_id": encode_path_param("key_id", key_id, "simple", False),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "zone_id": zone_id,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, RevokedS3Key)
+    @functools.cached_property
+    def s3_keys(self) -> S3LongLivedKeysS3Keys:
+        """The s3 keys API."""
+        return S3LongLivedKeysS3Keys(self._cfg, self._httpx_client)
 
     def create_harbor_scoped_s3_key(
         self,
@@ -449,11 +210,12 @@ class S3LongLivedKeysWithRawResponse:
     """The methods of :class:`S3LongLivedKeys`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: S3LongLivedKeys) -> None:
-        self.list_harbor_s3_keys = to_raw_response_wrapper(resource.list_harbor_s3_keys)
-        self.create_harbor_s3_key = to_raw_response_wrapper(
-            resource.create_harbor_s3_key
-        )
-        self.revoke_s3_key = to_raw_response_wrapper(resource.revoke_s3_key)
+        self._resource = resource
         self.create_harbor_scoped_s3_key = to_raw_response_wrapper(
             resource.create_harbor_scoped_s3_key
         )
+
+    @property
+    def s3_keys(self) -> S3LongLivedKeysS3KeysWithRawResponse:
+        """The s3 keys API."""
+        return S3LongLivedKeysS3KeysWithRawResponse(self._resource.s3_keys)

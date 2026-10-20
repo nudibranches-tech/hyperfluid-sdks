@@ -2,8 +2,12 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import BaseModel
+
+if t.TYPE_CHECKING:
+    from .data_access_baseline import DataAccessBaseline
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -13,6 +17,8 @@ class EffectiveSecuritySettingsResponse(BaseModel):
     column_label_matching: bool
 
     contextual_restrictions_enabled: bool
+
+    data_access_baseline: DataAccessBaseline
 
     office_hours_enabled: bool
 

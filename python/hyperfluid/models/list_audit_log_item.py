@@ -9,9 +9,9 @@ from uuid import UUID
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .audit_actor import AuditActor
     from .audit_actor_kind import AuditActorKind
     from .audit_log_event import AuditLogEvent
-    from .user import User
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -40,4 +40,4 @@ class ListAuditLogItem(BaseModel):
 
     service_account_name: str | None = None
 
-    user: User | None = None
+    user: AuditActor | None = None

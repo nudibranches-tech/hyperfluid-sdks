@@ -16,7 +16,7 @@ class ModelOption(BaseModel):
     (`dev-workstations/image/entrypoint.sh`, `configure_opencode_provider`)."""
 
     id: str
-    """"providerID/modelID", e.g. "openrouter/anthropic/claude-3.5-sonnet"."""
+    """"providerID/modelID", e.g. "openrouter/<provider>/<model>"."""
 
     label: str
     """Human label, e.g. "Anthropic: Claude 3.5 Sonnet"."""

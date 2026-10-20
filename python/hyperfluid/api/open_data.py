@@ -49,6 +49,7 @@ class AsyncOpenData(ApiBaseAsync):
             ApiRequest(
                 method="get",
                 path="/api/v1/open-data/catalog",
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -76,6 +77,7 @@ class AsyncOpenData(ApiBaseAsync):
             ApiRequest(
                 method="get",
                 path="/api/v1/opendata/connectors",
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -174,6 +176,7 @@ class OpenData(ApiBaseSync):
             ApiRequest(
                 method="get",
                 path="/api/v1/open-data/catalog",
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -201,6 +204,7 @@ class OpenData(ApiBaseSync):
             ApiRequest(
                 method="get",
                 path="/api/v1/opendata/connectors",
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },

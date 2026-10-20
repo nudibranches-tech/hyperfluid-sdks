@@ -76,10 +76,15 @@ class PermissionKey(StrEnum):
     MANAGED_POSTGRESQL_IMPORT_CREATE = "managed_postgresql_import:create"
     MANAGED_POSTGRESQL_IMPORT_READ = "managed_postgresql_import:read"
     MANAGED_POSTGRESQL_IMPORT_DELETE = "managed_postgresql_import:delete"
-    DAGSTER_CREATE = "dagster:create"
-    DAGSTER_READ = "dagster:read"
-    DAGSTER_UPDATE = "dagster:update"
-    DAGSTER_DELETE = "dagster:delete"
+    VIRTUAL_MACHINE_CREATE = "virtual_machine:create"
+    VIRTUAL_MACHINE_READ = "virtual_machine:read"
+    VIRTUAL_MACHINE_UPDATE = "virtual_machine:update"
+    VIRTUAL_MACHINE_DELETE = "virtual_machine:delete"
+    VIRTUAL_MACHINE_CONSOLE = "virtual_machine:console"
+    VIRTUAL_MACHINE_USER_CREATE = "virtual_machine_user:create"
+    VIRTUAL_MACHINE_USER_READ = "virtual_machine_user:read"
+    VIRTUAL_MACHINE_USER_UPDATE = "virtual_machine_user:update"
+    VIRTUAL_MACHINE_USER_DELETE = "virtual_machine_user:delete"
     AIRFLOW_CREATE = "airflow:create"
     AIRFLOW_READ = "airflow:read"
     AIRFLOW_UPDATE = "airflow:update"
@@ -185,6 +190,15 @@ class PermissionKey(StrEnum):
     ONTOLOGY_EXECUTE = "ontology:execute"
     WORKLOAD_SECURITY_READ = "workload_security:read"
     WORKLOAD_SECURITY_SCAN = "workload_security:scan"
+    SQL_ENGINE_TABLE_DESCRIBE = "sql_engine_table:describe"
+    SQL_ENGINE_TABLE_SELECT = "sql_engine_table:select"
+    SQL_ENGINE_TABLE_INSERT = "sql_engine_table:insert"
+    SQL_ENGINE_TABLE_UPDATE = "sql_engine_table:update"
+    SQL_ENGINE_TABLE_DELETE = "sql_engine_table:delete"
+    SQL_ENGINE_TABLE_ANNOTATE = "sql_engine_table:annotate"
+    SQL_ENGINE_TABLE_ALTER = "sql_engine_table:alter"
+    SQL_ENGINE_TABLE_CREATE = "sql_engine_table:create"
+    SQL_ENGINE_TABLE_DROP = "sql_engine_table:drop"
 
 
 PermissionKeyLiteral: t.TypeAlias = t.Literal[
@@ -257,10 +271,15 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "managed_postgresql_import:create",
     "managed_postgresql_import:read",
     "managed_postgresql_import:delete",
-    "dagster:create",
-    "dagster:read",
-    "dagster:update",
-    "dagster:delete",
+    "virtual_machine:create",
+    "virtual_machine:read",
+    "virtual_machine:update",
+    "virtual_machine:delete",
+    "virtual_machine:console",
+    "virtual_machine_user:create",
+    "virtual_machine_user:read",
+    "virtual_machine_user:update",
+    "virtual_machine_user:delete",
     "airflow:create",
     "airflow:read",
     "airflow:update",
@@ -366,5 +385,14 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "ontology:execute",
     "workload_security:read",
     "workload_security:scan",
+    "sql_engine_table:describe",
+    "sql_engine_table:select",
+    "sql_engine_table:insert",
+    "sql_engine_table:update",
+    "sql_engine_table:delete",
+    "sql_engine_table:annotate",
+    "sql_engine_table:alter",
+    "sql_engine_table:create",
+    "sql_engine_table:drop",
 ]
 """The values of :class:`PermissionKey`, which arguments take as plain strings too."""

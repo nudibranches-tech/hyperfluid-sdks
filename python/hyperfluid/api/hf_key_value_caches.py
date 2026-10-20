@@ -71,7 +71,7 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
         )
         return decode_response(response, list[HfKeyValueCacheResponse])
 
-    async def create_hf_key_value_cache_crd(
+    async def create_crd(
         self,
         organization_id: UUID,
         harbor_id: UUID,
@@ -304,9 +304,7 @@ class AsyncHfKeyValueCachesWithRawResponse:
 
     def __init__(self, resource: AsyncHfKeyValueCaches) -> None:
         self.list = async_to_raw_response_wrapper(resource.list)
-        self.create_hf_key_value_cache_crd = async_to_raw_response_wrapper(
-            resource.create_hf_key_value_cache_crd
-        )
+        self.create_crd = async_to_raw_response_wrapper(resource.create_crd)
         self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
         self.retrieve_crd = async_to_raw_response_wrapper(resource.retrieve_crd)
         self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
@@ -357,7 +355,7 @@ class HfKeyValueCaches(ApiBaseSync):
         )
         return decode_response(response, list[HfKeyValueCacheResponse])
 
-    def create_hf_key_value_cache_crd(
+    def create_crd(
         self,
         organization_id: UUID,
         harbor_id: UUID,
@@ -590,9 +588,7 @@ class HfKeyValueCachesWithRawResponse:
 
     def __init__(self, resource: HfKeyValueCaches) -> None:
         self.list = to_raw_response_wrapper(resource.list)
-        self.create_hf_key_value_cache_crd = to_raw_response_wrapper(
-            resource.create_hf_key_value_cache_crd
-        )
+        self.create_crd = to_raw_response_wrapper(resource.create_crd)
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
         self.retrieve_crd = to_raw_response_wrapper(resource.retrieve_crd)
         self.delete_crd = to_raw_response_wrapper(resource.delete_crd)

@@ -53,6 +53,7 @@ class AsyncGetSignupPageCopy(ApiBaseAsync):
                 path_params={
                     "locale": locale,
                 },
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -108,6 +109,7 @@ class GetSignupPageCopy(ApiBaseSync):
                 path_params={
                     "locale": locale,
                 },
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },

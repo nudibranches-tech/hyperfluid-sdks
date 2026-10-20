@@ -6,8 +6,11 @@ resource; `AsyncHyperfluid` has the same methods, to await, and `client.with_raw
 the same resources, returning the HTTP response. Every method also takes the keyword arguments
 `extra_headers`, `extra_query`, `extra_body`, `timeout` and `max_retries` for that call; `=...`
 marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid/models).
+A list method returns its first page, such as a `AuditLogsGetAuditLogHandlerPage`: a subclass of the response
+model (`AuditLogPageAuditEntry`) with the paging members `items`, `has_next_page()`, `get_next_page()`,
+`iter_pages()` and `body`, which iterates every item. The page classes are in `hyperfluid.api`.
 
-[Accept invitation](#accept-invitation) · [Ai agents](#ai-agents) · [Airflow connections](#airflow-connections) · [Airflows](#airflows) · [Alert rules](#alert-rules) · [Alerting settings](#alerting-settings) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Atlas](#atlas) · [Audit logs](#audit-logs) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create signup request](#create-signup-request) · [Dagsters](#dagsters) · [Dashboards](#dashboards) · [Data docks](#data-docks) · [Decline invitation](#decline-invitation) · [Dev workstations](#dev-workstations) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress allowlists](#dev-workstations-egress-allowlists) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Domain verifications](#domain-verifications) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Hf key value caches](#hf-key-value-caches) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg optimize](#iceberg-optimize) · [Identity providers](#identity-providers) · [Kafka services](#kafka-services) · [Kafka topics](#kafka-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql imports](#managed-postgresql-imports) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Newsletter](#newsletter) · [Nextflow](#nextflow) · [Ontology](#ontology) · [Open data](#open-data) · [Org storage](#org-storage) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry](#registry) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security](#security) · [Service accounts](#service-accounts) · [Service links](#service-links) · [Shared models](#shared-models) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Table classifications](#table-classifications) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [User attributes](#user-attributes) · [Verify signup request](#verify-signup-request) · [Workload security](#workload-security) · [Workstation templates](#workstation-templates)
+[Accept invitation](#accept-invitation) · [Ai agents](#ai-agents) · [Ai agents sessions](#ai-agents-sessions) · [Airflow connections](#airflow-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decline invitation](#decline-invitation) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress allowlists](#dev-workstations-egress-allowlists) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Hf key value caches](#hf-key-value-caches) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Kafka services](#kafka-services) · [Kafka topics](#kafka-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql imports](#managed-postgresql-imports) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Org storage zones](#org-storage-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security](#security) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Shared models](#shared-models) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [User attributes](#user-attributes) · [Verify signup request](#verify-signup-request) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Workload security](#workload-security) · [Workload security settings](#workload-security-settings) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates)
 
 ## Accept invitation
 
@@ -32,9 +35,16 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.ai_agents.ask(organization_id: UUID, id: UUID, *, question: str, session_id=...) -> AskAiAgentResponse` | `POST /api/v1/organizations/{organization_id}/ai-agents/{id}/ask` | [`AskAiAgentResponse`](hyperfluid/models/ask_ai_agent_response.py) |
 | `client.ai_agents.list_mail_stats(organization_id: UUID, id: UUID) -> AiAgentMailStatsResponse` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/mail-stats` | [`AiAgentMailStatsResponse`](hyperfluid/models/ai_agent_mail_stats_response.py) |
 | `client.ai_agents.retrieve_memory(organization_id: UUID, id: UUID) -> AiAgentMemoryResponse` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/memory` | [`AiAgentMemoryResponse`](hyperfluid/models/ai_agent_memory_response.py) |
-| `client.ai_agents.list_sessions(organization_id: UUID, id: UUID) -> AiAgentSessionsResponse` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions` | [`AiAgentSessionsResponse`](hyperfluid/models/ai_agent_sessions_response.py) |
-| `client.ai_agents.retrieve_session(organization_id: UUID, id: UUID, session_id: UUID) -> AiAgentSessionTurnsResponse` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}` | [`AiAgentSessionTurnsResponse`](hyperfluid/models/ai_agent_session_turns_response.py) |
-| `client.ai_agents.delete_session(organization_id: UUID, id: UUID, session_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}` | nothing |
+
+### Ai agents sessions
+
+[`client.ai_agents.sessions`](hyperfluid/api/ai_agents_sessions.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ai_agents.sessions.list(organization_id: UUID, id: UUID) -> AiAgentSessionsResponse` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions` | [`AiAgentSessionsResponse`](hyperfluid/models/ai_agent_sessions_response.py) |
+| `client.ai_agents.sessions.retrieve(organization_id: UUID, id: UUID, session_id: UUID) -> AiAgentSessionTurnsResponse` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}` | [`AiAgentSessionTurnsResponse`](hyperfluid/models/ai_agent_session_turns_response.py) |
+| `client.ai_agents.sessions.delete(organization_id: UUID, id: UUID, session_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}` | nothing |
 
 ## Airflow connections
 
@@ -60,11 +70,18 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.airflows.delete_crd(organization_id: UUID, instance_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/airflows/{instance_id}/crd` | nothing |
 | `client.airflows.update_crd(organization_id: UUID, instance_id: UUID, *, config=..., description=..., egress=..., node_tier=..., runtime_image=..., sleep_mode=..., tags=..., task_quota_max_pods=..., triggerer_enabled=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/airflows/{instance_id}/crd` | nothing |
 | `client.airflows.list_logs(organization_id: UUID, instance_id: UUID, *, tail_lines=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/logs` | event stream |
-| `client.airflows.list_pods(organization_id: UUID, instance_id: UUID) -> list[AirflowPodResponse]` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods` | [`AirflowPodResponse`](hyperfluid/models/airflow_pod_response.py) list |
-| `client.airflows.list_pod_logs(organization_id: UUID, instance_id: UUID, pod_name: str, *, tail_lines=..., previous=..., container=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs` | event stream |
 | `client.airflows.restart(organization_id: UUID, instance_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/restart` | nothing |
 | `client.airflows.list(organization_id: UUID, harbor_id: UUID) -> list[AirflowResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](hyperfluid/models/airflow_response.py) list |
 | `client.airflows.create_crd(organization_id: UUID, harbor_id: UUID, *, name: str, config=..., dag_bucket_ref=..., description=..., egress=..., node_tier=..., postgres_ref=..., runtime_image=..., sleep_mode=..., tags=..., task_quota_max_pods=..., triggerer_enabled=...) -> AirflowResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows/crd` | [`AirflowResponse`](hyperfluid/models/airflow_response.py) |
+
+### Airflows pods
+
+[`client.airflows.pods`](hyperfluid/api/airflows_pods.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.airflows.pods.list(organization_id: UUID, instance_id: UUID) -> list[AirflowPodResponse]` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods` | [`AirflowPodResponse`](hyperfluid/models/airflow_pod_response.py) list |
+| `client.airflows.pods.list_logs(organization_id: UUID, instance_id: UUID, pod_name: str, *, tail_lines=..., previous=..., container=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs` | event stream |
 
 ## Alert rules
 
@@ -73,10 +90,17 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.alert_rules.list_organization_alerting_alertable_panels(organization_id: UUID) -> list[AlertablePanelDto]` | `GET /api/v1/organizations/{organization_id}/alerting/alertable-panels` | [`AlertablePanelDto`](hyperfluid/models/alertable_panel_dto.py) list |
-| `client.alert_rules.list_organization_alerting_rules(organization_id: UUID) -> list[AlertRuleDto]` | `GET /api/v1/organizations/{organization_id}/alerting/rules` | [`AlertRuleDto`](hyperfluid/models/alert_rule_dto.py) list |
-| `client.alert_rules.create_organization_alerting_rule(organization_id: UUID, *, comparator: Comparator, panel_id: str, resource_kind: ResourceKind, resource_name: str, resource_ref: str, critical_value=..., enabled=..., for_seconds=..., warning_value=...) -> AlertRuleDto` | `POST /api/v1/organizations/{organization_id}/alerting/rules` | [`AlertRuleDto`](hyperfluid/models/alert_rule_dto.py) |
-| `client.alert_rules.update_organization_alerting_rule(organization_id: UUID, rule_id: UUID, *, comparator: Comparator, panel_id: str, resource_kind: ResourceKind, resource_name: str, resource_ref: str, critical_value=..., enabled=..., for_seconds=..., warning_value=...) -> AlertRuleDto` | `PUT /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}` | [`AlertRuleDto`](hyperfluid/models/alert_rule_dto.py) |
-| `client.alert_rules.delete_organization_alerting_rule(organization_id: UUID, rule_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}` | nothing |
+
+### Alert rules rules
+
+[`client.alert_rules.rules`](hyperfluid/api/alert_rules_rules.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alert_rules.rules.list(organization_id: UUID) -> list[AlertRuleDto]` | `GET /api/v1/organizations/{organization_id}/alerting/rules` | [`AlertRuleDto`](hyperfluid/models/alert_rule_dto.py) list |
+| `client.alert_rules.rules.create(organization_id: UUID, *, comparator: Comparator, panel_id: str, resource_kind: ResourceKind, resource_name: str, resource_ref: str, critical_value=..., enabled=..., for_seconds=..., warning_value=...) -> AlertRuleDto` | `POST /api/v1/organizations/{organization_id}/alerting/rules` | [`AlertRuleDto`](hyperfluid/models/alert_rule_dto.py) |
+| `client.alert_rules.rules.update(organization_id: UUID, rule_id: UUID, *, comparator: Comparator, panel_id: str, resource_kind: ResourceKind, resource_name: str, resource_ref: str, critical_value=..., enabled=..., for_seconds=..., warning_value=...) -> AlertRuleDto` | `PUT /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}` | [`AlertRuleDto`](hyperfluid/models/alert_rule_dto.py) |
+| `client.alert_rules.rules.delete(organization_id: UUID, rule_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}` | nothing |
 
 ## Alerting settings
 
@@ -84,17 +108,38 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.alerting_settings.list_organization_alerting_bindings(organization_id: UUID) -> list[SignalBindingsDto]` | `GET /api/v1/organizations/{organization_id}/alerting/bindings` | [`SignalBindingsDto`](hyperfluid/models/signal_bindings_dto.py) list |
-| `client.alerting_settings.update_organization_alerting_binding(organization_id: UUID, signal: str, *, channel_ids: list[UUID]) -> None` | `PUT /api/v1/organizations/{organization_id}/alerting/bindings/{signal}` | nothing |
-| `client.alerting_settings.list_organization_alerting_channels(organization_id: UUID) -> list[NotificationChannelDto]` | `GET /api/v1/organizations/{organization_id}/alerting/channels` | [`NotificationChannelDto`](hyperfluid/models/notification_channel_dto.py) list |
-| `client.alerting_settings.create_organization_alerting_channel(organization_id: UUID, *, kind: ChannelKind, name: str, enabled=..., recipients=..., url=...) -> NotificationChannelDto` | `POST /api/v1/organizations/{organization_id}/alerting/channels` | [`NotificationChannelDto`](hyperfluid/models/notification_channel_dto.py) |
-| `client.alerting_settings.update_organization_alerting_channel(organization_id: UUID, channel_id: UUID, *, kind: ChannelKind, name: str, enabled=..., recipients=..., url=...) -> NotificationChannelDto` | `PUT /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}` | [`NotificationChannelDto`](hyperfluid/models/notification_channel_dto.py) |
-| `client.alerting_settings.delete_organization_alerting_channel(organization_id: UUID, channel_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}` | nothing |
-| `client.alerting_settings.test_organization_alerting_channel(organization_id: UUID, channel_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}/test` | nothing |
 | `client.alerting_settings.list_organization_alerting_events(organization_id: UUID, *, limit=...) -> list[AlertEventDto]` | `GET /api/v1/organizations/{organization_id}/alerting/events` | [`AlertEventDto`](hyperfluid/models/alert_event_dto.py) list |
-| `client.alerting_settings.list_organization_alerting_thresholds(organization_id: UUID) -> list[SignalThresholdsDto]` | `GET /api/v1/organizations/{organization_id}/alerting/thresholds` | [`SignalThresholdsDto`](hyperfluid/models/signal_thresholds_dto.py) list |
-| `client.alerting_settings.update_organization_alerting_threshold(organization_id: UUID, signal: str, *, critical_pct: int, warning_pct: int) -> SignalThresholdsDto` | `PUT /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}` | [`SignalThresholdsDto`](hyperfluid/models/signal_thresholds_dto.py) |
-| `client.alerting_settings.delete_organization_alerting_threshold(organization_id: UUID, signal: str) -> SignalThresholdsDto` | `DELETE /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}` | [`SignalThresholdsDto`](hyperfluid/models/signal_thresholds_dto.py) |
+
+### Alerting settings bindings
+
+[`client.alerting_settings.bindings`](hyperfluid/api/alerting_settings_bindings.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alerting_settings.bindings.list(organization_id: UUID) -> list[SignalBindingsDto]` | `GET /api/v1/organizations/{organization_id}/alerting/bindings` | [`SignalBindingsDto`](hyperfluid/models/signal_bindings_dto.py) list |
+| `client.alerting_settings.bindings.update(organization_id: UUID, signal: str, *, channel_ids: list[UUID]) -> None` | `PUT /api/v1/organizations/{organization_id}/alerting/bindings/{signal}` | nothing |
+
+### Alerting settings channels
+
+[`client.alerting_settings.channels`](hyperfluid/api/alerting_settings_channels.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alerting_settings.channels.list(organization_id: UUID) -> list[NotificationChannelDto]` | `GET /api/v1/organizations/{organization_id}/alerting/channels` | [`NotificationChannelDto`](hyperfluid/models/notification_channel_dto.py) list |
+| `client.alerting_settings.channels.create(organization_id: UUID, *, kind: ChannelKind, name: str, enabled=..., recipients=..., url=...) -> NotificationChannelDto` | `POST /api/v1/organizations/{organization_id}/alerting/channels` | [`NotificationChannelDto`](hyperfluid/models/notification_channel_dto.py) |
+| `client.alerting_settings.channels.update(organization_id: UUID, channel_id: UUID, *, kind: ChannelKind, name: str, enabled=..., recipients=..., url=...) -> NotificationChannelDto` | `PUT /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}` | [`NotificationChannelDto`](hyperfluid/models/notification_channel_dto.py) |
+| `client.alerting_settings.channels.delete(organization_id: UUID, channel_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}` | nothing |
+| `client.alerting_settings.channels.test(organization_id: UUID, channel_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}/test` | nothing |
+
+### Alerting settings thresholds
+
+[`client.alerting_settings.thresholds`](hyperfluid/api/alerting_settings_thresholds.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alerting_settings.thresholds.list(organization_id: UUID) -> list[SignalThresholdsDto]` | `GET /api/v1/organizations/{organization_id}/alerting/thresholds` | [`SignalThresholdsDto`](hyperfluid/models/signal_thresholds_dto.py) list |
+| `client.alerting_settings.thresholds.update(organization_id: UUID, signal: str, *, critical_pct: int, warning_pct: int) -> SignalThresholdsDto` | `PUT /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}` | [`SignalThresholdsDto`](hyperfluid/models/signal_thresholds_dto.py) |
+| `client.alerting_settings.thresholds.delete(organization_id: UUID, signal: str) -> SignalThresholdsDto` | `DELETE /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}` | [`SignalThresholdsDto`](hyperfluid/models/signal_thresholds_dto.py) |
 
 ## Api keys
 
@@ -138,12 +183,19 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.atlas.retrieve_organization_doc_article(organization_id: UUID, doc_id: str, *, locale=...) -> AtlasArticle` | `GET /api/v1/organizations/{organization_id}/docs/articles/{doc_id}` | [`AtlasArticle`](hyperfluid/models/atlas_article.py) |
 | `client.atlas.retrieve_organization_doc_asset(organization_id: UUID, asset_id: str) -> bytes` | `GET /api/v1/organizations/{organization_id}/docs/assets/{asset_id}` | bytes |
 | `client.atlas.docs_assistant_organization(organization_id: UUID, *, question: str, article_id=..., locale=...) -> AtlasAssistantResponse` | `POST /api/v1/organizations/{organization_id}/docs/assistant` | [`AtlasAssistantResponse`](hyperfluid/models/atlas_assistant_response.py) |
-| `client.atlas.update_organization_doc_entry(organization_id: UUID, entry_id: UUID, *, expected_revision: int, kind: AtlasEntryKind, body=..., doc_id=..., doc_ids=..., section_id=..., status=..., title=..., visibility=...) -> AtlasEntry` | `PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}` | [`AtlasEntry`](hyperfluid/models/atlas_entry.py) |
-| `client.atlas.delete_organization_doc_entry(organization_id: UUID, entry_id: UUID, *, revision: int) -> None` | `DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}` | nothing |
-| `client.atlas.list_organization_doc_entry_history(organization_id: UUID, entry_id: UUID, *, before=...) -> list[AtlasProcedureRevision]` | `GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history` | [`AtlasProcedureRevision`](hyperfluid/models/atlas_procedure_revision.py) list |
 | `client.atlas.retrieve_organization_docs_manifest(organization_id: UUID, *, locale=...) -> AtlasManifest` | `GET /api/v1/organizations/{organization_id}/docs/manifest` | [`AtlasManifest`](hyperfluid/models/atlas_manifest.py) |
 | `client.atlas.list_organization_docs(organization_id: UUID) -> AtlasWorkspace` | `GET /api/v1/organizations/{organization_id}/docs/me` | [`AtlasWorkspace`](hyperfluid/models/atlas_workspace.py) |
 | `client.atlas.docs_search_organization(organization_id: UUID, *, query: str, kind=..., limit=..., locale=..., persona=..., service=...) -> AtlasSearchResponse` | `POST /api/v1/organizations/{organization_id}/docs/search` | [`AtlasSearchResponse`](hyperfluid/models/atlas_search_response.py) |
+
+### Atlas entries
+
+[`client.atlas.entries`](hyperfluid/api/atlas_entries.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.atlas.entries.update(organization_id: UUID, entry_id: UUID, *, expected_revision: int, kind: AtlasEntryKind, body=..., doc_id=..., doc_ids=..., section_id=..., status=..., title=..., visibility=...) -> AtlasEntry` | `PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}` | [`AtlasEntry`](hyperfluid/models/atlas_entry.py) |
+| `client.atlas.entries.delete(organization_id: UUID, entry_id: UUID, *, revision: int) -> None` | `DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}` | nothing |
+| `client.atlas.entries.list_history(organization_id: UUID, entry_id: UUID, *, before=...) -> list[AtlasProcedureRevision]` | `GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history` | [`AtlasProcedureRevision`](hyperfluid/models/atlas_procedure_revision.py) list |
 
 ## Audit logs
 
@@ -151,12 +203,19 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.audit_logs.get_audit_logs_handler(*, organization_id: UUID, event_type=..., data_dock_type=..., data_dock_id=..., user_id=..., start_date=..., end_date=..., resource_id=..., query_id=..., page=..., limit=...) -> PaginatedResponseListAuditLogItem` | `GET /api/v1/audit-logs` | [`PaginatedResponseListAuditLogItem`](hyperfluid/models/paginated_response_list_audit_log_item.py) |
-| `client.audit_logs.get_audit_log_handler(organization_id: UUID, *, kind=..., source=..., user_id=..., service_account_id=..., platform=..., from_=..., to=..., page=..., limit=...) -> PaginatedResponseAuditEntry` | `GET /api/v1/orgs/{organization_id}/audit-log` | [`PaginatedResponseAuditEntry`](hyperfluid/models/paginated_response_audit_entry.py) |
+| `client.audit_logs.get_audit_logs_handler(*, organization_id: UUID, event_type=..., data_dock_type=..., data_dock_id=..., user_id=..., start_date=..., end_date=..., resource_id=..., query_id=..., cursor=..., limit=...) -> AuditLogsGetAuditLogsHandlerPage` | `GET /api/v1/audit-logs` | [`AuditLogPageListAuditLogItem`](hyperfluid/models/audit_log_page_list_audit_log_item.py) pages of [`AuditLogPageListAuditLogItemDataItem`](hyperfluid/models/audit_log_page_list_audit_log_item_data_item.py) |
+| `client.audit_logs.get_audit_log_handler(organization_id: UUID, *, kind=..., source=..., user_id=..., service_account_id=..., platform=..., from_=..., to=..., cursor=..., limit=...) -> AuditLogsGetAuditLogHandlerPage` | `GET /api/v1/orgs/{organization_id}/audit-log` | [`AuditLogPageAuditEntry`](hyperfluid/models/audit_log_page_audit_entry.py) pages of [`AuditLogPageAuditEntryDataItem`](hyperfluid/models/audit_log_page_audit_entry_data_item.py) |
 | `client.audit_logs.retrieve_freshness(organization_id: UUID) -> AuditLogFreshness` | `GET /api/v1/orgs/{organization_id}/audit-log/freshness` | [`AuditLogFreshness`](hyperfluid/models/audit_log_freshness.py) |
 | `client.audit_logs.retrieve_live(organization_id: UUID, *, source=..., user_id=..., service_account_id=..., platform=..., limit=...) -> LiveAuditLog` | `GET /api/v1/orgs/{organization_id}/audit-log/live` | [`LiveAuditLog`](hyperfluid/models/live_audit_log.py) |
-| `client.audit_logs.list_security_decisions(organization_id: UUID, *, user_id=..., data_dock_id=..., resource_path=..., decision=..., from_=..., to=..., limit=..., offset=...) -> ListSecurityDecisionsResponse` | `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions` | [`ListSecurityDecisionsResponse`](hyperfluid/models/list_security_decisions_response.py) |
-| `client.audit_logs.retrieve_security_decisions_summary(organization_id: UUID, *, from_: str, to: str) -> SecuritySummaryResponse` | `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary` | [`SecuritySummaryResponse`](hyperfluid/models/security_summary_response.py) |
+
+### Audit logs security decisions
+
+[`client.audit_logs.security_decisions`](hyperfluid/api/audit_logs_security_decisions.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.audit_logs.security_decisions.list(organization_id: UUID, *, user_id=..., data_dock_id=..., resource_path=..., decision=..., from_=..., to=..., limit=..., offset=...) -> AuditLogsSecurityDecisionsListPage` | `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions` | [`ListSecurityDecisionsResponse`](hyperfluid/models/list_security_decisions_response.py) pages of [`SecurityDecisionLogResponse`](hyperfluid/models/security_decision_log_response.py) |
+| `client.audit_logs.security_decisions.retrieve_summary(organization_id: UUID, *, from_: str, to: str) -> SecuritySummaryResponse` | `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary` | [`SecuritySummaryResponse`](hyperfluid/models/security_summary_response.py) |
 
 ## Authorization
 
@@ -164,7 +223,7 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.authorization.list_organization_access(organization_id: UUID, *, scope_path: str, include_inherited=...) -> list[AccessBinding]` | `GET /api/v1/organizations/{organization_id}/access` | [`AccessBinding`](hyperfluid/models/access_binding.py) list |
+| `client.authorization.list_organization_access(organization_id: UUID, *, scope_path: str, include_inherited=..., include_descendants=...) -> list[AccessBinding]` | `GET /api/v1/organizations/{organization_id}/access` | [`AccessBinding`](hyperfluid/models/access_binding.py) list |
 | `client.authorization.check_access(organization_id: UUID, *, checks: list[AccessCheckItem]) -> list[AccessCheckResult]` | `POST /api/v1/organizations/{organization_id}/access/check` | [`AccessCheckResult`](hyperfluid/models/access_check_result.py) list |
 | `client.authorization.delete_organization_grant(organization_id: UUID, grant_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/grants/{grant_id}` | nothing |
 | `client.authorization.list_organization_groups(organization_id: UUID) -> list[Group]` | `GET /api/v1/organizations/{organization_id}/groups` | [`Group`](hyperfluid/models/group.py) list |
@@ -226,23 +285,38 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.buckets.list(harbor_id: UUID, *, name=...) -> list[HfBucketView]` | `GET /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](hyperfluid/models/hf_bucket_view.py) list |
-| `client.buckets.create(harbor_id: UUID, *, name: str, zone_id=...) -> HfBucketView` | `POST /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](hyperfluid/models/hf_bucket_view.py) |
+| `client.buckets.create(harbor_id: UUID, *, name: str, quota_gb=..., sensitivity=..., zone_id=...) -> HfBucketView` | `POST /api/v1/harbors/{harbor_id}/buckets` | [`HfBucketView`](hyperfluid/models/hf_bucket_view.py) |
 | `client.buckets.retrieve(harbor_id: UUID, bucket_name: str) -> HfBucketDetail` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketDetail`](hyperfluid/models/hf_bucket_detail.py) |
 | `client.buckets.delete(harbor_id: UUID, bucket_name: str) -> None` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | nothing |
-| `client.buckets.update(harbor_id: UUID, bucket_name: str, *, freeze_writes=..., quota_gb=...) -> HfBucketView` | `PATCH /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketView`](hyperfluid/models/hf_bucket_view.py) |
+| `client.buckets.update(harbor_id: UUID, bucket_name: str, *, freeze_writes=..., quota_gb=..., sensitivity=...) -> HfBucketView` | `PATCH /api/v1/harbors/{harbor_id}/buckets/{bucket_name}` | [`HfBucketView`](hyperfluid/models/hf_bucket_view.py) |
 | `client.buckets.archive_export(harbor_id: UUID, bucket_name: str, *, destination_bucket_name: str, destination_file_name: str, destination_file_path=..., prefix=..., strip_prefix=...) -> BucketArchiveOperation` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-export` | [`BucketArchiveOperation`](hyperfluid/models/bucket_archive_operation.py) |
 | `client.buckets.archive_import(harbor_id: UUID, bucket_name: str, *, destination_bucket_name: str, file_path: str, deduping_strategy=..., prefix=...) -> BucketArchiveOperation` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import` | [`BucketArchiveOperation`](hyperfluid/models/bucket_archive_operation.py) |
 | `client.buckets.archive_import_abort_multipart(harbor_id: UUID, bucket_name: str, *, bucket: str, key: str, upload_id: str) -> None` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/abort-multipart` | nothing |
 | `client.buckets.archive_import_complete_multipart(harbor_id: UUID, bucket_name: str, *, bucket: str, key: str, parts: list[CompletedPartInfo], upload_id: str) -> None` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/complete-multipart` | nothing |
 | `client.buckets.archive_import_prepare(harbor_id: UUID, bucket_name: str, *, destination_bucket_name: str, destination_file_name: str, file_size: int, destination_file_path=...) -> PrepareArchiveImportResponse` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare` | [`PrepareArchiveImportResponse`](hyperfluid/models/prepare_archive_import_response.py) |
-| `client.buckets.archive_operations(harbor_id: UUID, bucket_name: str, *, limit=..., offset=...) -> list[BucketArchiveOperation]` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations` | [`BucketArchiveOperation`](hyperfluid/models/bucket_archive_operation.py) list |
-| `client.buckets.retrieve_archive_operation(harbor_id: UUID, bucket_name: str, operation_id: UUID) -> BucketArchiveOperation` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}` | [`BucketArchiveOperation`](hyperfluid/models/bucket_archive_operation.py) |
-| `client.buckets.download_archive_operation(harbor_id: UUID, bucket_name: str, operation_id: UUID, *, expires_in=...) -> ArchiveDownloadResponse` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download` | [`ArchiveDownloadResponse`](hyperfluid/models/archive_download_response.py) |
 | `client.buckets.list_credentials(harbor_id: UUID, bucket_name: str) -> BucketCredentials` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials` | [`BucketCredentials`](hyperfluid/models/bucket_credentials.py) |
-| `client.buckets.list_objects(harbor_id: UUID, bucket_name: str, *, prefix=..., delimiter=..., continuation_token=...) -> BucketObjectListing` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | [`BucketObjectListing`](hyperfluid/models/bucket_object_listing.py) |
-| `client.buckets.delete_objects(harbor_id: UUID, bucket_name: str, *, key: str) -> None` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | nothing |
-| `client.buckets.download_object(harbor_id: UUID, bucket_name: str, *, key: str) -> bytes` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download` | bytes |
-| `client.buckets.upload_object(harbor_id: UUID, bucket_name: str, *, key: str) -> None` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload` | nothing |
+
+### Buckets archive operations
+
+[`client.buckets.archive_operations`](hyperfluid/api/buckets_archive_operations.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.buckets.archive_operations.list(harbor_id: UUID, bucket_name: str, *, limit=..., offset=...) -> list[BucketArchiveOperation]` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations` | [`BucketArchiveOperation`](hyperfluid/models/bucket_archive_operation.py) list |
+| `client.buckets.archive_operations.retrieve(harbor_id: UUID, bucket_name: str, operation_id: UUID) -> BucketArchiveOperation` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}` | [`BucketArchiveOperation`](hyperfluid/models/bucket_archive_operation.py) |
+| `client.buckets.archive_operations.download(harbor_id: UUID, bucket_name: str, operation_id: UUID, *, expires_in=...) -> ArchiveDownloadResponse` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download` | [`ArchiveDownloadResponse`](hyperfluid/models/archive_download_response.py) |
+
+### Buckets objects
+
+[`client.buckets.objects`](hyperfluid/api/buckets_objects.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.buckets.objects.list(harbor_id: UUID, bucket_name: str, *, prefix=..., delimiter=..., continuation_token=...) -> BucketObjectListing` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | [`BucketObjectListing`](hyperfluid/models/bucket_object_listing.py) |
+| `client.buckets.objects.delete(harbor_id: UUID, bucket_name: str, *, key: str) -> None` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | nothing |
+| `client.buckets.objects.download(harbor_id: UUID, bucket_name: str, *, key: str) -> bytes` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download` | bytes |
+| `client.buckets.objects.delete_prefix(harbor_id: UUID, bucket_name: str, *, prefix: str) -> DeletePrefixResult` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/prefix` | [`DeletePrefixResult`](hyperfluid/models/delete_prefix_result.py) |
+| `client.buckets.objects.upload(harbor_id: UUID, bucket_name: str, body: UploadContent, *, key: str) -> None` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload` | nothing |
 
 ## Changelogs
 
@@ -275,18 +349,6 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.cli.retrieve_version() -> CliVersionResponse` | `GET /api/v1/cli/version` | [`CliVersionResponse`](hyperfluid/models/cli_version_response.py) |
-| `client.cli.download_darwin_aarch64() -> bytes` | `GET /downloads/hfctl-darwin-aarch64` | bytes |
-| `client.cli.download_darwin_aarch64_sha256() -> str` | `GET /downloads/hfctl-darwin-aarch64.sha256` | text |
-| `client.cli.download_darwin_x86() -> bytes` | `GET /downloads/hfctl-darwin-x86_64` | bytes |
-| `client.cli.download_darwin_x86_sha256() -> str` | `GET /downloads/hfctl-darwin-x86_64.sha256` | text |
-| `client.cli.download_aarch64() -> bytes` | `GET /downloads/hfctl-linux-aarch64` | bytes |
-| `client.cli.download_aarch64_sha256() -> str` | `GET /downloads/hfctl-linux-aarch64.sha256` | text |
-| `client.cli.download_x86() -> bytes` | `GET /downloads/hfctl-linux-x86_64` | bytes |
-| `client.cli.download_x86_sha256() -> str` | `GET /downloads/hfctl-linux-x86_64.sha256` | text |
-| `client.cli.download_windows_x86() -> bytes` | `GET /downloads/hfctl-windows-x86_64.exe` | bytes |
-| `client.cli.download_windows_x86_sha256() -> str` | `GET /downloads/hfctl-windows-x86_64.exe.sha256` | text |
-| `client.cli.download_install_ps1() -> str` | `GET /downloads/install.ps1` | text |
-| `client.cli.download_install_sh() -> str` | `GET /downloads/install.sh` | text |
 
 ## Compute docks
 
@@ -320,18 +382,74 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.container_apps.test_oci_login(organization_id: UUID, *, password: str, registry_url: str, username: str) -> TestOciLoginResponse` | `POST /api/v1/organizations/{organization_id}/container-apps/test-oci-login` | [`TestOciLoginResponse`](hyperfluid/models/test_oci_login_response.py) |
 | `client.container_apps.retrieve(organization_id: UUID, app_id: UUID) -> ContainerAppResponse` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}` | [`ContainerAppResponse`](hyperfluid/models/container_app_response.py) |
 | `client.container_apps.update(organization_id: UUID, app_id: UUID, *, description=..., name=..., tags=...) -> ContainerAppResponse` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}` | [`ContainerAppResponse`](hyperfluid/models/container_app_response.py) |
-| `client.container_apps.retrieve_crd(organization_id: UUID, app_id: UUID) -> ContainerAppCrdSpecResponse` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | [`ContainerAppCrdSpecResponse`](hyperfluid/models/container_app_crd_spec_response.py) |
-| `client.container_apps.delete_crd(organization_id: UUID, app_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
-| `client.container_apps.update_crd(organization_id: UUID, app_id: UUID, *, clear_health_check=..., clear_metrics=..., custom_domains=..., custom_resources=..., enabled=..., env=..., expose_to_internet=..., file_mounts=..., health_check_path=..., health_check_port=..., image_pull_secrets=..., image_repository=..., image_tag=..., metrics=..., persistence=..., port=..., ports=..., replicas=..., resource_mode=..., resource_tier=..., resource_version=..., secret_refs=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
-| `client.container_apps.crd_restart(organization_id: UUID, app_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart` | nothing |
 | `client.container_apps.list_logs(organization_id: UUID, app_id: UUID) -> EventStream` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs` | event stream |
-| `client.container_apps.list_pods(organization_id: UUID, app_id: UUID) -> list[ContainerAppPodInfo]` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods` | [`ContainerAppPodInfo`](hyperfluid/models/container_app_pod_info.py) list |
-| `client.container_apps.list_pod_logs(organization_id: UUID, app_id: UUID, pod_name: str, *, tail_lines=..., previous=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs` | event stream |
 | `client.container_apps.check_custom_domain_availability(organization_id: UUID, *, fqdn: str, app_id=...) -> CustomDomainAvailabilityResponse` | `GET /api/v1/organizations/{organization_id}/custom-domains/availability` | [`CustomDomainAvailabilityResponse`](hyperfluid/models/custom_domain_availability_response.py) |
 | `client.container_apps.list(organization_id: UUID, harbor_id: UUID) -> list[ContainerAppResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](hyperfluid/models/container_app_response.py) list |
-| `client.container_apps.create_crd(organization_id: UUID, harbor_id: UUID, *, enabled: bool, image_repository: str, image_tag: str, name: str, custom_domains=..., custom_resources=..., env=..., expose_to_internet=..., file_mounts=..., health_check_path=..., health_check_port=..., image_pull_secrets=..., metrics=..., persistence=..., port=..., ports=..., replicas=..., resource_mode=..., resource_tier=..., secret_refs=...) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd` | nothing |
 | `client.container_apps.retrieve_platform_url(organization_id: UUID, harbor_id: UUID, *, name: str) -> ContainerAppPlatformUrlResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformUrlResponse`](hyperfluid/models/container_app_platform_url_response.py) |
 | `client.container_apps.test_image_pull(organization_id: UUID, harbor_id: UUID, *, image_repository: str, image_tag: str, image_pull_secret=...) -> TestImagePullResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](hyperfluid/models/test_image_pull_response.py) |
+
+### Container apps crd
+
+[`client.container_apps.crd`](hyperfluid/api/container_apps_crd.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.container_apps.crd.retrieve(organization_id: UUID, app_id: UUID) -> ContainerAppCrdSpecResponse` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | [`ContainerAppCrdSpecResponse`](hyperfluid/models/container_app_crd_spec_response.py) |
+| `client.container_apps.crd.delete(organization_id: UUID, app_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
+| `client.container_apps.crd.update(organization_id: UUID, app_id: UUID, *, alert_on_sync_failure=..., args=..., autoscaling=..., clear_autoscaling=..., clear_health_check=..., clear_metrics=..., command=..., confirm_volume_deletion=..., custom_domains=..., custom_resources=..., enabled=..., env=..., expose_to_internet=..., file_mounts=..., health_check_path=..., health_check_port=..., image_pull_secrets=..., image_repository=..., image_source=..., image_tag=..., init_containers=..., metrics=..., persistence=..., port=..., ports=..., replicas=..., resource_mode=..., resource_tier=..., resource_version=..., secret_refs=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
+| `client.container_apps.crd.restart(organization_id: UUID, app_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart` | nothing |
+| `client.container_apps.crd.create(organization_id: UUID, harbor_id: UUID, *, enabled: bool, name: str, alert_on_sync_failure=..., args=..., autoscaling=..., command=..., custom_domains=..., custom_resources=..., description=..., env=..., expose_to_internet=..., file_mounts=..., health_check_path=..., health_check_port=..., image_pull_secrets=..., image_repository=..., image_source=..., image_tag=..., init_containers=..., metrics=..., persistence=..., port=..., ports=..., replicas=..., resource_mode=..., resource_tier=..., secret_refs=..., slug=..., tags=...) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd` | nothing |
+
+### Container apps pods
+
+[`client.container_apps.pods`](hyperfluid/api/container_apps_pods.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.container_apps.pods.list(organization_id: UUID, app_id: UUID) -> list[ContainerAppPodInfo]` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods` | [`ContainerAppPodInfo`](hyperfluid/models/container_app_pod_info.py) list |
+| `client.container_apps.pods.list_logs(organization_id: UUID, app_id: UUID, pod_name: str, *, tail_lines=..., previous=..., container=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs` | event stream |
+
+## Container apps git source
+
+[`client.container_apps_git_source`](hyperfluid/api/container_apps_git_source.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+### Container apps git source container apps
+
+[`client.container_apps_git_source.container_apps`](hyperfluid/api/container_apps_git_source_container_apps.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Container apps git source container apps image source
+
+[`client.container_apps_git_source.container_apps.image_source`](hyperfluid/api/container_apps_git_source_container_apps_image_source.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.container_apps_git_source.container_apps.image_source.check(organization_id: UUID, app_id: UUID) -> CheckImageSourceResponse` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/check` | [`CheckImageSourceResponse`](hyperfluid/models/check_image_source_response.py) |
+| `client.container_apps_git_source.container_apps.image_source.detach(organization_id: UUID, app_id: UUID, *, image_digest=..., image_pull_secret=..., image_repository=..., image_tag=...) -> None` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/detach` | nothing |
+| `client.container_apps_git_source.container_apps.image_source.sync(organization_id: UUID, app_id: UUID, *, allow_downgrade=...) -> SyncImageSourceResponse` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/sync` | [`SyncImageSourceResponse`](hyperfluid/models/sync_image_source_response.py) |
+| `client.container_apps_git_source.container_apps.image_source.list_syncs(organization_id: UUID, app_id: UUID, *, limit=..., cursor=...) -> ContainerAppsGitSourceContainerAppsImageSourceListSyncsPage` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/syncs` | [`ImageSourceSyncsPage`](hyperfluid/models/image_source_syncs_page.py) pages of [`SourceSyncEvent`](hyperfluid/models/source_sync_event.py) |
+
+### Container apps git source harbors
+
+[`client.container_apps_git_source.harbors`](hyperfluid/api/container_apps_git_source_harbors.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Container apps git source harbors container apps
+
+[`client.container_apps_git_source.harbors.container_apps`](hyperfluid/api/container_apps_git_source_harbors_container_apps.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.container_apps_git_source.harbors.container_apps.image_source_forgejo_credential(organization_id: UUID, harbor_id: UUID, *, name=...) -> LinkForgejoCredentialResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/forgejo-credential` | [`LinkForgejoCredentialResponse`](hyperfluid/models/link_forgejo_credential_response.py) |
+| `client.container_apps_git_source.harbors.container_apps.preview_image_source(organization_id: UUID, harbor_id: UUID, *, source: GitImageSource, app_name=...) -> PreviewImageSourceResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/preview` | [`PreviewImageSourceResponse`](hyperfluid/models/preview_image_source_response.py) |
+| `client.container_apps_git_source.harbors.container_apps.test_git_credential(organization_id: UUID, harbor_id: UUID, *, credential: str, provider: GitProvider, base_url=...) -> TestGitCredentialResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/test-credential` | [`TestGitCredentialResponse`](hyperfluid/models/test_git_credential_response.py) |
 
 ## Converters
 
@@ -374,19 +492,6 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | --- | --- | --- |
 | `client.create_signup_request.create_signup_request(*, email: str, intended_use: IntendedUse, requested_size: RequestedSize, requester_kind: RequesterKind, use_case: str, organization_name=...) -> CreateSignupRequestResponse` | `POST /api/v1/signup-requests` | [`CreateSignupRequestResponse`](hyperfluid/models/create_signup_request_response.py) |
 
-## Dagsters
-
-[`client.dagsters`](hyperfluid/api/dagsters.py)
-
-| Method | Request | Returns |
-| --- | --- | --- |
-| `client.dagsters.retrieve(organization_id: UUID, instance_id: UUID) -> DagsterResponse` | `GET /api/v1/organizations/{organization_id}/dagsters/{instance_id}` | [`DagsterResponse`](hyperfluid/models/dagster_response.py) |
-| `client.dagsters.retrieve_crd(organization_id: UUID, instance_id: UUID) -> DagsterCrdSpecResponse` | `GET /api/v1/organizations/{organization_id}/dagsters/{instance_id}/crd` | [`DagsterCrdSpecResponse`](hyperfluid/models/dagster_crd_spec_response.py) |
-| `client.dagsters.delete_crd(organization_id: UUID, instance_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/dagsters/{instance_id}/crd` | nothing |
-| `client.dagsters.update_crd(organization_id: UUID, instance_id: UUID, *, code_location_image=..., description=..., node_tier=..., sleep_mode=..., tags=..., webserver_replicas=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/dagsters/{instance_id}/crd` | nothing |
-| `client.dagsters.list(organization_id: UUID, harbor_id: UUID) -> list[DagsterResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/dagsters` | [`DagsterResponse`](hyperfluid/models/dagster_response.py) list |
-| `client.dagsters.create_crd(organization_id: UUID, harbor_id: UUID, *, name: str, code_location_image=..., compute_log_bucket=..., description=..., node_tier=..., postgres_ref=..., sleep_mode=..., tags=..., webserver_replicas=...) -> DagsterResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/dagsters/crd` | [`DagsterResponse`](hyperfluid/models/dagster_response.py) |
-
 ## Dashboards
 
 [`client.dashboards`](hyperfluid/api/dashboards.py)
@@ -404,8 +509,15 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.dashboards.check_health(harbor_id: UUID, dashboard_id: UUID) -> list[WidgetHealth]` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/health` | [`WidgetHealth`](hyperfluid/models/widget_health.py) list |
 | `client.dashboards.restore(harbor_id: UUID, dashboard_id: UUID) -> Dashboard` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/restore` | [`Dashboard`](hyperfluid/models/dashboard.py) |
 | `client.dashboards.transfer(harbor_id: UUID, dashboard_id: UUID, *, new_owner_id: UUID) -> Dashboard` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/transfer` | [`Dashboard`](hyperfluid/models/dashboard.py) |
-| `client.dashboards.list_versions(harbor_id: UUID, dashboard_id: UUID) -> list[DashboardVersionSummary]` | `GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions` | [`DashboardVersionSummary`](hyperfluid/models/dashboard_version_summary.py) list |
-| `client.dashboards.restore_version(harbor_id: UUID, dashboard_id: UUID, version_no: int) -> Dashboard` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore` | [`Dashboard`](hyperfluid/models/dashboard.py) |
+
+### Dashboards versions
+
+[`client.dashboards.versions`](hyperfluid/api/dashboards_versions.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dashboards.versions.list(harbor_id: UUID, dashboard_id: UUID) -> list[DashboardVersionSummary]` | `GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions` | [`DashboardVersionSummary`](hyperfluid/models/dashboard_version_summary.py) list |
+| `client.dashboards.versions.restore(harbor_id: UUID, dashboard_id: UUID, version_no: int) -> Dashboard` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore` | [`Dashboard`](hyperfluid/models/dashboard.py) |
 
 ## Data docks
 
@@ -415,11 +527,18 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | --- | --- | --- |
 | `client.data_docks.create_crd(*, connection_kind: DataDockKindRequest, harbor_id: UUID, name: str, slug: str) -> DataDockExternalResponseData` | `POST /api/v1/data-docks/crd` | [`DataDockExternalResponseData`](hyperfluid/models/data_dock_external_response_data.py) |
 | `client.data_docks.update(data_dock_id: UUID, *, description=..., kind=..., refresh_interval=...) -> DataDockExternalResponseData` | `PATCH /api/v1/data-docks/{data_dock_id}` | [`DataDockExternalResponseData`](hyperfluid/models/data_dock_external_response_data.py) |
-| `client.data_docks.retrieve_catalog(data_dock_id: UUID) -> TrinoMetadata` | `GET /api/v1/data-docks/{data_dock_id}/catalog` | [`TrinoMetadata`](hyperfluid/models/trino_metadata.py) |
-| `client.data_docks.refresh_catalog(data_dock_id: UUID) -> None` | `POST /api/v1/data-docks/{data_dock_id}/catalog/refresh` | nothing |
 | `client.data_docks.delete_crd(data_dock_id: UUID) -> None` | `DELETE /api/v1/data-docks/{data_dock_id}/crd` | nothing |
 | `client.data_docks.sleep(data_dock_id: UUID) -> None` | `POST /api/v1/data-docks/{data_dock_id}/sleep` | nothing |
 | `client.data_docks.wake_up(data_dock_id: UUID) -> None` | `POST /api/v1/data-docks/{data_dock_id}/wake-up` | nothing |
+
+### Data docks catalog
+
+[`client.data_docks.catalog`](hyperfluid/api/data_docks_catalog.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.data_docks.catalog.retrieve(data_dock_id: UUID) -> TrinoMetadata` | `GET /api/v1/data-docks/{data_dock_id}/catalog` | [`TrinoMetadata`](hyperfluid/models/trino_metadata.py) |
+| `client.data_docks.catalog.refresh(data_dock_id: UUID) -> None` | `POST /api/v1/data-docks/{data_dock_id}/catalog/refresh` | nothing |
 
 ## Decline invitation
 
@@ -444,9 +563,16 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.dev_workstations.update_dev_workstation_network(id: UUID, *, allowlists=..., egress_profile=..., extra_fqdns=..., llm_providers=...) -> DevWorkstationEgressResponse` | `PATCH /api/dev/workstations/{id}/network` | [`DevWorkstationEgressResponse`](hyperfluid/models/dev_workstation_egress_response.py) |
 | `client.dev_workstations.list_dev_workstation_skill_registries(id: UUID) -> WorkstationSkillRegistriesResponse` | `GET /api/dev/workstations/{id}/skill-registries` | [`WorkstationSkillRegistriesResponse`](hyperfluid/models/workstation_skill_registries_response.py) |
 | `client.dev_workstations.update_dev_workstation_skill_registries(id: UUID, *, skill_registries: list[SkillRegistryRefDto]) -> WorkstationSkillRegistriesResponse` | `PATCH /api/dev/workstations/{id}/skill-registries` | [`WorkstationSkillRegistriesResponse`](hyperfluid/models/workstation_skill_registries_response.py) |
-| `client.dev_workstations.list_dev_workstation_terminals(id: UUID) -> list[str]` | `GET /api/dev/workstations/{id}/terminals` | `list[str]` |
-| `client.dev_workstations.delete_dev_workstation_terminal(id: UUID, name: str) -> None` | `DELETE /api/dev/workstations/{id}/terminals/{name}` | nothing |
-| `client.dev_workstations.update_dev_workstation_terminal(id: UUID, name: str, body: RenameTerminalRequest) -> list[str]` | `PATCH /api/dev/workstations/{id}/terminals/{name}` | `list[str]` |
+
+### Dev workstations terminals
+
+[`client.dev_workstations.terminals`](hyperfluid/api/dev_workstations_terminals.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations.terminals.list(id: UUID) -> list[str]` | `GET /api/dev/workstations/{id}/terminals` | `list[str]` |
+| `client.dev_workstations.terminals.delete(id: UUID, name: str) -> None` | `DELETE /api/dev/workstations/{id}/terminals/{name}` | nothing |
+| `client.dev_workstations.terminals.update(id: UUID, name: str, body: RenameTerminalRequest) -> list[str]` | `PATCH /api/dev/workstations/{id}/terminals/{name}` | `list[str]` |
 
 ## Dev workstations agent chat
 
@@ -458,24 +584,59 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.dev_workstations_agent_chat.list_dev_workstation_agent_files(id: UUID, *, query=..., repo=...) -> list[WorkstationFile]` | `GET /api/dev/workstations/{id}/agent/files` | [`WorkstationFile`](hyperfluid/models/workstation_file.py) list |
 | `client.dev_workstations_agent_chat.list_dev_workstation_agent_models(id: UUID) -> list[ModelOption]` | `GET /api/dev/workstations/{id}/agent/models` | [`ModelOption`](hyperfluid/models/model_option.py) list |
 | `client.dev_workstations_agent_chat.list_dev_workstation_agent_modes(id: UUID) -> list[AgentMode]` | `GET /api/dev/workstations/{id}/agent/modes` | [`AgentMode`](hyperfluid/models/agent_mode.py) list |
-| `client.dev_workstations_agent_chat.retrieve_dev_workstation_agent_permission_policy(id: UUID) -> PermissionPolicyView` | `GET /api/dev/workstations/{id}/agent/permission-policy` | [`PermissionPolicyView`](hyperfluid/models/permission_policy_view.py) |
-| `client.dev_workstations_agent_chat.update_dev_workstation_agent_permission_policy(id: UUID, *, preset=..., tools=...) -> PermissionPolicyView` | `PUT /api/dev/workstations/{id}/agent/permission-policy` | [`PermissionPolicyView`](hyperfluid/models/permission_policy_view.py) |
-| `client.dev_workstations_agent_chat.agent_permission_policy_reset_session_dev_workstation(id: UUID) -> None` | `POST /api/dev/workstations/{id}/agent/permission-policy/reset-session` | nothing |
 | `client.dev_workstations_agent_chat.list_dev_workstation_agent_permissions(id: UUID) -> list[PendingPermission]` | `GET /api/dev/workstations/{id}/agent/permissions` | [`PendingPermission`](hyperfluid/models/pending_permission.py) list |
-| `client.dev_workstations_agent_chat.list_dev_workstation_agent_questions(id: UUID) -> list[PendingQuestion]` | `GET /api/dev/workstations/{id}/agent/questions` | [`PendingQuestion`](hyperfluid/models/pending_question.py) list |
-| `client.dev_workstations_agent_chat.reject_dev_workstation_agent_question(id: UUID, rid: str) -> None` | `POST /api/dev/workstations/{id}/agent/questions/{rid}/reject` | nothing |
-| `client.dev_workstations_agent_chat.reply_dev_workstation_agent_question(id: UUID, rid: str, *, answers: list[list[str]]) -> None` | `POST /api/dev/workstations/{id}/agent/questions/{rid}/reply` | nothing |
-| `client.dev_workstations_agent_chat.list_dev_workstation_agent_sessions(id: UUID) -> list[SessionSummary]` | `GET /api/dev/workstations/{id}/agent/sessions` | [`SessionSummary`](hyperfluid/models/session_summary.py) list |
-| `client.dev_workstations_agent_chat.create_dev_workstation_agent_session(id: UUID, *, catalog_id: str, workspace=...) -> CreateSessionResponse` | `POST /api/dev/workstations/{id}/agent/sessions` | [`CreateSessionResponse`](hyperfluid/models/create_session_response.py) |
-| `client.dev_workstations_agent_chat.delete_dev_workstation_agent_session(id: UUID, sid: str) -> None` | `DELETE /api/dev/workstations/{id}/agent/sessions/{sid}` | nothing |
-| `client.dev_workstations_agent_chat.abort_dev_workstation_agent_session(id: UUID, sid: str) -> None` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/abort` | nothing |
-| `client.dev_workstations_agent_chat.compact_dev_workstation_agent_session(id: UUID, sid: str) -> None` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/compact` | nothing |
-| `client.dev_workstations_agent_chat.list_dev_workstation_agent_session_messages(id: UUID, sid: str) -> list[NormalizedMessage]` | `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages` | [`NormalizedMessage`](hyperfluid/models/normalized_message.py) list |
-| `client.dev_workstations_agent_chat.create_dev_workstation_agent_session_message(id: UUID, sid: str, *, content: str, agent=..., attachments=..., model=...) -> None` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/messages` | nothing |
-| `client.dev_workstations_agent_chat.retrieve_dev_workstation_agent_session_message_part_content(id: UUID, sid: str, mid: str, pid: str) -> bytes` | `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages/{mid}/parts/{pid}/content` | bytes |
-| `client.dev_workstations_agent_chat.reply_dev_workstation_agent_session_permission(id: UUID, sid: str, rid: str, *, reply: PermissionReply, message=...) -> None` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/permissions/{rid}/reply` | nothing |
-| `client.dev_workstations_agent_chat.list_dev_workstation_agent_workspaces(id: UUID, *, repo=...) -> AgentWorkspaces` | `GET /api/dev/workstations/{id}/agent/workspaces` | [`AgentWorkspaces`](hyperfluid/models/agent_workspaces.py) |
-| `client.dev_workstations_agent_chat.agent_workspaces_prepare_dev_workstation(id: UUID, *, mode: WorkspaceMode, repo: str, branch=..., create_worktree=..., worktree=...) -> SessionWorkspace` | `POST /api/dev/workstations/{id}/agent/workspaces/prepare` | [`SessionWorkspace`](hyperfluid/models/session_workspace.py) |
+
+### Dev workstations agent chat permission policy
+
+[`client.dev_workstations_agent_chat.permission_policy`](hyperfluid/api/dev_workstations_agent_chat_permission_policy.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations_agent_chat.permission_policy.retrieve(id: UUID) -> PermissionPolicyView` | `GET /api/dev/workstations/{id}/agent/permission-policy` | [`PermissionPolicyView`](hyperfluid/models/permission_policy_view.py) |
+| `client.dev_workstations_agent_chat.permission_policy.update(id: UUID, *, preset=..., tools=...) -> PermissionPolicyView` | `PUT /api/dev/workstations/{id}/agent/permission-policy` | [`PermissionPolicyView`](hyperfluid/models/permission_policy_view.py) |
+| `client.dev_workstations_agent_chat.permission_policy.reset_session(id: UUID) -> None` | `POST /api/dev/workstations/{id}/agent/permission-policy/reset-session` | nothing |
+
+### Dev workstations agent chat questions
+
+[`client.dev_workstations_agent_chat.questions`](hyperfluid/api/dev_workstations_agent_chat_questions.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations_agent_chat.questions.list(id: UUID) -> list[PendingQuestion]` | `GET /api/dev/workstations/{id}/agent/questions` | [`PendingQuestion`](hyperfluid/models/pending_question.py) list |
+| `client.dev_workstations_agent_chat.questions.reject(id: UUID, rid: str) -> None` | `POST /api/dev/workstations/{id}/agent/questions/{rid}/reject` | nothing |
+| `client.dev_workstations_agent_chat.questions.reply(id: UUID, rid: str, *, answers: list[list[str]]) -> None` | `POST /api/dev/workstations/{id}/agent/questions/{rid}/reply` | nothing |
+
+### Dev workstations agent chat sessions
+
+[`client.dev_workstations_agent_chat.sessions`](hyperfluid/api/dev_workstations_agent_chat_sessions.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations_agent_chat.sessions.list(id: UUID) -> list[SessionSummary]` | `GET /api/dev/workstations/{id}/agent/sessions` | [`SessionSummary`](hyperfluid/models/session_summary.py) list |
+| `client.dev_workstations_agent_chat.sessions.create(id: UUID, *, catalog_id: str, workspace=...) -> CreateSessionResponse` | `POST /api/dev/workstations/{id}/agent/sessions` | [`CreateSessionResponse`](hyperfluid/models/create_session_response.py) |
+| `client.dev_workstations_agent_chat.sessions.delete(id: UUID, sid: str) -> None` | `DELETE /api/dev/workstations/{id}/agent/sessions/{sid}` | nothing |
+| `client.dev_workstations_agent_chat.sessions.abort(id: UUID, sid: str) -> None` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/abort` | nothing |
+| `client.dev_workstations_agent_chat.sessions.compact(id: UUID, sid: str) -> None` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/compact` | nothing |
+| `client.dev_workstations_agent_chat.sessions.reply_permission(id: UUID, sid: str, rid: str, *, reply: PermissionReply, message=...) -> None` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/permissions/{rid}/reply` | nothing |
+
+#### Dev workstations agent chat sessions messages
+
+[`client.dev_workstations_agent_chat.sessions.messages`](hyperfluid/api/dev_workstations_agent_chat_sessions_messages.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations_agent_chat.sessions.messages.list(id: UUID, sid: str) -> list[NormalizedMessage]` | `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages` | [`NormalizedMessage`](hyperfluid/models/normalized_message.py) list |
+| `client.dev_workstations_agent_chat.sessions.messages.create(id: UUID, sid: str, *, content: str, agent=..., attachments=..., model=...) -> None` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/messages` | nothing |
+| `client.dev_workstations_agent_chat.sessions.messages.retrieve_part_content(id: UUID, sid: str, mid: str, pid: str) -> bytes` | `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages/{mid}/parts/{pid}/content` | bytes |
+
+### Dev workstations agent chat workspaces
+
+[`client.dev_workstations_agent_chat.workspaces`](hyperfluid/api/dev_workstations_agent_chat_workspaces.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations_agent_chat.workspaces.list(id: UUID, *, repo=...) -> AgentWorkspaces` | `GET /api/dev/workstations/{id}/agent/workspaces` | [`AgentWorkspaces`](hyperfluid/models/agent_workspaces.py) |
+| `client.dev_workstations_agent_chat.workspaces.prepare(id: UUID, *, mode: WorkspaceMode, repo: str, branch=..., create_worktree=..., worktree=...) -> SessionWorkspace` | `POST /api/dev/workstations/{id}/agent/workspaces/prepare` | [`SessionWorkspace`](hyperfluid/models/session_workspace.py) |
 
 ## Dev workstations ai
 
@@ -589,6 +750,8 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | --- | --- | --- |
 | `client.dev_workstations_scm.list_dev_scm_branches(secret_id: UUID, *, repo: str) -> list[ScmBranch]` | `GET /api/dev/scm/{secret_id}/branches` | [`ScmBranch`](hyperfluid/models/scm_branch.py) list |
 | `client.dev_workstations_scm.list_dev_scm_repositories(secret_id: UUID, *, q=...) -> list[ScmRepository]` | `GET /api/dev/scm/{secret_id}/repositories` | [`ScmRepository`](hyperfluid/models/scm_repository.py) list |
+| `client.dev_workstations_scm.list_scm_branches(secret_id: UUID, *, repo: str) -> list[ScmBranch]` | `GET /api/v1/scm/{secret_id}/branches` | [`ScmBranch`](hyperfluid/models/scm_branch.py) list |
+| `client.dev_workstations_scm.list_scm_repositories(secret_id: UUID, *, q=...) -> list[ScmRepository]` | `GET /api/v1/scm/{secret_id}/repositories` | [`ScmRepository`](hyperfluid/models/scm_repository.py) list |
 
 ## Dev workstations skill registries
 
@@ -602,9 +765,16 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.dev_workstations_skill_registries.retrieve_dev_harbor_skill_registry(harbor_id: UUID, registry_id: UUID) -> SkillRegistryResponse` | `GET /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}` | [`SkillRegistryResponse`](hyperfluid/models/skill_registry_response.py) |
 | `client.dev_workstations_skill_registries.delete_dev_harbor_skill_registry(harbor_id: UUID, registry_id: UUID) -> None` | `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}` | nothing |
 | `client.dev_workstations_skill_registries.update_dev_harbor_skill_registry(harbor_id: UUID, registry_id: UUID, *, auto_attach=..., description=..., display_name=..., root_doc=...) -> SkillRegistryResponse` | `PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}` | [`SkillRegistryResponse`](hyperfluid/models/skill_registry_response.py) |
-| `client.dev_workstations_skill_registries.create_dev_harbor_skill_registry_skill(harbor_id: UUID, registry_id: UUID, *, content: str, name: str, description=...) -> SkillResponse` | `POST /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills` | [`SkillResponse`](hyperfluid/models/skill_response.py) |
-| `client.dev_workstations_skill_registries.delete_dev_harbor_skill_registry_skill(harbor_id: UUID, registry_id: UUID, skill_id: UUID) -> None` | `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | nothing |
-| `client.dev_workstations_skill_registries.update_dev_harbor_skill_registry_skill(harbor_id: UUID, registry_id: UUID, skill_id: UUID, *, content=..., description=...) -> SkillResponse` | `PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | [`SkillResponse`](hyperfluid/models/skill_response.py) |
+
+### Dev workstations skill registries skills
+
+[`client.dev_workstations_skill_registries.skills`](hyperfluid/api/dev_workstations_skill_registries_skills.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dev_workstations_skill_registries.skills.create(harbor_id: UUID, registry_id: UUID, *, content: str, name: str, description=...) -> SkillResponse` | `POST /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills` | [`SkillResponse`](hyperfluid/models/skill_response.py) |
+| `client.dev_workstations_skill_registries.skills.delete(harbor_id: UUID, registry_id: UUID, skill_id: UUID) -> None` | `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | nothing |
+| `client.dev_workstations_skill_registries.skills.update(harbor_id: UUID, registry_id: UUID, skill_id: UUID, *, content=..., description=...) -> SkillResponse` | `PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | [`SkillResponse`](hyperfluid/models/skill_response.py) |
 
 ## Domain verifications
 
@@ -788,9 +958,16 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.harbors.list_data_docks(harbor_id: UUID, *, slug=...) -> list[DataDockExternalResponseData]` | `GET /api/v1/harbors/{harbor_id}/data-docks` | [`DataDockExternalResponseData`](hyperfluid/models/data_dock_external_response_data.py) list |
 | `client.harbors.enable_sql_engine(harbor_id: UUID, *, name: str, slug: str, bucket_name=..., catalog_name=..., expose_to_internet=..., seed_demo_catalog=..., worker_replicas=...) -> EnableSqlEngineResponse` | `POST /api/v1/harbors/{harbor_id}/sql-engine/enable` | [`EnableSqlEngineResponse`](hyperfluid/models/enable_sql_engine_response.py) |
 | `client.harbors.list(organization_id: UUID, *, name=..., slug=..., limit=..., offset=...) -> list[Harbor]` | `GET /api/v1/organizations/{organization_id}/harbors` | [`Harbor`](hyperfluid/models/harbor.py) list |
-| `client.harbors.create_crd(organization_id: UUID, *, name: str, slug: str) -> Harbor` | `POST /api/v1/organizations/{organization_id}/harbors/crd` | [`Harbor`](hyperfluid/models/harbor.py) |
-| `client.harbors.delete_crd(organization_id: UUID, harbor_slug: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}` | nothing |
 | `client.harbors.retrieve_network_isolation(organization_id: UUID, harbor_id: UUID) -> HarborNetworkIsolationResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](hyperfluid/models/harbor_network_isolation_response.py) |
+
+### Harbors crd
+
+[`client.harbors.crd`](hyperfluid/api/harbors_crd.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.harbors.crd.create(organization_id: UUID, *, name: str, slug: str) -> Harbor` | `POST /api/v1/organizations/{organization_id}/harbors/crd` | [`Harbor`](hyperfluid/models/harbor.py) |
+| `client.harbors.crd.delete(organization_id: UUID, harbor_slug: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}` | nothing |
 
 ## Hf key value caches
 
@@ -799,7 +976,7 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.hf_key_value_caches.list(organization_id: UUID, harbor_id: UUID) -> list[HfKeyValueCacheResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](hyperfluid/models/hf_key_value_cache_response.py) list |
-| `client.hf_key_value_caches.create_hf_key_value_cache_crd(organization_id: UUID, harbor_id: UUID, *, name: str, description=..., image=..., maxmemory=..., maxmemory_policy=..., resources=..., tags=...) -> HfKeyValueCacheResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd` | [`HfKeyValueCacheResponse`](hyperfluid/models/hf_key_value_cache_response.py) |
+| `client.hf_key_value_caches.create_crd(organization_id: UUID, harbor_id: UUID, *, name: str, description=..., image=..., maxmemory=..., maxmemory_policy=..., resources=..., tags=...) -> HfKeyValueCacheResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd` | [`HfKeyValueCacheResponse`](hyperfluid/models/hf_key_value_cache_response.py) |
 | `client.hf_key_value_caches.retrieve(organization_id: UUID, cache_id: UUID) -> HfKeyValueCacheResponse` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}` | [`HfKeyValueCacheResponse`](hyperfluid/models/hf_key_value_cache_response.py) |
 | `client.hf_key_value_caches.retrieve_crd(organization_id: UUID, cache_id: UUID) -> HfKeyValueCacheCrdSpecResponse` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | [`HfKeyValueCacheCrdSpecResponse`](hyperfluid/models/hf_key_value_cache_crd_spec_response.py) |
 | `client.hf_key_value_caches.delete_crd(organization_id: UUID, cache_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | nothing |
@@ -884,9 +1061,16 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.iceberg_health.check_health(data_container_id: UUID) -> IcebergHealthReport` | `GET /api/v1/data-containers/{data_container_id}/health` | [`IcebergHealthReport`](hyperfluid/models/iceberg_health_report.py) |
-| `client.iceberg_health.health_scan_data_container(data_container_id: UUID) -> StartHealthScanResponse` | `POST /api/v1/data-containers/{data_container_id}/health/scan` | [`StartHealthScanResponse`](hyperfluid/models/start_health_scan_response.py) |
-| `client.iceberg_health.retrieve_data_container_health_scan_latest(data_container_id: UUID) -> IcebergHealthScan \| None` | `GET /api/v1/data-containers/{data_container_id}/health/scan/latest` | [`IcebergHealthScan`](hyperfluid/models/iceberg_health_scan.py) |
 | `client.iceberg_health.retrieve_data_container_health_table(data_container_id: UUID, schema_name: str, table_name: str) -> IcebergTableHealth \| None` | `GET /api/v1/data-containers/{data_container_id}/health/tables/{schema_name}/{table_name}` | [`IcebergTableHealth`](hyperfluid/models/iceberg_table_health.py) |
+
+### Iceberg health scan api
+
+[`client.iceberg_health.scan`](hyperfluid/api/iceberg_health_scan_api.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.iceberg_health.scan.create(data_container_id: UUID) -> StartHealthScanResponse` | `POST /api/v1/data-containers/{data_container_id}/health/scan` | [`StartHealthScanResponse`](hyperfluid/models/start_health_scan_response.py) |
+| `client.iceberg_health.scan.retrieve_latest(data_container_id: UUID) -> IcebergHealthScan \| None` | `GET /api/v1/data-containers/{data_container_id}/health/scan/latest` | [`IcebergHealthScan`](hyperfluid/models/iceberg_health_scan.py) |
 
 ## Iceberg optimize
 
@@ -894,17 +1078,21 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.iceberg_optimize.create_run(optimize_name: str, *, job_name=..., namespace=..., pod_name=..., run_id=..., trigger_source=...) -> RegisterOptimizeRunResponse` | `POST /api/internal/iceberg-optimize/{optimize_name}/runs` | [`RegisterOptimizeRunResponse`](hyperfluid/models/register_optimize_run_response.py) |
-| `client.iceberg_optimize.update_run_status(optimize_name: str, run_id: UUID, *, status: str, duration_ms=..., errors=..., logs=..., metrics=..., table_results=..., tables_failed=..., tables_processed=..., tables_succeeded=...) -> OptimizeStatusAck` | `PATCH /api/internal/iceberg-optimize/{optimize_name}/runs/{run_id}/status` | [`OptimizeStatusAck`](hyperfluid/models/optimize_status_ack.py) |
-| `client.iceberg_optimize.update_status(optimize_name: str, *, status: str, duration_ms=..., errors=..., logs=..., metrics=..., table_results=..., tables_failed=..., tables_processed=..., tables_succeeded=...) -> OptimizeStatusAck` | `PATCH /api/internal/iceberg-optimize/{optimize_name}/status` | [`OptimizeStatusAck`](hyperfluid/models/optimize_status_ack.py) |
 | `client.iceberg_optimize.retrieve_data_container_optimize(data_container_id: UUID) -> IcebergOptimizeConfig` | `GET /api/v1/data-containers/{data_container_id}/optimize` | [`IcebergOptimizeConfig`](hyperfluid/models/iceberg_optimize_config.py) |
 | `client.iceberg_optimize.update_data_container_optimize(data_container_id: UUID, *, analyze_statistics_enabled=..., compact_files_enabled=..., compact_files_size_threshold=..., exclude_patterns=..., expire_snapshots_enabled=..., expire_snapshots_retention=..., include_patterns=..., max_duration_minutes=..., max_parallel_tables=..., remove_orphan_files_enabled=..., remove_orphan_files_retention=..., schedule=..., skip_unchanged=..., suspend=...) -> IcebergOptimizeConfig` | `PUT /api/v1/data-containers/{data_container_id}/optimize` | [`IcebergOptimizeConfig`](hyperfluid/models/iceberg_optimize_config.py) |
 | `client.iceberg_optimize.delete_data_container_optimize(data_container_id: UUID) -> None` | `DELETE /api/v1/data-containers/{data_container_id}/optimize` | nothing |
-| `client.iceberg_optimize.list_data_container_optimize_history(data_container_id: UUID, *, limit=..., offset=...) -> list[IcebergOptimizeRun]` | `GET /api/v1/data-containers/{data_container_id}/optimize/history` | [`IcebergOptimizeRun`](hyperfluid/models/iceberg_optimize_run.py) list |
-| `client.iceberg_optimize.retrieve_data_container_optimize_run(data_container_id: UUID, run_id: UUID) -> IcebergOptimizeRun` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}` | [`IcebergOptimizeRun`](hyperfluid/models/iceberg_optimize_run.py) |
-| `client.iceberg_optimize.list_data_container_optimize_run_logs(data_container_id: UUID, run_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.iceberg_optimize.list_data_container_optimize_history(data_container_id: UUID, *, page=..., limit=...) -> IcebergOptimizeListDataContainerOptimizeHistoryPage` | `GET /api/v1/data-containers/{data_container_id}/optimize/history` | [`IcebergOptimizeRunsPage`](hyperfluid/models/iceberg_optimize_runs_page.py) pages of [`IcebergOptimizeRun`](hyperfluid/models/iceberg_optimize_run.py) |
 | `client.iceberg_optimize.retrieve_data_container_optimize_summary(data_container_id: UUID) -> IcebergOptimizeSummary` | `GET /api/v1/data-containers/{data_container_id}/optimize/summary` | [`IcebergOptimizeSummary`](hyperfluid/models/iceberg_optimize_summary.py) |
 | `client.iceberg_optimize.optimize_trigger_data_container(data_container_id: UUID) -> IcebergOptimizeRun` | `POST /api/v1/data-containers/{data_container_id}/optimize/trigger` | [`IcebergOptimizeRun`](hyperfluid/models/iceberg_optimize_run.py) |
+
+### Iceberg optimize runs
+
+[`client.iceberg_optimize.runs`](hyperfluid/api/iceberg_optimize_runs.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.iceberg_optimize.runs.retrieve(data_container_id: UUID, run_id: UUID) -> IcebergOptimizeRun` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}` | [`IcebergOptimizeRun`](hyperfluid/models/iceberg_optimize_run.py) |
+| `client.iceberg_optimize.runs.list_logs(data_container_id: UUID, run_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 
 ## Identity providers
 
@@ -968,11 +1156,18 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.llm_credits.list_organization_sapience_credits(organization_id: UUID) -> CreditBalance` | `GET /api/v1/organizations/{organization_id}/sapience/credits` | [`CreditBalance`](hyperfluid/models/credit_balance.py) |
-| `client.llm_credits.list_organization_sapience_credits_budgets(organization_id: UUID) -> CreditBudgetsResponse` | `GET /api/v1/organizations/{organization_id}/sapience/credits/budgets` | [`CreditBudgetsResponse`](hyperfluid/models/credit_budgets_response.py) |
-| `client.llm_credits.update_organization_sapience_credits_budgets(organization_id: UUID, *, api_key_id: UUID, credits: int, window: SpendWindow) -> SpendBudget` | `PUT /api/v1/organizations/{organization_id}/sapience/credits/budgets` | [`SpendBudget`](hyperfluid/models/spend_budget.py) |
-| `client.llm_credits.delete_organization_sapience_credit_budget(organization_id: UUID, budget_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/sapience/credits/budgets/{budget_id}` | nothing |
 | `client.llm_credits.retrieve_organization_sapience_credits_by_model(organization_id: UUID) -> CreditSpendByModelResponse` | `GET /api/v1/organizations/{organization_id}/sapience/credits/by-model` | [`CreditSpendByModelResponse`](hyperfluid/models/credit_spend_by_model_response.py) |
-| `client.llm_credits.retrieve_organization_sapience_credits_ledger(organization_id: UUID, *, limit=..., offset=...) -> CreditLedgerResponse` | `GET /api/v1/organizations/{organization_id}/sapience/credits/ledger` | [`CreditLedgerResponse`](hyperfluid/models/credit_ledger_response.py) |
+| `client.llm_credits.retrieve_organization_sapience_credits_ledger(organization_id: UUID, *, limit=..., offset=...) -> LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage` | `GET /api/v1/organizations/{organization_id}/sapience/credits/ledger` | [`CreditLedgerResponse`](hyperfluid/models/credit_ledger_response.py) pages of [`CreditLedgerLine`](hyperfluid/models/credit_ledger_line.py) |
+
+### Llm credits budgets
+
+[`client.llm_credits.budgets`](hyperfluid/api/llm_credits_budgets.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.llm_credits.budgets.list(organization_id: UUID) -> CreditBudgetsResponse` | `GET /api/v1/organizations/{organization_id}/sapience/credits/budgets` | [`CreditBudgetsResponse`](hyperfluid/models/credit_budgets_response.py) |
+| `client.llm_credits.budgets.update(organization_id: UUID, *, api_key_id: UUID, credits: int, window: SpendWindow) -> SpendBudget` | `PUT /api/v1/organizations/{organization_id}/sapience/credits/budgets` | [`SpendBudget`](hyperfluid/models/spend_budget.py) |
+| `client.llm_credits.budgets.delete(organization_id: UUID, budget_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/sapience/credits/budgets/{budget_id}` | nothing |
 
 ## Managed postgre sq ls
 
@@ -980,13 +1175,34 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.managed_postgre_sq_ls.list_organization_harbor_managed_postgresqls(organization_id: UUID, harbor_id: UUID) -> list[ManagedPostgresqlResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](hyperfluid/models/managed_postgresql_response.py) list |
-| `client.managed_postgre_sq_ls.create_managed_postgresql_crd(organization_id: UUID, harbor_id: UUID, *, database_name: str, name: str, backup_policy=..., backup_target_id=..., configuration=..., description=..., engine=..., expose_to_internet=..., node_tier=..., pitr=..., restore=..., storage_capacity=..., tags=..., version=...) -> ManagedPostgresqlResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd` | [`ManagedPostgresqlResponse`](hyperfluid/models/managed_postgresql_response.py) |
-| `client.managed_postgre_sq_ls.retrieve_organization_managed_postgresql(organization_id: UUID, instance_id: UUID) -> ManagedPostgresqlResponse` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}` | [`ManagedPostgresqlResponse`](hyperfluid/models/managed_postgresql_response.py) |
-| `client.managed_postgre_sq_ls.retrieve_organization_managed_postgresql_crd(organization_id: UUID, instance_id: UUID) -> ManagedPostgresqlCrdSpecResponse` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | [`ManagedPostgresqlCrdSpecResponse`](hyperfluid/models/managed_postgresql_crd_spec_response.py) |
-| `client.managed_postgre_sq_ls.delete_organization_managed_postgresql_crd(organization_id: UUID, instance_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
-| `client.managed_postgre_sq_ls.update_organization_managed_postgresql_crd(organization_id: UUID, instance_id: UUID, *, backup_policy=..., backup_target_id=..., configuration=..., description=..., expose_to_internet=..., node_tier=..., pitr=..., storage_capacity=..., tags=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
-| `client.managed_postgre_sq_ls.list_organization_managed_postgresql_logs(organization_id: UUID, instance_id: UUID, *, tail_lines=..., follow=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/logs` | event stream |
+
+### Managed postgre sq ls harbors
+
+[`client.managed_postgre_sq_ls.harbors`](hyperfluid/api/managed_postgre_sq_ls_harbors.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Managed postgre sq ls harbors managed postgresqls
+
+[`client.managed_postgre_sq_ls.harbors.managed_postgresqls`](hyperfluid/api/managed_postgre_sq_ls_harbors_managed_postgresqls.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.managed_postgre_sq_ls.harbors.managed_postgresqls.list(organization_id: UUID, harbor_id: UUID) -> list[ManagedPostgresqlResponse]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](hyperfluid/models/managed_postgresql_response.py) list |
+| `client.managed_postgre_sq_ls.harbors.managed_postgresqls.create_crd(organization_id: UUID, harbor_id: UUID, *, database_name: str, name: str, backup_policy=..., backup_target_id=..., configuration=..., description=..., engine=..., expose_to_internet=..., node_tier=..., pitr=..., restore=..., storage_capacity=..., tags=..., version=...) -> ManagedPostgresqlResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd` | [`ManagedPostgresqlResponse`](hyperfluid/models/managed_postgresql_response.py) |
+
+### Managed postgre sq ls managed postgresqls
+
+[`client.managed_postgre_sq_ls.managed_postgresqls`](hyperfluid/api/managed_postgre_sq_ls_managed_postgresqls.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.managed_postgre_sq_ls.managed_postgresqls.retrieve(organization_id: UUID, instance_id: UUID) -> ManagedPostgresqlResponse` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}` | [`ManagedPostgresqlResponse`](hyperfluid/models/managed_postgresql_response.py) |
+| `client.managed_postgre_sq_ls.managed_postgresqls.retrieve_crd(organization_id: UUID, instance_id: UUID) -> ManagedPostgresqlCrdSpecResponse` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | [`ManagedPostgresqlCrdSpecResponse`](hyperfluid/models/managed_postgresql_crd_spec_response.py) |
+| `client.managed_postgre_sq_ls.managed_postgresqls.delete_crd(organization_id: UUID, instance_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
+| `client.managed_postgre_sq_ls.managed_postgresqls.update_crd(organization_id: UUID, instance_id: UUID, *, backup_policy=..., backup_target_id=..., configuration=..., description=..., expose_to_internet=..., node_tier=..., pitr=..., storage_capacity=..., tags=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
+| `client.managed_postgre_sq_ls.managed_postgresqls.list_logs(organization_id: UUID, instance_id: UUID, *, tail_lines=..., follow=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/logs` | event stream |
 
 ## Managed postgre sql users
 
@@ -1010,7 +1226,7 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.managed_postgresql_backups.retrieve(organization_id: UUID, backup_id: UUID) -> ManagedPostgresqlBackupResponse` | `GET /api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}` | [`ManagedPostgresqlBackupResponse`](hyperfluid/models/managed_postgresql_backup_response.py) |
 | `client.managed_postgresql_backups.retrieve_crd(organization_id: UUID, backup_id: UUID) -> ManagedPostgresqlBackupCrdResponse` | `GET /api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}/crd` | [`ManagedPostgresqlBackupCrdResponse`](hyperfluid/models/managed_postgresql_backup_crd_response.py) |
 | `client.managed_postgresql_backups.delete_crd(organization_id: UUID, backup_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}/crd` | nothing |
-| `client.managed_postgresql_backups.list_organization_managed_postgresql_backups(organization_id: UUID, managed_postgresql_id: UUID, *, page=..., limit=...) -> ManagedPostgresqlBackupsPage` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups` | [`ManagedPostgresqlBackupsPage`](hyperfluid/models/managed_postgresql_backups_page.py) |
+| `client.managed_postgresql_backups.list_organization_managed_postgresql_backups(organization_id: UUID, managed_postgresql_id: UUID, *, page=..., limit=...) -> ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups` | [`ManagedPostgresqlBackupsPage`](hyperfluid/models/managed_postgresql_backups_page.py) pages of [`ManagedPostgresqlBackupResponse`](hyperfluid/models/managed_postgresql_backup_response.py) |
 | `client.managed_postgresql_backups.create_crd(organization_id: UUID, managed_postgresql_id: UUID, *, target=...) -> ManagedPostgresqlBackupResponse` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups/crd` | [`ManagedPostgresqlBackupResponse`](hyperfluid/models/managed_postgresql_backup_response.py) |
 
 ## Managed postgresql imports
@@ -1022,7 +1238,7 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.managed_postgresql_imports.retrieve(organization_id: UUID, import_id: UUID) -> ManagedPostgresqlImportResponse` | `GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}` | [`ManagedPostgresqlImportResponse`](hyperfluid/models/managed_postgresql_import_response.py) |
 | `client.managed_postgresql_imports.retrieve_crd(organization_id: UUID, import_id: UUID) -> ManagedPostgresqlImportCrdResponse` | `GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/crd` | [`ManagedPostgresqlImportCrdResponse`](hyperfluid/models/managed_postgresql_import_crd_response.py) |
 | `client.managed_postgresql_imports.delete_crd(organization_id: UUID, import_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/crd` | nothing |
-| `client.managed_postgresql_imports.list_organization_managed_postgresql_imports(organization_id: UUID, managed_postgresql_id: UUID, *, page=..., limit=...) -> ManagedPostgresqlImportsPage` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports` | [`ManagedPostgresqlImportsPage`](hyperfluid/models/managed_postgresql_imports_page.py) |
+| `client.managed_postgresql_imports.list_organization_managed_postgresql_imports(organization_id: UUID, managed_postgresql_id: UUID, *, page=..., limit=...) -> ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports` | [`ManagedPostgresqlImportsPage`](hyperfluid/models/managed_postgresql_imports_page.py) pages of [`ManagedPostgresqlImportResponse`](hyperfluid/models/managed_postgresql_import_response.py) |
 | `client.managed_postgresql_imports.imports_abort_multipart_organization_managed_postgresql(organization_id: UUID, managed_postgresql_id: UUID, *, bucket_name: str, object_key: str, upload_id: str) -> None` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/abort-multipart` | nothing |
 | `client.managed_postgresql_imports.complete_upload(organization_id: UUID, managed_postgresql_id: UUID, *, bucket_name: str, object_key: str, parts: list[CompletedPartInfo], upload_id: str) -> None` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/complete-multipart` | nothing |
 | `client.managed_postgresql_imports.create_crd(organization_id: UUID, managed_postgresql_id: UUID, *, bucket_name: str, format: ManagedPostgresqlImportFormat, managed_postgresql_user_id: UUID, object_key: str, compression=...) -> ManagedPostgresqlImportResponse` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/crd` | [`ManagedPostgresqlImportResponse`](hyperfluid/models/managed_postgresql_import_response.py) |
@@ -1035,7 +1251,7 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.model_catalog.retrieve(organization_id: UUID, *, search=..., vendor=..., limit=..., offset=...) -> ModelCatalogResponse` | `GET /api/v1/organizations/{organization_id}/sapience/model-catalog` | [`ModelCatalogResponse`](hyperfluid/models/model_catalog_response.py) |
+| `client.model_catalog.retrieve(organization_id: UUID, *, search=..., vendor=..., limit=..., offset=...) -> ModelCatalogRetrievePage` | `GET /api/v1/organizations/{organization_id}/sapience/model-catalog` | [`ModelCatalogResponse`](hyperfluid/models/model_catalog_response.py) pages of [`CatalogModel`](hyperfluid/models/catalog_model.py) |
 
 ## Model serving
 
@@ -1058,45 +1274,122 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | --- | --- | --- |
 | `client.monitoring.list_ai_agent_metrics(organization_id: UUID, agent_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/ai-agents/{agent_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 | `client.monitoring.list_airflow_logs(organization_id: UUID, instance_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_bifrost_events(organization_id: UUID, *, range=..., search=..., protocol=..., status=..., cursor=..., limit=...) -> BifrostEventsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/events` | [`BifrostEventsResponse`](hyperfluid/models/bifrost_events_response.py) |
-| `client.monitoring.retrieve_bifrost_overview(organization_id: UUID, *, range=...) -> BifrostOverviewResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/overview` | [`BifrostOverviewResponse`](hyperfluid/models/bifrost_overview_response.py) |
-| `client.monitoring.list_bifrost_timeseries(organization_id: UUID, *, metric: TimeseriesMetric, range=...) -> BifrostTimeseriesResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/timeseries` | [`BifrostTimeseriesResponse`](hyperfluid/models/bifrost_timeseries_response.py) |
-| `client.monitoring.retrieve_bifrost_top(organization_id: UUID, *, dimension: TopDimension, range=...) -> BifrostTopResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/top` | [`BifrostTopResponse`](hyperfluid/models/bifrost_top_response.py) |
-| `client.monitoring.list_compute_dock_logs(organization_id: UUID, compute_dock_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_compute_dock_metrics(organization_id: UUID, compute_dock_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
-| `client.monitoring.list_container_app_custom_metrics_names(organization_id: UUID, app_id: UUID, *, range=...) -> CustomMetricNamesResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/names` | [`CustomMetricNamesResponse`](hyperfluid/models/custom_metric_names_response.py) |
-| `client.monitoring.custom_metrics_query_container_app(organization_id: UUID, app_id: UUID, *, query: str, range: MetricsRange) -> CustomMetricsQueryResponse` | `POST /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/query` | [`CustomMetricsQueryResponse`](hyperfluid/models/custom_metrics_query_response.py) |
-| `client.monitoring.list_container_app_logs(organization_id: UUID, app_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_container_app_metrics(organization_id: UUID, app_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
-| `client.monitoring.list_container_app_volumes(organization_id: UUID, app_id: UUID) -> ContainerAppVolumesResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/volumes` | [`ContainerAppVolumesResponse`](hyperfluid/models/container_app_volumes_response.py) |
-| `client.monitoring.list_data_dock_logs(organization_id: UUID, data_dock_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_data_dock_metrics(organization_id: UUID, data_dock_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
-| `client.monitoring.list_dev_workstation_logs(organization_id: UUID, workstation_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_dev_workstation_metrics(organization_id: UUID, workstation_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
-| `client.monitoring.retrieve_dev_workstation_setup_report(organization_id: UUID, workstation_id: UUID) -> DevWorkstationSetupReportResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/setup-report` | [`DevWorkstationSetupReportResponse`](hyperfluid/models/dev_workstation_setup_report_response.py) |
-| `client.monitoring.list_harbor_github_runner_egress_flows(organization_id: UUID, harbor_id: UUID, name: str, *, since_secs=..., verdict=...) -> GithubRunnerPoolEgressFlowsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/egress-flows` | [`GithubRunnerPoolEgressFlowsResponse`](hyperfluid/models/github_runner_pool_egress_flows_response.py) |
-| `client.monitoring.list_harbor_github_runner_logs(organization_id: UUID, harbor_id: UUID, name: str, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_harbor_github_runner_metrics(organization_id: UUID, harbor_id: UUID, name: str, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
-| `client.monitoring.list_hf_key_value_cach_logs(organization_id: UUID, cache_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_hf_key_value_cach_metrics(organization_id: UUID, cache_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
-| `client.monitoring.list_kafka_service_logs(organization_id: UUID, kafka_service_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_kafka_service_metrics(organization_id: UUID, kafka_service_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 | `client.monitoring.list_logs(organization_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_managed_postgresql_logs(organization_id: UUID, instance_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_managed_postgresql_metrics(organization_id: UUID, instance_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
-| `client.monitoring.list_model_serving_logs(organization_id: UUID, name: str, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.monitoring.list_model_serving_metrics(organization_id: UUID, name: str, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 | `client.monitoring.list_nextflow_run_logs(organization_id: UUID, nextflow_id: UUID, run_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=..., role=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/nextflows/{nextflow_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
 | `client.monitoring.retrieve_overview(organization_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/overview` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
+| `client.monitoring.list_scheduled_query_metrics(organization_id: UUID, query_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/scheduled-queries/{query_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 
-## Newsletter
+### Monitoring bifrost
 
-[`client.newsletter`](hyperfluid/api/newsletter.py)
+[`client.monitoring.bifrost`](hyperfluid/api/monitoring_bifrost.py)
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.newsletter.retrieve_unsubscribe(token: str) -> str` | `GET /api/v1/newsletter/unsubscribe/{token}` | text |
-| `client.newsletter.update_unsubscribe(token: str) -> str` | `POST /api/v1/newsletter/unsubscribe/{token}` | text |
+| `client.monitoring.bifrost.list_events(organization_id: UUID, *, range=..., search=..., protocol=..., status=..., cursor=..., limit=...) -> MonitoringBifrostListEventsPage` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/events` | [`BifrostEventsResponse`](hyperfluid/models/bifrost_events_response.py) pages of [`BifrostEventDto`](hyperfluid/models/bifrost_event_dto.py) |
+| `client.monitoring.bifrost.retrieve_overview(organization_id: UUID, *, range=...) -> BifrostOverviewResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/overview` | [`BifrostOverviewResponse`](hyperfluid/models/bifrost_overview_response.py) |
+| `client.monitoring.bifrost.list_timeseries(organization_id: UUID, *, metric: TimeseriesMetric, range=...) -> BifrostTimeseriesResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/timeseries` | [`BifrostTimeseriesResponse`](hyperfluid/models/bifrost_timeseries_response.py) |
+| `client.monitoring.bifrost.retrieve_top(organization_id: UUID, *, dimension: TopDimension, range=...) -> BifrostTopResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/top` | [`BifrostTopResponse`](hyperfluid/models/bifrost_top_response.py) |
+
+### Monitoring compute docks
+
+[`client.monitoring.compute_docks`](hyperfluid/api/monitoring_compute_docks.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.compute_docks.list_logs(organization_id: UUID, compute_dock_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.compute_docks.list_metrics(organization_id: UUID, compute_dock_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
+
+### Monitoring container apps
+
+[`client.monitoring.container_apps`](hyperfluid/api/monitoring_container_apps.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.container_apps.list_logs(organization_id: UUID, app_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.container_apps.list_metrics(organization_id: UUID, app_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
+| `client.monitoring.container_apps.list_volumes(organization_id: UUID, app_id: UUID) -> ContainerAppVolumesResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/volumes` | [`ContainerAppVolumesResponse`](hyperfluid/models/container_app_volumes_response.py) |
+
+#### Monitoring container apps custom metrics
+
+[`client.monitoring.container_apps.custom_metrics`](hyperfluid/api/monitoring_container_apps_custom_metrics.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.container_apps.custom_metrics.list_names(organization_id: UUID, app_id: UUID, *, range=...) -> CustomMetricNamesResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/names` | [`CustomMetricNamesResponse`](hyperfluid/models/custom_metric_names_response.py) |
+| `client.monitoring.container_apps.custom_metrics.query(organization_id: UUID, app_id: UUID, *, query: str, range: MetricsRange) -> CustomMetricsQueryResponse` | `POST /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/query` | [`CustomMetricsQueryResponse`](hyperfluid/models/custom_metrics_query_response.py) |
+
+### Monitoring data docks
+
+[`client.monitoring.data_docks`](hyperfluid/api/monitoring_data_docks.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.data_docks.list_logs(organization_id: UUID, data_dock_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.data_docks.list_metrics(organization_id: UUID, data_dock_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
+
+### Monitoring dev workstations
+
+[`client.monitoring.dev_workstations`](hyperfluid/api/monitoring_dev_workstations.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.dev_workstations.list_logs(organization_id: UUID, workstation_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.dev_workstations.list_metrics(organization_id: UUID, workstation_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
+| `client.monitoring.dev_workstations.retrieve_setup_report(organization_id: UUID, workstation_id: UUID) -> DevWorkstationSetupReportResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/setup-report` | [`DevWorkstationSetupReportResponse`](hyperfluid/models/dev_workstation_setup_report_response.py) |
+
+### Monitoring harbors
+
+[`client.monitoring.harbors`](hyperfluid/api/monitoring_harbors.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.harbors.retrieve_container_apps_usage(organization_id: UUID, harbor_id: UUID, *, range=...) -> ContainerAppsUsageResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/container-apps/usage` | [`ContainerAppsUsageResponse`](hyperfluid/models/container_apps_usage_response.py) |
+
+#### Monitoring harbors github runners
+
+[`client.monitoring.harbors.github_runners`](hyperfluid/api/monitoring_harbors_github_runners.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.harbors.github_runners.list_egress_flows(organization_id: UUID, harbor_id: UUID, name: str, *, since_secs=..., verdict=...) -> GithubRunnerPoolEgressFlowsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/egress-flows` | [`GithubRunnerPoolEgressFlowsResponse`](hyperfluid/models/github_runner_pool_egress_flows_response.py) |
+| `client.monitoring.harbors.github_runners.list_logs(organization_id: UUID, harbor_id: UUID, name: str, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.harbors.github_runners.list_metrics(organization_id: UUID, harbor_id: UUID, name: str, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
+
+### Monitoring hf key value caches
+
+[`client.monitoring.hf_key_value_caches`](hyperfluid/api/monitoring_hf_key_value_caches.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.hf_key_value_caches.list_logs(organization_id: UUID, cache_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.hf_key_value_caches.list_metrics(organization_id: UUID, cache_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
+
+### Monitoring kafka services
+
+[`client.monitoring.kafka_services`](hyperfluid/api/monitoring_kafka_services.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.kafka_services.list_logs(organization_id: UUID, kafka_service_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.kafka_services.list_metrics(organization_id: UUID, kafka_service_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
+
+### Monitoring managed postgresqls
+
+[`client.monitoring.managed_postgresqls`](hyperfluid/api/monitoring_managed_postgresqls.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.managed_postgresqls.list_logs(organization_id: UUID, instance_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.managed_postgresqls.list_metrics(organization_id: UUID, instance_id: UUID, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
+
+### Monitoring model servings
+
+[`client.monitoring.model_servings`](hyperfluid/api/monitoring_model_servings.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.model_servings.list_logs(organization_id: UUID, name: str, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+| `client.monitoring.model_servings.list_metrics(organization_id: UUID, name: str, *, range=...) -> ResourceMetricsResponse` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/metrics` | [`ResourceMetricsResponse`](hyperfluid/models/resource_metrics_response.py) |
 
 ## Nextflow
 
@@ -1111,14 +1404,28 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.nextflow.retrieve_crd(organization_id: UUID, nextflow_id: UUID) -> NextflowCrdResponse` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/crd` | [`NextflowCrdResponse`](hyperfluid/models/nextflow_crd_response.py) |
 | `client.nextflow.delete_crd(organization_id: UUID, nextflow_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/crd` | nothing |
 | `client.nextflow.update_crd(organization_id: UUID, nextflow_id: UUID, *, buckets=..., config=..., description=..., egress=..., head=..., runtime_image=..., scm=..., storage=..., tags=..., task_quota=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/crd` | nothing |
-| `client.nextflow.list_runs(organization_id: UUID, nextflow_id: UUID) -> list[NextflowRunResponse]` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs` | [`NextflowRunResponse`](hyperfluid/models/nextflow_run_response.py) list |
-| `client.nextflow.create_run(organization_id: UUID, nextflow_id: UUID, *, pipeline: str, cleanup=..., name=..., params=..., profiles=..., resume_from=..., revision=..., timeout_minutes=...) -> NextflowRunResponse` | `POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs` | [`NextflowRunResponse`](hyperfluid/models/nextflow_run_response.py) |
-| `client.nextflow.retrieve_run(organization_id: UUID, nextflow_id: UUID, run_id: UUID) -> NextflowRunDetailResponse` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}` | [`NextflowRunDetailResponse`](hyperfluid/models/nextflow_run_detail_response.py) |
-| `client.nextflow.delete_run(organization_id: UUID, nextflow_id: UUID, run_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}` | nothing |
-| `client.nextflow.cancel_run(organization_id: UUID, nextflow_id: UUID, run_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/cancel` | nothing |
-| `client.nextflow.list_run_logs(organization_id: UUID, nextflow_id: UUID, run_id: UUID, *, tail_lines=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/logs` | event stream |
-| `client.nextflow.list_run_tasks(organization_id: UUID, nextflow_id: UUID, run_id: UUID) -> list[NextflowRunTaskResponse]` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks` | [`NextflowRunTaskResponse`](hyperfluid/models/nextflow_run_task_response.py) list |
-| `client.nextflow.list_run_task_logs(organization_id: UUID, nextflow_id: UUID, run_id: UUID, pod_name: str, *, tail_lines=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks/{pod_name}/logs` | event stream |
+
+### Nextflow runs
+
+[`client.nextflow.runs`](hyperfluid/api/nextflow_runs.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.nextflow.runs.list(organization_id: UUID, nextflow_id: UUID) -> list[NextflowRunResponse]` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs` | [`NextflowRunResponse`](hyperfluid/models/nextflow_run_response.py) list |
+| `client.nextflow.runs.create(organization_id: UUID, nextflow_id: UUID, *, pipeline: str, cleanup=..., name=..., params=..., profiles=..., resume_from=..., revision=..., timeout_minutes=...) -> NextflowRunResponse` | `POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs` | [`NextflowRunResponse`](hyperfluid/models/nextflow_run_response.py) |
+| `client.nextflow.runs.retrieve(organization_id: UUID, nextflow_id: UUID, run_id: UUID) -> NextflowRunDetailResponse` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}` | [`NextflowRunDetailResponse`](hyperfluid/models/nextflow_run_detail_response.py) |
+| `client.nextflow.runs.delete(organization_id: UUID, nextflow_id: UUID, run_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}` | nothing |
+| `client.nextflow.runs.cancel(organization_id: UUID, nextflow_id: UUID, run_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/cancel` | nothing |
+| `client.nextflow.runs.list_logs(organization_id: UUID, nextflow_id: UUID, run_id: UUID, *, tail_lines=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/logs` | event stream |
+
+#### Nextflow runs tasks
+
+[`client.nextflow.runs.tasks`](hyperfluid/api/nextflow_runs_tasks.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.nextflow.runs.tasks.list(organization_id: UUID, nextflow_id: UUID, run_id: UUID) -> list[NextflowRunTaskResponse]` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks` | [`NextflowRunTaskResponse`](hyperfluid/models/nextflow_run_task_response.py) list |
+| `client.nextflow.runs.tasks.list_logs(organization_id: UUID, nextflow_id: UUID, run_id: UUID, pod_name: str, *, tail_lines=...) -> EventStream` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks/{pod_name}/logs` | event stream |
 
 ## Ontology
 
@@ -1126,31 +1433,66 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.ontology.list_action_types(organization_id: UUID) -> list[ActionType]` | `GET /api/v1/orgs/{organization_id}/ontology/action-types` | [`ActionType`](hyperfluid/models/action_type.py) list |
-| `client.ontology.create_action_type(organization_id: UUID, *, api_name: str, display_name: str, object_type_id: UUID, operation: str, description=..., parameters=...) -> ActionType` | `POST /api/v1/orgs/{organization_id}/ontology/action-types` | [`ActionType`](hyperfluid/models/action_type.py) |
-| `client.ontology.retrieve_action_type(organization_id: UUID, action_type_id: UUID) -> ActionType` | `GET /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | [`ActionType`](hyperfluid/models/action_type.py) |
-| `client.ontology.delete_action_type(organization_id: UUID, action_type_id: UUID) -> None` | `DELETE /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | nothing |
-| `client.ontology.update_action_type(organization_id: UUID, action_type_id: UUID, *, description=..., display_name=..., operation=..., parameters=...) -> ActionType` | `PATCH /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | [`ActionType`](hyperfluid/models/action_type.py) |
-| `client.ontology.execute_action_type(organization_id: UUID, action_type_id: UUID, *, parameters=..., primary_key=...) -> ActionResult` | `POST /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}/execute` | [`ActionResult`](hyperfluid/models/action_result.py) |
 | `client.ontology.apply(organization_id: UUID, *, catalog: str, data_dock_id: UUID, proposal: OntologyProposal, schema: str) -> AppliedProposal` | `POST /api/v1/orgs/{organization_id}/ontology/apply` | [`AppliedProposal`](hyperfluid/models/applied_proposal.py) |
 | `client.ontology.assistant(organization_id: UUID, *, question: str, model=...) -> AssistantAnswer` | `POST /api/v1/orgs/{organization_id}/ontology/assistant` | [`AssistantAnswer`](hyperfluid/models/assistant_answer.py) |
 | `client.ontology.generate(organization_id: UUID, *, data_dock_id: UUID, catalog=..., instructions=..., model=..., schema=..., tables=...) -> OntologyProposal` | `POST /api/v1/orgs/{organization_id}/ontology/generate` | [`OntologyProposal`](hyperfluid/models/ontology_proposal.py) |
-| `client.ontology.list_link_types(organization_id: UUID) -> list[LinkType]` | `GET /api/v1/orgs/{organization_id}/ontology/link-types` | [`LinkType`](hyperfluid/models/link_type.py) list |
-| `client.ontology.create_link_type(organization_id: UUID, *, api_name: str, cardinality: str, display_name: str, source_object_type_id: UUID, target_object_type_id: UUID, description=..., source_property=..., target_property=...) -> LinkType` | `POST /api/v1/orgs/{organization_id}/ontology/link-types` | [`LinkType`](hyperfluid/models/link_type.py) |
-| `client.ontology.retrieve_link_type(organization_id: UUID, link_type_id: UUID) -> LinkType` | `GET /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | [`LinkType`](hyperfluid/models/link_type.py) |
-| `client.ontology.delete_link_type(organization_id: UUID, link_type_id: UUID) -> None` | `DELETE /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | nothing |
-| `client.ontology.update_link_type(organization_id: UUID, link_type_id: UUID, *, cardinality=..., description=..., display_name=..., source_property=..., target_property=...) -> LinkType` | `PATCH /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | [`LinkType`](hyperfluid/models/link_type.py) |
-| `client.ontology.list_object_types(organization_id: UUID) -> list[ObjectType]` | `GET /api/v1/orgs/{organization_id}/ontology/object-types` | [`ObjectType`](hyperfluid/models/object_type.py) list |
-| `client.ontology.create_object_type(organization_id: UUID, *, api_name: str, display_name: str, backing_catalog=..., backing_schema=..., backing_table=..., color=..., data_dock_id=..., description=..., icon=..., plural_display_name=..., primary_key_column=...) -> ObjectType` | `POST /api/v1/orgs/{organization_id}/ontology/object-types` | [`ObjectType`](hyperfluid/models/object_type.py) |
-| `client.ontology.retrieve_object_type(organization_id: UUID, object_type_id: UUID) -> ObjectTypeWithProperties` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | [`ObjectTypeWithProperties`](hyperfluid/models/object_type_with_properties.py) |
-| `client.ontology.delete_object_type(organization_id: UUID, object_type_id: UUID) -> None` | `DELETE /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | nothing |
-| `client.ontology.update_object_type(organization_id: UUID, object_type_id: UUID, *, backing_catalog=..., backing_schema=..., backing_table=..., color=..., data_dock_id=..., description=..., display_name=..., icon=..., plural_display_name=..., primary_key_column=...) -> ObjectType` | `PATCH /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | [`ObjectType`](hyperfluid/models/object_type.py) |
-| `client.ontology.list_object_type_instances(organization_id: UUID, object_type_id: UUID, *, limit=..., offset=...) -> InstancePage` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances` | [`InstancePage`](hyperfluid/models/instance_page.py) |
-| `client.ontology.retrieve_object_type_instance(organization_id: UUID, object_type_id: UUID, primary_key: str) -> ObjectInstance` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}` | [`ObjectInstance`](hyperfluid/models/object_instance.py) |
-| `client.ontology.retrieve_object_type_instance_link(organization_id: UUID, object_type_id: UUID, primary_key: str, link_type_id: UUID, *, limit=..., offset=...) -> InstancePage` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}/links/{link_type_id}` | [`InstancePage`](hyperfluid/models/instance_page.py) |
-| `client.ontology.create_object_type_property(organization_id: UUID, object_type_id: UUID, *, api_name: str, data_type: str, display_name: str, description=..., is_primary_key=..., is_title=..., source_column=...) -> PropertyDefinition` | `POST /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/properties` | [`PropertyDefinition`](hyperfluid/models/property_definition.py) |
-| `client.ontology.delete_property(organization_id: UUID, property_id: UUID) -> None` | `DELETE /api/v1/orgs/{organization_id}/ontology/properties/{property_id}` | nothing |
-| `client.ontology.update_property(organization_id: UUID, property_id: UUID, *, data_type=..., description=..., display_name=..., is_primary_key=..., is_title=..., source_column=...) -> PropertyDefinition` | `PATCH /api/v1/orgs/{organization_id}/ontology/properties/{property_id}` | [`PropertyDefinition`](hyperfluid/models/property_definition.py) |
+
+### Ontology action types
+
+[`client.ontology.action_types`](hyperfluid/api/ontology_action_types.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology.action_types.list(organization_id: UUID) -> list[ActionType]` | `GET /api/v1/orgs/{organization_id}/ontology/action-types` | [`ActionType`](hyperfluid/models/action_type.py) list |
+| `client.ontology.action_types.create(organization_id: UUID, *, api_name: str, display_name: str, object_type_id: UUID, operation: str, description=..., parameters=...) -> ActionType` | `POST /api/v1/orgs/{organization_id}/ontology/action-types` | [`ActionType`](hyperfluid/models/action_type.py) |
+| `client.ontology.action_types.retrieve(organization_id: UUID, action_type_id: UUID) -> ActionType` | `GET /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | [`ActionType`](hyperfluid/models/action_type.py) |
+| `client.ontology.action_types.delete(organization_id: UUID, action_type_id: UUID) -> None` | `DELETE /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | nothing |
+| `client.ontology.action_types.update(organization_id: UUID, action_type_id: UUID, *, description=..., display_name=..., operation=..., parameters=...) -> ActionType` | `PATCH /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | [`ActionType`](hyperfluid/models/action_type.py) |
+| `client.ontology.action_types.execute(organization_id: UUID, action_type_id: UUID, *, parameters=..., primary_key=...) -> ActionResult` | `POST /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}/execute` | [`ActionResult`](hyperfluid/models/action_result.py) |
+
+### Ontology link types
+
+[`client.ontology.link_types`](hyperfluid/api/ontology_link_types.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology.link_types.list(organization_id: UUID) -> list[LinkType]` | `GET /api/v1/orgs/{organization_id}/ontology/link-types` | [`LinkType`](hyperfluid/models/link_type.py) list |
+| `client.ontology.link_types.create(organization_id: UUID, *, api_name: str, cardinality: str, display_name: str, source_object_type_id: UUID, target_object_type_id: UUID, description=..., source_property=..., target_property=...) -> LinkType` | `POST /api/v1/orgs/{organization_id}/ontology/link-types` | [`LinkType`](hyperfluid/models/link_type.py) |
+| `client.ontology.link_types.retrieve(organization_id: UUID, link_type_id: UUID) -> LinkType` | `GET /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | [`LinkType`](hyperfluid/models/link_type.py) |
+| `client.ontology.link_types.delete(organization_id: UUID, link_type_id: UUID) -> None` | `DELETE /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | nothing |
+| `client.ontology.link_types.update(organization_id: UUID, link_type_id: UUID, *, cardinality=..., description=..., display_name=..., source_property=..., target_property=...) -> LinkType` | `PATCH /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | [`LinkType`](hyperfluid/models/link_type.py) |
+
+### Ontology object types
+
+[`client.ontology.object_types`](hyperfluid/api/ontology_object_types.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology.object_types.list(organization_id: UUID) -> list[ObjectType]` | `GET /api/v1/orgs/{organization_id}/ontology/object-types` | [`ObjectType`](hyperfluid/models/object_type.py) list |
+| `client.ontology.object_types.create(organization_id: UUID, *, api_name: str, display_name: str, backing_catalog=..., backing_schema=..., backing_table=..., color=..., data_dock_id=..., description=..., icon=..., plural_display_name=..., primary_key_column=...) -> ObjectType` | `POST /api/v1/orgs/{organization_id}/ontology/object-types` | [`ObjectType`](hyperfluid/models/object_type.py) |
+| `client.ontology.object_types.retrieve(organization_id: UUID, object_type_id: UUID) -> ObjectTypeWithProperties` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | [`ObjectTypeWithProperties`](hyperfluid/models/object_type_with_properties.py) |
+| `client.ontology.object_types.delete(organization_id: UUID, object_type_id: UUID) -> None` | `DELETE /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | nothing |
+| `client.ontology.object_types.update(organization_id: UUID, object_type_id: UUID, *, backing_catalog=..., backing_schema=..., backing_table=..., color=..., data_dock_id=..., description=..., display_name=..., icon=..., plural_display_name=..., primary_key_column=...) -> ObjectType` | `PATCH /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | [`ObjectType`](hyperfluid/models/object_type.py) |
+| `client.ontology.object_types.create_property(organization_id: UUID, object_type_id: UUID, *, api_name: str, data_type: str, display_name: str, description=..., is_primary_key=..., is_title=..., source_column=...) -> PropertyDefinition` | `POST /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/properties` | [`PropertyDefinition`](hyperfluid/models/property_definition.py) |
+
+#### Ontology object types instances
+
+[`client.ontology.object_types.instances`](hyperfluid/api/ontology_object_types_instances.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology.object_types.instances.list(organization_id: UUID, object_type_id: UUID, *, limit=..., offset=...) -> OntologyObjectTypesInstancesListPage` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances` | [`InstancePage`](hyperfluid/models/instance_page.py) pages of [`ObjectInstance`](hyperfluid/models/object_instance.py) |
+| `client.ontology.object_types.instances.retrieve(organization_id: UUID, object_type_id: UUID, primary_key: str) -> ObjectInstance` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}` | [`ObjectInstance`](hyperfluid/models/object_instance.py) |
+| `client.ontology.object_types.instances.retrieve_link(organization_id: UUID, object_type_id: UUID, primary_key: str, link_type_id: UUID, *, limit=..., offset=...) -> OntologyObjectTypesInstancesRetrieveLinkPage` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}/links/{link_type_id}` | [`InstancePage`](hyperfluid/models/instance_page.py) pages of [`ObjectInstance`](hyperfluid/models/object_instance.py) |
+
+### Ontology properties
+
+[`client.ontology.properties`](hyperfluid/api/ontology_properties.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology.properties.delete(organization_id: UUID, property_id: UUID) -> None` | `DELETE /api/v1/orgs/{organization_id}/ontology/properties/{property_id}` | nothing |
+| `client.ontology.properties.update(organization_id: UUID, property_id: UUID, *, data_type=..., description=..., display_name=..., is_primary_key=..., is_title=..., source_column=...) -> PropertyDefinition` | `PATCH /api/v1/orgs/{organization_id}/ontology/properties/{property_id}` | [`PropertyDefinition`](hyperfluid/models/property_definition.py) |
 
 ## Open data
 
@@ -1170,10 +1512,33 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | --- | --- | --- |
 | `client.org_storage.retrieve_organization_storage(organization_id: UUID) -> OrgStorageView` | `GET /api/v1/organizations/{organization_id}/storage` | [`OrgStorageView`](hyperfluid/models/org_storage_view.py) |
 | `client.org_storage.update_organization_storage(organization_id: UUID, *, default_per_bucket_quota_gb=..., freeze_writes=..., rgw_instances=..., storage_quota_gb=...) -> OrgStorageView` | `PATCH /api/v1/organizations/{organization_id}/storage` | [`OrgStorageView`](hyperfluid/models/org_storage_view.py) |
-| `client.org_storage.list_organization_storage_harbors(organization_id: UUID) -> list[HarborStorageBindingView]` | `GET /api/v1/organizations/{organization_id}/storage/harbors` | [`HarborStorageBindingView`](hyperfluid/models/harbor_storage_binding_view.py) list |
-| `client.org_storage.update_organization_storage_harbor(organization_id: UUID, harbor_slug: str, *, quota_gb=...) -> HarborStorageBindingView` | `PATCH /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}` | [`HarborStorageBindingView`](hyperfluid/models/harbor_storage_binding_view.py) |
-| `client.org_storage.list_organization_storage_zones(organization_id: UUID) -> list[StorageZoneView]` | `GET /api/v1/organizations/{organization_id}/storage/zones` | [`StorageZoneView`](hyperfluid/models/storage_zone_view.py) list |
-| `client.org_storage.enable_zone(organization_id: UUID, zone_id: str) -> OrgStorageView` | `POST /api/v1/organizations/{organization_id}/storage/zones/{zone_id}` | [`OrgStorageView`](hyperfluid/models/org_storage_view.py) |
+
+### Org storage harbors
+
+[`client.org_storage.harbors`](hyperfluid/api/org_storage_harbors.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.org_storage.harbors.list(organization_id: UUID) -> list[HarborStorageBindingView]` | `GET /api/v1/organizations/{organization_id}/storage/harbors` | [`HarborStorageBindingView`](hyperfluid/models/harbor_storage_binding_view.py) list |
+| `client.org_storage.harbors.update(organization_id: UUID, harbor_slug: str, *, quota_gb=...) -> HarborStorageBindingView` | `PATCH /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}` | [`HarborStorageBindingView`](hyperfluid/models/harbor_storage_binding_view.py) |
+
+#### Org storage harbors zones
+
+[`client.org_storage.harbors.zones`](hyperfluid/api/org_storage_harbors_zones.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.org_storage.harbors.zones.enable_storage(organization_id: UUID, harbor_slug: str, zone_id: str) -> HarborStorageBindingView` | `POST /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}/zones/{zone_id}` | [`HarborStorageBindingView`](hyperfluid/models/harbor_storage_binding_view.py) |
+| `client.org_storage.harbors.zones.disable_storage(organization_id: UUID, harbor_slug: str, zone_id: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}/zones/{zone_id}` | nothing |
+
+### Org storage zones
+
+[`client.org_storage.zones`](hyperfluid/api/org_storage_zones.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.org_storage.zones.list(organization_id: UUID) -> list[StorageZoneView]` | `GET /api/v1/organizations/{organization_id}/storage/zones` | [`StorageZoneView`](hyperfluid/models/storage_zone_view.py) list |
+| `client.org_storage.zones.enable(organization_id: UUID, zone_id: str) -> OrgStorageView` | `POST /api/v1/organizations/{organization_id}/storage/zones/{zone_id}` | [`OrgStorageView`](hyperfluid/models/org_storage_view.py) |
 
 ## Organization features
 
@@ -1203,8 +1568,15 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.orgs.list_data_docks(organization_id: UUID, *, slug=...) -> list[DataDock]` | `GET /api/v1/orgs/{organization_id}/data-docks` | [`DataDock`](hyperfluid/models/data_dock.py) list |
-| `client.orgs.refresh_data_docks(organization_id: UUID) -> RefreshDataDocksResponse` | `POST /api/v1/orgs/{organization_id}/data-docks/refresh` | [`RefreshDataDocksResponse`](hyperfluid/models/refresh_data_docks_response.py) |
+
+### Orgs data docks
+
+[`client.orgs.data_docks`](hyperfluid/api/orgs_data_docks.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.orgs.data_docks.list(organization_id: UUID, *, slug=...) -> list[DataDock]` | `GET /api/v1/orgs/{organization_id}/data-docks` | [`DataDock`](hyperfluid/models/data_dock.py) list |
+| `client.orgs.data_docks.refresh(organization_id: UUID) -> RefreshDataDocksResponse` | `POST /api/v1/orgs/{organization_id}/data-docks/refresh` | [`RefreshDataDocksResponse`](hyperfluid/models/refresh_data_docks_response.py) |
 
 ## Petite requete
 
@@ -1215,18 +1587,21 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.petite_requete.list_harbor_tiny_query_analytics_slow_queries(harbor_id: UUID, *, time_range=..., data_dock_id=..., limit=..., sort_by=...) -> list[QueryHistoryEntry]` | `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries` | [`QueryHistoryEntry`](hyperfluid/models/query_history_entry.py) list |
 | `client.petite_requete.retrieve_harbor_tiny_query_analytics_summary(harbor_id: UUID, *, time_range=..., data_dock_id=...) -> AnalyticsSummary` | `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary` | [`AnalyticsSummary`](hyperfluid/models/analytics_summary.py) |
 | `client.petite_requete.list_harbor_tiny_query_analytics_trends(harbor_id: UUID, *, time_range=..., data_dock_id=...) -> AnalyticsTrends` | `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends` | [`AnalyticsTrends`](hyperfluid/models/analytics_trends.py) |
-| `client.petite_requete.list_harbor_tiny_query_history(harbor_id: UUID, *, data_dock_id=..., status=..., statement_type=..., search=..., scheduled_query_id=..., page=..., per_page=...) -> QueryHistoryPage` | `GET /api/v1/harbors/{harbor_id}/tiny-query/history` | [`QueryHistoryPage`](hyperfluid/models/query_history_page.py) |
-| `client.petite_requete.list_harbor_tiny_query_queries(harbor_id: UUID, *, data_dock_id=..., visibility=..., search=..., mine=..., scheduled=..., failing=..., suspended=..., never_run=..., sort=..., dir=..., page=..., limit=...) -> SavedQueriesPage` | `GET /api/v1/harbors/{harbor_id}/tiny-query/queries` | [`SavedQueriesPage`](hyperfluid/models/saved_queries_page.py) |
-| `client.petite_requete.cancel_query_handler(trino_query_id: str, *, data_dock_id: UUID) -> None` | `POST /api/v1/tiny-query/cancel/{trino_query_id}` | nothing |
+| `client.petite_requete.list_harbor_tiny_query_history(harbor_id: UUID, *, data_dock_id=..., status=..., statement_type=..., search=..., scheduled_query_id=..., page=..., per_page=...) -> PetiteRequeteListHarborTinyQueryHistoryPage` | `GET /api/v1/harbors/{harbor_id}/tiny-query/history` | [`QueryHistoryPage`](hyperfluid/models/query_history_page.py) pages of [`QueryHistoryEntry`](hyperfluid/models/query_history_entry.py) |
+| `client.petite_requete.list_harbor_tiny_query_limits(harbor_id: UUID) -> TinyQueryLimitsResponse` | `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` | [`TinyQueryLimitsResponse`](hyperfluid/models/tiny_query_limits_response.py) |
+| `client.petite_requete.list_harbor_tiny_query_queries(harbor_id: UUID, *, data_dock_id=..., visibility=..., search=..., mine=..., scheduled=..., failing=..., suspended=..., never_run=..., sort=..., dir=..., page=..., limit=...) -> PetiteRequeteListHarborTinyQueryQueriesPage` | `GET /api/v1/harbors/{harbor_id}/tiny-query/queries` | [`SavedQueriesPage`](hyperfluid/models/saved_queries_page.py) pages of [`SavedQuery`](hyperfluid/models/saved_query.py) |
 | `client.petite_requete.tiny_query_copilot_generate(*, data_dock_id: UUID, model=..., prompt=..., repair=...) -> SqlCopilotResponse` | `POST /api/v1/tiny-query/copilot/generate` | [`SqlCopilotResponse`](hyperfluid/models/sql_copilot_response.py) |
-| `client.petite_requete.tiny_query_execute(*, data_dock_id: UUID, sql: str, limit=..., timeout_seconds=...) -> QueryResult` | `POST /api/v1/tiny-query/execute` | [`QueryResult`](hyperfluid/models/query_result.py) |
+| `client.petite_requete.tiny_query_execute(*, data_dock_id: UUID, sql: str, limit=..., query_id=..., timeout_seconds=...) -> QueryResult` | `POST /api/v1/tiny-query/execute` | [`QueryResult`](hyperfluid/models/query_result.py) |
 | `client.petite_requete.retrieve_tiny_query_history(history_id: UUID) -> QueryHistoryEntry` | `GET /api/v1/tiny-query/history/{history_id}` | [`QueryHistoryEntry`](hyperfluid/models/query_history_entry.py) |
-| `client.petite_requete.create_tiny_query_query(*, data_dock_id: UUID, sql_text: str, title: str, description=..., schedule=..., service_account_id=..., tags=..., visibility=...) -> SavedQuery` | `POST /api/v1/tiny-query/queries` | [`SavedQuery`](hyperfluid/models/saved_query.py) |
+| `client.petite_requete.cancel_tiny_query_history(history_id: UUID) -> None` | `POST /api/v1/tiny-query/history/{history_id}/cancel` | nothing |
+| `client.petite_requete.create_tiny_query_query(*, data_dock_id: UUID, sql_text: str, title: str, alert_on_failure=..., description=..., schedule=..., service_account_id=..., tags=..., visibility=...) -> SavedQuery` | `POST /api/v1/tiny-query/queries` | [`SavedQuery`](hyperfluid/models/saved_query.py) |
 | `client.petite_requete.retrieve_tiny_query_query(query_id: UUID) -> SavedQuery` | `GET /api/v1/tiny-query/queries/{query_id}` | [`SavedQuery`](hyperfluid/models/saved_query.py) |
-| `client.petite_requete.update_tiny_query_query(query_id: UUID, *, description=..., schedule=..., service_account_id=..., sql_text=..., suspended=..., tags=..., title=..., visibility=...) -> SavedQuery` | `PUT /api/v1/tiny-query/queries/{query_id}` | [`SavedQuery`](hyperfluid/models/saved_query.py) |
+| `client.petite_requete.update_tiny_query_query(query_id: UUID, *, alert_on_failure=..., description=..., schedule=..., service_account_id=..., sql_text=..., suspended=..., tags=..., title=..., visibility=...) -> SavedQuery` | `PUT /api/v1/tiny-query/queries/{query_id}` | [`SavedQuery`](hyperfluid/models/saved_query.py) |
 | `client.petite_requete.delete_tiny_query_query(query_id: UUID) -> None` | `DELETE /api/v1/tiny-query/queries/{query_id}` | nothing |
 | `client.petite_requete.run_tiny_query_query(query_id: UUID) -> QueryResult` | `POST /api/v1/tiny-query/queries/{query_id}/run` | [`QueryResult`](hyperfluid/models/query_result.py) |
 | `client.petite_requete.retrieve_tiny_query_result(query_id: UUID, *, offset=..., limit=...) -> ResultsPage` | `GET /api/v1/tiny-query/results/{query_id}` | [`ResultsPage`](hyperfluid/models/results_page.py) |
+| `client.petite_requete.create_tiny_query_run(*, data_dock_id: UUID, sql: str, limit=..., query_id=..., timeout_seconds=...) -> QueryRun` | `POST /api/v1/tiny-query/runs` | [`QueryRun`](hyperfluid/models/query_run.py) |
+| `client.petite_requete.retrieve_tiny_query_run(query_id: UUID, *, wait_seconds=...) -> QueryRun` | `GET /api/v1/tiny-query/runs/{query_id}` | [`QueryRun`](hyperfluid/models/query_run.py) |
 | `client.petite_requete.retrieve_tiny_query_schema(data_dock_id: UUID, *, refresh=...) -> TrinoMetadata` | `GET /api/v1/tiny-query/schema/{data_dock_id}` | [`TrinoMetadata`](hyperfluid/models/trino_metadata.py) |
 
 ## Pipelines
@@ -1235,8 +1610,7 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.pipelines.list(organization_id: UUID, *, page=..., limit=..., search=..., status=..., harbor_id=...) -> PipelinesPage` | `GET /api/v1/organizations/{organization_id}/pipelines` | [`PipelinesPage`](hyperfluid/models/pipelines_page.py) |
-| `client.pipelines.get_pipelines_stats(organization_id: UUID, *, harbor_id=...) -> PipelinesStats` | `GET /api/v1/organizations/{organization_id}/pipelines/stats` | [`PipelinesStats`](hyperfluid/models/pipelines_stats.py) |
+| `client.pipelines.list(organization_id: UUID, *, page=..., limit=..., search=..., status=..., harbor_id=...) -> PipelinesListPage` | `GET /api/v1/organizations/{organization_id}/pipelines` | [`PipelinesPage`](hyperfluid/models/pipelines_page.py) pages of [`PipelineResponseData`](hyperfluid/models/pipeline_response_data.py) |
 | `client.pipelines.test_imap_connection(organization_id: UUID, *, folder: str, host: str, port: int, username: str, ca_cert=..., password=..., password_secret_id=..., use_tls=...) -> TestImapConnectionResponse` | `POST /api/v1/organizations/{organization_id}/pipelines/test-imap-connection` | [`TestImapConnectionResponse`](hyperfluid/models/test_imap_connection_response.py) |
 | `client.pipelines.retrieve(organization_id: UUID, pipeline_id: UUID) -> PipelineDetailResponse` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}` | [`PipelineDetailResponse`](hyperfluid/models/pipeline_detail_response.py) |
 | `client.pipelines.delete(organization_id: UUID, pipeline_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}` | nothing |
@@ -1245,17 +1619,32 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.pipelines.refresh_credentials(organization_id: UUID, pipeline_id: UUID) -> RefreshCredentialsSummary` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials` | [`RefreshCredentialsSummary`](hyperfluid/models/refresh_credentials_summary.py) |
 | `client.pipelines.count_pipeline_refs(organization_id: UUID, pipeline_id: UUID, *, status=..., key=..., locked=..., updated_at_before=..., updated_at_after=...) -> str` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refs` | text |
 | `client.pipelines.resume(organization_id: UUID, pipeline_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/resume` | nothing |
-| `client.pipelines.list_runs(organization_id: UUID, pipeline_id: UUID) -> ListRunsResponse` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs` | [`ListRunsResponse`](hyperfluid/models/list_runs_response.py) |
-| `client.pipelines.retrieve_run(organization_id: UUID, pipeline_id: UUID, run_id: UUID) -> GetRunResponse` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}` | [`GetRunResponse`](hyperfluid/models/get_run_response.py) |
-| `client.pipelines.list_run_logs(organization_id: UUID, pipeline_id: UUID, run_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
-| `client.pipelines.get_pipeline_stats(organization_id: UUID, pipeline_id: UUID) -> PipelineStats` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats` | [`PipelineStats`](hyperfluid/models/pipeline_stats.py) |
 | `client.pipelines.suspend(organization_id: UUID, pipeline_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/suspend` | nothing |
 | `client.pipelines.trigger(organization_id: UUID, pipeline_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger` | nothing |
-| `client.pipelines.count_refs(*, key=..., locked=..., pipeline_id=..., status=..., updated_at_after=..., updated_at_before=...) -> str` | `GET /api/v1/refs/count` | text |
+| `client.pipelines.count_refs(*, key=..., locked=..., pipeline_id=..., status=..., updated_at_after=..., updated_at_before=...) -> str` | `POST /api/v1/refs/count` | text |
 | `client.pipelines.list_refs_list(*, pipeline_id=..., pipeline_checksum=..., status=..., key=..., updated_at_before=..., updated_at_after=..., lock=..., locked_by=..., limit=..., offset=...) -> list[Ref]` | `GET /api/v1/refs/list` | [`Ref`](hyperfluid/models/ref.py) list |
 | `client.pipelines.create_many_refs(body: list[CreateRefRequest]) -> list[Ref]` | `POST /api/v1/refs/many` | [`Ref`](hyperfluid/models/ref.py) list |
 | `client.pipelines.update_ref(key: str, body: UpdateRefRequest) -> Ref` | `PUT /api/v1/refs/{key}` | [`Ref`](hyperfluid/models/ref.py) |
 | `client.pipelines.create(body: CreatePipelineRequestV2) -> PipelineResponseData` | `POST /api/v2/pipelines` | [`PipelineResponseData`](hyperfluid/models/pipeline_response_data.py) |
+
+### Pipelines runs
+
+[`client.pipelines.runs`](hyperfluid/api/pipelines_runs.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.pipelines.runs.list(organization_id: UUID, pipeline_id: UUID) -> ListRunsResponse` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs` | [`ListRunsResponse`](hyperfluid/models/list_runs_response.py) |
+| `client.pipelines.runs.retrieve(organization_id: UUID, pipeline_id: UUID, run_id: UUID) -> GetRunResponse` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}` | [`GetRunResponse`](hyperfluid/models/get_run_response.py) |
+| `client.pipelines.runs.list_logs(organization_id: UUID, pipeline_id: UUID, run_id: UUID, *, range=..., search=..., search_mode=..., pod=..., container=..., stream=..., level=..., start=..., end=..., limit=...) -> ResourceLogsResponse` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](hyperfluid/models/resource_logs_response.py) |
+
+### Pipelines stats api
+
+[`client.pipelines.stats`](hyperfluid/api/pipelines_stats_api.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.pipelines.stats.get_pipelines_stats(organization_id: UUID, *, harbor_id=...) -> PipelinesStats` | `GET /api/v1/organizations/{organization_id}/pipelines/stats` | [`PipelinesStats`](hyperfluid/models/pipelines_stats.py) |
+| `client.pipelines.stats.get_pipeline_stats(organization_id: UUID, pipeline_id: UUID) -> PipelineStats` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats` | [`PipelineStats`](hyperfluid/models/pipeline_stats.py) |
 
 ## Postgresql create postgresql data container
 
@@ -1309,14 +1698,6 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.registries.delete_crd(organization_id: UUID, harbor_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registries/crd` | nothing |
 | `client.registries.retrieve(organization_id: UUID, harbor_id: UUID) -> RegistryResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry` | [`RegistryResponse`](hyperfluid/models/registry_response.py) |
 
-## Registry
-
-[`client.registry`](hyperfluid/api/registry.py)
-
-| Method | Request | Returns |
-| --- | --- | --- |
-| `client.registry.retrieve_token(*, service=..., scope=..., offline_token=...) -> RegistryTokenResponse` | `GET /registry/token` | [`RegistryTokenResponse`](hyperfluid/models/registry_token_response.py) |
-
 ## Registry projects
 
 [`client.registry_projects`](hyperfluid/api/registry_projects.py)
@@ -1337,12 +1718,26 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.registry_views.retrieve_organization_harbor_registry_catalog(organization_id: UUID, harbor_id: UUID) -> CatalogResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/catalog` | [`CatalogResponse`](hyperfluid/models/catalog_response.py) |
 | `client.registry_views.retrieve_organization_harbor_registry(organization_id: UUID, harbor_id: UUID) -> GcStatusResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/gc` | [`GcStatusResponse`](hyperfluid/models/gc_status_response.py) |
 | `client.registry_views.registry_organization_harbor(organization_id: UUID, harbor_id: UUID) -> None` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/gc` | nothing |
-| `client.registry_views.delete_organization_harbor_registry_project_image(organization_id: UUID, harbor_id: UUID, project_id: UUID, image: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}` | nothing |
-| `client.registry_views.delete_organization_harbor_registry_project_image_manifest(organization_id: UUID, harbor_id: UUID, project_id: UUID, image: str, digest: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/manifests/{digest}` | nothing |
-| `client.registry_views.retrieve_organization_harbor_registry_project_image_scan(organization_id: UUID, harbor_id: UUID, project_id: UUID, image: str, *, reference=...) -> ImageScan` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan` | [`ImageScan`](hyperfluid/models/image_scan.py) |
-| `client.registry_views.scan_organization_harbor_registry_project_image(organization_id: UUID, harbor_id: UUID, project_id: UUID, image: str, *, reference=...) -> ImageScan` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan` | [`ImageScan`](hyperfluid/models/image_scan.py) |
-| `client.registry_views.list_organization_harbor_registry_project_image_tags(organization_id: UUID, harbor_id: UUID, project_id: UUID, image: str) -> TagsResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/tags` | [`TagsResponse`](hyperfluid/models/tags_response.py) |
 | `client.registry_views.retrieve_organization_harbor_registry_usage(organization_id: UUID, harbor_id: UUID) -> RegistryUsageResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/usage` | [`RegistryUsageResponse`](hyperfluid/models/registry_usage_response.py) |
+
+### Registry views projects
+
+[`client.registry_views.projects`](hyperfluid/api/registry_views_projects.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Registry views projects images
+
+[`client.registry_views.projects.images`](hyperfluid/api/registry_views_projects_images.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.registry_views.projects.images.delete(organization_id: UUID, harbor_id: UUID, project_id: UUID, image: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}` | nothing |
+| `client.registry_views.projects.images.delete_manifest(organization_id: UUID, harbor_id: UUID, project_id: UUID, image: str, digest: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/manifests/{digest}` | nothing |
+| `client.registry_views.projects.images.retrieve_scan(organization_id: UUID, harbor_id: UUID, project_id: UUID, image: str, *, reference=...) -> ImageScan` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan` | [`ImageScan`](hyperfluid/models/image_scan.py) |
+| `client.registry_views.projects.images.scan(organization_id: UUID, harbor_id: UUID, project_id: UUID, image: str, *, reference=...) -> ImageScan` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan` | [`ImageScan`](hyperfluid/models/image_scan.py) |
+| `client.registry_views.projects.images.list_tags(organization_id: UUID, harbor_id: UUID, project_id: UUID, image: str) -> TagsResponse` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/tags` | [`TagsResponse`](hyperfluid/models/tags_response.py) |
 
 ## Resend invitation
 
@@ -1366,10 +1761,17 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.s3_long_lived_keys.list_harbor_s3_keys(harbor_id: UUID, *, zone_id=...) -> list[S3KeyListEntry]` | `GET /api/v1/harbors/{harbor_id}/s3-keys` | [`S3KeyListEntry`](hyperfluid/models/s3_key_list_entry.py) list |
-| `client.s3_long_lived_keys.create_harbor_s3_key(harbor_id: UUID, *, service_account_id: UUID, label=..., rotate=..., zone_id=...) -> IssuedS3Key` | `POST /api/v1/harbors/{harbor_id}/s3-keys` | [`IssuedS3Key`](hyperfluid/models/issued_s3_key.py) |
-| `client.s3_long_lived_keys.revoke_s3_key(harbor_id: UUID, key_id: UUID, *, zone_id=...) -> RevokedS3Key` | `DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}` | [`RevokedS3Key`](hyperfluid/models/revoked_s3_key.py) |
 | `client.s3_long_lived_keys.create_harbor_scoped_s3_key(harbor_id: UUID, *, permissions: list[str], scopes: list[ScopedBucketRequest], label=..., zone_id=...) -> IssuedScopedS3Key` | `POST /api/v1/harbors/{harbor_id}/scoped-s3-keys` | [`IssuedScopedS3Key`](hyperfluid/models/issued_scoped_s3_key.py) |
+
+### S3 long lived keys s3 keys
+
+[`client.s3_long_lived_keys.s3_keys`](hyperfluid/api/s3_long_lived_keys_s3_keys.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.s3_long_lived_keys.s3_keys.list(harbor_id: UUID, *, zone_id=...) -> list[S3KeyListEntry]` | `GET /api/v1/harbors/{harbor_id}/s3-keys` | [`S3KeyListEntry`](hyperfluid/models/s3_key_list_entry.py) list |
+| `client.s3_long_lived_keys.s3_keys.create(harbor_id: UUID, *, service_account_id: UUID, label=..., rotate=..., zone_id=...) -> IssuedS3Key` | `POST /api/v1/harbors/{harbor_id}/s3-keys` | [`IssuedS3Key`](hyperfluid/models/issued_s3_key.py) |
+| `client.s3_long_lived_keys.s3_keys.revoke(harbor_id: UUID, key_id: UUID, *, zone_id=...) -> RevokedS3Key` | `DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}` | [`RevokedS3Key`](hyperfluid/models/revoked_s3_key.py) |
 
 ## S3 sessions
 
@@ -1393,7 +1795,7 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.secrets.list(organization_id: UUID, *, name=..., tag=..., prefix=..., secret_type=..., limit=..., offset=...) -> ListSecretsResponse` | `GET /api/v1/organizations/{organization_id}/secrets` | [`ListSecretsResponse`](hyperfluid/models/list_secrets_response.py) |
+| `client.secrets.list(organization_id: UUID, *, name=..., tag=..., prefix=..., secret_type=..., limit=..., offset=...) -> SecretsListPage` | `GET /api/v1/organizations/{organization_id}/secrets` | [`ListSecretsResponse`](hyperfluid/models/list_secrets_response.py) pages of [`SecretMetadataResponse`](hyperfluid/models/secret_metadata_response.py) |
 | `client.secrets.create(organization_id: UUID, *, name: str, secret_type: SecretType, value: t.Any, description=..., scope=..., tags=...) -> SecretMetadataResponse` | `POST /api/v1/organizations/{organization_id}/secrets` | [`SecretMetadataResponse`](hyperfluid/models/secret_metadata_response.py) |
 | `client.secrets.count(organization_id: UUID, *, name=..., tag=..., prefix=...) -> CountSecretsResponse` | `GET /api/v1/organizations/{organization_id}/secrets/count` | [`CountSecretsResponse`](hyperfluid/models/count_secrets_response.py) |
 | `client.secrets.delete_directory(organization_id: UUID, *, prefix: str) -> DeleteDirectoryResponse` | `DELETE /api/v1/organizations/{organization_id}/secrets/directory` | [`DeleteDirectoryResponse`](hyperfluid/models/delete_directory_response.py) |
@@ -1415,16 +1817,31 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.security.retrieve_contextual_restriction(restriction_id: UUID) -> ContextualRestrictionResponse` | `GET /api/v1/contextual-restrictions/{restriction_id}` | [`ContextualRestrictionResponse`](hyperfluid/models/contextual_restriction_response.py) |
 | `client.security.update_contextual_restriction(restriction_id: UUID, *, data_selector=..., description=..., enabled=..., name=..., priority=..., user_requirement=...) -> ContextualRestrictionResponse` | `PUT /api/v1/contextual-restrictions/{restriction_id}` | [`ContextualRestrictionResponse`](hyperfluid/models/contextual_restriction_response.py) |
 | `client.security.delete_contextual_restriction(restriction_id: UUID) -> None` | `DELETE /api/v1/contextual-restrictions/{restriction_id}` | nothing |
-| `client.security.get_data_dock_security_settings_handler(data_dock_id: UUID) -> DataDockSecuritySettingsResponse` | `GET /api/v1/data-docks/{data_dock_id}/security/settings` | [`DataDockSecuritySettingsResponse`](hyperfluid/models/data_dock_security_settings_response.py) |
-| `client.security.update_data_dock_security_settings_handler(data_dock_id: UUID, *, column_label_matching=..., contextual_restrictions_enabled=..., office_hours_override=..., read_only_mode=..., rls_enabled_catalogs=..., rls_enabled_schemas=..., rls_enabled_tables=..., rls_label_column=..., sensitivity_enforcement=..., table_label_matching=...) -> DataDockSecuritySettingsResponse` | `PUT /api/v1/data-docks/{data_dock_id}/security/settings` | [`DataDockSecuritySettingsResponse`](hyperfluid/models/data_dock_security_settings_response.py) |
 | `client.security.list_org_context_providers(organization_id: UUID) -> ListContextProvidersResponse` | `GET /api/v1/orgs/{organization_id}/context-providers` | [`ListContextProvidersResponse`](hyperfluid/models/list_context_providers_response.py) |
 | `client.security.create_org_context_provider(organization_id: UUID, *, config: t.Any, name: str, provider_type: str, enabled=..., sync_interval_seconds=...) -> ContextProviderResponse` | `POST /api/v1/orgs/{organization_id}/context-providers` | [`ContextProviderResponse`](hyperfluid/models/context_provider_response.py) |
 | `client.security.list_org_contextual_restrictions(organization_id: UUID, *, data_dock_id=...) -> ListContextualRestrictionsResponse` | `GET /api/v1/orgs/{organization_id}/contextual-restrictions` | [`ListContextualRestrictionsResponse`](hyperfluid/models/list_contextual_restrictions_response.py) |
 | `client.security.create_org_contextual_restriction(organization_id: UUID, *, data_selector: t.Any, name: str, user_requirement: t.Any, description=..., enabled=..., priority=..., data_dock_id=...) -> ContextualRestrictionResponse` | `POST /api/v1/orgs/{organization_id}/contextual-restrictions` | [`ContextualRestrictionResponse`](hyperfluid/models/contextual_restriction_response.py) |
 | `client.security.retrieve_effective(organization_id: UUID, data_dock_id: UUID) -> EffectiveSecuritySettingsResponse` | `GET /api/v1/orgs/{organization_id}/data-docks/{data_dock_id}/security/effective` | [`EffectiveSecuritySettingsResponse`](hyperfluid/models/effective_security_settings_response.py) |
-| `client.security.get_org_security_settings_handler(organization_id: UUID) -> OrgSecuritySettingsResponse` | `GET /api/v1/orgs/{organization_id}/security/settings` | [`OrgSecuritySettingsResponse`](hyperfluid/models/org_security_settings_response.py) |
-| `client.security.update_org_security_settings_handler(organization_id: UUID, *, office_hours_enabled=..., office_hours_end_utc=..., office_hours_start_utc=..., zero_trust_mode=...) -> OrgSecuritySettingsResponse` | `PUT /api/v1/orgs/{organization_id}/security/settings` | [`OrgSecuritySettingsResponse`](hyperfluid/models/org_security_settings_response.py) |
 | `client.security.retrieve_org_user_context(organization_id: UUID, user_id: str) -> UserContextResponse` | `GET /api/v1/orgs/{organization_id}/users/{user_id}/context` | [`UserContextResponse`](hyperfluid/models/user_context_response.py) |
+
+### Security settings
+
+[`client.security.settings`](hyperfluid/api/security_settings.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.security.settings.get_data_dock_security_settings_handler(data_dock_id: UUID) -> DataDockSecuritySettingsResponse` | `GET /api/v1/data-docks/{data_dock_id}/security/settings` | [`DataDockSecuritySettingsResponse`](hyperfluid/models/data_dock_security_settings_response.py) |
+| `client.security.settings.update_data_dock_security_settings_handler(data_dock_id: UUID, *, column_label_matching=..., contextual_restrictions_enabled=..., data_access_baseline=..., office_hours_override=..., read_only_mode=..., rls_enabled_catalogs=..., rls_enabled_schemas=..., rls_enabled_tables=..., rls_label_column=..., sensitivity_enforcement=..., table_label_matching=...) -> DataDockSecuritySettingsResponse` | `PUT /api/v1/data-docks/{data_dock_id}/security/settings` | [`DataDockSecuritySettingsResponse`](hyperfluid/models/data_dock_security_settings_response.py) |
+| `client.security.settings.get_org_security_settings_handler(organization_id: UUID) -> OrgSecuritySettingsResponse` | `GET /api/v1/orgs/{organization_id}/security/settings` | [`OrgSecuritySettingsResponse`](hyperfluid/models/org_security_settings_response.py) |
+| `client.security.settings.update_org_security_settings_handler(organization_id: UUID, *, office_hours_enabled=..., office_hours_end_utc=..., office_hours_start_utc=..., zero_trust_mode=...) -> OrgSecuritySettingsResponse` | `PUT /api/v1/orgs/{organization_id}/security/settings` | [`OrgSecuritySettingsResponse`](hyperfluid/models/org_security_settings_response.py) |
+
+## Security policies
+
+[`client.security_policies`](hyperfluid/api/security_policies.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.security_policies.list(organization_id: UUID) -> OrgSecurityPoliciesResponse` | `GET /api/v1/orgs/{organization_id}/security-policies` | [`OrgSecurityPoliciesResponse`](hyperfluid/models/org_security_policies_response.py) |
 
 ## Service accounts
 
@@ -1432,17 +1849,31 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.service_accounts.create_crd(organization_id: UUID, *, client_id: str, description=..., enabled=..., public_client=..., redirect_uris=..., web_origins=...) -> ServiceAccount` | `POST /api/v1/organizations/{organization_id}/service-accounts/crd` | [`ServiceAccount`](hyperfluid/models/service_account.py) |
-| `client.service_accounts.retrieve_crd(organization_id: UUID, client_id: str) -> ServiceAccountCrdConfig` | `GET /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | [`ServiceAccountCrdConfig`](hyperfluid/models/service_account_crd_config.py) |
-| `client.service_accounts.update_crd(organization_id: UUID, client_id: str, *, enabled: bool, public_client: bool, redirect_uris: list[str], web_origins: list[str], description=...) -> ServiceAccountCrdConfig` | `PUT /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | [`ServiceAccountCrdConfig`](hyperfluid/models/service_account_crd_config.py) |
-| `client.service_accounts.delete_crd(organization_id: UUID, client_id: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | nothing |
-| `client.service_accounts.rotate_secret_crd(organization_id: UUID, client_id: str) -> ServiceAccountCrdConfig` | `POST /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}/rotate-secret` | [`ServiceAccountCrdConfig`](hyperfluid/models/service_account_crd_config.py) |
-| `client.service_accounts.list_attributes(organization_id: UUID, service_account_id: UUID) -> ServiceAccountAttributesResponse` | `GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | [`ServiceAccountAttributesResponse`](hyperfluid/models/service_account_attributes_response.py) |
-| `client.service_accounts.update_attributes(organization_id: UUID, service_account_id: UUID, *, attributes: list[str]) -> None` | `PUT /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | nothing |
-| `client.service_accounts.create_attribute(organization_id: UUID, service_account_id: UUID, *, attribute: str) -> None` | `POST /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | nothing |
-| `client.service_accounts.delete_attribute(organization_id: UUID, service_account_id: UUID, attribute: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes/{attribute}` | nothing |
 | `client.service_accounts.list(organization_id: UUID, *, name=...) -> ListServiceAccountsResponseData` | `GET /api/v1/orgs/{organization_id}/service-accounts` | [`ListServiceAccountsResponseData`](hyperfluid/models/list_service_accounts_response_data.py) |
 | `client.service_accounts.download(organization_id: UUID, service_account_id: UUID) -> DownloadServiceAccountResponse` | `GET /api/v1/orgs/{organization_id}/service-accounts/{service_account_id}/download` | [`DownloadServiceAccountResponse`](hyperfluid/models/download_service_account_response.py) |
+
+### Service accounts attributes
+
+[`client.service_accounts.attributes`](hyperfluid/api/service_accounts_attributes.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.service_accounts.attributes.list(organization_id: UUID, service_account_id: UUID) -> ServiceAccountAttributesResponse` | `GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | [`ServiceAccountAttributesResponse`](hyperfluid/models/service_account_attributes_response.py) |
+| `client.service_accounts.attributes.update(organization_id: UUID, service_account_id: UUID, *, attributes: list[str]) -> None` | `PUT /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | nothing |
+| `client.service_accounts.attributes.create(organization_id: UUID, service_account_id: UUID, *, attribute: str) -> None` | `POST /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | nothing |
+| `client.service_accounts.attributes.delete(organization_id: UUID, service_account_id: UUID, attribute: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes/{attribute}` | nothing |
+
+### Service accounts crd
+
+[`client.service_accounts.crd`](hyperfluid/api/service_accounts_crd.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.service_accounts.crd.create(organization_id: UUID, *, client_id: str, description=..., display_name=..., enabled=..., public_client=..., redirect_uris=..., web_origins=...) -> ServiceAccount` | `POST /api/v1/organizations/{organization_id}/service-accounts/crd` | [`ServiceAccount`](hyperfluid/models/service_account.py) |
+| `client.service_accounts.crd.retrieve(organization_id: UUID, client_id: str) -> ServiceAccountCrdConfig` | `GET /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | [`ServiceAccountCrdConfig`](hyperfluid/models/service_account_crd_config.py) |
+| `client.service_accounts.crd.update(organization_id: UUID, client_id: str, *, enabled: bool, public_client: bool, redirect_uris: list[str], web_origins: list[str], description=...) -> ServiceAccountCrdConfig` | `PUT /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | [`ServiceAccountCrdConfig`](hyperfluid/models/service_account_crd_config.py) |
+| `client.service_accounts.crd.delete(organization_id: UUID, client_id: str) -> None` | `DELETE /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | nothing |
+| `client.service_accounts.crd.rotate_secret(organization_id: UUID, client_id: str) -> ServiceAccountCrdConfig` | `POST /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}/rotate-secret` | [`ServiceAccountCrdConfig`](hyperfluid/models/service_account_crd_config.py) |
 
 ## Service links
 
@@ -1482,6 +1913,14 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.super_catalog_handlers.list_data_dock_catalogs(data_dock_id: UUID) -> list[DataDockCatalogInfo]` | `GET /api/v1/data-docks/{data_dock_id}/catalogs` | [`DataDockCatalogInfo`](hyperfluid/models/data_dock_catalog_info.py) list |
 | `client.super_catalog_handlers.create_data_dock_catalog(data_dock_id: UUID, *, kind: DataDockCatalogKind, name: str, bucket_name=..., connection_secret_name=..., managed_postgresql_user_id=...) -> CreateDataDockCatalogResponse` | `POST /api/v1/data-docks/{data_dock_id}/catalogs` | [`CreateDataDockCatalogResponse`](hyperfluid/models/create_data_dock_catalog_response.py) |
 | `client.super_catalog_handlers.delete_data_dock_catalog(data_dock_id: UUID, catalog_name: str) -> None` | `DELETE /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | nothing |
+
+## Super data access handlers
+
+[`client.super_data_access_handlers`](hyperfluid/api/super_data_access_handlers.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.super_data_access_handlers.retrieve_org_data_dock_data_access_effective(organization_id: UUID, data_dock_id: UUID, *, catalog: str, schema: str, table: str) -> EffectiveDataAccessResponse` | `GET /api/v1/orgs/{organization_id}/data-docks/{data_dock_id}/data-access/effective` | [`EffectiveDataAccessResponse`](hyperfluid/models/effective_data_access_response.py) |
 
 ## Super internet exposure handlers
 
@@ -1523,13 +1962,27 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.support.list_tickets(organization_id: UUID, *, status=...) -> list[SupportTicketResponse]` | `GET /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) list |
-| `client.support.create_ticket(organization_id: UUID, *, body_markdown: str, subject: str, category=..., harbor_id=..., hyperfluid_version=..., priority=..., resource_id=..., resource_kind=...) -> SupportTicketResponse` | `POST /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) |
-| `client.support.retrieve_ticket(organization_id: UUID, ticket_id: UUID) -> SupportTicketResponse` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) |
-| `client.support.list_ticket_events(organization_id: UUID, ticket_id: UUID) -> list[SupportTicketEventResponse]` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/events` | [`SupportTicketEventResponse`](hyperfluid/models/support_ticket_event_response.py) list |
-| `client.support.list_ticket_messages(organization_id: UUID, ticket_id: UUID) -> list[SupportTicketMessageResponse]` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages` | [`SupportTicketMessageResponse`](hyperfluid/models/support_ticket_message_response.py) list |
-| `client.support.create_ticket_message(organization_id: UUID, ticket_id: UUID, *, body_markdown: str) -> SupportTicketMessageResponse` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages` | [`SupportTicketMessageResponse`](hyperfluid/models/support_ticket_message_response.py) |
-| `client.support.status_ticket(organization_id: UUID, ticket_id: UUID, *, status: TicketStatus) -> SupportTicketResponse` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/status` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) |
+
+### Support tickets
+
+[`client.support.tickets`](hyperfluid/api/support_tickets.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.support.tickets.list(organization_id: UUID, *, status=...) -> list[SupportTicketResponse]` | `GET /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) list |
+| `client.support.tickets.create(organization_id: UUID, *, body_markdown: str, subject: str, category=..., harbor_id=..., hyperfluid_version=..., priority=..., resource_id=..., resource_kind=...) -> SupportTicketResponse` | `POST /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) |
+| `client.support.tickets.retrieve(organization_id: UUID, ticket_id: UUID) -> SupportTicketResponse` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) |
+| `client.support.tickets.list_events(organization_id: UUID, ticket_id: UUID) -> list[SupportTicketEventResponse]` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/events` | [`SupportTicketEventResponse`](hyperfluid/models/support_ticket_event_response.py) list |
+| `client.support.tickets.status(organization_id: UUID, ticket_id: UUID, *, status: TicketStatus) -> SupportTicketResponse` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/status` | [`SupportTicketResponse`](hyperfluid/models/support_ticket_response.py) |
+
+#### Support tickets messages
+
+[`client.support.tickets.messages`](hyperfluid/api/support_tickets_messages.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.support.tickets.messages.list(organization_id: UUID, ticket_id: UUID) -> list[SupportTicketMessageResponse]` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages` | [`SupportTicketMessageResponse`](hyperfluid/models/support_ticket_message_response.py) list |
+| `client.support.tickets.messages.create(organization_id: UUID, ticket_id: UUID, *, body_markdown: str) -> SupportTicketMessageResponse` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages` | [`SupportTicketMessageResponse`](hyperfluid/models/support_ticket_message_response.py) |
 
 ## Table classifications
 
@@ -1550,10 +2003,7 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.terraform_registry.retrieve_terraform() -> DiscoveryResponse` | `GET /.well-known/terraform.json` | [`DiscoveryResponse`](hyperfluid/models/discovery_response.py) |
-| `client.terraform_registry.download_artifact(version: str, filename: str) -> None` | `GET /downloads/terraform-provider/{version}/{filename}` | nothing |
 | `client.terraform_registry.list_provider_versions(namespace: str, provider_type: str) -> VersionsResponse` | `GET /v1/providers/{namespace}/{provider_type}/versions` | [`VersionsResponse`](hyperfluid/models/versions_response.py) |
-| `client.terraform_registry.download(namespace: str, provider_type: str, version: str, os: str, arch: str) -> DownloadResponse` | `GET /v1/providers/{namespace}/{provider_type}/{version}/download/{os}/{arch}` | [`DownloadResponse`](hyperfluid/models/download_response.py) |
 
 ## Token usage
 
@@ -1565,8 +2015,15 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.token_usage.list_by_principal(organization_id: UUID, *, range=..., source=...) -> list[PrincipalUsage]` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/by-principal` | [`PrincipalUsage`](hyperfluid/models/principal_usage.py) list |
 | `client.token_usage.retrieve_report(organization_id: UUID, *, range=...) -> bytes` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/report.pdf` | bytes |
 | `client.token_usage.retrieve_summary(organization_id: UUID, *, range=..., source=...) -> UsageSummary` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/summary` | [`UsageSummary`](hyperfluid/models/usage_summary.py) |
-| `client.token_usage.list_timeseries_by_model(organization_id: UUID, *, range=..., source=...) -> list[ModelUsageTimePoint]` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model` | [`ModelUsageTimePoint`](hyperfluid/models/model_usage_time_point.py) list |
-| `client.token_usage.list_timeseries_by_principal(organization_id: UUID, *, range=..., source=...) -> list[PrincipalUsageTimePoint]` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal` | [`PrincipalUsageTimePoint`](hyperfluid/models/principal_usage_time_point.py) list |
+
+### Token usage timeseries
+
+[`client.token_usage.timeseries`](hyperfluid/api/token_usage_timeseries.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.token_usage.timeseries.list_by_model(organization_id: UUID, *, range=..., source=...) -> list[ModelUsageTimePoint]` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model` | [`ModelUsageTimePoint`](hyperfluid/models/model_usage_time_point.py) list |
+| `client.token_usage.timeseries.list_by_principal(organization_id: UUID, *, range=..., source=...) -> list[PrincipalUsageTimePoint]` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal` | [`PrincipalUsageTimePoint`](hyperfluid/models/principal_usage_time_point.py) list |
 
 ## Trino connectors
 
@@ -1604,6 +2061,30 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | --- | --- | --- |
 | `client.verify_signup_request.verify_signup_request(id: UUID, *, code: str) -> None` | `POST /api/v1/signup-requests/{id}/verify` | nothing |
 
+## Virtual machine users
+
+[`client.virtual_machine_users`](hyperfluid/api/virtual_machine_users.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.virtual_machine_users.list_organization_virtual_machine_users(organization_id: UUID, vm_id: UUID, *, page=..., limit=..., search=...) -> VirtualMachineUsersListOrganizationVirtualMachineUsersPage` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users` | [`VirtualMachineUsersPage`](hyperfluid/models/virtual_machine_users_page.py) pages of [`VirtualMachineUserResponse`](hyperfluid/models/virtual_machine_user_response.py) |
+| `client.virtual_machine_users.create_crd(organization_id: UUID, vm_id: UUID, *, username: str, generate_password=..., ssh_public_key_secret_name=..., tags=...) -> VirtualMachineUserResponse` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/crd` | [`VirtualMachineUserResponse`](hyperfluid/models/virtual_machine_user_response.py) |
+| `client.virtual_machine_users.retrieve_organization_virtual_machine_user(organization_id: UUID, vm_id: UUID, user_id: UUID) -> VirtualMachineUserResponse` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](hyperfluid/models/virtual_machine_user_response.py) |
+| `client.virtual_machine_users.delete_organization_virtual_machine_user_crd(organization_id: UUID, vm_id: UUID, user_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd` | nothing |
+
+## Virtual machines
+
+[`client.virtual_machines`](hyperfluid/api/virtual_machines.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.virtual_machines.list(organization_id: UUID, harbor_id: UUID, *, page=..., limit=..., search=...) -> VirtualMachinesListPage` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines` | [`VirtualMachinesPage`](hyperfluid/models/virtual_machines_page.py) pages of [`VirtualMachineResponse`](hyperfluid/models/virtual_machine_response.py) |
+| `client.virtual_machines.create_crd(organization_id: UUID, harbor_id: UUID, *, cpu: str, disk: str, image_key: str, image_source_ref: str, memory: str, name: str, description=..., running=..., tags=..., user_data_secret_name=...) -> VirtualMachineResponse` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd` | [`VirtualMachineResponse`](hyperfluid/models/virtual_machine_response.py) |
+| `client.virtual_machines.retrieve_image_catalog(organization_id: UUID, harbor_id: UUID) -> VirtualMachineImageCatalog` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/image-catalog` | [`VirtualMachineImageCatalog`](hyperfluid/models/virtual_machine_image_catalog.py) |
+| `client.virtual_machines.retrieve(organization_id: UUID, instance_id: UUID) -> VirtualMachineResponse` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}` | [`VirtualMachineResponse`](hyperfluid/models/virtual_machine_response.py) |
+| `client.virtual_machines.delete_crd(organization_id: UUID, instance_id: UUID) -> None` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+| `client.virtual_machines.update_crd(organization_id: UUID, instance_id: UUID, *, description=..., remove_install_media=..., running=..., tags=...) -> None` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+
 ## Workload security
 
 [`client.workload_security`](hyperfluid/api/workload_security.py)
@@ -1613,13 +2094,27 @@ marks optional keyword arguments. Models are in [`hyperfluid/models`](hyperfluid
 | `client.workload_security.list_flows(organization_id: UUID, harbor_id: UUID) -> ObservedFlows` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/flows` | [`ObservedFlows`](hyperfluid/models/observed_flows.py) |
 | `client.workload_security.list_map_badges(organization_id: UUID, harbor_id: UUID) -> list[MapBadge]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/map-badges` | [`MapBadge`](hyperfluid/models/map_badge.py) list |
 | `client.workload_security.list_restarts(organization_id: UUID, harbor_id: UUID, *, window=...) -> list[RestartRow]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/restarts` | [`RestartRow`](hyperfluid/models/restart_row.py) list |
-| `client.workload_security.list_workloads(organization_id: UUID, harbor_id: UUID) -> list[WorkloadRow]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads` | [`WorkloadRow`](hyperfluid/models/workload_row.py) list |
-| `client.workload_security.retrieve_workload(organization_id: UUID, harbor_id: UUID, namespace: str, kind: WorkloadKind, name: str) -> WorkloadDetail` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}` | [`WorkloadDetail`](hyperfluid/models/workload_detail.py) |
 | `client.workload_security.retrieve_image(organization_id: UUID, digest: str) -> ImageScanDetail` | `GET /api/v1/organizations/{organization_id}/workload-security/images/{digest}` | [`ImageScanDetail`](hyperfluid/models/image_scan_detail.py) |
 | `client.workload_security.retrieve_overview(organization_id: UUID) -> OrganizationWorkloadView` | `GET /api/v1/organizations/{organization_id}/workload-security/overview` | [`OrganizationWorkloadView`](hyperfluid/models/organization_workload_view.py) |
 | `client.workload_security.rescan(organization_id: UUID, body: OrgRescanRequestBody) -> RescanResponse` | `POST /api/v1/organizations/{organization_id}/workload-security/rescan` | [`RescanResponse`](hyperfluid/models/rescan_response.py) |
-| `client.workload_security.list_settings(organization_id: UUID) -> OrgWorkloadScanSettingsResponse` | `GET /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](hyperfluid/models/org_workload_scan_settings_response.py) |
-| `client.workload_security.update_settings(organization_id: UUID, *, scan_interval_hours=...) -> OrgWorkloadScanSettingsResponse` | `PUT /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](hyperfluid/models/org_workload_scan_settings_response.py) |
+
+### Workload security settings
+
+[`client.workload_security.settings`](hyperfluid/api/workload_security_settings.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.workload_security.settings.list(organization_id: UUID) -> OrgWorkloadScanSettingsResponse` | `GET /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](hyperfluid/models/org_workload_scan_settings_response.py) |
+| `client.workload_security.settings.update(organization_id: UUID, *, scan_interval_hours=...) -> OrgWorkloadScanSettingsResponse` | `PUT /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](hyperfluid/models/org_workload_scan_settings_response.py) |
+
+### Workload security workloads
+
+[`client.workload_security.workloads`](hyperfluid/api/workload_security_workloads.py)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.workload_security.workloads.list(organization_id: UUID, harbor_id: UUID) -> list[WorkloadRow]` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads` | [`WorkloadRow`](hyperfluid/models/workload_row.py) list |
+| `client.workload_security.workloads.retrieve(organization_id: UUID, harbor_id: UUID, namespace: str, kind: WorkloadKind, name: str) -> WorkloadDetail` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}` | [`WorkloadDetail`](hyperfluid/models/workload_detail.py) |
 
 ## Workstation templates
 

@@ -7,12 +7,16 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .autoscaling_spec import AutoscalingSpec
     from .bucket_ref_spec_response import BucketRefSpecResponse
     from .container_app_metrics import ContainerAppMetrics
     from .container_app_port_response import ContainerAppPortResponse
     from .custom_domain_response import CustomDomainResponse
     from .env_var_spec_response import EnvVarSpecResponse
     from .file_mount_response import FileMountResponse
+    from .image_source import ImageSource
+    from .image_source_status import ImageSourceStatus
+    from .init_container_response import InitContainerResponse
     from .persistence_response import PersistenceResponse
     from .resource_mode import ResourceMode
     from .resource_tier import ResourceTier
@@ -81,6 +85,15 @@ class ContainerAppCrdSpecResponse(BaseModel):
     Computed on the server, so clients never need their own copy of this
     check."""
 
+    alert_on_sync_failure: bool | None = None
+    """With `image_source`: whether the default "Git sync failed" alert rule
+    is wanted."""
+
+    args: list[str] | None = None
+    """Main container arguments override. Empty = the image's CMD."""
+
+    autoscaling: AutoscalingSpec | None = None
+
     bonus_cpu_millis: int | None = None
     """The free burst above the sold envelope, in millicores
     (`cpu_limit millis - entitlement_cpu_millis`), read directly off the live
@@ -88,6 +101,9 @@ class ContainerAppCrdSpecResponse(BaseModel):
     would be undefined for a `resource_tier: null` app. `None` when the spec
     renders no explicit CPU limit (nothing to compute a ceiling from) or failed
     to parse."""
+
+    command: list[str] | None = None
+    """Main container entrypoint override. Empty = the image's ENTRYPOINT."""
 
     cpu_limit: str | None = None
 
@@ -105,6 +121,19 @@ class ContainerAppCrdSpecResponse(BaseModel):
     health_check_path: str | None = None
 
     health_check_port: int | None = None
+
+    image_digest: str | None = None
+    """Digest the main image is pinned to, when there is one."""
+
+    image_source: ImageSource | None = None
+
+    image_source_status: ImageSourceStatus | None = None
+
+    init_containers: list[InitContainerResponse] | None = None
+    """Init containers, run to completion (in order) before the main
+    container starts. Defaults to empty so a newer hfctl (or any other
+    generated client) talking to a server that predates this field does
+    not fail to deserialize the response."""
 
     memory_limit: str | None = None
 

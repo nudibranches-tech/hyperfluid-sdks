@@ -18,7 +18,6 @@ class WorkloadKind(StrEnum):
     APP_INSTANCE = "AppInstance"
     PIPELINE = "Pipeline"
     AIRFLOW = "Airflow"
-    DAGSTER = "Dagster"
     COMPUTE_DOCK = "ComputeDock"
     DEV_WORKSTATION = "DevWorkstation"
     AI_AGENT = "AiAgent"
@@ -40,7 +39,6 @@ WorkloadKindLiteral: t.TypeAlias = t.Literal[
     "AppInstance",
     "Pipeline",
     "Airflow",
-    "Dagster",
     "ComputeDock",
     "DevWorkstation",
     "AiAgent",

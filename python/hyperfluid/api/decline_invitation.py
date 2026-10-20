@@ -42,6 +42,7 @@ class AsyncDeclineInvitation(ApiBaseAsync):
                 path_params={
                     "token": token,
                 },
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -89,6 +90,7 @@ class DeclineInvitation(ApiBaseSync):
                 path_params={
                     "token": token,
                 },
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },

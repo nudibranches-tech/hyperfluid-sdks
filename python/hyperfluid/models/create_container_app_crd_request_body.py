@@ -7,12 +7,15 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
+    from .autoscaling_spec import AutoscalingSpec
     from .container_app_metrics import ContainerAppMetrics
     from .container_app_port_input import ContainerAppPortInput
     from .custom_domain_input import CustomDomainInput
     from .custom_resource_input import CustomResourceInput
     from .env_var_input import EnvVarInput
     from .file_mount_input import FileMountInput
+    from .image_source import ImageSource
+    from .init_container_input import InitContainerInput
     from .persistence_input import PersistenceInput
     from .resource_mode import ResourceMode
     from .resource_tier import ResourceTier
@@ -25,12 +28,23 @@ class CreateContainerAppCrdRequestBody(BaseModel):
 
     enabled: bool
 
-    image_repository: str
-
-    image_tag: str
-
     name: str
-    """Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen."""
+    """Display name shown in the console, at most 255 characters. Several apps
+    may share one; only `slug` is unique."""
+
+    alert_on_sync_failure: bool | None | Unset = UNSET
+    """With `image_source`: whether to create the default "Git sync failed"
+    alert rule. Absent means yes."""
+
+    args: list[str] | None = None
+    """Arguments passed to the main container's entrypoint. Empty (or omitted)
+    keeps the image's CMD."""
+
+    autoscaling: AutoscalingSpec | None | Unset = UNSET
+
+    command: list[str] | None = None
+    """Entrypoint of the main container. Empty (or omitted) keeps the image's
+    ENTRYPOINT."""
 
     custom_domains: list[CustomDomainInput] | None = None
     """Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
@@ -39,6 +53,10 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     ownership verification."""
 
     custom_resources: CustomResourceInput | None | Unset = UNSET
+
+    description: str | None | Unset = UNSET
+    """Free-text description, at most 1000 characters. A blank value is the
+    same as leaving it out."""
 
     env: list[EnvVarInput] | None = None
 
@@ -60,6 +78,19 @@ class CreateContainerAppCrdRequestBody(BaseModel):
 
     image_pull_secrets: list[str] | None = None
     """Names of secrets from the secret store to use as image pull secrets."""
+
+    image_repository: str | None = None
+    """Required unless `image_source` is set, and refused with it."""
+
+    image_source: ImageSource | None | Unset = UNSET
+
+    image_tag: str | None = None
+    """Required unless `image_source` is set, and refused with it."""
+
+    init_containers: list[InitContainerInput] | None = None
+    """Init containers, run to completion (in order) before the main
+    container starts. Each inherits the app's resolved env and persistent
+    volumes by default. Capped at 4 entries."""
 
     metrics: ContainerAppMetrics | None | Unset = UNSET
 
@@ -85,3 +116,13 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     resource_tier: ResourceTier | None | Unset = UNSET
 
     secret_refs: list[SecretRefInput] | None = None
+
+    slug: str | None | Unset = UNSET
+    """The app's identifier, unique in its environment, used in its URL and
+    Kubernetes resource names; it cannot change later. Lowercase letters,
+    digits and single hyphens, not starting or ending with a hyphen, at most
+    49 characters. Derived from `name` when omitted, so a `name` that is
+    already a valid slug is used as is."""
+
+    tags: list[str] | None = None
+    """Tags shown on the app: at most 20, none blank, each at most 64 characters."""

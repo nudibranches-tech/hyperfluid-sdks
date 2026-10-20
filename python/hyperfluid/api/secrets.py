@@ -22,6 +22,14 @@ from ..models import (
     UpdateSecretRequestBody,
 )
 from ..serialization import UNSET, Unset, to_json_value
+from ._pages import (
+    AsyncSecretsListPage,
+    SecretsListPage,
+)
+from ._pagination import (
+    AsyncPaginator,
+    OffsetPaging,
+)
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from .common import (
     ApiBaseAsync,
@@ -42,7 +50,7 @@ class AsyncSecrets(ApiBaseAsync):
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncSecretsWithRawResponse(self)
 
-    async def list(
+    def list(
         self,
         organization_id: UUID,
         *,
@@ -57,40 +65,50 @@ class AsyncSecrets(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> ListSecretsResponse:
-        """`GET /api/v1/organizations/{organization_id}/secrets`.
+    ) -> AsyncPaginator[SecretMetadataResponse, AsyncSecretsListPage]:
+        """`GET /api/v1/organizations/{organization_id}/secrets`: the first page, iterate it for every item.
 
-        :param prefix: Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`)."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/secrets",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "name": name,
-                        "tag": tag,
-                        "prefix": prefix,
-                        "secret_type": secret_type,
-                        "limit": limit,
-                        "offset": offset,
+        :param prefix: Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it; its sub-folders come back as `common_prefixes`."""
+
+        async def fetch(page_param: int | None) -> ListSecretsResponse:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/secrets",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "name": name,
+                            "tag": tag,
+                            "prefix": prefix,
+                            "secret_type": secret_type,
+                            "limit": limit,
+                            "offset": page_param,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, ListSecretsResponse)
+
+        paging = OffsetPaging[ListSecretsResponse, SecretMetadataResponse](
+            items=lambda body: body.secrets,
+            total=lambda body: body.total,
         )
-        return decode_response(response, ListSecretsResponse)
+        return AsyncPaginator(
+            lambda: AsyncSecretsListPage._first(fetch, offset, paging)
+        )
 
     async def create(
         self,
@@ -158,7 +176,7 @@ class AsyncSecrets(ApiBaseAsync):
     ) -> CountSecretsResponse:
         """`GET /api/v1/organizations/{organization_id}/secrets/count`.
 
-        :param prefix: Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`)."""
+        :param prefix: Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, not those of its sub-folders."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -421,40 +439,48 @@ class Secrets(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> ListSecretsResponse:
-        """`GET /api/v1/organizations/{organization_id}/secrets`.
+    ) -> SecretsListPage:
+        """`GET /api/v1/organizations/{organization_id}/secrets`: the first page, iterate it for every item.
 
-        :param prefix: Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`)."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/secrets",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "name": name,
-                        "tag": tag,
-                        "prefix": prefix,
-                        "secret_type": secret_type,
-                        "limit": limit,
-                        "offset": offset,
+        :param prefix: Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it; its sub-folders come back as `common_prefixes`."""
+
+        def fetch(page_param: int | None) -> ListSecretsResponse:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/secrets",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "name": name,
+                            "tag": tag,
+                            "prefix": prefix,
+                            "secret_type": secret_type,
+                            "limit": limit,
+                            "offset": page_param,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, ListSecretsResponse)
+
+        paging = OffsetPaging[ListSecretsResponse, SecretMetadataResponse](
+            items=lambda body: body.secrets,
+            total=lambda body: body.total,
         )
-        return decode_response(response, ListSecretsResponse)
+        return SecretsListPage._first(fetch, offset, paging)
 
     def create(
         self,
@@ -522,7 +548,7 @@ class Secrets(ApiBaseSync):
     ) -> CountSecretsResponse:
         """`GET /api/v1/organizations/{organization_id}/secrets/count`.
 
-        :param prefix: Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`)."""
+        :param prefix: Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the secrets directly in it, not those of its sub-folders."""
         response = self._request(
             ApiRequest(
                 method="get",

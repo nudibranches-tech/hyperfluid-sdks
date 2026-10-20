@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import builtins
+import functools
 import typing as t
 from datetime import datetime
 from uuid import UUID
@@ -13,23 +14,14 @@ from ..models import (
     CountRefRequest,
     CreatePipelineRequestV2,
     CreateRefRequest,
-    GetRunResponse,
-    ListRunsResponse,
-    LogLevel,
-    LogStream,
-    MetricsRange,
     PipelineDetailResponse,
     PipelineResponseData,
     PipelinesPage,
-    PipelinesStats,
-    PipelineStats,
     PipelineStatusFilter,
     Ref,
     RefreshCredentialsSummary,
     RefStatus,
     RefStatusLiteral,
-    ResourceLogsResponse,
-    SearchMode,
     TestImapConnectionRequest,
     TestImapConnectionResponse,
     UpdatePipelineConfigRequest,
@@ -37,6 +29,14 @@ from ..models import (
     UpdateRefRequest,
 )
 from ..serialization import UNSET, Unset, to_json_value
+from ._pages import (
+    AsyncPipelinesListPage,
+    PipelinesListPage,
+)
+from ._pagination import (
+    AsyncPaginator,
+    PagePaging,
+)
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from .common import (
     ApiBaseAsync,
@@ -46,6 +46,18 @@ from .common import (
     decode_response,
     encode_path_param,
     serialize_query_params,
+)
+from .pipelines_runs import (
+    AsyncPipelinesRuns,
+    AsyncPipelinesRunsWithRawResponse,
+    PipelinesRuns,
+    PipelinesRunsWithRawResponse,
+)
+from .pipelines_stats_api import (
+    AsyncPipelinesStatsApi,
+    AsyncPipelinesStatsApiWithRawResponse,
+    PipelinesStatsApi,
+    PipelinesStatsApiWithRawResponse,
 )
 
 
@@ -57,7 +69,17 @@ class AsyncPipelines(ApiBaseAsync):
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncPipelinesWithRawResponse(self)
 
-    async def list(
+    @functools.cached_property
+    def runs(self) -> AsyncPipelinesRuns:
+        """The runs API."""
+        return AsyncPipelinesRuns(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def stats(self) -> AsyncPipelinesStatsApi:
+        """The stats API."""
+        return AsyncPipelinesStatsApi(self._cfg, self._httpx_client)
+
+    def list(
         self,
         organization_id: UUID,
         *,
@@ -71,83 +93,53 @@ class AsyncPipelines(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> PipelinesPage:
-        """`GET /api/v1/organizations/{organization_id}/pipelines`.
+    ) -> AsyncPaginator[PipelineResponseData, AsyncPipelinesListPage]:
+        """`GET /api/v1/organizations/{organization_id}/pipelines`: the first page, iterate it for every item.
 
         :param page: Zero-based page index. Absent or omitted defaults to the first page.
         :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
         :param search: Case-insensitive substring match on the pipeline name. Absent matches every name.
         :param status: Filter by suspend state. Absent behaves like `all`.
-        :param harbor_id: Restrict to one harbor of this organization (exact match). Absent matches every pipeline in the org."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "page": page,
-                        "limit": limit,
-                        "search": search,
-                        "status": status,
-                        "harbor_id": harbor_id,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, PipelinesPage)
+        :param harbor_id: Restrict to one harbor of this organization (exact match). Absent matches every pipeline in the org. The request is authorized against this harbor when it is given and against the whole organization when it is not, so a grant scoped to one harbor admits only a request that names that harbor."""
 
-    async def get_pipelines_stats(
-        self,
-        organization_id: UUID,
-        *,
-        harbor_id: UUID | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> PipelinesStats:
-        """`GET /api/v1/organizations/{organization_id}/pipelines/stats`.
-
-        :param harbor_id: Restrict the counts and `recent` rows to one harbor of this organization (exact match). Absent covers the whole org."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines/stats",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "harbor_id": harbor_id,
+        async def fetch(page_param: int | None) -> PipelinesPage:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/pipelines",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "page": page_param,
+                            "limit": limit,
+                            "search": search,
+                            "status": status,
+                            "harbor_id": harbor_id,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, PipelinesPage)
+
+        paging = PagePaging[PipelinesPage, PipelineResponseData](
+            items=lambda body: body.data,
+            first_page=0,
         )
-        return decode_response(response, PipelinesStats)
+        return AsyncPaginator(
+            lambda: AsyncPipelinesListPage._first(fetch, page, paging)
+        )
 
     async def test_imap_connection(
         self,
@@ -384,7 +376,9 @@ class AsyncPipelines(ApiBaseAsync):
         - `200` with the per-connection backing sources on success
         - `404` if neither the DB row nor the CRD for the pipeline exists
         - `409` if the pipeline currently has a run in `Running` status — swapping
-           creds out from under a running task would corrupt the in-flight transfer"""
+           creds out from under a running task would corrupt the in-flight transfer
+        - `409` if the pipeline's CR runs outside its environment's namespace, where
+           no refresh can reach it; deleting the pipeline and creating it again can"""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -494,195 +488,6 @@ class AsyncPipelines(ApiBaseAsync):
             )
         )
 
-    async def list_runs(
-        self,
-        organization_id: UUID,
-        pipeline_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> ListRunsResponse:
-        """`GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "pipeline_id": encode_path_param(
-                        "pipeline_id", pipeline_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, ListRunsResponse)
-
-    async def retrieve_run(
-        self,
-        organization_id: UUID,
-        pipeline_id: UUID,
-        run_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> GetRunResponse:
-        """`GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "pipeline_id": encode_path_param(
-                        "pipeline_id", pipeline_id, "simple", False
-                    ),
-                    "run_id": encode_path_param("run_id", run_id, "simple", False),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, GetRunResponse)
-
-    async def list_run_logs(
-        self,
-        organization_id: UUID,
-        pipeline_id: UUID,
-        run_id: UUID,
-        *,
-        range: MetricsRange | None = None,
-        search: str | None = None,
-        search_mode: SearchMode | None = None,
-        pod: str | None = None,
-        container: str | None = None,
-        stream: LogStream | None = None,
-        level: LogLevel | None = None,
-        start: int | None = None,
-        end: int | None = None,
-        limit: int | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> ResourceLogsResponse:
-        """List the logs of one pipeline run, newest first.
-
-        Scoped to the pod that executed the run, so the `pod` query parameter is
-        accepted (the shared logs parameter set) but **ignored** — the run already
-        pins exactly one pod. `search`, `level`, `container`, `stream` and `limit`
-        all apply. The query window defaults to the run's own span, so no `range`
-        or `start`/`end` is needed to read an old run; supplying both `start` and
-        `end` overrides it.
-
-        :param search: Optional free-text search term, matched against the log message. Embedded as an escaped, case-insensitive LogsQL regex filter — never raw query syntax. Interpreted according to `search_mode`.
-        :param search_mode: How to interpret `search`: `text` (default, case-insensitive substring) or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
-        :param pod: Optional exact `kubernetes.pod_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
-        :param container: Optional exact `kubernetes.container_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
-        :param stream: Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact `stream:="…"` LogsQL filter.
-        :param level: Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
-        :param start: Optional custom window start (unix epoch SECONDS). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
-        :param end: Optional custom window end (unix epoch SECONDS). See `start`. May be slightly in the future (client clock slack); it is clamped to "now".
-        :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500)."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "pipeline_id": encode_path_param(
-                        "pipeline_id", pipeline_id, "simple", False
-                    ),
-                    "run_id": encode_path_param("run_id", run_id, "simple", False),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "range": range,
-                        "search": search,
-                        "search_mode": search_mode,
-                        "pod": pod,
-                        "container": container,
-                        "stream": stream,
-                        "level": level,
-                        "start": start,
-                        "end": end,
-                        "limit": limit,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, ResourceLogsResponse)
-
-    async def get_pipeline_stats(
-        self,
-        organization_id: UUID,
-        pipeline_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> PipelineStats:
-        """`GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "pipeline_id": encode_path_param(
-                        "pipeline_id", pipeline_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, PipelineStats)
-
     async def suspend(
         self,
         organization_id: UUID,
@@ -768,10 +573,10 @@ class AsyncPipelines(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> str:
-        """`GET /api/v1/refs/count`."""
+        """`POST /api/v1/refs/count`."""
         response = await self._request(
             ApiRequest(
-                method="get",
+                method="post",
                 path="/api/v1/refs/count",
                 json_body=to_json_value(
                     CountRefRequest(
@@ -951,10 +756,8 @@ class AsyncPipelinesWithRawResponse:
     """The methods of :class:`AsyncPipelines`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncPipelines) -> None:
+        self._resource = resource
         self.list = async_to_raw_response_wrapper(resource.list)
-        self.get_pipelines_stats = async_to_raw_response_wrapper(
-            resource.get_pipelines_stats
-        )
         self.test_imap_connection = async_to_raw_response_wrapper(
             resource.test_imap_connection
         )
@@ -969,12 +772,6 @@ class AsyncPipelinesWithRawResponse:
             resource.count_pipeline_refs
         )
         self.resume = async_to_raw_response_wrapper(resource.resume)
-        self.list_runs = async_to_raw_response_wrapper(resource.list_runs)
-        self.retrieve_run = async_to_raw_response_wrapper(resource.retrieve_run)
-        self.list_run_logs = async_to_raw_response_wrapper(resource.list_run_logs)
-        self.get_pipeline_stats = async_to_raw_response_wrapper(
-            resource.get_pipeline_stats
-        )
         self.suspend = async_to_raw_response_wrapper(resource.suspend)
         self.trigger = async_to_raw_response_wrapper(resource.trigger)
         self.count_refs = async_to_raw_response_wrapper(resource.count_refs)
@@ -982,6 +779,16 @@ class AsyncPipelinesWithRawResponse:
         self.create_many_refs = async_to_raw_response_wrapper(resource.create_many_refs)
         self.update_ref = async_to_raw_response_wrapper(resource.update_ref)
         self.create = async_to_raw_response_wrapper(resource.create)
+
+    @property
+    def runs(self) -> AsyncPipelinesRunsWithRawResponse:
+        """The runs API."""
+        return AsyncPipelinesRunsWithRawResponse(self._resource.runs)
+
+    @property
+    def stats(self) -> AsyncPipelinesStatsApiWithRawResponse:
+        """The stats API."""
+        return AsyncPipelinesStatsApiWithRawResponse(self._resource.stats)
 
 
 class Pipelines(ApiBaseSync):
@@ -991,6 +798,16 @@ class Pipelines(ApiBaseSync):
     def with_raw_response(self) -> PipelinesWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return PipelinesWithRawResponse(self)
+
+    @functools.cached_property
+    def runs(self) -> PipelinesRuns:
+        """The runs API."""
+        return PipelinesRuns(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def stats(self) -> PipelinesStatsApi:
+        """The stats API."""
+        return PipelinesStatsApi(self._cfg, self._httpx_client)
 
     def list(
         self,
@@ -1006,83 +823,51 @@ class Pipelines(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> PipelinesPage:
-        """`GET /api/v1/organizations/{organization_id}/pipelines`.
+    ) -> PipelinesListPage:
+        """`GET /api/v1/organizations/{organization_id}/pipelines`: the first page, iterate it for every item.
 
         :param page: Zero-based page index. Absent or omitted defaults to the first page.
         :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
         :param search: Case-insensitive substring match on the pipeline name. Absent matches every name.
         :param status: Filter by suspend state. Absent behaves like `all`.
-        :param harbor_id: Restrict to one harbor of this organization (exact match). Absent matches every pipeline in the org."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "page": page,
-                        "limit": limit,
-                        "search": search,
-                        "status": status,
-                        "harbor_id": harbor_id,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, PipelinesPage)
+        :param harbor_id: Restrict to one harbor of this organization (exact match). Absent matches every pipeline in the org. The request is authorized against this harbor when it is given and against the whole organization when it is not, so a grant scoped to one harbor admits only a request that names that harbor."""
 
-    def get_pipelines_stats(
-        self,
-        organization_id: UUID,
-        *,
-        harbor_id: UUID | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> PipelinesStats:
-        """`GET /api/v1/organizations/{organization_id}/pipelines/stats`.
-
-        :param harbor_id: Restrict the counts and `recent` rows to one harbor of this organization (exact match). Absent covers the whole org."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines/stats",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "harbor_id": harbor_id,
+        def fetch(page_param: int | None) -> PipelinesPage:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/pipelines",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "page": page_param,
+                            "limit": limit,
+                            "search": search,
+                            "status": status,
+                            "harbor_id": harbor_id,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, PipelinesPage)
+
+        paging = PagePaging[PipelinesPage, PipelineResponseData](
+            items=lambda body: body.data,
+            first_page=0,
         )
-        return decode_response(response, PipelinesStats)
+        return PipelinesListPage._first(fetch, page, paging)
 
     def test_imap_connection(
         self,
@@ -1319,7 +1104,9 @@ class Pipelines(ApiBaseSync):
         - `200` with the per-connection backing sources on success
         - `404` if neither the DB row nor the CRD for the pipeline exists
         - `409` if the pipeline currently has a run in `Running` status — swapping
-           creds out from under a running task would corrupt the in-flight transfer"""
+           creds out from under a running task would corrupt the in-flight transfer
+        - `409` if the pipeline's CR runs outside its environment's namespace, where
+           no refresh can reach it; deleting the pipeline and creating it again can"""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -1429,195 +1216,6 @@ class Pipelines(ApiBaseSync):
             )
         )
 
-    def list_runs(
-        self,
-        organization_id: UUID,
-        pipeline_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> ListRunsResponse:
-        """`GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "pipeline_id": encode_path_param(
-                        "pipeline_id", pipeline_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, ListRunsResponse)
-
-    def retrieve_run(
-        self,
-        organization_id: UUID,
-        pipeline_id: UUID,
-        run_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> GetRunResponse:
-        """`GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "pipeline_id": encode_path_param(
-                        "pipeline_id", pipeline_id, "simple", False
-                    ),
-                    "run_id": encode_path_param("run_id", run_id, "simple", False),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, GetRunResponse)
-
-    def list_run_logs(
-        self,
-        organization_id: UUID,
-        pipeline_id: UUID,
-        run_id: UUID,
-        *,
-        range: MetricsRange | None = None,
-        search: str | None = None,
-        search_mode: SearchMode | None = None,
-        pod: str | None = None,
-        container: str | None = None,
-        stream: LogStream | None = None,
-        level: LogLevel | None = None,
-        start: int | None = None,
-        end: int | None = None,
-        limit: int | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> ResourceLogsResponse:
-        """List the logs of one pipeline run, newest first.
-
-        Scoped to the pod that executed the run, so the `pod` query parameter is
-        accepted (the shared logs parameter set) but **ignored** — the run already
-        pins exactly one pod. `search`, `level`, `container`, `stream` and `limit`
-        all apply. The query window defaults to the run's own span, so no `range`
-        or `start`/`end` is needed to read an old run; supplying both `start` and
-        `end` overrides it.
-
-        :param search: Optional free-text search term, matched against the log message. Embedded as an escaped, case-insensitive LogsQL regex filter — never raw query syntax. Interpreted according to `search_mode`.
-        :param search_mode: How to interpret `search`: `text` (default, case-insensitive substring) or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
-        :param pod: Optional exact `kubernetes.pod_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
-        :param container: Optional exact `kubernetes.container_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
-        :param stream: Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact `stream:="…"` LogsQL filter.
-        :param level: Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
-        :param start: Optional custom window start (unix epoch SECONDS). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
-        :param end: Optional custom window end (unix epoch SECONDS). See `start`. May be slightly in the future (client clock slack); it is clamped to "now".
-        :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500)."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "pipeline_id": encode_path_param(
-                        "pipeline_id", pipeline_id, "simple", False
-                    ),
-                    "run_id": encode_path_param("run_id", run_id, "simple", False),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "range": range,
-                        "search": search,
-                        "search_mode": search_mode,
-                        "pod": pod,
-                        "container": container,
-                        "stream": stream,
-                        "level": level,
-                        "start": start,
-                        "end": end,
-                        "limit": limit,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, ResourceLogsResponse)
-
-    def get_pipeline_stats(
-        self,
-        organization_id: UUID,
-        pipeline_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> PipelineStats:
-        """`GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "pipeline_id": encode_path_param(
-                        "pipeline_id", pipeline_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, PipelineStats)
-
     def suspend(
         self,
         organization_id: UUID,
@@ -1703,10 +1301,10 @@ class Pipelines(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> str:
-        """`GET /api/v1/refs/count`."""
+        """`POST /api/v1/refs/count`."""
         response = self._request(
             ApiRequest(
-                method="get",
+                method="post",
                 path="/api/v1/refs/count",
                 json_body=to_json_value(
                     CountRefRequest(
@@ -1886,8 +1484,8 @@ class PipelinesWithRawResponse:
     """The methods of :class:`Pipelines`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: Pipelines) -> None:
+        self._resource = resource
         self.list = to_raw_response_wrapper(resource.list)
-        self.get_pipelines_stats = to_raw_response_wrapper(resource.get_pipelines_stats)
         self.test_imap_connection = to_raw_response_wrapper(
             resource.test_imap_connection
         )
@@ -1898,10 +1496,6 @@ class PipelinesWithRawResponse:
         self.refresh_credentials = to_raw_response_wrapper(resource.refresh_credentials)
         self.count_pipeline_refs = to_raw_response_wrapper(resource.count_pipeline_refs)
         self.resume = to_raw_response_wrapper(resource.resume)
-        self.list_runs = to_raw_response_wrapper(resource.list_runs)
-        self.retrieve_run = to_raw_response_wrapper(resource.retrieve_run)
-        self.list_run_logs = to_raw_response_wrapper(resource.list_run_logs)
-        self.get_pipeline_stats = to_raw_response_wrapper(resource.get_pipeline_stats)
         self.suspend = to_raw_response_wrapper(resource.suspend)
         self.trigger = to_raw_response_wrapper(resource.trigger)
         self.count_refs = to_raw_response_wrapper(resource.count_refs)
@@ -1909,3 +1503,13 @@ class PipelinesWithRawResponse:
         self.create_many_refs = to_raw_response_wrapper(resource.create_many_refs)
         self.update_ref = to_raw_response_wrapper(resource.update_ref)
         self.create = to_raw_response_wrapper(resource.create)
+
+    @property
+    def runs(self) -> PipelinesRunsWithRawResponse:
+        """The runs API."""
+        return PipelinesRunsWithRawResponse(self._resource.runs)
+
+    @property
+    def stats(self) -> PipelinesStatsApiWithRawResponse:
+        """The stats API."""
+        return PipelinesStatsApiWithRawResponse(self._resource.stats)

@@ -22,6 +22,10 @@ class AuditLogEventType(StrEnum):
     WORKSTATION_TERMINAL_COMMAND = "workstation_terminal_command"
     WORKSTATION_PREVIEW_SESSION = "workstation_preview_session"
     MANAGED_POSTGRESQL_IMPORT_CREATED = "managed_postgresql_import_created"
+    VIRTUAL_MACHINE_CONSOLE_SESSION = "virtual_machine_console_session"
+    CONTAINER_APP_IMAGE_SYNCED = "container_app_image_synced"
+    OBJECT_STORAGE_OWNER_KEY_REVEALED = "object_storage_owner_key_revealed"
+    OBJECT_STORAGE_USAGE_COLLECTED = "object_storage_usage_collected"
 
 
 AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
@@ -40,5 +44,9 @@ AuditLogEventTypeLiteral: t.TypeAlias = t.Literal[
     "workstation_terminal_command",
     "workstation_preview_session",
     "managed_postgresql_import_created",
+    "virtual_machine_console_session",
+    "container_app_image_synced",
+    "object_storage_owner_key_revealed",
+    "object_storage_usage_collected",
 ]
 """The values of :class:`AuditLogEventType`, which arguments take as plain strings too."""

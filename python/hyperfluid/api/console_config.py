@@ -42,6 +42,7 @@ class AsyncConsoleConfig(ApiBaseAsync):
             ApiRequest(
                 method="get",
                 path="/api/v1/config",
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -84,6 +85,7 @@ class ConsoleConfig(ApiBaseSync):
             ApiRequest(
                 method="get",
                 path="/api/v1/config",
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },

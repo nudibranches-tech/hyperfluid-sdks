@@ -16,6 +16,7 @@ class QuotaResourceType(StrEnum):
     SERVICE_ACCOUNT = "service_account"
     KAFKA_SERVICE = "kafka_service"
     NEXTFLOW_ENVIRONMENT = "nextflow_environment"
+    VIRTUAL_MACHINE = "virtual_machine"
 
 
 QuotaResourceTypeLiteral: t.TypeAlias = t.Literal[
@@ -28,5 +29,6 @@ QuotaResourceTypeLiteral: t.TypeAlias = t.Literal[
     "service_account",
     "kafka_service",
     "nextflow_environment",
+    "virtual_machine",
 ]
 """The values of :class:`QuotaResourceType`, which arguments take as plain strings too."""

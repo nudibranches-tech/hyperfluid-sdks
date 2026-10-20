@@ -25,8 +25,8 @@ class CreateBackupTargetCrdRequestBody(BaseModel):
     insecure: bool | None = None
     """Skip TLS certificate verification when probing the S3 endpoint.
     Intended for development (self-signed certs). Defaults to false.
-    Ignored for `internal` source — credentials resolved from OrgStorage
-    go to a cluster-local plaintext RGW endpoint."""
+    Ignored for `internal` source, which is reached through the bucket's
+    own in-cluster storage gateway."""
 
     retention_days: int | None | Unset = UNSET
     """Days of backups and WAL archives to keep before expiring them, 1..=35.

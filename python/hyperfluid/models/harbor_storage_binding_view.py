@@ -37,7 +37,8 @@ class HarborStorageBindingView(BaseModel):
     conditions: list[ConditionView] | None = None
     """Full set of `.status.conditions` from the HarborStorageBinding CRD,
     surfaced to the UI so operators can see per-subsystem state
-    (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady)."""
+    (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady,
+    OwnerIamCapsRevoked)."""
 
     last_message: str | None = None
 

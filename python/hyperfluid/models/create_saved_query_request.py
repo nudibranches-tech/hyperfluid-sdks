@@ -17,6 +17,10 @@ class CreateSavedQueryRequest(BaseModel):
 
     title: str
 
+    alert_on_failure: bool | None | Unset = UNSET
+    """Whether the schedule gets its default "keeps failing" alert rule.
+    Omitted means yes."""
+
     description: str | None | Unset = UNSET
 
     schedule: str | None | Unset = UNSET

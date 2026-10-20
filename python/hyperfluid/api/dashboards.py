@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import builtins
+import functools
 import typing as t
 from uuid import UUID
 
@@ -19,7 +20,6 @@ from ..models import (
     DashboardStatusLiteral,
     DashboardSummary,
     DashboardVariable,
-    DashboardVersionSummary,
     DashboardWidget,
     DuplicateDashboardRequest,
     TransferDashboardRequest,
@@ -37,6 +37,12 @@ from .common import (
     encode_path_param,
     serialize_query_params,
 )
+from .dashboards_versions import (
+    AsyncDashboardsVersions,
+    AsyncDashboardsVersionsWithRawResponse,
+    DashboardsVersions,
+    DashboardsVersionsWithRawResponse,
+)
 
 
 class AsyncDashboards(ApiBaseAsync):
@@ -46,6 +52,11 @@ class AsyncDashboards(ApiBaseAsync):
     def with_raw_response(self) -> AsyncDashboardsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncDashboardsWithRawResponse(self)
+
+    @functools.cached_property
+    def versions(self) -> AsyncDashboardsVersions:
+        """The versions API."""
+        return AsyncDashboardsVersions(self._cfg, self._httpx_client)
 
     async def list(
         self,
@@ -522,87 +533,12 @@ class AsyncDashboards(ApiBaseAsync):
         )
         return decode_response(response, Dashboard)
 
-    async def list_versions(
-        self,
-        harbor_id: UUID,
-        dashboard_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> builtins.list[DashboardVersionSummary]:
-        """`GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "dashboard_id": encode_path_param(
-                        "dashboard_id", dashboard_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[DashboardVersionSummary])
-
-    async def restore_version(
-        self,
-        harbor_id: UUID,
-        dashboard_id: UUID,
-        version_no: int,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> Dashboard:
-        """`POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore`."""
-        response = await self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "dashboard_id": encode_path_param(
-                        "dashboard_id", dashboard_id, "simple", False
-                    ),
-                    "version_no": encode_path_param(
-                        "version_no", version_no, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, Dashboard)
-
 
 class AsyncDashboardsWithRawResponse:
     """The methods of :class:`AsyncDashboards`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncDashboards) -> None:
+        self._resource = resource
         self.list = async_to_raw_response_wrapper(resource.list)
         self.create = async_to_raw_response_wrapper(resource.create)
         self.copilot = async_to_raw_response_wrapper(resource.copilot)
@@ -614,8 +550,11 @@ class AsyncDashboardsWithRawResponse:
         self.check_health = async_to_raw_response_wrapper(resource.check_health)
         self.restore = async_to_raw_response_wrapper(resource.restore)
         self.transfer = async_to_raw_response_wrapper(resource.transfer)
-        self.list_versions = async_to_raw_response_wrapper(resource.list_versions)
-        self.restore_version = async_to_raw_response_wrapper(resource.restore_version)
+
+    @property
+    def versions(self) -> AsyncDashboardsVersionsWithRawResponse:
+        """The versions API."""
+        return AsyncDashboardsVersionsWithRawResponse(self._resource.versions)
 
 
 class Dashboards(ApiBaseSync):
@@ -625,6 +564,11 @@ class Dashboards(ApiBaseSync):
     def with_raw_response(self) -> DashboardsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return DashboardsWithRawResponse(self)
+
+    @functools.cached_property
+    def versions(self) -> DashboardsVersions:
+        """The versions API."""
+        return DashboardsVersions(self._cfg, self._httpx_client)
 
     def list(
         self,
@@ -1101,87 +1045,12 @@ class Dashboards(ApiBaseSync):
         )
         return decode_response(response, Dashboard)
 
-    def list_versions(
-        self,
-        harbor_id: UUID,
-        dashboard_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> builtins.list[DashboardVersionSummary]:
-        """`GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "dashboard_id": encode_path_param(
-                        "dashboard_id", dashboard_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[DashboardVersionSummary])
-
-    def restore_version(
-        self,
-        harbor_id: UUID,
-        dashboard_id: UUID,
-        version_no: int,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> Dashboard:
-        """`POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore`."""
-        response = self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "dashboard_id": encode_path_param(
-                        "dashboard_id", dashboard_id, "simple", False
-                    ),
-                    "version_no": encode_path_param(
-                        "version_no", version_no, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, Dashboard)
-
 
 class DashboardsWithRawResponse:
     """The methods of :class:`Dashboards`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: Dashboards) -> None:
+        self._resource = resource
         self.list = to_raw_response_wrapper(resource.list)
         self.create = to_raw_response_wrapper(resource.create)
         self.copilot = to_raw_response_wrapper(resource.copilot)
@@ -1193,5 +1062,8 @@ class DashboardsWithRawResponse:
         self.check_health = to_raw_response_wrapper(resource.check_health)
         self.restore = to_raw_response_wrapper(resource.restore)
         self.transfer = to_raw_response_wrapper(resource.transfer)
-        self.list_versions = to_raw_response_wrapper(resource.list_versions)
-        self.restore_version = to_raw_response_wrapper(resource.restore_version)
+
+    @property
+    def versions(self) -> DashboardsVersionsWithRawResponse:
+        """The versions API."""
+        return DashboardsVersionsWithRawResponse(self._resource.versions)

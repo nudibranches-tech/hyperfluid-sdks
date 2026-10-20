@@ -46,6 +46,7 @@ class AsyncGetInvitationPreview(ApiBaseAsync):
                 path_params={
                     "token": token,
                 },
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -94,6 +95,7 @@ class GetInvitationPreview(ApiBaseSync):
                 path_params={
                     "token": token,
                 },
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },

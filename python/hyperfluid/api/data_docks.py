@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
@@ -11,7 +12,6 @@ from ..models import (
     CreateDataDockRequestBody,
     DataDockExternalResponseData,
     DataDockKindRequest,
-    TrinoMetadata,
     UpdateDataDockRequest,
     UpdateDataDockRequestKind,
 )
@@ -25,6 +25,12 @@ from .common import (
     decode_response,
     encode_path_param,
 )
+from .data_docks_catalog import (
+    AsyncDataDocksCatalog,
+    AsyncDataDocksCatalogWithRawResponse,
+    DataDocksCatalog,
+    DataDocksCatalogWithRawResponse,
+)
 
 
 class AsyncDataDocks(ApiBaseAsync):
@@ -34,6 +40,11 @@ class AsyncDataDocks(ApiBaseAsync):
     def with_raw_response(self) -> AsyncDataDocksWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncDataDocksWithRawResponse(self)
+
+    @functools.cached_property
+    def catalog(self) -> AsyncDataDocksCatalog:
+        """The catalog API."""
+        return AsyncDataDocksCatalog(self._cfg, self._httpx_client)
 
     async def create_crd(
         self,
@@ -116,69 +127,6 @@ class AsyncDataDocks(ApiBaseAsync):
             )
         )
         return decode_response(response, DataDockExternalResponseData)
-
-    async def retrieve_catalog(
-        self,
-        data_dock_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> TrinoMetadata:
-        """`GET /api/v1/data-docks/{data_dock_id}/catalog`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/data-docks/{data_dock_id}/catalog",
-                path_params={
-                    "data_dock_id": encode_path_param(
-                        "data_dock_id", data_dock_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, TrinoMetadata)
-
-    async def refresh_catalog(
-        self,
-        data_dock_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`POST /api/v1/data-docks/{data_dock_id}/catalog/refresh`."""
-        await self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/data-docks/{data_dock_id}/catalog/refresh",
-                path_params={
-                    "data_dock_id": encode_path_param(
-                        "data_dock_id", data_dock_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
 
     async def delete_crd(
         self,
@@ -278,13 +226,17 @@ class AsyncDataDocksWithRawResponse:
     """The methods of :class:`AsyncDataDocks`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncDataDocks) -> None:
+        self._resource = resource
         self.create_crd = async_to_raw_response_wrapper(resource.create_crd)
         self.update = async_to_raw_response_wrapper(resource.update)
-        self.retrieve_catalog = async_to_raw_response_wrapper(resource.retrieve_catalog)
-        self.refresh_catalog = async_to_raw_response_wrapper(resource.refresh_catalog)
         self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
         self.sleep = async_to_raw_response_wrapper(resource.sleep)
         self.wake_up = async_to_raw_response_wrapper(resource.wake_up)
+
+    @property
+    def catalog(self) -> AsyncDataDocksCatalogWithRawResponse:
+        """The catalog API."""
+        return AsyncDataDocksCatalogWithRawResponse(self._resource.catalog)
 
 
 class DataDocks(ApiBaseSync):
@@ -294,6 +246,11 @@ class DataDocks(ApiBaseSync):
     def with_raw_response(self) -> DataDocksWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return DataDocksWithRawResponse(self)
+
+    @functools.cached_property
+    def catalog(self) -> DataDocksCatalog:
+        """The catalog API."""
+        return DataDocksCatalog(self._cfg, self._httpx_client)
 
     def create_crd(
         self,
@@ -376,69 +333,6 @@ class DataDocks(ApiBaseSync):
             )
         )
         return decode_response(response, DataDockExternalResponseData)
-
-    def retrieve_catalog(
-        self,
-        data_dock_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> TrinoMetadata:
-        """`GET /api/v1/data-docks/{data_dock_id}/catalog`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/data-docks/{data_dock_id}/catalog",
-                path_params={
-                    "data_dock_id": encode_path_param(
-                        "data_dock_id", data_dock_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, TrinoMetadata)
-
-    def refresh_catalog(
-        self,
-        data_dock_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`POST /api/v1/data-docks/{data_dock_id}/catalog/refresh`."""
-        self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/data-docks/{data_dock_id}/catalog/refresh",
-                path_params={
-                    "data_dock_id": encode_path_param(
-                        "data_dock_id", data_dock_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
 
     def delete_crd(
         self,
@@ -538,10 +432,14 @@ class DataDocksWithRawResponse:
     """The methods of :class:`DataDocks`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: DataDocks) -> None:
+        self._resource = resource
         self.create_crd = to_raw_response_wrapper(resource.create_crd)
         self.update = to_raw_response_wrapper(resource.update)
-        self.retrieve_catalog = to_raw_response_wrapper(resource.retrieve_catalog)
-        self.refresh_catalog = to_raw_response_wrapper(resource.refresh_catalog)
         self.delete_crd = to_raw_response_wrapper(resource.delete_crd)
         self.sleep = to_raw_response_wrapper(resource.sleep)
         self.wake_up = to_raw_response_wrapper(resource.wake_up)
+
+    @property
+    def catalog(self) -> DataDocksCatalogWithRawResponse:
+        """The catalog API."""
+        return DataDocksCatalogWithRawResponse(self._resource.catalog)

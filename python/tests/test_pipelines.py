@@ -30,23 +30,6 @@ class PipelinesTest(unittest.TestCase):
             ],
         )
 
-    def test_get_pipelines_stats(self) -> None:
-        client, requests = mock(
-            200,
-            "application/json",
-            '{"active":-9007199254740993,"by_type":[{"count":-9007199254740993,"type":"sample"}],"recent":[{"created_at":"2024-03-15T10:30:45.123+02:00","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","org_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","status":false,"suspended":false,"type":"sample"}],"suspended":9007199254740993,"total":-9007199254740993}',
-        )
-        call(
-            client.pipelines.get_pipelines_stats,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/stats"
-            ],
-        )
-
     def test_test_imap_connection(self) -> None:
         client, requests = mock(
             200, "application/json", '{"message":"sample","success":true}'
@@ -177,80 +160,6 @@ class PipelinesTest(unittest.TestCase):
             ],
         )
 
-    def test_list_runs(self) -> None:
-        client, requests = mock(
-            200,
-            "application/json",
-            '{"runs":[{"average_step_duration_millis":-9007199254740993,"created_at":"2023-12-31T23:59:59.999-05:30","failures":9007199254740993,"files_processed":9007199254740993,"files_scanned":-9007199254740993,"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","last_heartbeat_at":"2023-12-31T23:59:59.999-05:30","organization_id":"00000000-0000-0000-0000-000000000000","pipeline_id":"00000000-0000-0000-0000-000000000000","run_duration_millis":-9007199254740993,"status":"failed","updated_at":"2023-12-31T23:59:59.999-05:30"}]}',
-        )
-        call(
-            client.pipelines.list_runs,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/runs"
-            ],
-        )
-
-    def test_retrieve_run(self) -> None:
-        client, requests = mock(
-            200,
-            "application/json",
-            '{"run":{"average_step_duration_millis":-9007199254740993,"created_at":"2023-12-31T23:59:59.999-05:30","failures":9007199254740993,"files_processed":9007199254740993,"files_scanned":-9007199254740993,"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","last_heartbeat_at":"2023-12-31T23:59:59.999-05:30","organization_id":"00000000-0000-0000-0000-000000000000","pipeline_id":"00000000-0000-0000-0000-000000000000","run_duration_millis":-9007199254740993,"status":"failed","updated_at":"2023-12-31T23:59:59.999-05:30"}}',
-        )
-        call(
-            client.pipelines.retrieve_run,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6"
-            ],
-        )
-
-    def test_list_run_logs(self) -> None:
-        client, requests = mock(
-            200,
-            "application/json",
-            '{"end":-9007199254740993,"entries":[{"message":"sample","ts":"sample"}],"histogram":[{"count":9007199254740993,"ts":-9007199254740993}],"limit":123456789,"range":"1h","resource_id":"sample","resource_type":"sample","sources":[{"hits":9007199254740993}],"start":-9007199254740993,"truncated":true}',
-        )
-        call(
-            client.pipelines.list_run_logs,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6/logs"
-            ],
-        )
-
-    def test_get_pipeline_stats(self) -> None:
-        client, requests = mock(
-            200,
-            "application/json",
-            '{"completed_runs":-9007199254740993,"failed_runs":9007199254740993,"total_failures":9007199254740993,"total_runs":-9007199254740993}',
-        )
-        call(
-            client.pipelines.get_pipeline_stats,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/stats"
-            ],
-        )
-
     def test_suspend(self) -> None:
         client, requests = mock(204, None, "")
         call(
@@ -282,7 +191,7 @@ class PipelinesTest(unittest.TestCase):
     def test_count_refs(self) -> None:
         client, requests = mock(200, "text/plain", "sample")
         call(client.pipelines.count_refs, body=decode(CountRefRequest, "{}"))
-        self.assertEqual(requests, ["GET /api/v1/refs/count"])
+        self.assertEqual(requests, ["POST /api/v1/refs/count"])
 
     def test_list_refs_list(self) -> None:
         client, requests = mock(

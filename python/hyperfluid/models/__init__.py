@@ -130,6 +130,7 @@ if t.TYPE_CHECKING:
     from .atlas_verification import AtlasVerification
     from .atlas_visibility import AtlasVisibility, AtlasVisibilityLiteral
     from .atlas_workspace import AtlasWorkspace
+    from .audit_actor import AuditActor
     from .audit_actor_kind import AuditActorKind, AuditActorKindLiteral
     from .audit_entry_kind import AuditEntryKind, AuditEntryKindLiteral
     from .audit_log_event import AuditLogEvent
@@ -142,11 +143,20 @@ if t.TYPE_CHECKING:
     from .audit_log_event_console_authz_decision_variant import (
         AuditLogEventConsoleAuthzDecisionVariant,
     )
+    from .audit_log_event_container_app_image_synced_variant import (
+        AuditLogEventContainerAppImageSyncedVariant,
+    )
     from .audit_log_event_data_dock_opa_evaluation_variant import (
         AuditLogEventDataDockOpaEvaluationVariant,
     )
     from .audit_log_event_managed_postgresql_import_created_variant import (
         AuditLogEventManagedPostgresqlImportCreatedVariant,
+    )
+    from .audit_log_event_object_storage_owner_key_revealed_variant import (
+        AuditLogEventObjectStorageOwnerKeyRevealedVariant,
+    )
+    from .audit_log_event_object_storage_usage_collected_variant import (
+        AuditLogEventObjectStorageUsageCollectedVariant,
     )
     from .audit_log_event_platform_admin_action_variant import (
         AuditLogEventPlatformAdminActionVariant,
@@ -170,6 +180,9 @@ if t.TYPE_CHECKING:
         AuditLogEventTrinoQueryCompletedVariant,
     )
     from .audit_log_event_type import AuditLogEventType, AuditLogEventTypeLiteral
+    from .audit_log_event_virtual_machine_console_session_variant import (
+        AuditLogEventVirtualMachineConsoleSessionVariant,
+    )
     from .audit_log_event_workstation_agent_request_variant import (
         AuditLogEventWorkstationAgentRequestVariant,
     )
@@ -180,10 +193,19 @@ if t.TYPE_CHECKING:
         AuditLogEventWorkstationTerminalCommandVariant,
     )
     from .audit_log_freshness import AuditLogFreshness
+    from .audit_log_page_audit_entry import AuditLogPageAuditEntry
+    from .audit_log_page_audit_entry_data_item import AuditLogPageAuditEntryDataItem
+    from .audit_log_page_list_audit_log_item import AuditLogPageListAuditLogItem
+    from .audit_log_page_list_audit_log_item_data_item import (
+        AuditLogPageListAuditLogItemDataItem,
+    )
     from .authorize_preview_response import AuthorizePreviewResponse
     from .authz_break_glass_used_log import AuthzBreakGlassUsedLog
     from .authz_organization_policy_revoked_log import AuthzOrganizationPolicyRevokedLog
     from .auto_suspend_input import AutoSuspendInput
+    from .autoscaling_spec import AutoscalingSpec
+    from .available_image import AvailableImage
+    from .backend_driver import BackendDriver, BackendDriverLiteral
     from .backup_origin import BackupOrigin, BackupOriginLiteral
     from .backup_policy import BackupPolicy, BackupPolicyLiteral
     from .backup_target_crd_spec_response import BackupTargetCrdSpecResponse
@@ -234,6 +256,7 @@ if t.TYPE_CHECKING:
     from .chart_encodings import ChartEncodings
     from .chart_options import ChartOptions
     from .chart_type import ChartType, ChartTypeLiteral
+    from .check_image_source_response import CheckImageSourceResponse
     from .check_name_availability_response_data import CheckNameAvailabilityResponseData
     from .check_organization_name_availability_response_data import (
         CheckOrganizationNameAvailabilityResponseData,
@@ -271,15 +294,19 @@ if t.TYPE_CHECKING:
         ConsoleConfigFeatureFlag,
         ConsoleConfigFeatureFlagLiteral,
     )
+    from .console_session_phase import ConsoleSessionPhase, ConsoleSessionPhaseLiteral
     from .container_app_crd_spec_response import ContainerAppCrdSpecResponse
+    from .container_app_image_synced_log import ContainerAppImageSyncedLog
     from .container_app_metrics import ContainerAppMetrics
     from .container_app_platform_url_response import ContainerAppPlatformUrlResponse
     from .container_app_pod_info import ContainerAppPodInfo
     from .container_app_port_input import ContainerAppPortInput
     from .container_app_port_response import ContainerAppPortResponse
     from .container_app_response import ContainerAppResponse
+    from .container_app_usage_dto import ContainerAppUsageDto
     from .container_app_volume_usage_dto import ContainerAppVolumeUsageDto
     from .container_app_volumes_response import ContainerAppVolumesResponse
+    from .container_apps_usage_response import ContainerAppsUsageResponse
     from .container_row import ContainerRow
     from .context_provider_response import ContextProviderResponse
     from .contextual_restriction_response import ContextualRestrictionResponse
@@ -328,7 +355,6 @@ if t.TYPE_CHECKING:
     from .create_context_provider_body import CreateContextProviderBody
     from .create_contextual_restriction_body import CreateContextualRestrictionBody
     from .create_copy_pipeline_request import CreateCopyPipelineRequest
-    from .create_dagster_crd_request_body import CreateDagsterCrdRequestBody
     from .create_dashboard_request import CreateDashboardRequest
     from .create_data_dock_catalog_request import CreateDataDockCatalogRequest
     from .create_data_dock_catalog_response import CreateDataDockCatalogResponse
@@ -447,6 +473,12 @@ if t.TYPE_CHECKING:
     from .create_table_classification_body import CreateTableClassificationBody
     from .create_trino_pipeline_request import CreateTrinoPipelineRequest
     from .create_user import CreateUser
+    from .create_virtual_machine_crd_request_body import (
+        CreateVirtualMachineCrdRequestBody,
+    )
+    from .create_virtual_machine_user_crd_request_body import (
+        CreateVirtualMachineUserCrdRequestBody,
+    )
     from .create_workstation_template_request import CreateWorkstationTemplateRequest
     from .credential_location import CredentialLocation, CredentialLocationLiteral
     from .credit_balance import CreditBalance
@@ -471,14 +503,13 @@ if t.TYPE_CHECKING:
     from .custom_metrics_query_request import CustomMetricsQueryRequest
     from .custom_metrics_query_response import CustomMetricsQueryResponse
     from .custom_resource_input import CustomResourceInput
-    from .dagster_crd_spec_response import DagsterCrdSpecResponse
-    from .dagster_response import DagsterResponse
     from .dashboard import Dashboard
     from .dashboard_status import DashboardStatus, DashboardStatusLiteral
     from .dashboard_summary import DashboardSummary
     from .dashboard_variable import DashboardVariable
     from .dashboard_version_summary import DashboardVersionSummary
     from .dashboard_widget import DashboardWidget
+    from .data_access_baseline import DataAccessBaseline, DataAccessBaselineLiteral
     from .data_container_overview import DataContainerOverview
     from .data_dock import DataDock
     from .data_dock_catalog_info import DataDockCatalogInfo
@@ -502,14 +533,18 @@ if t.TYPE_CHECKING:
     from .data_dock_security_settings_response import DataDockSecuritySettingsResponse
     from .data_dock_status import DataDockStatus, DataDockStatusLiteral
     from .data_dock_type import DataDockType, DataDockTypeLiteral
+    from .data_verb import DataVerb, DataVerbLiteral
+    from .data_verb_decision import DataVerbDecision
     from .declared_link import DeclaredLink
     from .declared_network import DeclaredNetwork
     from .deduping_strategy import DedupingStrategy
     from .delete_directory_response import DeleteDirectoryResponse
+    from .delete_prefix_result import DeletePrefixResult
     from .delete_preview_downstream import DeletePreviewDownstream
     from .delete_preview_response import DeletePreviewResponse
     from .delete_warning import DeleteWarning
     from .destination_config import DestinationConfig
+    from .detach_image_source_request import DetachImageSourceRequest
     from .dev_workstation_audit_status import DevWorkstationAuditStatus
     from .dev_workstation_egress_flows_response import DevWorkstationEgressFlowsResponse
     from .dev_workstation_egress_response import DevWorkstationEgressResponse
@@ -520,18 +555,18 @@ if t.TYPE_CHECKING:
     from .dev_workstation_status_response import DevWorkstationStatusResponse
     from .dev_workstation_transcript_entry import DevWorkstationTranscriptEntry
     from .discard_request import DiscardRequest
-    from .discovery_response import DiscoveryResponse
     from .domain_verification_response import DomainVerificationResponse
     from .domain_verification_state_dto import (
         DomainVerificationStateDto,
         DomainVerificationStateDtoLiteral,
     )
-    from .download_response import DownloadResponse
+    from .downgrade_offer import DowngradeOffer
     from .download_service_account_response import DownloadServiceAccountResponse
     from .duplicate_dashboard_request import DuplicateDashboardRequest
     from .dynamic_label import DynamicLabel
     from .dynamic_label_placeholder import DynamicLabelPlaceholder
     from .effect import Effect, EffectLiteral
+    from .effective_data_access_response import EffectiveDataAccessResponse
     from .effective_security_settings_response import EffectiveSecuritySettingsResponse
     from .egress_allowlist_response import EgressAllowlistResponse
     from .egress_destination_kind_dto import (
@@ -609,6 +644,11 @@ if t.TYPE_CHECKING:
     from .get_run_response import GetRunResponse
     from .git_diff import GitDiff
     from .git_file_status import GitFileStatus
+    from .git_image_source import GitImageSource
+    from .git_provider import GitProvider, GitProviderLiteral
+    from .git_ref import GitRef
+    from .git_ref_branch_variant import GitRefBranchVariant
+    from .git_ref_tag_variant import GitRefTagVariant
     from .git_repo_status import GitRepoStatus
     from .github_connection_credential_dto import GithubConnectionCredentialDto
     from .github_connection_credential_dto_github_app_variant import (
@@ -635,7 +675,6 @@ if t.TYPE_CHECKING:
     from .github_runner_scope_org_variant import GithubRunnerScopeOrgVariant
     from .github_runner_scope_repo_variant import GithubRunnerScopeRepoVariant
     from .github_runner_status_response import GithubRunnerStatusResponse
-    from .gpg_public_key import GpgPublicKey
     from .gpu_availability_response import GpuAvailabilityResponse
     from .gpu_consumer_view import GpuConsumerView
     from .gpu_fleet_summary import GpuFleetSummary
@@ -665,6 +704,7 @@ if t.TYPE_CHECKING:
     from .iceberg_health_summary import IcebergHealthSummary
     from .iceberg_optimize_config import IcebergOptimizeConfig
     from .iceberg_optimize_run import IcebergOptimizeRun
+    from .iceberg_optimize_runs_page import IcebergOptimizeRunsPage
     from .iceberg_optimize_summary import IcebergOptimizeSummary
     from .iceberg_schema_metadata import IcebergSchemaMetadata
     from .iceberg_table_health import IcebergTableHealth
@@ -679,6 +719,10 @@ if t.TYPE_CHECKING:
     from .image_ref import ImageRef
     from .image_scan import ImageScan
     from .image_scan_detail import ImageScanDetail
+    from .image_source import ImageSource
+    from .image_source_error import ImageSourceError
+    from .image_source_status import ImageSourceStatus
+    from .image_source_syncs_page import ImageSourceSyncsPage
     from .imap_transport_config import ImapTransportConfig
     from .import_api_extra_filter import ImportApiExtraFilter
     from .import_column_type import ImportColumnType, ImportColumnTypeLiteral
@@ -697,7 +741,11 @@ if t.TYPE_CHECKING:
     from .inbound_email_source_config_imap_variant import (
         InboundEmailSourceConfigImapVariant,
     )
+    from .init_container_input import InitContainerInput
+    from .init_container_response import InitContainerResponse
+    from .install_media import InstallMedia, InstallMediaLiteral
     from .instance_page import InstancePage
+    from .instance_usage_dto import InstanceUsageDto
     from .intended_use import IntendedUse, IntendedUseLiteral
     from .internet_exposure_state import (
         InternetExposureState,
@@ -719,6 +767,8 @@ if t.TYPE_CHECKING:
     from .label_type_dynamic_variant import LabelTypeDynamicVariant
     from .label_type_static_variant import LabelTypeStaticVariant
     from .launch_nextflow_run_request_body import LaunchNextflowRunRequestBody
+    from .link_forgejo_credential_request import LinkForgejoCredentialRequest
+    from .link_forgejo_credential_response import LinkForgejoCredentialResponse
     from .link_type import LinkType
     from .list_audit_log_item import ListAuditLogItem
     from .list_changelogs_response import ListChangelogsResponse
@@ -778,6 +828,7 @@ if t.TYPE_CHECKING:
     )
     from .managed_postgresql_user_response import ManagedPostgresqlUserResponse
     from .map_badge import MapBadge
+    from .matching_tag import MatchingTag
     from .medallion_tier import MedallionTier, MedallionTierLiteral
     from .message_attachment import MessageAttachment
     from .message_author_kind import MessageAuthorKind, MessageAuthorKindLiteral
@@ -827,7 +878,10 @@ if t.TYPE_CHECKING:
     from .node_tier import NodeTier, NodeTierLiteral
     from .normalized_message import NormalizedMessage
     from .notification_channel_dto import NotificationChannelDto
+    from .object_delete_failure import ObjectDeleteFailure
     from .object_instance import ObjectInstance
+    from .object_storage_owner_key_revealed_log import ObjectStorageOwnerKeyRevealedLog
+    from .object_storage_usage_collected_log import ObjectStorageUsageCollectedLog
     from .object_type import ObjectType
     from .object_type_with_properties import ObjectTypeWithProperties
     from .observed_flow import ObservedFlow
@@ -843,10 +897,6 @@ if t.TYPE_CHECKING:
     from .open_data_column_response import OpenDataColumnResponse
     from .open_data_dataset_response import OpenDataDatasetResponse
     from .open_data_source_config import OpenDataSourceConfig
-    from .optimize_operation_result import OptimizeOperationResult
-    from .optimize_run_metrics import OptimizeRunMetrics
-    from .optimize_status_ack import OptimizeStatusAck
-    from .optimize_table_result import OptimizeTableResult
     from .org import Org
     from .org_feature import OrgFeature, OrgFeatureLiteral
     from .org_feature_state import OrgFeatureState
@@ -854,6 +904,8 @@ if t.TYPE_CHECKING:
     from .org_posture import OrgPosture
     from .org_ref import OrgRef
     from .org_rescan_request_body import OrgRescanRequestBody
+    from .org_security_policies_response import OrgSecurityPoliciesResponse
+    from .org_security_policy_state import OrgSecurityPolicyState
     from .org_security_settings_response import OrgSecuritySettingsResponse
     from .org_storage_view import OrgStorageView
     from .org_user_attributes_response import OrgUserAttributesResponse
@@ -863,17 +915,6 @@ if t.TYPE_CHECKING:
     from .organization_policy import OrganizationPolicy
     from .organization_quota_response import OrganizationQuotaResponse
     from .organization_workload_view import OrganizationWorkloadView
-    from .paginated_response_audit_entry import PaginatedResponseAuditEntry
-    from .paginated_response_audit_entry_data_item import (
-        PaginatedResponseAuditEntryDataItem,
-    )
-    from .paginated_response_list_audit_log_item import (
-        PaginatedResponseListAuditLogItem,
-    )
-    from .paginated_response_list_audit_log_item_data_item import (
-        PaginatedResponseListAuditLogItemDataItem,
-    )
-    from .pagination_meta import PaginationMeta
     from .panel_kind import PanelKind, PanelKindLiteral
     from .partition_input import PartitionInput
     from .patch_airflow_connection_request import PatchAirflowConnectionRequest
@@ -884,7 +925,6 @@ if t.TYPE_CHECKING:
     from .patch_compute_dock_crd_response import PatchComputeDockCrdResponse
     from .patch_container_app_crd_request_body import PatchContainerAppCrdRequestBody
     from .patch_container_app_request_body import PatchContainerAppRequestBody
-    from .patch_dagster_crd_request_body import PatchDagsterCrdRequestBody
     from .patch_harbor_storage_binding_request import PatchHarborStorageBindingRequest
     from .patch_hf_bucket_request import PatchHfBucketRequest
     from .patch_hf_key_value_cache_crd_request_body import (
@@ -899,6 +939,9 @@ if t.TYPE_CHECKING:
     from .patch_model_serving_request import PatchModelServingRequest
     from .patch_nextflow_crd_request_body import PatchNextflowCrdRequestBody
     from .patch_org_storage_request import PatchOrgStorageRequest
+    from .patch_virtual_machine_crd_request_body import (
+        PatchVirtualMachineCrdRequestBody,
+    )
     from .pending_permission import PendingPermission
     from .pending_question import PendingQuestion
     from .permission_action import PermissionAction, PermissionActionLiteral
@@ -908,6 +951,7 @@ if t.TYPE_CHECKING:
     from .permission_policy_view import PermissionPolicyView
     from .permission_reply import PermissionReply, PermissionReplyLiteral
     from .permission_reply_request import PermissionReplyRequest
+    from .persistence_access import PersistenceAccess, PersistenceAccessLiteral
     from .persistence_input import PersistenceInput
     from .persistence_response import PersistenceResponse
     from .pipeline_detail_field import PipelineDetailField
@@ -964,6 +1008,8 @@ if t.TYPE_CHECKING:
     from .prepare_managed_postgresql_import_upload_response import (
         PrepareManagedPostgresqlImportUploadResponse,
     )
+    from .preview_image_source_request import PreviewImageSourceRequest
+    from .preview_image_source_response import PreviewImageSourceResponse
     from .preview_port import PreviewPort
     from .preview_ports_response import PreviewPortsResponse
     from .preview_posture import PreviewPosture, PreviewPostureLiteral
@@ -978,6 +1024,9 @@ if t.TYPE_CHECKING:
     from .query_history_page import QueryHistoryPage
     from .query_result import QueryResult
     from .query_result_column import QueryResultColumn
+    from .query_run import QueryRun
+    from .query_run_error import QueryRunError
+    from .query_run_status import QueryRunStatus, QueryRunStatusLiteral
     from .question_info import QuestionInfo
     from .question_option import QuestionOption
     from .question_reply_request import QuestionReplyRequest
@@ -993,20 +1042,23 @@ if t.TYPE_CHECKING:
     from .ref_status import RefStatus, RefStatusLiteral
     from .refresh_credentials_summary import RefreshCredentialsSummary
     from .refresh_data_docks_response import RefreshDataDocksResponse
+    from .refusal_reason import RefusalReason, RefusalReasonLiteral
     from .register_invitation_request import RegisterInvitationRequest
-    from .register_optimize_run_request import RegisterOptimizeRunRequest
-    from .register_optimize_run_response import RegisterOptimizeRunResponse
     from .registry_project_response import RegistryProjectResponse
     from .registry_project_usage_response import RegistryProjectUsageResponse
     from .registry_response import RegistryResponse
-    from .registry_token_response import RegistryTokenResponse
     from .registry_usage_response import RegistryUsageResponse
     from .rename_terminal_request import RenameTerminalRequest
     from .requested_size import RequestedSize, RequestedSizeLiteral
     from .requester_kind import RequesterKind, RequesterKindLiteral
     from .rescan_response import RescanResponse
     from .rescan_scope import RescanScope, RescanScopeLiteral
+    from .resolve_failure_reason import (
+        ResolveFailureReason,
+        ResolveFailureReasonLiteral,
+    )
     from .resolved_grant import ResolvedGrant
+    from .resolved_image import ResolvedImage
     from .resource_denial_count import ResourceDenialCount
     from .resource_family import ResourceFamily
     from .resource_kind import ResourceKind, ResourceKindLiteral
@@ -1067,6 +1119,8 @@ if t.TYPE_CHECKING:
     from .scm_repository import ScmRepository
     from .scoped_bucket_request import ScopedBucketRequest
     from .search_mode import SearchMode, SearchModeLiteral
+    from .secret_manager_ref import SecretManagerRef
+    from .secret_manager_type import SecretManagerType, SecretManagerTypeLiteral
     from .secret_metadata_response import SecretMetadataResponse
     from .secret_ref import SecretRef
     from .secret_ref_input import SecretRefInput
@@ -1083,6 +1137,13 @@ if t.TYPE_CHECKING:
     from .security_decision import SecurityDecision, SecurityDecisionLiteral
     from .security_decision_log import SecurityDecisionLog
     from .security_decision_log_response import SecurityDecisionLogResponse
+    from .security_policy import SecurityPolicy, SecurityPolicyLiteral
+    from .security_policy_value import SecurityPolicyValue
+    from .security_policy_value_bool_variant import SecurityPolicyValueBoolVariant
+    from .security_policy_value_choice_variant import SecurityPolicyValueChoiceVariant
+    from .security_policy_value_string_list_variant import (
+        SecurityPolicyValueStringListVariant,
+    )
     from .security_resource_type import (
         SecurityResourceType,
         SecurityResourceTypeLiteral,
@@ -1122,7 +1183,6 @@ if t.TYPE_CHECKING:
     from .sign_compute_dock_ssh_key_response import SignComputeDockSshKeyResponse
     from .signal_bindings_dto import SignalBindingsDto
     from .signal_thresholds_dto import SignalThresholdsDto
-    from .signing_keys import SigningKeys
     from .skill_registry_catalog_entry import SkillRegistryCatalogEntry
     from .skill_registry_ref_dto import SkillRegistryRefDto
     from .skill_registry_response import SkillRegistryResponse
@@ -1133,6 +1193,8 @@ if t.TYPE_CHECKING:
     from .skill_response import SkillResponse
     from .skipped_preview_port import SkippedPreviewPort
     from .sort_dir import SortDir, SortDirLiteral
+    from .source_sync_event import SourceSyncEvent
+    from .source_sync_kind import SourceSyncKind, SourceSyncKindLiteral
     from .spend_budget import SpendBudget
     from .spend_window import SpendWindow, SpendWindowLiteral
     from .sql_copilot_repair_context import SqlCopilotRepairContext
@@ -1143,6 +1205,9 @@ if t.TYPE_CHECKING:
     from .support_ticket_event_response import SupportTicketEventResponse
     from .support_ticket_message_response import SupportTicketMessageResponse
     from .support_ticket_response import SupportTicketResponse
+    from .sync_image_source_request import SyncImageSourceRequest
+    from .sync_image_source_response import SyncImageSourceResponse
+    from .sync_policy import SyncPolicy, SyncPolicyLiteral
     from .table_classification_response import TableClassificationResponse
     from .table_column_response import TableColumnResponse
     from .table_data_product_response import TableDataProductResponse
@@ -1152,9 +1217,12 @@ if t.TYPE_CHECKING:
         TableHealthFindingKindLiteral,
     )
     from .table_health_severity import TableHealthSeverity, TableHealthSeverityLiteral
+    from .tag_report import TagReport
     from .tag_response import TagResponse
     from .tags_response import TagsResponse
     from .template_faker_field import TemplateFakerField
+    from .test_git_credential_request import TestGitCredentialRequest
+    from .test_git_credential_response import TestGitCredentialResponse
     from .test_image_pull_failure import TestImagePullFailure
     from .test_image_pull_failure_reason import (
         TestImagePullFailureReason,
@@ -1176,6 +1244,7 @@ if t.TYPE_CHECKING:
     from .ticket_priority import TicketPriority, TicketPriorityLiteral
     from .ticket_status import TicketStatus, TicketStatusLiteral
     from .timeseries_metric import TimeseriesMetric, TimeseriesMetricLiteral
+    from .tiny_query_limits_response import TinyQueryLimitsResponse
     from .tool_permission import ToolPermission
     from .top_dimension import TopDimension, TopDimensionLiteral
     from .transfer_dashboard_request import TransferDashboardRequest
@@ -1227,7 +1296,6 @@ if t.TYPE_CHECKING:
     from .update_kafka_hf_topic_request import UpdateKafkaHfTopicRequest
     from .update_link_type_request import UpdateLinkTypeRequest
     from .update_object_type_request import UpdateObjectTypeRequest
-    from .update_optimize_run_status_request import UpdateOptimizeRunStatusRequest
     from .update_org_security_settings_body import UpdateOrgSecuritySettingsBody
     from .update_permission_policy_request import UpdatePermissionPolicyRequest
     from .update_pipeline_config_request import UpdatePipelineConfigRequest
@@ -1272,6 +1340,15 @@ if t.TYPE_CHECKING:
     from .version_entry import VersionEntry
     from .versions_response import VersionsResponse
     from .vetted_base_response import VettedBaseResponse
+    from .virtual_machine_console_session_log import VirtualMachineConsoleSessionLog
+    from .virtual_machine_image_catalog import VirtualMachineImageCatalog
+    from .virtual_machine_image_catalog_image import VirtualMachineImageCatalogImage
+    from .virtual_machine_image_catalog_source import VirtualMachineImageCatalogSource
+    from .virtual_machine_response import VirtualMachineResponse
+    from .virtual_machine_user_response import VirtualMachineUserResponse
+    from .virtual_machine_users_page import VirtualMachineUsersPage
+    from .virtual_machines_page import VirtualMachinesPage
+    from .vm_image_kind import VmImageKind, VmImageKindLiteral
     from .vulnerability_counts import VulnerabilityCounts
     from .warning_severity import WarningSeverity, WarningSeverityLiteral
     from .widget_chart import WidgetChart
@@ -1417,6 +1494,7 @@ _MODULES: dict[str, str] = {
     "AtlasVisibility": "atlas_visibility",
     "AtlasVisibilityLiteral": "atlas_visibility",
     "AtlasWorkspace": "atlas_workspace",
+    "AuditActor": "audit_actor",
     "AuditActorKind": "audit_actor_kind",
     "AuditActorKindLiteral": "audit_actor_kind",
     "AuditEntryKind": "audit_entry_kind",
@@ -1425,8 +1503,11 @@ _MODULES: dict[str, str] = {
     "AuditLogEventAuthzBreakGlassUsedVariant": "audit_log_event_authz_break_glass_used_variant",
     "AuditLogEventAuthzOrganizationPolicyRevokedVariant": "audit_log_event_authz_organization_policy_revoked_variant",
     "AuditLogEventConsoleAuthzDecisionVariant": "audit_log_event_console_authz_decision_variant",
+    "AuditLogEventContainerAppImageSyncedVariant": "audit_log_event_container_app_image_synced_variant",
     "AuditLogEventDataDockOpaEvaluationVariant": "audit_log_event_data_dock_opa_evaluation_variant",
     "AuditLogEventManagedPostgresqlImportCreatedVariant": "audit_log_event_managed_postgresql_import_created_variant",
+    "AuditLogEventObjectStorageOwnerKeyRevealedVariant": "audit_log_event_object_storage_owner_key_revealed_variant",
+    "AuditLogEventObjectStorageUsageCollectedVariant": "audit_log_event_object_storage_usage_collected_variant",
     "AuditLogEventPlatformAdminActionVariant": "audit_log_event_platform_admin_action_variant",
     "AuditLogEventRuntimeSecurityAlertVariant": "audit_log_event_runtime_security_alert_variant",
     "AuditLogEventS3GatewayDecisionVariant": "audit_log_event_s3_gateway_decision_variant",
@@ -1436,14 +1517,23 @@ _MODULES: dict[str, str] = {
     "AuditLogEventTrinoQueryCompletedVariant": "audit_log_event_trino_query_completed_variant",
     "AuditLogEventType": "audit_log_event_type",
     "AuditLogEventTypeLiteral": "audit_log_event_type",
+    "AuditLogEventVirtualMachineConsoleSessionVariant": "audit_log_event_virtual_machine_console_session_variant",
     "AuditLogEventWorkstationAgentRequestVariant": "audit_log_event_workstation_agent_request_variant",
     "AuditLogEventWorkstationPreviewSessionVariant": "audit_log_event_workstation_preview_session_variant",
     "AuditLogEventWorkstationTerminalCommandVariant": "audit_log_event_workstation_terminal_command_variant",
     "AuditLogFreshness": "audit_log_freshness",
+    "AuditLogPageAuditEntryDataItem": "audit_log_page_audit_entry_data_item",
+    "AuditLogPageListAuditLogItemDataItem": "audit_log_page_list_audit_log_item_data_item",
+    "AuditLogPageAuditEntry": "audit_log_page_audit_entry",
+    "AuditLogPageListAuditLogItem": "audit_log_page_list_audit_log_item",
     "AuthorizePreviewResponse": "authorize_preview_response",
     "AuthzBreakGlassUsedLog": "authz_break_glass_used_log",
     "AuthzOrganizationPolicyRevokedLog": "authz_organization_policy_revoked_log",
     "AutoSuspendInput": "auto_suspend_input",
+    "AutoscalingSpec": "autoscaling_spec",
+    "AvailableImage": "available_image",
+    "BackendDriver": "backend_driver",
+    "BackendDriverLiteral": "backend_driver",
     "BackupOrigin": "backup_origin",
     "BackupOriginLiteral": "backup_origin",
     "BackupPolicy": "backup_policy",
@@ -1497,6 +1587,7 @@ _MODULES: dict[str, str] = {
     "ChartOptions": "chart_options",
     "ChartType": "chart_type",
     "ChartTypeLiteral": "chart_type",
+    "CheckImageSourceResponse": "check_image_source_response",
     "CheckNameAvailabilityResponseData": "check_name_availability_response_data",
     "CheckOrganizationNameAvailabilityResponseData": "check_organization_name_availability_response_data",
     "CheckoutRequest": "checkout_request",
@@ -1527,15 +1618,20 @@ _MODULES: dict[str, str] = {
     "ConsoleAuthzDecisionLog": "console_authz_decision_log",
     "ConsoleConfigFeatureFlag": "console_config_feature_flag",
     "ConsoleConfigFeatureFlagLiteral": "console_config_feature_flag",
+    "ConsoleSessionPhase": "console_session_phase",
+    "ConsoleSessionPhaseLiteral": "console_session_phase",
     "ContainerAppCrdSpecResponse": "container_app_crd_spec_response",
+    "ContainerAppImageSyncedLog": "container_app_image_synced_log",
     "ContainerAppMetrics": "container_app_metrics",
     "ContainerAppPlatformUrlResponse": "container_app_platform_url_response",
     "ContainerAppPodInfo": "container_app_pod_info",
     "ContainerAppPortInput": "container_app_port_input",
     "ContainerAppPortResponse": "container_app_port_response",
     "ContainerAppResponse": "container_app_response",
+    "ContainerAppUsageDto": "container_app_usage_dto",
     "ContainerAppVolumeUsageDto": "container_app_volume_usage_dto",
     "ContainerAppVolumesResponse": "container_app_volumes_response",
+    "ContainerAppsUsageResponse": "container_apps_usage_response",
     "ContainerRow": "container_row",
     "ContextProviderResponse": "context_provider_response",
     "ContextualRestrictionResponse": "contextual_restriction_response",
@@ -1574,7 +1670,6 @@ _MODULES: dict[str, str] = {
     "CreateContextProviderBody": "create_context_provider_body",
     "CreateContextualRestrictionBody": "create_contextual_restriction_body",
     "CreateCopyPipelineRequest": "create_copy_pipeline_request",
-    "CreateDagsterCrdRequestBody": "create_dagster_crd_request_body",
     "CreateDashboardRequest": "create_dashboard_request",
     "CreateDataDockCatalogRequest": "create_data_dock_catalog_request",
     "CreateDataDockCatalogResponse": "create_data_dock_catalog_response",
@@ -1649,6 +1744,8 @@ _MODULES: dict[str, str] = {
     "CreateTableClassificationBody": "create_table_classification_body",
     "CreateTrinoPipelineRequest": "create_trino_pipeline_request",
     "CreateUser": "create_user",
+    "CreateVirtualMachineCrdRequestBody": "create_virtual_machine_crd_request_body",
+    "CreateVirtualMachineUserCrdRequestBody": "create_virtual_machine_user_crd_request_body",
     "CreateWorkstationTemplateRequest": "create_workstation_template_request",
     "CredentialLocation": "credential_location",
     "CredentialLocationLiteral": "credential_location",
@@ -1672,8 +1769,6 @@ _MODULES: dict[str, str] = {
     "CustomMetricsQueryRequest": "custom_metrics_query_request",
     "CustomMetricsQueryResponse": "custom_metrics_query_response",
     "CustomResourceInput": "custom_resource_input",
-    "DagsterCrdSpecResponse": "dagster_crd_spec_response",
-    "DagsterResponse": "dagster_response",
     "Dashboard": "dashboard",
     "DashboardStatus": "dashboard_status",
     "DashboardStatusLiteral": "dashboard_status",
@@ -1681,6 +1776,8 @@ _MODULES: dict[str, str] = {
     "DashboardVariable": "dashboard_variable",
     "DashboardVersionSummary": "dashboard_version_summary",
     "DashboardWidget": "dashboard_widget",
+    "DataAccessBaseline": "data_access_baseline",
+    "DataAccessBaselineLiteral": "data_access_baseline",
     "DataContainerOverview": "data_container_overview",
     "DataDock": "data_dock",
     "DataDockCatalogInfo": "data_dock_catalog_info",
@@ -1703,14 +1800,19 @@ _MODULES: dict[str, str] = {
     "DataDockStatusLiteral": "data_dock_status",
     "DataDockType": "data_dock_type",
     "DataDockTypeLiteral": "data_dock_type",
+    "DataVerb": "data_verb",
+    "DataVerbLiteral": "data_verb",
+    "DataVerbDecision": "data_verb_decision",
     "DeclaredLink": "declared_link",
     "DeclaredNetwork": "declared_network",
     "DedupingStrategy": "deduping_strategy",
     "DeleteDirectoryResponse": "delete_directory_response",
+    "DeletePrefixResult": "delete_prefix_result",
     "DeletePreviewDownstream": "delete_preview_downstream",
     "DeletePreviewResponse": "delete_preview_response",
     "DeleteWarning": "delete_warning",
     "DestinationConfig": "destination_config",
+    "DetachImageSourceRequest": "detach_image_source_request",
     "DevWorkstationAuditStatus": "dev_workstation_audit_status",
     "DevWorkstationEgressFlowsResponse": "dev_workstation_egress_flows_response",
     "DevWorkstationEgressResponse": "dev_workstation_egress_response",
@@ -1721,17 +1823,17 @@ _MODULES: dict[str, str] = {
     "DevWorkstationStatusResponse": "dev_workstation_status_response",
     "DevWorkstationTranscriptEntry": "dev_workstation_transcript_entry",
     "DiscardRequest": "discard_request",
-    "DiscoveryResponse": "discovery_response",
     "DomainVerificationResponse": "domain_verification_response",
     "DomainVerificationStateDto": "domain_verification_state_dto",
     "DomainVerificationStateDtoLiteral": "domain_verification_state_dto",
-    "DownloadResponse": "download_response",
+    "DowngradeOffer": "downgrade_offer",
     "DownloadServiceAccountResponse": "download_service_account_response",
     "DuplicateDashboardRequest": "duplicate_dashboard_request",
     "DynamicLabel": "dynamic_label",
     "DynamicLabelPlaceholder": "dynamic_label_placeholder",
     "Effect": "effect",
     "EffectLiteral": "effect",
+    "EffectiveDataAccessResponse": "effective_data_access_response",
     "EffectiveSecuritySettingsResponse": "effective_security_settings_response",
     "EgressAllowlistResponse": "egress_allowlist_response",
     "EgressDestinationKindDto": "egress_destination_kind_dto",
@@ -1799,6 +1901,12 @@ _MODULES: dict[str, str] = {
     "GetRunResponse": "get_run_response",
     "GitDiff": "git_diff",
     "GitFileStatus": "git_file_status",
+    "GitImageSource": "git_image_source",
+    "GitProvider": "git_provider",
+    "GitProviderLiteral": "git_provider",
+    "GitRef": "git_ref",
+    "GitRefBranchVariant": "git_ref_branch_variant",
+    "GitRefTagVariant": "git_ref_tag_variant",
     "GitRepoStatus": "git_repo_status",
     "GithubConnectionCredentialDto": "github_connection_credential_dto",
     "GithubConnectionCredentialDtoGithubAppVariant": "github_connection_credential_dto_github_app_variant",
@@ -1815,7 +1923,6 @@ _MODULES: dict[str, str] = {
     "GithubRunnerScopeOrgVariant": "github_runner_scope_org_variant",
     "GithubRunnerScopeRepoVariant": "github_runner_scope_repo_variant",
     "GithubRunnerStatusResponse": "github_runner_status_response",
-    "GpgPublicKey": "gpg_public_key",
     "GpuAvailabilityResponse": "gpu_availability_response",
     "GpuConsumerView": "gpu_consumer_view",
     "GpuFleetSummary": "gpu_fleet_summary",
@@ -1846,6 +1953,7 @@ _MODULES: dict[str, str] = {
     "IcebergHealthSummary": "iceberg_health_summary",
     "IcebergOptimizeConfig": "iceberg_optimize_config",
     "IcebergOptimizeRun": "iceberg_optimize_run",
+    "IcebergOptimizeRunsPage": "iceberg_optimize_runs_page",
     "IcebergOptimizeSummary": "iceberg_optimize_summary",
     "IcebergSchemaMetadata": "iceberg_schema_metadata",
     "IcebergTableHealth": "iceberg_table_health",
@@ -1858,6 +1966,10 @@ _MODULES: dict[str, str] = {
     "ImageRef": "image_ref",
     "ImageScan": "image_scan",
     "ImageScanDetail": "image_scan_detail",
+    "ImageSource": "image_source",
+    "ImageSourceError": "image_source_error",
+    "ImageSourceStatus": "image_source_status",
+    "ImageSourceSyncsPage": "image_source_syncs_page",
     "ImapTransportConfig": "imap_transport_config",
     "ImportApiExtraFilter": "import_api_extra_filter",
     "ImportColumnType": "import_column_type",
@@ -1872,7 +1984,12 @@ _MODULES: dict[str, str] = {
     "InboundEmailSecurityConfig": "inbound_email_security_config",
     "InboundEmailSourceConfig": "inbound_email_source_config",
     "InboundEmailSourceConfigImapVariant": "inbound_email_source_config_imap_variant",
+    "InitContainerInput": "init_container_input",
+    "InitContainerResponse": "init_container_response",
+    "InstallMedia": "install_media",
+    "InstallMediaLiteral": "install_media",
     "InstancePage": "instance_page",
+    "InstanceUsageDto": "instance_usage_dto",
     "IntendedUse": "intended_use",
     "IntendedUseLiteral": "intended_use",
     "InternetExposureState": "internet_exposure_state",
@@ -1893,6 +2010,8 @@ _MODULES: dict[str, str] = {
     "LabelTypeDynamicVariant": "label_type_dynamic_variant",
     "LabelTypeStaticVariant": "label_type_static_variant",
     "LaunchNextflowRunRequestBody": "launch_nextflow_run_request_body",
+    "LinkForgejoCredentialRequest": "link_forgejo_credential_request",
+    "LinkForgejoCredentialResponse": "link_forgejo_credential_response",
     "LinkType": "link_type",
     "ListAuditLogItem": "list_audit_log_item",
     "ListChangelogsResponse": "list_changelogs_response",
@@ -1936,6 +2055,7 @@ _MODULES: dict[str, str] = {
     "ManagedPostgresqlUserCrdSpecResponse": "managed_postgresql_user_crd_spec_response",
     "ManagedPostgresqlUserResponse": "managed_postgresql_user_response",
     "MapBadge": "map_badge",
+    "MatchingTag": "matching_tag",
     "MedallionTier": "medallion_tier",
     "MedallionTierLiteral": "medallion_tier",
     "MessageAttachment": "message_attachment",
@@ -1995,7 +2115,10 @@ _MODULES: dict[str, str] = {
     "NormalizedMessage": "normalized_message",
     "NotificationChannelDto": "notification_channel_dto",
     "OpaDecisionLog": "opa_decision_log",
+    "ObjectDeleteFailure": "object_delete_failure",
     "ObjectInstance": "object_instance",
+    "ObjectStorageOwnerKeyRevealedLog": "object_storage_owner_key_revealed_log",
+    "ObjectStorageUsageCollectedLog": "object_storage_usage_collected_log",
     "ObjectType": "object_type",
     "ObjectTypeWithProperties": "object_type_with_properties",
     "ObservedFlow": "observed_flow",
@@ -2010,10 +2133,6 @@ _MODULES: dict[str, str] = {
     "OpenDataColumnResponse": "open_data_column_response",
     "OpenDataDatasetResponse": "open_data_dataset_response",
     "OpenDataSourceConfig": "open_data_source_config",
-    "OptimizeOperationResult": "optimize_operation_result",
-    "OptimizeRunMetrics": "optimize_run_metrics",
-    "OptimizeStatusAck": "optimize_status_ack",
-    "OptimizeTableResult": "optimize_table_result",
     "Org": "org",
     "OrgFeature": "org_feature",
     "OrgFeatureLiteral": "org_feature",
@@ -2022,6 +2141,8 @@ _MODULES: dict[str, str] = {
     "OrgPosture": "org_posture",
     "OrgRef": "org_ref",
     "OrgRescanRequestBody": "org_rescan_request_body",
+    "OrgSecurityPoliciesResponse": "org_security_policies_response",
+    "OrgSecurityPolicyState": "org_security_policy_state",
     "OrgSecuritySettingsResponse": "org_security_settings_response",
     "OrgStorageView": "org_storage_view",
     "OrgUserAttributesResponse": "org_user_attributes_response",
@@ -2031,11 +2152,6 @@ _MODULES: dict[str, str] = {
     "OrganizationPolicy": "organization_policy",
     "OrganizationQuotaResponse": "organization_quota_response",
     "OrganizationWorkloadView": "organization_workload_view",
-    "PaginatedResponseAuditEntryDataItem": "paginated_response_audit_entry_data_item",
-    "PaginatedResponseListAuditLogItemDataItem": "paginated_response_list_audit_log_item_data_item",
-    "PaginatedResponseAuditEntry": "paginated_response_audit_entry",
-    "PaginatedResponseListAuditLogItem": "paginated_response_list_audit_log_item",
-    "PaginationMeta": "pagination_meta",
     "PanelKind": "panel_kind",
     "PanelKindLiteral": "panel_kind",
     "PartitionInput": "partition_input",
@@ -2047,7 +2163,6 @@ _MODULES: dict[str, str] = {
     "PatchComputeDockCrdResponse": "patch_compute_dock_crd_response",
     "PatchContainerAppCrdRequestBody": "patch_container_app_crd_request_body",
     "PatchContainerAppRequestBody": "patch_container_app_request_body",
-    "PatchDagsterCrdRequestBody": "patch_dagster_crd_request_body",
     "PatchHfBucketRequest": "patch_hf_bucket_request",
     "PatchHarborStorageBindingRequest": "patch_harbor_storage_binding_request",
     "PatchHfKeyValueCacheCrdRequestBody": "patch_hf_key_value_cache_crd_request_body",
@@ -2056,6 +2171,7 @@ _MODULES: dict[str, str] = {
     "PatchModelServingRequest": "patch_model_serving_request",
     "PatchNextflowCrdRequestBody": "patch_nextflow_crd_request_body",
     "PatchOrgStorageRequest": "patch_org_storage_request",
+    "PatchVirtualMachineCrdRequestBody": "patch_virtual_machine_crd_request_body",
     "PendingPermission": "pending_permission",
     "PendingQuestion": "pending_question",
     "PermissionAction": "permission_action",
@@ -2069,6 +2185,8 @@ _MODULES: dict[str, str] = {
     "PermissionReply": "permission_reply",
     "PermissionReplyLiteral": "permission_reply",
     "PermissionReplyRequest": "permission_reply_request",
+    "PersistenceAccess": "persistence_access",
+    "PersistenceAccessLiteral": "persistence_access",
     "PersistenceInput": "persistence_input",
     "PersistenceResponse": "persistence_response",
     "PipelineDetailField": "pipeline_detail_field",
@@ -2112,6 +2230,8 @@ _MODULES: dict[str, str] = {
     "PrepareArchiveImportResponseSimpleVariant": "prepare_archive_import_response_simple_variant",
     "PrepareManagedPostgresqlImportUploadRequestBody": "prepare_managed_postgresql_import_upload_request_body",
     "PrepareManagedPostgresqlImportUploadResponse": "prepare_managed_postgresql_import_upload_response",
+    "PreviewImageSourceRequest": "preview_image_source_request",
+    "PreviewImageSourceResponse": "preview_image_source_response",
     "PreviewPort": "preview_port",
     "PreviewPortsResponse": "preview_ports_response",
     "PreviewPosture": "preview_posture",
@@ -2127,6 +2247,10 @@ _MODULES: dict[str, str] = {
     "QueryHistoryPage": "query_history_page",
     "QueryResult": "query_result",
     "QueryResultColumn": "query_result_column",
+    "QueryRun": "query_run",
+    "QueryRunError": "query_run_error",
+    "QueryRunStatus": "query_run_status",
+    "QueryRunStatusLiteral": "query_run_status",
     "QuestionInfo": "question_info",
     "QuestionOption": "question_option",
     "QuestionReplyRequest": "question_reply_request",
@@ -2143,13 +2267,12 @@ _MODULES: dict[str, str] = {
     "RefStatusLiteral": "ref_status",
     "RefreshCredentialsSummary": "refresh_credentials_summary",
     "RefreshDataDocksResponse": "refresh_data_docks_response",
+    "RefusalReason": "refusal_reason",
+    "RefusalReasonLiteral": "refusal_reason",
     "RegisterInvitationRequest": "register_invitation_request",
-    "RegisterOptimizeRunRequest": "register_optimize_run_request",
-    "RegisterOptimizeRunResponse": "register_optimize_run_response",
     "RegistryProjectResponse": "registry_project_response",
     "RegistryProjectUsageResponse": "registry_project_usage_response",
     "RegistryResponse": "registry_response",
-    "RegistryTokenResponse": "registry_token_response",
     "RegistryUsageResponse": "registry_usage_response",
     "RenameTerminalRequest": "rename_terminal_request",
     "RequestedSize": "requested_size",
@@ -2159,7 +2282,10 @@ _MODULES: dict[str, str] = {
     "RescanResponse": "rescan_response",
     "RescanScope": "rescan_scope",
     "RescanScopeLiteral": "rescan_scope",
+    "ResolveFailureReason": "resolve_failure_reason",
+    "ResolveFailureReasonLiteral": "resolve_failure_reason",
     "ResolvedGrant": "resolved_grant",
+    "ResolvedImage": "resolved_image",
     "ResourceDenialCount": "resource_denial_count",
     "ResourceFamily": "resource_family",
     "ResourceKind": "resource_kind",
@@ -2230,6 +2356,9 @@ _MODULES: dict[str, str] = {
     "ScopedBucketRequest": "scoped_bucket_request",
     "SearchMode": "search_mode",
     "SearchModeLiteral": "search_mode",
+    "SecretManagerRef": "secret_manager_ref",
+    "SecretManagerType": "secret_manager_type",
+    "SecretManagerTypeLiteral": "secret_manager_type",
     "SecretMetadataResponse": "secret_metadata_response",
     "SecretRef": "secret_ref",
     "SecretRefInput": "secret_ref_input",
@@ -2247,6 +2376,12 @@ _MODULES: dict[str, str] = {
     "SecurityDecisionLiteral": "security_decision",
     "SecurityDecisionLog": "security_decision_log",
     "SecurityDecisionLogResponse": "security_decision_log_response",
+    "SecurityPolicy": "security_policy",
+    "SecurityPolicyLiteral": "security_policy",
+    "SecurityPolicyValue": "security_policy_value",
+    "SecurityPolicyValueBoolVariant": "security_policy_value_bool_variant",
+    "SecurityPolicyValueChoiceVariant": "security_policy_value_choice_variant",
+    "SecurityPolicyValueStringListVariant": "security_policy_value_string_list_variant",
     "SecurityResourceType": "security_resource_type",
     "SecurityResourceTypeLiteral": "security_resource_type",
     "SecuritySummaryResponse": "security_summary_response",
@@ -2283,7 +2418,6 @@ _MODULES: dict[str, str] = {
     "SignComputeDockSshKeyResponse": "sign_compute_dock_ssh_key_response",
     "SignalBindingsDto": "signal_bindings_dto",
     "SignalThresholdsDto": "signal_thresholds_dto",
-    "SigningKeys": "signing_keys",
     "SkillRegistryCatalogEntry": "skill_registry_catalog_entry",
     "SkillRegistryRefDto": "skill_registry_ref_dto",
     "SkillRegistryResponse": "skill_registry_response",
@@ -2293,6 +2427,9 @@ _MODULES: dict[str, str] = {
     "SkippedPreviewPort": "skipped_preview_port",
     "SortDir": "sort_dir",
     "SortDirLiteral": "sort_dir",
+    "SourceSyncEvent": "source_sync_event",
+    "SourceSyncKind": "source_sync_kind",
+    "SourceSyncKindLiteral": "source_sync_kind",
     "SpendBudget": "spend_budget",
     "SpendWindow": "spend_window",
     "SpendWindowLiteral": "spend_window",
@@ -2304,6 +2441,10 @@ _MODULES: dict[str, str] = {
     "SupportTicketEventResponse": "support_ticket_event_response",
     "SupportTicketMessageResponse": "support_ticket_message_response",
     "SupportTicketResponse": "support_ticket_response",
+    "SyncImageSourceRequest": "sync_image_source_request",
+    "SyncImageSourceResponse": "sync_image_source_response",
+    "SyncPolicy": "sync_policy",
+    "SyncPolicyLiteral": "sync_policy",
     "TableClassificationResponse": "table_classification_response",
     "TableColumnResponse": "table_column_response",
     "TableDataProductResponse": "table_data_product_response",
@@ -2312,9 +2453,12 @@ _MODULES: dict[str, str] = {
     "TableHealthFindingKindLiteral": "table_health_finding_kind",
     "TableHealthSeverity": "table_health_severity",
     "TableHealthSeverityLiteral": "table_health_severity",
+    "TagReport": "tag_report",
     "TagResponse": "tag_response",
     "TagsResponse": "tags_response",
     "TemplateFakerField": "template_faker_field",
+    "TestGitCredentialRequest": "test_git_credential_request",
+    "TestGitCredentialResponse": "test_git_credential_response",
     "TestImagePullFailure": "test_image_pull_failure",
     "TestImagePullFailureReason": "test_image_pull_failure_reason",
     "TestImagePullFailureReasonLiteral": "test_image_pull_failure_reason",
@@ -2337,6 +2481,7 @@ _MODULES: dict[str, str] = {
     "TicketStatusLiteral": "ticket_status",
     "TimeseriesMetric": "timeseries_metric",
     "TimeseriesMetricLiteral": "timeseries_metric",
+    "TinyQueryLimitsResponse": "tiny_query_limits_response",
     "ToolPermission": "tool_permission",
     "TopDimension": "top_dimension",
     "TopDimensionLiteral": "top_dimension",
@@ -2380,7 +2525,6 @@ _MODULES: dict[str, str] = {
     "UpdateKafkaHfTopicRequest": "update_kafka_hf_topic_request",
     "UpdateLinkTypeRequest": "update_link_type_request",
     "UpdateObjectTypeRequest": "update_object_type_request",
-    "UpdateOptimizeRunStatusRequest": "update_optimize_run_status_request",
     "UpdateOrgSecuritySettingsBody": "update_org_security_settings_body",
     "UpdatePermissionPolicyRequest": "update_permission_policy_request",
     "UpdatePipelineConfigRequest": "update_pipeline_config_request",
@@ -2417,6 +2561,16 @@ _MODULES: dict[str, str] = {
     "VersionEntry": "version_entry",
     "VersionsResponse": "versions_response",
     "VettedBaseResponse": "vetted_base_response",
+    "VirtualMachineConsoleSessionLog": "virtual_machine_console_session_log",
+    "VirtualMachineImageCatalog": "virtual_machine_image_catalog",
+    "VirtualMachineImageCatalogImage": "virtual_machine_image_catalog_image",
+    "VirtualMachineImageCatalogSource": "virtual_machine_image_catalog_source",
+    "VirtualMachineResponse": "virtual_machine_response",
+    "VirtualMachineUserResponse": "virtual_machine_user_response",
+    "VirtualMachineUsersPage": "virtual_machine_users_page",
+    "VirtualMachinesPage": "virtual_machines_page",
+    "VmImageKind": "vm_image_kind",
+    "VmImageKindLiteral": "vm_image_kind",
     "VulnerabilityCounts": "vulnerability_counts",
     "WarningSeverity": "warning_severity",
     "WarningSeverityLiteral": "warning_severity",
@@ -2580,6 +2734,7 @@ __all__ = [
     "AtlasVisibility",
     "AtlasVisibilityLiteral",
     "AtlasWorkspace",
+    "AuditActor",
     "AuditActorKind",
     "AuditActorKindLiteral",
     "AuditEntryKind",
@@ -2588,8 +2743,11 @@ __all__ = [
     "AuditLogEventAuthzBreakGlassUsedVariant",
     "AuditLogEventAuthzOrganizationPolicyRevokedVariant",
     "AuditLogEventConsoleAuthzDecisionVariant",
+    "AuditLogEventContainerAppImageSyncedVariant",
     "AuditLogEventDataDockOpaEvaluationVariant",
     "AuditLogEventManagedPostgresqlImportCreatedVariant",
+    "AuditLogEventObjectStorageOwnerKeyRevealedVariant",
+    "AuditLogEventObjectStorageUsageCollectedVariant",
     "AuditLogEventPlatformAdminActionVariant",
     "AuditLogEventRuntimeSecurityAlertVariant",
     "AuditLogEventS3GatewayDecisionVariant",
@@ -2599,14 +2757,23 @@ __all__ = [
     "AuditLogEventTrinoQueryCompletedVariant",
     "AuditLogEventType",
     "AuditLogEventTypeLiteral",
+    "AuditLogEventVirtualMachineConsoleSessionVariant",
     "AuditLogEventWorkstationAgentRequestVariant",
     "AuditLogEventWorkstationPreviewSessionVariant",
     "AuditLogEventWorkstationTerminalCommandVariant",
     "AuditLogFreshness",
+    "AuditLogPageAuditEntryDataItem",
+    "AuditLogPageListAuditLogItemDataItem",
+    "AuditLogPageAuditEntry",
+    "AuditLogPageListAuditLogItem",
     "AuthorizePreviewResponse",
     "AuthzBreakGlassUsedLog",
     "AuthzOrganizationPolicyRevokedLog",
     "AutoSuspendInput",
+    "AutoscalingSpec",
+    "AvailableImage",
+    "BackendDriver",
+    "BackendDriverLiteral",
     "BackupOrigin",
     "BackupOriginLiteral",
     "BackupPolicy",
@@ -2660,6 +2827,7 @@ __all__ = [
     "ChartOptions",
     "ChartType",
     "ChartTypeLiteral",
+    "CheckImageSourceResponse",
     "CheckNameAvailabilityResponseData",
     "CheckOrganizationNameAvailabilityResponseData",
     "CheckoutRequest",
@@ -2690,15 +2858,20 @@ __all__ = [
     "ConsoleAuthzDecisionLog",
     "ConsoleConfigFeatureFlag",
     "ConsoleConfigFeatureFlagLiteral",
+    "ConsoleSessionPhase",
+    "ConsoleSessionPhaseLiteral",
     "ContainerAppCrdSpecResponse",
+    "ContainerAppImageSyncedLog",
     "ContainerAppMetrics",
     "ContainerAppPlatformUrlResponse",
     "ContainerAppPodInfo",
     "ContainerAppPortInput",
     "ContainerAppPortResponse",
     "ContainerAppResponse",
+    "ContainerAppUsageDto",
     "ContainerAppVolumeUsageDto",
     "ContainerAppVolumesResponse",
+    "ContainerAppsUsageResponse",
     "ContainerRow",
     "ContextProviderResponse",
     "ContextualRestrictionResponse",
@@ -2737,7 +2910,6 @@ __all__ = [
     "CreateContextProviderBody",
     "CreateContextualRestrictionBody",
     "CreateCopyPipelineRequest",
-    "CreateDagsterCrdRequestBody",
     "CreateDashboardRequest",
     "CreateDataDockCatalogRequest",
     "CreateDataDockCatalogResponse",
@@ -2812,6 +2984,8 @@ __all__ = [
     "CreateTableClassificationBody",
     "CreateTrinoPipelineRequest",
     "CreateUser",
+    "CreateVirtualMachineCrdRequestBody",
+    "CreateVirtualMachineUserCrdRequestBody",
     "CreateWorkstationTemplateRequest",
     "CredentialLocation",
     "CredentialLocationLiteral",
@@ -2835,8 +3009,6 @@ __all__ = [
     "CustomMetricsQueryRequest",
     "CustomMetricsQueryResponse",
     "CustomResourceInput",
-    "DagsterCrdSpecResponse",
-    "DagsterResponse",
     "Dashboard",
     "DashboardStatus",
     "DashboardStatusLiteral",
@@ -2844,6 +3016,8 @@ __all__ = [
     "DashboardVariable",
     "DashboardVersionSummary",
     "DashboardWidget",
+    "DataAccessBaseline",
+    "DataAccessBaselineLiteral",
     "DataContainerOverview",
     "DataDock",
     "DataDockCatalogInfo",
@@ -2866,14 +3040,19 @@ __all__ = [
     "DataDockStatusLiteral",
     "DataDockType",
     "DataDockTypeLiteral",
+    "DataVerb",
+    "DataVerbLiteral",
+    "DataVerbDecision",
     "DeclaredLink",
     "DeclaredNetwork",
     "DedupingStrategy",
     "DeleteDirectoryResponse",
+    "DeletePrefixResult",
     "DeletePreviewDownstream",
     "DeletePreviewResponse",
     "DeleteWarning",
     "DestinationConfig",
+    "DetachImageSourceRequest",
     "DevWorkstationAuditStatus",
     "DevWorkstationEgressFlowsResponse",
     "DevWorkstationEgressResponse",
@@ -2884,17 +3063,17 @@ __all__ = [
     "DevWorkstationStatusResponse",
     "DevWorkstationTranscriptEntry",
     "DiscardRequest",
-    "DiscoveryResponse",
     "DomainVerificationResponse",
     "DomainVerificationStateDto",
     "DomainVerificationStateDtoLiteral",
-    "DownloadResponse",
+    "DowngradeOffer",
     "DownloadServiceAccountResponse",
     "DuplicateDashboardRequest",
     "DynamicLabel",
     "DynamicLabelPlaceholder",
     "Effect",
     "EffectLiteral",
+    "EffectiveDataAccessResponse",
     "EffectiveSecuritySettingsResponse",
     "EgressAllowlistResponse",
     "EgressDestinationKindDto",
@@ -2962,6 +3141,12 @@ __all__ = [
     "GetRunResponse",
     "GitDiff",
     "GitFileStatus",
+    "GitImageSource",
+    "GitProvider",
+    "GitProviderLiteral",
+    "GitRef",
+    "GitRefBranchVariant",
+    "GitRefTagVariant",
     "GitRepoStatus",
     "GithubConnectionCredentialDto",
     "GithubConnectionCredentialDtoGithubAppVariant",
@@ -2978,7 +3163,6 @@ __all__ = [
     "GithubRunnerScopeOrgVariant",
     "GithubRunnerScopeRepoVariant",
     "GithubRunnerStatusResponse",
-    "GpgPublicKey",
     "GpuAvailabilityResponse",
     "GpuConsumerView",
     "GpuFleetSummary",
@@ -3009,6 +3193,7 @@ __all__ = [
     "IcebergHealthSummary",
     "IcebergOptimizeConfig",
     "IcebergOptimizeRun",
+    "IcebergOptimizeRunsPage",
     "IcebergOptimizeSummary",
     "IcebergSchemaMetadata",
     "IcebergTableHealth",
@@ -3021,6 +3206,10 @@ __all__ = [
     "ImageRef",
     "ImageScan",
     "ImageScanDetail",
+    "ImageSource",
+    "ImageSourceError",
+    "ImageSourceStatus",
+    "ImageSourceSyncsPage",
     "ImapTransportConfig",
     "ImportApiExtraFilter",
     "ImportColumnType",
@@ -3035,7 +3224,12 @@ __all__ = [
     "InboundEmailSecurityConfig",
     "InboundEmailSourceConfig",
     "InboundEmailSourceConfigImapVariant",
+    "InitContainerInput",
+    "InitContainerResponse",
+    "InstallMedia",
+    "InstallMediaLiteral",
     "InstancePage",
+    "InstanceUsageDto",
     "IntendedUse",
     "IntendedUseLiteral",
     "InternetExposureState",
@@ -3056,6 +3250,8 @@ __all__ = [
     "LabelTypeDynamicVariant",
     "LabelTypeStaticVariant",
     "LaunchNextflowRunRequestBody",
+    "LinkForgejoCredentialRequest",
+    "LinkForgejoCredentialResponse",
     "LinkType",
     "ListAuditLogItem",
     "ListChangelogsResponse",
@@ -3099,6 +3295,7 @@ __all__ = [
     "ManagedPostgresqlUserCrdSpecResponse",
     "ManagedPostgresqlUserResponse",
     "MapBadge",
+    "MatchingTag",
     "MedallionTier",
     "MedallionTierLiteral",
     "MessageAttachment",
@@ -3158,7 +3355,10 @@ __all__ = [
     "NormalizedMessage",
     "NotificationChannelDto",
     "OpaDecisionLog",
+    "ObjectDeleteFailure",
     "ObjectInstance",
+    "ObjectStorageOwnerKeyRevealedLog",
+    "ObjectStorageUsageCollectedLog",
     "ObjectType",
     "ObjectTypeWithProperties",
     "ObservedFlow",
@@ -3173,10 +3373,6 @@ __all__ = [
     "OpenDataColumnResponse",
     "OpenDataDatasetResponse",
     "OpenDataSourceConfig",
-    "OptimizeOperationResult",
-    "OptimizeRunMetrics",
-    "OptimizeStatusAck",
-    "OptimizeTableResult",
     "Org",
     "OrgFeature",
     "OrgFeatureLiteral",
@@ -3185,6 +3381,8 @@ __all__ = [
     "OrgPosture",
     "OrgRef",
     "OrgRescanRequestBody",
+    "OrgSecurityPoliciesResponse",
+    "OrgSecurityPolicyState",
     "OrgSecuritySettingsResponse",
     "OrgStorageView",
     "OrgUserAttributesResponse",
@@ -3194,11 +3392,6 @@ __all__ = [
     "OrganizationPolicy",
     "OrganizationQuotaResponse",
     "OrganizationWorkloadView",
-    "PaginatedResponseAuditEntryDataItem",
-    "PaginatedResponseListAuditLogItemDataItem",
-    "PaginatedResponseAuditEntry",
-    "PaginatedResponseListAuditLogItem",
-    "PaginationMeta",
     "PanelKind",
     "PanelKindLiteral",
     "PartitionInput",
@@ -3210,7 +3403,6 @@ __all__ = [
     "PatchComputeDockCrdResponse",
     "PatchContainerAppCrdRequestBody",
     "PatchContainerAppRequestBody",
-    "PatchDagsterCrdRequestBody",
     "PatchHfBucketRequest",
     "PatchHarborStorageBindingRequest",
     "PatchHfKeyValueCacheCrdRequestBody",
@@ -3219,6 +3411,7 @@ __all__ = [
     "PatchModelServingRequest",
     "PatchNextflowCrdRequestBody",
     "PatchOrgStorageRequest",
+    "PatchVirtualMachineCrdRequestBody",
     "PendingPermission",
     "PendingQuestion",
     "PermissionAction",
@@ -3232,6 +3425,8 @@ __all__ = [
     "PermissionReply",
     "PermissionReplyLiteral",
     "PermissionReplyRequest",
+    "PersistenceAccess",
+    "PersistenceAccessLiteral",
     "PersistenceInput",
     "PersistenceResponse",
     "PipelineDetailField",
@@ -3275,6 +3470,8 @@ __all__ = [
     "PrepareArchiveImportResponseSimpleVariant",
     "PrepareManagedPostgresqlImportUploadRequestBody",
     "PrepareManagedPostgresqlImportUploadResponse",
+    "PreviewImageSourceRequest",
+    "PreviewImageSourceResponse",
     "PreviewPort",
     "PreviewPortsResponse",
     "PreviewPosture",
@@ -3290,6 +3487,10 @@ __all__ = [
     "QueryHistoryPage",
     "QueryResult",
     "QueryResultColumn",
+    "QueryRun",
+    "QueryRunError",
+    "QueryRunStatus",
+    "QueryRunStatusLiteral",
     "QuestionInfo",
     "QuestionOption",
     "QuestionReplyRequest",
@@ -3306,13 +3507,12 @@ __all__ = [
     "RefStatusLiteral",
     "RefreshCredentialsSummary",
     "RefreshDataDocksResponse",
+    "RefusalReason",
+    "RefusalReasonLiteral",
     "RegisterInvitationRequest",
-    "RegisterOptimizeRunRequest",
-    "RegisterOptimizeRunResponse",
     "RegistryProjectResponse",
     "RegistryProjectUsageResponse",
     "RegistryResponse",
-    "RegistryTokenResponse",
     "RegistryUsageResponse",
     "RenameTerminalRequest",
     "RequestedSize",
@@ -3322,7 +3522,10 @@ __all__ = [
     "RescanResponse",
     "RescanScope",
     "RescanScopeLiteral",
+    "ResolveFailureReason",
+    "ResolveFailureReasonLiteral",
     "ResolvedGrant",
+    "ResolvedImage",
     "ResourceDenialCount",
     "ResourceFamily",
     "ResourceKind",
@@ -3393,6 +3596,9 @@ __all__ = [
     "ScopedBucketRequest",
     "SearchMode",
     "SearchModeLiteral",
+    "SecretManagerRef",
+    "SecretManagerType",
+    "SecretManagerTypeLiteral",
     "SecretMetadataResponse",
     "SecretRef",
     "SecretRefInput",
@@ -3410,6 +3616,12 @@ __all__ = [
     "SecurityDecisionLiteral",
     "SecurityDecisionLog",
     "SecurityDecisionLogResponse",
+    "SecurityPolicy",
+    "SecurityPolicyLiteral",
+    "SecurityPolicyValue",
+    "SecurityPolicyValueBoolVariant",
+    "SecurityPolicyValueChoiceVariant",
+    "SecurityPolicyValueStringListVariant",
     "SecurityResourceType",
     "SecurityResourceTypeLiteral",
     "SecuritySummaryResponse",
@@ -3446,7 +3658,6 @@ __all__ = [
     "SignComputeDockSshKeyResponse",
     "SignalBindingsDto",
     "SignalThresholdsDto",
-    "SigningKeys",
     "SkillRegistryCatalogEntry",
     "SkillRegistryRefDto",
     "SkillRegistryResponse",
@@ -3456,6 +3667,9 @@ __all__ = [
     "SkippedPreviewPort",
     "SortDir",
     "SortDirLiteral",
+    "SourceSyncEvent",
+    "SourceSyncKind",
+    "SourceSyncKindLiteral",
     "SpendBudget",
     "SpendWindow",
     "SpendWindowLiteral",
@@ -3467,6 +3681,10 @@ __all__ = [
     "SupportTicketEventResponse",
     "SupportTicketMessageResponse",
     "SupportTicketResponse",
+    "SyncImageSourceRequest",
+    "SyncImageSourceResponse",
+    "SyncPolicy",
+    "SyncPolicyLiteral",
     "TableClassificationResponse",
     "TableColumnResponse",
     "TableDataProductResponse",
@@ -3475,9 +3693,12 @@ __all__ = [
     "TableHealthFindingKindLiteral",
     "TableHealthSeverity",
     "TableHealthSeverityLiteral",
+    "TagReport",
     "TagResponse",
     "TagsResponse",
     "TemplateFakerField",
+    "TestGitCredentialRequest",
+    "TestGitCredentialResponse",
     "TestImagePullFailure",
     "TestImagePullFailureReason",
     "TestImagePullFailureReasonLiteral",
@@ -3500,6 +3721,7 @@ __all__ = [
     "TicketStatusLiteral",
     "TimeseriesMetric",
     "TimeseriesMetricLiteral",
+    "TinyQueryLimitsResponse",
     "ToolPermission",
     "TopDimension",
     "TopDimensionLiteral",
@@ -3543,7 +3765,6 @@ __all__ = [
     "UpdateKafkaHfTopicRequest",
     "UpdateLinkTypeRequest",
     "UpdateObjectTypeRequest",
-    "UpdateOptimizeRunStatusRequest",
     "UpdateOrgSecuritySettingsBody",
     "UpdatePermissionPolicyRequest",
     "UpdatePipelineConfigRequest",
@@ -3580,6 +3801,16 @@ __all__ = [
     "VersionEntry",
     "VersionsResponse",
     "VettedBaseResponse",
+    "VirtualMachineConsoleSessionLog",
+    "VirtualMachineImageCatalog",
+    "VirtualMachineImageCatalogImage",
+    "VirtualMachineImageCatalogSource",
+    "VirtualMachineResponse",
+    "VirtualMachineUserResponse",
+    "VirtualMachineUsersPage",
+    "VirtualMachinesPage",
+    "VmImageKind",
+    "VmImageKindLiteral",
     "VulnerabilityCounts",
     "WarningSeverity",
     "WarningSeverityLiteral",

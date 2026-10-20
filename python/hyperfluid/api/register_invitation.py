@@ -48,6 +48,7 @@ class AsyncRegisterInvitation(ApiBaseAsync):
                 path_params={
                     "token": token,
                 },
+                security=[],
                 json_body=to_json_value(
                     RegisterInvitationRequest(
                         first_name=first_name,
@@ -106,6 +107,7 @@ class RegisterInvitation(ApiBaseSync):
                 path_params={
                     "token": token,
                 },
+                security=[],
                 json_body=to_json_value(
                     RegisterInvitationRequest(
                         first_name=first_name,

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
@@ -10,15 +11,31 @@ from .. import models as _models
 from ..models import (
     AuditLogEventType,
     AuditLogFreshness,
+    AuditLogPageAuditEntry,
+    AuditLogPageAuditEntryDataItem,
+    AuditLogPageListAuditLogItem,
+    AuditLogPageListAuditLogItemDataItem,
     DataDockType,
-    ListSecurityDecisionsResponse,
     LiveAuditLog,
-    PaginatedResponseAuditEntry,
-    PaginatedResponseListAuditLogItem,
-    SecuritySummaryResponse,
 )
 from ..serialization import UNSET, Unset
+from ._pages import (
+    AsyncAuditLogsGetAuditLogHandlerPage,
+    AsyncAuditLogsGetAuditLogsHandlerPage,
+    AuditLogsGetAuditLogHandlerPage,
+    AuditLogsGetAuditLogsHandlerPage,
+)
+from ._pagination import (
+    AsyncPaginator,
+    CursorPaging,
+)
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from .audit_logs_security_decisions import (
+    AsyncAuditLogsSecurityDecisions,
+    AsyncAuditLogsSecurityDecisionsWithRawResponse,
+    AuditLogsSecurityDecisions,
+    AuditLogsSecurityDecisionsWithRawResponse,
+)
 from .common import (
     ApiBaseAsync,
     ApiBaseSync,
@@ -38,7 +55,12 @@ class AsyncAuditLogs(ApiBaseAsync):
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncAuditLogsWithRawResponse(self)
 
-    async def get_audit_logs_handler(
+    @functools.cached_property
+    def security_decisions(self) -> AsyncAuditLogsSecurityDecisions:
+        """The security decisions API."""
+        return AsyncAuditLogsSecurityDecisions(self._cfg, self._httpx_client)
+
+    def get_audit_logs_handler(
         self,
         *,
         organization_id: UUID,
@@ -50,14 +72,16 @@ class AsyncAuditLogs(ApiBaseAsync):
         end_date: str | None = None,
         resource_id: str | None = None,
         query_id: str | None = None,
-        page: int | None = None,
+        cursor: str | None = None,
         limit: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> PaginatedResponseListAuditLogItem:
+    ) -> AsyncPaginator[
+        AuditLogPageListAuditLogItemDataItem, AsyncAuditLogsGetAuditLogsHandlerPage
+    ]:
         """List audit-log entries for an organization.
 
         :param organization_id: Organization ID (required)
@@ -65,44 +89,56 @@ class AsyncAuditLogs(ApiBaseAsync):
         :param data_dock_type: Filter by data-dock type
         :param data_dock_id: Filter by data-dock ID
         :param user_id: Actor, as a console user id (not an OIDC subject)
-        :param start_date: Start of the time window (ISO 8601)
+        :param start_date: Start of the time window (ISO 8601). Defaults to 7 days before `end_date` (or now); the response's `window_start` says what was applied
         :param end_date: End of the time window (ISO 8601)
         :param resource_id: Filter to one targeted resource id
         :param query_id: Drill through to one Trino query's raw decisions; reads bronze, so only within its retention window
-        :param page: Zero-based page index (default 0)
+        :param cursor: The `next_cursor` of the previous page, unchanged; omit for the newest page
         :param limit: Page size (default 50, clamped to 1..=200)"""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/audit-logs",
-                query_params=serialize_query_params(
-                    {
-                        "organization_id": organization_id,
-                        "event_type": event_type,
-                        "data_dock_type": data_dock_type,
-                        "data_dock_id": data_dock_id,
-                        "user_id": user_id,
-                        "start_date": start_date,
-                        "end_date": end_date,
-                        "resource_id": resource_id,
-                        "query_id": query_id,
-                        "page": page,
-                        "limit": limit,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, PaginatedResponseListAuditLogItem)
 
-    async def get_audit_log_handler(
+        async def fetch(page_param: str | None) -> AuditLogPageListAuditLogItem:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/audit-logs",
+                    query_params=serialize_query_params(
+                        {
+                            "organization_id": organization_id,
+                            "event_type": event_type,
+                            "data_dock_type": data_dock_type,
+                            "data_dock_id": data_dock_id,
+                            "user_id": user_id,
+                            "start_date": start_date,
+                            "end_date": end_date,
+                            "resource_id": resource_id,
+                            "query_id": query_id,
+                            "cursor": page_param,
+                            "limit": limit,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
+            )
+            return decode_response(response, AuditLogPageListAuditLogItem)
+
+        paging = CursorPaging[
+            AuditLogPageListAuditLogItem, AuditLogPageListAuditLogItemDataItem
+        ](
+            items=lambda body: body.data,
+            next_cursor=lambda body: body.next_cursor,
+        )
+        return AsyncPaginator(
+            lambda: AsyncAuditLogsGetAuditLogsHandlerPage._first(fetch, cursor, paging)
+        )
+
+    def get_audit_log_handler(
         self,
         organization_id: UUID,
         *,
@@ -113,14 +149,16 @@ class AsyncAuditLogs(ApiBaseAsync):
         platform: bool | None = None,
         from_: str | None = None,
         to: str | None = None,
-        page: int | None = None,
+        cursor: str | None = None,
         limit: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> PaginatedResponseAuditEntry:
+    ) -> AsyncPaginator[
+        AuditLogPageAuditEntryDataItem, AsyncAuditLogsGetAuditLogHandlerPage
+    ]:
         """List the unified audit log for an organization.
 
         :param kind: `query` or `event`; anything else is a 400
@@ -128,43 +166,53 @@ class AsyncAuditLogs(ApiBaseAsync):
         :param user_id: Actor, as a console user id (not an OIDC subject)
         :param service_account_id: Actor, as a console service_accounts id; ignored if `user_id` is also set
         :param platform: Actor: all of the platform's own provisioned clients in this org; ignored if `user_id` or `service_account_id` is set
-        :param from_: Start of the time window (ISO 8601)
+        :param from_: Start of the time window (ISO 8601). Defaults to 7 days before `to` (or now); the response's `window_start` says what was applied
         :param to: End of the time window (ISO 8601)
-        :param page: Zero-based page index (default 0)
+        :param cursor: The `next_cursor` of the previous page, unchanged; omit for the newest page
         :param limit: Page size (default 50, clamped to 1..=200)"""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/orgs/{organization_id}/audit-log",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "kind": kind,
-                        "source": source,
-                        "user_id": user_id,
-                        "service_account_id": service_account_id,
-                        "platform": platform,
-                        "from": from_,
-                        "to": to,
-                        "page": page,
-                        "limit": limit,
+
+        async def fetch(page_param: str | None) -> AuditLogPageAuditEntry:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/orgs/{organization_id}/audit-log",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "kind": kind,
+                            "source": source,
+                            "user_id": user_id,
+                            "service_account_id": service_account_id,
+                            "platform": platform,
+                            "from": from_,
+                            "to": to,
+                            "cursor": page_param,
+                            "limit": limit,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, AuditLogPageAuditEntry)
+
+        paging = CursorPaging[AuditLogPageAuditEntry, AuditLogPageAuditEntryDataItem](
+            items=lambda body: body.data,
+            next_cursor=lambda body: body.next_cursor,
         )
-        return decode_response(response, PaginatedResponseAuditEntry)
+        return AsyncPaginator(
+            lambda: AsyncAuditLogsGetAuditLogHandlerPage._first(fetch, cursor, paging)
+        )
 
     async def retrieve_freshness(
         self,
@@ -250,115 +298,12 @@ class AsyncAuditLogs(ApiBaseAsync):
         )
         return decode_response(response, LiveAuditLog)
 
-    async def list_security_decisions(
-        self,
-        organization_id: UUID,
-        *,
-        user_id: str | None = None,
-        data_dock_id: UUID | None = None,
-        resource_path: str | None = None,
-        decision: str | None = None,
-        from_: str | None = None,
-        to: str | None = None,
-        limit: int | None = None,
-        offset: int | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> ListSecurityDecisionsResponse:
-        """Query security decision audit logs.
-
-        :param user_id: Filter by user ID
-        :param data_dock_id: Filter by data dock ID
-        :param resource_path: Filter by resource path prefix
-        :param decision: Filter by decision (allow/deny)
-        :param from_: Start timestamp (ISO 8601)
-        :param to: End timestamp (ISO 8601)
-        :param limit: Maximum results (default 100)
-        :param offset: Pagination offset"""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/orgs/{organization_id}/audit-logs/security-decisions",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "user_id": user_id,
-                        "data_dock_id": data_dock_id,
-                        "resource_path": resource_path,
-                        "decision": decision,
-                        "from": from_,
-                        "to": to,
-                        "limit": limit,
-                        "offset": offset,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, ListSecurityDecisionsResponse)
-
-    async def retrieve_security_decisions_summary(
-        self,
-        organization_id: UUID,
-        *,
-        from_: str,
-        to: str,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> SecuritySummaryResponse:
-        """Get security decision summary statistics.
-
-        :param from_: Start timestamp (ISO 8601)
-        :param to: End timestamp (ISO 8601)"""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "from": from_,
-                        "to": to,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, SecuritySummaryResponse)
-
 
 class AsyncAuditLogsWithRawResponse:
     """The methods of :class:`AsyncAuditLogs`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncAuditLogs) -> None:
+        self._resource = resource
         self.get_audit_logs_handler = async_to_raw_response_wrapper(
             resource.get_audit_logs_handler
         )
@@ -369,11 +314,12 @@ class AsyncAuditLogsWithRawResponse:
             resource.retrieve_freshness
         )
         self.retrieve_live = async_to_raw_response_wrapper(resource.retrieve_live)
-        self.list_security_decisions = async_to_raw_response_wrapper(
-            resource.list_security_decisions
-        )
-        self.retrieve_security_decisions_summary = async_to_raw_response_wrapper(
-            resource.retrieve_security_decisions_summary
+
+    @property
+    def security_decisions(self) -> AsyncAuditLogsSecurityDecisionsWithRawResponse:
+        """The security decisions API."""
+        return AsyncAuditLogsSecurityDecisionsWithRawResponse(
+            self._resource.security_decisions
         )
 
 
@@ -384,6 +330,11 @@ class AuditLogs(ApiBaseSync):
     def with_raw_response(self) -> AuditLogsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AuditLogsWithRawResponse(self)
+
+    @functools.cached_property
+    def security_decisions(self) -> AuditLogsSecurityDecisions:
+        """The security decisions API."""
+        return AuditLogsSecurityDecisions(self._cfg, self._httpx_client)
 
     def get_audit_logs_handler(
         self,
@@ -397,14 +348,14 @@ class AuditLogs(ApiBaseSync):
         end_date: str | None = None,
         resource_id: str | None = None,
         query_id: str | None = None,
-        page: int | None = None,
+        cursor: str | None = None,
         limit: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> PaginatedResponseListAuditLogItem:
+    ) -> AuditLogsGetAuditLogsHandlerPage:
         """List audit-log entries for an organization.
 
         :param organization_id: Organization ID (required)
@@ -412,42 +363,52 @@ class AuditLogs(ApiBaseSync):
         :param data_dock_type: Filter by data-dock type
         :param data_dock_id: Filter by data-dock ID
         :param user_id: Actor, as a console user id (not an OIDC subject)
-        :param start_date: Start of the time window (ISO 8601)
+        :param start_date: Start of the time window (ISO 8601). Defaults to 7 days before `end_date` (or now); the response's `window_start` says what was applied
         :param end_date: End of the time window (ISO 8601)
         :param resource_id: Filter to one targeted resource id
         :param query_id: Drill through to one Trino query's raw decisions; reads bronze, so only within its retention window
-        :param page: Zero-based page index (default 0)
+        :param cursor: The `next_cursor` of the previous page, unchanged; omit for the newest page
         :param limit: Page size (default 50, clamped to 1..=200)"""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/audit-logs",
-                query_params=serialize_query_params(
-                    {
-                        "organization_id": organization_id,
-                        "event_type": event_type,
-                        "data_dock_type": data_dock_type,
-                        "data_dock_id": data_dock_id,
-                        "user_id": user_id,
-                        "start_date": start_date,
-                        "end_date": end_date,
-                        "resource_id": resource_id,
-                        "query_id": query_id,
-                        "page": page,
-                        "limit": limit,
+
+        def fetch(page_param: str | None) -> AuditLogPageListAuditLogItem:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/audit-logs",
+                    query_params=serialize_query_params(
+                        {
+                            "organization_id": organization_id,
+                            "event_type": event_type,
+                            "data_dock_type": data_dock_type,
+                            "data_dock_id": data_dock_id,
+                            "user_id": user_id,
+                            "start_date": start_date,
+                            "end_date": end_date,
+                            "resource_id": resource_id,
+                            "query_id": query_id,
+                            "cursor": page_param,
+                            "limit": limit,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, AuditLogPageListAuditLogItem)
+
+        paging = CursorPaging[
+            AuditLogPageListAuditLogItem, AuditLogPageListAuditLogItemDataItem
+        ](
+            items=lambda body: body.data,
+            next_cursor=lambda body: body.next_cursor,
         )
-        return decode_response(response, PaginatedResponseListAuditLogItem)
+        return AuditLogsGetAuditLogsHandlerPage._first(fetch, cursor, paging)
 
     def get_audit_log_handler(
         self,
@@ -460,14 +421,14 @@ class AuditLogs(ApiBaseSync):
         platform: bool | None = None,
         from_: str | None = None,
         to: str | None = None,
-        page: int | None = None,
+        cursor: str | None = None,
         limit: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> PaginatedResponseAuditEntry:
+    ) -> AuditLogsGetAuditLogHandlerPage:
         """List the unified audit log for an organization.
 
         :param kind: `query` or `event`; anything else is a 400
@@ -475,43 +436,51 @@ class AuditLogs(ApiBaseSync):
         :param user_id: Actor, as a console user id (not an OIDC subject)
         :param service_account_id: Actor, as a console service_accounts id; ignored if `user_id` is also set
         :param platform: Actor: all of the platform's own provisioned clients in this org; ignored if `user_id` or `service_account_id` is set
-        :param from_: Start of the time window (ISO 8601)
+        :param from_: Start of the time window (ISO 8601). Defaults to 7 days before `to` (or now); the response's `window_start` says what was applied
         :param to: End of the time window (ISO 8601)
-        :param page: Zero-based page index (default 0)
+        :param cursor: The `next_cursor` of the previous page, unchanged; omit for the newest page
         :param limit: Page size (default 50, clamped to 1..=200)"""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/orgs/{organization_id}/audit-log",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "kind": kind,
-                        "source": source,
-                        "user_id": user_id,
-                        "service_account_id": service_account_id,
-                        "platform": platform,
-                        "from": from_,
-                        "to": to,
-                        "page": page,
-                        "limit": limit,
+
+        def fetch(page_param: str | None) -> AuditLogPageAuditEntry:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/orgs/{organization_id}/audit-log",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "kind": kind,
+                            "source": source,
+                            "user_id": user_id,
+                            "service_account_id": service_account_id,
+                            "platform": platform,
+                            "from": from_,
+                            "to": to,
+                            "cursor": page_param,
+                            "limit": limit,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
             )
+            return decode_response(response, AuditLogPageAuditEntry)
+
+        paging = CursorPaging[AuditLogPageAuditEntry, AuditLogPageAuditEntryDataItem](
+            items=lambda body: body.data,
+            next_cursor=lambda body: body.next_cursor,
         )
-        return decode_response(response, PaginatedResponseAuditEntry)
+        return AuditLogsGetAuditLogHandlerPage._first(fetch, cursor, paging)
 
     def retrieve_freshness(
         self,
@@ -597,115 +566,12 @@ class AuditLogs(ApiBaseSync):
         )
         return decode_response(response, LiveAuditLog)
 
-    def list_security_decisions(
-        self,
-        organization_id: UUID,
-        *,
-        user_id: str | None = None,
-        data_dock_id: UUID | None = None,
-        resource_path: str | None = None,
-        decision: str | None = None,
-        from_: str | None = None,
-        to: str | None = None,
-        limit: int | None = None,
-        offset: int | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> ListSecurityDecisionsResponse:
-        """Query security decision audit logs.
-
-        :param user_id: Filter by user ID
-        :param data_dock_id: Filter by data dock ID
-        :param resource_path: Filter by resource path prefix
-        :param decision: Filter by decision (allow/deny)
-        :param from_: Start timestamp (ISO 8601)
-        :param to: End timestamp (ISO 8601)
-        :param limit: Maximum results (default 100)
-        :param offset: Pagination offset"""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/orgs/{organization_id}/audit-logs/security-decisions",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "user_id": user_id,
-                        "data_dock_id": data_dock_id,
-                        "resource_path": resource_path,
-                        "decision": decision,
-                        "from": from_,
-                        "to": to,
-                        "limit": limit,
-                        "offset": offset,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, ListSecurityDecisionsResponse)
-
-    def retrieve_security_decisions_summary(
-        self,
-        organization_id: UUID,
-        *,
-        from_: str,
-        to: str,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> SecuritySummaryResponse:
-        """Get security decision summary statistics.
-
-        :param from_: Start timestamp (ISO 8601)
-        :param to: End timestamp (ISO 8601)"""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "from": from_,
-                        "to": to,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, SecuritySummaryResponse)
-
 
 class AuditLogsWithRawResponse:
     """The methods of :class:`AuditLogs`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AuditLogs) -> None:
+        self._resource = resource
         self.get_audit_logs_handler = to_raw_response_wrapper(
             resource.get_audit_logs_handler
         )
@@ -714,9 +580,10 @@ class AuditLogsWithRawResponse:
         )
         self.retrieve_freshness = to_raw_response_wrapper(resource.retrieve_freshness)
         self.retrieve_live = to_raw_response_wrapper(resource.retrieve_live)
-        self.list_security_decisions = to_raw_response_wrapper(
-            resource.list_security_decisions
-        )
-        self.retrieve_security_decisions_summary = to_raw_response_wrapper(
-            resource.retrieve_security_decisions_summary
+
+    @property
+    def security_decisions(self) -> AuditLogsSecurityDecisionsWithRawResponse:
+        """The security decisions API."""
+        return AuditLogsSecurityDecisionsWithRawResponse(
+            self._resource.security_decisions
         )

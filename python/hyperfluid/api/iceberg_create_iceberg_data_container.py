@@ -44,7 +44,9 @@ class AsyncIcebergCreateIcebergDataContainer(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> DataContainerOverview:
-        """`POST /api/v1/data-containers/iceberg`."""
+        """`POST /api/v1/data-containers/iceberg`.
+
+        :param name: Becomes the `metadata.name` of the `TrinoCatalog` CR and the Trino catalog name: lowercase letters, digits and `-`, starting and ending with a letter or digit (e.g. `open-data-catalog`)."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -99,7 +101,9 @@ class IcebergCreateIcebergDataContainer(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> DataContainerOverview:
-        """`POST /api/v1/data-containers/iceberg`."""
+        """`POST /api/v1/data-containers/iceberg`.
+
+        :param name: Becomes the `metadata.name` of the `TrinoCatalog` CR and the Trino catalog name: lowercase letters, digits and `-`, starting and ending with a letter or digit (e.g. `open-data-catalog`)."""
         response = self._request(
             ApiRequest(
                 method="post",

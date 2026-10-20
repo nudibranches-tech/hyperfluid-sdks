@@ -4,12 +4,12 @@
 from __future__ import annotations
 
 import builtins
+import functools
 import typing as t
 from uuid import UUID
 
 from .. import models as _models
 from ..models import (
-    CreateHarborCrdRequestBody,
     DataDockExternalResponseData,
     EnableSqlEngineRequest,
     EnableSqlEngineResponse,
@@ -27,6 +27,12 @@ from .common import (
     encode_path_param,
     serialize_query_params,
 )
+from .harbors_crd import (
+    AsyncHarborsCrd,
+    AsyncHarborsCrdWithRawResponse,
+    HarborsCrd,
+    HarborsCrdWithRawResponse,
+)
 
 
 class AsyncHarbors(ApiBaseAsync):
@@ -36,6 +42,11 @@ class AsyncHarbors(ApiBaseAsync):
     def with_raw_response(self) -> AsyncHarborsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncHarborsWithRawResponse(self)
+
+    @functools.cached_property
+    def crd(self) -> AsyncHarborsCrd:
+        """The crd API."""
+        return AsyncHarborsCrd(self._cfg, self._httpx_client)
 
     async def list_data_docks(
         self,
@@ -150,7 +161,8 @@ class AsyncHarbors(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[Harbor]:
-        """`GET /api/v1/organizations/{organization_id}/harbors`."""
+        """Lists the harbors the caller may read: all of them with an org-wide
+        `harbor:read`, otherwise only those a harbor-scoped grant reaches."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -168,7 +180,6 @@ class AsyncHarbors(ApiBaseAsync):
                         "offset": offset,
                     },
                 ),
-                security=[["shared_secret"]],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -180,80 +191,6 @@ class AsyncHarbors(ApiBaseAsync):
             )
         )
         return decode_response(response, list[Harbor])
-
-    async def create_crd(
-        self,
-        organization_id: UUID,
-        *,
-        name: str,
-        slug: str,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> Harbor:
-        """`POST /api/v1/organizations/{organization_id}/harbors/crd`."""
-        response = await self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/organizations/{organization_id}/harbors/crd",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    CreateHarborCrdRequestBody(
-                        name=name,
-                        slug=slug,
-                    ),
-                    CreateHarborCrdRequestBody,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, Harbor)
-
-    async def delete_crd(
-        self,
-        organization_id: UUID,
-        harbor_slug: str,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}`."""
-        await self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "harbor_slug": harbor_slug,
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
 
     async def retrieve_network_isolation(
         self,
@@ -296,16 +233,20 @@ class AsyncHarborsWithRawResponse:
     """The methods of :class:`AsyncHarbors`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncHarbors) -> None:
+        self._resource = resource
         self.list_data_docks = async_to_raw_response_wrapper(resource.list_data_docks)
         self.enable_sql_engine = async_to_raw_response_wrapper(
             resource.enable_sql_engine
         )
         self.list = async_to_raw_response_wrapper(resource.list)
-        self.create_crd = async_to_raw_response_wrapper(resource.create_crd)
-        self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
         self.retrieve_network_isolation = async_to_raw_response_wrapper(
             resource.retrieve_network_isolation
         )
+
+    @property
+    def crd(self) -> AsyncHarborsCrdWithRawResponse:
+        """The crd API."""
+        return AsyncHarborsCrdWithRawResponse(self._resource.crd)
 
 
 class Harbors(ApiBaseSync):
@@ -315,6 +256,11 @@ class Harbors(ApiBaseSync):
     def with_raw_response(self) -> HarborsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return HarborsWithRawResponse(self)
+
+    @functools.cached_property
+    def crd(self) -> HarborsCrd:
+        """The crd API."""
+        return HarborsCrd(self._cfg, self._httpx_client)
 
     def list_data_docks(
         self,
@@ -429,7 +375,8 @@ class Harbors(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> builtins.list[Harbor]:
-        """`GET /api/v1/organizations/{organization_id}/harbors`."""
+        """Lists the harbors the caller may read: all of them with an org-wide
+        `harbor:read`, otherwise only those a harbor-scoped grant reaches."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -447,7 +394,6 @@ class Harbors(ApiBaseSync):
                         "offset": offset,
                     },
                 ),
-                security=[["shared_secret"]],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -459,80 +405,6 @@ class Harbors(ApiBaseSync):
             )
         )
         return decode_response(response, list[Harbor])
-
-    def create_crd(
-        self,
-        organization_id: UUID,
-        *,
-        name: str,
-        slug: str,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> Harbor:
-        """`POST /api/v1/organizations/{organization_id}/harbors/crd`."""
-        response = self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/organizations/{organization_id}/harbors/crd",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    CreateHarborCrdRequestBody(
-                        name=name,
-                        slug=slug,
-                    ),
-                    CreateHarborCrdRequestBody,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, Harbor)
-
-    def delete_crd(
-        self,
-        organization_id: UUID,
-        harbor_slug: str,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}`."""
-        self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "harbor_slug": harbor_slug,
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
 
     def retrieve_network_isolation(
         self,
@@ -575,11 +447,15 @@ class HarborsWithRawResponse:
     """The methods of :class:`Harbors`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: Harbors) -> None:
+        self._resource = resource
         self.list_data_docks = to_raw_response_wrapper(resource.list_data_docks)
         self.enable_sql_engine = to_raw_response_wrapper(resource.enable_sql_engine)
         self.list = to_raw_response_wrapper(resource.list)
-        self.create_crd = to_raw_response_wrapper(resource.create_crd)
-        self.delete_crd = to_raw_response_wrapper(resource.delete_crd)
         self.retrieve_network_isolation = to_raw_response_wrapper(
             resource.retrieve_network_isolation
         )
+
+    @property
+    def crd(self) -> HarborsCrdWithRawResponse:
+        """The crd API."""
+        return HarborsCrdWithRawResponse(self._resource.crd)

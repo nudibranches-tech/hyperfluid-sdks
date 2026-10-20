@@ -89,40 +89,6 @@ class AirflowsTest(unittest.TestCase):
             ],
         )
 
-    def test_list_pods(self) -> None:
-        client, requests = mock(
-            200,
-            "application/json",
-            '[{"component":"sample","name":"sample","namespace":"sample","phase":"sample","ready":false,"restarts":2147483647}]',
-        )
-        call(
-            client.airflows.list_pods,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/pods"
-            ],
-        )
-
-    def test_list_pod_logs(self) -> None:
-        client, requests = mock(200, "text/event-stream", "data: sample\n\n")
-        for _ in call(
-            client.airflows.list_pod_logs,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            "pod_name",
-        ):
-            pass
-        self.assertEqual(
-            requests,
-            [
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/pods/pod_name/logs"
-            ],
-        )
-
     def test_restart(self) -> None:
         client, requests = mock(204, None, "")
         call(

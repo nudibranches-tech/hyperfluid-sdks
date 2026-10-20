@@ -9,7 +9,6 @@ class ConsoleConfigFeatureFlag(StrEnum):
 
     SHOW_DEMO_BANNER = "show_demo_banner"
     VAUBAN_PREVIEW = "vauban_preview"
-    DAGSTER_ENABLED = "dagster_enabled"
     AIRFLOW_ENABLED = "airflow_enabled"
     SHOW_MARKETING = "show_marketing"
     SAPIENCE_AGENT_ENABLED = "sapience_agent_enabled"
@@ -23,12 +22,13 @@ class ConsoleConfigFeatureFlag(StrEnum):
     COMPUTE_DOCKS_ENABLED = "compute_docks_enabled"
     NEXTFLOW_ENABLED = "nextflow_enabled"
     MODEL_CATALOG_ENABLED = "model_catalog_enabled"
+    VIRTUAL_MACHINES_ENABLED = "virtual_machines_enabled"
+    CONTAINER_COMMAND_OVERRIDE_ENABLED = "container_command_override_enabled"
 
 
 ConsoleConfigFeatureFlagLiteral: t.TypeAlias = t.Literal[
     "show_demo_banner",
     "vauban_preview",
-    "dagster_enabled",
     "airflow_enabled",
     "show_marketing",
     "sapience_agent_enabled",
@@ -42,5 +42,7 @@ ConsoleConfigFeatureFlagLiteral: t.TypeAlias = t.Literal[
     "compute_docks_enabled",
     "nextflow_enabled",
     "model_catalog_enabled",
+    "virtual_machines_enabled",
+    "container_command_override_enabled",
 ]
 """The values of :class:`ConsoleConfigFeatureFlag`, which arguments take as plain strings too."""

@@ -56,6 +56,7 @@ class AsyncAuthorization(ApiBaseAsync):
         *,
         scope_path: str,
         include_inherited: bool | None = None,
+        include_descendants: bool | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -65,7 +66,8 @@ class AsyncAuthorization(ApiBaseAsync):
         """`GET /api/v1/organizations/{organization_id}/access`.
 
         :param scope_path: The resource's path in the org tree (e.g. a harbor slug `team-a`).
-        :param include_inherited: When `true`, also return the bindings that reach this resource through inheritance (org-wide, ancestor folders, covering wildcards), each flagged `inherited` — the GCP/Azure "inherited from a parent" rows. Defaults to `false`, returning only the bindings attached to exactly this path."""
+        :param include_inherited: When `true`, also return the bindings that reach this resource through inheritance (org-wide, ancestor folders, covering wildcards), each flagged `inherited` — the GCP/Azure "inherited from a parent" rows. Defaults to `false`, returning only the bindings attached to exactly this path.
+        :param include_descendants: When `true`, also return the bindings attached beneath this path (`scope_path/...`, wildcard patterns included). Defaults to `false`."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -79,6 +81,7 @@ class AsyncAuthorization(ApiBaseAsync):
                     {
                         "scope_path": scope_path,
                         "include_inherited": include_inherited,
+                        "include_descendants": include_descendants,
                     },
                 ),
                 error_types={
@@ -1430,6 +1433,7 @@ class Authorization(ApiBaseSync):
         *,
         scope_path: str,
         include_inherited: bool | None = None,
+        include_descendants: bool | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -1439,7 +1443,8 @@ class Authorization(ApiBaseSync):
         """`GET /api/v1/organizations/{organization_id}/access`.
 
         :param scope_path: The resource's path in the org tree (e.g. a harbor slug `team-a`).
-        :param include_inherited: When `true`, also return the bindings that reach this resource through inheritance (org-wide, ancestor folders, covering wildcards), each flagged `inherited` — the GCP/Azure "inherited from a parent" rows. Defaults to `false`, returning only the bindings attached to exactly this path."""
+        :param include_inherited: When `true`, also return the bindings that reach this resource through inheritance (org-wide, ancestor folders, covering wildcards), each flagged `inherited` — the GCP/Azure "inherited from a parent" rows. Defaults to `false`, returning only the bindings attached to exactly this path.
+        :param include_descendants: When `true`, also return the bindings attached beneath this path (`scope_path/...`, wildcard patterns included). Defaults to `false`."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -1453,6 +1458,7 @@ class Authorization(ApiBaseSync):
                     {
                         "scope_path": scope_path,
                         "include_inherited": include_inherited,
+                        "include_descendants": include_descendants,
                     },
                 ),
                 error_types={

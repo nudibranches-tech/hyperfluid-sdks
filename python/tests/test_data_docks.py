@@ -39,34 +39,6 @@ class DataDocksTest(unittest.TestCase):
             requests, ["PATCH /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6"]
         )
 
-    def test_retrieve_catalog(self) -> None:
-        client, requests = mock(
-            200,
-            "application/json",
-            '{"catalogs":[{"catalog_name":"sample","schemas":[{"schema_name":"sample","tables":[{"catalog_name":"sample","columns":[{"data_type":"Timestamp","name":"sample"}],"schema_name":"sample","table_name":"sample"}]}]}]}',
-        )
-        call(
-            client.data_docks.retrieve_catalog,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            ["GET /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalog"],
-        )
-
-    def test_refresh_catalog(self) -> None:
-        client, requests = mock(204, None, "")
-        call(
-            client.data_docks.refresh_catalog,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "POST /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalog/refresh"
-            ],
-        )
-
     def test_delete_crd(self) -> None:
         client, requests = mock(204, None, "")
         call(client.data_docks.delete_crd, UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"))

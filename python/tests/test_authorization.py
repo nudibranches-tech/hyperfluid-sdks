@@ -21,12 +21,14 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"action":"hf_key_value_cache:read","allowed":true,"resource_id":"sample"}]',
+            '[{"action":"dashboard:write","allowed":true,"resource_id":"sample"}]',
         )
         call(
             client.authorization.check_access,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            body=decode(AccessCheckRequestBody, '{"checks":[{"action":"docs:read"}]}'),
+            body=decode(
+                AccessCheckRequestBody, '{"checks":[{"action":"label:delete"}]}'
+            ),
         )
         self.assertEqual(
             requests,

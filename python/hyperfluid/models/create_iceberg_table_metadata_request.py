@@ -14,16 +14,9 @@ if t.TYPE_CHECKING:
 
 @dataclasses.dataclass(kw_only=True)
 class CreateIcebergTableMetadataRequest(BaseModel):
-    """Request to create Iceberg table metadata.
-
-    The modern flow is structured: the client sends `columns`,
-    `medallion_tier`, and optional partitioning/sort/properties; the backend
-    generates the DDL, executes it, saves metadata, and materializes the
-    TrinoTable CRD from the same structured input.
-
-    `ddl_statement` is kept as an optional backward-compatibility field for
-    callers that still generate DDL client-side. When both are present,
-    structured fields win and `ddl_statement` is ignored."""
+    """Request to create an Iceberg table. The backend renders the DDL from
+    `columns`, saves the metadata and materializes the TrinoTable CRD from the
+    same input. `columns` is required: a request without it gets a 400."""
 
     description: str
 
@@ -34,6 +27,9 @@ class CreateIcebergTableMetadataRequest(BaseModel):
     columns: list[IcebergColumnDefinition] | None | Unset = UNSET
 
     ddl_statement: str | None | Unset = UNSET
+    """Ignored: the DDL is rendered from `columns`.
+
+    .. deprecated:: This field is deprecated."""
 
     medallion_tier: MedallionTier | None | Unset = UNSET
 

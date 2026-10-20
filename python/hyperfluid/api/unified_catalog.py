@@ -52,7 +52,6 @@ class AsyncUnifiedCatalog(ApiBaseAsync):
                         "harbor_id": harbor_id,
                     },
                 ),
-                security=[["api_key"]],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -103,7 +102,6 @@ class UnifiedCatalog(ApiBaseSync):
                         "harbor_id": harbor_id,
                     },
                 ),
-                security=[["api_key"]],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },

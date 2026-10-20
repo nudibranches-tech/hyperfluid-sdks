@@ -21,6 +21,10 @@ class ScheduleState(BaseModel):
     `SavedQuery.schedule` means on-demand execution only; every field here is
     otherwise only ever read once that's `Some`."""
 
+    alert_on_failure: bool
+    """Whether the query has its default "keeps failing" alert rule. The
+    rule itself lives on the Alerting page, where it can be tuned."""
+
     consecutive_failures: int
     """Consecutive scheduled-run failures, reset to 0 on a successful run.
     Lets the UI distinguish a single blip from a schedule that's been

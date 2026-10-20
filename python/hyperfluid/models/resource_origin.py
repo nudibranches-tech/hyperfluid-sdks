@@ -13,7 +13,7 @@ class ResourceOrigin(BaseModel):
     deletion_protected: bool
 
     source_type: str
-    """Extensible controller type: app_template, system, airflow, dagster, etc."""
+    """Extensible controller type: app_template, system, airflow, etc."""
 
     value: str
     """Installation name or system component identifier, not a display name."""

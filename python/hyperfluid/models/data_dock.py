@@ -66,4 +66,7 @@ class DataDock(BaseModel):
 
     opa_uri: str | None = None
 
+    operator_identity_subject: str | None = None
+    """JWT `sub` of the dock's `<dock>-trino-oauth-sa`, written by the operator."""
+
     refreshed_at: datetime | None = None

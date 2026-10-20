@@ -41,7 +41,7 @@ class CreateDevWorkstationRequest(BaseModel):
 
     inference_model: str | None | Unset = UNSET
     """Provider-qualified opencode model id the agent defaults to, e.g.
-    `deepseek/deepseek-chat` or `anthropic/claude-3.5-sonnet`. When omitted,
+    `<provider>/<model>`. When omitted,
     the workstation entrypoint's curated default for the provider applies."""
 
     inference_provider: str | None | Unset = UNSET

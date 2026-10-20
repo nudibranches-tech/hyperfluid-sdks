@@ -1,0 +1,48 @@
+# this file is @generated
+# ruff: noqa: I001  (where the package sorts depends on whether it is generated yet)
+import unittest
+from uuid import UUID
+from hyperfluid.models import WorkloadKind
+
+from perseid_mock import call, mock
+
+
+class WorkloadSecurityWorkloadsTest(unittest.TestCase):
+    def test_list(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '[{"containers":-9007199254740993,"counts":{"critical":-123456789,"high":-123456789,"low":-123456789,"medium":123456789,"unknown":2147483647},"egress_policy":false,"exposed":true,"exposure_hosts":["sample"],"fixable":{"critical":-123456789,"high":123456789,"total":2147483647},"images":[{"digest":"sample","image_ref":"sample"}],"ingress_policy":true,"internal":false,"kind":"ModelServing","name":"sample","namespace":"sample","restart_count":-123456789,"risk_tier":2147483647,"scan_state":"never_scanned"}]',
+        )
+        call(
+            client.workload_security.workloads.list,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/workload-security/workloads"
+            ],
+        )
+
+    def test_retrieve(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"containers":[{"container":"sample","image_ref":"sample","init_container":true,"internal":false,"pod":"sample","pod_phase":"sample","ready":false,"restart_count":-2147483648}],"images":[{"counts":{"critical":2147483647,"high":-123456789,"low":-123456789,"medium":-123456789,"unknown":2147483647},"digest":"sample","findings_truncated":true,"fixable":{"critical":-2147483648,"high":2147483647,"total":2147483647},"image_ref":"sample","running_in":[{"kind":"Agent","name":"sample","namespace":"sample"}],"scan_state":"scanning","status":"failed","trigger":"scheduled"}],"network":{"egress_policy":true,"exposed":false,"exposure_hosts":["sample"],"ingress_policy":false,"links_in":[{"name":"sample","peer_kind":"Agent","peer_name":"sample","ports":[{"port":-123456789,"protocol":"sample"}],"ready":false}],"links_out":[{"name":"sample","peer_kind":"GithubRunner","peer_name":"sample","ports":[{"port":2147483647,"protocol":"sample"}],"ready":true}]},"observed":{"available":false,"flows":[{"count":-9007199254740993,"declared":true,"direction":"egress","peer_namespace":"sample","peer_workload":"sample","verdict":"dropped"}],"window":"sample"},"workload":{"containers":9007199254740993,"counts":{"critical":-123456789,"high":-2147483648,"low":-123456789,"medium":2147483647,"unknown":-123456789},"egress_policy":false,"exposed":true,"exposure_hosts":["sample"],"fixable":{"critical":123456789,"high":-2147483648,"total":-123456789},"images":[{"digest":"sample","image_ref":"sample"}],"ingress_policy":true,"internal":false,"kind":"Other","name":"sample","namespace":"sample","restart_count":2147483647,"risk_tier":-2147483648,"scan_state":"scanning"}}',
+        )
+        call(
+            client.workload_security.workloads.retrieve,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            "namespace",
+            WorkloadKind("ContainerApp"),
+            "name",
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/workload-security/workloads/namespace/ContainerApp/name"
+            ],
+        )

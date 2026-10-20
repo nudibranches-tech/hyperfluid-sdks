@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
@@ -11,22 +12,19 @@ from ..models import (
     AtlasArticle,
     AtlasAssistantRequest,
     AtlasAssistantResponse,
-    AtlasEntry,
-    AtlasEntryKind,
-    AtlasEntryKindLiteral,
     AtlasManifest,
-    AtlasProcedureRevision,
-    AtlasSaveEntry,
     AtlasSearchRequest,
     AtlasSearchResponse,
-    AtlasStatus,
-    AtlasStatusLiteral,
-    AtlasVisibility,
-    AtlasVisibilityLiteral,
     AtlasWorkspace,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from .atlas_entries import (
+    AsyncAtlasEntries,
+    AsyncAtlasEntriesWithRawResponse,
+    AtlasEntries,
+    AtlasEntriesWithRawResponse,
+)
 from .common import (
     ApiBaseAsync,
     ApiBaseSync,
@@ -45,6 +43,11 @@ class AsyncAtlas(ApiBaseAsync):
     def with_raw_response(self) -> AsyncAtlasWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncAtlasWithRawResponse(self)
+
+    @functools.cached_property
+    def entries(self) -> AsyncAtlasEntries:
+        """The entries API."""
+        return AsyncAtlasEntries(self._cfg, self._httpx_client)
 
     async def retrieve_organization_doc_article(
         self,
@@ -162,148 +165,6 @@ class AsyncAtlas(ApiBaseAsync):
             )
         )
         return decode_response(response, AtlasAssistantResponse)
-
-    async def update_organization_doc_entry(
-        self,
-        organization_id: UUID,
-        entry_id: UUID,
-        *,
-        expected_revision: int,
-        kind: AtlasEntryKind | AtlasEntryKindLiteral,
-        body: str | None = None,
-        doc_id: str | None = None,
-        doc_ids: list[str] | None = None,
-        section_id: str | None = None,
-        status: AtlasStatus | AtlasStatusLiteral | None = None,
-        title: str | None = None,
-        visibility: AtlasVisibility | AtlasVisibilityLiteral | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> AtlasEntry:
-        """`PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}`."""
-        response = await self._request(
-            ApiRequest(
-                method="put",
-                path="/api/v1/organizations/{organization_id}/docs/entries/{entry_id}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "entry_id": encode_path_param(
-                        "entry_id", entry_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    AtlasSaveEntry(
-                        body=body,
-                        doc_id=doc_id,
-                        doc_ids=doc_ids,
-                        expected_revision=expected_revision,
-                        kind=t.cast("AtlasEntryKind", kind),
-                        section_id=section_id,
-                        status=t.cast("AtlasStatus | None", status),
-                        title=title,
-                        visibility=t.cast("AtlasVisibility | None", visibility),
-                    ),
-                    AtlasSaveEntry,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, AtlasEntry)
-
-    async def delete_organization_doc_entry(
-        self,
-        organization_id: UUID,
-        entry_id: UUID,
-        *,
-        revision: int,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}`."""
-        await self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/v1/organizations/{organization_id}/docs/entries/{entry_id}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "entry_id": encode_path_param(
-                        "entry_id", entry_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "revision": revision,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
-    async def list_organization_doc_entry_history(
-        self,
-        organization_id: UUID,
-        entry_id: UUID,
-        *,
-        before: int | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> list[AtlasProcedureRevision]:
-        """`GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "entry_id": encode_path_param(
-                        "entry_id", entry_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "before": before,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[AtlasProcedureRevision])
 
     async def retrieve_organization_docs_manifest(
         self,
@@ -431,6 +292,7 @@ class AsyncAtlasWithRawResponse:
     """The methods of :class:`AsyncAtlas`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncAtlas) -> None:
+        self._resource = resource
         self.retrieve_organization_doc_article = async_to_raw_response_wrapper(
             resource.retrieve_organization_doc_article
         )
@@ -439,15 +301,6 @@ class AsyncAtlasWithRawResponse:
         )
         self.docs_assistant_organization = async_to_raw_response_wrapper(
             resource.docs_assistant_organization
-        )
-        self.update_organization_doc_entry = async_to_raw_response_wrapper(
-            resource.update_organization_doc_entry
-        )
-        self.delete_organization_doc_entry = async_to_raw_response_wrapper(
-            resource.delete_organization_doc_entry
-        )
-        self.list_organization_doc_entry_history = async_to_raw_response_wrapper(
-            resource.list_organization_doc_entry_history
         )
         self.retrieve_organization_docs_manifest = async_to_raw_response_wrapper(
             resource.retrieve_organization_docs_manifest
@@ -459,6 +312,11 @@ class AsyncAtlasWithRawResponse:
             resource.docs_search_organization
         )
 
+    @property
+    def entries(self) -> AsyncAtlasEntriesWithRawResponse:
+        """The entries API."""
+        return AsyncAtlasEntriesWithRawResponse(self._resource.entries)
+
 
 class Atlas(ApiBaseSync):
     """Atlas API."""
@@ -467,6 +325,11 @@ class Atlas(ApiBaseSync):
     def with_raw_response(self) -> AtlasWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AtlasWithRawResponse(self)
+
+    @functools.cached_property
+    def entries(self) -> AtlasEntries:
+        """The entries API."""
+        return AtlasEntries(self._cfg, self._httpx_client)
 
     def retrieve_organization_doc_article(
         self,
@@ -584,148 +447,6 @@ class Atlas(ApiBaseSync):
             )
         )
         return decode_response(response, AtlasAssistantResponse)
-
-    def update_organization_doc_entry(
-        self,
-        organization_id: UUID,
-        entry_id: UUID,
-        *,
-        expected_revision: int,
-        kind: AtlasEntryKind | AtlasEntryKindLiteral,
-        body: str | None = None,
-        doc_id: str | None = None,
-        doc_ids: list[str] | None = None,
-        section_id: str | None = None,
-        status: AtlasStatus | AtlasStatusLiteral | None = None,
-        title: str | None = None,
-        visibility: AtlasVisibility | AtlasVisibilityLiteral | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> AtlasEntry:
-        """`PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}`."""
-        response = self._request(
-            ApiRequest(
-                method="put",
-                path="/api/v1/organizations/{organization_id}/docs/entries/{entry_id}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "entry_id": encode_path_param(
-                        "entry_id", entry_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    AtlasSaveEntry(
-                        body=body,
-                        doc_id=doc_id,
-                        doc_ids=doc_ids,
-                        expected_revision=expected_revision,
-                        kind=t.cast("AtlasEntryKind", kind),
-                        section_id=section_id,
-                        status=t.cast("AtlasStatus | None", status),
-                        title=title,
-                        visibility=t.cast("AtlasVisibility | None", visibility),
-                    ),
-                    AtlasSaveEntry,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, AtlasEntry)
-
-    def delete_organization_doc_entry(
-        self,
-        organization_id: UUID,
-        entry_id: UUID,
-        *,
-        revision: int,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}`."""
-        self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/v1/organizations/{organization_id}/docs/entries/{entry_id}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "entry_id": encode_path_param(
-                        "entry_id", entry_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "revision": revision,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
-    def list_organization_doc_entry_history(
-        self,
-        organization_id: UUID,
-        entry_id: UUID,
-        *,
-        before: int | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> list[AtlasProcedureRevision]:
-        """`GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "entry_id": encode_path_param(
-                        "entry_id", entry_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "before": before,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[AtlasProcedureRevision])
 
     def retrieve_organization_docs_manifest(
         self,
@@ -853,6 +574,7 @@ class AtlasWithRawResponse:
     """The methods of :class:`Atlas`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: Atlas) -> None:
+        self._resource = resource
         self.retrieve_organization_doc_article = to_raw_response_wrapper(
             resource.retrieve_organization_doc_article
         )
@@ -861,15 +583,6 @@ class AtlasWithRawResponse:
         )
         self.docs_assistant_organization = to_raw_response_wrapper(
             resource.docs_assistant_organization
-        )
-        self.update_organization_doc_entry = to_raw_response_wrapper(
-            resource.update_organization_doc_entry
-        )
-        self.delete_organization_doc_entry = to_raw_response_wrapper(
-            resource.delete_organization_doc_entry
-        )
-        self.list_organization_doc_entry_history = to_raw_response_wrapper(
-            resource.list_organization_doc_entry_history
         )
         self.retrieve_organization_docs_manifest = to_raw_response_wrapper(
             resource.retrieve_organization_docs_manifest
@@ -880,3 +593,8 @@ class AtlasWithRawResponse:
         self.docs_search_organization = to_raw_response_wrapper(
             resource.docs_search_organization
         )
+
+    @property
+    def entries(self) -> AtlasEntriesWithRawResponse:
+        """The entries API."""
+        return AtlasEntriesWithRawResponse(self._resource.entries)
