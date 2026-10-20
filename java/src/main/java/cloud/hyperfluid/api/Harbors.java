@@ -5,7 +5,6 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
-import cloud.hyperfluid.models.CreateHarborCrdRequestBody;
 import cloud.hyperfluid.models.DataDockExternalResponseData;
 import cloud.hyperfluid.models.EnableSqlEngineRequest;
 import cloud.hyperfluid.models.EnableSqlEngineResponse;
@@ -28,6 +27,8 @@ public final class Harbors {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final HarborsCrd crd;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -36,6 +37,8 @@ public final class Harbors {
     public Harbors(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.crd = new HarborsCrd(client);
     }
 
     /**
@@ -45,6 +48,15 @@ public final class Harbors {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code crd} operations.
+     *
+     * @return the operations
+     */
+    public HarborsCrd crd() {
+        return crd;
     }
 
     /**
@@ -178,7 +190,8 @@ public final class Harbors {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+     * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read</code>,
+     * otherwise only those a harbor-scoped grant reaches.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the response body
@@ -188,7 +201,8 @@ public final class Harbors {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+     * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read</code>,
+     * otherwise only those a harbor-scoped grant reaches.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -199,7 +213,8 @@ public final class Harbors {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+     * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read</code>,
+     * otherwise only those a harbor-scoped grant reaches.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -210,7 +225,8 @@ public final class Harbors {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+     * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read</code>,
+     * otherwise only those a harbor-scoped grant reaches.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -258,115 +274,10 @@ public final class Harbors {
         if (value4 != null) {
             url.addQueryParameter("offset", Utils.serializeQueryParam(value4));
         }
-        return client.withSecurity(List.of(List.of("shared_secret")))
-                .call("GET", url.build())
+        return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
                 .returning(new TypeReference<List<Harbor>>() {});
-    }
-
-    /**
-     * {@code POST /api/v1/organizations/{organization_id}/harbors/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param createHarborCrdRequestBody the request body
-     * @return the response body
-     */
-    public Harbor createCrd(
-            final UUID organizationId,
-            final CreateHarborCrdRequestBody createHarborCrdRequestBody) {
-        return createCrd(organizationId, createHarborCrdRequestBody, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST /api/v1/organizations/{organization_id}/harbors/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param createHarborCrdRequestBody the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public Harbor createCrd(
-            final UUID organizationId,
-            final CreateHarborCrdRequestBody createHarborCrdRequestBody,
-            final RequestOptions requestOptions) {
-        return exchangeCreateCrd(organizationId, createHarborCrdRequestBody, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<Harbor> exchangeCreateCrd(
-            final UUID organizationId,
-            final CreateHarborCrdRequestBody createHarborCrdRequestBody,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(createHarborCrdRequestBody, "body");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("harbors/crd")
-                        .build();
-        return client.call("POST", url)
-                .json(createHarborCrdRequestBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "409", "500")
-                .options(requestOptions)
-                .returning(Harbor.class);
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborSlug the {@code harbor_slug} path parameter
-     */
-    public void deleteCrd(final UUID organizationId, final String harborSlug) {
-        deleteCrd(organizationId, harborSlug, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborSlug the {@code harbor_slug} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void deleteCrd(
-            final UUID organizationId,
-            final String harborSlug,
-            final RequestOptions requestOptions) {
-        exchangeDeleteCrd(organizationId, harborSlug, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeDeleteCrd(
-            final UUID organizationId,
-            final String harborSlug,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(harborSlug, "harbor_slug");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("harbors/crd")
-                        .addPathSegment(Utils.pathSegment("harbor_slug", harborSlug))
-                        .build();
-        return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returningNothing();
     }
 
     /**
@@ -426,6 +337,15 @@ public final class Harbors {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code crd} operations.
+         *
+         * @return the operations
+         */
+        public HarborsCrd.WithRawResponse crd() {
+            return Harbors.this.crd.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/harbors/{harbor_id}/data-docks}.
@@ -507,7 +427,8 @@ public final class Harbors {
         }
 
         /**
-         * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+         * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read
+         * </code>, otherwise only those a harbor-scoped grant reaches.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and body
@@ -517,7 +438,8 @@ public final class Harbors {
         }
 
         /**
-         * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+         * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read
+         * </code>, otherwise only those a harbor-scoped grant reaches.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -529,7 +451,8 @@ public final class Harbors {
         }
 
         /**
-         * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+         * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read
+         * </code>, otherwise only those a harbor-scoped grant reaches.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -541,7 +464,8 @@ public final class Harbors {
         }
 
         /**
-         * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+         * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read
+         * </code>, otherwise only those a harbor-scoped grant reaches.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -553,64 +477,6 @@ public final class Harbors {
                 final HarborsListOptions options,
                 final RequestOptions requestOptions) {
             return Harbors.this.exchangeList(organizationId, options, requestOptions).sendRaw();
-        }
-
-        /**
-         * {@code POST /api/v1/organizations/{organization_id}/harbors/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param createHarborCrdRequestBody the request body
-         * @return the status, headers and body
-         */
-        public ApiResponse<Harbor> createCrd(
-                final UUID organizationId,
-                final CreateHarborCrdRequestBody createHarborCrdRequestBody) {
-            return createCrd(organizationId, createHarborCrdRequestBody, RequestOptions.none());
-        }
-
-        /**
-         * {@code POST /api/v1/organizations/{organization_id}/harbors/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param createHarborCrdRequestBody the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Harbor> createCrd(
-                final UUID organizationId,
-                final CreateHarborCrdRequestBody createHarborCrdRequestBody,
-                final RequestOptions requestOptions) {
-            return Harbors.this
-                    .exchangeCreateCrd(organizationId, createHarborCrdRequestBody, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param harborSlug the {@code harbor_slug} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteCrd(final UUID organizationId, final String harborSlug) {
-            return deleteCrd(organizationId, harborSlug, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param harborSlug the {@code harbor_slug} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteCrd(
-                final UUID organizationId,
-                final String harborSlug,
-                final RequestOptions requestOptions) {
-            return Harbors.this
-                    .exchangeDeleteCrd(organizationId, harborSlug, requestOptions)
-                    .sendRaw();
         }
 
         /**

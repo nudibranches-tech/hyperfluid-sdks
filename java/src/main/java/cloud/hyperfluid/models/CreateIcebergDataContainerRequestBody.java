@@ -79,7 +79,9 @@ public final class CreateIcebergDataContainerRequestBody {
     }
 
     /**
-     * The {@code name} property.
+     * Becomes the <code>metadata.name</code> of the <code>TrinoCatalog</code> CR and the Trino
+     * catalog name: lowercase letters, digits and <code>-</code>, starting and ending with a letter
+     * or digit (e.g. <code>open-data-catalog</code>).
      *
      * @return the value, never null
      */
@@ -170,7 +172,9 @@ public final class CreateIcebergDataContainerRequestBody {
         }
 
         /**
-         * The {@code name} property.
+         * Becomes the <code>metadata.name</code> of the <code>TrinoCatalog</code> CR and the Trino
+         * catalog name: lowercase letters, digits and <code>-</code>, starting and ending with a
+         * letter or digit (e.g. <code>open-data-catalog</code>).
          *
          * @param name the value
          * @return this builder

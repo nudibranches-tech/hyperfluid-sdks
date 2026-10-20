@@ -132,7 +132,7 @@ public final class UpsertOptimizeConfigRequest {
     }
 
     /**
-     * The {@code analyze_statistics_enabled} property.
+     * Collect table statistics with <code>ANALYZE</code> on every run. Off by default.
      *
      * @return the value, empty when unset
      */
@@ -379,7 +379,7 @@ public final class UpsertOptimizeConfigRequest {
         private Builder() {}
 
         /**
-         * The {@code analyze_statistics_enabled} property.
+         * Collect table statistics with <code>ANALYZE</code> on every run. Off by default.
          *
          * @param analyzeStatisticsEnabled the value
          * @return this builder

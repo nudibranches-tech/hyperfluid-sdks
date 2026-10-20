@@ -9,6 +9,7 @@ import cloud.hyperfluid.models.CreateSignupRequestResponse;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -69,7 +70,8 @@ public final class CreateSignupRequest {
             final RequestOptions requestOptions) {
         Objects.requireNonNull(createSignupRequestBody, "body");
         HttpUrl url = client.newUrlBuilder().addPathSegments("api/v1/signup-requests").build();
-        return client.call("POST", url)
+        return client.withSecurity(List.of())
+                .call("POST", url)
                 .json(createSignupRequestBody)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403")
                 .options(requestOptions)

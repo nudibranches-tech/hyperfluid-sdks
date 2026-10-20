@@ -77,7 +77,8 @@ public final class SecretsListOptions {
     }
 
     /**
-     * Filter secrets whose name starts with this prefix (e.g. <code>my-app/staging/</code>).
+     * Folder to list (e.g. <code>my-app/staging</code>, trailing <code>/</code> optional): only the
+     * secrets directly in it; its sub-folders come back as <code>common_prefixes</code>.
      *
      * @return the value, empty when unset
      */
@@ -186,7 +187,8 @@ public final class SecretsListOptions {
         }
 
         /**
-         * Filter secrets whose name starts with this prefix (e.g. <code>my-app/staging/</code>).
+         * Folder to list (e.g. <code>my-app/staging</code>, trailing <code>/</code> optional): only
+         * the secrets directly in it; its sub-folders come back as <code>common_prefixes</code>.
          *
          * @param prefix the value, null to leave it out
          * @return this builder

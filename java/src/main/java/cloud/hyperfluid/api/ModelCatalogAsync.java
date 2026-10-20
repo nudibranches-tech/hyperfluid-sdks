@@ -3,8 +3,10 @@ package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
+import cloud.hyperfluid.models.CatalogModel;
 import cloud.hyperfluid.models.ModelCatalogResponse;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -39,9 +41,9 @@ public final class ModelCatalogAsync {
      * The models this organization may add, cheapest first.
      *
      * @param organizationId the {@code organization_id} path parameter
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ModelCatalogResponse> retrieve(final UUID organizationId) {
+    public CompletableFuture<ModelCatalogRetrieveAsyncPage> retrieve(final UUID organizationId) {
         return retrieve(organizationId, ModelCatalogRetrieveOptions.none(), RequestOptions.none());
     }
 
@@ -50,9 +52,9 @@ public final class ModelCatalogAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ModelCatalogResponse> retrieve(
+    public CompletableFuture<ModelCatalogRetrieveAsyncPage> retrieve(
             final UUID organizationId, final ModelCatalogRetrieveOptions options) {
         return retrieve(organizationId, options, RequestOptions.none());
     }
@@ -62,9 +64,9 @@ public final class ModelCatalogAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ModelCatalogResponse> retrieve(
+    public CompletableFuture<ModelCatalogRetrieveAsyncPage> retrieve(
             final UUID organizationId, final RequestOptions requestOptions) {
         return retrieve(organizationId, ModelCatalogRetrieveOptions.none(), requestOptions);
     }
@@ -75,13 +77,36 @@ public final class ModelCatalogAsync {
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ModelCatalogResponse> retrieve(
+    public CompletableFuture<ModelCatalogRetrieveAsyncPage> retrieve(
             final UUID organizationId,
             final ModelCatalogRetrieveOptions options,
             final RequestOptions requestOptions) {
-        return sync.exchangeRetrieve(organizationId, options, requestOptions).sendAsync();
+        return sync.exchangeRetrieve(organizationId, options, requestOptions)
+                .sendAsync()
+                .thenApply(
+                        response ->
+                                pageOfRetrieve(response, organizationId, options, requestOptions));
+    }
+
+    private ModelCatalogRetrieveAsyncPage pageOfRetrieve(
+            ModelCatalogResponse response,
+            final UUID organizationId,
+            final ModelCatalogRetrieveOptions options,
+            final RequestOptions requestOptions) {
+        List<CatalogModel> items = ModelCatalog.itemsOfRetrieve(response);
+        Long next = ModelCatalog.nextOfRetrieve(response, items, options.offset().orElse(0L));
+        return new ModelCatalogRetrieveAsyncPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                retrieve(
+                                        organizationId,
+                                        options.toBuilder().offset(next).build(),
+                                        requestOptions));
     }
 
     /** The operations, returning the status and headers along with the body. */
@@ -92,9 +117,9 @@ public final class ModelCatalogAsync {
          * The models this organization may add, cheapest first.
          *
          * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ModelCatalogResponse>> retrieve(
+        public CompletableFuture<ApiResponse<ModelCatalogRetrieveAsyncPage>> retrieve(
                 final UUID organizationId) {
             return retrieve(
                     organizationId, ModelCatalogRetrieveOptions.none(), RequestOptions.none());
@@ -105,9 +130,9 @@ public final class ModelCatalogAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ModelCatalogResponse>> retrieve(
+        public CompletableFuture<ApiResponse<ModelCatalogRetrieveAsyncPage>> retrieve(
                 final UUID organizationId, final ModelCatalogRetrieveOptions options) {
             return retrieve(organizationId, options, RequestOptions.none());
         }
@@ -117,9 +142,9 @@ public final class ModelCatalogAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ModelCatalogResponse>> retrieve(
+        public CompletableFuture<ApiResponse<ModelCatalogRetrieveAsyncPage>> retrieve(
                 final UUID organizationId, final RequestOptions requestOptions) {
             return retrieve(organizationId, ModelCatalogRetrieveOptions.none(), requestOptions);
         }
@@ -130,13 +155,24 @@ public final class ModelCatalogAsync {
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ModelCatalogResponse>> retrieve(
+        public CompletableFuture<ApiResponse<ModelCatalogRetrieveAsyncPage>> retrieve(
                 final UUID organizationId,
                 final ModelCatalogRetrieveOptions options,
                 final RequestOptions requestOptions) {
-            return sync.exchangeRetrieve(organizationId, options, requestOptions).sendRawAsync();
+            return sync.exchangeRetrieve(organizationId, options, requestOptions)
+                    .sendRawAsync()
+                    .thenApply(
+                            response ->
+                                    new ApiResponse<>(
+                                            response.statusCode(),
+                                            response.headers(),
+                                            pageOfRetrieve(
+                                                    response.body(),
+                                                    organizationId,
+                                                    options,
+                                                    requestOptions)));
         }
     }
 }

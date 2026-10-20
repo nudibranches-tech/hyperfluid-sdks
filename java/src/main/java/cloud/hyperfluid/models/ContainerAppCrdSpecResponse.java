@@ -29,12 +29,26 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class ContainerAppCrdSpecResponse {
+    @JsonProperty("alert_on_sync_failure")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> alertOnSyncFailure = JsonField.missing();
+
+    @JsonProperty("args")
+    private List<String> args;
+
+    @JsonProperty("autoscaling")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<AutoscalingSpec> autoscaling = JsonField.missing();
+
     @JsonProperty("bonus_cpu_millis")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Long> bonusCpuMillis = JsonField.missing();
 
     @JsonProperty("bucket_refs")
     private List<BucketRefSpecResponse> bucketRefs;
+
+    @JsonProperty("command")
+    private List<String> command;
 
     @JsonProperty("cpu_limit")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -71,14 +85,29 @@ public final class ContainerAppCrdSpecResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> healthCheckPort = JsonField.missing();
 
+    @JsonProperty("image_digest")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> imageDigest = JsonField.missing();
+
     @JsonProperty("image_pull_secrets")
     private List<String> imagePullSecrets;
 
     @JsonProperty("image_repository")
     private String imageRepository;
 
+    @JsonProperty("image_source")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ImageSource> imageSource = JsonField.missing();
+
+    @JsonProperty("image_source_status")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ImageSourceStatus> imageSourceStatus = JsonField.missing();
+
     @JsonProperty("image_tag")
     private String imageTag;
+
+    @JsonProperty("init_containers")
+    private List<InitContainerResponse> initContainers;
 
     @JsonProperty("memory_limit")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -138,8 +167,12 @@ public final class ContainerAppCrdSpecResponse {
     private ContainerAppCrdSpecResponse() {}
 
     private ContainerAppCrdSpecResponse(Builder builder) {
+        this.alertOnSyncFailure = builder.alertOnSyncFailure;
+        this.args = Utils.copyList(builder.args);
+        this.autoscaling = builder.autoscaling;
         this.bonusCpuMillis = builder.bonusCpuMillis;
         this.bucketRefs = Utils.copyList(builder.bucketRefs);
+        this.command = Utils.copyList(builder.command);
         this.cpuLimit = builder.cpuLimit;
         this.cpuRequest = builder.cpuRequest;
         this.customDomains = Utils.copyList(builder.customDomains);
@@ -150,9 +183,13 @@ public final class ContainerAppCrdSpecResponse {
         this.fileMounts = Utils.copyList(builder.fileMounts);
         this.healthCheckPath = builder.healthCheckPath;
         this.healthCheckPort = builder.healthCheckPort;
+        this.imageDigest = builder.imageDigest;
         this.imagePullSecrets = Utils.copyList(builder.imagePullSecrets);
         this.imageRepository = builder.imageRepository;
+        this.imageSource = builder.imageSource;
+        this.imageSourceStatus = builder.imageSourceStatus;
         this.imageTag = builder.imageTag;
+        this.initContainers = Utils.copyList(builder.initContainers);
         this.memoryLimit = builder.memoryLimit;
         this.memoryLimitBytes = builder.memoryLimitBytes;
         this.memoryRequest = builder.memoryRequest;
@@ -187,8 +224,12 @@ public final class ContainerAppCrdSpecResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.alertOnSyncFailure = alertOnSyncFailure;
+        builder.args = Utils.mutableList(args);
+        builder.autoscaling = autoscaling;
         builder.bonusCpuMillis = bonusCpuMillis;
         builder.bucketRefs = Utils.mutableList(bucketRefs);
+        builder.command = Utils.mutableList(command);
         builder.cpuLimit = cpuLimit;
         builder.cpuRequest = cpuRequest;
         builder.customDomains = Utils.mutableList(customDomains);
@@ -199,9 +240,13 @@ public final class ContainerAppCrdSpecResponse {
         builder.fileMounts = Utils.mutableList(fileMounts);
         builder.healthCheckPath = healthCheckPath;
         builder.healthCheckPort = healthCheckPort;
+        builder.imageDigest = imageDigest;
         builder.imagePullSecrets = Utils.mutableList(imagePullSecrets);
         builder.imageRepository = imageRepository;
+        builder.imageSource = imageSource;
+        builder.imageSourceStatus = imageSourceStatus;
         builder.imageTag = imageTag;
+        builder.initContainers = Utils.mutableList(initContainers);
         builder.memoryLimit = memoryLimit;
         builder.memoryLimitBytes = memoryLimitBytes;
         builder.memoryRequest = memoryRequest;
@@ -219,6 +264,33 @@ public final class ContainerAppCrdSpecResponse {
         builder.tagIsFloating = tagIsFloating;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * With <code>image_source</code>: whether the default "Git sync failed" alert rule is wanted.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> alertOnSyncFailure() {
+        return alertOnSyncFailure.asOptional();
+    }
+
+    /**
+     * Main container arguments override. Empty = the image's CMD.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> args() {
+        return Optional.ofNullable(args);
+    }
+
+    /**
+     * The {@code autoscaling} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<AutoscalingSpec> autoscaling() {
+        return autoscaling.asOptional();
     }
 
     /**
@@ -241,6 +313,15 @@ public final class ContainerAppCrdSpecResponse {
      */
     public List<BucketRefSpecResponse> bucketRefs() {
         return Utils.required(bucketRefs, "bucket_refs");
+    }
+
+    /**
+     * Main container entrypoint override. Empty = the image's ENTRYPOINT.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> command() {
+        return Optional.ofNullable(command);
     }
 
     /**
@@ -341,6 +422,15 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
+     * Digest the main image is pinned to, when there is one.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> imageDigest() {
+        return imageDigest.asOptional();
+    }
+
+    /**
      * The {@code image_pull_secrets} property.
      *
      * @return the value, never null
@@ -359,12 +449,41 @@ public final class ContainerAppCrdSpecResponse {
     }
 
     /**
+     * The {@code image_source} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ImageSource> imageSource() {
+        return imageSource.asOptional();
+    }
+
+    /**
+     * The {@code image_source_status} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ImageSourceStatus> imageSourceStatus() {
+        return imageSourceStatus.asOptional();
+    }
+
+    /**
      * The {@code image_tag} property.
      *
      * @return the value, never null
      */
     public String imageTag() {
         return Utils.required(imageTag, "image_tag");
+    }
+
+    /**
+     * Init containers, run to completion (in order) before the main container starts. Defaults to
+     * empty so a newer hfctl (or any other generated client) talking to a server that predates this
+     * field does not fail to deserialize the response.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<InitContainerResponse>> initContainers() {
+        return Optional.ofNullable(initContainers);
     }
 
     /**
@@ -558,8 +677,12 @@ public final class ContainerAppCrdSpecResponse {
             return false;
         }
         ContainerAppCrdSpecResponse that = (ContainerAppCrdSpecResponse) o;
-        return Objects.equals(bonusCpuMillis, that.bonusCpuMillis)
+        return Objects.equals(alertOnSyncFailure, that.alertOnSyncFailure)
+                && Objects.equals(args, that.args)
+                && Objects.equals(autoscaling, that.autoscaling)
+                && Objects.equals(bonusCpuMillis, that.bonusCpuMillis)
                 && Objects.equals(bucketRefs, that.bucketRefs)
+                && Objects.equals(command, that.command)
                 && Objects.equals(cpuLimit, that.cpuLimit)
                 && Objects.equals(cpuRequest, that.cpuRequest)
                 && Objects.equals(customDomains, that.customDomains)
@@ -570,9 +693,13 @@ public final class ContainerAppCrdSpecResponse {
                 && Objects.equals(fileMounts, that.fileMounts)
                 && Objects.equals(healthCheckPath, that.healthCheckPath)
                 && Objects.equals(healthCheckPort, that.healthCheckPort)
+                && Objects.equals(imageDigest, that.imageDigest)
                 && Objects.equals(imagePullSecrets, that.imagePullSecrets)
                 && Objects.equals(imageRepository, that.imageRepository)
+                && Objects.equals(imageSource, that.imageSource)
+                && Objects.equals(imageSourceStatus, that.imageSourceStatus)
                 && Objects.equals(imageTag, that.imageTag)
+                && Objects.equals(initContainers, that.initContainers)
                 && Objects.equals(memoryLimit, that.memoryLimit)
                 && Objects.equals(memoryLimitBytes, that.memoryLimitBytes)
                 && Objects.equals(memoryRequest, that.memoryRequest)
@@ -594,8 +721,12 @@ public final class ContainerAppCrdSpecResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
+                alertOnSyncFailure,
+                args,
+                autoscaling,
                 bonusCpuMillis,
                 bucketRefs,
+                command,
                 cpuLimit,
                 cpuRequest,
                 customDomains,
@@ -606,9 +737,13 @@ public final class ContainerAppCrdSpecResponse {
                 fileMounts,
                 healthCheckPath,
                 healthCheckPort,
+                imageDigest,
                 imagePullSecrets,
                 imageRepository,
+                imageSource,
+                imageSourceStatus,
                 imageTag,
+                initContainers,
                 memoryLimit,
                 memoryLimitBytes,
                 memoryRequest,
@@ -630,10 +765,18 @@ public final class ContainerAppCrdSpecResponse {
     @Override
     public String toString() {
         return "ContainerAppCrdSpecResponse{"
-                + "bonusCpuMillis="
+                + "alertOnSyncFailure="
+                + alertOnSyncFailure
+                + ", args="
+                + args
+                + ", autoscaling="
+                + autoscaling
+                + ", bonusCpuMillis="
                 + bonusCpuMillis
                 + ", bucketRefs="
                 + bucketRefs
+                + ", command="
+                + command
                 + ", cpuLimit="
                 + cpuLimit
                 + ", cpuRequest="
@@ -654,12 +797,20 @@ public final class ContainerAppCrdSpecResponse {
                 + healthCheckPath
                 + ", healthCheckPort="
                 + healthCheckPort
+                + ", imageDigest="
+                + imageDigest
                 + ", imagePullSecrets="
                 + imagePullSecrets
                 + ", imageRepository="
                 + imageRepository
+                + ", imageSource="
+                + imageSource
+                + ", imageSourceStatus="
+                + imageSourceStatus
                 + ", imageTag="
                 + imageTag
+                + ", initContainers="
+                + initContainers
                 + ", memoryLimit="
                 + memoryLimit
                 + ", memoryLimitBytes="
@@ -697,8 +848,12 @@ public final class ContainerAppCrdSpecResponse {
 
     /** Builds {@link ContainerAppCrdSpecResponse}. */
     public static final class Builder {
+        private JsonField<Boolean> alertOnSyncFailure = JsonField.missing();
+        private List<String> args;
+        private JsonField<AutoscalingSpec> autoscaling = JsonField.missing();
         private JsonField<Long> bonusCpuMillis = JsonField.missing();
         private List<BucketRefSpecResponse> bucketRefs;
+        private List<String> command;
         private JsonField<String> cpuLimit = JsonField.missing();
         private JsonField<String> cpuRequest = JsonField.missing();
         private List<CustomDomainResponse> customDomains;
@@ -709,9 +864,13 @@ public final class ContainerAppCrdSpecResponse {
         private List<FileMountResponse> fileMounts;
         private JsonField<String> healthCheckPath = JsonField.missing();
         private JsonField<Integer> healthCheckPort = JsonField.missing();
+        private JsonField<String> imageDigest = JsonField.missing();
         private List<String> imagePullSecrets;
         private String imageRepository;
+        private JsonField<ImageSource> imageSource = JsonField.missing();
+        private JsonField<ImageSourceStatus> imageSourceStatus = JsonField.missing();
         private String imageTag;
+        private List<InitContainerResponse> initContainers;
         private JsonField<String> memoryLimit = JsonField.missing();
         private JsonField<Long> memoryLimitBytes = JsonField.missing();
         private JsonField<String> memoryRequest = JsonField.missing();
@@ -730,6 +889,54 @@ public final class ContainerAppCrdSpecResponse {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * With <code>image_source</code>: whether the default "Git sync failed" alert rule is
+         * wanted.
+         *
+         * @param alertOnSyncFailure the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder alertOnSyncFailure(Boolean alertOnSyncFailure) {
+            this.alertOnSyncFailure = JsonField.ofNullable(alertOnSyncFailure);
+            return this;
+        }
+
+        /**
+         * Main container arguments override. Empty = the image's CMD.
+         *
+         * @param args the value
+         * @return this builder
+         */
+        public Builder args(List<String> args) {
+            this.args = Utils.mutableList(args);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code args}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addArgsItem(String item) {
+            if (this.args == null) {
+                this.args = new ArrayList<>();
+            }
+            this.args.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code autoscaling} property.
+         *
+         * @param autoscaling the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder autoscaling(AutoscalingSpec autoscaling) {
+            this.autoscaling = JsonField.ofNullable(autoscaling);
+            return this;
+        }
 
         /**
          * The free burst above the sold envelope, in millicores (<code>
@@ -769,6 +976,31 @@ public final class ContainerAppCrdSpecResponse {
                 this.bucketRefs = new ArrayList<>();
             }
             this.bucketRefs.add(item);
+            return this;
+        }
+
+        /**
+         * Main container entrypoint override. Empty = the image's ENTRYPOINT.
+         *
+         * @param command the value
+         * @return this builder
+         */
+        public Builder command(List<String> command) {
+            this.command = Utils.mutableList(command);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code command}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addCommandItem(String item) {
+            if (this.command == null) {
+                this.command = new ArrayList<>();
+            }
+            this.command.add(item);
             return this;
         }
 
@@ -932,6 +1164,17 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
+         * Digest the main image is pinned to, when there is one.
+         *
+         * @param imageDigest the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder imageDigest(String imageDigest) {
+            this.imageDigest = JsonField.ofNullable(imageDigest);
+            return this;
+        }
+
+        /**
          * The {@code image_pull_secrets} property.
          *
          * @param imagePullSecrets the value
@@ -968,6 +1211,28 @@ public final class ContainerAppCrdSpecResponse {
         }
 
         /**
+         * The {@code image_source} property.
+         *
+         * @param imageSource the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder imageSource(ImageSource imageSource) {
+            this.imageSource = JsonField.ofNullable(imageSource);
+            return this;
+        }
+
+        /**
+         * The {@code image_source_status} property.
+         *
+         * @param imageSourceStatus the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder imageSourceStatus(ImageSourceStatus imageSourceStatus) {
+            this.imageSourceStatus = JsonField.ofNullable(imageSourceStatus);
+            return this;
+        }
+
+        /**
          * The {@code image_tag} property.
          *
          * @param imageTag the value
@@ -975,6 +1240,33 @@ public final class ContainerAppCrdSpecResponse {
          */
         public Builder imageTag(String imageTag) {
             this.imageTag = imageTag;
+            return this;
+        }
+
+        /**
+         * Init containers, run to completion (in order) before the main container starts. Defaults
+         * to empty so a newer hfctl (or any other generated client) talking to a server that
+         * predates this field does not fail to deserialize the response.
+         *
+         * @param initContainers the value
+         * @return this builder
+         */
+        public Builder initContainers(List<InitContainerResponse> initContainers) {
+            this.initContainers = Utils.mutableList(initContainers);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code init_containers}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addInitContainersItem(InitContainerResponse item) {
+            if (this.initContainers == null) {
+                this.initContainers = new ArrayList<>();
+            }
+            this.initContainers.add(item);
             return this;
         }
 

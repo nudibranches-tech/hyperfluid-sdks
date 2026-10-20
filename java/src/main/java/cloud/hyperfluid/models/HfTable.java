@@ -18,6 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -33,6 +34,9 @@ public final class HfTable {
     @JsonProperty("columns")
     private List<HfCollumn> columns;
 
+    @JsonProperty("is_view")
+    private Boolean isView;
+
     @JsonProperty("schema_name")
     private String schemaName;
 
@@ -46,6 +50,7 @@ public final class HfTable {
     private HfTable(Builder builder) {
         this.catalogName = builder.catalogName;
         this.columns = Utils.copyList(builder.columns);
+        this.isView = builder.isView;
         this.schemaName = builder.schemaName;
         this.tableName = builder.tableName;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -69,6 +74,7 @@ public final class HfTable {
         Builder builder = new Builder();
         builder.catalogName = catalogName;
         builder.columns = Utils.mutableList(columns);
+        builder.isView = isView;
         builder.schemaName = schemaName;
         builder.tableName = tableName;
         builder.additionalProperties.putAll(additionalProperties);
@@ -91,6 +97,15 @@ public final class HfTable {
      */
     public List<HfCollumn> columns() {
         return Utils.required(columns, "columns");
+    }
+
+    /**
+     * The relation is a view, not a base table.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> isView() {
+        return Optional.ofNullable(isView);
     }
 
     /**
@@ -141,6 +156,7 @@ public final class HfTable {
         HfTable that = (HfTable) o;
         return Objects.equals(catalogName, that.catalogName)
                 && Objects.equals(columns, that.columns)
+                && Objects.equals(isView, that.isView)
                 && Objects.equals(schemaName, that.schemaName)
                 && Objects.equals(tableName, that.tableName)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -148,7 +164,8 @@ public final class HfTable {
 
     @Override
     public int hashCode() {
-        return Objects.hash(catalogName, columns, schemaName, tableName, additionalProperties);
+        return Objects.hash(
+                catalogName, columns, isView, schemaName, tableName, additionalProperties);
     }
 
     @Override
@@ -158,6 +175,8 @@ public final class HfTable {
                 + catalogName
                 + ", columns="
                 + columns
+                + ", isView="
+                + isView
                 + ", schemaName="
                 + schemaName
                 + ", tableName="
@@ -171,6 +190,7 @@ public final class HfTable {
     public static final class Builder {
         private String catalogName;
         private List<HfCollumn> columns;
+        private Boolean isView;
         private String schemaName;
         private String tableName;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -210,6 +230,17 @@ public final class HfTable {
                 this.columns = new ArrayList<>();
             }
             this.columns.add(item);
+            return this;
+        }
+
+        /**
+         * The relation is a view, not a base table.
+         *
+         * @param isView the value
+         * @return this builder
+         */
+        public Builder isView(Boolean isView) {
+            this.isView = isView;
             return this;
         }
 

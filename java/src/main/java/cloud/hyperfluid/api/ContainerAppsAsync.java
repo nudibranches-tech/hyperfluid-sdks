@@ -3,13 +3,9 @@ package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
-import cloud.hyperfluid.models.ContainerAppCrdSpecResponse;
 import cloud.hyperfluid.models.ContainerAppPlatformUrlResponse;
-import cloud.hyperfluid.models.ContainerAppPodInfo;
 import cloud.hyperfluid.models.ContainerAppResponse;
-import cloud.hyperfluid.models.CreateContainerAppCrdRequestBody;
 import cloud.hyperfluid.models.CustomDomainAvailabilityResponse;
-import cloud.hyperfluid.models.PatchContainerAppCrdRequestBody;
 import cloud.hyperfluid.models.PatchContainerAppRequestBody;
 import cloud.hyperfluid.models.ResourceTierCatalogResponse;
 import cloud.hyperfluid.models.TestImagePullRequestBody;
@@ -31,6 +27,10 @@ public final class ContainerAppsAsync {
     private final ContainerApps sync;
     private final WithRawResponse withRawResponse;
 
+    private final ContainerAppsCrdAsync crd;
+
+    private final ContainerAppsPodsAsync pods;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -39,6 +39,10 @@ public final class ContainerAppsAsync {
     public ContainerAppsAsync(ContainerApps sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.crd = new ContainerAppsCrdAsync(sync.crd());
+
+        this.pods = new ContainerAppsPodsAsync(sync.pods());
     }
 
     /**
@@ -48,6 +52,24 @@ public final class ContainerAppsAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code crd} operations.
+     *
+     * @return the operations
+     */
+    public ContainerAppsCrdAsync crd() {
+        return crd;
+    }
+
+    /**
+     * The {@code pods} operations.
+     *
+     * @return the operations
+     */
+    public ContainerAppsPodsAsync pods() {
+        return pods;
     }
 
     /**
@@ -158,114 +180,6 @@ public final class ContainerAppsAsync {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<ContainerAppCrdSpecResponse> retrieveCrd(
-            final UUID organizationId, final UUID appId) {
-        return retrieveCrd(organizationId, appId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<ContainerAppCrdSpecResponse> retrieveCrd(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        return sync.exchangeRetrieveCrd(organizationId, appId, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> deleteCrd(final UUID organizationId, final UUID appId) {
-        return deleteCrd(organizationId, appId, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> deleteCrd(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        return sync.exchangeDeleteCrd(organizationId, appId, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param patchContainerAppCrdRequestBody the request body
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> updateCrd(
-            final UUID organizationId,
-            final UUID appId,
-            final PatchContainerAppCrdRequestBody patchContainerAppCrdRequestBody) {
-        return updateCrd(
-                organizationId, appId, patchContainerAppCrdRequestBody, RequestOptions.none());
-    }
-
-    /**
-     * {@code PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param patchContainerAppCrdRequestBody the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> updateCrd(
-            final UUID organizationId,
-            final UUID appId,
-            final PatchContainerAppCrdRequestBody patchContainerAppCrdRequestBody,
-            final RequestOptions requestOptions) {
-        return sync.exchangeUpdateCrd(
-                        organizationId, appId, patchContainerAppCrdRequestBody, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * {@code POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> crdRestart(final UUID organizationId, final UUID appId) {
-        return crdRestart(organizationId, appId, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> crdRestart(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        return sync.exchangeCrdRestart(organizationId, appId, requestOptions).sendAsync();
-    }
-
-    /**
      * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs}.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -288,112 +202,6 @@ public final class ContainerAppsAsync {
     public CompletableFuture<EventStream<SseEvent>> listLogs(
             final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
         return sync.exchangeListLogs(organizationId, appId, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<ContainerAppPodInfo>> listPods(
-            final UUID organizationId, final UUID appId) {
-        return listPods(organizationId, appId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<ContainerAppPodInfo>> listPods(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        return sync.exchangeListPods(organizationId, appId, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<EventStream<SseEvent>> listPodLogs(
-            final UUID organizationId, final UUID appId, final String podName) {
-        return listPodLogs(
-                organizationId,
-                appId,
-                podName,
-                ContainerAppsListPodLogsOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @param options the optional parameters
-     * @return the response body, once received
-     */
-    public CompletableFuture<EventStream<SseEvent>> listPodLogs(
-            final UUID organizationId,
-            final UUID appId,
-            final String podName,
-            final ContainerAppsListPodLogsOptions options) {
-        return listPodLogs(organizationId, appId, podName, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<EventStream<SseEvent>> listPodLogs(
-            final UUID organizationId,
-            final UUID appId,
-            final String podName,
-            final RequestOptions requestOptions) {
-        return listPodLogs(
-                organizationId,
-                appId,
-                podName,
-                ContainerAppsListPodLogsOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<EventStream<SseEvent>> listPodLogs(
-            final UUID organizationId,
-            final UUID appId,
-            final String podName,
-            final ContainerAppsListPodLogsOptions options,
-            final RequestOptions requestOptions) {
-        return sync.exchangeListPodLogs(organizationId, appId, podName, options, requestOptions)
-                .sendAsync();
     }
 
     /**
@@ -489,41 +297,6 @@ public final class ContainerAppsAsync {
     }
 
     /**
-     * {@code POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
-     * @param createContainerAppCrdRequestBody the request body
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> createCrd(
-            final UUID organizationId,
-            final UUID harborId,
-            final CreateContainerAppCrdRequestBody createContainerAppCrdRequestBody) {
-        return createCrd(
-                organizationId, harborId, createContainerAppCrdRequestBody, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
-     * @param createContainerAppCrdRequestBody the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> createCrd(
-            final UUID organizationId,
-            final UUID harborId,
-            final CreateContainerAppCrdRequestBody createContainerAppCrdRequestBody,
-            final RequestOptions requestOptions) {
-        return sync.exchangeCreateCrd(
-                        organizationId, harborId, createContainerAppCrdRequestBody, requestOptions)
-                .sendAsync();
-    }
-
-    /**
      * {@code GET
      * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url}.
      *
@@ -596,6 +369,24 @@ public final class ContainerAppsAsync {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code crd} operations.
+         *
+         * @return the operations
+         */
+        public ContainerAppsCrdAsync.WithRawResponse crd() {
+            return ContainerAppsAsync.this.crd.withRawResponse();
+        }
+
+        /**
+         * The {@code pods} operations.
+         *
+         * @return the operations
+         */
+        public ContainerAppsPodsAsync.WithRawResponse pods() {
+            return ContainerAppsAsync.this.pods.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/caas/resource-tiers}.
@@ -707,116 +498,6 @@ public final class ContainerAppsAsync {
         }
 
         /**
-         * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ContainerAppCrdSpecResponse>> retrieveCrd(
-                final UUID organizationId, final UUID appId) {
-            return retrieveCrd(organizationId, appId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ContainerAppCrdSpecResponse>> retrieveCrd(
-                final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-            return sync.exchangeRetrieveCrd(organizationId, appId, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> deleteCrd(
-                final UUID organizationId, final UUID appId) {
-            return deleteCrd(organizationId, appId, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> deleteCrd(
-                final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-            return sync.exchangeDeleteCrd(organizationId, appId, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param patchContainerAppCrdRequestBody the request body
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> updateCrd(
-                final UUID organizationId,
-                final UUID appId,
-                final PatchContainerAppCrdRequestBody patchContainerAppCrdRequestBody) {
-            return updateCrd(
-                    organizationId, appId, patchContainerAppCrdRequestBody, RequestOptions.none());
-        }
-
-        /**
-         * {@code PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param patchContainerAppCrdRequestBody the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> updateCrd(
-                final UUID organizationId,
-                final UUID appId,
-                final PatchContainerAppCrdRequestBody patchContainerAppCrdRequestBody,
-                final RequestOptions requestOptions) {
-            return sync.exchangeUpdateCrd(
-                            organizationId, appId, patchContainerAppCrdRequestBody, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * {@code POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> crdRestart(
-                final UUID organizationId, final UUID appId) {
-            return crdRestart(organizationId, appId, RequestOptions.none());
-        }
-
-        /**
-         * {@code POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> crdRestart(
-                final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-            return sync.exchangeCrdRestart(organizationId, appId, requestOptions).sendRawAsync();
-        }
-
-        /**
          * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs}.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -839,112 +520,6 @@ public final class ContainerAppsAsync {
         public CompletableFuture<ApiResponse<EventStream<SseEvent>>> listLogs(
                 final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
             return sync.exchangeListLogs(organizationId, appId, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<ContainerAppPodInfo>>> listPods(
-                final UUID organizationId, final UUID appId) {
-            return listPods(organizationId, appId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<ContainerAppPodInfo>>> listPods(
-                final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-            return sync.exchangeListPods(organizationId, appId, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<EventStream<SseEvent>>> listPodLogs(
-                final UUID organizationId, final UUID appId, final String podName) {
-            return listPodLogs(
-                    organizationId,
-                    appId,
-                    podName,
-                    ContainerAppsListPodLogsOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<EventStream<SseEvent>>> listPodLogs(
-                final UUID organizationId,
-                final UUID appId,
-                final String podName,
-                final ContainerAppsListPodLogsOptions options) {
-            return listPodLogs(organizationId, appId, podName, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<EventStream<SseEvent>>> listPodLogs(
-                final UUID organizationId,
-                final UUID appId,
-                final String podName,
-                final RequestOptions requestOptions) {
-            return listPodLogs(
-                    organizationId,
-                    appId,
-                    podName,
-                    ContainerAppsListPodLogsOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<EventStream<SseEvent>>> listPodLogs(
-                final UUID organizationId,
-                final UUID appId,
-                final String podName,
-                final ContainerAppsListPodLogsOptions options,
-                final RequestOptions requestOptions) {
-            return sync.exchangeListPodLogs(organizationId, appId, podName, options, requestOptions)
-                    .sendRawAsync();
         }
 
         /**
@@ -1045,49 +620,6 @@ public final class ContainerAppsAsync {
                 final UUID harborId,
                 final RequestOptions requestOptions) {
             return sync.exchangeList(organizationId, harborId, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code POST
-         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param harborId the {@code harbor_id} path parameter
-         * @param createContainerAppCrdRequestBody the request body
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> createCrd(
-                final UUID organizationId,
-                final UUID harborId,
-                final CreateContainerAppCrdRequestBody createContainerAppCrdRequestBody) {
-            return createCrd(
-                    organizationId,
-                    harborId,
-                    createContainerAppCrdRequestBody,
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code POST
-         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param harborId the {@code harbor_id} path parameter
-         * @param createContainerAppCrdRequestBody the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> createCrd(
-                final UUID organizationId,
-                final UUID harborId,
-                final CreateContainerAppCrdRequestBody createContainerAppCrdRequestBody,
-                final RequestOptions requestOptions) {
-            return sync.exchangeCreateCrd(
-                            organizationId,
-                            harborId,
-                            createContainerAppCrdRequestBody,
-                            requestOptions)
-                    .sendRawAsync();
         }
 
         /**

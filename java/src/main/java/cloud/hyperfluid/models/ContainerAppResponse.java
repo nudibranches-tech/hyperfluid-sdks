@@ -60,6 +60,10 @@ public final class ContainerAppResponse {
     @JsonProperty("id")
     private UUID id;
 
+    @JsonProperty("image")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> image = JsonField.missing();
+
     @JsonProperty("name")
     private String name;
 
@@ -115,6 +119,7 @@ public final class ContainerAppResponse {
         this.endpoints = Utils.copyList(builder.endpoints);
         this.harborId = builder.harborId;
         this.id = builder.id;
+        this.image = builder.image;
         this.name = builder.name;
         this.organizationId = builder.organizationId;
         this.phase = builder.phase;
@@ -156,6 +161,7 @@ public final class ContainerAppResponse {
         builder.endpoints = Utils.mutableList(endpoints);
         builder.harborId = harborId;
         builder.id = id;
+        builder.image = image;
         builder.name = name;
         builder.organizationId = organizationId;
         builder.phase = phase;
@@ -255,6 +261,18 @@ public final class ContainerAppResponse {
      */
     public UUID id() {
         return Utils.required(id, "id");
+    }
+
+    /**
+     * The image reference the app runs, from its CRD: <code>spec.image</code>, or the image its Git
+     * source resolved. Populated on list only. Absent when the CRD could not be read, when a Git
+     * source has resolved nothing yet, and for a freshly created app until the operator has written
+     * its console id back to the CRD status (that id is what the CRD is matched on).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> image() {
+        return image.asOptional();
     }
 
     /**
@@ -411,6 +429,7 @@ public final class ContainerAppResponse {
                 && Objects.equals(endpoints, that.endpoints)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(id, that.id)
+                && Objects.equals(image, that.image)
                 && Objects.equals(name, that.name)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(phase, that.phase)
@@ -439,6 +458,7 @@ public final class ContainerAppResponse {
                 endpoints,
                 harborId,
                 id,
+                image,
                 name,
                 organizationId,
                 phase,
@@ -476,6 +496,8 @@ public final class ContainerAppResponse {
                 + harborId
                 + ", id="
                 + id
+                + ", image="
+                + image
                 + ", name="
                 + name
                 + ", organizationId="
@@ -518,6 +540,7 @@ public final class ContainerAppResponse {
         private List<String> endpoints;
         private UUID harborId;
         private UUID id;
+        private JsonField<String> image = JsonField.missing();
         private String name;
         private UUID organizationId;
         private JsonField<String> phase = JsonField.missing();
@@ -648,6 +671,21 @@ public final class ContainerAppResponse {
          */
         public Builder id(UUID id) {
             this.id = id;
+            return this;
+        }
+
+        /**
+         * The image reference the app runs, from its CRD: <code>spec.image</code>, or the image its
+         * Git source resolved. Populated on list only. Absent when the CRD could not be read, when
+         * a Git source has resolved nothing yet, and for a freshly created app until the operator
+         * has written its console id back to the CRD status (that id is what the CRD is matched
+         * on).
+         *
+         * @param image the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder image(String image) {
+            this.image = JsonField.ofNullable(image);
             return this;
         }
 

@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Predefined resource tiers for the Dagster webserver/daemon pods. Memory request and limit are
- * always equal.
+ * Predefined resource tiers for managed PostgreSQL instances. Memory limits are always equal to
+ * memory requests.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
@@ -33,13 +33,17 @@ public final class NodeTier implements ToQueryParam {
     /** The value {@code "large"}. */
     public static final NodeTier LARGE = new NodeTier("large", Value.LARGE);
 
+    /** The value {@code "xlarge"}. */
+    public static final NodeTier XLARGE = new NodeTier("xlarge", Value.XLARGE);
+
     private static final Map<String, NodeTier> constants =
             Map.ofEntries(
                     Map.entry("nano", NANO),
                     Map.entry("micro", MICRO),
                     Map.entry("small", SMALL),
                     Map.entry("medium", MEDIUM),
-                    Map.entry("large", LARGE));
+                    Map.entry("large", LARGE),
+                    Map.entry("xlarge", XLARGE));
 
     private final String value;
     private final Value variant;
@@ -135,7 +139,9 @@ public final class NodeTier implements ToQueryParam {
         /** The {@code MEDIUM} constant. */
         MEDIUM,
         /** The {@code LARGE} constant. */
-        LARGE
+        LARGE,
+        /** The {@code XLARGE} constant. */
+        XLARGE
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -150,6 +156,8 @@ public final class NodeTier implements ToQueryParam {
         MEDIUM,
         /** The {@code LARGE} constant. */
         LARGE,
+        /** The {@code XLARGE} constant. */
+        XLARGE,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

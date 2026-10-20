@@ -141,7 +141,7 @@ public final class HarborStorageBindingView {
     /**
      * Full set of <code>.status.conditions</code> from the HarborStorageBinding CRD, surfaced to
      * the UI so operators can see per-subsystem state (OrgStorageReady, TenantEnsured,
-     * OwnerUserEnsured, StsRoleReady).
+     * OwnerUserEnsured, StsRoleReady, OwnerIamCapsRevoked).
      *
      * @return the value, empty when unset
      */
@@ -406,7 +406,7 @@ public final class HarborStorageBindingView {
         /**
          * Full set of <code>.status.conditions</code> from the HarborStorageBinding CRD, surfaced
          * to the UI so operators can see per-subsystem state (OrgStorageReady, TenantEnsured,
-         * OwnerUserEnsured, StsRoleReady).
+         * OwnerUserEnsured, StsRoleReady, OwnerIamCapsRevoked).
          *
          * @param conditions the value
          * @return this builder

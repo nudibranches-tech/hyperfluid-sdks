@@ -64,7 +64,7 @@ public final class ListAuditLogItem {
 
     @JsonProperty("user")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<User> user = JsonField.missing();
+    private JsonField<AuditActor> user = JsonField.missing();
 
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -212,7 +212,7 @@ public final class ListAuditLogItem {
      *
      * @return the value, empty when unset or null
      */
-    public Optional<User> user() {
+    public Optional<AuditActor> user() {
         return user.asOptional();
     }
 
@@ -317,7 +317,7 @@ public final class ListAuditLogItem {
         private JsonField<String> platformClientId = JsonField.missing();
         private JsonField<UUID> serviceAccountId = JsonField.missing();
         private JsonField<String> serviceAccountName = JsonField.missing();
-        private JsonField<User> user = JsonField.missing();
+        private JsonField<AuditActor> user = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -439,7 +439,7 @@ public final class ListAuditLogItem {
          * @param user the value, null to send an explicit {@code null}
          * @return this builder
          */
-        public Builder user(User user) {
+        public Builder user(AuditActor user) {
             this.user = JsonField.ofNullable(user);
             return this;
         }

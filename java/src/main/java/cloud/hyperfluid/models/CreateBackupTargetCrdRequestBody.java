@@ -100,8 +100,8 @@ public final class CreateBackupTargetCrdRequestBody {
 
     /**
      * Skip TLS certificate verification when probing the S3 endpoint. Intended for development
-     * (self-signed certs). Defaults to false. Ignored for <code>internal</code> source —
-     * credentials resolved from OrgStorage go to a cluster-local plaintext RGW endpoint.
+     * (self-signed certs). Defaults to false. Ignored for <code>internal</code> source, which is
+     * reached through the bucket's own in-cluster storage gateway.
      *
      * @return the value, empty when unset
      */
@@ -235,8 +235,8 @@ public final class CreateBackupTargetCrdRequestBody {
 
         /**
          * Skip TLS certificate verification when probing the S3 endpoint. Intended for development
-         * (self-signed certs). Defaults to false. Ignored for <code>internal</code> source —
-         * credentials resolved from OrgStorage go to a cluster-local plaintext RGW endpoint.
+         * (self-signed certs). Defaults to false. Ignored for <code>internal</code> source, which
+         * is reached through the bucket's own in-cluster storage gateway.
          *
          * @param insecure the value
          * @return this builder

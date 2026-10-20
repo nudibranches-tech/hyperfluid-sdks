@@ -23,14 +23,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Request to create Iceberg table metadata.
- *
- * <p>The modern flow is structured: the client sends <code>columns</code>, <code>medallion_tier
- * </code>, and optional partitioning/sort/properties; the backend generates the DDL, executes it,
- * saves metadata, and materializes the TrinoTable CRD from the same structured input. <code>
- * ddl_statement</code> is kept as an optional backward-compatibility field for callers that still
- * generate DDL client-side. When both are present, structured fields win and <code>ddl_statement
- * </code> is ignored.
+ * Request to create an Iceberg table. The backend renders the DDL from <code>columns</code>, saves
+ * the metadata and materializes the TrinoTable CRD from the same input. <code>columns</code> is
+ * required: a request without it gets a 400.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -136,10 +131,12 @@ public final class CreateIcebergTableMetadataRequest {
     }
 
     /**
-     * The {@code ddl_statement} property.
+     * Ignored: the DDL is rendered from <code>columns</code>.
      *
      * @return the value, empty when unset or null
+     * @deprecated the API deprecates this property.
      */
+    @Deprecated
     public Optional<String> ddlStatement() {
         return ddlStatement.asOptional();
     }
@@ -345,11 +342,13 @@ public final class CreateIcebergTableMetadataRequest {
         }
 
         /**
-         * The {@code ddl_statement} property.
+         * Ignored: the DDL is rendered from <code>columns</code>.
          *
          * @param ddlStatement the value, null to send an explicit {@code null}
          * @return this builder
+         * @deprecated the API deprecates this property.
          */
+        @Deprecated
         public Builder ddlStatement(String ddlStatement) {
             this.ddlStatement = JsonField.ofNullable(ddlStatement);
             return this;

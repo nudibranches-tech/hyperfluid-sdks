@@ -7,9 +7,7 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.MetricsRange;
 import cloud.hyperfluid.models.ModelUsage;
-import cloud.hyperfluid.models.ModelUsageTimePoint;
 import cloud.hyperfluid.models.PrincipalUsage;
-import cloud.hyperfluid.models.PrincipalUsageTimePoint;
 import cloud.hyperfluid.models.UsageSource;
 import cloud.hyperfluid.models.UsageSummary;
 
@@ -29,6 +27,8 @@ public final class TokenUsage {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final TokenUsageTimeseries timeseries;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -37,6 +37,8 @@ public final class TokenUsage {
     public TokenUsage(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.timeseries = new TokenUsageTimeseries(client);
     }
 
     /**
@@ -46,6 +48,15 @@ public final class TokenUsage {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code timeseries} operations.
+     *
+     * @return the operations
+     */
+    public TokenUsageTimeseries timeseries() {
+        return timeseries;
     }
 
     /**
@@ -378,187 +389,18 @@ public final class TokenUsage {
                 .returning(UsageSummary.class);
     }
 
-    /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-     * series per model.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @return the response body
-     */
-    public List<ModelUsageTimePoint> listTimeseriesByModel(final UUID organizationId) {
-        return listTimeseriesByModel(
-                organizationId,
-                TokenUsageListTimeseriesByModelOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-     * series per model.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public List<ModelUsageTimePoint> listTimeseriesByModel(
-            final UUID organizationId, final TokenUsageListTimeseriesByModelOptions options) {
-        return listTimeseriesByModel(organizationId, options, RequestOptions.none());
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-     * series per model.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<ModelUsageTimePoint> listTimeseriesByModel(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        return listTimeseriesByModel(
-                organizationId, TokenUsageListTimeseriesByModelOptions.none(), requestOptions);
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-     * series per model.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<ModelUsageTimePoint> listTimeseriesByModel(
-            final UUID organizationId,
-            final TokenUsageListTimeseriesByModelOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeListTimeseriesByModel(organizationId, options, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<List<ModelUsageTimePoint>> exchangeListTimeseriesByModel(
-            final UUID organizationId,
-            final TokenUsageListTimeseriesByModelOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("sapience/token-usage/timeseries/by-model");
-        MetricsRange value1 = options.range().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("range", Utils.serializeQueryParam(value1));
-        }
-        UsageSource value2 = options.source().orElse(null);
-        if (value2 != null) {
-            url.addQueryParameter("source", Utils.serializeQueryParam(value2));
-        }
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403")
-                .options(requestOptions)
-                .returning(new TypeReference<List<ModelUsageTimePoint>>() {});
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @return the response body
-     */
-    public List<PrincipalUsageTimePoint> listTimeseriesByPrincipal(final UUID organizationId) {
-        return listTimeseriesByPrincipal(
-                organizationId,
-                TokenUsageListTimeseriesByPrincipalOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public List<PrincipalUsageTimePoint> listTimeseriesByPrincipal(
-            final UUID organizationId, final TokenUsageListTimeseriesByPrincipalOptions options) {
-        return listTimeseriesByPrincipal(organizationId, options, RequestOptions.none());
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<PrincipalUsageTimePoint> listTimeseriesByPrincipal(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        return listTimeseriesByPrincipal(
-                organizationId, TokenUsageListTimeseriesByPrincipalOptions.none(), requestOptions);
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<PrincipalUsageTimePoint> listTimeseriesByPrincipal(
-            final UUID organizationId,
-            final TokenUsageListTimeseriesByPrincipalOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeListTimeseriesByPrincipal(organizationId, options, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<List<PrincipalUsageTimePoint>> exchangeListTimeseriesByPrincipal(
-            final UUID organizationId,
-            final TokenUsageListTimeseriesByPrincipalOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("sapience/token-usage/timeseries/by-principal");
-        MetricsRange value1 = options.range().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("range", Utils.serializeQueryParam(value1));
-        }
-        UsageSource value2 = options.source().orElse(null);
-        if (value2 != null) {
-            url.addQueryParameter("source", Utils.serializeQueryParam(value2));
-        }
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403")
-                .options(requestOptions)
-                .returning(new TypeReference<List<PrincipalUsageTimePoint>>() {});
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code timeseries} operations.
+         *
+         * @return the operations
+         */
+        public TokenUsageTimeseries.WithRawResponse timeseries() {
+            return TokenUsage.this.timeseries.withRawResponse();
+        }
 
         /**
          * Token totals broken down by model.
@@ -772,129 +614,6 @@ public final class TokenUsage {
                 final RequestOptions requestOptions) {
             return TokenUsage.this
                     .exchangeRetrieveSummary(organizationId, options, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<ModelUsageTimePoint>> listTimeseriesByModel(
-                final UUID organizationId) {
-            return listTimeseriesByModel(
-                    organizationId,
-                    TokenUsageListTimeseriesByModelOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<ModelUsageTimePoint>> listTimeseriesByModel(
-                final UUID organizationId, final TokenUsageListTimeseriesByModelOptions options) {
-            return listTimeseriesByModel(organizationId, options, RequestOptions.none());
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<ModelUsageTimePoint>> listTimeseriesByModel(
-                final UUID organizationId, final RequestOptions requestOptions) {
-            return listTimeseriesByModel(
-                    organizationId, TokenUsageListTimeseriesByModelOptions.none(), requestOptions);
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<ModelUsageTimePoint>> listTimeseriesByModel(
-                final UUID organizationId,
-                final TokenUsageListTimeseriesByModelOptions options,
-                final RequestOptions requestOptions) {
-            return TokenUsage.this
-                    .exchangeListTimeseriesByModel(organizationId, options, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
-         * draws a series per api key / service account / user.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<PrincipalUsageTimePoint>> listTimeseriesByPrincipal(
-                final UUID organizationId) {
-            return listTimeseriesByPrincipal(
-                    organizationId,
-                    TokenUsageListTimeseriesByPrincipalOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
-         * draws a series per api key / service account / user.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<PrincipalUsageTimePoint>> listTimeseriesByPrincipal(
-                final UUID organizationId,
-                final TokenUsageListTimeseriesByPrincipalOptions options) {
-            return listTimeseriesByPrincipal(organizationId, options, RequestOptions.none());
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
-         * draws a series per api key / service account / user.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<PrincipalUsageTimePoint>> listTimeseriesByPrincipal(
-                final UUID organizationId, final RequestOptions requestOptions) {
-            return listTimeseriesByPrincipal(
-                    organizationId,
-                    TokenUsageListTimeseriesByPrincipalOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
-         * draws a series per api key / service account / user.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<PrincipalUsageTimePoint>> listTimeseriesByPrincipal(
-                final UUID organizationId,
-                final TokenUsageListTimeseriesByPrincipalOptions options,
-                final RequestOptions requestOptions) {
-            return TokenUsage.this
-                    .exchangeListTimeseriesByPrincipal(organizationId, options, requestOptions)
                     .sendRaw();
         }
     }

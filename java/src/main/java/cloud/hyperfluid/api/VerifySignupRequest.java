@@ -9,6 +9,7 @@ import cloud.hyperfluid.models.VerifySignupRequestBody;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -82,7 +83,8 @@ public final class VerifySignupRequest {
                                         "id", Utils.encodePathParam("id", id, "simple", false)))
                         .addPathSegments("verify")
                         .build();
-        return client.call("POST", url)
+        return client.withSecurity(List.of())
+                .call("POST", url)
                 .json(verifySignupRequestBody)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
                 .options(requestOptions)

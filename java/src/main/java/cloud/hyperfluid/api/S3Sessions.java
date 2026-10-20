@@ -106,7 +106,7 @@ public final class S3Sessions {
             url.addQueryParameter("zone_id", value1);
         }
         return client.call("POST", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404", "409")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404")
                 .options(requestOptions)
                 .returning(S3SessionCredentials.class);
     }

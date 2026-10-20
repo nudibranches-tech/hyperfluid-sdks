@@ -104,9 +104,11 @@ public final class Org {
     }
 
     /**
-     * External HTTPS S3/RGW endpoint for this org's shared object storage, set by the operator's
-     * OrgStorage reconciler once it is exposed (<code>https://&lt;slug&gt;.s3.&lt;domain&gt;</code>
-     * ). <code>None</code> until provisioned.
+     * External HTTPS S3 endpoint for this org's shared object storage — s0's own external endpoint
+     * (<code>https://&lt;slug&gt;.s3-gateway.&lt;domain&gt;</code>), set by the operator's
+     * OrgStorage reconciler once it is published. <code>None</code> until provisioned. Never RGW's
+     * (ADR-0048 Amendment 1 / decommission PR 7, decision 7, 2026-09-30: RGW has no external
+     * endpoint at all any more).
      *
      * @return the value, empty when unset or null
      */
@@ -247,9 +249,11 @@ public final class Org {
         }
 
         /**
-         * External HTTPS S3/RGW endpoint for this org's shared object storage, set by the
-         * operator's OrgStorage reconciler once it is exposed (<code>
-         * https://&lt;slug&gt;.s3.&lt;domain&gt;</code>). <code>None</code> until provisioned.
+         * External HTTPS S3 endpoint for this org's shared object storage — s0's own external
+         * endpoint (<code>https://&lt;slug&gt;.s3-gateway.&lt;domain&gt;</code>), set by the
+         * operator's OrgStorage reconciler once it is published. <code>None</code> until
+         * provisioned. Never RGW's (ADR-0048 Amendment 1 / decommission PR 7, decision 7,
+         * 2026-09-30: RGW has no external endpoint at all any more).
          *
          * @param externalS3Endpoint the value, null to send an explicit {@code null}
          * @return this builder

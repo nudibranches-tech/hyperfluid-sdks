@@ -54,6 +54,10 @@ public final class ResourceKind implements ToQueryParam {
     public static final ResourceKind GITHUB_RUNNER_POOL =
             new ResourceKind("github_runner_pool", Value.GITHUB_RUNNER_POOL);
 
+    /** The value {@code "scheduled_query"}. */
+    public static final ResourceKind SCHEDULED_QUERY =
+            new ResourceKind("scheduled_query", Value.SCHEDULED_QUERY);
+
     private static final Map<String, ResourceKind> constants =
             Map.ofEntries(
                     Map.entry("postgres", POSTGRES),
@@ -63,7 +67,8 @@ public final class ResourceKind implements ToQueryParam {
                     Map.entry("kafka", KAFKA),
                     Map.entry("hf_key_value_cache", HF_KEY_VALUE_CACHE),
                     Map.entry("dev_workstation", DEV_WORKSTATION),
-                    Map.entry("github_runner_pool", GITHUB_RUNNER_POOL));
+                    Map.entry("github_runner_pool", GITHUB_RUNNER_POOL),
+                    Map.entry("scheduled_query", SCHEDULED_QUERY));
 
     private final String value;
     private final Value variant;
@@ -165,7 +170,9 @@ public final class ResourceKind implements ToQueryParam {
         /** The {@code DEV_WORKSTATION} constant. */
         DEV_WORKSTATION,
         /** The {@code GITHUB_RUNNER_POOL} constant. */
-        GITHUB_RUNNER_POOL
+        GITHUB_RUNNER_POOL,
+        /** The {@code SCHEDULED_QUERY} constant. */
+        SCHEDULED_QUERY
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -186,6 +193,8 @@ public final class ResourceKind implements ToQueryParam {
         DEV_WORKSTATION,
         /** The {@code GITHUB_RUNNER_POOL} constant. */
         GITHUB_RUNNER_POOL,
+        /** The {@code SCHEDULED_QUERY} constant. */
+        SCHEDULED_QUERY,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

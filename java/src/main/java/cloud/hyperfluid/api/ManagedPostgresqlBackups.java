@@ -12,6 +12,7 @@ import cloud.hyperfluid.models.ManagedPostgresqlBackupsPage;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -210,10 +211,11 @@ public final class ManagedPostgresqlBackups {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ManagedPostgresqlBackupsPage listOrganizationManagedPostgresqlBackups(
-            final UUID organizationId, final UUID managedPostgresqlId) {
+    public ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage
+            listOrganizationManagedPostgresqlBackups(
+                    final UUID organizationId, final UUID managedPostgresqlId) {
         return listOrganizationManagedPostgresqlBackups(
                 organizationId,
                 managedPostgresqlId,
@@ -228,12 +230,14 @@ public final class ManagedPostgresqlBackups {
      * @param organizationId the {@code organization_id} path parameter
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
      * @param options the optional parameters
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ManagedPostgresqlBackupsPage listOrganizationManagedPostgresqlBackups(
-            final UUID organizationId,
-            final UUID managedPostgresqlId,
-            final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions options) {
+    public ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage
+            listOrganizationManagedPostgresqlBackups(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
+                            options) {
         return listOrganizationManagedPostgresqlBackups(
                 organizationId, managedPostgresqlId, options, RequestOptions.none());
     }
@@ -245,12 +249,13 @@ public final class ManagedPostgresqlBackups {
      * @param organizationId the {@code organization_id} path parameter
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ManagedPostgresqlBackupsPage listOrganizationManagedPostgresqlBackups(
-            final UUID organizationId,
-            final UUID managedPostgresqlId,
-            final RequestOptions requestOptions) {
+    public ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage
+            listOrganizationManagedPostgresqlBackups(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final RequestOptions requestOptions) {
         return listOrganizationManagedPostgresqlBackups(
                 organizationId,
                 managedPostgresqlId,
@@ -266,16 +271,23 @@ public final class ManagedPostgresqlBackups {
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ManagedPostgresqlBackupsPage listOrganizationManagedPostgresqlBackups(
-            final UUID organizationId,
-            final UUID managedPostgresqlId,
-            final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeListOrganizationManagedPostgresqlBackups(
-                        organizationId, managedPostgresqlId, options, requestOptions)
-                .send();
+    public ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage
+            listOrganizationManagedPostgresqlBackups(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
+                            options,
+                    final RequestOptions requestOptions) {
+        return pageOfListOrganizationManagedPostgresqlBackups(
+                exchangeListOrganizationManagedPostgresqlBackups(
+                                organizationId, managedPostgresqlId, options, requestOptions)
+                        .send(),
+                organizationId,
+                managedPostgresqlId,
+                options,
+                requestOptions);
     }
 
     HyperfluidHttpClient.Exchange<ManagedPostgresqlBackupsPage>
@@ -321,6 +333,48 @@ public final class ManagedPostgresqlBackups {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
                 .returning(ManagedPostgresqlBackupsPage.class);
+    }
+
+    private ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage
+            pageOfListOrganizationManagedPostgresqlBackups(
+                    ManagedPostgresqlBackupsPage response,
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
+                            options,
+                    final RequestOptions requestOptions) {
+        List<ManagedPostgresqlBackupResponse> items =
+                itemsOfListOrganizationManagedPostgresqlBackups(response);
+        Long next =
+                nextOfListOrganizationManagedPostgresqlBackups(
+                        response, items, options.page().orElse(0L));
+        return new ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                listOrganizationManagedPostgresqlBackups(
+                                        organizationId,
+                                        managedPostgresqlId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
+    }
+
+    static List<ManagedPostgresqlBackupResponse> itemsOfListOrganizationManagedPostgresqlBackups(
+            ManagedPostgresqlBackupsPage response) {
+        return Utils.optional(response.data()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfListOrganizationManagedPostgresqlBackups(
+            ManagedPostgresqlBackupsPage response,
+            List<ManagedPostgresqlBackupResponse> items,
+            Long current) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        return current + 1;
     }
 
     /**
@@ -514,10 +568,11 @@ public final class ManagedPostgresqlBackups {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ManagedPostgresqlBackupsPage> listOrganizationManagedPostgresqlBackups(
-                final UUID organizationId, final UUID managedPostgresqlId) {
+        public ApiResponse<ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage>
+                listOrganizationManagedPostgresqlBackups(
+                        final UUID organizationId, final UUID managedPostgresqlId) {
             return listOrganizationManagedPostgresqlBackups(
                     organizationId,
                     managedPostgresqlId,
@@ -532,13 +587,15 @@ public final class ManagedPostgresqlBackups {
          * @param organizationId the {@code organization_id} path parameter
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ManagedPostgresqlBackupsPage> listOrganizationManagedPostgresqlBackups(
-                final UUID organizationId,
-                final UUID managedPostgresqlId,
-                final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
-                        options) {
+        public ApiResponse<ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage>
+                listOrganizationManagedPostgresqlBackups(
+                        final UUID organizationId,
+                        final UUID managedPostgresqlId,
+                        final
+                        ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
+                                options) {
             return listOrganizationManagedPostgresqlBackups(
                     organizationId, managedPostgresqlId, options, RequestOptions.none());
         }
@@ -550,12 +607,13 @@ public final class ManagedPostgresqlBackups {
          * @param organizationId the {@code organization_id} path parameter
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ManagedPostgresqlBackupsPage> listOrganizationManagedPostgresqlBackups(
-                final UUID organizationId,
-                final UUID managedPostgresqlId,
-                final RequestOptions requestOptions) {
+        public ApiResponse<ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage>
+                listOrganizationManagedPostgresqlBackups(
+                        final UUID organizationId,
+                        final UUID managedPostgresqlId,
+                        final RequestOptions requestOptions) {
             return listOrganizationManagedPostgresqlBackups(
                     organizationId,
                     managedPostgresqlId,
@@ -571,18 +629,29 @@ public final class ManagedPostgresqlBackups {
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ManagedPostgresqlBackupsPage> listOrganizationManagedPostgresqlBackups(
-                final UUID organizationId,
-                final UUID managedPostgresqlId,
-                final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
-                        options,
-                final RequestOptions requestOptions) {
-            return ManagedPostgresqlBackups.this
-                    .exchangeListOrganizationManagedPostgresqlBackups(
-                            organizationId, managedPostgresqlId, options, requestOptions)
-                    .sendRaw();
+        public ApiResponse<ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage>
+                listOrganizationManagedPostgresqlBackups(
+                        final UUID organizationId,
+                        final UUID managedPostgresqlId,
+                        final
+                        ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
+                                options,
+                        final RequestOptions requestOptions) {
+            ApiResponse<ManagedPostgresqlBackupsPage> response =
+                    exchangeListOrganizationManagedPostgresqlBackups(
+                                    organizationId, managedPostgresqlId, options, requestOptions)
+                            .sendRaw();
+            return new ApiResponse<>(
+                    response.statusCode(),
+                    response.headers(),
+                    pageOfListOrganizationManagedPostgresqlBackups(
+                            response.body(),
+                            organizationId,
+                            managedPostgresqlId,
+                            options,
+                            requestOptions));
         }
 
         /**

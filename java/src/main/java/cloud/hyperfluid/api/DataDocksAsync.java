@@ -5,7 +5,6 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreateDataDockRequestBody;
 import cloud.hyperfluid.models.DataDockExternalResponseData;
-import cloud.hyperfluid.models.TrinoMetadata;
 import cloud.hyperfluid.models.UpdateDataDockRequest;
 
 import java.util.UUID;
@@ -19,6 +18,8 @@ public final class DataDocksAsync {
     private final DataDocks sync;
     private final WithRawResponse withRawResponse;
 
+    private final DataDocksCatalogAsync catalog;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -27,6 +28,8 @@ public final class DataDocksAsync {
     public DataDocksAsync(DataDocks sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.catalog = new DataDocksCatalogAsync(sync.catalog());
     }
 
     /**
@@ -36,6 +39,15 @@ public final class DataDocksAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code catalog} operations.
+     *
+     * @return the operations
+     */
+    public DataDocksCatalogAsync catalog() {
+        return catalog;
     }
 
     /**
@@ -87,50 +99,6 @@ public final class DataDocksAsync {
             final UpdateDataDockRequest updateDataDockRequest,
             final RequestOptions requestOptions) {
         return sync.exchangeUpdate(dataDockId, updateDataDockRequest, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code GET /api/v1/data-docks/{data_dock_id}/catalog}.
-     *
-     * @param dataDockId the {@code data_dock_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<TrinoMetadata> retrieveCatalog(final UUID dataDockId) {
-        return retrieveCatalog(dataDockId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/data-docks/{data_dock_id}/catalog}.
-     *
-     * @param dataDockId the {@code data_dock_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<TrinoMetadata> retrieveCatalog(
-            final UUID dataDockId, final RequestOptions requestOptions) {
-        return sync.exchangeRetrieveCatalog(dataDockId, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code POST /api/v1/data-docks/{data_dock_id}/catalog/refresh}.
-     *
-     * @param dataDockId the {@code data_dock_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> refreshCatalog(final UUID dataDockId) {
-        return refreshCatalog(dataDockId, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST /api/v1/data-docks/{data_dock_id}/catalog/refresh}.
-     *
-     * @param dataDockId the {@code data_dock_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> refreshCatalog(
-            final UUID dataDockId, final RequestOptions requestOptions) {
-        return sync.exchangeRefreshCatalog(dataDockId, requestOptions).sendAsync();
     }
 
     /**
@@ -204,6 +172,15 @@ public final class DataDocksAsync {
         private WithRawResponse() {}
 
         /**
+         * The {@code catalog} operations.
+         *
+         * @return the operations
+         */
+        public DataDocksCatalogAsync.WithRawResponse catalog() {
+            return DataDocksAsync.this.catalog.withRawResponse();
+        }
+
+        /**
          * {@code POST /api/v1/data-docks/crd}.
          *
          * @param createDataDockRequestBody the request body
@@ -253,51 +230,6 @@ public final class DataDocksAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeUpdate(dataDockId, updateDataDockRequest, requestOptions)
                     .sendRawAsync();
-        }
-
-        /**
-         * {@code GET /api/v1/data-docks/{data_dock_id}/catalog}.
-         *
-         * @param dataDockId the {@code data_dock_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<TrinoMetadata>> retrieveCatalog(
-                final UUID dataDockId) {
-            return retrieveCatalog(dataDockId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/data-docks/{data_dock_id}/catalog}.
-         *
-         * @param dataDockId the {@code data_dock_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<TrinoMetadata>> retrieveCatalog(
-                final UUID dataDockId, final RequestOptions requestOptions) {
-            return sync.exchangeRetrieveCatalog(dataDockId, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code POST /api/v1/data-docks/{data_dock_id}/catalog/refresh}.
-         *
-         * @param dataDockId the {@code data_dock_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> refreshCatalog(final UUID dataDockId) {
-            return refreshCatalog(dataDockId, RequestOptions.none());
-        }
-
-        /**
-         * {@code POST /api/v1/data-docks/{data_dock_id}/catalog/refresh}.
-         *
-         * @param dataDockId the {@code data_dock_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> refreshCatalog(
-                final UUID dataDockId, final RequestOptions requestOptions) {
-            return sync.exchangeRefreshCatalog(dataDockId, requestOptions).sendRawAsync();
         }
 
         /**

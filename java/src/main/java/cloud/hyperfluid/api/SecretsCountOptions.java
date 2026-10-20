@@ -66,7 +66,8 @@ public final class SecretsCountOptions {
     }
 
     /**
-     * Filter secrets whose name starts with this prefix (e.g. <code>my-app/staging/</code>).
+     * Folder to count (e.g. <code>my-app/staging</code>, trailing <code>/</code> optional): only
+     * the secrets directly in it, not those of its sub-folders.
      *
      * @return the value, empty when unset
      */
@@ -136,7 +137,8 @@ public final class SecretsCountOptions {
         }
 
         /**
-         * Filter secrets whose name starts with this prefix (e.g. <code>my-app/staging/</code>).
+         * Folder to count (e.g. <code>my-app/staging</code>, trailing <code>/</code> optional):
+         * only the secrets directly in it, not those of its sub-folders.
          *
          * @param prefix the value, null to leave it out
          * @return this builder

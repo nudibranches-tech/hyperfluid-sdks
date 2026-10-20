@@ -22,10 +22,6 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     public static final ConsoleConfigFeatureFlag VAUBAN_PREVIEW =
             new ConsoleConfigFeatureFlag("vauban_preview", Value.VAUBAN_PREVIEW);
 
-    /** The value {@code "dagster_enabled"}. */
-    public static final ConsoleConfigFeatureFlag DAGSTER_ENABLED =
-            new ConsoleConfigFeatureFlag("dagster_enabled", Value.DAGSTER_ENABLED);
-
     /** The value {@code "airflow_enabled"}. */
     public static final ConsoleConfigFeatureFlag AIRFLOW_ENABLED =
             new ConsoleConfigFeatureFlag("airflow_enabled", Value.AIRFLOW_ENABLED);
@@ -80,11 +76,20 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     public static final ConsoleConfigFeatureFlag MODEL_CATALOG_ENABLED =
             new ConsoleConfigFeatureFlag("model_catalog_enabled", Value.MODEL_CATALOG_ENABLED);
 
+    /** The value {@code "virtual_machines_enabled"}. */
+    public static final ConsoleConfigFeatureFlag VIRTUAL_MACHINES_ENABLED =
+            new ConsoleConfigFeatureFlag(
+                    "virtual_machines_enabled", Value.VIRTUAL_MACHINES_ENABLED);
+
+    /** The value {@code "container_command_override_enabled"}. */
+    public static final ConsoleConfigFeatureFlag CONTAINER_COMMAND_OVERRIDE_ENABLED =
+            new ConsoleConfigFeatureFlag(
+                    "container_command_override_enabled", Value.CONTAINER_COMMAND_OVERRIDE_ENABLED);
+
     private static final Map<String, ConsoleConfigFeatureFlag> constants =
             Map.ofEntries(
                     Map.entry("show_demo_banner", SHOW_DEMO_BANNER),
                     Map.entry("vauban_preview", VAUBAN_PREVIEW),
-                    Map.entry("dagster_enabled", DAGSTER_ENABLED),
                     Map.entry("airflow_enabled", AIRFLOW_ENABLED),
                     Map.entry("show_marketing", SHOW_MARKETING),
                     Map.entry("sapience_agent_enabled", SAPIENCE_AGENT_ENABLED),
@@ -97,7 +102,11 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
                     Map.entry("scheduled_queries_enabled", SCHEDULED_QUERIES_ENABLED),
                     Map.entry("compute_docks_enabled", COMPUTE_DOCKS_ENABLED),
                     Map.entry("nextflow_enabled", NEXTFLOW_ENABLED),
-                    Map.entry("model_catalog_enabled", MODEL_CATALOG_ENABLED));
+                    Map.entry("model_catalog_enabled", MODEL_CATALOG_ENABLED),
+                    Map.entry("virtual_machines_enabled", VIRTUAL_MACHINES_ENABLED),
+                    Map.entry(
+                            "container_command_override_enabled",
+                            CONTAINER_COMMAND_OVERRIDE_ENABLED));
 
     private final String value;
     private final Value variant;
@@ -189,44 +198,6 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         SHOW_DEMO_BANNER,
         /** The {@code VAUBAN_PREVIEW} constant. */
         VAUBAN_PREVIEW,
-        /** The {@code DAGSTER_ENABLED} constant. */
-        DAGSTER_ENABLED,
-        /** The {@code AIRFLOW_ENABLED} constant. */
-        AIRFLOW_ENABLED,
-        /** The {@code SHOW_MARKETING} constant. */
-        SHOW_MARKETING,
-        /** The {@code SAPIENCE_AGENT_ENABLED} constant. */
-        SAPIENCE_AGENT_ENABLED,
-        /** The {@code SAPIENCE_RESOURCES_ENABLED} constant. */
-        SAPIENCE_RESOURCES_ENABLED,
-        /** The {@code ONTOLOGY_ENABLED} constant. */
-        ONTOLOGY_ENABLED,
-        /** The {@code ALERTING_ENABLED} constant. */
-        ALERTING_ENABLED,
-        /** The {@code MODEL_SERVING_ENABLED} constant. */
-        MODEL_SERVING_ENABLED,
-        /** The {@code CI_FARM_ENABLED} constant. */
-        CI_FARM_ENABLED,
-        /** The {@code KAFKA_ENABLED} constant. */
-        KAFKA_ENABLED,
-        /** The {@code SCHEDULED_QUERIES_ENABLED} constant. */
-        SCHEDULED_QUERIES_ENABLED,
-        /** The {@code COMPUTE_DOCKS_ENABLED} constant. */
-        COMPUTE_DOCKS_ENABLED,
-        /** The {@code NEXTFLOW_ENABLED} constant. */
-        NEXTFLOW_ENABLED,
-        /** The {@code MODEL_CATALOG_ENABLED} constant. */
-        MODEL_CATALOG_ENABLED
-    }
-
-    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
-    public enum Value {
-        /** The {@code SHOW_DEMO_BANNER} constant. */
-        SHOW_DEMO_BANNER,
-        /** The {@code VAUBAN_PREVIEW} constant. */
-        VAUBAN_PREVIEW,
-        /** The {@code DAGSTER_ENABLED} constant. */
-        DAGSTER_ENABLED,
         /** The {@code AIRFLOW_ENABLED} constant. */
         AIRFLOW_ENABLED,
         /** The {@code SHOW_MARKETING} constant. */
@@ -253,6 +224,48 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         NEXTFLOW_ENABLED,
         /** The {@code MODEL_CATALOG_ENABLED} constant. */
         MODEL_CATALOG_ENABLED,
+        /** The {@code VIRTUAL_MACHINES_ENABLED} constant. */
+        VIRTUAL_MACHINES_ENABLED,
+        /** The {@code CONTAINER_COMMAND_OVERRIDE_ENABLED} constant. */
+        CONTAINER_COMMAND_OVERRIDE_ENABLED
+    }
+
+    /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
+    public enum Value {
+        /** The {@code SHOW_DEMO_BANNER} constant. */
+        SHOW_DEMO_BANNER,
+        /** The {@code VAUBAN_PREVIEW} constant. */
+        VAUBAN_PREVIEW,
+        /** The {@code AIRFLOW_ENABLED} constant. */
+        AIRFLOW_ENABLED,
+        /** The {@code SHOW_MARKETING} constant. */
+        SHOW_MARKETING,
+        /** The {@code SAPIENCE_AGENT_ENABLED} constant. */
+        SAPIENCE_AGENT_ENABLED,
+        /** The {@code SAPIENCE_RESOURCES_ENABLED} constant. */
+        SAPIENCE_RESOURCES_ENABLED,
+        /** The {@code ONTOLOGY_ENABLED} constant. */
+        ONTOLOGY_ENABLED,
+        /** The {@code ALERTING_ENABLED} constant. */
+        ALERTING_ENABLED,
+        /** The {@code MODEL_SERVING_ENABLED} constant. */
+        MODEL_SERVING_ENABLED,
+        /** The {@code CI_FARM_ENABLED} constant. */
+        CI_FARM_ENABLED,
+        /** The {@code KAFKA_ENABLED} constant. */
+        KAFKA_ENABLED,
+        /** The {@code SCHEDULED_QUERIES_ENABLED} constant. */
+        SCHEDULED_QUERIES_ENABLED,
+        /** The {@code COMPUTE_DOCKS_ENABLED} constant. */
+        COMPUTE_DOCKS_ENABLED,
+        /** The {@code NEXTFLOW_ENABLED} constant. */
+        NEXTFLOW_ENABLED,
+        /** The {@code MODEL_CATALOG_ENABLED} constant. */
+        MODEL_CATALOG_ENABLED,
+        /** The {@code VIRTUAL_MACHINES_ENABLED} constant. */
+        VIRTUAL_MACHINES_ENABLED,
+        /** The {@code CONTAINER_COMMAND_OVERRIDE_ENABLED} constant. */
+        CONTAINER_COMMAND_OVERRIDE_ENABLED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

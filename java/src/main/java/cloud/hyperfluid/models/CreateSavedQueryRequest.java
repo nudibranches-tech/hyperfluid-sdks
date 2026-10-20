@@ -30,6 +30,10 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateSavedQueryRequest {
+    @JsonProperty("alert_on_failure")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> alertOnFailure = JsonField.missing();
+
     @JsonProperty("data_dock_id")
     private UUID dataDockId;
 
@@ -64,6 +68,7 @@ public final class CreateSavedQueryRequest {
     private CreateSavedQueryRequest() {}
 
     private CreateSavedQueryRequest(Builder builder) {
+        this.alertOnFailure = builder.alertOnFailure;
         this.dataDockId = builder.dataDockId;
         this.description = builder.description;
         this.schedule = builder.schedule;
@@ -91,6 +96,7 @@ public final class CreateSavedQueryRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.alertOnFailure = alertOnFailure;
         builder.dataDockId = dataDockId;
         builder.description = description;
         builder.schedule = schedule;
@@ -101,6 +107,15 @@ public final class CreateSavedQueryRequest {
         builder.visibility = visibility;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Whether the schedule gets its default "keeps failing" alert rule. Omitted means yes.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> alertOnFailure() {
+        return alertOnFailure.asOptional();
     }
 
     /**
@@ -205,7 +220,8 @@ public final class CreateSavedQueryRequest {
             return false;
         }
         CreateSavedQueryRequest that = (CreateSavedQueryRequest) o;
-        return Objects.equals(dataDockId, that.dataDockId)
+        return Objects.equals(alertOnFailure, that.alertOnFailure)
+                && Objects.equals(dataDockId, that.dataDockId)
                 && Objects.equals(description, that.description)
                 && Objects.equals(schedule, that.schedule)
                 && Objects.equals(serviceAccountId, that.serviceAccountId)
@@ -219,6 +235,7 @@ public final class CreateSavedQueryRequest {
     @Override
     public int hashCode() {
         return Objects.hash(
+                alertOnFailure,
                 dataDockId,
                 description,
                 schedule,
@@ -233,7 +250,9 @@ public final class CreateSavedQueryRequest {
     @Override
     public String toString() {
         return "CreateSavedQueryRequest{"
-                + "dataDockId="
+                + "alertOnFailure="
+                + alertOnFailure
+                + ", dataDockId="
                 + dataDockId
                 + ", description="
                 + description
@@ -256,6 +275,7 @@ public final class CreateSavedQueryRequest {
 
     /** Builds {@link CreateSavedQueryRequest}. */
     public static final class Builder {
+        private JsonField<Boolean> alertOnFailure = JsonField.missing();
         private UUID dataDockId;
         private JsonField<String> description = JsonField.missing();
         private JsonField<String> schedule = JsonField.missing();
@@ -267,6 +287,17 @@ public final class CreateSavedQueryRequest {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Whether the schedule gets its default "keeps failing" alert rule. Omitted means yes.
+         *
+         * @param alertOnFailure the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder alertOnFailure(Boolean alertOnFailure) {
+            this.alertOnFailure = JsonField.ofNullable(alertOnFailure);
+            return this;
+        }
 
         /**
          * The {@code data_dock_id} property.

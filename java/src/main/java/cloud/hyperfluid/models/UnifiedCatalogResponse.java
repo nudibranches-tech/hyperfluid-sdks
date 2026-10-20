@@ -13,11 +13,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -51,6 +53,9 @@ public final class UnifiedCatalogResponse {
     @JsonProperty("total_count")
     private Integer totalCount;
 
+    @JsonProperty("unavailable_data_docks")
+    private List<String> unavailableDataDocks;
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private UnifiedCatalogResponse() {}
@@ -64,6 +69,7 @@ public final class UnifiedCatalogResponse {
         this.searchIndex = Utils.copyMap(builder.searchIndex);
         this.tables = Utils.copyMap(builder.tables);
         this.totalCount = builder.totalCount;
+        this.unavailableDataDocks = Utils.copyList(builder.unavailableDataDocks);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -91,6 +97,7 @@ public final class UnifiedCatalogResponse {
         builder.searchIndex = Utils.mutableMap(searchIndex);
         builder.tables = Utils.mutableMap(tables);
         builder.totalCount = totalCount;
+        builder.unavailableDataDocks = Utils.mutableList(unavailableDataDocks);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -168,6 +175,15 @@ public final class UnifiedCatalogResponse {
     }
 
     /**
+     * Docks left out because their policy engine could not say what the caller may see.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> unavailableDataDocks() {
+        return Optional.ofNullable(unavailableDataDocks);
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -203,6 +219,7 @@ public final class UnifiedCatalogResponse {
                 && Objects.equals(searchIndex, that.searchIndex)
                 && Objects.equals(tables, that.tables)
                 && Objects.equals(totalCount, that.totalCount)
+                && Objects.equals(unavailableDataDocks, that.unavailableDataDocks)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -217,6 +234,7 @@ public final class UnifiedCatalogResponse {
                 searchIndex,
                 tables,
                 totalCount,
+                unavailableDataDocks,
                 additionalProperties);
     }
 
@@ -239,6 +257,8 @@ public final class UnifiedCatalogResponse {
                 + tables
                 + ", totalCount="
                 + totalCount
+                + ", unavailableDataDocks="
+                + unavailableDataDocks
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -254,6 +274,7 @@ public final class UnifiedCatalogResponse {
         private Map<String, List<String>> searchIndex;
         private Map<String, TableDataProductResponse> tables;
         private Integer totalCount;
+        private List<String> unavailableDataDocks;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -433,6 +454,31 @@ public final class UnifiedCatalogResponse {
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
+            return this;
+        }
+
+        /**
+         * Docks left out because their policy engine could not say what the caller may see.
+         *
+         * @param unavailableDataDocks the value
+         * @return this builder
+         */
+        public Builder unavailableDataDocks(List<String> unavailableDataDocks) {
+            this.unavailableDataDocks = Utils.mutableList(unavailableDataDocks);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code unavailable_data_docks}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addUnavailableDataDocksItem(String item) {
+            if (this.unavailableDataDocks == null) {
+                this.unavailableDataDocks = new ArrayList<>();
+            }
+            this.unavailableDataDocks.add(item);
             return this;
         }
 

@@ -37,9 +37,6 @@ public final class WorkloadKind implements ToQueryParam {
     /** The value {@code "Airflow"}. */
     public static final WorkloadKind AIRFLOW = new WorkloadKind("Airflow", Value.AIRFLOW);
 
-    /** The value {@code "Dagster"}. */
-    public static final WorkloadKind DAGSTER = new WorkloadKind("Dagster", Value.DAGSTER);
-
     /** The value {@code "ComputeDock"}. */
     public static final WorkloadKind COMPUTE_DOCK =
             new WorkloadKind("ComputeDock", Value.COMPUTE_DOCK);
@@ -95,7 +92,6 @@ public final class WorkloadKind implements ToQueryParam {
                     Map.entry("AppInstance", APP_INSTANCE),
                     Map.entry("Pipeline", PIPELINE),
                     Map.entry("Airflow", AIRFLOW),
-                    Map.entry("Dagster", DAGSTER),
                     Map.entry("ComputeDock", COMPUTE_DOCK),
                     Map.entry("DevWorkstation", DEV_WORKSTATION),
                     Map.entry("AiAgent", AI_AGENT),
@@ -204,8 +200,6 @@ public final class WorkloadKind implements ToQueryParam {
         PIPELINE,
         /** The {@code AIRFLOW} constant. */
         AIRFLOW,
-        /** The {@code DAGSTER} constant. */
-        DAGSTER,
         /** The {@code COMPUTE_DOCK} constant. */
         COMPUTE_DOCK,
         /** The {@code DEV_WORKSTATION} constant. */
@@ -246,8 +240,6 @@ public final class WorkloadKind implements ToQueryParam {
         PIPELINE,
         /** The {@code AIRFLOW} constant. */
         AIRFLOW,
-        /** The {@code DAGSTER} constant. */
-        DAGSTER,
         /** The {@code COMPUTE_DOCK} constant. */
         COMPUTE_DOCK,
         /** The {@code DEV_WORKSTATION} constant. */

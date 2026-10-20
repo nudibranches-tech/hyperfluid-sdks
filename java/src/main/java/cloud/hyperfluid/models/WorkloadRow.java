@@ -67,6 +67,9 @@ public final class WorkloadRow {
     @JsonProperty("ingress_policy")
     private Boolean ingressPolicy;
 
+    @JsonProperty("internal")
+    private Boolean internal;
+
     @JsonProperty("kind")
     private WorkloadKind kind;
 
@@ -112,6 +115,7 @@ public final class WorkloadRow {
         this.harborSlug = builder.harborSlug;
         this.images = Utils.copyList(builder.images);
         this.ingressPolicy = builder.ingressPolicy;
+        this.internal = builder.internal;
         this.kind = builder.kind;
         this.lastTerminationReason = builder.lastTerminationReason;
         this.name = builder.name;
@@ -150,6 +154,7 @@ public final class WorkloadRow {
         builder.harborSlug = harborSlug;
         builder.images = Utils.mutableList(images);
         builder.ingressPolicy = ingressPolicy;
+        builder.internal = internal;
         builder.kind = kind;
         builder.lastTerminationReason = lastTerminationReason;
         builder.name = name;
@@ -251,6 +256,17 @@ public final class WorkloadRow {
      */
     public Boolean ingressPolicy() {
         return Utils.required(ingressPolicy, "ingress_policy");
+    }
+
+    /**
+     * Every container of this workload is platform machinery (the per-org OPA, the DataDock's
+     * Trino, Strimzi's entity operator…). Only ever <code>true</code> in a cockpit ([<code>
+     * Audience::Platform</code>]) response — an organization never sees such a workload at all.
+     *
+     * @return the value, never null
+     */
+    public Boolean internal() {
+        return Utils.required(internal, "internal");
     }
 
     /**
@@ -372,6 +388,7 @@ public final class WorkloadRow {
                 && Objects.equals(harborSlug, that.harborSlug)
                 && Objects.equals(images, that.images)
                 && Objects.equals(ingressPolicy, that.ingressPolicy)
+                && Objects.equals(internal, that.internal)
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(lastTerminationReason, that.lastTerminationReason)
                 && Objects.equals(name, that.name)
@@ -397,6 +414,7 @@ public final class WorkloadRow {
                 harborSlug,
                 images,
                 ingressPolicy,
+                internal,
                 kind,
                 lastTerminationReason,
                 name,
@@ -432,6 +450,8 @@ public final class WorkloadRow {
                 + images
                 + ", ingressPolicy="
                 + ingressPolicy
+                + ", internal="
+                + internal
                 + ", kind="
                 + kind
                 + ", lastTerminationReason="
@@ -467,6 +487,7 @@ public final class WorkloadRow {
         private JsonField<String> harborSlug = JsonField.missing();
         private List<ImageRef> images;
         private Boolean ingressPolicy;
+        private Boolean internal;
         private WorkloadKind kind;
         private JsonField<String> lastTerminationReason = JsonField.missing();
         private String name;
@@ -619,6 +640,19 @@ public final class WorkloadRow {
         }
 
         /**
+         * Every container of this workload is platform machinery (the per-org OPA, the DataDock's
+         * Trino, Strimzi's entity operator…). Only ever <code>true</code> in a cockpit ([<code>
+         * Audience::Platform</code>]) response — an organization never sees such a workload at all.
+         *
+         * @param internal the value
+         * @return this builder
+         */
+        public Builder internal(Boolean internal) {
+            this.internal = internal;
+            return this;
+        }
+
+        /**
          * The {@code kind} property.
          *
          * @param kind the value
@@ -766,6 +800,7 @@ public final class WorkloadRow {
             Utils.checkRequired(fixable, "fixable");
             Utils.checkRequired(images, "images");
             Utils.checkRequired(ingressPolicy, "ingress_policy");
+            Utils.checkRequired(internal, "internal");
             Utils.checkRequired(kind, "kind");
             Utils.checkRequired(name, "name");
             Utils.checkRequired(namespace, "namespace");

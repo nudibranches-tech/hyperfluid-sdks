@@ -11,6 +11,7 @@ import cloud.hyperfluid.models.PipelineResponseData;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -66,7 +67,8 @@ public final class OpenData {
     HyperfluidHttpClient.Exchange<OpenDataCatalogResponse> exchangeRetrieveCatalog(
             final RequestOptions requestOptions) {
         HttpUrl url = client.newUrlBuilder().addPathSegments("api/v1/open-data/catalog").build();
-        return client.call("GET", url)
+        return client.withSecurity(List.of())
+                .call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)
                 .returning(OpenDataCatalogResponse.class);
@@ -96,7 +98,8 @@ public final class OpenData {
     HyperfluidHttpClient.Exchange<ListConnectorsResponse> exchangeListConnectors(
             final RequestOptions requestOptions) {
         HttpUrl url = client.newUrlBuilder().addPathSegments("api/v1/opendata/connectors").build();
-        return client.call("GET", url)
+        return client.withSecurity(List.of())
+                .call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
                 .returning(ListConnectorsResponse.class);

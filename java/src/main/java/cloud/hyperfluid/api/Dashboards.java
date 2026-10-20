@@ -10,7 +10,6 @@ import cloud.hyperfluid.models.CopilotGenerateResponse;
 import cloud.hyperfluid.models.CreateDashboardRequest;
 import cloud.hyperfluid.models.Dashboard;
 import cloud.hyperfluid.models.DashboardSummary;
-import cloud.hyperfluid.models.DashboardVersionSummary;
 import cloud.hyperfluid.models.DuplicateDashboardRequest;
 import cloud.hyperfluid.models.TransferDashboardRequest;
 import cloud.hyperfluid.models.UpdateDashboardRequest;
@@ -32,6 +31,8 @@ public final class Dashboards {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final DashboardsVersions versions;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -40,6 +41,8 @@ public final class Dashboards {
     public Dashboards(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.versions = new DashboardsVersions(client);
     }
 
     /**
@@ -49,6 +52,15 @@ public final class Dashboards {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code versions} operations.
+     *
+     * @return the operations
+     */
+    public DashboardsVersions versions() {
+        return versions;
     }
 
     /**
@@ -654,127 +666,18 @@ public final class Dashboards {
                 .returning(Dashboard.class);
     }
 
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param dashboardId the {@code dashboard_id} path parameter
-     * @return the response body
-     */
-    public List<DashboardVersionSummary> listVersions(final UUID harborId, final UUID dashboardId) {
-        return listVersions(harborId, dashboardId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param dashboardId the {@code dashboard_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<DashboardVersionSummary> listVersions(
-            final UUID harborId, final UUID dashboardId, final RequestOptions requestOptions) {
-        return exchangeListVersions(harborId, dashboardId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<List<DashboardVersionSummary>> exchangeListVersions(
-            final UUID harborId, final UUID dashboardId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(dashboardId, "dashboard_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("dashboards")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "dashboard_id",
-                                        Utils.encodePathParam(
-                                                "dashboard_id", dashboardId, "simple", false)))
-                        .addPathSegments("versions")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
-                .options(requestOptions)
-                .returning(new TypeReference<List<DashboardVersionSummary>>() {});
-    }
-
-    /**
-     * {@code POST
-     * /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param dashboardId the {@code dashboard_id} path parameter
-     * @param versionNo the {@code version_no} path parameter
-     * @return the response body
-     */
-    public Dashboard restoreVersion(
-            final UUID harborId, final UUID dashboardId, final Integer versionNo) {
-        return restoreVersion(harborId, dashboardId, versionNo, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST
-     * /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param dashboardId the {@code dashboard_id} path parameter
-     * @param versionNo the {@code version_no} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public Dashboard restoreVersion(
-            final UUID harborId,
-            final UUID dashboardId,
-            final Integer versionNo,
-            final RequestOptions requestOptions) {
-        return exchangeRestoreVersion(harborId, dashboardId, versionNo, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<Dashboard> exchangeRestoreVersion(
-            final UUID harborId,
-            final UUID dashboardId,
-            final Integer versionNo,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(dashboardId, "dashboard_id");
-        Objects.requireNonNull(versionNo, "version_no");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("dashboards")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "dashboard_id",
-                                        Utils.encodePathParam(
-                                                "dashboard_id", dashboardId, "simple", false)))
-                        .addPathSegments("versions")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "version_no",
-                                        Utils.encodePathParam(
-                                                "version_no", versionNo, "simple", false)))
-                        .addPathSegments("restore")
-                        .build();
-        return client.call("POST", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
-                .options(requestOptions)
-                .returning(Dashboard.class);
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code versions} operations.
+         *
+         * @return the operations
+         */
+        public DashboardsVersions.WithRawResponse versions() {
+            return Dashboards.this.versions.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/harbors/{harbor_id}/dashboards}.
@@ -1112,67 +1015,6 @@ public final class Dashboards {
             return Dashboards.this
                     .exchangeTransfer(
                             harborId, dashboardId, transferDashboardRequest, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param dashboardId the {@code dashboard_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<DashboardVersionSummary>> listVersions(
-                final UUID harborId, final UUID dashboardId) {
-            return listVersions(harborId, dashboardId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param dashboardId the {@code dashboard_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<DashboardVersionSummary>> listVersions(
-                final UUID harborId, final UUID dashboardId, final RequestOptions requestOptions) {
-            return Dashboards.this
-                    .exchangeListVersions(harborId, dashboardId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code POST
-         * /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param dashboardId the {@code dashboard_id} path parameter
-         * @param versionNo the {@code version_no} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Dashboard> restoreVersion(
-                final UUID harborId, final UUID dashboardId, final Integer versionNo) {
-            return restoreVersion(harborId, dashboardId, versionNo, RequestOptions.none());
-        }
-
-        /**
-         * {@code POST
-         * /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param dashboardId the {@code dashboard_id} path parameter
-         * @param versionNo the {@code version_no} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Dashboard> restoreVersion(
-                final UUID harborId,
-                final UUID dashboardId,
-                final Integer versionNo,
-                final RequestOptions requestOptions) {
-            return Dashboards.this
-                    .exchangeRestoreVersion(harborId, dashboardId, versionNo, requestOptions)
                     .sendRaw();
         }
     }

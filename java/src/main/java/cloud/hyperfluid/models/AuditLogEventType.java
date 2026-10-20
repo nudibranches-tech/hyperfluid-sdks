@@ -77,6 +77,25 @@ public final class AuditLogEventType implements ToQueryParam {
             new AuditLogEventType(
                     "managed_postgresql_import_created", Value.MANAGED_POSTGRESQL_IMPORT_CREATED);
 
+    /** The value {@code "virtual_machine_console_session"}. */
+    public static final AuditLogEventType VIRTUAL_MACHINE_CONSOLE_SESSION =
+            new AuditLogEventType(
+                    "virtual_machine_console_session", Value.VIRTUAL_MACHINE_CONSOLE_SESSION);
+
+    /** The value {@code "container_app_image_synced"}. */
+    public static final AuditLogEventType CONTAINER_APP_IMAGE_SYNCED =
+            new AuditLogEventType("container_app_image_synced", Value.CONTAINER_APP_IMAGE_SYNCED);
+
+    /** The value {@code "object_storage_owner_key_revealed"}. */
+    public static final AuditLogEventType OBJECT_STORAGE_OWNER_KEY_REVEALED =
+            new AuditLogEventType(
+                    "object_storage_owner_key_revealed", Value.OBJECT_STORAGE_OWNER_KEY_REVEALED);
+
+    /** The value {@code "object_storage_usage_collected"}. */
+    public static final AuditLogEventType OBJECT_STORAGE_USAGE_COLLECTED =
+            new AuditLogEventType(
+                    "object_storage_usage_collected", Value.OBJECT_STORAGE_USAGE_COLLECTED);
+
     private static final Map<String, AuditLogEventType> constants =
             Map.ofEntries(
                     Map.entry("data_dock_opa_evaluation", DATA_DOCK_OPA_EVALUATION),
@@ -95,8 +114,12 @@ public final class AuditLogEventType implements ToQueryParam {
                     Map.entry("workstation_terminal_command", WORKSTATION_TERMINAL_COMMAND),
                     Map.entry("workstation_preview_session", WORKSTATION_PREVIEW_SESSION),
                     Map.entry(
-                            "managed_postgresql_import_created",
-                            MANAGED_POSTGRESQL_IMPORT_CREATED));
+                            "managed_postgresql_import_created", MANAGED_POSTGRESQL_IMPORT_CREATED),
+                    Map.entry("virtual_machine_console_session", VIRTUAL_MACHINE_CONSOLE_SESSION),
+                    Map.entry("container_app_image_synced", CONTAINER_APP_IMAGE_SYNCED),
+                    Map.entry(
+                            "object_storage_owner_key_revealed", OBJECT_STORAGE_OWNER_KEY_REVEALED),
+                    Map.entry("object_storage_usage_collected", OBJECT_STORAGE_USAGE_COLLECTED));
 
     private final String value;
     private final Value variant;
@@ -213,7 +236,15 @@ public final class AuditLogEventType implements ToQueryParam {
         /** The {@code WORKSTATION_PREVIEW_SESSION} constant. */
         WORKSTATION_PREVIEW_SESSION,
         /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATED} constant. */
-        MANAGED_POSTGRESQL_IMPORT_CREATED
+        MANAGED_POSTGRESQL_IMPORT_CREATED,
+        /** The {@code VIRTUAL_MACHINE_CONSOLE_SESSION} constant. */
+        VIRTUAL_MACHINE_CONSOLE_SESSION,
+        /** The {@code CONTAINER_APP_IMAGE_SYNCED} constant. */
+        CONTAINER_APP_IMAGE_SYNCED,
+        /** The {@code OBJECT_STORAGE_OWNER_KEY_REVEALED} constant. */
+        OBJECT_STORAGE_OWNER_KEY_REVEALED,
+        /** The {@code OBJECT_STORAGE_USAGE_COLLECTED} constant. */
+        OBJECT_STORAGE_USAGE_COLLECTED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -248,6 +279,14 @@ public final class AuditLogEventType implements ToQueryParam {
         WORKSTATION_PREVIEW_SESSION,
         /** The {@code MANAGED_POSTGRESQL_IMPORT_CREATED} constant. */
         MANAGED_POSTGRESQL_IMPORT_CREATED,
+        /** The {@code VIRTUAL_MACHINE_CONSOLE_SESSION} constant. */
+        VIRTUAL_MACHINE_CONSOLE_SESSION,
+        /** The {@code CONTAINER_APP_IMAGE_SYNCED} constant. */
+        CONTAINER_APP_IMAGE_SYNCED,
+        /** The {@code OBJECT_STORAGE_OWNER_KEY_REVEALED} constant. */
+        OBJECT_STORAGE_OWNER_KEY_REVEALED,
+        /** The {@code OBJECT_STORAGE_USAGE_COLLECTED} constant. */
+        OBJECT_STORAGE_USAGE_COLLECTED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

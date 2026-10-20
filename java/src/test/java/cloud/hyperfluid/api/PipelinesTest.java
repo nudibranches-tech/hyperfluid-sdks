@@ -25,23 +25,6 @@ class PipelinesTest {
     }
 
     @Test
-    void getPipelinesStats() throws Exception {
-        PerseidMock mock =
-                new PerseidMock(
-                        200,
-                        "application/json",
-                        "{\"active\":-9007199254740993,\"by_type\":[{\"count\":-9007199254740993,\"type\":\"sample\"}],\"recent\":[{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"name\":\"sample\",\"org_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":false,\"suspended\":false,\"type\":\"sample\"}],\"suspended\":9007199254740993,\"total\":-9007199254740993}");
-        mock.client
-                .pipelines()
-                .getPipelinesStats(
-                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
-        assertEquals(
-                List.of(
-                        "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/stats"),
-                mock.requests);
-    }
-
-    @Test
     void testImapConnection() throws Exception {
         PerseidMock mock =
                 new PerseidMock(
@@ -174,80 +157,6 @@ class PipelinesTest {
     }
 
     @Test
-    void listRuns() throws Exception {
-        PerseidMock mock =
-                new PerseidMock(
-                        200,
-                        "application/json",
-                        "{\"runs\":[{\"average_step_duration_millis\":-9007199254740993,\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"failures\":9007199254740993,\"files_processed\":9007199254740993,\"files_scanned\":-9007199254740993,\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"last_heartbeat_at\":\"2023-12-31T23:59:59.999-05:30\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"pipeline_id\":\"00000000-0000-0000-0000-000000000000\",\"run_duration_millis\":-9007199254740993,\"status\":\"failed\",\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}]}");
-        mock.client
-                .pipelines()
-                .listRuns(
-                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
-        assertEquals(
-                List.of(
-                        "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/runs"),
-                mock.requests);
-    }
-
-    @Test
-    void retrieveRun() throws Exception {
-        PerseidMock mock =
-                new PerseidMock(
-                        200,
-                        "application/json",
-                        "{\"run\":{\"average_step_duration_millis\":-9007199254740993,\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"failures\":9007199254740993,\"files_processed\":9007199254740993,\"files_scanned\":-9007199254740993,\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"last_heartbeat_at\":\"2023-12-31T23:59:59.999-05:30\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"pipeline_id\":\"00000000-0000-0000-0000-000000000000\",\"run_duration_millis\":-9007199254740993,\"status\":\"failed\",\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}}");
-        mock.client
-                .pipelines()
-                .retrieveRun(
-                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
-        assertEquals(
-                List.of(
-                        "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-                mock.requests);
-    }
-
-    @Test
-    void listRunLogs() throws Exception {
-        PerseidMock mock =
-                new PerseidMock(
-                        200,
-                        "application/json",
-                        "{\"end\":-9007199254740993,\"entries\":[{\"message\":\"sample\",\"ts\":\"sample\"}],\"histogram\":[{\"count\":9007199254740993,\"ts\":-9007199254740993}],\"limit\":123456789,\"range\":\"1h\",\"resource_id\":\"sample\",\"resource_type\":\"sample\",\"sources\":[{\"hits\":9007199254740993}],\"start\":-9007199254740993,\"truncated\":true}");
-        mock.client
-                .pipelines()
-                .listRunLogs(
-                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
-        assertEquals(
-                List.of(
-                        "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6/logs"),
-                mock.requests);
-    }
-
-    @Test
-    void getPipelineStats() throws Exception {
-        PerseidMock mock =
-                new PerseidMock(
-                        200,
-                        "application/json",
-                        "{\"completed_runs\":-9007199254740993,\"failed_runs\":9007199254740993,\"total_failures\":9007199254740993,\"total_runs\":-9007199254740993}");
-        mock.client
-                .pipelines()
-                .getPipelineStats(
-                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
-        assertEquals(
-                List.of(
-                        "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/stats"),
-                mock.requests);
-    }
-
-    @Test
     void suspend() throws Exception {
         PerseidMock mock = new PerseidMock(204, null, "");
         mock.client
@@ -273,6 +182,15 @@ class PipelinesTest {
                 List.of(
                         "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/pipelines/3fa85f64-5717-4562-b3fc-2c963f66afa6/trigger"),
                 mock.requests);
+    }
+
+    @Test
+    void countRefs() throws Exception {
+        PerseidMock mock = new PerseidMock(200, "text/plain", "sample");
+        mock.client
+                .pipelines()
+                .countRefs(PerseidMock.decode(cloud.hyperfluid.models.CountRefRequest.class, "{}"));
+        assertEquals(List.of("POST /api/v1/refs/count"), mock.requests);
     }
 
     @Test

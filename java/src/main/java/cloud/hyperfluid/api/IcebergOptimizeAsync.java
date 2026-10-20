@@ -5,12 +5,8 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.IcebergOptimizeConfig;
 import cloud.hyperfluid.models.IcebergOptimizeRun;
+import cloud.hyperfluid.models.IcebergOptimizeRunsPage;
 import cloud.hyperfluid.models.IcebergOptimizeSummary;
-import cloud.hyperfluid.models.OptimizeStatusAck;
-import cloud.hyperfluid.models.RegisterOptimizeRunRequest;
-import cloud.hyperfluid.models.RegisterOptimizeRunResponse;
-import cloud.hyperfluid.models.ResourceLogsResponse;
-import cloud.hyperfluid.models.UpdateOptimizeRunStatusRequest;
 import cloud.hyperfluid.models.UpsertOptimizeConfigRequest;
 
 import java.util.List;
@@ -25,6 +21,8 @@ public final class IcebergOptimizeAsync {
     private final IcebergOptimize sync;
     private final WithRawResponse withRawResponse;
 
+    private final IcebergOptimizeRunsAsync runs;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -33,6 +31,8 @@ public final class IcebergOptimizeAsync {
     public IcebergOptimizeAsync(IcebergOptimize sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.runs = new IcebergOptimizeRunsAsync(sync.runs());
     }
 
     /**
@@ -45,125 +45,12 @@ public final class IcebergOptimizeAsync {
     }
 
     /**
-     * The runner announcing itself before it touches a table.
+     * The {@code runs} operations.
      *
-     * <p>This is what makes a SCHEDULED run visible: nothing else creates a row for it. It also
-     * hands the runner back the snapshot each table was left at by the last successful run, which
-     * is what <code>skip_unchanged</code> compares against.
-     *
-     * @param optimizeName the {@code optimize_name} path parameter
-     * @param registerOptimizeRunRequest the request body
-     * @return the response body, once received
+     * @return the operations
      */
-    public CompletableFuture<RegisterOptimizeRunResponse> createRun(
-            final String optimizeName,
-            final RegisterOptimizeRunRequest registerOptimizeRunRequest) {
-        return createRun(optimizeName, registerOptimizeRunRequest, RequestOptions.none());
-    }
-
-    /**
-     * The runner announcing itself before it touches a table.
-     *
-     * <p>This is what makes a SCHEDULED run visible: nothing else creates a row for it. It also
-     * hands the runner back the snapshot each table was left at by the last successful run, which
-     * is what <code>skip_unchanged</code> compares against.
-     *
-     * @param optimizeName the {@code optimize_name} path parameter
-     * @param registerOptimizeRunRequest the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<RegisterOptimizeRunResponse> createRun(
-            final String optimizeName,
-            final RegisterOptimizeRunRequest registerOptimizeRunRequest,
-            final RequestOptions requestOptions) {
-        return sync.exchangeCreateRun(optimizeName, registerOptimizeRunRequest, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * A runner report for ONE run.
-     *
-     * <p>Writes are ignored once the row is terminal, so a pod that comes back after the reaper
-     * settled its run cannot rewrite the outcome. That case answers 200 with <code>updated: false
-     * </code> rather than an error: the runner has nothing to retry.
-     *
-     * @param optimizeName the {@code optimize_name} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param updateOptimizeRunStatusRequest the request body
-     * @return the response body, once received
-     */
-    public CompletableFuture<OptimizeStatusAck> updateRunStatus(
-            final String optimizeName,
-            final UUID runId,
-            final UpdateOptimizeRunStatusRequest updateOptimizeRunStatusRequest) {
-        return updateRunStatus(
-                optimizeName, runId, updateOptimizeRunStatusRequest, RequestOptions.none());
-    }
-
-    /**
-     * A runner report for ONE run.
-     *
-     * <p>Writes are ignored once the row is terminal, so a pod that comes back after the reaper
-     * settled its run cannot rewrite the outcome. That case answers 200 with <code>updated: false
-     * </code> rather than an error: the runner has nothing to retry.
-     *
-     * @param optimizeName the {@code optimize_name} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param updateOptimizeRunStatusRequest the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<OptimizeStatusAck> updateRunStatus(
-            final String optimizeName,
-            final UUID runId,
-            final UpdateOptimizeRunStatusRequest updateOptimizeRunStatusRequest,
-            final RequestOptions requestOptions) {
-        return sync.exchangeUpdateRunStatus(
-                        optimizeName, runId, updateOptimizeRunStatusRequest, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * DEPRECATED — the run-less callback a pre-registration runner sends.
-     *
-     * <p>Kept only so a Job already in flight across an upgrade can still report instead of being
-     * reaped. It resolves to the newest run of this config that is still <code>running</code>, and
-     * does nothing when there is none — which is the honest answer: without a run id there is no
-     * row such a report belongs to. Delete once no cluster runs an optimizer image older than the
-     * registration endpoint.
-     *
-     * @param optimizeName the {@code optimize_name} path parameter
-     * @param updateOptimizeRunStatusRequest the request body
-     * @return the response body, once received
-     */
-    public CompletableFuture<OptimizeStatusAck> updateStatus(
-            final String optimizeName,
-            final UpdateOptimizeRunStatusRequest updateOptimizeRunStatusRequest) {
-        return updateStatus(optimizeName, updateOptimizeRunStatusRequest, RequestOptions.none());
-    }
-
-    /**
-     * DEPRECATED — the run-less callback a pre-registration runner sends.
-     *
-     * <p>Kept only so a Job already in flight across an upgrade can still report instead of being
-     * reaped. It resolves to the newest run of this config that is still <code>running</code>, and
-     * does nothing when there is none — which is the honest answer: without a run id there is no
-     * row such a report belongs to. Delete once no cluster runs an optimizer image older than the
-     * registration endpoint.
-     *
-     * @param optimizeName the {@code optimize_name} path parameter
-     * @param updateOptimizeRunStatusRequest the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<OptimizeStatusAck> updateStatus(
-            final String optimizeName,
-            final UpdateOptimizeRunStatusRequest updateOptimizeRunStatusRequest,
-            final RequestOptions requestOptions) {
-        return sync.exchangeUpdateStatus(
-                        optimizeName, updateOptimizeRunStatusRequest, requestOptions)
-                .sendAsync();
+    public IcebergOptimizeRunsAsync runs() {
+        return runs;
     }
 
     /**
@@ -248,10 +135,10 @@ public final class IcebergOptimizeAsync {
      * {@code GET /api/v1/data-containers/{data_container_id}/optimize/history}.
      *
      * @param dataContainerId the {@code data_container_id} path parameter
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<List<IcebergOptimizeRun>> listDataContainerOptimizeHistory(
-            final UUID dataContainerId) {
+    public CompletableFuture<IcebergOptimizeListDataContainerOptimizeHistoryAsyncPage>
+            listDataContainerOptimizeHistory(final UUID dataContainerId) {
         return listDataContainerOptimizeHistory(
                 dataContainerId,
                 IcebergOptimizeListDataContainerOptimizeHistoryOptions.none(),
@@ -263,11 +150,12 @@ public final class IcebergOptimizeAsync {
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param options the optional parameters
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<List<IcebergOptimizeRun>> listDataContainerOptimizeHistory(
-            final UUID dataContainerId,
-            final IcebergOptimizeListDataContainerOptimizeHistoryOptions options) {
+    public CompletableFuture<IcebergOptimizeListDataContainerOptimizeHistoryAsyncPage>
+            listDataContainerOptimizeHistory(
+                    final UUID dataContainerId,
+                    final IcebergOptimizeListDataContainerOptimizeHistoryOptions options) {
         return listDataContainerOptimizeHistory(dataContainerId, options, RequestOptions.none());
     }
 
@@ -276,10 +164,11 @@ public final class IcebergOptimizeAsync {
      *
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<List<IcebergOptimizeRun>> listDataContainerOptimizeHistory(
-            final UUID dataContainerId, final RequestOptions requestOptions) {
+    public CompletableFuture<IcebergOptimizeListDataContainerOptimizeHistoryAsyncPage>
+            listDataContainerOptimizeHistory(
+                    final UUID dataContainerId, final RequestOptions requestOptions) {
         return listDataContainerOptimizeHistory(
                 dataContainerId,
                 IcebergOptimizeListDataContainerOptimizeHistoryOptions.none(),
@@ -292,141 +181,43 @@ public final class IcebergOptimizeAsync {
      * @param dataContainerId the {@code data_container_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<List<IcebergOptimizeRun>> listDataContainerOptimizeHistory(
-            final UUID dataContainerId,
-            final IcebergOptimizeListDataContainerOptimizeHistoryOptions options,
-            final RequestOptions requestOptions) {
+    public CompletableFuture<IcebergOptimizeListDataContainerOptimizeHistoryAsyncPage>
+            listDataContainerOptimizeHistory(
+                    final UUID dataContainerId,
+                    final IcebergOptimizeListDataContainerOptimizeHistoryOptions options,
+                    final RequestOptions requestOptions) {
         return sync.exchangeListDataContainerOptimizeHistory(
                         dataContainerId, options, requestOptions)
-                .sendAsync();
+                .sendAsync()
+                .thenApply(
+                        response ->
+                                pageOfListDataContainerOptimizeHistory(
+                                        response, dataContainerId, options, requestOptions));
     }
 
-    /**
-     * {@code GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}}.
-     *
-     * @param dataContainerId the {@code data_container_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<IcebergOptimizeRun> retrieveDataContainerOptimizeRun(
-            final UUID dataContainerId, final UUID runId) {
-        return retrieveDataContainerOptimizeRun(dataContainerId, runId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}}.
-     *
-     * @param dataContainerId the {@code data_container_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<IcebergOptimizeRun> retrieveDataContainerOptimizeRun(
-            final UUID dataContainerId, final UUID runId, final RequestOptions requestOptions) {
-        return sync.exchangeRetrieveDataContainerOptimizeRun(dataContainerId, runId, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest first.
-     *
-     * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-     * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-     * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-     *
-     * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>start
-     * </code>/<code>end</code> is needed to read an old run; supplying both overrides it.
-     *
-     * @param dataContainerId the {@code data_container_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<ResourceLogsResponse> listDataContainerOptimizeRunLogs(
-            final UUID dataContainerId, final UUID runId) {
-        return listDataContainerOptimizeRunLogs(
-                dataContainerId,
-                runId,
-                IcebergOptimizeListDataContainerOptimizeRunLogsOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest first.
-     *
-     * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-     * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-     * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-     *
-     * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>start
-     * </code>/<code>end</code> is needed to read an old run; supplying both overrides it.
-     *
-     * @param dataContainerId the {@code data_container_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param options the optional parameters
-     * @return the response body, once received
-     */
-    public CompletableFuture<ResourceLogsResponse> listDataContainerOptimizeRunLogs(
-            final UUID dataContainerId,
-            final UUID runId,
-            final IcebergOptimizeListDataContainerOptimizeRunLogsOptions options) {
-        return listDataContainerOptimizeRunLogs(
-                dataContainerId, runId, options, RequestOptions.none());
-    }
-
-    /**
-     * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest first.
-     *
-     * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-     * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-     * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-     *
-     * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>start
-     * </code>/<code>end</code> is needed to read an old run; supplying both overrides it.
-     *
-     * @param dataContainerId the {@code data_container_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<ResourceLogsResponse> listDataContainerOptimizeRunLogs(
-            final UUID dataContainerId, final UUID runId, final RequestOptions requestOptions) {
-        return listDataContainerOptimizeRunLogs(
-                dataContainerId,
-                runId,
-                IcebergOptimizeListDataContainerOptimizeRunLogsOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest first.
-     *
-     * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-     * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-     * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-     *
-     * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>start
-     * </code>/<code>end</code> is needed to read an old run; supplying both overrides it.
-     *
-     * @param dataContainerId the {@code data_container_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<ResourceLogsResponse> listDataContainerOptimizeRunLogs(
-            final UUID dataContainerId,
-            final UUID runId,
-            final IcebergOptimizeListDataContainerOptimizeRunLogsOptions options,
-            final RequestOptions requestOptions) {
-        return sync.exchangeListDataContainerOptimizeRunLogs(
-                        dataContainerId, runId, options, requestOptions)
-                .sendAsync();
+    private IcebergOptimizeListDataContainerOptimizeHistoryAsyncPage
+            pageOfListDataContainerOptimizeHistory(
+                    IcebergOptimizeRunsPage response,
+                    final UUID dataContainerId,
+                    final IcebergOptimizeListDataContainerOptimizeHistoryOptions options,
+                    final RequestOptions requestOptions) {
+        List<IcebergOptimizeRun> items =
+                IcebergOptimize.itemsOfListDataContainerOptimizeHistory(response);
+        Long next =
+                IcebergOptimize.nextOfListDataContainerOptimizeHistory(
+                        response, items, options.page().orElse(0L));
+        return new IcebergOptimizeListDataContainerOptimizeHistoryAsyncPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                listDataContainerOptimizeHistory(
+                                        dataContainerId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
     }
 
     /**
@@ -490,126 +281,12 @@ public final class IcebergOptimizeAsync {
         private WithRawResponse() {}
 
         /**
-         * The runner announcing itself before it touches a table.
+         * The {@code runs} operations.
          *
-         * <p>This is what makes a SCHEDULED run visible: nothing else creates a row for it. It also
-         * hands the runner back the snapshot each table was left at by the last successful run,
-         * which is what <code>skip_unchanged</code> compares against.
-         *
-         * @param optimizeName the {@code optimize_name} path parameter
-         * @param registerOptimizeRunRequest the request body
-         * @return the status, headers and body, once received
+         * @return the operations
          */
-        public CompletableFuture<ApiResponse<RegisterOptimizeRunResponse>> createRun(
-                final String optimizeName,
-                final RegisterOptimizeRunRequest registerOptimizeRunRequest) {
-            return createRun(optimizeName, registerOptimizeRunRequest, RequestOptions.none());
-        }
-
-        /**
-         * The runner announcing itself before it touches a table.
-         *
-         * <p>This is what makes a SCHEDULED run visible: nothing else creates a row for it. It also
-         * hands the runner back the snapshot each table was left at by the last successful run,
-         * which is what <code>skip_unchanged</code> compares against.
-         *
-         * @param optimizeName the {@code optimize_name} path parameter
-         * @param registerOptimizeRunRequest the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<RegisterOptimizeRunResponse>> createRun(
-                final String optimizeName,
-                final RegisterOptimizeRunRequest registerOptimizeRunRequest,
-                final RequestOptions requestOptions) {
-            return sync.exchangeCreateRun(optimizeName, registerOptimizeRunRequest, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * A runner report for ONE run.
-         *
-         * <p>Writes are ignored once the row is terminal, so a pod that comes back after the reaper
-         * settled its run cannot rewrite the outcome. That case answers 200 with <code>
-         * updated: false</code> rather than an error: the runner has nothing to retry.
-         *
-         * @param optimizeName the {@code optimize_name} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param updateOptimizeRunStatusRequest the request body
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<OptimizeStatusAck>> updateRunStatus(
-                final String optimizeName,
-                final UUID runId,
-                final UpdateOptimizeRunStatusRequest updateOptimizeRunStatusRequest) {
-            return updateRunStatus(
-                    optimizeName, runId, updateOptimizeRunStatusRequest, RequestOptions.none());
-        }
-
-        /**
-         * A runner report for ONE run.
-         *
-         * <p>Writes are ignored once the row is terminal, so a pod that comes back after the reaper
-         * settled its run cannot rewrite the outcome. That case answers 200 with <code>
-         * updated: false</code> rather than an error: the runner has nothing to retry.
-         *
-         * @param optimizeName the {@code optimize_name} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param updateOptimizeRunStatusRequest the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<OptimizeStatusAck>> updateRunStatus(
-                final String optimizeName,
-                final UUID runId,
-                final UpdateOptimizeRunStatusRequest updateOptimizeRunStatusRequest,
-                final RequestOptions requestOptions) {
-            return sync.exchangeUpdateRunStatus(
-                            optimizeName, runId, updateOptimizeRunStatusRequest, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * DEPRECATED — the run-less callback a pre-registration runner sends.
-         *
-         * <p>Kept only so a Job already in flight across an upgrade can still report instead of
-         * being reaped. It resolves to the newest run of this config that is still <code>running
-         * </code>, and does nothing when there is none — which is the honest answer: without a run
-         * id there is no row such a report belongs to. Delete once no cluster runs an optimizer
-         * image older than the registration endpoint.
-         *
-         * @param optimizeName the {@code optimize_name} path parameter
-         * @param updateOptimizeRunStatusRequest the request body
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<OptimizeStatusAck>> updateStatus(
-                final String optimizeName,
-                final UpdateOptimizeRunStatusRequest updateOptimizeRunStatusRequest) {
-            return updateStatus(
-                    optimizeName, updateOptimizeRunStatusRequest, RequestOptions.none());
-        }
-
-        /**
-         * DEPRECATED — the run-less callback a pre-registration runner sends.
-         *
-         * <p>Kept only so a Job already in flight across an upgrade can still report instead of
-         * being reaped. It resolves to the newest run of this config that is still <code>running
-         * </code>, and does nothing when there is none — which is the honest answer: without a run
-         * id there is no row such a report belongs to. Delete once no cluster runs an optimizer
-         * image older than the registration endpoint.
-         *
-         * @param optimizeName the {@code optimize_name} path parameter
-         * @param updateOptimizeRunStatusRequest the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<OptimizeStatusAck>> updateStatus(
-                final String optimizeName,
-                final UpdateOptimizeRunStatusRequest updateOptimizeRunStatusRequest,
-                final RequestOptions requestOptions) {
-            return sync.exchangeUpdateStatus(
-                            optimizeName, updateOptimizeRunStatusRequest, requestOptions)
-                    .sendRawAsync();
+        public IcebergOptimizeRunsAsync.WithRawResponse runs() {
+            return IcebergOptimizeAsync.this.runs.withRawResponse();
         }
 
         /**
@@ -695,9 +372,10 @@ public final class IcebergOptimizeAsync {
          * {@code GET /api/v1/data-containers/{data_container_id}/optimize/history}.
          *
          * @param dataContainerId the {@code data_container_id} path parameter
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<List<IcebergOptimizeRun>>>
+        public CompletableFuture<
+                        ApiResponse<IcebergOptimizeListDataContainerOptimizeHistoryAsyncPage>>
                 listDataContainerOptimizeHistory(final UUID dataContainerId) {
             return listDataContainerOptimizeHistory(
                     dataContainerId,
@@ -710,9 +388,10 @@ public final class IcebergOptimizeAsync {
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<List<IcebergOptimizeRun>>>
+        public CompletableFuture<
+                        ApiResponse<IcebergOptimizeListDataContainerOptimizeHistoryAsyncPage>>
                 listDataContainerOptimizeHistory(
                         final UUID dataContainerId,
                         final IcebergOptimizeListDataContainerOptimizeHistoryOptions options) {
@@ -725,9 +404,10 @@ public final class IcebergOptimizeAsync {
          *
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<List<IcebergOptimizeRun>>>
+        public CompletableFuture<
+                        ApiResponse<IcebergOptimizeListDataContainerOptimizeHistoryAsyncPage>>
                 listDataContainerOptimizeHistory(
                         final UUID dataContainerId, final RequestOptions requestOptions) {
             return listDataContainerOptimizeHistory(
@@ -742,152 +422,27 @@ public final class IcebergOptimizeAsync {
          * @param dataContainerId the {@code data_container_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<List<IcebergOptimizeRun>>>
+        public CompletableFuture<
+                        ApiResponse<IcebergOptimizeListDataContainerOptimizeHistoryAsyncPage>>
                 listDataContainerOptimizeHistory(
                         final UUID dataContainerId,
                         final IcebergOptimizeListDataContainerOptimizeHistoryOptions options,
                         final RequestOptions requestOptions) {
             return sync.exchangeListDataContainerOptimizeHistory(
                             dataContainerId, options, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * {@code GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}}.
-         *
-         * @param dataContainerId the {@code data_container_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<IcebergOptimizeRun>> retrieveDataContainerOptimizeRun(
-                final UUID dataContainerId, final UUID runId) {
-            return retrieveDataContainerOptimizeRun(dataContainerId, runId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}}.
-         *
-         * @param dataContainerId the {@code data_container_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<IcebergOptimizeRun>> retrieveDataContainerOptimizeRun(
-                final UUID dataContainerId, final UUID runId, final RequestOptions requestOptions) {
-            return sync.exchangeRetrieveDataContainerOptimizeRun(
-                            dataContainerId, runId, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest
-         * first.
-         *
-         * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-         * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-         * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter
-         * is accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-         *
-         * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>
-         * start</code>/<code>end</code> is needed to read an old run; supplying both overrides it.
-         *
-         * @param dataContainerId the {@code data_container_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ResourceLogsResponse>>
-                listDataContainerOptimizeRunLogs(final UUID dataContainerId, final UUID runId) {
-            return listDataContainerOptimizeRunLogs(
-                    dataContainerId,
-                    runId,
-                    IcebergOptimizeListDataContainerOptimizeRunLogsOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest
-         * first.
-         *
-         * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-         * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-         * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter
-         * is accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-         *
-         * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>
-         * start</code>/<code>end</code> is needed to read an old run; supplying both overrides it.
-         *
-         * @param dataContainerId the {@code data_container_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ResourceLogsResponse>>
-                listDataContainerOptimizeRunLogs(
-                        final UUID dataContainerId,
-                        final UUID runId,
-                        final IcebergOptimizeListDataContainerOptimizeRunLogsOptions options) {
-            return listDataContainerOptimizeRunLogs(
-                    dataContainerId, runId, options, RequestOptions.none());
-        }
-
-        /**
-         * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest
-         * first.
-         *
-         * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-         * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-         * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter
-         * is accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-         *
-         * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>
-         * start</code>/<code>end</code> is needed to read an old run; supplying both overrides it.
-         *
-         * @param dataContainerId the {@code data_container_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ResourceLogsResponse>>
-                listDataContainerOptimizeRunLogs(
-                        final UUID dataContainerId,
-                        final UUID runId,
-                        final RequestOptions requestOptions) {
-            return listDataContainerOptimizeRunLogs(
-                    dataContainerId,
-                    runId,
-                    IcebergOptimizeListDataContainerOptimizeRunLogsOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * The logs of one maintenance run, read from the collected pod stream (ADR-0020), newest
-         * first.
-         *
-         * <p>A run is exactly one pod, whose name it recorded when it registered, so this route
-         * resolves <code>run → pod</code> and hands off to <code>MonitoringService::resource_logs
-         * </code> like every other <code>/logs</code> route. The <code>pod</code> query parameter
-         * is accepted (the shared logs parameter set) but ignored — the run already pins one pod.
-         *
-         * <p>The query window defaults to the run's own span, so no <code>range</code> or <code>
-         * start</code>/<code>end</code> is needed to read an old run; supplying both overrides it.
-         *
-         * @param dataContainerId the {@code data_container_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ResourceLogsResponse>>
-                listDataContainerOptimizeRunLogs(
-                        final UUID dataContainerId,
-                        final UUID runId,
-                        final IcebergOptimizeListDataContainerOptimizeRunLogsOptions options,
-                        final RequestOptions requestOptions) {
-            return sync.exchangeListDataContainerOptimizeRunLogs(
-                            dataContainerId, runId, options, requestOptions)
-                    .sendRawAsync();
+                    .sendRawAsync()
+                    .thenApply(
+                            response ->
+                                    new ApiResponse<>(
+                                            response.statusCode(),
+                                            response.headers(),
+                                            pageOfListDataContainerOptimizeHistory(
+                                                    response.body(),
+                                                    dataContainerId,
+                                                    options,
+                                                    requestOptions)));
         }
 
         /**

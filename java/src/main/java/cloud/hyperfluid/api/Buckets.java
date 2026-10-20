@@ -6,12 +6,10 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.AbortMultipartUploadRequest;
-import cloud.hyperfluid.models.ArchiveDownloadResponse;
 import cloud.hyperfluid.models.ArchiveExportRequest;
 import cloud.hyperfluid.models.ArchiveImportRequest;
 import cloud.hyperfluid.models.BucketArchiveOperation;
 import cloud.hyperfluid.models.BucketCredentials;
-import cloud.hyperfluid.models.BucketObjectListing;
 import cloud.hyperfluid.models.CompleteMultipartUploadRequest;
 import cloud.hyperfluid.models.CreateHfBucketRequest;
 import cloud.hyperfluid.models.HfBucketDetail;
@@ -36,6 +34,10 @@ public final class Buckets {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final BucketsArchiveOperations archiveOperations;
+
+    private final BucketsObjects objects;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -44,6 +46,10 @@ public final class Buckets {
     public Buckets(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.archiveOperations = new BucketsArchiveOperations(client);
+
+        this.objects = new BucketsObjects(client);
     }
 
     /**
@@ -53,6 +59,24 @@ public final class Buckets {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code archive_operations} operations.
+     *
+     * @return the operations
+     */
+    public BucketsArchiveOperations archiveOperations() {
+        return archiveOperations;
+    }
+
+    /**
+     * The {@code objects} operations.
+     *
+     * @return the operations
+     */
+    public BucketsObjects objects() {
+        return objects;
     }
 
     /**
@@ -172,7 +196,13 @@ public final class Buckets {
                         .build();
         return client.call("POST", url)
                 .json(createHfBucketRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "409")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "503")
                 .options(requestOptions)
                 .returning(HfBucketView.class);
     }
@@ -630,288 +660,14 @@ public final class Buckets {
     }
 
     /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations}.
+     * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned identity (<code>
+     * PlatformS3Consumer::BucketCredentialsReveal</code>) holding the full data-plane verb set on
+     * this ONE bucket, in place of the harbor-wide RGW tenant-owner key this replaced. Requires
+     * <code>bucket:credentials_read</code> (Owner tier) — deliberately stricter than <code>
+     * bucket:read</code>, which only gates metadata.
      *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @return the response body
-     */
-    public List<BucketArchiveOperation> archiveOperations(
-            final UUID harborId, final String bucketName) {
-        return archiveOperations(
-                harborId,
-                bucketName,
-                BucketsArchiveOperationsOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public List<BucketArchiveOperation> archiveOperations(
-            final UUID harborId,
-            final String bucketName,
-            final BucketsArchiveOperationsOptions options) {
-        return archiveOperations(harborId, bucketName, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<BucketArchiveOperation> archiveOperations(
-            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
-        return archiveOperations(
-                harborId, bucketName, BucketsArchiveOperationsOptions.none(), requestOptions);
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<BucketArchiveOperation> archiveOperations(
-            final UUID harborId,
-            final String bucketName,
-            final BucketsArchiveOperationsOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeArchiveOperations(harborId, bucketName, options, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<List<BucketArchiveOperation>> exchangeArchiveOperations(
-            final UUID harborId,
-            final String bucketName,
-            final BucketsArchiveOperationsOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(bucketName, "bucket_name");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("buckets")
-                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
-                        .addPathSegments("archive-operations");
-        Long value1 = options.limit().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("limit", Utils.serializeQueryParam(value1));
-        }
-        Long value2 = options.offset().orElse(null);
-        if (value2 != null) {
-            url.addQueryParameter("offset", Utils.serializeQueryParam(value2));
-        }
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
-                .options(requestOptions)
-                .returning(new TypeReference<List<BucketArchiveOperation>>() {});
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param operationId the {@code operation_id} path parameter
-     * @return the response body
-     */
-    public BucketArchiveOperation retrieveArchiveOperation(
-            final UUID harborId, final String bucketName, final UUID operationId) {
-        return retrieveArchiveOperation(harborId, bucketName, operationId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param operationId the {@code operation_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public BucketArchiveOperation retrieveArchiveOperation(
-            final UUID harborId,
-            final String bucketName,
-            final UUID operationId,
-            final RequestOptions requestOptions) {
-        return exchangeRetrieveArchiveOperation(harborId, bucketName, operationId, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<BucketArchiveOperation> exchangeRetrieveArchiveOperation(
-            final UUID harborId,
-            final String bucketName,
-            final UUID operationId,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(bucketName, "bucket_name");
-        Objects.requireNonNull(operationId, "operation_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("buckets")
-                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
-                        .addPathSegments("archive-operations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "operation_id",
-                                        Utils.encodePathParam(
-                                                "operation_id", operationId, "simple", false)))
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
-                .options(requestOptions)
-                .returning(BucketArchiveOperation.class);
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param operationId the {@code operation_id} path parameter
-     * @return the response body
-     */
-    public ArchiveDownloadResponse downloadArchiveOperation(
-            final UUID harborId, final String bucketName, final UUID operationId) {
-        return downloadArchiveOperation(
-                harborId,
-                bucketName,
-                operationId,
-                BucketsDownloadArchiveOperationOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param operationId the {@code operation_id} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public ArchiveDownloadResponse downloadArchiveOperation(
-            final UUID harborId,
-            final String bucketName,
-            final UUID operationId,
-            final BucketsDownloadArchiveOperationOptions options) {
-        return downloadArchiveOperation(
-                harborId, bucketName, operationId, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param operationId the {@code operation_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public ArchiveDownloadResponse downloadArchiveOperation(
-            final UUID harborId,
-            final String bucketName,
-            final UUID operationId,
-            final RequestOptions requestOptions) {
-        return downloadArchiveOperation(
-                harborId,
-                bucketName,
-                operationId,
-                BucketsDownloadArchiveOperationOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param operationId the {@code operation_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public ArchiveDownloadResponse downloadArchiveOperation(
-            final UUID harborId,
-            final String bucketName,
-            final UUID operationId,
-            final BucketsDownloadArchiveOperationOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeDownloadArchiveOperation(
-                        harborId, bucketName, operationId, options, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<ArchiveDownloadResponse> exchangeDownloadArchiveOperation(
-            final UUID harborId,
-            final String bucketName,
-            final UUID operationId,
-            final BucketsDownloadArchiveOperationOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(bucketName, "bucket_name");
-        Objects.requireNonNull(operationId, "operation_id");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("buckets")
-                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
-                        .addPathSegments("archive-operations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "operation_id",
-                                        Utils.encodePathParam(
-                                                "operation_id", operationId, "simple", false)))
-                        .addPathSegments("download");
-        Long value1 = options.expiresIn().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("expires_in", Utils.serializeQueryParam(value1));
-        }
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
-                .options(requestOptions)
-                .returning(ArchiveDownloadResponse.class);
-    }
-
-    /**
-     * Returns the harbor RGW **tenant-owner** access/secret key (<code>s3:*</code> on every bucket
-     * in the tenant, not just this one). Requires <code>bucket:credentials_read</code> (Owner tier)
-     * — deliberately stricter than <code>bucket:read</code>, which only gates metadata.
+     * <p>Idempotent, like the static secret it replaces: the identity and its key are ensured, not
+     * recreated, so a repeat call returns the SAME credential until it is rotated or revoked.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
@@ -922,9 +678,14 @@ public final class Buckets {
     }
 
     /**
-     * Returns the harbor RGW **tenant-owner** access/secret key (<code>s3:*</code> on every bucket
-     * in the tenant, not just this one). Requires <code>bucket:credentials_read</code> (Owner tier)
-     * — deliberately stricter than <code>bucket:read</code>, which only gates metadata.
+     * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned identity (<code>
+     * PlatformS3Consumer::BucketCredentialsReveal</code>) holding the full data-plane verb set on
+     * this ONE bucket, in place of the harbor-wide RGW tenant-owner key this replaced. Requires
+     * <code>bucket:credentials_read</code> (Owner tier) — deliberately stricter than <code>
+     * bucket:read</code>, which only gates metadata.
+     *
+     * <p>Idempotent, like the static secret it replaces: the identity and its key are ensured, not
+     * recreated, so a repeat call returns the SAME credential until it is rotated or revoked.
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
@@ -953,267 +714,32 @@ public final class Buckets {
                         .addPathSegments("credentials")
                         .build();
         return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
                 .options(requestOptions)
                 .returning(BucketCredentials.class);
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @return the response body
-     */
-    public BucketObjectListing listObjects(final UUID harborId, final String bucketName) {
-        return listObjects(
-                harborId, bucketName, BucketsListObjectsOptions.none(), RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public BucketObjectListing listObjects(
-            final UUID harborId, final String bucketName, final BucketsListObjectsOptions options) {
-        return listObjects(harborId, bucketName, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public BucketObjectListing listObjects(
-            final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
-        return listObjects(harborId, bucketName, BucketsListObjectsOptions.none(), requestOptions);
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public BucketObjectListing listObjects(
-            final UUID harborId,
-            final String bucketName,
-            final BucketsListObjectsOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeListObjects(harborId, bucketName, options, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<BucketObjectListing> exchangeListObjects(
-            final UUID harborId,
-            final String bucketName,
-            final BucketsListObjectsOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(bucketName, "bucket_name");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("buckets")
-                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
-                        .addPathSegments("objects");
-        String value1 = options.prefix().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("prefix", value1);
-        }
-        String value2 = options.delimiter().orElse(null);
-        if (value2 != null) {
-            url.addQueryParameter("delimiter", value2);
-        }
-        String value3 = options.continuationToken().orElse(null);
-        if (value3 != null) {
-            url.addQueryParameter("continuation_token", value3);
-        }
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
-                .options(requestOptions)
-                .returning(BucketObjectListing.class);
-    }
-
-    /**
-     * {@code DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param key the {@code key} required parameter
-     */
-    public void deleteObjects(final UUID harborId, final String bucketName, final String key) {
-        deleteObjects(harborId, bucketName, key, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param key the {@code key} required parameter
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void deleteObjects(
-            final UUID harborId,
-            final String bucketName,
-            final String key,
-            final RequestOptions requestOptions) {
-        exchangeDeleteObjects(harborId, bucketName, key, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeDeleteObjects(
-            final UUID harborId,
-            final String bucketName,
-            final String key,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(bucketName, "bucket_name");
-        Objects.requireNonNull(key, "key");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("buckets")
-                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
-                        .addPathSegments("objects");
-        url.addQueryParameter("key", key);
-        return client.call("DELETE", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
-                .options(requestOptions)
-                .returningNothing();
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param key the {@code key} required parameter
-     * @return the response body
-     */
-    public byte[] downloadObject(final UUID harborId, final String bucketName, final String key) {
-        return downloadObject(harborId, bucketName, key, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param key the {@code key} required parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public byte[] downloadObject(
-            final UUID harborId,
-            final String bucketName,
-            final String key,
-            final RequestOptions requestOptions) {
-        return exchangeDownloadObject(harborId, bucketName, key, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<byte[]> exchangeDownloadObject(
-            final UUID harborId,
-            final String bucketName,
-            final String key,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(bucketName, "bucket_name");
-        Objects.requireNonNull(key, "key");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("buckets")
-                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
-                        .addPathSegments("objects/download");
-        url.addQueryParameter("key", key);
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
-                .options(requestOptions)
-                .returningBytes();
-    }
-
-    /**
-     * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param key the {@code key} required parameter
-     */
-    public void uploadObject(final UUID harborId, final String bucketName, final String key) {
-        uploadObject(harborId, bucketName, key, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param bucketName the {@code bucket_name} path parameter
-     * @param key the {@code key} required parameter
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void uploadObject(
-            final UUID harborId,
-            final String bucketName,
-            final String key,
-            final RequestOptions requestOptions) {
-        exchangeUploadObject(harborId, bucketName, key, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeUploadObject(
-            final UUID harborId,
-            final String bucketName,
-            final String key,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(bucketName, "bucket_name");
-        Objects.requireNonNull(key, "key");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("buckets")
-                        .addPathSegment(Utils.pathSegment("bucket_name", bucketName))
-                        .addPathSegments("objects/upload");
-        url.addQueryParameter("key", key);
-        return client.call("POST", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "413")
-                .options(requestOptions)
-                .returningNothing();
     }
 
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code archive_operations} operations.
+         *
+         * @return the operations
+         */
+        public BucketsArchiveOperations.WithRawResponse archiveOperations() {
+            return Buckets.this.archiveOperations.withRawResponse();
+        }
+
+        /**
+         * The {@code objects} operations.
+         *
+         * @return the operations
+         */
+        public BucketsObjects.WithRawResponse objects() {
+            return Buckets.this.objects.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/harbors/{harbor_id}/buckets}.
@@ -1558,194 +1084,15 @@ public final class Buckets {
         }
 
         /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations}.
+         * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned identity (<code>
+         * PlatformS3Consumer::BucketCredentialsReveal</code>) holding the full data-plane verb set
+         * on this ONE bucket, in place of the harbor-wide RGW tenant-owner key this replaced.
+         * Requires <code>bucket:credentials_read</code> (Owner tier) — deliberately stricter than
+         * <code>bucket:read</code>, which only gates metadata.
          *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<BucketArchiveOperation>> archiveOperations(
-                final UUID harborId, final String bucketName) {
-            return archiveOperations(
-                    harborId,
-                    bucketName,
-                    BucketsArchiveOperationsOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<BucketArchiveOperation>> archiveOperations(
-                final UUID harborId,
-                final String bucketName,
-                final BucketsArchiveOperationsOptions options) {
-            return archiveOperations(harborId, bucketName, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<BucketArchiveOperation>> archiveOperations(
-                final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
-            return archiveOperations(
-                    harborId, bucketName, BucketsArchiveOperationsOptions.none(), requestOptions);
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<BucketArchiveOperation>> archiveOperations(
-                final UUID harborId,
-                final String bucketName,
-                final BucketsArchiveOperationsOptions options,
-                final RequestOptions requestOptions) {
-            return Buckets.this
-                    .exchangeArchiveOperations(harborId, bucketName, options, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param operationId the {@code operation_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<BucketArchiveOperation> retrieveArchiveOperation(
-                final UUID harborId, final String bucketName, final UUID operationId) {
-            return retrieveArchiveOperation(
-                    harborId, bucketName, operationId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param operationId the {@code operation_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<BucketArchiveOperation> retrieveArchiveOperation(
-                final UUID harborId,
-                final String bucketName,
-                final UUID operationId,
-                final RequestOptions requestOptions) {
-            return Buckets.this
-                    .exchangeRetrieveArchiveOperation(
-                            harborId, bucketName, operationId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param operationId the {@code operation_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<ArchiveDownloadResponse> downloadArchiveOperation(
-                final UUID harborId, final String bucketName, final UUID operationId) {
-            return downloadArchiveOperation(
-                    harborId,
-                    bucketName,
-                    operationId,
-                    BucketsDownloadArchiveOperationOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param operationId the {@code operation_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<ArchiveDownloadResponse> downloadArchiveOperation(
-                final UUID harborId,
-                final String bucketName,
-                final UUID operationId,
-                final BucketsDownloadArchiveOperationOptions options) {
-            return downloadArchiveOperation(
-                    harborId, bucketName, operationId, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param operationId the {@code operation_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<ArchiveDownloadResponse> downloadArchiveOperation(
-                final UUID harborId,
-                final String bucketName,
-                final UUID operationId,
-                final RequestOptions requestOptions) {
-            return downloadArchiveOperation(
-                    harborId,
-                    bucketName,
-                    operationId,
-                    BucketsDownloadArchiveOperationOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param operationId the {@code operation_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<ArchiveDownloadResponse> downloadArchiveOperation(
-                final UUID harborId,
-                final String bucketName,
-                final UUID operationId,
-                final BucketsDownloadArchiveOperationOptions options,
-                final RequestOptions requestOptions) {
-            return Buckets.this
-                    .exchangeDownloadArchiveOperation(
-                            harborId, bucketName, operationId, options, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * Returns the harbor RGW **tenant-owner** access/secret key (<code>s3:*</code> on every
-         * bucket in the tenant, not just this one). Requires <code>bucket:credentials_read</code>
-         * (Owner tier) — deliberately stricter than <code>bucket:read</code>, which only gates
-         * metadata.
+         * <p>Idempotent, like the static secret it replaces: the identity and its key are ensured,
+         * not recreated, so a repeat call returns the SAME credential until it is rotated or
+         * revoked.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
@@ -1757,10 +1104,15 @@ public final class Buckets {
         }
 
         /**
-         * Returns the harbor RGW **tenant-owner** access/secret key (<code>s3:*</code> on every
-         * bucket in the tenant, not just this one). Requires <code>bucket:credentials_read</code>
-         * (Owner tier) — deliberately stricter than <code>bucket:read</code>, which only gates
-         * metadata.
+         * Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned identity (<code>
+         * PlatformS3Consumer::BucketCredentialsReveal</code>) holding the full data-plane verb set
+         * on this ONE bucket, in place of the harbor-wide RGW tenant-owner key this replaced.
+         * Requires <code>bucket:credentials_read</code> (Owner tier) — deliberately stricter than
+         * <code>bucket:read</code>, which only gates metadata.
+         *
+         * <p>Idempotent, like the static secret it replaces: the identity and its key are ensured,
+         * not recreated, so a repeat call returns the SAME credential until it is rotated or
+         * revoked.
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param bucketName the {@code bucket_name} path parameter
@@ -1771,163 +1123,6 @@ public final class Buckets {
                 final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
             return Buckets.this
                     .exchangeListCredentials(harborId, bucketName, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<BucketObjectListing> listObjects(
-                final UUID harborId, final String bucketName) {
-            return listObjects(
-                    harborId, bucketName, BucketsListObjectsOptions.none(), RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<BucketObjectListing> listObjects(
-                final UUID harborId,
-                final String bucketName,
-                final BucketsListObjectsOptions options) {
-            return listObjects(harborId, bucketName, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<BucketObjectListing> listObjects(
-                final UUID harborId, final String bucketName, final RequestOptions requestOptions) {
-            return listObjects(
-                    harborId, bucketName, BucketsListObjectsOptions.none(), requestOptions);
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<BucketObjectListing> listObjects(
-                final UUID harborId,
-                final String bucketName,
-                final BucketsListObjectsOptions options,
-                final RequestOptions requestOptions) {
-            return Buckets.this
-                    .exchangeListObjects(harborId, bucketName, options, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param key the {@code key} required parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteObjects(
-                final UUID harborId, final String bucketName, final String key) {
-            return deleteObjects(harborId, bucketName, key, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param key the {@code key} required parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteObjects(
-                final UUID harborId,
-                final String bucketName,
-                final String key,
-                final RequestOptions requestOptions) {
-            return Buckets.this
-                    .exchangeDeleteObjects(harborId, bucketName, key, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param key the {@code key} required parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<byte[]> downloadObject(
-                final UUID harborId, final String bucketName, final String key) {
-            return downloadObject(harborId, bucketName, key, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param key the {@code key} required parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<byte[]> downloadObject(
-                final UUID harborId,
-                final String bucketName,
-                final String key,
-                final RequestOptions requestOptions) {
-            return Buckets.this
-                    .exchangeDownloadObject(harborId, bucketName, key, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param key the {@code key} required parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> uploadObject(
-                final UUID harborId, final String bucketName, final String key) {
-            return uploadObject(harborId, bucketName, key, RequestOptions.none());
-        }
-
-        /**
-         * {@code POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param bucketName the {@code bucket_name} path parameter
-         * @param key the {@code key} required parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> uploadObject(
-                final UUID harborId,
-                final String bucketName,
-                final String key,
-                final RequestOptions requestOptions) {
-            return Buckets.this
-                    .exchangeUploadObject(harborId, bucketName, key, requestOptions)
                     .sendRaw();
         }
     }

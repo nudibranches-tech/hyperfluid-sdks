@@ -1,0 +1,49 @@
+// this file is @generated
+package cloud.hyperfluid.api;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+class MonitoringComputeDocksTest {
+
+    @Test
+    void listLogs() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"end\":-9007199254740993,\"entries\":[{\"message\":\"sample\",\"ts\":\"sample\"}],\"histogram\":[{\"count\":9007199254740993,\"ts\":-9007199254740993}],\"limit\":123456789,\"range\":\"1h\",\"resource_id\":\"sample\",\"resource_type\":\"sample\",\"sources\":[{\"hits\":9007199254740993}],\"start\":-9007199254740993,\"truncated\":true}");
+        mock.client
+                .monitoring()
+                .computeDocks()
+                .listLogs(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        assertEquals(
+                List.of(
+                        "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/monitoring/compute-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/logs"),
+                mock.requests);
+    }
+
+    @Test
+    void listMetrics() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"end\":-9007199254740993,\"panels\":[{\"id\":\"sample\",\"kind\":\"stat\",\"series\":[{\"label\":\"sample\",\"points\":[{\"ts\":-9007199254740993}]}],\"title\":\"sample\",\"unit\":\"ops_per_second\"}],\"range\":\"sample\",\"resource_id\":\"sample\",\"resource_type\":\"sample\",\"start\":9007199254740993,\"step_seconds\":-9007199254740993}");
+        mock.client
+                .monitoring()
+                .computeDocks()
+                .listMetrics(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        assertEquals(
+                List.of(
+                        "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/monitoring/compute-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/metrics"),
+                mock.requests);
+    }
+}

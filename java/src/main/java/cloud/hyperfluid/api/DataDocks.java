@@ -7,7 +7,6 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreateDataDockRequestBody;
 import cloud.hyperfluid.models.DataDockExternalResponseData;
-import cloud.hyperfluid.models.TrinoMetadata;
 import cloud.hyperfluid.models.UpdateDataDockRequest;
 
 import okhttp3.HttpUrl;
@@ -23,6 +22,8 @@ public final class DataDocks {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final DataDocksCatalog catalog;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -31,6 +32,8 @@ public final class DataDocks {
     public DataDocks(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.catalog = new DataDocksCatalog(client);
     }
 
     /**
@@ -40,6 +43,15 @@ public final class DataDocks {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code catalog} operations.
+     *
+     * @return the operations
+     */
+    public DataDocksCatalog catalog() {
+        return catalog;
     }
 
     /**
@@ -73,7 +85,7 @@ public final class DataDocks {
         HttpUrl url = client.newUrlBuilder().addPathSegments("api/v1/data-docks/crd").build();
         return client.call("POST", url)
                 .json(createDataDockRequestBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "422", "500")
                 .options(requestOptions)
                 .returning(DataDockExternalResponseData.class);
     }
@@ -125,85 +137,6 @@ public final class DataDocks {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "500")
                 .options(requestOptions)
                 .returning(DataDockExternalResponseData.class);
-    }
-
-    /**
-     * {@code GET /api/v1/data-docks/{data_dock_id}/catalog}.
-     *
-     * @param dataDockId the {@code data_dock_id} path parameter
-     * @return the response body
-     */
-    public TrinoMetadata retrieveCatalog(final UUID dataDockId) {
-        return retrieveCatalog(dataDockId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/data-docks/{data_dock_id}/catalog}.
-     *
-     * @param dataDockId the {@code data_dock_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public TrinoMetadata retrieveCatalog(
-            final UUID dataDockId, final RequestOptions requestOptions) {
-        return exchangeRetrieveCatalog(dataDockId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<TrinoMetadata> exchangeRetrieveCatalog(
-            final UUID dataDockId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(dataDockId, "data_dock_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/data-docks")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "data_dock_id",
-                                        Utils.encodePathParam(
-                                                "data_dock_id", dataDockId, "simple", false)))
-                        .addPathSegments("catalog")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
-                .options(requestOptions)
-                .returning(TrinoMetadata.class);
-    }
-
-    /**
-     * {@code POST /api/v1/data-docks/{data_dock_id}/catalog/refresh}.
-     *
-     * @param dataDockId the {@code data_dock_id} path parameter
-     */
-    public void refreshCatalog(final UUID dataDockId) {
-        refreshCatalog(dataDockId, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST /api/v1/data-docks/{data_dock_id}/catalog/refresh}.
-     *
-     * @param dataDockId the {@code data_dock_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void refreshCatalog(final UUID dataDockId, final RequestOptions requestOptions) {
-        exchangeRefreshCatalog(dataDockId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeRefreshCatalog(
-            final UUID dataDockId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(dataDockId, "data_dock_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/data-docks")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "data_dock_id",
-                                        Utils.encodePathParam(
-                                                "data_dock_id", dataDockId, "simple", false)))
-                        .addPathSegments("catalog/refresh")
-                        .build();
-        return client.call("POST", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
-                .options(requestOptions)
-                .returningNothing();
     }
 
     /**
@@ -325,6 +258,15 @@ public final class DataDocks {
         private WithRawResponse() {}
 
         /**
+         * The {@code catalog} operations.
+         *
+         * @return the operations
+         */
+        public DataDocksCatalog.WithRawResponse catalog() {
+            return DataDocks.this.catalog.withRawResponse();
+        }
+
+        /**
          * {@code POST /api/v1/data-docks/crd}.
          *
          * @param createDataDockRequestBody the request body
@@ -377,50 +319,6 @@ public final class DataDocks {
             return DataDocks.this
                     .exchangeUpdate(dataDockId, updateDataDockRequest, requestOptions)
                     .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/data-docks/{data_dock_id}/catalog}.
-         *
-         * @param dataDockId the {@code data_dock_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<TrinoMetadata> retrieveCatalog(final UUID dataDockId) {
-            return retrieveCatalog(dataDockId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/data-docks/{data_dock_id}/catalog}.
-         *
-         * @param dataDockId the {@code data_dock_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<TrinoMetadata> retrieveCatalog(
-                final UUID dataDockId, final RequestOptions requestOptions) {
-            return DataDocks.this.exchangeRetrieveCatalog(dataDockId, requestOptions).sendRaw();
-        }
-
-        /**
-         * {@code POST /api/v1/data-docks/{data_dock_id}/catalog/refresh}.
-         *
-         * @param dataDockId the {@code data_dock_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> refreshCatalog(final UUID dataDockId) {
-            return refreshCatalog(dataDockId, RequestOptions.none());
-        }
-
-        /**
-         * {@code POST /api/v1/data-docks/{data_dock_id}/catalog/refresh}.
-         *
-         * @param dataDockId the {@code data_dock_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> refreshCatalog(
-                final UUID dataDockId, final RequestOptions requestOptions) {
-            return DataDocks.this.exchangeRefreshCatalog(dataDockId, requestOptions).sendRaw();
         }
 
         /**

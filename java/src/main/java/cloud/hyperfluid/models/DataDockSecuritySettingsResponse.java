@@ -44,6 +44,10 @@ public final class DataDockSecuritySettingsResponse {
     @JsonProperty("created_at")
     private OffsetDateTime createdAt;
 
+    @JsonProperty("data_access_baseline")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<DataAccessBaseline> dataAccessBaseline = JsonField.missing();
+
     @JsonProperty("data_dock_id")
     private UUID dataDockId;
 
@@ -83,6 +87,7 @@ public final class DataDockSecuritySettingsResponse {
         this.columnLabelMatching = builder.columnLabelMatching;
         this.contextualRestrictionsEnabled = builder.contextualRestrictionsEnabled;
         this.createdAt = builder.createdAt;
+        this.dataAccessBaseline = builder.dataAccessBaseline;
         this.dataDockId = builder.dataDockId;
         this.officeHoursEnabled = builder.officeHoursEnabled;
         this.readOnlyMode = builder.readOnlyMode;
@@ -115,6 +120,7 @@ public final class DataDockSecuritySettingsResponse {
         builder.columnLabelMatching = columnLabelMatching;
         builder.contextualRestrictionsEnabled = contextualRestrictionsEnabled;
         builder.createdAt = createdAt;
+        builder.dataAccessBaseline = dataAccessBaseline;
         builder.dataDockId = dataDockId;
         builder.officeHoursEnabled = officeHoursEnabled;
         builder.readOnlyMode = readOnlyMode;
@@ -154,6 +160,15 @@ public final class DataDockSecuritySettingsResponse {
      */
     public OffsetDateTime createdAt() {
         return Utils.required(createdAt, "created_at");
+    }
+
+    /**
+     * The {@code data_access_baseline} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<DataAccessBaseline> dataAccessBaseline() {
+        return dataAccessBaseline.asOptional();
     }
 
     /**
@@ -277,6 +292,7 @@ public final class DataDockSecuritySettingsResponse {
         return Objects.equals(columnLabelMatching, that.columnLabelMatching)
                 && Objects.equals(contextualRestrictionsEnabled, that.contextualRestrictionsEnabled)
                 && Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(dataAccessBaseline, that.dataAccessBaseline)
                 && Objects.equals(dataDockId, that.dataDockId)
                 && Objects.equals(officeHoursEnabled, that.officeHoursEnabled)
                 && Objects.equals(readOnlyMode, that.readOnlyMode)
@@ -296,6 +312,7 @@ public final class DataDockSecuritySettingsResponse {
                 columnLabelMatching,
                 contextualRestrictionsEnabled,
                 createdAt,
+                dataAccessBaseline,
                 dataDockId,
                 officeHoursEnabled,
                 readOnlyMode,
@@ -318,6 +335,8 @@ public final class DataDockSecuritySettingsResponse {
                 + contextualRestrictionsEnabled
                 + ", createdAt="
                 + createdAt
+                + ", dataAccessBaseline="
+                + dataAccessBaseline
                 + ", dataDockId="
                 + dataDockId
                 + ", officeHoursEnabled="
@@ -348,6 +367,7 @@ public final class DataDockSecuritySettingsResponse {
         private Boolean columnLabelMatching;
         private Boolean contextualRestrictionsEnabled;
         private OffsetDateTime createdAt;
+        private JsonField<DataAccessBaseline> dataAccessBaseline = JsonField.missing();
         private UUID dataDockId;
         private JsonField<Boolean> officeHoursEnabled = JsonField.missing();
         private Boolean readOnlyMode;
@@ -392,6 +412,17 @@ public final class DataDockSecuritySettingsResponse {
          */
         public Builder createdAt(OffsetDateTime createdAt) {
             this.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * The {@code data_access_baseline} property.
+         *
+         * @param dataAccessBaseline the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder dataAccessBaseline(DataAccessBaseline dataAccessBaseline) {
+            this.dataAccessBaseline = JsonField.ofNullable(dataAccessBaseline);
             return this;
         }
 

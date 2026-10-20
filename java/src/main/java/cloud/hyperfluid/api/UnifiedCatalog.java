@@ -9,7 +9,6 @@ import cloud.hyperfluid.models.UnifiedCatalogResponse;
 
 import okhttp3.HttpUrl;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -89,8 +88,7 @@ public final class UnifiedCatalog {
         if (value1 != null) {
             url.addQueryParameter("harbor_id", Utils.serializeQueryParam(value1));
         }
-        return client.withSecurity(List.of(List.of("api_key")))
-                .call("GET", url.build())
+        return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)
                 .returning(UnifiedCatalogResponse.class);

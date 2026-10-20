@@ -78,6 +78,23 @@ class PetiteRequeteTest {
     }
 
     @Test
+    void listHarborTinyQueryLimits() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"default_timeout_seconds\":-9007199254740993,\"max_timeout_seconds\":9007199254740993,\"min_timeout_seconds\":-9007199254740993}");
+        mock.client
+                .petiteRequete()
+                .listHarborTinyQueryLimits(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        assertEquals(
+                List.of(
+                        "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/tiny-query/limits"),
+                mock.requests);
+    }
+
+    @Test
     void listHarborTinyQueryQueries() throws Exception {
         PerseidMock mock =
                 new PerseidMock(
@@ -143,6 +160,19 @@ class PetiteRequeteTest {
     }
 
     @Test
+    void cancelTinyQueryHistory() throws Exception {
+        PerseidMock mock = new PerseidMock(204, null, "");
+        mock.client
+                .petiteRequete()
+                .cancelTinyQueryHistory(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        assertEquals(
+                List.of(
+                        "POST /api/v1/tiny-query/history/3fa85f64-5717-4562-b3fc-2c963f66afa6/cancel"),
+                mock.requests);
+    }
+
+    @Test
     void createTinyQueryQuery() throws Exception {
         PerseidMock mock =
                 new PerseidMock(
@@ -154,7 +184,7 @@ class PetiteRequeteTest {
                 .createTinyQueryQuery(
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.CreateSavedQueryRequest.class,
-                                "{\"data_dock_id\":\"00000000-0000-0000-0000-000000000000\",\"sql_text\":\"sample\",\"title\":\"sample\"}"));
+                                "{\"data_dock_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"sql_text\":\"sample\",\"title\":\"sample\"}"));
         assertEquals(List.of("POST /api/v1/tiny-query/queries"), mock.requests);
     }
 
@@ -233,6 +263,38 @@ class PetiteRequeteTest {
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
         assertEquals(
                 List.of("GET /api/v1/tiny-query/results/3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                mock.requests);
+    }
+
+    @Test
+    void createTinyQueryRun() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"query_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":\"completed\"}");
+        mock.client
+                .petiteRequete()
+                .createTinyQueryRun(
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.ExecuteRequest.class,
+                                "{\"data_dock_id\":\"00000000-0000-0000-0000-000000000000\",\"sql\":\"sample\"}"));
+        assertEquals(List.of("POST /api/v1/tiny-query/runs"), mock.requests);
+    }
+
+    @Test
+    void retrieveTinyQueryRun() throws Exception {
+        PerseidMock mock =
+                new PerseidMock(
+                        200,
+                        "application/json",
+                        "{\"query_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":\"completed\"}");
+        mock.client
+                .petiteRequete()
+                .retrieveTinyQueryRun(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        assertEquals(
+                List.of("GET /api/v1/tiny-query/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                 mock.requests);
     }
 

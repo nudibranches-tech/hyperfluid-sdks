@@ -35,6 +35,10 @@ public final class ExecuteRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Long> limit = JsonField.missing();
 
+    @JsonProperty("query_id")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<UUID> queryId = JsonField.missing();
+
     @JsonProperty("sql")
     private String sql;
 
@@ -49,6 +53,7 @@ public final class ExecuteRequest {
     private ExecuteRequest(Builder builder) {
         this.dataDockId = builder.dataDockId;
         this.limit = builder.limit;
+        this.queryId = builder.queryId;
         this.sql = builder.sql;
         this.timeoutSeconds = builder.timeoutSeconds;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -72,6 +77,7 @@ public final class ExecuteRequest {
         Builder builder = new Builder();
         builder.dataDockId = dataDockId;
         builder.limit = limit;
+        builder.queryId = queryId;
         builder.sql = sql;
         builder.timeoutSeconds = timeoutSeconds;
         builder.additionalProperties.putAll(additionalProperties);
@@ -97,6 +103,16 @@ public final class ExecuteRequest {
     }
 
     /**
+     * Id for the run's history entry, chosen by the caller so it can cancel the run while it
+     * executes. Generated server-side when absent.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<UUID> queryId() {
+        return queryId.asOptional();
+    }
+
+    /**
      * The {@code sql} property.
      *
      * @return the value, never null
@@ -106,7 +122,9 @@ public final class ExecuteRequest {
     }
 
     /**
-     * The {@code timeout_seconds} property.
+     * Seconds before the statement is cancelled. Must sit inside the range <code>
+     * GET /api/v1/harbors/{harbor_id}/tiny-query/limits</code> returns; omitted, the server default
+     * applies.
      *
      * @return the value, empty when unset or null
      */
@@ -144,6 +162,7 @@ public final class ExecuteRequest {
         ExecuteRequest that = (ExecuteRequest) o;
         return Objects.equals(dataDockId, that.dataDockId)
                 && Objects.equals(limit, that.limit)
+                && Objects.equals(queryId, that.queryId)
                 && Objects.equals(sql, that.sql)
                 && Objects.equals(timeoutSeconds, that.timeoutSeconds)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -151,7 +170,7 @@ public final class ExecuteRequest {
 
     @Override
     public int hashCode() {
-        return Objects.hash(dataDockId, limit, sql, timeoutSeconds, additionalProperties);
+        return Objects.hash(dataDockId, limit, queryId, sql, timeoutSeconds, additionalProperties);
     }
 
     @Override
@@ -161,6 +180,8 @@ public final class ExecuteRequest {
                 + dataDockId
                 + ", limit="
                 + limit
+                + ", queryId="
+                + queryId
                 + ", sql="
                 + sql
                 + ", timeoutSeconds="
@@ -174,6 +195,7 @@ public final class ExecuteRequest {
     public static final class Builder {
         private UUID dataDockId;
         private JsonField<Long> limit = JsonField.missing();
+        private JsonField<UUID> queryId = JsonField.missing();
         private String sql;
         private JsonField<Long> timeoutSeconds = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -203,6 +225,18 @@ public final class ExecuteRequest {
         }
 
         /**
+         * Id for the run's history entry, chosen by the caller so it can cancel the run while it
+         * executes. Generated server-side when absent.
+         *
+         * @param queryId the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder queryId(UUID queryId) {
+            this.queryId = JsonField.ofNullable(queryId);
+            return this;
+        }
+
+        /**
          * The {@code sql} property.
          *
          * @param sql the value
@@ -214,7 +248,9 @@ public final class ExecuteRequest {
         }
 
         /**
-         * The {@code timeout_seconds} property.
+         * Seconds before the statement is cancelled. Must sit inside the range <code>
+         * GET /api/v1/harbors/{harbor_id}/tiny-query/limits</code> returns; omitted, the server
+         * default applies.
          *
          * @param timeoutSeconds the value, null to send an explicit {@code null}
          * @return this builder

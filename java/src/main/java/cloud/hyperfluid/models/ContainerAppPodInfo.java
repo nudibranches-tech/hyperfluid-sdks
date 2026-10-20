@@ -13,8 +13,10 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -27,6 +29,13 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class ContainerAppPodInfo {
+    @JsonProperty("blocking_container")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> blockingContainer = JsonField.missing();
+
+    @JsonProperty("containers")
+    private List<String> containers;
+
     @JsonProperty("image")
     private String image;
 
@@ -67,6 +76,8 @@ public final class ContainerAppPodInfo {
     private ContainerAppPodInfo() {}
 
     private ContainerAppPodInfo(Builder builder) {
+        this.blockingContainer = builder.blockingContainer;
+        this.containers = Utils.copyList(builder.containers);
         this.image = builder.image;
         this.imageId = builder.imageId;
         this.name = builder.name;
@@ -96,6 +107,8 @@ public final class ContainerAppPodInfo {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.blockingContainer = blockingContainer;
+        builder.containers = Utils.mutableList(containers);
         builder.image = image;
         builder.imageId = imageId;
         builder.name = name;
@@ -108,6 +121,31 @@ public final class ContainerAppPodInfo {
         builder.statusReason = statusReason;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Name of the container <code>status_reason</code>/<code>status_message</code> describe, when
+     * it names an init container specifically (e.g. <code>Init:0/1</code> surfaces as "blocked on
+     * init container <code>bootstrap-oidc</code>" rather than a bare phase). <code>None</code> when
+     * the app has no init containers, every init container has already completed, or the pod is
+     * ready.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> blockingContainer() {
+        return blockingContainer.asOptional();
+    }
+
+    /**
+     * Every container this pod actually has, app container first then init containers in declared
+     * order (<code>pod_container_names</code>). The log-picker UI builds its options from here, not
+     * from the CRD's current spec, so an older or newer pod mid-rollout only ever offers containers
+     * it really has.
+     *
+     * @return the value, never null
+     */
+    public List<String> containers() {
+        return Utils.required(containers, "containers");
     }
 
     /**
@@ -236,7 +274,9 @@ public final class ContainerAppPodInfo {
             return false;
         }
         ContainerAppPodInfo that = (ContainerAppPodInfo) o;
-        return Objects.equals(image, that.image)
+        return Objects.equals(blockingContainer, that.blockingContainer)
+                && Objects.equals(containers, that.containers)
+                && Objects.equals(image, that.image)
                 && Objects.equals(imageId, that.imageId)
                 && Objects.equals(name, that.name)
                 && Objects.equals(phase, that.phase)
@@ -252,6 +292,8 @@ public final class ContainerAppPodInfo {
     @Override
     public int hashCode() {
         return Objects.hash(
+                blockingContainer,
+                containers,
                 image,
                 imageId,
                 name,
@@ -268,7 +310,11 @@ public final class ContainerAppPodInfo {
     @Override
     public String toString() {
         return "ContainerAppPodInfo{"
-                + "image="
+                + "blockingContainer="
+                + blockingContainer
+                + ", containers="
+                + containers
+                + ", image="
                 + image
                 + ", imageId="
                 + imageId
@@ -295,6 +341,8 @@ public final class ContainerAppPodInfo {
 
     /** Builds {@link ContainerAppPodInfo}. */
     public static final class Builder {
+        private JsonField<String> blockingContainer = JsonField.missing();
+        private List<String> containers;
         private String image;
         private JsonField<String> imageId = JsonField.missing();
         private String name;
@@ -308,6 +356,49 @@ public final class ContainerAppPodInfo {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Name of the container <code>status_reason</code>/<code>status_message</code> describe,
+         * when it names an init container specifically (e.g. <code>Init:0/1</code> surfaces as
+         * "blocked on init container <code>bootstrap-oidc</code>" rather than a bare phase). <code>
+         * None</code> when the app has no init containers, every init container has already
+         * completed, or the pod is ready.
+         *
+         * @param blockingContainer the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder blockingContainer(String blockingContainer) {
+            this.blockingContainer = JsonField.ofNullable(blockingContainer);
+            return this;
+        }
+
+        /**
+         * Every container this pod actually has, app container first then init containers in
+         * declared order (<code>pod_container_names</code>). The log-picker UI builds its options
+         * from here, not from the CRD's current spec, so an older or newer pod mid-rollout only
+         * ever offers containers it really has.
+         *
+         * @param containers the value
+         * @return this builder
+         */
+        public Builder containers(List<String> containers) {
+            this.containers = Utils.mutableList(containers);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code containers}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addContainersItem(String item) {
+            if (this.containers == null) {
+                this.containers = new ArrayList<>();
+            }
+            this.containers.add(item);
+            return this;
+        }
 
         /**
          * The main container's image reference as Kubernetes resolved it. May still be a tag rather
@@ -468,6 +559,7 @@ public final class ContainerAppPodInfo {
          * @throws IllegalStateException when a required property is not set
          */
         public ContainerAppPodInfo build() {
+            Utils.checkRequired(containers, "containers");
             Utils.checkRequired(image, "image");
             Utils.checkRequired(name, "name");
             Utils.checkRequired(phase, "phase");

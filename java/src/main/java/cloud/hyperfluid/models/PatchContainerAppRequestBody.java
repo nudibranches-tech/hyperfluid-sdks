@@ -83,7 +83,8 @@ public final class PatchContainerAppRequestBody {
     }
 
     /**
-     * Optional free-text description. Pass <code>null</code> to clear an existing description.
+     * Optional free-text description, at most 1000 characters. Pass <code>null</code> (or a blank
+     * value) to clear an existing description.
      *
      * @return the value, empty when unset or null
      */
@@ -92,7 +93,7 @@ public final class PatchContainerAppRequestBody {
     }
 
     /**
-     * Human-readable display name. Must not be empty when provided.
+     * Human-readable display name. Must not be empty when provided; at most 255 characters.
      *
      * @return the value, empty when unset or null
      */
@@ -101,7 +102,8 @@ public final class PatchContainerAppRequestBody {
     }
 
     /**
-     * Replacement tag list. Pass an empty array to clear all tags.
+     * Replacement tag list: at most 20, none blank, each at most 64 characters. Pass an empty array
+     * to clear all tags.
      *
      * @return the value, empty when unset or null
      */
@@ -172,7 +174,8 @@ public final class PatchContainerAppRequestBody {
         private Builder() {}
 
         /**
-         * Optional free-text description. Pass <code>null</code> to clear an existing description.
+         * Optional free-text description, at most 1000 characters. Pass <code>null</code> (or a
+         * blank value) to clear an existing description.
          *
          * @param description the value, null to send an explicit {@code null}
          * @return this builder
@@ -183,7 +186,7 @@ public final class PatchContainerAppRequestBody {
         }
 
         /**
-         * Human-readable display name. Must not be empty when provided.
+         * Human-readable display name. Must not be empty when provided; at most 255 characters.
          *
          * @param name the value, null to send an explicit {@code null}
          * @return this builder
@@ -194,7 +197,8 @@ public final class PatchContainerAppRequestBody {
         }
 
         /**
-         * Replacement tag list. Pass an empty array to clear all tags.
+         * Replacement tag list: at most 20, none blank, each at most 64 characters. Pass an empty
+         * array to clear all tags.
          *
          * @param tags the value, null to send an explicit {@code null}
          * @return this builder

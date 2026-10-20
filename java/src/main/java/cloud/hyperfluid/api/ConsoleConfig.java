@@ -8,6 +8,8 @@ import cloud.hyperfluid.models.GetConsoleConfigResponse;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
+
 /**
  * The {@code console_config} operations, blocking. {@link #withRawResponse()} has the same methods
  * returning the status and headers along with the body.
@@ -57,7 +59,8 @@ public final class ConsoleConfig {
     HyperfluidHttpClient.Exchange<GetConsoleConfigResponse> exchangeRetrieveConfig(
             final RequestOptions requestOptions) {
         HttpUrl url = client.newUrlBuilder().addPathSegments("api/v1/config").build();
-        return client.call("GET", url)
+        return client.withSecurity(List.of())
+                .call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
                 .returning(GetConsoleConfigResponse.class);

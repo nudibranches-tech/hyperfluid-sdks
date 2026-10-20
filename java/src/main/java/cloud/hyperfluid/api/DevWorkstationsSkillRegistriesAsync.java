@@ -4,12 +4,9 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreateSkillRegistryRequest;
-import cloud.hyperfluid.models.CreateSkillRequest;
 import cloud.hyperfluid.models.SkillRegistryCatalogEntry;
 import cloud.hyperfluid.models.SkillRegistryResponse;
-import cloud.hyperfluid.models.SkillResponse;
 import cloud.hyperfluid.models.UpdateSkillRegistryRequest;
-import cloud.hyperfluid.models.UpdateSkillRequest;
 
 import java.util.List;
 import java.util.UUID;
@@ -23,6 +20,8 @@ public final class DevWorkstationsSkillRegistriesAsync {
     private final DevWorkstationsSkillRegistries sync;
     private final WithRawResponse withRawResponse;
 
+    private final DevWorkstationsSkillRegistriesSkillsAsync skills;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -31,6 +30,8 @@ public final class DevWorkstationsSkillRegistriesAsync {
     public DevWorkstationsSkillRegistriesAsync(DevWorkstationsSkillRegistries sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.skills = new DevWorkstationsSkillRegistriesSkillsAsync(sync.skills());
     }
 
     /**
@@ -40,6 +41,15 @@ public final class DevWorkstationsSkillRegistriesAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code skills} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsSkillRegistriesSkillsAsync skills() {
+        return skills;
     }
 
     /**
@@ -244,120 +254,18 @@ public final class DevWorkstationsSkillRegistriesAsync {
                 .sendAsync();
     }
 
-    /**
-     * Add a skill to a harbor registry. The body is markdown **without** front matter — the
-     * operator composes it when rendering the file into the pod.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param registryId the {@code registry_id} path parameter
-     * @param createSkillRequest the request body
-     * @return the response body, once received
-     */
-    public CompletableFuture<SkillResponse> createDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final CreateSkillRequest createSkillRequest) {
-        return createDevHarborSkillRegistrySkill(
-                harborId, registryId, createSkillRequest, RequestOptions.none());
-    }
-
-    /**
-     * Add a skill to a harbor registry. The body is markdown **without** front matter — the
-     * operator composes it when rendering the file into the pod.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param registryId the {@code registry_id} path parameter
-     * @param createSkillRequest the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<SkillResponse> createDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final CreateSkillRequest createSkillRequest,
-            final RequestOptions requestOptions) {
-        return sync.exchangeCreateDevHarborSkillRegistrySkill(
-                        harborId, registryId, createSkillRequest, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * Delete a skill. The registry's revision is bumped and the CR re-applied, so the skill stops
-     * reaching attached pods on the operator's next pass.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param registryId the {@code registry_id} path parameter
-     * @param skillId the {@code skill_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> deleteDevHarborSkillRegistrySkill(
-            final UUID harborId, final UUID registryId, final UUID skillId) {
-        return deleteDevHarborSkillRegistrySkill(
-                harborId, registryId, skillId, RequestOptions.none());
-    }
-
-    /**
-     * Delete a skill. The registry's revision is bumped and the CR re-applied, so the skill stops
-     * reaching attached pods on the operator's next pass.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param registryId the {@code registry_id} path parameter
-     * @param skillId the {@code skill_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> deleteDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final UUID skillId,
-            final RequestOptions requestOptions) {
-        return sync.exchangeDeleteDevHarborSkillRegistrySkill(
-                        harborId, registryId, skillId, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * Patch a skill's description or body. <code>name</code> is immutable.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param registryId the {@code registry_id} path parameter
-     * @param skillId the {@code skill_id} path parameter
-     * @param updateSkillRequest the request body
-     * @return the response body, once received
-     */
-    public CompletableFuture<SkillResponse> updateDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final UUID skillId,
-            final UpdateSkillRequest updateSkillRequest) {
-        return updateDevHarborSkillRegistrySkill(
-                harborId, registryId, skillId, updateSkillRequest, RequestOptions.none());
-    }
-
-    /**
-     * Patch a skill's description or body. <code>name</code> is immutable.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param registryId the {@code registry_id} path parameter
-     * @param skillId the {@code skill_id} path parameter
-     * @param updateSkillRequest the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<SkillResponse> updateDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final UUID skillId,
-            final UpdateSkillRequest updateSkillRequest,
-            final RequestOptions requestOptions) {
-        return sync.exchangeUpdateDevHarborSkillRegistrySkill(
-                        harborId, registryId, skillId, updateSkillRequest, requestOptions)
-                .sendAsync();
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code skills} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsSkillRegistriesSkillsAsync.WithRawResponse skills() {
+            return DevWorkstationsSkillRegistriesAsync.this.skills.withRawResponse();
+        }
 
         /**
          * The registry catalog for a harbor: its own registries first, then the platform's stock
@@ -564,117 +472,6 @@ public final class DevWorkstationsSkillRegistriesAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeUpdateDevHarborSkillRegistry(
                             harborId, registryId, updateSkillRegistryRequest, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * Add a skill to a harbor registry. The body is markdown **without** front matter — the
-         * operator composes it when rendering the file into the pod.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param registryId the {@code registry_id} path parameter
-         * @param createSkillRequest the request body
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<SkillResponse>> createDevHarborSkillRegistrySkill(
-                final UUID harborId,
-                final UUID registryId,
-                final CreateSkillRequest createSkillRequest) {
-            return createDevHarborSkillRegistrySkill(
-                    harborId, registryId, createSkillRequest, RequestOptions.none());
-        }
-
-        /**
-         * Add a skill to a harbor registry. The body is markdown **without** front matter — the
-         * operator composes it when rendering the file into the pod.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param registryId the {@code registry_id} path parameter
-         * @param createSkillRequest the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<SkillResponse>> createDevHarborSkillRegistrySkill(
-                final UUID harborId,
-                final UUID registryId,
-                final CreateSkillRequest createSkillRequest,
-                final RequestOptions requestOptions) {
-            return sync.exchangeCreateDevHarborSkillRegistrySkill(
-                            harborId, registryId, createSkillRequest, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * Delete a skill. The registry's revision is bumped and the CR re-applied, so the skill
-         * stops reaching attached pods on the operator's next pass.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param registryId the {@code registry_id} path parameter
-         * @param skillId the {@code skill_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> deleteDevHarborSkillRegistrySkill(
-                final UUID harborId, final UUID registryId, final UUID skillId) {
-            return deleteDevHarborSkillRegistrySkill(
-                    harborId, registryId, skillId, RequestOptions.none());
-        }
-
-        /**
-         * Delete a skill. The registry's revision is bumped and the CR re-applied, so the skill
-         * stops reaching attached pods on the operator's next pass.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param registryId the {@code registry_id} path parameter
-         * @param skillId the {@code skill_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> deleteDevHarborSkillRegistrySkill(
-                final UUID harborId,
-                final UUID registryId,
-                final UUID skillId,
-                final RequestOptions requestOptions) {
-            return sync.exchangeDeleteDevHarborSkillRegistrySkill(
-                            harborId, registryId, skillId, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * Patch a skill's description or body. <code>name</code> is immutable.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param registryId the {@code registry_id} path parameter
-         * @param skillId the {@code skill_id} path parameter
-         * @param updateSkillRequest the request body
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<SkillResponse>> updateDevHarborSkillRegistrySkill(
-                final UUID harborId,
-                final UUID registryId,
-                final UUID skillId,
-                final UpdateSkillRequest updateSkillRequest) {
-            return updateDevHarborSkillRegistrySkill(
-                    harborId, registryId, skillId, updateSkillRequest, RequestOptions.none());
-        }
-
-        /**
-         * Patch a skill's description or body. <code>name</code> is immutable.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param registryId the {@code registry_id} path parameter
-         * @param skillId the {@code skill_id} path parameter
-         * @param updateSkillRequest the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<SkillResponse>> updateDevHarborSkillRegistrySkill(
-                final UUID harborId,
-                final UUID registryId,
-                final UUID skillId,
-                final UpdateSkillRequest updateSkillRequest,
-                final RequestOptions requestOptions) {
-            return sync.exchangeUpdateDevHarborSkillRegistrySkill(
-                            harborId, registryId, skillId, updateSkillRequest, requestOptions)
                     .sendRawAsync();
         }
     }

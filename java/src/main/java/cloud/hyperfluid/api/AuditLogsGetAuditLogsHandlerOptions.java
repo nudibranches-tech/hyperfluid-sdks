@@ -21,7 +21,7 @@ public final class AuditLogsGetAuditLogsHandlerOptions {
     private final String endDate;
     private final String resourceId;
     private final String queryId;
-    private final Long page;
+    private final String cursor;
     private final Long limit;
 
     private AuditLogsGetAuditLogsHandlerOptions(Builder builder) {
@@ -33,7 +33,7 @@ public final class AuditLogsGetAuditLogsHandlerOptions {
         this.endDate = builder.endDate;
         this.resourceId = builder.resourceId;
         this.queryId = builder.queryId;
-        this.page = builder.page;
+        this.cursor = builder.cursor;
         this.limit = builder.limit;
     }
 
@@ -70,7 +70,7 @@ public final class AuditLogsGetAuditLogsHandlerOptions {
         builder.endDate = endDate;
         builder.resourceId = resourceId;
         builder.queryId = queryId;
-        builder.page = page;
+        builder.cursor = cursor;
         builder.limit = limit;
         return builder;
     }
@@ -112,7 +112,8 @@ public final class AuditLogsGetAuditLogsHandlerOptions {
     }
 
     /**
-     * Start of the time window (ISO 8601)
+     * Start of the time window (ISO 8601). Defaults to 7 days before <code>end_date</code> (or
+     * now); the response's <code>window_start</code> says what was applied
      *
      * @return the value, empty when unset
      */
@@ -149,12 +150,12 @@ public final class AuditLogsGetAuditLogsHandlerOptions {
     }
 
     /**
-     * Zero-based page index (default 0)
+     * The <code>next_cursor</code> of the previous page, unchanged; omit for the newest page
      *
      * @return the value, empty when unset
      */
-    public Optional<Long> page() {
-        return Optional.ofNullable(page);
+    public Optional<String> cursor() {
+        return Optional.ofNullable(cursor);
     }
 
     /**
@@ -183,7 +184,7 @@ public final class AuditLogsGetAuditLogsHandlerOptions {
                 && Objects.equals(endDate, that.endDate)
                 && Objects.equals(resourceId, that.resourceId)
                 && Objects.equals(queryId, that.queryId)
-                && Objects.equals(page, that.page)
+                && Objects.equals(cursor, that.cursor)
                 && Objects.equals(limit, that.limit);
     }
 
@@ -198,7 +199,7 @@ public final class AuditLogsGetAuditLogsHandlerOptions {
                 endDate,
                 resourceId,
                 queryId,
-                page,
+                cursor,
                 limit);
     }
 
@@ -221,8 +222,8 @@ public final class AuditLogsGetAuditLogsHandlerOptions {
                 + resourceId
                 + ", queryId="
                 + queryId
-                + ", page="
-                + page
+                + ", cursor="
+                + cursor
                 + ", limit="
                 + limit
                 + "}";
@@ -238,7 +239,7 @@ public final class AuditLogsGetAuditLogsHandlerOptions {
         private String endDate;
         private String resourceId;
         private String queryId;
-        private Long page;
+        private String cursor;
         private Long limit;
 
         private Builder() {}
@@ -288,7 +289,8 @@ public final class AuditLogsGetAuditLogsHandlerOptions {
         }
 
         /**
-         * Start of the time window (ISO 8601)
+         * Start of the time window (ISO 8601). Defaults to 7 days before <code>end_date</code> (or
+         * now); the response's <code>window_start</code> says what was applied
          *
          * @param startDate the value, null to leave it out
          * @return this builder
@@ -333,13 +335,13 @@ public final class AuditLogsGetAuditLogsHandlerOptions {
         }
 
         /**
-         * Zero-based page index (default 0)
+         * The <code>next_cursor</code> of the previous page, unchanged; omit for the newest page
          *
-         * @param page the value, null to leave it out
+         * @param cursor the value, null to leave it out
          * @return this builder
          */
-        public Builder page(Long page) {
-            this.page = page;
+        public Builder cursor(String cursor) {
+            this.cursor = cursor;
             return this;
         }
 

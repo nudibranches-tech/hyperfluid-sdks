@@ -23,8 +23,8 @@ import java.util.UUID;
 
 /**
  * Summary returned by <code>PipelineCrdPublisher::refresh_pipeline_credentials</code>. Lists which
- * backing source (<code>legacy</code> per-DataDock Vault, <code>shared_rgw</code> per-Org RGW)
- * supplied creds for each S3 connection that was rewritten.
+ * backing source supplied creds for each S3 connection that was rewritten: always <code>s0</code>,
+ * the org's S3 gateway.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -97,9 +97,8 @@ public final class RefreshCredentialsSummary {
     }
 
     /**
-     * Backing source per refreshed S3 connection. Values are <code>"legacy"</code> or <code>
-     * "shared_rgw"</code>. Duplicates are kept so callers can see one entry per connection that was
-     * patched.
+     * Backing source per refreshed S3 connection: <code>"s0"</code>. Duplicates are kept so callers
+     * can see one entry per connection that was patched.
      *
      * @return the value, never null
      */
@@ -192,9 +191,8 @@ public final class RefreshCredentialsSummary {
         }
 
         /**
-         * Backing source per refreshed S3 connection. Values are <code>"legacy"</code> or <code>
-         * "shared_rgw"</code>. Duplicates are kept so callers can see one entry per connection that
-         * was patched.
+         * Backing source per refreshed S3 connection: <code>"s0"</code>. Duplicates are kept so
+         * callers can see one entry per connection that was patched.
          *
          * @param sources the value
          * @return this builder

@@ -3,18 +3,14 @@ package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
+import cloud.hyperfluid.models.CountRefRequest;
 import cloud.hyperfluid.models.CreatePipelineRequestV2;
 import cloud.hyperfluid.models.CreateRefRequest;
-import cloud.hyperfluid.models.GetRunResponse;
-import cloud.hyperfluid.models.ListRunsResponse;
 import cloud.hyperfluid.models.PipelineDetailResponse;
 import cloud.hyperfluid.models.PipelineResponseData;
-import cloud.hyperfluid.models.PipelineStats;
 import cloud.hyperfluid.models.PipelinesPage;
-import cloud.hyperfluid.models.PipelinesStats;
 import cloud.hyperfluid.models.Ref;
 import cloud.hyperfluid.models.RefreshCredentialsSummary;
-import cloud.hyperfluid.models.ResourceLogsResponse;
 import cloud.hyperfluid.models.TestImapConnectionRequest;
 import cloud.hyperfluid.models.TestImapConnectionResponse;
 import cloud.hyperfluid.models.UpdatePipelineConfigRequest;
@@ -33,6 +29,10 @@ public final class PipelinesAsync {
     private final Pipelines sync;
     private final WithRawResponse withRawResponse;
 
+    private final PipelinesRunsAsync runs;
+
+    private final PipelinesStatsApiAsync stats;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -41,6 +41,10 @@ public final class PipelinesAsync {
     public PipelinesAsync(Pipelines sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.runs = new PipelinesRunsAsync(sync.runs());
+
+        this.stats = new PipelinesStatsApiAsync(sync.stats());
     }
 
     /**
@@ -53,12 +57,30 @@ public final class PipelinesAsync {
     }
 
     /**
+     * The {@code runs} operations.
+     *
+     * @return the operations
+     */
+    public PipelinesRunsAsync runs() {
+        return runs;
+    }
+
+    /**
+     * The {@code stats} operations.
+     *
+     * @return the operations
+     */
+    public PipelinesStatsApiAsync stats() {
+        return stats;
+    }
+
+    /**
      * {@code GET /api/v1/organizations/{organization_id}/pipelines}.
      *
      * @param organizationId the {@code organization_id} path parameter
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<PipelinesPage> list(final UUID organizationId) {
+    public CompletableFuture<PipelinesListAsyncPage> list(final UUID organizationId) {
         return list(organizationId, PipelinesListOptions.none(), RequestOptions.none());
     }
 
@@ -67,9 +89,9 @@ public final class PipelinesAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<PipelinesPage> list(
+    public CompletableFuture<PipelinesListAsyncPage> list(
             final UUID organizationId, final PipelinesListOptions options) {
         return list(organizationId, options, RequestOptions.none());
     }
@@ -79,9 +101,9 @@ public final class PipelinesAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<PipelinesPage> list(
+    public CompletableFuture<PipelinesListAsyncPage> list(
             final UUID organizationId, final RequestOptions requestOptions) {
         return list(organizationId, PipelinesListOptions.none(), requestOptions);
     }
@@ -92,64 +114,35 @@ public final class PipelinesAsync {
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<PipelinesPage> list(
+    public CompletableFuture<PipelinesListAsyncPage> list(
             final UUID organizationId,
             final PipelinesListOptions options,
             final RequestOptions requestOptions) {
-        return sync.exchangeList(organizationId, options, requestOptions).sendAsync();
+        return sync.exchangeList(organizationId, options, requestOptions)
+                .sendAsync()
+                .thenApply(
+                        response -> pageOfList(response, organizationId, options, requestOptions));
     }
 
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<PipelinesStats> getPipelinesStats(final UUID organizationId) {
-        return getPipelinesStats(
-                organizationId, PipelinesGetPipelinesStatsOptions.none(), RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @return the response body, once received
-     */
-    public CompletableFuture<PipelinesStats> getPipelinesStats(
-            final UUID organizationId, final PipelinesGetPipelinesStatsOptions options) {
-        return getPipelinesStats(organizationId, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<PipelinesStats> getPipelinesStats(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        return getPipelinesStats(
-                organizationId, PipelinesGetPipelinesStatsOptions.none(), requestOptions);
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<PipelinesStats> getPipelinesStats(
+    private PipelinesListAsyncPage pageOfList(
+            PipelinesPage response,
             final UUID organizationId,
-            final PipelinesGetPipelinesStatsOptions options,
+            final PipelinesListOptions options,
             final RequestOptions requestOptions) {
-        return sync.exchangeGetPipelinesStats(organizationId, options, requestOptions).sendAsync();
+        List<PipelineResponseData> items = Pipelines.itemsOfList(response);
+        Long next = Pipelines.nextOfList(response, items, options.page().orElse(0L));
+        return new PipelinesListAsyncPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                list(
+                                        organizationId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
     }
 
     /**
@@ -314,7 +307,9 @@ public final class PipelinesAsync {
      * <p>Returns: - <code>200</code> with the per-connection backing sources on success - <code>404
      * </code> if neither the DB row nor the CRD for the pipeline exists - <code>409</code> if the
      * pipeline currently has a run in <code>Running</code> status — swapping creds out from under a
-     * running task would corrupt the in-flight transfer
+     * running task would corrupt the in-flight transfer - <code>409</code> if the pipeline's CR
+     * runs outside its environment's namespace, where no refresh can reach it; deleting the
+     * pipeline and creating it again can
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param pipelineId the {@code pipeline_id} path parameter
@@ -334,7 +329,9 @@ public final class PipelinesAsync {
      * <p>Returns: - <code>200</code> with the per-connection backing sources on success - <code>404
      * </code> if neither the DB row nor the CRD for the pipeline exists - <code>409</code> if the
      * pipeline currently has a run in <code>Running</code> status — swapping creds out from under a
-     * running task would corrupt the in-flight transfer
+     * running task would corrupt the in-flight transfer - <code>409</code> if the pipeline's CR
+     * runs outside its environment's namespace, where no refresh can reach it; deleting the
+     * pipeline and creating it again can
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param pipelineId the {@code pipeline_id} path parameter
@@ -438,193 +435,6 @@ public final class PipelinesAsync {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<ListRunsResponse> listRuns(
-            final UUID organizationId, final UUID pipelineId) {
-        return listRuns(organizationId, pipelineId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<ListRunsResponse> listRuns(
-            final UUID organizationId, final UUID pipelineId, final RequestOptions requestOptions) {
-        return sync.exchangeListRuns(organizationId, pipelineId, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<GetRunResponse> retrieveRun(
-            final UUID organizationId, final UUID pipelineId, final UUID runId) {
-        return retrieveRun(organizationId, pipelineId, runId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<GetRunResponse> retrieveRun(
-            final UUID organizationId,
-            final UUID pipelineId,
-            final UUID runId,
-            final RequestOptions requestOptions) {
-        return sync.exchangeRetrieveRun(organizationId, pipelineId, runId, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * List the logs of one pipeline run, newest first.
-     *
-     * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly one
-     * pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream</code> and
-     * <code>limit</code> all apply. The query window defaults to the run's own span, so no <code>
-     * range</code> or <code>start</code>/<code>end</code> is needed to read an old run; supplying
-     * both <code>start</code> and <code>end</code> overrides it.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<ResourceLogsResponse> listRunLogs(
-            final UUID organizationId, final UUID pipelineId, final UUID runId) {
-        return listRunLogs(
-                organizationId,
-                pipelineId,
-                runId,
-                PipelinesListRunLogsOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * List the logs of one pipeline run, newest first.
-     *
-     * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly one
-     * pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream</code> and
-     * <code>limit</code> all apply. The query window defaults to the run's own span, so no <code>
-     * range</code> or <code>start</code>/<code>end</code> is needed to read an old run; supplying
-     * both <code>start</code> and <code>end</code> overrides it.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param options the optional parameters
-     * @return the response body, once received
-     */
-    public CompletableFuture<ResourceLogsResponse> listRunLogs(
-            final UUID organizationId,
-            final UUID pipelineId,
-            final UUID runId,
-            final PipelinesListRunLogsOptions options) {
-        return listRunLogs(organizationId, pipelineId, runId, options, RequestOptions.none());
-    }
-
-    /**
-     * List the logs of one pipeline run, newest first.
-     *
-     * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly one
-     * pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream</code> and
-     * <code>limit</code> all apply. The query window defaults to the run's own span, so no <code>
-     * range</code> or <code>start</code>/<code>end</code> is needed to read an old run; supplying
-     * both <code>start</code> and <code>end</code> overrides it.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<ResourceLogsResponse> listRunLogs(
-            final UUID organizationId,
-            final UUID pipelineId,
-            final UUID runId,
-            final RequestOptions requestOptions) {
-        return listRunLogs(
-                organizationId,
-                pipelineId,
-                runId,
-                PipelinesListRunLogsOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * List the logs of one pipeline run, newest first.
-     *
-     * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly one
-     * pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream</code> and
-     * <code>limit</code> all apply. The query window defaults to the run's own span, so no <code>
-     * range</code> or <code>start</code>/<code>end</code> is needed to read an old run; supplying
-     * both <code>start</code> and <code>end</code> overrides it.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<ResourceLogsResponse> listRunLogs(
-            final UUID organizationId,
-            final UUID pipelineId,
-            final UUID runId,
-            final PipelinesListRunLogsOptions options,
-            final RequestOptions requestOptions) {
-        return sync.exchangeListRunLogs(organizationId, pipelineId, runId, options, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<PipelineStats> getPipelineStats(
-            final UUID organizationId, final UUID pipelineId) {
-        return getPipelineStats(organizationId, pipelineId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<PipelineStats> getPipelineStats(
-            final UUID organizationId, final UUID pipelineId, final RequestOptions requestOptions) {
-        return sync.exchangeGetPipelineStats(organizationId, pipelineId, requestOptions)
-                .sendAsync();
-    }
-
-    /**
      * {@code POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/suspend}.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -670,6 +480,28 @@ public final class PipelinesAsync {
     public CompletableFuture<Void> trigger(
             final UUID organizationId, final UUID pipelineId, final RequestOptions requestOptions) {
         return sync.exchangeTrigger(organizationId, pipelineId, requestOptions).sendAsync();
+    }
+
+    /**
+     * {@code POST /api/v1/refs/count}.
+     *
+     * @param countRefRequest the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<String> countRefs(final CountRefRequest countRefRequest) {
+        return countRefs(countRefRequest, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/refs/count}.
+     *
+     * @param countRefRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<String> countRefs(
+            final CountRefRequest countRefRequest, final RequestOptions requestOptions) {
+        return sync.exchangeCountRefs(countRefRequest, requestOptions).sendAsync();
     }
 
     /**
@@ -812,12 +644,31 @@ public final class PipelinesAsync {
         private WithRawResponse() {}
 
         /**
+         * The {@code runs} operations.
+         *
+         * @return the operations
+         */
+        public PipelinesRunsAsync.WithRawResponse runs() {
+            return PipelinesAsync.this.runs.withRawResponse();
+        }
+
+        /**
+         * The {@code stats} operations.
+         *
+         * @return the operations
+         */
+        public PipelinesStatsApiAsync.WithRawResponse stats() {
+            return PipelinesAsync.this.stats.withRawResponse();
+        }
+
+        /**
          * {@code GET /api/v1/organizations/{organization_id}/pipelines}.
          *
          * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<PipelinesPage>> list(final UUID organizationId) {
+        public CompletableFuture<ApiResponse<PipelinesListAsyncPage>> list(
+                final UUID organizationId) {
             return list(organizationId, PipelinesListOptions.none(), RequestOptions.none());
         }
 
@@ -826,9 +677,9 @@ public final class PipelinesAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<PipelinesPage>> list(
+        public CompletableFuture<ApiResponse<PipelinesListAsyncPage>> list(
                 final UUID organizationId, final PipelinesListOptions options) {
             return list(organizationId, options, RequestOptions.none());
         }
@@ -838,9 +689,9 @@ public final class PipelinesAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<PipelinesPage>> list(
+        public CompletableFuture<ApiResponse<PipelinesListAsyncPage>> list(
                 final UUID organizationId, final RequestOptions requestOptions) {
             return list(organizationId, PipelinesListOptions.none(), requestOptions);
         }
@@ -851,68 +702,24 @@ public final class PipelinesAsync {
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<PipelinesPage>> list(
+        public CompletableFuture<ApiResponse<PipelinesListAsyncPage>> list(
                 final UUID organizationId,
                 final PipelinesListOptions options,
                 final RequestOptions requestOptions) {
-            return sync.exchangeList(organizationId, options, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<PipelinesStats>> getPipelinesStats(
-                final UUID organizationId) {
-            return getPipelinesStats(
-                    organizationId,
-                    PipelinesGetPipelinesStatsOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<PipelinesStats>> getPipelinesStats(
-                final UUID organizationId, final PipelinesGetPipelinesStatsOptions options) {
-            return getPipelinesStats(organizationId, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<PipelinesStats>> getPipelinesStats(
-                final UUID organizationId, final RequestOptions requestOptions) {
-            return getPipelinesStats(
-                    organizationId, PipelinesGetPipelinesStatsOptions.none(), requestOptions);
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<PipelinesStats>> getPipelinesStats(
-                final UUID organizationId,
-                final PipelinesGetPipelinesStatsOptions options,
-                final RequestOptions requestOptions) {
-            return sync.exchangeGetPipelinesStats(organizationId, options, requestOptions)
-                    .sendRawAsync();
+            return sync.exchangeList(organizationId, options, requestOptions)
+                    .sendRawAsync()
+                    .thenApply(
+                            response ->
+                                    new ApiResponse<>(
+                                            response.statusCode(),
+                                            response.headers(),
+                                            pageOfList(
+                                                    response.body(),
+                                                    organizationId,
+                                                    options,
+                                                    requestOptions)));
         }
 
         /**
@@ -1084,7 +891,9 @@ public final class PipelinesAsync {
          * <p>Returns: - <code>200</code> with the per-connection backing sources on success -
          * <code>404</code> if neither the DB row nor the CRD for the pipeline exists - <code>409
          * </code> if the pipeline currently has a run in <code>Running</code> status — swapping
-         * creds out from under a running task would corrupt the in-flight transfer
+         * creds out from under a running task would corrupt the in-flight transfer - <code>409
+         * </code> if the pipeline's CR runs outside its environment's namespace, where no refresh
+         * can reach it; deleting the pipeline and creating it again can
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param pipelineId the {@code pipeline_id} path parameter
@@ -1104,7 +913,9 @@ public final class PipelinesAsync {
          * <p>Returns: - <code>200</code> with the per-connection backing sources on success -
          * <code>404</code> if neither the DB row nor the CRD for the pipeline exists - <code>409
          * </code> if the pipeline currently has a run in <code>Running</code> status — swapping
-         * creds out from under a running task would corrupt the in-flight transfer
+         * creds out from under a running task would corrupt the in-flight transfer - <code>409
+         * </code> if the pipeline's CR runs outside its environment's namespace, where no refresh
+         * can reach it; deleting the pipeline and creating it again can
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param pipelineId the {@code pipeline_id} path parameter
@@ -1216,200 +1027,6 @@ public final class PipelinesAsync {
         }
 
         /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ListRunsResponse>> listRuns(
-                final UUID organizationId, final UUID pipelineId) {
-            return listRuns(organizationId, pipelineId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ListRunsResponse>> listRuns(
-                final UUID organizationId,
-                final UUID pipelineId,
-                final RequestOptions requestOptions) {
-            return sync.exchangeListRuns(organizationId, pipelineId, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<GetRunResponse>> retrieveRun(
-                final UUID organizationId, final UUID pipelineId, final UUID runId) {
-            return retrieveRun(organizationId, pipelineId, runId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<GetRunResponse>> retrieveRun(
-                final UUID organizationId,
-                final UUID pipelineId,
-                final UUID runId,
-                final RequestOptions requestOptions) {
-            return sync.exchangeRetrieveRun(organizationId, pipelineId, runId, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * List the logs of one pipeline run, newest first.
-         *
-         * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-         * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly
-         * one pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream
-         * </code> and <code>limit</code> all apply. The query window defaults to the run's own
-         * span, so no <code>range</code> or <code>start</code>/<code>end</code> is needed to read
-         * an old run; supplying both <code>start</code> and <code>end</code> overrides it.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ResourceLogsResponse>> listRunLogs(
-                final UUID organizationId, final UUID pipelineId, final UUID runId) {
-            return listRunLogs(
-                    organizationId,
-                    pipelineId,
-                    runId,
-                    PipelinesListRunLogsOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * List the logs of one pipeline run, newest first.
-         *
-         * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-         * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly
-         * one pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream
-         * </code> and <code>limit</code> all apply. The query window defaults to the run's own
-         * span, so no <code>range</code> or <code>start</code>/<code>end</code> is needed to read
-         * an old run; supplying both <code>start</code> and <code>end</code> overrides it.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ResourceLogsResponse>> listRunLogs(
-                final UUID organizationId,
-                final UUID pipelineId,
-                final UUID runId,
-                final PipelinesListRunLogsOptions options) {
-            return listRunLogs(organizationId, pipelineId, runId, options, RequestOptions.none());
-        }
-
-        /**
-         * List the logs of one pipeline run, newest first.
-         *
-         * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-         * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly
-         * one pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream
-         * </code> and <code>limit</code> all apply. The query window defaults to the run's own
-         * span, so no <code>range</code> or <code>start</code>/<code>end</code> is needed to read
-         * an old run; supplying both <code>start</code> and <code>end</code> overrides it.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ResourceLogsResponse>> listRunLogs(
-                final UUID organizationId,
-                final UUID pipelineId,
-                final UUID runId,
-                final RequestOptions requestOptions) {
-            return listRunLogs(
-                    organizationId,
-                    pipelineId,
-                    runId,
-                    PipelinesListRunLogsOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * List the logs of one pipeline run, newest first.
-         *
-         * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-         * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly
-         * one pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream
-         * </code> and <code>limit</code> all apply. The query window defaults to the run's own
-         * span, so no <code>range</code> or <code>start</code>/<code>end</code> is needed to read
-         * an old run; supplying both <code>start</code> and <code>end</code> overrides it.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ResourceLogsResponse>> listRunLogs(
-                final UUID organizationId,
-                final UUID pipelineId,
-                final UUID runId,
-                final PipelinesListRunLogsOptions options,
-                final RequestOptions requestOptions) {
-            return sync.exchangeListRunLogs(
-                            organizationId, pipelineId, runId, options, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<PipelineStats>> getPipelineStats(
-                final UUID organizationId, final UUID pipelineId) {
-            return getPipelineStats(organizationId, pipelineId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<PipelineStats>> getPipelineStats(
-                final UUID organizationId,
-                final UUID pipelineId,
-                final RequestOptions requestOptions) {
-            return sync.exchangeGetPipelineStats(organizationId, pipelineId, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
          * {@code POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/suspend}.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -1461,6 +1078,29 @@ public final class PipelinesAsync {
                 final UUID pipelineId,
                 final RequestOptions requestOptions) {
             return sync.exchangeTrigger(organizationId, pipelineId, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * {@code POST /api/v1/refs/count}.
+         *
+         * @param countRefRequest the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<String>> countRefs(
+                final CountRefRequest countRefRequest) {
+            return countRefs(countRefRequest, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/refs/count}.
+         *
+         * @param countRefRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<String>> countRefs(
+                final CountRefRequest countRefRequest, final RequestOptions requestOptions) {
+            return sync.exchangeCountRefs(countRefRequest, requestOptions).sendRawAsync();
         }
 
         /**

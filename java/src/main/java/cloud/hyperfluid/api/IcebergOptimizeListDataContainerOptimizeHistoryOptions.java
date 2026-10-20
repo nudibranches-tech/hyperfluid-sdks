@@ -9,12 +9,12 @@ import java.util.Optional;
  * {@link #builder()}.
  */
 public final class IcebergOptimizeListDataContainerOptimizeHistoryOptions {
+    private final Long page;
     private final Long limit;
-    private final Long offset;
 
     private IcebergOptimizeListDataContainerOptimizeHistoryOptions(Builder builder) {
+        this.page = builder.page;
         this.limit = builder.limit;
-        this.offset = builder.offset;
     }
 
     /**
@@ -42,27 +42,27 @@ public final class IcebergOptimizeListDataContainerOptimizeHistoryOptions {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.page = page;
         builder.limit = limit;
-        builder.offset = offset;
         return builder;
     }
 
     /**
-     * The {@code limit} parameter.
+     * Zero-based page index (default 0).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Long> page() {
+        return Optional.ofNullable(page);
+    }
+
+    /**
+     * Page size, clamped to 1–200 (default 20).
      *
      * @return the value, empty when unset
      */
     public Optional<Long> limit() {
         return Optional.ofNullable(limit);
-    }
-
-    /**
-     * The {@code offset} parameter.
-     *
-     * @return the value, empty when unset
-     */
-    public Optional<Long> offset() {
-        return Optional.ofNullable(offset);
     }
 
     @Override
@@ -75,50 +75,50 @@ public final class IcebergOptimizeListDataContainerOptimizeHistoryOptions {
         }
         IcebergOptimizeListDataContainerOptimizeHistoryOptions that =
                 (IcebergOptimizeListDataContainerOptimizeHistoryOptions) o;
-        return Objects.equals(limit, that.limit) && Objects.equals(offset, that.offset);
+        return Objects.equals(page, that.page) && Objects.equals(limit, that.limit);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(limit, offset);
+        return Objects.hash(page, limit);
     }
 
     @Override
     public String toString() {
         return "IcebergOptimizeListDataContainerOptimizeHistoryOptions{"
-                + "limit="
+                + "page="
+                + page
+                + ", limit="
                 + limit
-                + ", offset="
-                + offset
                 + "}";
     }
 
     /** Builds {@link IcebergOptimizeListDataContainerOptimizeHistoryOptions}. */
     public static final class Builder {
+        private Long page;
         private Long limit;
-        private Long offset;
 
         private Builder() {}
 
         /**
-         * The {@code limit} parameter.
+         * Zero-based page index (default 0).
+         *
+         * @param page the value, null to leave it out
+         * @return this builder
+         */
+        public Builder page(Long page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Page size, clamped to 1–200 (default 20).
          *
          * @param limit the value, null to leave it out
          * @return this builder
          */
         public Builder limit(Long limit) {
             this.limit = limit;
-            return this;
-        }
-
-        /**
-         * The {@code offset} parameter.
-         *
-         * @param offset the value, null to leave it out
-         * @return this builder
-         */
-        public Builder offset(Long offset) {
-            this.offset = offset;
             return this;
         }
 

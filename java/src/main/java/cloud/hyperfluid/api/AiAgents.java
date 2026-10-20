@@ -9,8 +9,6 @@ import cloud.hyperfluid.models.AiAgentCapabilitiesResponse;
 import cloud.hyperfluid.models.AiAgentMailStatsResponse;
 import cloud.hyperfluid.models.AiAgentMemoryResponse;
 import cloud.hyperfluid.models.AiAgentResponse;
-import cloud.hyperfluid.models.AiAgentSessionTurnsResponse;
-import cloud.hyperfluid.models.AiAgentSessionsResponse;
 import cloud.hyperfluid.models.AskAiAgentRequest;
 import cloud.hyperfluid.models.AskAiAgentResponse;
 import cloud.hyperfluid.models.CreateAiAgentRequest;
@@ -32,6 +30,8 @@ public final class AiAgents {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final AiAgentsSessions sessions;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -40,6 +40,8 @@ public final class AiAgents {
     public AiAgents(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.sessions = new AiAgentsSessions(client);
     }
 
     /**
@@ -49,6 +51,15 @@ public final class AiAgents {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code sessions} operations.
+     *
+     * @return the operations
+     */
+    public AiAgentsSessions sessions() {
+        return sessions;
     }
 
     /**
@@ -199,7 +210,7 @@ public final class AiAgents {
                         .addPathSegments("ai-agents/capabilities")
                         .build();
         return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)
                 .returning(AiAgentCapabilitiesResponse.class);
     }
@@ -541,189 +552,18 @@ public final class AiAgents {
                 .returning(AiAgentMemoryResponse.class);
     }
 
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param id the {@code id} path parameter
-     * @return the response body
-     */
-    public AiAgentSessionsResponse listSessions(final UUID organizationId, final UUID id) {
-        return listSessions(organizationId, id, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param id the {@code id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public AiAgentSessionsResponse listSessions(
-            final UUID organizationId, final UUID id, final RequestOptions requestOptions) {
-        return exchangeListSessions(organizationId, id, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<AiAgentSessionsResponse> exchangeListSessions(
-            final UUID organizationId, final UUID id, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(id, "id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("ai-agents")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "id", Utils.encodePathParam("id", id, "simple", false)))
-                        .addPathSegments("sessions")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "503")
-                .options(requestOptions)
-                .returning(AiAgentSessionsResponse.class);
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param id the {@code id} path parameter
-     * @param sessionId the {@code session_id} path parameter
-     * @return the response body
-     */
-    public AiAgentSessionTurnsResponse retrieveSession(
-            final UUID organizationId, final UUID id, final UUID sessionId) {
-        return retrieveSession(organizationId, id, sessionId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param id the {@code id} path parameter
-     * @param sessionId the {@code session_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public AiAgentSessionTurnsResponse retrieveSession(
-            final UUID organizationId,
-            final UUID id,
-            final UUID sessionId,
-            final RequestOptions requestOptions) {
-        return exchangeRetrieveSession(organizationId, id, sessionId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<AiAgentSessionTurnsResponse> exchangeRetrieveSession(
-            final UUID organizationId,
-            final UUID id,
-            final UUID sessionId,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(id, "id");
-        Objects.requireNonNull(sessionId, "session_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("ai-agents")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "id", Utils.encodePathParam("id", id, "simple", false)))
-                        .addPathSegments("sessions")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "session_id",
-                                        Utils.encodePathParam(
-                                                "session_id", sessionId, "simple", false)))
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
-                .options(requestOptions)
-                .returning(AiAgentSessionTurnsResponse.class);
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param id the {@code id} path parameter
-     * @param sessionId the {@code session_id} path parameter
-     */
-    public void deleteSession(final UUID organizationId, final UUID id, final UUID sessionId) {
-        deleteSession(organizationId, id, sessionId, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param id the {@code id} path parameter
-     * @param sessionId the {@code session_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void deleteSession(
-            final UUID organizationId,
-            final UUID id,
-            final UUID sessionId,
-            final RequestOptions requestOptions) {
-        exchangeDeleteSession(organizationId, id, sessionId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeDeleteSession(
-            final UUID organizationId,
-            final UUID id,
-            final UUID sessionId,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(id, "id");
-        Objects.requireNonNull(sessionId, "session_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("ai-agents")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "id", Utils.encodePathParam("id", id, "simple", false)))
-                        .addPathSegments("sessions")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "session_id",
-                                        Utils.encodePathParam(
-                                                "session_id", sessionId, "simple", false)))
-                        .build();
-        return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
-                .options(requestOptions)
-                .returningNothing();
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code sessions} operations.
+         *
+         * @return the operations
+         */
+        public AiAgentsSessions.WithRawResponse sessions() {
+            return AiAgents.this.sessions.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/organizations/{organization_id}/ai-agents}.
@@ -978,97 +818,6 @@ public final class AiAgents {
                 final UUID organizationId, final UUID id, final RequestOptions requestOptions) {
             return AiAgents.this
                     .exchangeRetrieveMemory(organizationId, id, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param id the {@code id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<AiAgentSessionsResponse> listSessions(
-                final UUID organizationId, final UUID id) {
-            return listSessions(organizationId, id, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param id the {@code id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<AiAgentSessionsResponse> listSessions(
-                final UUID organizationId, final UUID id, final RequestOptions requestOptions) {
-            return AiAgents.this.exchangeListSessions(organizationId, id, requestOptions).sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param id the {@code id} path parameter
-         * @param sessionId the {@code session_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<AiAgentSessionTurnsResponse> retrieveSession(
-                final UUID organizationId, final UUID id, final UUID sessionId) {
-            return retrieveSession(organizationId, id, sessionId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param id the {@code id} path parameter
-         * @param sessionId the {@code session_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<AiAgentSessionTurnsResponse> retrieveSession(
-                final UUID organizationId,
-                final UUID id,
-                final UUID sessionId,
-                final RequestOptions requestOptions) {
-            return AiAgents.this
-                    .exchangeRetrieveSession(organizationId, id, sessionId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code DELETE
-         * /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param id the {@code id} path parameter
-         * @param sessionId the {@code session_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteSession(
-                final UUID organizationId, final UUID id, final UUID sessionId) {
-            return deleteSession(organizationId, id, sessionId, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE
-         * /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param id the {@code id} path parameter
-         * @param sessionId the {@code session_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteSession(
-                final UUID organizationId,
-                final UUID id,
-                final UUID sessionId,
-                final RequestOptions requestOptions) {
-            return AiAgents.this
-                    .exchangeDeleteSession(organizationId, id, sessionId, requestOptions)
                     .sendRaw();
         }
     }

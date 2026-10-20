@@ -4,9 +4,7 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.ModelUsage;
-import cloud.hyperfluid.models.ModelUsageTimePoint;
 import cloud.hyperfluid.models.PrincipalUsage;
-import cloud.hyperfluid.models.PrincipalUsageTimePoint;
 import cloud.hyperfluid.models.UsageSummary;
 
 import java.util.List;
@@ -21,6 +19,8 @@ public final class TokenUsageAsync {
     private final TokenUsage sync;
     private final WithRawResponse withRawResponse;
 
+    private final TokenUsageTimeseriesAsync timeseries;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -29,6 +29,8 @@ public final class TokenUsageAsync {
     public TokenUsageAsync(TokenUsage sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.timeseries = new TokenUsageTimeseriesAsync(sync.timeseries());
     }
 
     /**
@@ -38,6 +40,15 @@ public final class TokenUsageAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code timeseries} operations.
+     *
+     * @return the operations
+     */
+    public TokenUsageTimeseriesAsync timeseries() {
+        return timeseries;
     }
 
     /**
@@ -247,127 +258,18 @@ public final class TokenUsageAsync {
         return sync.exchangeRetrieveSummary(organizationId, options, requestOptions).sendAsync();
     }
 
-    /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-     * series per model.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<ModelUsageTimePoint>> listTimeseriesByModel(
-            final UUID organizationId) {
-        return listTimeseriesByModel(
-                organizationId,
-                TokenUsageListTimeseriesByModelOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-     * series per model.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<ModelUsageTimePoint>> listTimeseriesByModel(
-            final UUID organizationId, final TokenUsageListTimeseriesByModelOptions options) {
-        return listTimeseriesByModel(organizationId, options, RequestOptions.none());
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-     * series per model.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<ModelUsageTimePoint>> listTimeseriesByModel(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        return listTimeseriesByModel(
-                organizationId, TokenUsageListTimeseriesByModelOptions.none(), requestOptions);
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-     * series per model.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<ModelUsageTimePoint>> listTimeseriesByModel(
-            final UUID organizationId,
-            final TokenUsageListTimeseriesByModelOptions options,
-            final RequestOptions requestOptions) {
-        return sync.exchangeListTimeseriesByModel(organizationId, options, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<PrincipalUsageTimePoint>> listTimeseriesByPrincipal(
-            final UUID organizationId) {
-        return listTimeseriesByPrincipal(
-                organizationId,
-                TokenUsageListTimeseriesByPrincipalOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<PrincipalUsageTimePoint>> listTimeseriesByPrincipal(
-            final UUID organizationId, final TokenUsageListTimeseriesByPrincipalOptions options) {
-        return listTimeseriesByPrincipal(organizationId, options, RequestOptions.none());
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<PrincipalUsageTimePoint>> listTimeseriesByPrincipal(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        return listTimeseriesByPrincipal(
-                organizationId, TokenUsageListTimeseriesByPrincipalOptions.none(), requestOptions);
-    }
-
-    /**
-     * Token consumption over the range, one point per (bucket, principal) — the trend chart draws a
-     * series per api key / service account / user.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<PrincipalUsageTimePoint>> listTimeseriesByPrincipal(
-            final UUID organizationId,
-            final TokenUsageListTimeseriesByPrincipalOptions options,
-            final RequestOptions requestOptions) {
-        return sync.exchangeListTimeseriesByPrincipal(organizationId, options, requestOptions)
-                .sendAsync();
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code timeseries} operations.
+         *
+         * @return the operations
+         */
+        public TokenUsageTimeseriesAsync.WithRawResponse timeseries() {
+            return TokenUsageAsync.this.timeseries.withRawResponse();
+        }
 
         /**
          * Token totals broken down by model.
@@ -579,130 +481,6 @@ public final class TokenUsageAsync {
                 final TokenUsageRetrieveSummaryOptions options,
                 final RequestOptions requestOptions) {
             return sync.exchangeRetrieveSummary(organizationId, options, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<ModelUsageTimePoint>>> listTimeseriesByModel(
-                final UUID organizationId) {
-            return listTimeseriesByModel(
-                    organizationId,
-                    TokenUsageListTimeseriesByModelOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<ModelUsageTimePoint>>> listTimeseriesByModel(
-                final UUID organizationId, final TokenUsageListTimeseriesByModelOptions options) {
-            return listTimeseriesByModel(organizationId, options, RequestOptions.none());
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<ModelUsageTimePoint>>> listTimeseriesByModel(
-                final UUID organizationId, final RequestOptions requestOptions) {
-            return listTimeseriesByModel(
-                    organizationId, TokenUsageListTimeseriesByModelOptions.none(), requestOptions);
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, model) — the trend chart draws a
-         * series per model.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<ModelUsageTimePoint>>> listTimeseriesByModel(
-                final UUID organizationId,
-                final TokenUsageListTimeseriesByModelOptions options,
-                final RequestOptions requestOptions) {
-            return sync.exchangeListTimeseriesByModel(organizationId, options, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
-         * draws a series per api key / service account / user.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<PrincipalUsageTimePoint>>>
-                listTimeseriesByPrincipal(final UUID organizationId) {
-            return listTimeseriesByPrincipal(
-                    organizationId,
-                    TokenUsageListTimeseriesByPrincipalOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
-         * draws a series per api key / service account / user.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<PrincipalUsageTimePoint>>>
-                listTimeseriesByPrincipal(
-                        final UUID organizationId,
-                        final TokenUsageListTimeseriesByPrincipalOptions options) {
-            return listTimeseriesByPrincipal(organizationId, options, RequestOptions.none());
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
-         * draws a series per api key / service account / user.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<PrincipalUsageTimePoint>>>
-                listTimeseriesByPrincipal(
-                        final UUID organizationId, final RequestOptions requestOptions) {
-            return listTimeseriesByPrincipal(
-                    organizationId,
-                    TokenUsageListTimeseriesByPrincipalOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * Token consumption over the range, one point per (bucket, principal) — the trend chart
-         * draws a series per api key / service account / user.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<PrincipalUsageTimePoint>>>
-                listTimeseriesByPrincipal(
-                        final UUID organizationId,
-                        final TokenUsageListTimeseriesByPrincipalOptions options,
-                        final RequestOptions requestOptions) {
-            return sync.exchangeListTimeseriesByPrincipal(organizationId, options, requestOptions)
                     .sendRawAsync();
         }
     }

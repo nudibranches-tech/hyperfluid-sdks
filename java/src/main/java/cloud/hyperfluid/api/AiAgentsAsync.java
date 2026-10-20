@@ -7,8 +7,6 @@ import cloud.hyperfluid.models.AiAgentCapabilitiesResponse;
 import cloud.hyperfluid.models.AiAgentMailStatsResponse;
 import cloud.hyperfluid.models.AiAgentMemoryResponse;
 import cloud.hyperfluid.models.AiAgentResponse;
-import cloud.hyperfluid.models.AiAgentSessionTurnsResponse;
-import cloud.hyperfluid.models.AiAgentSessionsResponse;
 import cloud.hyperfluid.models.AskAiAgentRequest;
 import cloud.hyperfluid.models.AskAiAgentResponse;
 import cloud.hyperfluid.models.CreateAiAgentRequest;
@@ -26,6 +24,8 @@ public final class AiAgentsAsync {
     private final AiAgents sync;
     private final WithRawResponse withRawResponse;
 
+    private final AiAgentsSessionsAsync sessions;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -34,6 +34,8 @@ public final class AiAgentsAsync {
     public AiAgentsAsync(AiAgents sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.sessions = new AiAgentsSessionsAsync(sync.sessions());
     }
 
     /**
@@ -43,6 +45,15 @@ public final class AiAgentsAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code sessions} operations.
+     *
+     * @return the operations
+     */
+    public AiAgentsSessionsAsync sessions() {
+        return sessions;
     }
 
     /**
@@ -291,96 +302,18 @@ public final class AiAgentsAsync {
         return sync.exchangeRetrieveMemory(organizationId, id, requestOptions).sendAsync();
     }
 
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param id the {@code id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<AiAgentSessionsResponse> listSessions(
-            final UUID organizationId, final UUID id) {
-        return listSessions(organizationId, id, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param id the {@code id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<AiAgentSessionsResponse> listSessions(
-            final UUID organizationId, final UUID id, final RequestOptions requestOptions) {
-        return sync.exchangeListSessions(organizationId, id, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param id the {@code id} path parameter
-     * @param sessionId the {@code session_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<AiAgentSessionTurnsResponse> retrieveSession(
-            final UUID organizationId, final UUID id, final UUID sessionId) {
-        return retrieveSession(organizationId, id, sessionId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param id the {@code id} path parameter
-     * @param sessionId the {@code session_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<AiAgentSessionTurnsResponse> retrieveSession(
-            final UUID organizationId,
-            final UUID id,
-            final UUID sessionId,
-            final RequestOptions requestOptions) {
-        return sync.exchangeRetrieveSession(organizationId, id, sessionId, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param id the {@code id} path parameter
-     * @param sessionId the {@code session_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> deleteSession(
-            final UUID organizationId, final UUID id, final UUID sessionId) {
-        return deleteSession(organizationId, id, sessionId, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param id the {@code id} path parameter
-     * @param sessionId the {@code session_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> deleteSession(
-            final UUID organizationId,
-            final UUID id,
-            final UUID sessionId,
-            final RequestOptions requestOptions) {
-        return sync.exchangeDeleteSession(organizationId, id, sessionId, requestOptions)
-                .sendAsync();
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code sessions} operations.
+         *
+         * @return the operations
+         */
+        public AiAgentsSessionsAsync.WithRawResponse sessions() {
+            return AiAgentsAsync.this.sessions.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/organizations/{organization_id}/ai-agents}.
@@ -632,95 +565,6 @@ public final class AiAgentsAsync {
         public CompletableFuture<ApiResponse<AiAgentMemoryResponse>> retrieveMemory(
                 final UUID organizationId, final UUID id, final RequestOptions requestOptions) {
             return sync.exchangeRetrieveMemory(organizationId, id, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param id the {@code id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<AiAgentSessionsResponse>> listSessions(
-                final UUID organizationId, final UUID id) {
-            return listSessions(organizationId, id, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param id the {@code id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<AiAgentSessionsResponse>> listSessions(
-                final UUID organizationId, final UUID id, final RequestOptions requestOptions) {
-            return sync.exchangeListSessions(organizationId, id, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param id the {@code id} path parameter
-         * @param sessionId the {@code session_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<AiAgentSessionTurnsResponse>> retrieveSession(
-                final UUID organizationId, final UUID id, final UUID sessionId) {
-            return retrieveSession(organizationId, id, sessionId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param id the {@code id} path parameter
-         * @param sessionId the {@code session_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<AiAgentSessionTurnsResponse>> retrieveSession(
-                final UUID organizationId,
-                final UUID id,
-                final UUID sessionId,
-                final RequestOptions requestOptions) {
-            return sync.exchangeRetrieveSession(organizationId, id, sessionId, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * {@code DELETE
-         * /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param id the {@code id} path parameter
-         * @param sessionId the {@code session_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> deleteSession(
-                final UUID organizationId, final UUID id, final UUID sessionId) {
-            return deleteSession(organizationId, id, sessionId, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE
-         * /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param id the {@code id} path parameter
-         * @param sessionId the {@code session_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> deleteSession(
-                final UUID organizationId,
-                final UUID id,
-                final UUID sessionId,
-                final RequestOptions requestOptions) {
-            return sync.exchangeDeleteSession(organizationId, id, sessionId, requestOptions)
-                    .sendRawAsync();
         }
     }
 }

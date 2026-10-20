@@ -8,6 +8,7 @@ import cloud.hyperfluid.internal.Utils;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -65,7 +66,8 @@ public final class DeclineInvitation {
                         .addPathSegment(Utils.pathSegment("token", token))
                         .addPathSegments("decline")
                         .build();
-        return client.call("POST", url)
+        return client.withSecurity(List.of())
+                .call("POST", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
                 .options(requestOptions)
                 .returningNothing();

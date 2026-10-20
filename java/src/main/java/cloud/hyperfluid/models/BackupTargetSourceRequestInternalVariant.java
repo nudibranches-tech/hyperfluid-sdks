@@ -18,9 +18,10 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Backup written to the harbor's default per-org Ceph bucket. The operator resolves the endpoint,
- * bucket name, and credentials at reconcile time from the OrgStorage → HarborStorageBinding chain.
- * The named HFBucket CR must exist in the harbor's org namespace.
+ * Backup written to a bucket of this environment, on whichever storage backend the bucket lives.
+ * The operator resolves the endpoint, bucket name, and credentials at reconcile time, through the
+ * bucket's own storage gateway. The bucket must already exist, belong to this environment, and sit
+ * on a backend the organization's grant covers for it (403 otherwise).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -70,8 +71,8 @@ public final class BackupTargetSourceRequestInternalVariant {
     }
 
     /**
-     * Name of the HFBucket CR in the harbor's org namespace (e.g. <code>"my-harbor-backup"</code>).
-     * The bucket must already exist.
+     * The bucket's object name (e.g. <code>"my-harbor-backup"</code>), as the bucket routes and
+     * <code>HFBucket</code> name it. The bucket must already exist.
      *
      * @return the value, never null
      */
@@ -148,8 +149,8 @@ public final class BackupTargetSourceRequestInternalVariant {
         private Builder() {}
 
         /**
-         * Name of the HFBucket CR in the harbor's org namespace (e.g. <code>"my-harbor-backup"
-         * </code>). The bucket must already exist.
+         * The bucket's object name (e.g. <code>"my-harbor-backup"</code>), as the bucket routes and
+         * <code>HFBucket</code> name it. The bucket must already exist.
          *
          * @param bucketName the value
          * @return this builder

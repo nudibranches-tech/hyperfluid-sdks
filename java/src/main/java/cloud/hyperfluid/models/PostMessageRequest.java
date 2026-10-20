@@ -111,8 +111,8 @@ public final class PostMessageRequest {
 
     /**
      * Model to run this turn on, as "providerID/modelID" (e.g.
-     * "openrouter/anthropic/claude-3.5-sonnet"). Split on the FIRST slash. Omitted → opencode uses
-     * the workstation default model.
+     * "openrouter/&lt;provider&gt;/&lt;model&gt;"). Split on the FIRST slash. Omitted → opencode
+     * uses the workstation default model.
      *
      * @return the value, empty when unset or null
      */
@@ -238,8 +238,8 @@ public final class PostMessageRequest {
 
         /**
          * Model to run this turn on, as "providerID/modelID" (e.g.
-         * "openrouter/anthropic/claude-3.5-sonnet"). Split on the FIRST slash. Omitted → opencode
-         * uses the workstation default model.
+         * "openrouter/&lt;provider&gt;/&lt;model&gt;"). Split on the FIRST slash. Omitted →
+         * opencode uses the workstation default model.
          *
          * @param model the value, null to send an explicit {@code null}
          * @return this builder

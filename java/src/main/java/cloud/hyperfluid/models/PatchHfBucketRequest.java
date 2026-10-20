@@ -35,6 +35,10 @@ public final class PatchHfBucketRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> quotaGb = JsonField.missing();
 
+    @JsonProperty("sensitivity")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> sensitivity = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private PatchHfBucketRequest() {}
@@ -42,6 +46,7 @@ public final class PatchHfBucketRequest {
     private PatchHfBucketRequest(Builder builder) {
         this.freezeWrites = builder.freezeWrites;
         this.quotaGb = builder.quotaGb;
+        this.sensitivity = builder.sensitivity;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -63,6 +68,7 @@ public final class PatchHfBucketRequest {
         Builder builder = new Builder();
         builder.freezeWrites = freezeWrites;
         builder.quotaGb = quotaGb;
+        builder.sensitivity = sensitivity;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -83,6 +89,17 @@ public final class PatchHfBucketRequest {
      */
     public Optional<Integer> quotaGb() {
         return quotaGb.asOptional();
+    }
+
+    /**
+     * Raise or lower the data classification (ADR-0048 D3, decision 13). Raising to <code>High
+     * </code> is refused when the bucket's zone resolves to a backend whose perimeter is <code>
+     * Outside</code> the customer's certified perimeter.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> sensitivity() {
+        return sensitivity.asOptional();
     }
 
     /**
@@ -115,12 +132,13 @@ public final class PatchHfBucketRequest {
         PatchHfBucketRequest that = (PatchHfBucketRequest) o;
         return Objects.equals(freezeWrites, that.freezeWrites)
                 && Objects.equals(quotaGb, that.quotaGb)
+                && Objects.equals(sensitivity, that.sensitivity)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(freezeWrites, quotaGb, additionalProperties);
+        return Objects.hash(freezeWrites, quotaGb, sensitivity, additionalProperties);
     }
 
     @Override
@@ -130,6 +148,8 @@ public final class PatchHfBucketRequest {
                 + freezeWrites
                 + ", quotaGb="
                 + quotaGb
+                + ", sensitivity="
+                + sensitivity
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -139,6 +159,7 @@ public final class PatchHfBucketRequest {
     public static final class Builder {
         private JsonField<Boolean> freezeWrites = JsonField.missing();
         private JsonField<Integer> quotaGb = JsonField.missing();
+        private JsonField<String> sensitivity = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -162,6 +183,19 @@ public final class PatchHfBucketRequest {
          */
         public Builder quotaGb(Integer quotaGb) {
             this.quotaGb = JsonField.ofNullable(quotaGb);
+            return this;
+        }
+
+        /**
+         * Raise or lower the data classification (ADR-0048 D3, decision 13). Raising to <code>High
+         * </code> is refused when the bucket's zone resolves to a backend whose perimeter is <code>
+         * Outside</code> the customer's certified perimeter.
+         *
+         * @param sensitivity the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder sensitivity(String sensitivity) {
+            this.sensitivity = JsonField.ofNullable(sensitivity);
             return this;
         }
 

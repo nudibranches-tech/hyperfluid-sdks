@@ -30,6 +30,14 @@ public final class CreateHfBucketRequest {
     @JsonProperty("name")
     private String name;
 
+    @JsonProperty("quota_gb")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Integer> quotaGb = JsonField.missing();
+
+    @JsonProperty("sensitivity")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> sensitivity = JsonField.missing();
+
     @JsonProperty("zone_id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> zoneId = JsonField.missing();
@@ -40,6 +48,8 @@ public final class CreateHfBucketRequest {
 
     private CreateHfBucketRequest(Builder builder) {
         this.name = builder.name;
+        this.quotaGb = builder.quotaGb;
+        this.sensitivity = builder.sensitivity;
         this.zoneId = builder.zoneId;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -61,18 +71,43 @@ public final class CreateHfBucketRequest {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.name = name;
+        builder.quotaGb = quotaGb;
+        builder.sensitivity = sensitivity;
         builder.zoneId = zoneId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
 
     /**
-     * The {@code name} property.
+     * On an <code>s3</code>-driver zone this is the suffix only: the console prepends the
+     * organization's prefix (ADR-0048 D6) before anything is created.
      *
      * @return the value, never null
      */
     public String name() {
         return Utils.required(name, "name");
+    }
+
+    /**
+     * Per-bucket quota in GB, at least 1. Omit it to take the organization's default per-bucket
+     * quota on the zone. A quota above the ceiling of the organization's grant on the zone's
+     * backend is refused (403), never lowered (ADR-0048 D4).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Integer> quotaGb() {
+        return quotaGb.asOptional();
+    }
+
+    /**
+     * Data classification (ADR-0048 D3, decision 13). <code>High</code> is refused when the zone's
+     * resolved backend perimeter is <code>Outside</code> the customer's certified perimeter. <code>
+     * None</code> means "unset / low default".
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> sensitivity() {
+        return sensitivity.asOptional();
     }
 
     /**
@@ -114,13 +149,15 @@ public final class CreateHfBucketRequest {
         }
         CreateHfBucketRequest that = (CreateHfBucketRequest) o;
         return Objects.equals(name, that.name)
+                && Objects.equals(quotaGb, that.quotaGb)
+                && Objects.equals(sensitivity, that.sensitivity)
                 && Objects.equals(zoneId, that.zoneId)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, zoneId, additionalProperties);
+        return Objects.hash(name, quotaGb, sensitivity, zoneId, additionalProperties);
     }
 
     @Override
@@ -128,6 +165,10 @@ public final class CreateHfBucketRequest {
         return "CreateHfBucketRequest{"
                 + "name="
                 + name
+                + ", quotaGb="
+                + quotaGb
+                + ", sensitivity="
+                + sensitivity
                 + ", zoneId="
                 + zoneId
                 + ", additionalProperties="
@@ -138,19 +179,48 @@ public final class CreateHfBucketRequest {
     /** Builds {@link CreateHfBucketRequest}. */
     public static final class Builder {
         private String name;
+        private JsonField<Integer> quotaGb = JsonField.missing();
+        private JsonField<String> sensitivity = JsonField.missing();
         private JsonField<String> zoneId = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
 
         /**
-         * The {@code name} property.
+         * On an <code>s3</code>-driver zone this is the suffix only: the console prepends the
+         * organization's prefix (ADR-0048 D6) before anything is created.
          *
          * @param name the value
          * @return this builder
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * Per-bucket quota in GB, at least 1. Omit it to take the organization's default per-bucket
+         * quota on the zone. A quota above the ceiling of the organization's grant on the zone's
+         * backend is refused (403), never lowered (ADR-0048 D4).
+         *
+         * @param quotaGb the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder quotaGb(Integer quotaGb) {
+            this.quotaGb = JsonField.ofNullable(quotaGb);
+            return this;
+        }
+
+        /**
+         * Data classification (ADR-0048 D3, decision 13). <code>High</code> is refused when the
+         * zone's resolved backend perimeter is <code>Outside</code> the customer's certified
+         * perimeter. <code>None</code> means "unset / low default".
+         *
+         * @param sensitivity the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder sensitivity(String sensitivity) {
+            this.sensitivity = JsonField.ofNullable(sensitivity);
             return this;
         }
 

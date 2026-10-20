@@ -14,6 +14,7 @@ import cloud.hyperfluid.models.PrepareManagedPostgresqlImportUploadResponse;
 import cloud.hyperfluid.models.UploadManagedPostgresqlImportResponse;
 import cloud.hyperfluid.streaming.Upload;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -128,10 +129,12 @@ public final class ManagedPostgresqlImportsAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ManagedPostgresqlImportsPage> listOrganizationManagedPostgresqlImports(
-            final UUID organizationId, final UUID managedPostgresqlId) {
+    public CompletableFuture<
+                    ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsAsyncPage>
+            listOrganizationManagedPostgresqlImports(
+                    final UUID organizationId, final UUID managedPostgresqlId) {
         return listOrganizationManagedPostgresqlImports(
                 organizationId,
                 managedPostgresqlId,
@@ -146,12 +149,15 @@ public final class ManagedPostgresqlImportsAsync {
      * @param organizationId the {@code organization_id} path parameter
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
      * @param options the optional parameters
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ManagedPostgresqlImportsPage> listOrganizationManagedPostgresqlImports(
-            final UUID organizationId,
-            final UUID managedPostgresqlId,
-            final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions options) {
+    public CompletableFuture<
+                    ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsAsyncPage>
+            listOrganizationManagedPostgresqlImports(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
+                            options) {
         return listOrganizationManagedPostgresqlImports(
                 organizationId, managedPostgresqlId, options, RequestOptions.none());
     }
@@ -163,12 +169,14 @@ public final class ManagedPostgresqlImportsAsync {
      * @param organizationId the {@code organization_id} path parameter
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ManagedPostgresqlImportsPage> listOrganizationManagedPostgresqlImports(
-            final UUID organizationId,
-            final UUID managedPostgresqlId,
-            final RequestOptions requestOptions) {
+    public CompletableFuture<
+                    ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsAsyncPage>
+            listOrganizationManagedPostgresqlImports(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final RequestOptions requestOptions) {
         return listOrganizationManagedPostgresqlImports(
                 organizationId,
                 managedPostgresqlId,
@@ -184,16 +192,53 @@ public final class ManagedPostgresqlImportsAsync {
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ManagedPostgresqlImportsPage> listOrganizationManagedPostgresqlImports(
-            final UUID organizationId,
-            final UUID managedPostgresqlId,
-            final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions options,
-            final RequestOptions requestOptions) {
+    public CompletableFuture<
+                    ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsAsyncPage>
+            listOrganizationManagedPostgresqlImports(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
+                            options,
+                    final RequestOptions requestOptions) {
         return sync.exchangeListOrganizationManagedPostgresqlImports(
                         organizationId, managedPostgresqlId, options, requestOptions)
-                .sendAsync();
+                .sendAsync()
+                .thenApply(
+                        response ->
+                                pageOfListOrganizationManagedPostgresqlImports(
+                                        response,
+                                        organizationId,
+                                        managedPostgresqlId,
+                                        options,
+                                        requestOptions));
+    }
+
+    private ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsAsyncPage
+            pageOfListOrganizationManagedPostgresqlImports(
+                    ManagedPostgresqlImportsPage response,
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
+                            options,
+                    final RequestOptions requestOptions) {
+        List<ManagedPostgresqlImportResponse> items =
+                ManagedPostgresqlImports.itemsOfListOrganizationManagedPostgresqlImports(response);
+        Long next =
+                ManagedPostgresqlImports.nextOfListOrganizationManagedPostgresqlImports(
+                        response, items, options.page().orElse(0L));
+        return new ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsAsyncPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                listOrganizationManagedPostgresqlImports(
+                                        organizationId,
+                                        managedPostgresqlId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
     }
 
     /**
@@ -537,9 +582,11 @@ public final class ManagedPostgresqlImportsAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ManagedPostgresqlImportsPage>>
+        public CompletableFuture<
+                        ApiResponse<
+                                ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsAsyncPage>>
                 listOrganizationManagedPostgresqlImports(
                         final UUID organizationId, final UUID managedPostgresqlId) {
             return listOrganizationManagedPostgresqlImports(
@@ -556,9 +603,11 @@ public final class ManagedPostgresqlImportsAsync {
          * @param organizationId the {@code organization_id} path parameter
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ManagedPostgresqlImportsPage>>
+        public CompletableFuture<
+                        ApiResponse<
+                                ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsAsyncPage>>
                 listOrganizationManagedPostgresqlImports(
                         final UUID organizationId,
                         final UUID managedPostgresqlId,
@@ -576,9 +625,11 @@ public final class ManagedPostgresqlImportsAsync {
          * @param organizationId the {@code organization_id} path parameter
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ManagedPostgresqlImportsPage>>
+        public CompletableFuture<
+                        ApiResponse<
+                                ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsAsyncPage>>
                 listOrganizationManagedPostgresqlImports(
                         final UUID organizationId,
                         final UUID managedPostgresqlId,
@@ -598,9 +649,11 @@ public final class ManagedPostgresqlImportsAsync {
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ManagedPostgresqlImportsPage>>
+        public CompletableFuture<
+                        ApiResponse<
+                                ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsAsyncPage>>
                 listOrganizationManagedPostgresqlImports(
                         final UUID organizationId,
                         final UUID managedPostgresqlId,
@@ -610,7 +663,18 @@ public final class ManagedPostgresqlImportsAsync {
                         final RequestOptions requestOptions) {
             return sync.exchangeListOrganizationManagedPostgresqlImports(
                             organizationId, managedPostgresqlId, options, requestOptions)
-                    .sendRawAsync();
+                    .sendRawAsync()
+                    .thenApply(
+                            response ->
+                                    new ApiResponse<>(
+                                            response.statusCode(),
+                                            response.headers(),
+                                            pageOfListOrganizationManagedPostgresqlImports(
+                                                    response.body(),
+                                                    organizationId,
+                                                    managedPostgresqlId,
+                                                    options,
+                                                    requestOptions)));
         }
 
         /**

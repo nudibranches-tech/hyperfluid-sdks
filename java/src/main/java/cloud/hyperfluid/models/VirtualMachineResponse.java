@@ -1,0 +1,907 @@
+// This file is @generated
+package cloud.hyperfluid.models;
+
+import cloud.hyperfluid.internal.JsonField;
+import cloud.hyperfluid.internal.Utils;
+
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.JsonNode;
+
+import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
+
+/** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonAutoDetect(
+        getterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public final class VirtualMachineResponse {
+    @JsonProperty("capabilities")
+    private Object capabilities;
+
+    @JsonProperty("conditions")
+    private Object conditions;
+
+    @JsonProperty("cpu")
+    private String cpu;
+
+    @JsonProperty("created_at")
+    private OffsetDateTime createdAt;
+
+    @JsonProperty("description")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> description = JsonField.missing();
+
+    @JsonProperty("disk")
+    private String disk;
+
+    @JsonProperty("harbor_id")
+    private UUID harborId;
+
+    @JsonProperty("id")
+    private UUID id;
+
+    @JsonProperty("image_key")
+    private String imageKey;
+
+    @JsonProperty("image_source_ref")
+    private String imageSourceRef;
+
+    @JsonProperty("import_progress")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Integer> importProgress = JsonField.missing();
+
+    @JsonProperty("install_media")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<InstallMedia> installMedia = JsonField.missing();
+
+    @JsonProperty("ip_address")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> ipAddress = JsonField.missing();
+
+    @JsonProperty("memory")
+    private String memory;
+
+    @JsonProperty("name")
+    private String name;
+
+    @JsonProperty("organization_id")
+    private UUID organizationId;
+
+    @JsonProperty("phase")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> phase = JsonField.missing();
+
+    @JsonProperty("running")
+    private Boolean running;
+
+    @JsonProperty("slug")
+    private String slug;
+
+    @JsonProperty("tags")
+    private List<String> tags;
+
+    @JsonProperty("updated_at")
+    private OffsetDateTime updatedAt;
+
+    @JsonProperty("user_data_secret_name")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> userDataSecretName = JsonField.missing();
+
+    @JsonProperty("vmi_name")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> vmiName = JsonField.missing();
+
+    private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+    private VirtualMachineResponse() {}
+
+    private VirtualMachineResponse(Builder builder) {
+        this.capabilities = builder.capabilities;
+        this.conditions = builder.conditions;
+        this.cpu = builder.cpu;
+        this.createdAt = builder.createdAt;
+        this.description = builder.description;
+        this.disk = builder.disk;
+        this.harborId = builder.harborId;
+        this.id = builder.id;
+        this.imageKey = builder.imageKey;
+        this.imageSourceRef = builder.imageSourceRef;
+        this.importProgress = builder.importProgress;
+        this.installMedia = builder.installMedia;
+        this.ipAddress = builder.ipAddress;
+        this.memory = builder.memory;
+        this.name = builder.name;
+        this.organizationId = builder.organizationId;
+        this.phase = builder.phase;
+        this.running = builder.running;
+        this.slug = builder.slug;
+        this.tags = Utils.copyList(builder.tags);
+        this.updatedAt = builder.updatedAt;
+        this.userDataSecretName = builder.userDataSecretName;
+        this.vmiName = builder.vmiName;
+        this.additionalProperties.putAll(builder.additionalProperties);
+    }
+
+    /**
+     * A builder of {@code VirtualMachineResponse}.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * A builder starting from this value.
+     *
+     * @return a new builder
+     */
+    public Builder toBuilder() {
+        Builder builder = new Builder();
+        builder.capabilities = capabilities;
+        builder.conditions = conditions;
+        builder.cpu = cpu;
+        builder.createdAt = createdAt;
+        builder.description = description;
+        builder.disk = disk;
+        builder.harborId = harborId;
+        builder.id = id;
+        builder.imageKey = imageKey;
+        builder.imageSourceRef = imageSourceRef;
+        builder.importProgress = importProgress;
+        builder.installMedia = installMedia;
+        builder.ipAddress = ipAddress;
+        builder.memory = memory;
+        builder.name = name;
+        builder.organizationId = organizationId;
+        builder.phase = phase;
+        builder.running = running;
+        builder.slug = slug;
+        builder.tags = Utils.mutableList(tags);
+        builder.updatedAt = updatedAt;
+        builder.userDataSecretName = userDataSecretName;
+        builder.vmiName = vmiName;
+        builder.additionalProperties.putAll(additionalProperties);
+        return builder;
+    }
+
+    /**
+     * Observed guest capabilities: which consoles are attached, whether the guest agent is
+     * connected, and the guest OS when it reports one. <code>None</code> until the operator has
+     * seen a <code>VirtualMachineInstance</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Object> capabilities() {
+        return Optional.ofNullable(capabilities);
+    }
+
+    /**
+     * The {@code conditions} property.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Object> conditions() {
+        return Optional.ofNullable(conditions);
+    }
+
+    /**
+     * The {@code cpu} property.
+     *
+     * @return the value, never null
+     */
+    public String cpu() {
+        return Utils.required(cpu, "cpu");
+    }
+
+    /**
+     * The {@code created_at} property.
+     *
+     * @return the value, never null
+     */
+    public OffsetDateTime createdAt() {
+        return Utils.required(createdAt, "created_at");
+    }
+
+    /**
+     * The {@code description} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> description() {
+        return description.asOptional();
+    }
+
+    /**
+     * The {@code disk} property.
+     *
+     * @return the value, never null
+     */
+    public String disk() {
+        return Utils.required(disk, "disk");
+    }
+
+    /**
+     * The {@code harbor_id} property.
+     *
+     * @return the value, never null
+     */
+    public UUID harborId() {
+        return Utils.required(harborId, "harbor_id");
+    }
+
+    /**
+     * The {@code id} property.
+     *
+     * @return the value, never null
+     */
+    public UUID id() {
+        return Utils.required(id, "id");
+    }
+
+    /**
+     * The {@code image_key} property.
+     *
+     * @return the value, never null
+     */
+    public String imageKey() {
+        return Utils.required(imageKey, "image_key");
+    }
+
+    /**
+     * The {@code image_source_ref} property.
+     *
+     * @return the value, never null
+     */
+    public String imageSourceRef() {
+        return Utils.required(imageSourceRef, "image_source_ref");
+    }
+
+    /**
+     * Percentage of the root disk imported so far; present only while the import runs.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Integer> importProgress() {
+        return importProgress.asOptional();
+    }
+
+    /**
+     * The {@code install_media} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<InstallMedia> installMedia() {
+        return installMedia.asOptional();
+    }
+
+    /**
+     * The {@code ip_address} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> ipAddress() {
+        return ipAddress.asOptional();
+    }
+
+    /**
+     * The {@code memory} property.
+     *
+     * @return the value, never null
+     */
+    public String memory() {
+        return Utils.required(memory, "memory");
+    }
+
+    /**
+     * The {@code name} property.
+     *
+     * @return the value, never null
+     */
+    public String name() {
+        return Utils.required(name, "name");
+    }
+
+    /**
+     * The {@code organization_id} property.
+     *
+     * @return the value, never null
+     */
+    public UUID organizationId() {
+        return Utils.required(organizationId, "organization_id");
+    }
+
+    /**
+     * The {@code phase} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> phase() {
+        return phase.asOptional();
+    }
+
+    /**
+     * The {@code running} property.
+     *
+     * @return the value, never null
+     */
+    public Boolean running() {
+        return Utils.required(running, "running");
+    }
+
+    /**
+     * The {@code slug} property.
+     *
+     * @return the value, never null
+     */
+    public String slug() {
+        return Utils.required(slug, "slug");
+    }
+
+    /**
+     * The {@code tags} property.
+     *
+     * @return the value, never null
+     */
+    public List<String> tags() {
+        return Utils.required(tags, "tags");
+    }
+
+    /**
+     * The {@code updated_at} property.
+     *
+     * @return the value, never null
+     */
+    public OffsetDateTime updatedAt() {
+        return Utils.required(updatedAt, "updated_at");
+    }
+
+    /**
+     * The {@code user_data_secret_name} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> userDataSecretName() {
+        return userDataSecretName.asOptional();
+    }
+
+    /**
+     * The {@code vmi_name} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> vmiName() {
+        return vmiName.asOptional();
+    }
+
+    /**
+     * Properties this version of the SDK does not know, kept as received and sent back.
+     *
+     * @return the properties by name, unmodifiable
+     */
+    public Map<String, JsonNode> additionalProperties() {
+        return Collections.unmodifiableMap(additionalProperties);
+    }
+
+    @JsonAnyGetter
+    private Map<String, JsonNode> anyProperties() {
+        return additionalProperties;
+    }
+
+    @JsonAnySetter
+    private void putAnyProperty(String name, JsonNode value) {
+        additionalProperties.put(name, value);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        VirtualMachineResponse that = (VirtualMachineResponse) o;
+        return Objects.equals(capabilities, that.capabilities)
+                && Objects.equals(conditions, that.conditions)
+                && Objects.equals(cpu, that.cpu)
+                && Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(description, that.description)
+                && Objects.equals(disk, that.disk)
+                && Objects.equals(harborId, that.harborId)
+                && Objects.equals(id, that.id)
+                && Objects.equals(imageKey, that.imageKey)
+                && Objects.equals(imageSourceRef, that.imageSourceRef)
+                && Objects.equals(importProgress, that.importProgress)
+                && Objects.equals(installMedia, that.installMedia)
+                && Objects.equals(ipAddress, that.ipAddress)
+                && Objects.equals(memory, that.memory)
+                && Objects.equals(name, that.name)
+                && Objects.equals(organizationId, that.organizationId)
+                && Objects.equals(phase, that.phase)
+                && Objects.equals(running, that.running)
+                && Objects.equals(slug, that.slug)
+                && Objects.equals(tags, that.tags)
+                && Objects.equals(updatedAt, that.updatedAt)
+                && Objects.equals(userDataSecretName, that.userDataSecretName)
+                && Objects.equals(vmiName, that.vmiName)
+                && Objects.equals(additionalProperties, that.additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                capabilities,
+                conditions,
+                cpu,
+                createdAt,
+                description,
+                disk,
+                harborId,
+                id,
+                imageKey,
+                imageSourceRef,
+                importProgress,
+                installMedia,
+                ipAddress,
+                memory,
+                name,
+                organizationId,
+                phase,
+                running,
+                slug,
+                tags,
+                updatedAt,
+                userDataSecretName,
+                vmiName,
+                additionalProperties);
+    }
+
+    @Override
+    public String toString() {
+        return "VirtualMachineResponse{"
+                + "capabilities="
+                + capabilities
+                + ", conditions="
+                + conditions
+                + ", cpu="
+                + cpu
+                + ", createdAt="
+                + createdAt
+                + ", description="
+                + description
+                + ", disk="
+                + disk
+                + ", harborId="
+                + harborId
+                + ", id="
+                + id
+                + ", imageKey="
+                + imageKey
+                + ", imageSourceRef="
+                + imageSourceRef
+                + ", importProgress="
+                + importProgress
+                + ", installMedia="
+                + installMedia
+                + ", ipAddress="
+                + ipAddress
+                + ", memory="
+                + memory
+                + ", name="
+                + name
+                + ", organizationId="
+                + organizationId
+                + ", phase="
+                + phase
+                + ", running="
+                + running
+                + ", slug="
+                + slug
+                + ", tags="
+                + tags
+                + ", updatedAt="
+                + updatedAt
+                + ", userDataSecretName="
+                + userDataSecretName
+                + ", vmiName="
+                + vmiName
+                + ", additionalProperties="
+                + additionalProperties
+                + "}";
+    }
+
+    /** Builds {@link VirtualMachineResponse}. */
+    public static final class Builder {
+        private Object capabilities;
+        private Object conditions;
+        private String cpu;
+        private OffsetDateTime createdAt;
+        private JsonField<String> description = JsonField.missing();
+        private String disk;
+        private UUID harborId;
+        private UUID id;
+        private String imageKey;
+        private String imageSourceRef;
+        private JsonField<Integer> importProgress = JsonField.missing();
+        private JsonField<InstallMedia> installMedia = JsonField.missing();
+        private JsonField<String> ipAddress = JsonField.missing();
+        private String memory;
+        private String name;
+        private UUID organizationId;
+        private JsonField<String> phase = JsonField.missing();
+        private Boolean running;
+        private String slug;
+        private List<String> tags;
+        private OffsetDateTime updatedAt;
+        private JsonField<String> userDataSecretName = JsonField.missing();
+        private JsonField<String> vmiName = JsonField.missing();
+        private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+        private Builder() {}
+
+        /**
+         * Observed guest capabilities: which consoles are attached, whether the guest agent is
+         * connected, and the guest OS when it reports one. <code>None</code> until the operator has
+         * seen a <code>VirtualMachineInstance</code>.
+         *
+         * @param capabilities the value
+         * @return this builder
+         */
+        public Builder capabilities(Object capabilities) {
+            this.capabilities = capabilities;
+            return this;
+        }
+
+        /**
+         * The {@code conditions} property.
+         *
+         * @param conditions the value
+         * @return this builder
+         */
+        public Builder conditions(Object conditions) {
+            this.conditions = conditions;
+            return this;
+        }
+
+        /**
+         * The {@code cpu} property.
+         *
+         * @param cpu the value
+         * @return this builder
+         */
+        public Builder cpu(String cpu) {
+            this.cpu = cpu;
+            return this;
+        }
+
+        /**
+         * The {@code created_at} property.
+         *
+         * @param createdAt the value
+         * @return this builder
+         */
+        public Builder createdAt(OffsetDateTime createdAt) {
+            this.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * The {@code description} property.
+         *
+         * @param description the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder description(String description) {
+            this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * The {@code disk} property.
+         *
+         * @param disk the value
+         * @return this builder
+         */
+        public Builder disk(String disk) {
+            this.disk = disk;
+            return this;
+        }
+
+        /**
+         * The {@code harbor_id} property.
+         *
+         * @param harborId the value
+         * @return this builder
+         */
+        public Builder harborId(UUID harborId) {
+            this.harborId = harborId;
+            return this;
+        }
+
+        /**
+         * The {@code id} property.
+         *
+         * @param id the value
+         * @return this builder
+         */
+        public Builder id(UUID id) {
+            this.id = id;
+            return this;
+        }
+
+        /**
+         * The {@code image_key} property.
+         *
+         * @param imageKey the value
+         * @return this builder
+         */
+        public Builder imageKey(String imageKey) {
+            this.imageKey = imageKey;
+            return this;
+        }
+
+        /**
+         * The {@code image_source_ref} property.
+         *
+         * @param imageSourceRef the value
+         * @return this builder
+         */
+        public Builder imageSourceRef(String imageSourceRef) {
+            this.imageSourceRef = imageSourceRef;
+            return this;
+        }
+
+        /**
+         * Percentage of the root disk imported so far; present only while the import runs.
+         *
+         * @param importProgress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder importProgress(Integer importProgress) {
+            this.importProgress = JsonField.ofNullable(importProgress);
+            return this;
+        }
+
+        /**
+         * The {@code install_media} property.
+         *
+         * @param installMedia the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder installMedia(InstallMedia installMedia) {
+            this.installMedia = JsonField.ofNullable(installMedia);
+            return this;
+        }
+
+        /**
+         * The {@code ip_address} property.
+         *
+         * @param ipAddress the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder ipAddress(String ipAddress) {
+            this.ipAddress = JsonField.ofNullable(ipAddress);
+            return this;
+        }
+
+        /**
+         * The {@code memory} property.
+         *
+         * @param memory the value
+         * @return this builder
+         */
+        public Builder memory(String memory) {
+            this.memory = memory;
+            return this;
+        }
+
+        /**
+         * The {@code name} property.
+         *
+         * @param name the value
+         * @return this builder
+         */
+        public Builder name(String name) {
+            this.name = name;
+            return this;
+        }
+
+        /**
+         * The {@code organization_id} property.
+         *
+         * @param organizationId the value
+         * @return this builder
+         */
+        public Builder organizationId(UUID organizationId) {
+            this.organizationId = organizationId;
+            return this;
+        }
+
+        /**
+         * The {@code phase} property.
+         *
+         * @param phase the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder phase(String phase) {
+            this.phase = JsonField.ofNullable(phase);
+            return this;
+        }
+
+        /**
+         * The {@code running} property.
+         *
+         * @param running the value
+         * @return this builder
+         */
+        public Builder running(Boolean running) {
+            this.running = running;
+            return this;
+        }
+
+        /**
+         * The {@code slug} property.
+         *
+         * @param slug the value
+         * @return this builder
+         */
+        public Builder slug(String slug) {
+            this.slug = slug;
+            return this;
+        }
+
+        /**
+         * The {@code tags} property.
+         *
+         * @param tags the value
+         * @return this builder
+         */
+        public Builder tags(List<String> tags) {
+            this.tags = Utils.mutableList(tags);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code tags}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addTagsItem(String item) {
+            if (this.tags == null) {
+                this.tags = new ArrayList<>();
+            }
+            this.tags.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code updated_at} property.
+         *
+         * @param updatedAt the value
+         * @return this builder
+         */
+        public Builder updatedAt(OffsetDateTime updatedAt) {
+            this.updatedAt = updatedAt;
+            return this;
+        }
+
+        /**
+         * The {@code user_data_secret_name} property.
+         *
+         * @param userDataSecretName the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder userDataSecretName(String userDataSecretName) {
+            this.userDataSecretName = JsonField.ofNullable(userDataSecretName);
+            return this;
+        }
+
+        /**
+         * The {@code vmi_name} property.
+         *
+         * @param vmiName the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder vmiName(String vmiName) {
+            this.vmiName = JsonField.ofNullable(vmiName);
+            return this;
+        }
+
+        /**
+         * A property the SDK does not know, sent along.
+         *
+         * @param name the property name
+         * @param value the JSON value
+         * @return this builder
+         */
+        public Builder putAdditionalProperty(String name, JsonNode value) {
+            additionalProperties.put(name, value);
+            return this;
+        }
+
+        /**
+         * Properties the SDK does not know, sent along.
+         *
+         * @param additionalProperties the properties by name
+         * @return this builder
+         */
+        public Builder putAllAdditionalProperties(Map<String, JsonNode> additionalProperties) {
+            this.additionalProperties.putAll(additionalProperties);
+            return this;
+        }
+
+        /**
+         * Leaves out a property the SDK does not know.
+         *
+         * @param name the property name
+         * @return this builder
+         */
+        public Builder removeAdditionalProperty(String name) {
+            additionalProperties.remove(name);
+            return this;
+        }
+
+        /**
+         * The {@code VirtualMachineResponse}.
+         *
+         * @return the immutable value
+         * @throws IllegalStateException when a required property is not set
+         */
+        public VirtualMachineResponse build() {
+            Utils.checkRequired(cpu, "cpu");
+            Utils.checkRequired(createdAt, "created_at");
+            Utils.checkRequired(disk, "disk");
+            Utils.checkRequired(harborId, "harbor_id");
+            Utils.checkRequired(id, "id");
+            Utils.checkRequired(imageKey, "image_key");
+            Utils.checkRequired(imageSourceRef, "image_source_ref");
+            Utils.checkRequired(memory, "memory");
+            Utils.checkRequired(name, "name");
+            Utils.checkRequired(organizationId, "organization_id");
+            Utils.checkRequired(running, "running");
+            Utils.checkRequired(slug, "slug");
+            Utils.checkRequired(tags, "tags");
+            Utils.checkRequired(updatedAt, "updated_at");
+            return new VirtualMachineResponse(this);
+        }
+    }
+
+    /**
+     * Parse {@code json} as {@code VirtualMachineResponse}.
+     *
+     * @param json the JSON text
+     * @return the value
+     * @throws cloud.hyperfluid.exceptions.InvalidDataException if it is not valid JSON of this
+     *     shape
+     */
+    public static VirtualMachineResponse fromJson(String json) {
+        return Utils.parse(json, VirtualMachineResponse.class);
+    }
+
+    /**
+     * This value as JSON.
+     *
+     * @return the JSON text
+     */
+    public String toJson() {
+        return Utils.json(this);
+    }
+}

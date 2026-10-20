@@ -29,12 +29,30 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateContainerAppCrdRequestBody {
+    @JsonProperty("alert_on_sync_failure")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> alertOnSyncFailure = JsonField.missing();
+
+    @JsonProperty("args")
+    private List<String> args;
+
+    @JsonProperty("autoscaling")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<AutoscalingSpec> autoscaling = JsonField.missing();
+
+    @JsonProperty("command")
+    private List<String> command;
+
     @JsonProperty("custom_domains")
     private List<CustomDomainInput> customDomains;
 
     @JsonProperty("custom_resources")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<CustomResourceInput> customResources = JsonField.missing();
+
+    @JsonProperty("description")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> description = JsonField.missing();
 
     @JsonProperty("enabled")
     private Boolean enabled;
@@ -62,8 +80,15 @@ public final class CreateContainerAppCrdRequestBody {
     @JsonProperty("image_repository")
     private String imageRepository;
 
+    @JsonProperty("image_source")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ImageSource> imageSource = JsonField.missing();
+
     @JsonProperty("image_tag")
     private String imageTag;
+
+    @JsonProperty("init_containers")
+    private List<InitContainerInput> initContainers;
 
     @JsonProperty("metrics")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -96,13 +121,25 @@ public final class CreateContainerAppCrdRequestBody {
     @JsonProperty("secret_refs")
     private List<SecretRefInput> secretRefs;
 
+    @JsonProperty("slug")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> slug = JsonField.missing();
+
+    @JsonProperty("tags")
+    private List<String> tags;
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private CreateContainerAppCrdRequestBody() {}
 
     private CreateContainerAppCrdRequestBody(Builder builder) {
+        this.alertOnSyncFailure = builder.alertOnSyncFailure;
+        this.args = Utils.copyList(builder.args);
+        this.autoscaling = builder.autoscaling;
+        this.command = Utils.copyList(builder.command);
         this.customDomains = Utils.copyList(builder.customDomains);
         this.customResources = builder.customResources;
+        this.description = builder.description;
         this.enabled = builder.enabled;
         this.env = Utils.copyList(builder.env);
         this.exposeToInternet = builder.exposeToInternet;
@@ -111,7 +148,9 @@ public final class CreateContainerAppCrdRequestBody {
         this.healthCheckPort = builder.healthCheckPort;
         this.imagePullSecrets = Utils.copyList(builder.imagePullSecrets);
         this.imageRepository = builder.imageRepository;
+        this.imageSource = builder.imageSource;
         this.imageTag = builder.imageTag;
+        this.initContainers = Utils.copyList(builder.initContainers);
         this.metrics = builder.metrics;
         this.name = builder.name;
         this.persistence = Utils.copyList(builder.persistence);
@@ -121,6 +160,8 @@ public final class CreateContainerAppCrdRequestBody {
         this.resourceMode = builder.resourceMode;
         this.resourceTier = builder.resourceTier;
         this.secretRefs = Utils.copyList(builder.secretRefs);
+        this.slug = builder.slug;
+        this.tags = Utils.copyList(builder.tags);
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -140,8 +181,13 @@ public final class CreateContainerAppCrdRequestBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.alertOnSyncFailure = alertOnSyncFailure;
+        builder.args = Utils.mutableList(args);
+        builder.autoscaling = autoscaling;
+        builder.command = Utils.mutableList(command);
         builder.customDomains = Utils.mutableList(customDomains);
         builder.customResources = customResources;
+        builder.description = description;
         builder.enabled = enabled;
         builder.env = Utils.mutableList(env);
         builder.exposeToInternet = exposeToInternet;
@@ -150,7 +196,9 @@ public final class CreateContainerAppCrdRequestBody {
         builder.healthCheckPort = healthCheckPort;
         builder.imagePullSecrets = Utils.mutableList(imagePullSecrets);
         builder.imageRepository = imageRepository;
+        builder.imageSource = imageSource;
         builder.imageTag = imageTag;
+        builder.initContainers = Utils.mutableList(initContainers);
         builder.metrics = metrics;
         builder.name = name;
         builder.persistence = Utils.mutableList(persistence);
@@ -160,8 +208,48 @@ public final class CreateContainerAppCrdRequestBody {
         builder.resourceMode = resourceMode;
         builder.resourceTier = resourceTier;
         builder.secretRefs = Utils.mutableList(secretRefs);
+        builder.slug = slug;
+        builder.tags = Utils.mutableList(tags);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * With <code>image_source</code>: whether to create the default "Git sync failed" alert rule.
+     * Absent means yes.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> alertOnSyncFailure() {
+        return alertOnSyncFailure.asOptional();
+    }
+
+    /**
+     * Arguments passed to the main container's entrypoint. Empty (or omitted) keeps the image's
+     * CMD.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> args() {
+        return Optional.ofNullable(args);
+    }
+
+    /**
+     * The {@code autoscaling} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<AutoscalingSpec> autoscaling() {
+        return autoscaling.asOptional();
+    }
+
+    /**
+     * Entrypoint of the main container. Empty (or omitted) keeps the image's ENTRYPOINT.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> command() {
+        return Optional.ofNullable(command);
     }
 
     /**
@@ -183,6 +271,15 @@ public final class CreateContainerAppCrdRequestBody {
      */
     public Optional<CustomResourceInput> customResources() {
         return customResources.asOptional();
+    }
+
+    /**
+     * Free-text description, at most 1000 characters. A blank value is the same as leaving it out.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> description() {
+        return description.asOptional();
     }
 
     /**
@@ -254,21 +351,40 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
-     * The {@code image_repository} property.
+     * Required unless <code>image_source</code> is set, and refused with it.
      *
-     * @return the value, never null
+     * @return the value, empty when unset
      */
-    public String imageRepository() {
-        return Utils.required(imageRepository, "image_repository");
+    public Optional<String> imageRepository() {
+        return Optional.ofNullable(imageRepository);
     }
 
     /**
-     * The {@code image_tag} property.
+     * The {@code image_source} property.
      *
-     * @return the value, never null
+     * @return the value, empty when unset or null
      */
-    public String imageTag() {
-        return Utils.required(imageTag, "image_tag");
+    public Optional<ImageSource> imageSource() {
+        return imageSource.asOptional();
+    }
+
+    /**
+     * Required unless <code>image_source</code> is set, and refused with it.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<String> imageTag() {
+        return Optional.ofNullable(imageTag);
+    }
+
+    /**
+     * Init containers, run to completion (in order) before the main container starts. Each inherits
+     * the app's resolved env and persistent volumes by default. Capped at 4 entries.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<InitContainerInput>> initContainers() {
+        return Optional.ofNullable(initContainers);
     }
 
     /**
@@ -281,8 +397,8 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
-     * Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a
-     * hyphen.
+     * Display name shown in the console, at most 255 characters. Several apps may share one; only
+     * <code>slug</code> is unique.
      *
      * @return the value, never null
      */
@@ -360,6 +476,27 @@ public final class CreateContainerAppCrdRequestBody {
     }
 
     /**
+     * The app's identifier, unique in its environment, used in its URL and Kubernetes resource
+     * names; it cannot change later. Lowercase letters, digits and single hyphens, not starting or
+     * ending with a hyphen, at most 49 characters. Derived from <code>name</code> when omitted, so
+     * a <code>name</code> that is already a valid slug is used as is.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> slug() {
+        return slug.asOptional();
+    }
+
+    /**
+     * Tags shown on the app: at most 20, none blank, each at most 64 characters.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> tags() {
+        return Optional.ofNullable(tags);
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -387,8 +524,13 @@ public final class CreateContainerAppCrdRequestBody {
             return false;
         }
         CreateContainerAppCrdRequestBody that = (CreateContainerAppCrdRequestBody) o;
-        return Objects.equals(customDomains, that.customDomains)
+        return Objects.equals(alertOnSyncFailure, that.alertOnSyncFailure)
+                && Objects.equals(args, that.args)
+                && Objects.equals(autoscaling, that.autoscaling)
+                && Objects.equals(command, that.command)
+                && Objects.equals(customDomains, that.customDomains)
                 && Objects.equals(customResources, that.customResources)
+                && Objects.equals(description, that.description)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(env, that.env)
                 && Objects.equals(exposeToInternet, that.exposeToInternet)
@@ -397,7 +539,9 @@ public final class CreateContainerAppCrdRequestBody {
                 && Objects.equals(healthCheckPort, that.healthCheckPort)
                 && Objects.equals(imagePullSecrets, that.imagePullSecrets)
                 && Objects.equals(imageRepository, that.imageRepository)
+                && Objects.equals(imageSource, that.imageSource)
                 && Objects.equals(imageTag, that.imageTag)
+                && Objects.equals(initContainers, that.initContainers)
                 && Objects.equals(metrics, that.metrics)
                 && Objects.equals(name, that.name)
                 && Objects.equals(persistence, that.persistence)
@@ -407,14 +551,21 @@ public final class CreateContainerAppCrdRequestBody {
                 && Objects.equals(resourceMode, that.resourceMode)
                 && Objects.equals(resourceTier, that.resourceTier)
                 && Objects.equals(secretRefs, that.secretRefs)
+                && Objects.equals(slug, that.slug)
+                && Objects.equals(tags, that.tags)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
+                alertOnSyncFailure,
+                args,
+                autoscaling,
+                command,
                 customDomains,
                 customResources,
+                description,
                 enabled,
                 env,
                 exposeToInternet,
@@ -423,7 +574,9 @@ public final class CreateContainerAppCrdRequestBody {
                 healthCheckPort,
                 imagePullSecrets,
                 imageRepository,
+                imageSource,
                 imageTag,
+                initContainers,
                 metrics,
                 name,
                 persistence,
@@ -433,16 +586,28 @@ public final class CreateContainerAppCrdRequestBody {
                 resourceMode,
                 resourceTier,
                 secretRefs,
+                slug,
+                tags,
                 additionalProperties);
     }
 
     @Override
     public String toString() {
         return "CreateContainerAppCrdRequestBody{"
-                + "customDomains="
+                + "alertOnSyncFailure="
+                + alertOnSyncFailure
+                + ", args="
+                + args
+                + ", autoscaling="
+                + autoscaling
+                + ", command="
+                + command
+                + ", customDomains="
                 + customDomains
                 + ", customResources="
                 + customResources
+                + ", description="
+                + description
                 + ", enabled="
                 + enabled
                 + ", env="
@@ -459,8 +624,12 @@ public final class CreateContainerAppCrdRequestBody {
                 + imagePullSecrets
                 + ", imageRepository="
                 + imageRepository
+                + ", imageSource="
+                + imageSource
                 + ", imageTag="
                 + imageTag
+                + ", initContainers="
+                + initContainers
                 + ", metrics="
                 + metrics
                 + ", name="
@@ -479,6 +648,10 @@ public final class CreateContainerAppCrdRequestBody {
                 + resourceTier
                 + ", secretRefs="
                 + secretRefs
+                + ", slug="
+                + slug
+                + ", tags="
+                + tags
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -486,8 +659,13 @@ public final class CreateContainerAppCrdRequestBody {
 
     /** Builds {@link CreateContainerAppCrdRequestBody}. */
     public static final class Builder {
+        private JsonField<Boolean> alertOnSyncFailure = JsonField.missing();
+        private List<String> args;
+        private JsonField<AutoscalingSpec> autoscaling = JsonField.missing();
+        private List<String> command;
         private List<CustomDomainInput> customDomains;
         private JsonField<CustomResourceInput> customResources = JsonField.missing();
+        private JsonField<String> description = JsonField.missing();
         private Boolean enabled;
         private List<EnvVarInput> env;
         private Boolean exposeToInternet;
@@ -496,7 +674,9 @@ public final class CreateContainerAppCrdRequestBody {
         private JsonField<Integer> healthCheckPort = JsonField.missing();
         private List<String> imagePullSecrets;
         private String imageRepository;
+        private JsonField<ImageSource> imageSource = JsonField.missing();
         private String imageTag;
+        private List<InitContainerInput> initContainers;
         private JsonField<ContainerAppMetrics> metrics = JsonField.missing();
         private String name;
         private List<PersistenceInput> persistence;
@@ -506,9 +686,85 @@ public final class CreateContainerAppCrdRequestBody {
         private JsonField<ResourceMode> resourceMode = JsonField.missing();
         private JsonField<ResourceTier> resourceTier = JsonField.missing();
         private List<SecretRefInput> secretRefs;
+        private JsonField<String> slug = JsonField.missing();
+        private List<String> tags;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * With <code>image_source</code>: whether to create the default "Git sync failed" alert
+         * rule. Absent means yes.
+         *
+         * @param alertOnSyncFailure the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder alertOnSyncFailure(Boolean alertOnSyncFailure) {
+            this.alertOnSyncFailure = JsonField.ofNullable(alertOnSyncFailure);
+            return this;
+        }
+
+        /**
+         * Arguments passed to the main container's entrypoint. Empty (or omitted) keeps the image's
+         * CMD.
+         *
+         * @param args the value
+         * @return this builder
+         */
+        public Builder args(List<String> args) {
+            this.args = Utils.mutableList(args);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code args}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addArgsItem(String item) {
+            if (this.args == null) {
+                this.args = new ArrayList<>();
+            }
+            this.args.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code autoscaling} property.
+         *
+         * @param autoscaling the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder autoscaling(AutoscalingSpec autoscaling) {
+            this.autoscaling = JsonField.ofNullable(autoscaling);
+            return this;
+        }
+
+        /**
+         * Entrypoint of the main container. Empty (or omitted) keeps the image's ENTRYPOINT.
+         *
+         * @param command the value
+         * @return this builder
+         */
+        public Builder command(List<String> command) {
+            this.command = Utils.mutableList(command);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code command}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addCommandItem(String item) {
+            if (this.command == null) {
+                this.command = new ArrayList<>();
+            }
+            this.command.add(item);
+            return this;
+        }
 
         /**
          * Bring-your-own custom domains. Each FQDN's apex must have a <code>Verified</code> <code>
@@ -546,6 +802,18 @@ public final class CreateContainerAppCrdRequestBody {
          */
         public Builder customResources(CustomResourceInput customResources) {
             this.customResources = JsonField.ofNullable(customResources);
+            return this;
+        }
+
+        /**
+         * Free-text description, at most 1000 characters. A blank value is the same as leaving it
+         * out.
+         *
+         * @param description the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder description(String description) {
+            this.description = JsonField.ofNullable(description);
             return this;
         }
 
@@ -674,7 +942,7 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
-         * The {@code image_repository} property.
+         * Required unless <code>image_source</code> is set, and refused with it.
          *
          * @param imageRepository the value
          * @return this builder
@@ -685,13 +953,50 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
-         * The {@code image_tag} property.
+         * The {@code image_source} property.
+         *
+         * @param imageSource the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder imageSource(ImageSource imageSource) {
+            this.imageSource = JsonField.ofNullable(imageSource);
+            return this;
+        }
+
+        /**
+         * Required unless <code>image_source</code> is set, and refused with it.
          *
          * @param imageTag the value
          * @return this builder
          */
         public Builder imageTag(String imageTag) {
             this.imageTag = imageTag;
+            return this;
+        }
+
+        /**
+         * Init containers, run to completion (in order) before the main container starts. Each
+         * inherits the app's resolved env and persistent volumes by default. Capped at 4 entries.
+         *
+         * @param initContainers the value
+         * @return this builder
+         */
+        public Builder initContainers(List<InitContainerInput> initContainers) {
+            this.initContainers = Utils.mutableList(initContainers);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code init_containers}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addInitContainersItem(InitContainerInput item) {
+            if (this.initContainers == null) {
+                this.initContainers = new ArrayList<>();
+            }
+            this.initContainers.add(item);
             return this;
         }
 
@@ -707,8 +1012,8 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
-         * Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end
-         * with a hyphen.
+         * Display name shown in the console, at most 255 characters. Several apps may share one;
+         * only <code>slug</code> is unique.
          *
          * @param name the value
          * @return this builder
@@ -844,6 +1149,45 @@ public final class CreateContainerAppCrdRequestBody {
         }
 
         /**
+         * The app's identifier, unique in its environment, used in its URL and Kubernetes resource
+         * names; it cannot change later. Lowercase letters, digits and single hyphens, not starting
+         * or ending with a hyphen, at most 49 characters. Derived from <code>name</code> when
+         * omitted, so a <code>name</code> that is already a valid slug is used as is.
+         *
+         * @param slug the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder slug(String slug) {
+            this.slug = JsonField.ofNullable(slug);
+            return this;
+        }
+
+        /**
+         * Tags shown on the app: at most 20, none blank, each at most 64 characters.
+         *
+         * @param tags the value
+         * @return this builder
+         */
+        public Builder tags(List<String> tags) {
+            this.tags = Utils.mutableList(tags);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code tags}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addTagsItem(String item) {
+            if (this.tags == null) {
+                this.tags = new ArrayList<>();
+            }
+            this.tags.add(item);
+            return this;
+        }
+
+        /**
          * A property the SDK does not know, sent along.
          *
          * @param name the property name
@@ -885,8 +1229,6 @@ public final class CreateContainerAppCrdRequestBody {
          */
         public CreateContainerAppCrdRequestBody build() {
             Utils.checkRequired(enabled, "enabled");
-            Utils.checkRequired(imageRepository, "image_repository");
-            Utils.checkRequired(imageTag, "image_tag");
             Utils.checkRequired(name, "name");
             return new CreateContainerAppCrdRequestBody(this);
         }

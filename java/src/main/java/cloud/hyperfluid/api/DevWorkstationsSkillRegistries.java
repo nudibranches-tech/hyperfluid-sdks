@@ -6,12 +6,9 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreateSkillRegistryRequest;
-import cloud.hyperfluid.models.CreateSkillRequest;
 import cloud.hyperfluid.models.SkillRegistryCatalogEntry;
 import cloud.hyperfluid.models.SkillRegistryResponse;
-import cloud.hyperfluid.models.SkillResponse;
 import cloud.hyperfluid.models.UpdateSkillRegistryRequest;
-import cloud.hyperfluid.models.UpdateSkillRequest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -29,6 +26,8 @@ public final class DevWorkstationsSkillRegistries {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final DevWorkstationsSkillRegistriesSkills skills;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -37,6 +36,8 @@ public final class DevWorkstationsSkillRegistries {
     public DevWorkstationsSkillRegistries(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.skills = new DevWorkstationsSkillRegistriesSkills(client);
     }
 
     /**
@@ -46,6 +47,15 @@ public final class DevWorkstationsSkillRegistries {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code skills} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsSkillRegistriesSkills skills() {
+        return skills;
     }
 
     /**
@@ -389,226 +399,18 @@ public final class DevWorkstationsSkillRegistries {
                 .returning(SkillRegistryResponse.class);
     }
 
-    /**
-     * Add a skill to a harbor registry. The body is markdown **without** front matter — the
-     * operator composes it when rendering the file into the pod.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param registryId the {@code registry_id} path parameter
-     * @param createSkillRequest the request body
-     * @return the response body
-     */
-    public SkillResponse createDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final CreateSkillRequest createSkillRequest) {
-        return createDevHarborSkillRegistrySkill(
-                harborId, registryId, createSkillRequest, RequestOptions.none());
-    }
-
-    /**
-     * Add a skill to a harbor registry. The body is markdown **without** front matter — the
-     * operator composes it when rendering the file into the pod.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param registryId the {@code registry_id} path parameter
-     * @param createSkillRequest the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public SkillResponse createDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final CreateSkillRequest createSkillRequest,
-            final RequestOptions requestOptions) {
-        return exchangeCreateDevHarborSkillRegistrySkill(
-                        harborId, registryId, createSkillRequest, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<SkillResponse> exchangeCreateDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final CreateSkillRequest createSkillRequest,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(registryId, "registry_id");
-        Objects.requireNonNull(createSkillRequest, "body");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/dev/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("skill-registries")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "registry_id",
-                                        Utils.encodePathParam(
-                                                "registry_id", registryId, "simple", false)))
-                        .addPathSegments("skills")
-                        .build();
-        return client.call("POST", url)
-                .json(createSkillRequest)
-                .errors(
-                        cloud.hyperfluid.models.ApiErrorBody.class,
-                        "400",
-                        "403",
-                        "404",
-                        "409",
-                        "500")
-                .options(requestOptions)
-                .returning(SkillResponse.class);
-    }
-
-    /**
-     * Delete a skill. The registry's revision is bumped and the CR re-applied, so the skill stops
-     * reaching attached pods on the operator's next pass.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param registryId the {@code registry_id} path parameter
-     * @param skillId the {@code skill_id} path parameter
-     */
-    public void deleteDevHarborSkillRegistrySkill(
-            final UUID harborId, final UUID registryId, final UUID skillId) {
-        deleteDevHarborSkillRegistrySkill(harborId, registryId, skillId, RequestOptions.none());
-    }
-
-    /**
-     * Delete a skill. The registry's revision is bumped and the CR re-applied, so the skill stops
-     * reaching attached pods on the operator's next pass.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param registryId the {@code registry_id} path parameter
-     * @param skillId the {@code skill_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void deleteDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final UUID skillId,
-            final RequestOptions requestOptions) {
-        exchangeDeleteDevHarborSkillRegistrySkill(harborId, registryId, skillId, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeDeleteDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final UUID skillId,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(registryId, "registry_id");
-        Objects.requireNonNull(skillId, "skill_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/dev/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("skill-registries")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "registry_id",
-                                        Utils.encodePathParam(
-                                                "registry_id", registryId, "simple", false)))
-                        .addPathSegments("skills")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "skill_id",
-                                        Utils.encodePathParam(
-                                                "skill_id", skillId, "simple", false)))
-                        .build();
-        return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returningNothing();
-    }
-
-    /**
-     * Patch a skill's description or body. <code>name</code> is immutable.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param registryId the {@code registry_id} path parameter
-     * @param skillId the {@code skill_id} path parameter
-     * @param updateSkillRequest the request body
-     * @return the response body
-     */
-    public SkillResponse updateDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final UUID skillId,
-            final UpdateSkillRequest updateSkillRequest) {
-        return updateDevHarborSkillRegistrySkill(
-                harborId, registryId, skillId, updateSkillRequest, RequestOptions.none());
-    }
-
-    /**
-     * Patch a skill's description or body. <code>name</code> is immutable.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param registryId the {@code registry_id} path parameter
-     * @param skillId the {@code skill_id} path parameter
-     * @param updateSkillRequest the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public SkillResponse updateDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final UUID skillId,
-            final UpdateSkillRequest updateSkillRequest,
-            final RequestOptions requestOptions) {
-        return exchangeUpdateDevHarborSkillRegistrySkill(
-                        harborId, registryId, skillId, updateSkillRequest, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<SkillResponse> exchangeUpdateDevHarborSkillRegistrySkill(
-            final UUID harborId,
-            final UUID registryId,
-            final UUID skillId,
-            final UpdateSkillRequest updateSkillRequest,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(registryId, "registry_id");
-        Objects.requireNonNull(skillId, "skill_id");
-        Objects.requireNonNull(updateSkillRequest, "body");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/dev/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("skill-registries")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "registry_id",
-                                        Utils.encodePathParam(
-                                                "registry_id", registryId, "simple", false)))
-                        .addPathSegments("skills")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "skill_id",
-                                        Utils.encodePathParam(
-                                                "skill_id", skillId, "simple", false)))
-                        .build();
-        return client.call("PATCH", url)
-                .json(updateSkillRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
-                .options(requestOptions)
-                .returning(SkillResponse.class);
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code skills} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsSkillRegistriesSkills.WithRawResponse skills() {
+            return DevWorkstationsSkillRegistries.this.skills.withRawResponse();
+        }
 
         /**
          * The registry catalog for a harbor: its own registries first, then the platform's stock
@@ -816,120 +618,6 @@ public final class DevWorkstationsSkillRegistries {
             return DevWorkstationsSkillRegistries.this
                     .exchangeUpdateDevHarborSkillRegistry(
                             harborId, registryId, updateSkillRegistryRequest, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * Add a skill to a harbor registry. The body is markdown **without** front matter — the
-         * operator composes it when rendering the file into the pod.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param registryId the {@code registry_id} path parameter
-         * @param createSkillRequest the request body
-         * @return the status, headers and body
-         */
-        public ApiResponse<SkillResponse> createDevHarborSkillRegistrySkill(
-                final UUID harborId,
-                final UUID registryId,
-                final CreateSkillRequest createSkillRequest) {
-            return createDevHarborSkillRegistrySkill(
-                    harborId, registryId, createSkillRequest, RequestOptions.none());
-        }
-
-        /**
-         * Add a skill to a harbor registry. The body is markdown **without** front matter — the
-         * operator composes it when rendering the file into the pod.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param registryId the {@code registry_id} path parameter
-         * @param createSkillRequest the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<SkillResponse> createDevHarborSkillRegistrySkill(
-                final UUID harborId,
-                final UUID registryId,
-                final CreateSkillRequest createSkillRequest,
-                final RequestOptions requestOptions) {
-            return DevWorkstationsSkillRegistries.this
-                    .exchangeCreateDevHarborSkillRegistrySkill(
-                            harborId, registryId, createSkillRequest, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * Delete a skill. The registry's revision is bumped and the CR re-applied, so the skill
-         * stops reaching attached pods on the operator's next pass.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param registryId the {@code registry_id} path parameter
-         * @param skillId the {@code skill_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteDevHarborSkillRegistrySkill(
-                final UUID harborId, final UUID registryId, final UUID skillId) {
-            return deleteDevHarborSkillRegistrySkill(
-                    harborId, registryId, skillId, RequestOptions.none());
-        }
-
-        /**
-         * Delete a skill. The registry's revision is bumped and the CR re-applied, so the skill
-         * stops reaching attached pods on the operator's next pass.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param registryId the {@code registry_id} path parameter
-         * @param skillId the {@code skill_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteDevHarborSkillRegistrySkill(
-                final UUID harborId,
-                final UUID registryId,
-                final UUID skillId,
-                final RequestOptions requestOptions) {
-            return DevWorkstationsSkillRegistries.this
-                    .exchangeDeleteDevHarborSkillRegistrySkill(
-                            harborId, registryId, skillId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * Patch a skill's description or body. <code>name</code> is immutable.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param registryId the {@code registry_id} path parameter
-         * @param skillId the {@code skill_id} path parameter
-         * @param updateSkillRequest the request body
-         * @return the status, headers and body
-         */
-        public ApiResponse<SkillResponse> updateDevHarborSkillRegistrySkill(
-                final UUID harborId,
-                final UUID registryId,
-                final UUID skillId,
-                final UpdateSkillRequest updateSkillRequest) {
-            return updateDevHarborSkillRegistrySkill(
-                    harborId, registryId, skillId, updateSkillRequest, RequestOptions.none());
-        }
-
-        /**
-         * Patch a skill's description or body. <code>name</code> is immutable.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param registryId the {@code registry_id} path parameter
-         * @param skillId the {@code skill_id} path parameter
-         * @param updateSkillRequest the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<SkillResponse> updateDevHarborSkillRegistrySkill(
-                final UUID harborId,
-                final UUID registryId,
-                final UUID skillId,
-                final UpdateSkillRequest updateSkillRequest,
-                final RequestOptions requestOptions) {
-            return DevWorkstationsSkillRegistries.this
-                    .exchangeUpdateDevHarborSkillRegistrySkill(
-                            harborId, registryId, skillId, updateSkillRequest, requestOptions)
                     .sendRaw();
         }
     }

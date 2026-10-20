@@ -107,8 +107,7 @@ public final class Organizations {
         if (value4 != null) {
             url.addQueryParameter("offset", Utils.serializeQueryParam(value4));
         }
-        return client.withSecurity(List.of(List.of("shared_secret")))
-                .call("GET", url.build())
+        return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
                 .returning(new TypeReference<List<Org>>() {});
@@ -217,8 +216,7 @@ public final class Organizations {
                                                 "simple",
                                                 false)))
                         .build();
-        return client.withSecurity(List.of(List.of("shared_secret")))
-                .call("GET", url)
+        return client.call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
                 .returning(Org.class);
@@ -333,8 +331,7 @@ public final class Organizations {
                                                 false)))
                         .addPathSegments("logs-retention")
                         .build();
-        return client.withSecurity(List.of(List.of("shared_secret")))
-                .call("PATCH", url)
+        return client.call("PATCH", url)
                 .json(setOrganizationLogsRetentionRequestBody)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
                 .options(requestOptions)

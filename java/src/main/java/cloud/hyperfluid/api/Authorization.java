@@ -150,6 +150,10 @@ public final class Authorization {
         if (value2 != null) {
             url.addQueryParameter("include_inherited", Utils.serializeQueryParam(value2));
         }
+        Boolean value3 = options.includeDescendants().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("include_descendants", Utils.serializeQueryParam(value3));
+        }
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)

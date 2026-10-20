@@ -73,7 +73,8 @@ public final class ListIdentityProviders {
                         .addPathSegment(Utils.pathSegment("token", token))
                         .addPathSegments("identity-providers")
                         .build();
-        return client.call("GET", url)
+        return client.withSecurity(List.of())
+                .call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
                 .returning(new TypeReference<List<InvitationIdentityProvider>>() {});

@@ -42,6 +42,10 @@ public final class EnableSqlEngineResponse {
     @JsonProperty("data_dock_slug")
     private String dataDockSlug;
 
+    @JsonProperty("demo_bucket_conflict")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> demoBucketConflict = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private EnableSqlEngineResponse() {}
@@ -49,6 +53,7 @@ public final class EnableSqlEngineResponse {
     private EnableSqlEngineResponse(Builder builder) {
         this.catalogName = builder.catalogName;
         this.dataDockSlug = builder.dataDockSlug;
+        this.demoBucketConflict = builder.demoBucketConflict;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -70,6 +75,7 @@ public final class EnableSqlEngineResponse {
         Builder builder = new Builder();
         builder.catalogName = catalogName;
         builder.dataDockSlug = dataDockSlug;
+        builder.demoBucketConflict = demoBucketConflict;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -91,6 +97,19 @@ public final class EnableSqlEngineResponse {
      */
     public String dataDockSlug() {
         return Utils.required(dataDockSlug, "data_dock_slug");
+    }
+
+    /**
+     * ADR-0048 D6/P10: set when the demo bucket name is already taken by a DIFFERENT (harbor, zone)
+     * — the slug of the harbor that actually owns it. The demo catalog is skipped (no catalog,
+     * best-effort), but the <code>/enable</code> call itself still succeeds. <code>null</code> on a
+     * clean create, or on an idempotent re-run of this harbor's own <code>default</code>-zone demo
+     * bucket.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> demoBucketConflict() {
+        return demoBucketConflict.asOptional();
     }
 
     /**
@@ -123,12 +142,13 @@ public final class EnableSqlEngineResponse {
         EnableSqlEngineResponse that = (EnableSqlEngineResponse) o;
         return Objects.equals(catalogName, that.catalogName)
                 && Objects.equals(dataDockSlug, that.dataDockSlug)
+                && Objects.equals(demoBucketConflict, that.demoBucketConflict)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(catalogName, dataDockSlug, additionalProperties);
+        return Objects.hash(catalogName, dataDockSlug, demoBucketConflict, additionalProperties);
     }
 
     @Override
@@ -138,6 +158,8 @@ public final class EnableSqlEngineResponse {
                 + catalogName
                 + ", dataDockSlug="
                 + dataDockSlug
+                + ", demoBucketConflict="
+                + demoBucketConflict
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -147,6 +169,7 @@ public final class EnableSqlEngineResponse {
     public static final class Builder {
         private JsonField<String> catalogName = JsonField.missing();
         private String dataDockSlug;
+        private JsonField<String> demoBucketConflict = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -171,6 +194,21 @@ public final class EnableSqlEngineResponse {
          */
         public Builder dataDockSlug(String dataDockSlug) {
             this.dataDockSlug = dataDockSlug;
+            return this;
+        }
+
+        /**
+         * ADR-0048 D6/P10: set when the demo bucket name is already taken by a DIFFERENT (harbor,
+         * zone) — the slug of the harbor that actually owns it. The demo catalog is skipped (no
+         * catalog, best-effort), but the <code>/enable</code> call itself still succeeds. <code>
+         * null</code> on a clean create, or on an idempotent re-run of this harbor's own <code>
+         * default</code>-zone demo bucket.
+         *
+         * @param demoBucketConflict the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder demoBucketConflict(String demoBucketConflict) {
+            this.demoBucketConflict = JsonField.ofNullable(demoBucketConflict);
             return this;
         }
 

@@ -4,9 +4,7 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.IcebergHealthReport;
-import cloud.hyperfluid.models.IcebergHealthScan;
 import cloud.hyperfluid.models.IcebergTableHealth;
-import cloud.hyperfluid.models.StartHealthScanResponse;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -20,6 +18,8 @@ public final class IcebergHealthAsync {
     private final IcebergHealth sync;
     private final WithRawResponse withRawResponse;
 
+    private final IcebergHealthScanApiAsync scan;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -28,6 +28,8 @@ public final class IcebergHealthAsync {
     public IcebergHealthAsync(IcebergHealth sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.scan = new IcebergHealthScanApiAsync(sync.scan());
     }
 
     /**
@@ -37,6 +39,15 @@ public final class IcebergHealthAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code scan} operations.
+     *
+     * @return the operations
+     */
+    public IcebergHealthScanApiAsync scan() {
+        return scan;
     }
 
     /**
@@ -67,77 +78,6 @@ public final class IcebergHealthAsync {
     public CompletableFuture<IcebergHealthReport> checkHealth(
             final UUID dataContainerId, final RequestOptions requestOptions) {
         return sync.exchangeCheckHealth(dataContainerId, requestOptions).sendAsync();
-    }
-
-    /**
-     * Measure every table in the catalog, now.
-     *
-     * <p>Returns as soon as the scan row exists rather than when the walk finishes, because a
-     * catalog of a few thousand tables takes minutes and a request that blocks for minutes reads as
-     * a hung page. Poll <code>GET …/health/scan</code> for progress.
-     *
-     * <p>The sweep runs with the DATA DOCK's introspection service account, not the caller's token.
-     * Who may ask for a sweep is settled by the route guard above; what a sweep may then read is a
-     * separate question, and the caller's bearer is the wrong answer to it — it expires in minutes
-     * while a sweep is budgeted for twenty, so a sweep of any catalog slow enough to matter would
-     * lose its credentials halfway and report the remainder as unmeasurable. It is also the
-     * identity the maintenance runner already writes health rows with, so the two now describe one
-     * catalog instead of two overlapping subsets of it.
-     *
-     * @param dataContainerId the {@code data_container_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<StartHealthScanResponse> healthScanDataContainer(
-            final UUID dataContainerId) {
-        return healthScanDataContainer(dataContainerId, RequestOptions.none());
-    }
-
-    /**
-     * Measure every table in the catalog, now.
-     *
-     * <p>Returns as soon as the scan row exists rather than when the walk finishes, because a
-     * catalog of a few thousand tables takes minutes and a request that blocks for minutes reads as
-     * a hung page. Poll <code>GET …/health/scan</code> for progress.
-     *
-     * <p>The sweep runs with the DATA DOCK's introspection service account, not the caller's token.
-     * Who may ask for a sweep is settled by the route guard above; what a sweep may then read is a
-     * separate question, and the caller's bearer is the wrong answer to it — it expires in minutes
-     * while a sweep is budgeted for twenty, so a sweep of any catalog slow enough to matter would
-     * lose its credentials halfway and report the remainder as unmeasurable. It is also the
-     * identity the maintenance runner already writes health rows with, so the two now describe one
-     * catalog instead of two overlapping subsets of it.
-     *
-     * @param dataContainerId the {@code data_container_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<StartHealthScanResponse> healthScanDataContainer(
-            final UUID dataContainerId, final RequestOptions requestOptions) {
-        return sync.exchangeHealthScanDataContainer(dataContainerId, requestOptions).sendAsync();
-    }
-
-    /**
-     * The catalog's most recent sweep, running or finished.
-     *
-     * @param dataContainerId the {@code data_container_id} path parameter
-     * @return the response body, empty when the response has none, once received
-     */
-    public CompletableFuture<Optional<IcebergHealthScan>> retrieveDataContainerHealthScanLatest(
-            final UUID dataContainerId) {
-        return retrieveDataContainerHealthScanLatest(dataContainerId, RequestOptions.none());
-    }
-
-    /**
-     * The catalog's most recent sweep, running or finished.
-     *
-     * @param dataContainerId the {@code data_container_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, empty when the response has none, once received
-     */
-    public CompletableFuture<Optional<IcebergHealthScan>> retrieveDataContainerHealthScanLatest(
-            final UUID dataContainerId, final RequestOptions requestOptions) {
-        return sync.exchangeRetrieveDataContainerHealthScanLatest(dataContainerId, requestOptions)
-                .sendAsync();
     }
 
     /**
@@ -180,6 +120,15 @@ public final class IcebergHealthAsync {
         private WithRawResponse() {}
 
         /**
+         * The {@code scan} operations.
+         *
+         * @return the operations
+         */
+        public IcebergHealthScanApiAsync.WithRawResponse scan() {
+            return IcebergHealthAsync.this.scan.withRawResponse();
+        }
+
+        /**
          * Every measured table in the catalog, graded, worst first.
          *
          * <p>Returns an empty report rather than a 404 for a catalog nobody has scanned: "no table
@@ -208,80 +157,6 @@ public final class IcebergHealthAsync {
         public CompletableFuture<ApiResponse<IcebergHealthReport>> checkHealth(
                 final UUID dataContainerId, final RequestOptions requestOptions) {
             return sync.exchangeCheckHealth(dataContainerId, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * Measure every table in the catalog, now.
-         *
-         * <p>Returns as soon as the scan row exists rather than when the walk finishes, because a
-         * catalog of a few thousand tables takes minutes and a request that blocks for minutes
-         * reads as a hung page. Poll <code>GET …/health/scan</code> for progress.
-         *
-         * <p>The sweep runs with the DATA DOCK's introspection service account, not the caller's
-         * token. Who may ask for a sweep is settled by the route guard above; what a sweep may then
-         * read is a separate question, and the caller's bearer is the wrong answer to it — it
-         * expires in minutes while a sweep is budgeted for twenty, so a sweep of any catalog slow
-         * enough to matter would lose its credentials halfway and report the remainder as
-         * unmeasurable. It is also the identity the maintenance runner already writes health rows
-         * with, so the two now describe one catalog instead of two overlapping subsets of it.
-         *
-         * @param dataContainerId the {@code data_container_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<StartHealthScanResponse>> healthScanDataContainer(
-                final UUID dataContainerId) {
-            return healthScanDataContainer(dataContainerId, RequestOptions.none());
-        }
-
-        /**
-         * Measure every table in the catalog, now.
-         *
-         * <p>Returns as soon as the scan row exists rather than when the walk finishes, because a
-         * catalog of a few thousand tables takes minutes and a request that blocks for minutes
-         * reads as a hung page. Poll <code>GET …/health/scan</code> for progress.
-         *
-         * <p>The sweep runs with the DATA DOCK's introspection service account, not the caller's
-         * token. Who may ask for a sweep is settled by the route guard above; what a sweep may then
-         * read is a separate question, and the caller's bearer is the wrong answer to it — it
-         * expires in minutes while a sweep is budgeted for twenty, so a sweep of any catalog slow
-         * enough to matter would lose its credentials halfway and report the remainder as
-         * unmeasurable. It is also the identity the maintenance runner already writes health rows
-         * with, so the two now describe one catalog instead of two overlapping subsets of it.
-         *
-         * @param dataContainerId the {@code data_container_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<StartHealthScanResponse>> healthScanDataContainer(
-                final UUID dataContainerId, final RequestOptions requestOptions) {
-            return sync.exchangeHealthScanDataContainer(dataContainerId, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * The catalog's most recent sweep, running or finished.
-         *
-         * @param dataContainerId the {@code data_container_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Optional<IcebergHealthScan>>>
-                retrieveDataContainerHealthScanLatest(final UUID dataContainerId) {
-            return retrieveDataContainerHealthScanLatest(dataContainerId, RequestOptions.none());
-        }
-
-        /**
-         * The catalog's most recent sweep, running or finished.
-         *
-         * @param dataContainerId the {@code data_container_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Optional<IcebergHealthScan>>>
-                retrieveDataContainerHealthScanLatest(
-                        final UUID dataContainerId, final RequestOptions requestOptions) {
-            return sync.exchangeRetrieveDataContainerHealthScanLatest(
-                            dataContainerId, requestOptions)
-                    .sendRawAsync();
         }
 
         /**
