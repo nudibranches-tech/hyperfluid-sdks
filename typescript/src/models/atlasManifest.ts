@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type AtlasArticleSummary,
   AtlasArticleSummarySerializer,
 } from "./atlasArticleSummary.js";
@@ -15,15 +22,26 @@ export interface AtlasManifest {
 
 /** Converts `AtlasManifest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasManifestSerializer = {
-  parse(json: any): AtlasManifest {
+  parse(json: any, path = "$"): AtlasManifest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["articles", "personas", "schema_version", "version"]),
-      articles: json["articles"].map((item: any) =>
-        AtlasArticleSummarySerializer.parse(item)
+      articles: decodeList(
+        json["articles"],
+        path,
+        "articles",
+        (item: any, p: string, i: number) =>
+          AtlasArticleSummarySerializer.parse(item, decodePath(p, i))
       ),
-      personas: json["personas"].map((item: any) => AtlasPersonaSerializer.parse(item)),
-      schemaVersion: json["schema_version"],
-      version: json["version"],
+      personas: decodeList(
+        json["personas"],
+        path,
+        "personas",
+        (item: any, p: string, i: number) =>
+          AtlasPersonaSerializer.parse(item, decodePath(p, i))
+      ),
+      schemaVersion: decodeInteger(json["schema_version"], path, "schema_version"),
+      version: decodeString(json["version"], path, "version"),
     };
   },
 

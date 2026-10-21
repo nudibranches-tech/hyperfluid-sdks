@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type DashboardStatus, DashboardStatusSerializer } from "./dashboardStatus.js";
 /** List-item projection — widgets omitted so the list page stays light. */
 export interface DashboardSummary {
@@ -21,7 +27,8 @@ export interface DashboardSummary {
 
 /** Converts `DashboardSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DashboardSummarySerializer = {
-  parse(json: any): DashboardSummary {
+  parse(json: any, path = "$"): DashboardSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "container_app_id",
@@ -37,21 +44,30 @@ export const DashboardSummarySerializer = {
         "updated_at",
         "widget_count",
       ]),
-      containerAppId: json["container_app_id"],
-      createdAt: parseDateTime(json["created_at"]),
-      createdBy: json["created_by"],
+      containerAppId:
+        json["container_app_id"] != null
+          ? decodeString(json["container_app_id"], path, "container_app_id")
+          : json["container_app_id"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      createdBy: decodeString(json["created_by"], path, "created_by"),
       deletedAt:
         json["deleted_at"] != null
-          ? parseDateTime(json["deleted_at"])
+          ? decodeDateTime(json["deleted_at"], path, "deleted_at")
           : json["deleted_at"],
-      description: json["description"],
-      harborId: json["harbor_id"],
-      id: json["id"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      status: DashboardStatusSerializer.parse(json["status"]),
-      updatedAt: parseDateTime(json["updated_at"]),
-      widgetCount: json["widget_count"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      harborId:
+        json["harbor_id"] != null
+          ? decodeString(json["harbor_id"], path, "harbor_id")
+          : json["harbor_id"],
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      status: DashboardStatusSerializer.parse(json["status"], decodePath(path, "status")),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
+      widgetCount: decodeInteger(json["widget_count"], path, "widget_count"),
     };
   },
 

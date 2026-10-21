@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import {
   type BackupTargetInstance,
   BackupTargetInstanceSerializer,
@@ -11,12 +12,16 @@ export interface CreateManagedPostgresqlBackupCrdRequestBody {
 
 /** Converts `CreateManagedPostgresqlBackupCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateManagedPostgresqlBackupCrdRequestBodySerializer = {
-  parse(json: any): CreateManagedPostgresqlBackupCrdRequestBody {
+  parse(json: any, path = "$"): CreateManagedPostgresqlBackupCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["target"]),
       target:
         json["target"] != null
-          ? BackupTargetInstanceSerializer.parse(json["target"])
+          ? BackupTargetInstanceSerializer.parse(
+              json["target"],
+              decodePath(path, "target")
+            )
           : undefined,
     };
   },

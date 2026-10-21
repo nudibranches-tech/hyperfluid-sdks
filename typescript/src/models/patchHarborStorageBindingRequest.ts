@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 
 export interface PatchHarborStorageBindingRequest {
   /**
@@ -11,10 +12,14 @@ export interface PatchHarborStorageBindingRequest {
 
 /** Converts `PatchHarborStorageBindingRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PatchHarborStorageBindingRequestSerializer = {
-  parse(json: any): PatchHarborStorageBindingRequest {
+  parse(json: any, path = "$"): PatchHarborStorageBindingRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["quota_gb"]),
-      quotaGb: json["quota_gb"],
+      quotaGb:
+        json["quota_gb"] != null
+          ? decodeInteger(json["quota_gb"], path, "quota_gb")
+          : json["quota_gb"],
     };
   },
 

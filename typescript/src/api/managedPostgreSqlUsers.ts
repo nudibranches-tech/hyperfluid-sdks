@@ -16,6 +16,7 @@ import {
   type PatchManagedPostgresqlUserCrdRequestBody,
   PatchManagedPostgresqlUserCrdRequestBodySerializer,
 } from "../models/patchManagedPostgresqlUserCrdRequestBody.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -43,8 +44,10 @@ export class ManagedPostgreSqlUsers {
     request.setStyledPathParam("cluster_id", clusterId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) =>
-        json.map((item) => ManagedPostgresqlUserResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          ManagedPostgresqlUserResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

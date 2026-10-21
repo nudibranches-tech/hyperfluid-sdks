@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Phase of the ModelServing lifecycle. */
 export const ModelServingPhase = {
   Pending: "Pending",
@@ -14,8 +15,8 @@ export type ModelServingPhase =
 
 /** Converts `ModelServingPhase` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ModelServingPhaseSerializer = {
-  parse(json: any): ModelServingPhase {
-    return json;
+  parse(json: any, path = "$"): ModelServingPhase {
+    return decodeString(json, path);
   },
 
   serialize(value: ModelServingPhase): any {

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface AskAiAgentResponse {
   /** The agent's answer, plain text. */
@@ -15,11 +16,12 @@ export interface AskAiAgentResponse {
 
 /** Converts `AskAiAgentResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AskAiAgentResponseSerializer = {
-  parse(json: any): AskAiAgentResponse {
+  parse(json: any, path = "$"): AskAiAgentResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["answer", "session_id"]),
-      answer: json["answer"],
-      sessionId: json["session_id"],
+      answer: decodeString(json["answer"], path, "answer"),
+      sessionId: decodeString(json["session_id"], path, "session_id"),
     };
   },
 

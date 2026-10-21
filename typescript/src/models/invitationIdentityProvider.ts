@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * An identity provider offered on the invitation page, so the invitee can
  * sign in through it instead of setting a password. Only the fields the public
@@ -12,11 +13,12 @@ export interface InvitationIdentityProvider {
 
 /** Converts `InvitationIdentityProvider` values from (`parse`) and to (`serialize`) their JSON form. */
 export const InvitationIdentityProviderSerializer = {
-  parse(json: any): InvitationIdentityProvider {
+  parse(json: any, path = "$"): InvitationIdentityProvider {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["alias", "display_name"]),
-      alias: json["alias"],
-      displayName: json["display_name"],
+      alias: decodeString(json["alias"], path, "alias"),
+      displayName: decodeString(json["display_name"], path, "display_name"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreateInvitationRequest {
   email: string;
@@ -8,11 +9,15 @@ export interface CreateInvitationRequest {
 
 /** Converts `CreateInvitationRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateInvitationRequestSerializer = {
-  parse(json: any): CreateInvitationRequest {
+  parse(json: any, path = "$"): CreateInvitationRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["email", "role_id"]),
-      email: json["email"],
-      roleId: json["role_id"],
+      email: decodeString(json["email"], path, "email"),
+      roleId:
+        json["role_id"] != null
+          ? decodeString(json["role_id"], path, "role_id")
+          : json["role_id"],
     };
   },
 

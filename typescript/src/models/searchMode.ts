@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * How to interpret the free-text `search` term (logs explorer).
  *
@@ -22,8 +23,8 @@ export type SearchMode = (typeof SearchMode)[keyof typeof SearchMode] | (string 
 
 /** Converts `SearchMode` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SearchModeSerializer = {
-  parse(json: any): SearchMode {
-    return json;
+  parse(json: any, path = "$"): SearchMode {
+    return decodeString(json, path);
   },
 
   serialize(value: SearchMode): any {

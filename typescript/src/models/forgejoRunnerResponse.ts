@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type ForgejoRunnerStatusResponse,
   ForgejoRunnerStatusResponseSerializer,
 } from "./forgejoRunnerStatusResponse.js";
@@ -47,7 +54,8 @@ export interface ForgejoRunnerResponse {
 
 /** Converts `ForgejoRunnerResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ForgejoRunnerResponseSerializer = {
-  parse(json: any): ForgejoRunnerResponse {
+  parse(json: any, path = "$"): ForgejoRunnerResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "allowlists",
@@ -64,19 +72,52 @@ export const ForgejoRunnerResponseSerializer = {
         "runner_image",
         "status",
       ]),
-      allowlists: json["allowlists"],
-      extraEgressFqdns: json["extra_egress_fqdns"],
-      flavor: RunnerFlavorDtoSerializer.parse(json["flavor"]),
-      generation: json["generation"],
-      harborId: json["harbor_id"],
-      labels: json["labels"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      registryHost: json["registry_host"],
-      replicas: json["replicas"],
-      resources: RunnerResourcesDtoSerializer.parse(json["resources"]),
-      runnerImage: json["runner_image"],
-      status: ForgejoRunnerStatusResponseSerializer.parse(json["status"]),
+      allowlists: decodeList(
+        json["allowlists"],
+        path,
+        "allowlists",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      extraEgressFqdns: decodeList(
+        json["extra_egress_fqdns"],
+        path,
+        "extra_egress_fqdns",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      flavor: RunnerFlavorDtoSerializer.parse(json["flavor"], decodePath(path, "flavor")),
+      generation:
+        json["generation"] != null
+          ? decodeInteger(json["generation"], path, "generation")
+          : json["generation"],
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      labels:
+        json["labels"] != null
+          ? decodeList(
+              json["labels"],
+              path,
+              "labels",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["labels"],
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      registryHost:
+        json["registry_host"] != null
+          ? decodeString(json["registry_host"], path, "registry_host")
+          : json["registry_host"],
+      replicas: decodeInteger(json["replicas"], path, "replicas"),
+      resources: RunnerResourcesDtoSerializer.parse(
+        json["resources"],
+        decodePath(path, "resources")
+      ),
+      runnerImage:
+        json["runner_image"] != null
+          ? decodeString(json["runner_image"], path, "runner_image")
+          : json["runner_image"],
+      status: ForgejoRunnerStatusResponseSerializer.parse(
+        json["status"],
+        decodePath(path, "status")
+      ),
     };
   },
 

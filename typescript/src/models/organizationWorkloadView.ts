@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeNumber, decodeObject, decodePath } from "../decode.js";
 import { type HarborPosture, HarborPostureSerializer } from "./harborPosture.js";
 import { type ImagePosture, ImagePostureSerializer } from "./imagePosture.js";
 import { type OrgPosture, OrgPostureSerializer } from "./orgPosture.js";
@@ -35,7 +36,8 @@ export interface OrganizationWorkloadView {
 
 /** Converts `OrganizationWorkloadView` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OrganizationWorkloadViewSerializer = {
-  parse(json: any): OrganizationWorkloadView {
+  parse(json: any, path = "$"): OrganizationWorkloadView {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "harbors",
@@ -45,12 +47,33 @@ export const OrganizationWorkloadViewSerializer = {
         "stale",
         "workloads",
       ]),
-      harbors: json["harbors"].map((item: any) => HarborPostureSerializer.parse(item)),
-      pipeline: ScanPipelineHealthSerializer.parse(json["pipeline"]),
-      posture: OrgPostureSerializer.parse(json["posture"]),
-      scannedWithinSchedulePct: json["scanned_within_schedule_pct"],
-      stale: json["stale"].map((item: any) => ImagePostureSerializer.parse(item)),
-      workloads: json["workloads"].map((item: any) => WorkloadRowSerializer.parse(item)),
+      harbors: decodeList(
+        json["harbors"],
+        path,
+        "harbors",
+        (item: any, p: string, i: number) =>
+          HarborPostureSerializer.parse(item, decodePath(p, i))
+      ),
+      pipeline: ScanPipelineHealthSerializer.parse(
+        json["pipeline"],
+        decodePath(path, "pipeline")
+      ),
+      posture: OrgPostureSerializer.parse(json["posture"], decodePath(path, "posture")),
+      scannedWithinSchedulePct: decodeNumber(
+        json["scanned_within_schedule_pct"],
+        path,
+        "scanned_within_schedule_pct"
+      ),
+      stale: decodeList(json["stale"], path, "stale", (item: any, p: string, i: number) =>
+        ImagePostureSerializer.parse(item, decodePath(p, i))
+      ),
+      workloads: decodeList(
+        json["workloads"],
+        path,
+        "workloads",
+        (item: any, p: string, i: number) =>
+          WorkloadRowSerializer.parse(item, decodePath(p, i))
+      ),
     };
   },
 

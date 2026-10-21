@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const ArchiveOperationType = {
   Import: "import",
@@ -10,8 +11,8 @@ export type ArchiveOperationType =
 
 /** Converts `ArchiveOperationType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ArchiveOperationTypeSerializer = {
-  parse(json: any): ArchiveOperationType {
-    return json;
+  parse(json: any, path = "$"): ArchiveOperationType {
+    return decodeString(json, path);
   },
 
   serialize(value: ArchiveOperationType): any {

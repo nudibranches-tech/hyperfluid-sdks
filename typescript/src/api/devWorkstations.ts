@@ -13,10 +13,6 @@ import {
   DevWorkstationResponseSerializer,
 } from "../models/devWorkstationResponse.js";
 import {
-  type RenameTerminalRequest,
-  RenameTerminalRequestSerializer,
-} from "../models/renameTerminalRequest.js";
-import {
   type UpdateDevWorkstationNetworkRequest,
   UpdateDevWorkstationNetworkRequestSerializer,
 } from "../models/updateDevWorkstationNetworkRequest.js";
@@ -32,6 +28,8 @@ import {
   type WorkstationSkillRegistriesResponse,
   WorkstationSkillRegistriesResponseSerializer,
 } from "../models/workstationSkillRegistriesResponse.js";
+import { decodeList, decodePath } from "../decode.js";
+import { DevWorkstationsTerminals } from "./devWorkstationsTerminals.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -41,8 +39,15 @@ import {
 
 /** The dev workstations operations, reached through the client's `devWorkstations`. */
 export class DevWorkstations {
+  private _terminals?: DevWorkstationsTerminals;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The terminals operations. */
+  public get terminals(): DevWorkstationsTerminals {
+    this._terminals ??= new DevWorkstationsTerminals(this.requestCtx);
+    return this._terminals;
+  }
 
   /** `GET /api/dev/workstations`. */
   public listDevWorkstations(
@@ -52,7 +57,10 @@ export class DevWorkstations {
 
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => DevWorkstationResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          DevWorkstationResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -205,50 +213,5 @@ export class DevWorkstations {
       WorkstationSkillRegistriesResponseSerializer.parse,
       requestOptions
     );
-  }
-
-  /** `GET /api/dev/workstations/{id}/terminals`. */
-  public listDevWorkstationTerminals(
-    id: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<string[]> {
-    const request = new HyperfluidRequest("GET", "/api/dev/workstations/{id}/terminals");
-
-    request.setStyledPathParam("id", id, "simple", false);
-    return request.send(this.requestCtx, (json: any) => json, requestOptions);
-  }
-
-  /** `DELETE /api/dev/workstations/{id}/terminals/{name}`. */
-  public deleteDevWorkstationTerminal(
-    id: string,
-    name: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "DELETE",
-      "/api/dev/workstations/{id}/terminals/{name}"
-    );
-
-    request.setStyledPathParam("id", id, "simple", false);
-    request.setPathParam("name", name);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
-  }
-
-  /** `PATCH /api/dev/workstations/{id}/terminals/{name}`. */
-  public updateDevWorkstationTerminal(
-    id: string,
-    name: string,
-    renameTerminalRequest: RenameTerminalRequest,
-    requestOptions?: RequestOptions
-  ): APIPromise<string[]> {
-    const request = new HyperfluidRequest(
-      "PATCH",
-      "/api/dev/workstations/{id}/terminals/{name}"
-    );
-
-    request.setStyledPathParam("id", id, "simple", false);
-    request.setPathParam("name", name);
-    request.setBody(RenameTerminalRequestSerializer.serialize(renameTerminalRequest));
-    return request.send(this.requestCtx, (json: any) => json, requestOptions);
   }
 }

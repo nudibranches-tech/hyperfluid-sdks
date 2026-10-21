@@ -1,5 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type SetupOutcome, SetupOutcomeSerializer } from "./setupOutcome.js";
 
 export interface DevWorkstationSetupReportResponse {
@@ -23,7 +31,8 @@ export interface DevWorkstationSetupReportResponse {
 
 /** Converts `DevWorkstationSetupReportResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DevWorkstationSetupReportResponseSerializer = {
-  parse(json: any): DevWorkstationSetupReportResponse {
+  parse(json: any, path = "$"): DevWorkstationSetupReportResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "exit_code",
@@ -34,13 +43,30 @@ export const DevWorkstationSetupReportResponseSerializer = {
         "script_output",
         "started_at",
       ]),
-      exitCode: json["exit_code"],
-      finishedAt: json["finished_at"],
-      message: json["message"],
-      outcome: SetupOutcomeSerializer.parse(json["outcome"]),
-      outputTruncated: json["output_truncated"],
-      scriptOutput: json["script_output"],
-      startedAt: json["started_at"],
+      exitCode:
+        json["exit_code"] != null
+          ? decodeInteger(json["exit_code"], path, "exit_code")
+          : json["exit_code"],
+      finishedAt:
+        json["finished_at"] != null
+          ? decodeString(json["finished_at"], path, "finished_at")
+          : json["finished_at"],
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      outcome: SetupOutcomeSerializer.parse(json["outcome"], decodePath(path, "outcome")),
+      outputTruncated: decodeBoolean(json["output_truncated"], path, "output_truncated"),
+      scriptOutput: decodeList(
+        json["script_output"],
+        path,
+        "script_output",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      startedAt:
+        json["started_at"] != null
+          ? decodeString(json["started_at"], path, "started_at")
+          : json["started_at"],
     };
   },
 

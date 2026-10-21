@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * One image attached to a user turn. The BFF re-encodes it as the `data:`
  * URL `file` part opencode expects — verified on opencode 1.18.18: a
@@ -21,12 +22,16 @@ export interface MessageAttachment {
 
 /** Converts `MessageAttachment` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MessageAttachmentSerializer = {
-  parse(json: any): MessageAttachment {
+  parse(json: any, path = "$"): MessageAttachment {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "filename", "mime"]),
-      data: json["data"],
-      filename: json["filename"],
-      mime: json["mime"],
+      data: decodeString(json["data"], path, "data"),
+      filename:
+        json["filename"] != null
+          ? decodeString(json["filename"], path, "filename")
+          : json["filename"],
+      mime: decodeString(json["mime"], path, "mime"),
     };
   },
 

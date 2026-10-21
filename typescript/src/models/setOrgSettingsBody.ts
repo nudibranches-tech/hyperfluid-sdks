@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 
 export interface SetOrgSettingsBody {
   scanIntervalHours?: number | null | undefined;
@@ -7,10 +8,14 @@ export interface SetOrgSettingsBody {
 
 /** Converts `SetOrgSettingsBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SetOrgSettingsBodySerializer = {
-  parse(json: any): SetOrgSettingsBody {
+  parse(json: any, path = "$"): SetOrgSettingsBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["scan_interval_hours"]),
-      scanIntervalHours: json["scan_interval_hours"],
+      scanIntervalHours:
+        json["scan_interval_hours"] != null
+          ? decodeInteger(json["scan_interval_hours"], path, "scan_interval_hours")
+          : json["scan_interval_hours"],
     };
   },
 

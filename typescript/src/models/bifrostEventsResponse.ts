@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type BifrostEventDto, BifrostEventDtoSerializer } from "./bifrostEventDto.js";
 import { type MetricsRange, MetricsRangeSerializer } from "./metricsRange.js";
 
@@ -14,14 +21,24 @@ export interface BifrostEventsResponse {
 
 /** Converts `BifrostEventsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BifrostEventsResponseSerializer = {
-  parse(json: any): BifrostEventsResponse {
+  parse(json: any, path = "$"): BifrostEventsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["end", "events", "next_cursor", "range", "start"]),
-      end: json["end"],
-      events: json["events"].map((item: any) => BifrostEventDtoSerializer.parse(item)),
-      nextCursor: json["next_cursor"],
-      range: MetricsRangeSerializer.parse(json["range"]),
-      start: json["start"],
+      end: decodeInteger(json["end"], path, "end"),
+      events: decodeList(
+        json["events"],
+        path,
+        "events",
+        (item: any, p: string, i: number) =>
+          BifrostEventDtoSerializer.parse(item, decodePath(p, i))
+      ),
+      nextCursor:
+        json["next_cursor"] != null
+          ? decodeString(json["next_cursor"], path, "next_cursor")
+          : json["next_cursor"],
+      range: MetricsRangeSerializer.parse(json["range"], decodePath(path, "range")),
+      start: decodeInteger(json["start"], path, "start"),
     };
   },
 

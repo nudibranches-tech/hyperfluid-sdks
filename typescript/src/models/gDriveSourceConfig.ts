@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SecretRef, SecretRefSerializer } from "./secretRef.js";
 /** GDrive source configuration */
 export interface GDriveSourceConfig {
@@ -22,7 +23,8 @@ export interface GDriveSourceConfig {
 
 /** Converts `GDriveSourceConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GDriveSourceConfigSerializer = {
-  parse(json: any): GDriveSourceConfig {
+  parse(json: any, path = "$"): GDriveSourceConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "prefix",
@@ -31,14 +33,30 @@ export const GDriveSourceConfigSerializer = {
         "service_account_email",
         "shared_drive_id",
       ]),
-      prefix: json["prefix"],
-      privateKey: json["private_key"],
+      prefix:
+        json["prefix"] != null
+          ? decodeString(json["prefix"], path, "prefix")
+          : json["prefix"],
+      privateKey:
+        json["private_key"] != null
+          ? decodeString(json["private_key"], path, "private_key")
+          : json["private_key"],
       privateKeySecret:
         json["private_key_secret"] != null
-          ? SecretRefSerializer.parse(json["private_key_secret"])
+          ? SecretRefSerializer.parse(
+              json["private_key_secret"],
+              decodePath(path, "private_key_secret")
+            )
           : json["private_key_secret"],
-      serviceAccountEmail: json["service_account_email"],
-      sharedDriveId: json["shared_drive_id"],
+      serviceAccountEmail: decodeString(
+        json["service_account_email"],
+        path,
+        "service_account_email"
+      ),
+      sharedDriveId:
+        json["shared_drive_id"] != null
+          ? decodeString(json["shared_drive_id"], path, "shared_drive_id")
+          : json["shared_drive_id"],
     };
   },
 

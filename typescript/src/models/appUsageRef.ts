@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Reference to a ContainerApp that has a custom domain under this apex.
  *
@@ -17,12 +18,16 @@ export interface AppUsageRef {
 
 /** Converts `AppUsageRef` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AppUsageRefSerializer = {
-  parse(json: any): AppUsageRef {
+  parse(json: any, path = "$"): AppUsageRef {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["containerAppId", "fqdn", "name"]),
-      containerAppId: json["containerAppId"],
-      fqdn: json["fqdn"],
-      name: json["name"],
+      containerAppId:
+        json["containerAppId"] != null
+          ? decodeString(json["containerAppId"], path, "containerAppId")
+          : json["containerAppId"],
+      fqdn: decodeString(json["fqdn"], path, "fqdn"),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

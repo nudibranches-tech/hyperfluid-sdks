@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * One task pod of a `NextflowRun` - a pod `nf-k8s` created for one process
  * invocation, labelled with the run (ADR-0050 §3).
@@ -34,7 +34,8 @@ export interface NextflowRunTaskResponse {
 
 /** Converts `NextflowRunTaskResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NextflowRunTaskResponseSerializer = {
-  parse(json: any): NextflowRunTaskResponse {
+  parse(json: any, path = "$"): NextflowRunTaskResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "exit_code",
@@ -48,22 +49,38 @@ export const NextflowRunTaskResponseSerializer = {
         "started_at",
         "task_name",
       ]),
-      exitCode: json["exit_code"],
+      exitCode:
+        json["exit_code"] != null
+          ? decodeInteger(json["exit_code"], path, "exit_code")
+          : json["exit_code"],
       finishedAt:
         json["finished_at"] != null
-          ? parseDateTime(json["finished_at"])
+          ? decodeDateTime(json["finished_at"], path, "finished_at")
           : json["finished_at"],
-      message: json["message"],
-      name: json["name"],
-      node: json["node"],
-      phase: json["phase"],
-      process: json["process"],
-      reason: json["reason"],
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      name: decodeString(json["name"], path, "name"),
+      node:
+        json["node"] != null ? decodeString(json["node"], path, "node") : json["node"],
+      phase: decodeString(json["phase"], path, "phase"),
+      process:
+        json["process"] != null
+          ? decodeString(json["process"], path, "process")
+          : json["process"],
+      reason:
+        json["reason"] != null
+          ? decodeString(json["reason"], path, "reason")
+          : json["reason"],
       startedAt:
         json["started_at"] != null
-          ? parseDateTime(json["started_at"])
+          ? decodeDateTime(json["started_at"], path, "started_at")
           : json["started_at"],
-      taskName: json["task_name"],
+      taskName:
+        json["task_name"] != null
+          ? decodeString(json["task_name"], path, "task_name")
+          : json["task_name"],
     };
   },
 

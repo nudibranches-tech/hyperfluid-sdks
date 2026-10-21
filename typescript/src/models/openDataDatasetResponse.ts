@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type OpenDataColumnResponse,
   OpenDataColumnResponseSerializer,
 } from "./openDataColumnResponse.js";
@@ -20,7 +27,8 @@ export interface OpenDataDatasetResponse {
 
 /** Converts `OpenDataDatasetResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OpenDataDatasetResponseSerializer = {
-  parse(json: any): OpenDataDatasetResponse {
+  parse(json: any, path = "$"): OpenDataDatasetResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "columns",
@@ -34,18 +42,26 @@ export const OpenDataDatasetResponseSerializer = {
         "update_frequency",
         "url",
       ]),
-      columns: json["columns"].map((item: any) =>
-        OpenDataColumnResponseSerializer.parse(item)
+      columns: decodeList(
+        json["columns"],
+        path,
+        "columns",
+        (item: any, p: string, i: number) =>
+          OpenDataColumnResponseSerializer.parse(item, decodePath(p, i))
       ),
-      csvDelimiter: json["csv_delimiter"],
-      description: json["description"],
-      estimatedSizeMb: json["estimated_size_mb"],
-      id: json["id"],
-      license: json["license"],
-      name: json["name"],
-      provider: json["provider"],
-      updateFrequency: json["update_frequency"],
-      url: json["url"],
+      csvDelimiter: decodeString(json["csv_delimiter"], path, "csv_delimiter"),
+      description: decodeString(json["description"], path, "description"),
+      estimatedSizeMb: decodeInteger(
+        json["estimated_size_mb"],
+        path,
+        "estimated_size_mb"
+      ),
+      id: decodeString(json["id"], path, "id"),
+      license: decodeString(json["license"], path, "license"),
+      name: decodeString(json["name"], path, "name"),
+      provider: decodeString(json["provider"], path, "provider"),
+      updateFrequency: decodeString(json["update_frequency"], path, "update_frequency"),
+      url: decodeString(json["url"], path, "url"),
     };
   },
 

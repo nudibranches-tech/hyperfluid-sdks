@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type OpenDataDatasetResponse,
   OpenDataDatasetResponseSerializer,
@@ -11,11 +12,16 @@ export interface OpenDataCatalogResponse {
 
 /** Converts `OpenDataCatalogResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OpenDataCatalogResponseSerializer = {
-  parse(json: any): OpenDataCatalogResponse {
+  parse(json: any, path = "$"): OpenDataCatalogResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["datasets"]),
-      datasets: json["datasets"].map((item: any) =>
-        OpenDataDatasetResponseSerializer.parse(item)
+      datasets: decodeList(
+        json["datasets"],
+        path,
+        "datasets",
+        (item: any, p: string, i: number) =>
+          OpenDataDatasetResponseSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /** Request body to create or fully replace an `EgressAllowlist`. */
 export interface CreateOrUpdateEgressAllowlistRequest {
   description?: string | null | undefined;
@@ -19,13 +20,23 @@ export interface CreateOrUpdateEgressAllowlistRequest {
 
 /** Converts `CreateOrUpdateEgressAllowlistRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateOrUpdateEgressAllowlistRequestSerializer = {
-  parse(json: any): CreateOrUpdateEgressAllowlistRequest {
+  parse(json: any, path = "$"): CreateOrUpdateEgressAllowlistRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["description", "display_name", "fqdns", "name"]),
-      description: json["description"],
-      displayName: json["display_name"],
-      fqdns: json["fqdns"],
-      name: json["name"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName:
+        json["display_name"] != null
+          ? decodeString(json["display_name"], path, "display_name")
+          : json["display_name"],
+      fqdns: decodeList(json["fqdns"], path, "fqdns", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      name:
+        json["name"] != null ? decodeString(json["name"], path, "name") : json["name"],
     };
   },
 

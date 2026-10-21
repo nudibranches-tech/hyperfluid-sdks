@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type DataDockCatalogKind,
   DataDockCatalogKindSerializer,
@@ -46,7 +47,8 @@ export interface TrinoConnectorDescriptorResponse {
 
 /** Converts `TrinoConnectorDescriptorResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TrinoConnectorDescriptorResponseSerializer = {
-  parse(json: any): TrinoConnectorDescriptorResponse {
+  parse(json: any, path = "$"): TrinoConnectorDescriptorResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "catalog_kind",
@@ -58,13 +60,20 @@ export const TrinoConnectorDescriptorResponseSerializer = {
       ]),
       catalogKind:
         json["catalog_kind"] != null
-          ? DataDockCatalogKindSerializer.parse(json["catalog_kind"])
+          ? DataDockCatalogKindSerializer.parse(
+              json["catalog_kind"],
+              decodePath(path, "catalog_kind")
+            )
           : json["catalog_kind"],
-      connectorKind: json["connector_kind"],
-      docsUrl: json["docs_url"],
-      family: json["family"],
+      connectorKind: decodeString(json["connector_kind"], path, "connector_kind"),
+      docsUrl: decodeString(json["docs_url"], path, "docs_url"),
+      family: decodeString(json["family"], path, "family"),
       paramsSchema: json["params_schema"],
-      supportsManagedCredentials: json["supports_managed_credentials"],
+      supportsManagedCredentials: decodeBoolean(
+        json["supports_managed_credentials"],
+        path,
+        "supports_managed_credentials"
+      ),
     };
   },
 

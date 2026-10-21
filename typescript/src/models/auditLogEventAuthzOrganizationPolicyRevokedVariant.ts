@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type AuthzOrganizationPolicyRevokedLog,
   AuthzOrganizationPolicyRevokedLogSerializer,
@@ -16,11 +17,22 @@ export interface AuditLogEventAuthzOrganizationPolicyRevokedVariant {
 
 /** Converts `AuditLogEventAuthzOrganizationPolicyRevokedVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventAuthzOrganizationPolicyRevokedVariantSerializer = {
-  parse(json: any): AuditLogEventAuthzOrganizationPolicyRevokedVariant {
+  parse(json: any, path = "$"): AuditLogEventAuthzOrganizationPolicyRevokedVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "type"]),
-      data: AuthzOrganizationPolicyRevokedLogSerializer.parse(json["data"]),
-      type: json["type"] ?? "authz_organization_policy_revoked",
+      data: AuthzOrganizationPolicyRevokedLogSerializer.parse(
+        json["data"],
+        decodePath(path, "data")
+      ),
+      type:
+        json["type"] != null
+          ? (decodeString(
+              json["type"],
+              path,
+              "type"
+            ) as "authz_organization_policy_revoked")
+          : "authz_organization_policy_revoked",
     };
   },
 

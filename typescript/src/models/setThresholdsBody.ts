@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 
 export interface SetThresholdsBody {
   criticalPct: number;
@@ -8,11 +9,12 @@ export interface SetThresholdsBody {
 
 /** Converts `SetThresholdsBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SetThresholdsBodySerializer = {
-  parse(json: any): SetThresholdsBody {
+  parse(json: any, path = "$"): SetThresholdsBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["critical_pct", "warning_pct"]),
-      criticalPct: json["critical_pct"],
-      warningPct: json["warning_pct"],
+      criticalPct: decodeInteger(json["critical_pct"], path, "critical_pct"),
+      warningPct: decodeInteger(json["warning_pct"], path, "warning_pct"),
     };
   },
 

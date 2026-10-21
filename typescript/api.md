@@ -7,7 +7,11 @@ resource. Each method also takes a last `requestOptions?: RequestOptions` argume
 `APIPromise`, awaited for the body or asked for the response with `.withResponse()`. Models are
 in [`src/models`](src/models).
 
-[Accept invitation](#accept-invitation) · [Ai agents](#ai-agents) · [Airflow connections](#airflow-connections) · [Airflows](#airflows) · [Alert rules](#alert-rules) · [Alerting settings](#alerting-settings) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Atlas](#atlas) · [Audit logs](#audit-logs) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create signup request](#create-signup-request) · [Dagsters](#dagsters) · [Dashboards](#dashboards) · [Data docks](#data-docks) · [Decline invitation](#decline-invitation) · [Dev workstations](#dev-workstations) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress allowlists](#dev-workstations-egress-allowlists) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Domain verifications](#domain-verifications) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Hf key value caches](#hf-key-value-caches) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg optimize](#iceberg-optimize) · [Identity providers](#identity-providers) · [Kafka services](#kafka-services) · [Kafka topics](#kafka-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql imports](#managed-postgresql-imports) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Newsletter](#newsletter) · [Nextflow](#nextflow) · [Ontology](#ontology) · [Open data](#open-data) · [Org storage](#org-storage) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry](#registry) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security api](#security-api) · [Service accounts](#service-accounts) · [Service links](#service-links) · [Shared models](#shared-models) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Table classifications](#table-classifications) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [User attributes](#user-attributes) · [Verify signup request](#verify-signup-request) · [Workload security](#workload-security) · [Workstation templates](#workstation-templates)
+List methods return a `PagePromise`. Awaited, it gives the first `Page`: the response body, its
+properties read on the page, with `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`.
+Iterated with `for await`, it yields every item of every page.
+
+[Accept invitation](#accept-invitation) · [Ai agents](#ai-agents) · [Ai agents sessions](#ai-agents-sessions) · [Airflow connections](#airflow-connections) · [Airflows](#airflows) · [Airflows pods](#airflows-pods) · [Alert rules](#alert-rules) · [Alert rules rules](#alert-rules-rules) · [Alerting settings](#alerting-settings) · [Alerting settings bindings](#alerting-settings-bindings) · [Alerting settings channels](#alerting-settings-channels) · [Alerting settings thresholds](#alerting-settings-thresholds) · [Api keys](#api-keys) · [App instances](#app-instances) · [App templates](#app-templates) · [Atlas](#atlas) · [Atlas entries](#atlas-entries) · [Audit logs](#audit-logs) · [Audit logs security decisions](#audit-logs-security-decisions) · [Authorization](#authorization) · [Backup targets](#backup-targets) · [Bifrost](#bifrost) · [Buckets](#buckets) · [Buckets archive operations](#buckets-archive-operations) · [Buckets objects](#buckets-objects) · [Changelogs](#changelogs) · [Check name availability](#check-name-availability) · [Ci runners](#ci-runners) · [Cli](#cli) · [Compute docks](#compute-docks) · [Console config](#console-config) · [Container apps](#container-apps) · [Container apps crd](#container-apps-crd) · [Container apps pods](#container-apps-pods) · [Container apps git source](#container-apps-git-source) · [Container apps git source container apps](#container-apps-git-source-container-apps) · [Container apps git source container apps image source](#container-apps-git-source-container-apps-image-source) · [Container apps git source harbors](#container-apps-git-source-harbors) · [Container apps git source harbors container apps](#container-apps-git-source-harbors-container-apps) · [Converters](#converters) · [Crate hf console inbound http handlers data containers iceberg clone table](#crate-hf-console-inbound-http-handlers-data-containers-iceberg-clone-table) · [Crate hf console inbound http handlers data docks data containers handlers](#crate-hf-console-inbound-http-handlers-data-docks-data-containers-handlers) · [Create invitation](#create-invitation) · [Create signup request](#create-signup-request) · [Dashboards](#dashboards) · [Dashboards versions](#dashboards-versions) · [Data docks](#data-docks) · [Data docks catalog](#data-docks-catalog) · [Decline invitation](#decline-invitation) · [Dev workstations](#dev-workstations) · [Dev workstations terminals](#dev-workstations-terminals) · [Dev workstations agent chat](#dev-workstations-agent-chat) · [Dev workstations agent chat permission policy](#dev-workstations-agent-chat-permission-policy) · [Dev workstations agent chat questions](#dev-workstations-agent-chat-questions) · [Dev workstations agent chat sessions](#dev-workstations-agent-chat-sessions) · [Dev workstations agent chat sessions messages](#dev-workstations-agent-chat-sessions-messages) · [Dev workstations agent chat workspaces](#dev-workstations-agent-chat-workspaces) · [Dev workstations ai](#dev-workstations-ai) · [Dev workstations audit](#dev-workstations-audit) · [Dev workstations egress allowlists](#dev-workstations-egress-allowlists) · [Dev workstations egress flows](#dev-workstations-egress-flows) · [Dev workstations files](#dev-workstations-files) · [Dev workstations forgejo](#dev-workstations-forgejo) · [Dev workstations git ops](#dev-workstations-git-ops) · [Dev workstations metrics](#dev-workstations-metrics) · [Dev workstations preview ports](#dev-workstations-preview-ports) · [Dev workstations preview proxy](#dev-workstations-preview-proxy) · [Dev workstations repositories](#dev-workstations-repositories) · [Dev workstations scm](#dev-workstations-scm) · [Dev workstations skill registries](#dev-workstations-skill-registries) · [Dev workstations skill registries skills](#dev-workstations-skill-registries-skills) · [Domain verifications](#domain-verifications) · [Faker create schema](#faker-create-schema) · [Faker create table](#faker-create-table) · [Faker create table structured](#faker-create-table-structured) · [Faker delete schema](#faker-delete-schema) · [Faker delete schema preview](#faker-delete-schema-preview) · [Faker delete table](#faker-delete-table) · [Faker delete table preview](#faker-delete-table-preview) · [Faker get field types](#faker-get-field-types) · [Faker get schemas](#faker-get-schemas) · [Faker get table](#faker-get-table) · [Faker get tables](#faker-get-tables) · [Faker update table](#faker-update-table) · [Forgejo runners](#forgejo-runners) · [Get data container](#get-data-container) · [Get invitation preview](#get-invitation-preview) · [Get signup page copy](#get-signup-page-copy) · [Git hub runners](#git-hub-runners) · [Handlers](#handlers) · [Harbors](#harbors) · [Harbors crd](#harbors-crd) · [Hf key value caches](#hf-key-value-caches) · [Iceberg create iceberg data container](#iceberg-create-iceberg-data-container) · [Iceberg create schema](#iceberg-create-schema) · [Iceberg create table](#iceberg-create-table) · [Iceberg delete schema](#iceberg-delete-schema) · [Iceberg delete table](#iceberg-delete-table) · [Iceberg get iceberg data container](#iceberg-get-iceberg-data-container) · [Iceberg get schemas](#iceberg-get-schemas) · [Iceberg get table columns](#iceberg-get-table-columns) · [Iceberg get tables](#iceberg-get-tables) · [Iceberg health](#iceberg-health) · [Iceberg health scan api](#iceberg-health-scan-api) · [Iceberg optimize](#iceberg-optimize) · [Iceberg optimize runs](#iceberg-optimize-runs) · [Identity providers](#identity-providers) · [Kafka services](#kafka-services) · [Kafka topics](#kafka-topics) · [List identity providers](#list-identity-providers) · [List invitations](#list-invitations) · [Llm credits](#llm-credits) · [Llm credits budgets](#llm-credits-budgets) · [Managed postgre sq ls](#managed-postgre-sq-ls) · [Managed postgre sq ls harbors](#managed-postgre-sq-ls-harbors) · [Managed postgre sq ls harbors managed postgresqls](#managed-postgre-sq-ls-harbors-managed-postgresqls) · [Managed postgre sq ls managed postgresqls](#managed-postgre-sq-ls-managed-postgresqls) · [Managed postgre sql users](#managed-postgre-sql-users) · [Managed postgresql backups](#managed-postgresql-backups) · [Managed postgresql imports](#managed-postgresql-imports) · [Model catalog](#model-catalog) · [Model serving](#model-serving) · [Monitoring](#monitoring) · [Monitoring bifrost](#monitoring-bifrost) · [Monitoring compute docks](#monitoring-compute-docks) · [Monitoring container apps](#monitoring-container-apps) · [Monitoring container apps custom metrics](#monitoring-container-apps-custom-metrics) · [Monitoring data docks](#monitoring-data-docks) · [Monitoring dev workstations](#monitoring-dev-workstations) · [Monitoring harbors](#monitoring-harbors) · [Monitoring harbors github runners](#monitoring-harbors-github-runners) · [Monitoring hf key value caches](#monitoring-hf-key-value-caches) · [Monitoring kafka services](#monitoring-kafka-services) · [Monitoring managed postgresqls](#monitoring-managed-postgresqls) · [Monitoring model servings](#monitoring-model-servings) · [Nextflow](#nextflow) · [Nextflow runs](#nextflow-runs) · [Nextflow runs tasks](#nextflow-runs-tasks) · [Ontology](#ontology) · [Ontology action types](#ontology-action-types) · [Ontology link types](#ontology-link-types) · [Ontology object types](#ontology-object-types) · [Ontology object types instances](#ontology-object-types-instances) · [Ontology properties](#ontology-properties) · [Open data](#open-data) · [Org storage](#org-storage) · [Org storage harbors](#org-storage-harbors) · [Org storage harbors zones](#org-storage-harbors-zones) · [Org storage zones](#org-storage-zones) · [Organization features](#organization-features) · [Organizations](#organizations) · [Orgs](#orgs) · [Orgs data docks](#orgs-data-docks) · [Petite requete](#petite-requete) · [Pipelines](#pipelines) · [Pipelines runs](#pipelines-runs) · [Pipelines stats api](#pipelines-stats-api) · [Postgresql create postgresql data container](#postgresql-create-postgresql-data-container) · [Postgresql get postgresql data container](#postgresql-get-postgresql-data-container) · [Quotas](#quotas) · [Redeem invitation](#redeem-invitation) · [Register invitation](#register-invitation) · [Registries](#registries) · [Registry projects](#registry-projects) · [Registry views](#registry-views) · [Registry views projects](#registry-views-projects) · [Registry views projects images](#registry-views-projects-images) · [Resend invitation](#resend-invitation) · [Revoke invitation](#revoke-invitation) · [S3 long lived keys](#s3-long-lived-keys) · [S3 long lived keys s3 keys](#s3-long-lived-keys-s3-keys) · [S3 sessions](#s3-sessions) · [Sapience resources](#sapience-resources) · [Secrets](#secrets) · [Security api](#security-api) · [Security settings](#security-settings) · [Security policies](#security-policies) · [Service accounts](#service-accounts) · [Service accounts attributes](#service-accounts-attributes) · [Service accounts crd](#service-accounts-crd) · [Service links](#service-links) · [Shared models](#shared-models) · [Super catalog exposure handlers](#super-catalog-exposure-handlers) · [Super catalog handlers](#super-catalog-handlers) · [Super data access handlers](#super-data-access-handlers) · [Super internet exposure handlers](#super-internet-exposure-handlers) · [Super organizations list users](#super-organizations-list-users) · [Super resource groups handlers](#super-resource-groups-handlers) · [Super search handlers](#super-search-handlers) · [Support](#support) · [Support tickets](#support-tickets) · [Support tickets messages](#support-tickets-messages) · [Table classifications](#table-classifications) · [Terraform registry](#terraform-registry) · [Token usage](#token-usage) · [Token usage timeseries](#token-usage-timeseries) · [Trino connectors](#trino-connectors) · [Unified catalog](#unified-catalog) · [User attributes](#user-attributes) · [Verify signup request](#verify-signup-request) · [Virtual machine users](#virtual-machine-users) · [Virtual machines](#virtual-machines) · [Workload security](#workload-security) · [Workload security settings](#workload-security-settings) · [Workload security workloads](#workload-security-workloads) · [Workstation templates](#workstation-templates)
 
 ## Accept invitation
 
@@ -32,9 +36,16 @@ in [`src/models`](src/models).
 | `client.aiAgents.ask(organizationId: string, id: string, askAiAgentRequest: AskAiAgentRequest): APIPromise<AskAiAgentResponse>` | `POST /api/v1/organizations/{organization_id}/ai-agents/{id}/ask` | [`AskAiAgentResponse`](src/models/askAiAgentResponse.ts) |
 | `client.aiAgents.listMailStats(organizationId: string, id: string): APIPromise<AiAgentMailStatsResponse>` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/mail-stats` | [`AiAgentMailStatsResponse`](src/models/aiAgentMailStatsResponse.ts) |
 | `client.aiAgents.retrieveMemory(organizationId: string, id: string): APIPromise<AiAgentMemoryResponse>` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/memory` | [`AiAgentMemoryResponse`](src/models/aiAgentMemoryResponse.ts) |
-| `client.aiAgents.listSessions(organizationId: string, id: string): APIPromise<AiAgentSessionsResponse>` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions` | [`AiAgentSessionsResponse`](src/models/aiAgentSessionsResponse.ts) |
-| `client.aiAgents.retrieveSession(organizationId: string, id: string, sessionId: string): APIPromise<AiAgentSessionTurnsResponse>` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}` | [`AiAgentSessionTurnsResponse`](src/models/aiAgentSessionTurnsResponse.ts) |
-| `client.aiAgents.deleteSession(organizationId: string, id: string, sessionId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}` | nothing |
+
+### Ai agents sessions
+
+[`client.aiAgents.sessions`](src/api/aiAgentsSessions.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.aiAgents.sessions.list(organizationId: string, id: string): APIPromise<AiAgentSessionsResponse>` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions` | [`AiAgentSessionsResponse`](src/models/aiAgentSessionsResponse.ts) |
+| `client.aiAgents.sessions.retrieve(organizationId: string, id: string, sessionId: string): APIPromise<AiAgentSessionTurnsResponse>` | `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}` | [`AiAgentSessionTurnsResponse`](src/models/aiAgentSessionTurnsResponse.ts) |
+| `client.aiAgents.sessions.delete(organizationId: string, id: string, sessionId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}` | nothing |
 
 ## Airflow connections
 
@@ -60,11 +71,18 @@ in [`src/models`](src/models).
 | `client.airflows.deleteCrd(organizationId: string, instanceId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/airflows/{instance_id}/crd` | nothing |
 | `client.airflows.updateCrd(organizationId: string, instanceId: string, patchAirflowCrdRequestBody: PatchAirflowCrdRequestBody): APIPromise<void>` | `PATCH /api/v1/organizations/{organization_id}/airflows/{instance_id}/crd` | nothing |
 | `client.airflows.listLogs(organizationId: string, instanceId: string, options?: AirflowsListLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/logs` | event stream |
-| `client.airflows.listPods(organizationId: string, instanceId: string): APIPromise<AirflowPodResponse[]>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods` | [`AirflowPodResponse`](src/models/airflowPodResponse.ts) list |
-| `client.airflows.listPodLogs(organizationId: string, instanceId: string, podName: string, options?: AirflowsListPodLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs` | event stream |
 | `client.airflows.restart(organizationId: string, instanceId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/restart` | nothing |
 | `client.airflows.list(organizationId: string, harborId: string): APIPromise<AirflowResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows` | [`AirflowResponse`](src/models/airflowResponse.ts) list |
 | `client.airflows.createCrd(organizationId: string, harborId: string, createAirflowCrdRequestBody: CreateAirflowCrdRequestBody): APIPromise<AirflowResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows/crd` | [`AirflowResponse`](src/models/airflowResponse.ts) |
+
+### Airflows pods
+
+[`client.airflows.pods`](src/api/airflowsPods.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.airflows.pods.list(organizationId: string, instanceId: string): APIPromise<AirflowPodResponse[]>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods` | [`AirflowPodResponse`](src/models/airflowPodResponse.ts) list |
+| `client.airflows.pods.listLogs(organizationId: string, instanceId: string, podName: string, options?: AirflowsPodsListLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs` | event stream |
 
 ## Alert rules
 
@@ -73,10 +91,17 @@ in [`src/models`](src/models).
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.alertRules.listOrganizationAlertingAlertablePanels(organizationId: string): APIPromise<AlertablePanelDto[]>` | `GET /api/v1/organizations/{organization_id}/alerting/alertable-panels` | [`AlertablePanelDto`](src/models/alertablePanelDto.ts) list |
-| `client.alertRules.listOrganizationAlertingRules(organizationId: string): APIPromise<AlertRuleDto[]>` | `GET /api/v1/organizations/{organization_id}/alerting/rules` | [`AlertRuleDto`](src/models/alertRuleDto.ts) list |
-| `client.alertRules.createOrganizationAlertingRule(organizationId: string, alertRuleBody: AlertRuleBody): APIPromise<AlertRuleDto>` | `POST /api/v1/organizations/{organization_id}/alerting/rules` | [`AlertRuleDto`](src/models/alertRuleDto.ts) |
-| `client.alertRules.updateOrganizationAlertingRule(organizationId: string, ruleId: string, alertRuleBody: AlertRuleBody): APIPromise<AlertRuleDto>` | `PUT /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}` | [`AlertRuleDto`](src/models/alertRuleDto.ts) |
-| `client.alertRules.deleteOrganizationAlertingRule(organizationId: string, ruleId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}` | nothing |
+
+### Alert rules rules
+
+[`client.alertRules.rules`](src/api/alertRulesRules.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alertRules.rules.list(organizationId: string): APIPromise<AlertRuleDto[]>` | `GET /api/v1/organizations/{organization_id}/alerting/rules` | [`AlertRuleDto`](src/models/alertRuleDto.ts) list |
+| `client.alertRules.rules.create(organizationId: string, alertRuleBody: AlertRuleBody): APIPromise<AlertRuleDto>` | `POST /api/v1/organizations/{organization_id}/alerting/rules` | [`AlertRuleDto`](src/models/alertRuleDto.ts) |
+| `client.alertRules.rules.update(organizationId: string, ruleId: string, alertRuleBody: AlertRuleBody): APIPromise<AlertRuleDto>` | `PUT /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}` | [`AlertRuleDto`](src/models/alertRuleDto.ts) |
+| `client.alertRules.rules.delete(organizationId: string, ruleId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/alerting/rules/{rule_id}` | nothing |
 
 ## Alerting settings
 
@@ -84,17 +109,38 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.alertingSettings.listOrganizationAlertingBindings(organizationId: string): APIPromise<SignalBindingsDto[]>` | `GET /api/v1/organizations/{organization_id}/alerting/bindings` | [`SignalBindingsDto`](src/models/signalBindingsDto.ts) list |
-| `client.alertingSettings.updateOrganizationAlertingBinding(organizationId: string, signal: string, setBindingsBody: SetBindingsBody): APIPromise<void>` | `PUT /api/v1/organizations/{organization_id}/alerting/bindings/{signal}` | nothing |
-| `client.alertingSettings.listOrganizationAlertingChannels(organizationId: string): APIPromise<NotificationChannelDto[]>` | `GET /api/v1/organizations/{organization_id}/alerting/channels` | [`NotificationChannelDto`](src/models/notificationChannelDto.ts) list |
-| `client.alertingSettings.createOrganizationAlertingChannel(organizationId: string, channelBody: ChannelBody): APIPromise<NotificationChannelDto>` | `POST /api/v1/organizations/{organization_id}/alerting/channels` | [`NotificationChannelDto`](src/models/notificationChannelDto.ts) |
-| `client.alertingSettings.updateOrganizationAlertingChannel(organizationId: string, channelId: string, channelBody: ChannelBody): APIPromise<NotificationChannelDto>` | `PUT /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}` | [`NotificationChannelDto`](src/models/notificationChannelDto.ts) |
-| `client.alertingSettings.deleteOrganizationAlertingChannel(organizationId: string, channelId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}` | nothing |
-| `client.alertingSettings.testOrganizationAlertingChannel(organizationId: string, channelId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}/test` | nothing |
 | `client.alertingSettings.listOrganizationAlertingEvents(organizationId: string, options?: AlertingSettingsListOrganizationAlertingEventsOptions): APIPromise<AlertEventDto[]>` | `GET /api/v1/organizations/{organization_id}/alerting/events` | [`AlertEventDto`](src/models/alertEventDto.ts) list |
-| `client.alertingSettings.listOrganizationAlertingThresholds(organizationId: string): APIPromise<SignalThresholdsDto[]>` | `GET /api/v1/organizations/{organization_id}/alerting/thresholds` | [`SignalThresholdsDto`](src/models/signalThresholdsDto.ts) list |
-| `client.alertingSettings.updateOrganizationAlertingThreshold(organizationId: string, signal: string, setThresholdsBody: SetThresholdsBody): APIPromise<SignalThresholdsDto>` | `PUT /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}` | [`SignalThresholdsDto`](src/models/signalThresholdsDto.ts) |
-| `client.alertingSettings.deleteOrganizationAlertingThreshold(organizationId: string, signal: string): APIPromise<SignalThresholdsDto>` | `DELETE /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}` | [`SignalThresholdsDto`](src/models/signalThresholdsDto.ts) |
+
+### Alerting settings bindings
+
+[`client.alertingSettings.bindings`](src/api/alertingSettingsBindings.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alertingSettings.bindings.list(organizationId: string): APIPromise<SignalBindingsDto[]>` | `GET /api/v1/organizations/{organization_id}/alerting/bindings` | [`SignalBindingsDto`](src/models/signalBindingsDto.ts) list |
+| `client.alertingSettings.bindings.update(organizationId: string, signal: string, setBindingsBody: SetBindingsBody): APIPromise<void>` | `PUT /api/v1/organizations/{organization_id}/alerting/bindings/{signal}` | nothing |
+
+### Alerting settings channels
+
+[`client.alertingSettings.channels`](src/api/alertingSettingsChannels.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alertingSettings.channels.list(organizationId: string): APIPromise<NotificationChannelDto[]>` | `GET /api/v1/organizations/{organization_id}/alerting/channels` | [`NotificationChannelDto`](src/models/notificationChannelDto.ts) list |
+| `client.alertingSettings.channels.create(organizationId: string, channelBody: ChannelBody): APIPromise<NotificationChannelDto>` | `POST /api/v1/organizations/{organization_id}/alerting/channels` | [`NotificationChannelDto`](src/models/notificationChannelDto.ts) |
+| `client.alertingSettings.channels.update(organizationId: string, channelId: string, channelBody: ChannelBody): APIPromise<NotificationChannelDto>` | `PUT /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}` | [`NotificationChannelDto`](src/models/notificationChannelDto.ts) |
+| `client.alertingSettings.channels.delete(organizationId: string, channelId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}` | nothing |
+| `client.alertingSettings.channels.test(organizationId: string, channelId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}/test` | nothing |
+
+### Alerting settings thresholds
+
+[`client.alertingSettings.thresholds`](src/api/alertingSettingsThresholds.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.alertingSettings.thresholds.list(organizationId: string): APIPromise<SignalThresholdsDto[]>` | `GET /api/v1/organizations/{organization_id}/alerting/thresholds` | [`SignalThresholdsDto`](src/models/signalThresholdsDto.ts) list |
+| `client.alertingSettings.thresholds.update(organizationId: string, signal: string, setThresholdsBody: SetThresholdsBody): APIPromise<SignalThresholdsDto>` | `PUT /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}` | [`SignalThresholdsDto`](src/models/signalThresholdsDto.ts) |
+| `client.alertingSettings.thresholds.delete(organizationId: string, signal: string): APIPromise<SignalThresholdsDto>` | `DELETE /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}` | [`SignalThresholdsDto`](src/models/signalThresholdsDto.ts) |
 
 ## Api keys
 
@@ -138,12 +184,19 @@ in [`src/models`](src/models).
 | `client.atlas.retrieveOrganizationDocArticle(organizationId: string, docId: string, options?: AtlasRetrieveOrganizationDocArticleOptions): APIPromise<AtlasArticle>` | `GET /api/v1/organizations/{organization_id}/docs/articles/{doc_id}` | [`AtlasArticle`](src/models/atlasArticle.ts) |
 | `client.atlas.retrieveOrganizationDocAsset(organizationId: string, assetId: string): APIPromise<Uint8Array>` | `GET /api/v1/organizations/{organization_id}/docs/assets/{asset_id}` | bytes |
 | `client.atlas.docsAssistantOrganization(organizationId: string, atlasAssistantRequest: AtlasAssistantRequest): APIPromise<AtlasAssistantResponse>` | `POST /api/v1/organizations/{organization_id}/docs/assistant` | [`AtlasAssistantResponse`](src/models/atlasAssistantResponse.ts) |
-| `client.atlas.updateOrganizationDocEntry(organizationId: string, entryId: string, atlasSaveEntry: AtlasSaveEntry): APIPromise<AtlasEntry>` | `PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}` | [`AtlasEntry`](src/models/atlasEntry.ts) |
-| `client.atlas.deleteOrganizationDocEntry(organizationId: string, entryId: string, options: AtlasDeleteOrganizationDocEntryOptions): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}` | nothing |
-| `client.atlas.listOrganizationDocEntryHistory(organizationId: string, entryId: string, options?: AtlasListOrganizationDocEntryHistoryOptions): APIPromise<AtlasProcedureRevision[]>` | `GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history` | [`AtlasProcedureRevision`](src/models/atlasProcedureRevision.ts) list |
 | `client.atlas.retrieveOrganizationDocsManifest(organizationId: string, options?: AtlasRetrieveOrganizationDocsManifestOptions): APIPromise<AtlasManifest>` | `GET /api/v1/organizations/{organization_id}/docs/manifest` | [`AtlasManifest`](src/models/atlasManifest.ts) |
 | `client.atlas.listOrganizationDocs(organizationId: string): APIPromise<AtlasWorkspace>` | `GET /api/v1/organizations/{organization_id}/docs/me` | [`AtlasWorkspace`](src/models/atlasWorkspace.ts) |
 | `client.atlas.docsSearchOrganization(organizationId: string, atlasSearchRequest: AtlasSearchRequest): APIPromise<AtlasSearchResponse>` | `POST /api/v1/organizations/{organization_id}/docs/search` | [`AtlasSearchResponse`](src/models/atlasSearchResponse.ts) |
+
+### Atlas entries
+
+[`client.atlas.entries`](src/api/atlasEntries.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.atlas.entries.update(organizationId: string, entryId: string, atlasSaveEntry: AtlasSaveEntry): APIPromise<AtlasEntry>` | `PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}` | [`AtlasEntry`](src/models/atlasEntry.ts) |
+| `client.atlas.entries.delete(organizationId: string, entryId: string, options: AtlasEntriesDeleteOptions): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}` | nothing |
+| `client.atlas.entries.listHistory(organizationId: string, entryId: string, options?: AtlasEntriesListHistoryOptions): APIPromise<AtlasProcedureRevision[]>` | `GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history` | [`AtlasProcedureRevision`](src/models/atlasProcedureRevision.ts) list |
 
 ## Audit logs
 
@@ -151,12 +204,19 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.auditLogs.getAuditLogsHandler(options: AuditLogsGetAuditLogsHandlerOptions): APIPromise<PaginatedResponseListAuditLogItem>` | `GET /api/v1/audit-logs` | [`PaginatedResponseListAuditLogItem`](src/models/paginatedResponseListAuditLogItem.ts) |
-| `client.auditLogs.getAuditLogHandler(organizationId: string, options?: AuditLogsGetAuditLogHandlerOptions): APIPromise<PaginatedResponseAuditEntry>` | `GET /api/v1/orgs/{organization_id}/audit-log` | [`PaginatedResponseAuditEntry`](src/models/paginatedResponseAuditEntry.ts) |
+| `client.auditLogs.getAuditLogsHandler(options: AuditLogsGetAuditLogsHandlerOptions): PagePromise<AuditLogPageListAuditLogItem, AuditLogPageListAuditLogItemDataItem>` | `GET /api/v1/audit-logs` | [`AuditLogPageListAuditLogItem`](src/models/auditLogPageListAuditLogItem.ts) pages of [`AuditLogPageListAuditLogItemDataItem`](src/models/auditLogPageListAuditLogItemDataItem.ts) |
+| `client.auditLogs.getAuditLogHandler(organizationId: string, options?: AuditLogsGetAuditLogHandlerOptions): PagePromise<AuditLogPageAuditEntry, AuditLogPageAuditEntryDataItem>` | `GET /api/v1/orgs/{organization_id}/audit-log` | [`AuditLogPageAuditEntry`](src/models/auditLogPageAuditEntry.ts) pages of [`AuditLogPageAuditEntryDataItem`](src/models/auditLogPageAuditEntryDataItem.ts) |
 | `client.auditLogs.retrieveFreshness(organizationId: string): APIPromise<AuditLogFreshness>` | `GET /api/v1/orgs/{organization_id}/audit-log/freshness` | [`AuditLogFreshness`](src/models/auditLogFreshness.ts) |
 | `client.auditLogs.retrieveLive(organizationId: string, options?: AuditLogsRetrieveLiveOptions): APIPromise<LiveAuditLog>` | `GET /api/v1/orgs/{organization_id}/audit-log/live` | [`LiveAuditLog`](src/models/liveAuditLog.ts) |
-| `client.auditLogs.listSecurityDecisions(organizationId: string, options?: AuditLogsListSecurityDecisionsOptions): APIPromise<ListSecurityDecisionsResponse>` | `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions` | [`ListSecurityDecisionsResponse`](src/models/listSecurityDecisionsResponse.ts) |
-| `client.auditLogs.retrieveSecurityDecisionsSummary(organizationId: string, options: AuditLogsRetrieveSecurityDecisionsSummaryOptions): APIPromise<SecuritySummaryResponse>` | `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary` | [`SecuritySummaryResponse`](src/models/securitySummaryResponse.ts) |
+
+### Audit logs security decisions
+
+[`client.auditLogs.securityDecisions`](src/api/auditLogsSecurityDecisions.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.auditLogs.securityDecisions.list(organizationId: string, options?: AuditLogsSecurityDecisionsListOptions): PagePromise<ListSecurityDecisionsResponse, SecurityDecisionLogResponse>` | `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions` | [`ListSecurityDecisionsResponse`](src/models/listSecurityDecisionsResponse.ts) pages of [`SecurityDecisionLogResponse`](src/models/securityDecisionLogResponse.ts) |
+| `client.auditLogs.securityDecisions.retrieveSummary(organizationId: string, options: AuditLogsSecurityDecisionsRetrieveSummaryOptions): APIPromise<SecuritySummaryResponse>` | `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary` | [`SecuritySummaryResponse`](src/models/securitySummaryResponse.ts) |
 
 ## Authorization
 
@@ -235,14 +295,29 @@ in [`src/models`](src/models).
 | `client.buckets.archiveImportAbortMultipart(harborId: string, bucketName: string, abortMultipartUploadRequest: AbortMultipartUploadRequest): APIPromise<void>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/abort-multipart` | nothing |
 | `client.buckets.archiveImportCompleteMultipart(harborId: string, bucketName: string, completeMultipartUploadRequest: CompleteMultipartUploadRequest): APIPromise<void>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/complete-multipart` | nothing |
 | `client.buckets.archiveImportPrepare(harborId: string, bucketName: string, prepareArchiveImportRequest: PrepareArchiveImportRequest): APIPromise<PrepareArchiveImportResponse>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare` | [`PrepareArchiveImportResponse`](src/models/prepareArchiveImportResponse.ts) |
-| `client.buckets.archiveOperations(harborId: string, bucketName: string, options?: BucketsArchiveOperationsOptions): APIPromise<BucketArchiveOperation[]>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations` | [`BucketArchiveOperation`](src/models/bucketArchiveOperation.ts) list |
-| `client.buckets.retrieveArchiveOperation(harborId: string, bucketName: string, operationId: string): APIPromise<BucketArchiveOperation>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}` | [`BucketArchiveOperation`](src/models/bucketArchiveOperation.ts) |
-| `client.buckets.downloadArchiveOperation(harborId: string, bucketName: string, operationId: string, options?: BucketsDownloadArchiveOperationOptions): APIPromise<ArchiveDownloadResponse>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download` | [`ArchiveDownloadResponse`](src/models/archiveDownloadResponse.ts) |
 | `client.buckets.listCredentials(harborId: string, bucketName: string): APIPromise<BucketCredentials>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials` | [`BucketCredentials`](src/models/bucketCredentials.ts) |
-| `client.buckets.listObjects(harborId: string, bucketName: string, options?: BucketsListObjectsOptions): APIPromise<BucketObjectListing>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | [`BucketObjectListing`](src/models/bucketObjectListing.ts) |
-| `client.buckets.deleteObjects(harborId: string, bucketName: string, options: BucketsDeleteObjectsOptions): APIPromise<void>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | nothing |
-| `client.buckets.downloadObject(harborId: string, bucketName: string, options: BucketsDownloadObjectOptions): APIPromise<Uint8Array>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download` | bytes |
-| `client.buckets.uploadObject(harborId: string, bucketName: string, options: BucketsUploadObjectOptions): APIPromise<void>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload` | nothing |
+
+### Buckets archive operations
+
+[`client.buckets.archiveOperations`](src/api/bucketsArchiveOperations.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.buckets.archiveOperations.list(harborId: string, bucketName: string, options?: BucketsArchiveOperationsListOptions): APIPromise<BucketArchiveOperation[]>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations` | [`BucketArchiveOperation`](src/models/bucketArchiveOperation.ts) list |
+| `client.buckets.archiveOperations.retrieve(harborId: string, bucketName: string, operationId: string): APIPromise<BucketArchiveOperation>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}` | [`BucketArchiveOperation`](src/models/bucketArchiveOperation.ts) |
+| `client.buckets.archiveOperations.download(harborId: string, bucketName: string, operationId: string, options?: BucketsArchiveOperationsDownloadOptions): APIPromise<ArchiveDownloadResponse>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download` | [`ArchiveDownloadResponse`](src/models/archiveDownloadResponse.ts) |
+
+### Buckets objects
+
+[`client.buckets.objects`](src/api/bucketsObjects.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.buckets.objects.list(harborId: string, bucketName: string, options?: BucketsObjectsListOptions): APIPromise<BucketObjectListing>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | [`BucketObjectListing`](src/models/bucketObjectListing.ts) |
+| `client.buckets.objects.delete(harborId: string, bucketName: string, options: BucketsObjectsDeleteOptions): APIPromise<void>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects` | nothing |
+| `client.buckets.objects.download(harborId: string, bucketName: string, options: BucketsObjectsDownloadOptions): APIPromise<Uint8Array>` | `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download` | bytes |
+| `client.buckets.objects.deletePrefix(harborId: string, bucketName: string, options: BucketsObjectsDeletePrefixOptions): APIPromise<DeletePrefixResult>` | `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/prefix` | [`DeletePrefixResult`](src/models/deletePrefixResult.ts) |
+| `client.buckets.objects.upload(harborId: string, bucketName: string, body: UploadBody, options: BucketsObjectsUploadOptions): APIPromise<void>` | `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload` | nothing |
 
 ## Changelogs
 
@@ -275,18 +350,6 @@ in [`src/models`](src/models).
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.cli.retrieveVersion(): APIPromise<CliVersionResponse>` | `GET /api/v1/cli/version` | [`CliVersionResponse`](src/models/cliVersionResponse.ts) |
-| `client.cli.downloadDarwinAarch64(): APIPromise<Uint8Array>` | `GET /downloads/hfctl-darwin-aarch64` | bytes |
-| `client.cli.downloadDarwinAarch64Sha256(): APIPromise<string>` | `GET /downloads/hfctl-darwin-aarch64.sha256` | text |
-| `client.cli.downloadDarwinX86(): APIPromise<Uint8Array>` | `GET /downloads/hfctl-darwin-x86_64` | bytes |
-| `client.cli.downloadDarwinX86Sha256(): APIPromise<string>` | `GET /downloads/hfctl-darwin-x86_64.sha256` | text |
-| `client.cli.downloadAarch64(): APIPromise<Uint8Array>` | `GET /downloads/hfctl-linux-aarch64` | bytes |
-| `client.cli.downloadAarch64Sha256(): APIPromise<string>` | `GET /downloads/hfctl-linux-aarch64.sha256` | text |
-| `client.cli.downloadX86(): APIPromise<Uint8Array>` | `GET /downloads/hfctl-linux-x86_64` | bytes |
-| `client.cli.downloadX86Sha256(): APIPromise<string>` | `GET /downloads/hfctl-linux-x86_64.sha256` | text |
-| `client.cli.downloadWindowsX86(): APIPromise<Uint8Array>` | `GET /downloads/hfctl-windows-x86_64.exe` | bytes |
-| `client.cli.downloadWindowsX86Sha256(): APIPromise<string>` | `GET /downloads/hfctl-windows-x86_64.exe.sha256` | text |
-| `client.cli.downloadInstallPs1(): APIPromise<string>` | `GET /downloads/install.ps1` | text |
-| `client.cli.downloadInstallSh(): APIPromise<string>` | `GET /downloads/install.sh` | text |
 
 ## Compute docks
 
@@ -320,18 +383,74 @@ in [`src/models`](src/models).
 | `client.containerApps.testOciLogin(organizationId: string, testOciLoginRequestBody: TestOciLoginRequestBody): APIPromise<TestOciLoginResponse>` | `POST /api/v1/organizations/{organization_id}/container-apps/test-oci-login` | [`TestOciLoginResponse`](src/models/testOciLoginResponse.ts) |
 | `client.containerApps.retrieve(organizationId: string, appId: string): APIPromise<ContainerAppResponse>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}` | [`ContainerAppResponse`](src/models/containerAppResponse.ts) |
 | `client.containerApps.update(organizationId: string, appId: string, patchContainerAppRequestBody: PatchContainerAppRequestBody): APIPromise<ContainerAppResponse>` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}` | [`ContainerAppResponse`](src/models/containerAppResponse.ts) |
-| `client.containerApps.retrieveCrd(organizationId: string, appId: string): APIPromise<ContainerAppCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | [`ContainerAppCrdSpecResponse`](src/models/containerAppCrdSpecResponse.ts) |
-| `client.containerApps.deleteCrd(organizationId: string, appId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
-| `client.containerApps.updateCrd(organizationId: string, appId: string, patchContainerAppCrdRequestBody: PatchContainerAppCrdRequestBody): APIPromise<void>` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
-| `client.containerApps.crdRestart(organizationId: string, appId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart` | nothing |
 | `client.containerApps.listLogs(organizationId: string, appId: string): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs` | event stream |
-| `client.containerApps.listPods(organizationId: string, appId: string): APIPromise<ContainerAppPodInfo[]>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods` | [`ContainerAppPodInfo`](src/models/containerAppPodInfo.ts) list |
-| `client.containerApps.listPodLogs(organizationId: string, appId: string, podName: string, options?: ContainerAppsListPodLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs` | event stream |
 | `client.containerApps.checkCustomDomainAvailability(organizationId: string, options: ContainerAppsCheckCustomDomainAvailabilityOptions): APIPromise<CustomDomainAvailabilityResponse>` | `GET /api/v1/organizations/{organization_id}/custom-domains/availability` | [`CustomDomainAvailabilityResponse`](src/models/customDomainAvailabilityResponse.ts) |
 | `client.containerApps.list(organizationId: string, harborId: string): APIPromise<ContainerAppResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps` | [`ContainerAppResponse`](src/models/containerAppResponse.ts) list |
-| `client.containerApps.createCrd(organizationId: string, harborId: string, createContainerAppCrdRequestBody: CreateContainerAppCrdRequestBody): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd` | nothing |
 | `client.containerApps.retrievePlatformUrl(organizationId: string, harborId: string, options: ContainerAppsRetrievePlatformUrlOptions): APIPromise<ContainerAppPlatformUrlResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url` | [`ContainerAppPlatformUrlResponse`](src/models/containerAppPlatformUrlResponse.ts) |
 | `client.containerApps.testImagePull(organizationId: string, harborId: string, testImagePullRequestBody: TestImagePullRequestBody): APIPromise<TestImagePullResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull` | [`TestImagePullResponse`](src/models/testImagePullResponse.ts) |
+
+### Container apps crd
+
+[`client.containerApps.crd`](src/api/containerAppsCrd.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.containerApps.crd.retrieve(organizationId: string, appId: string): APIPromise<ContainerAppCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | [`ContainerAppCrdSpecResponse`](src/models/containerAppCrdSpecResponse.ts) |
+| `client.containerApps.crd.delete(organizationId: string, appId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
+| `client.containerApps.crd.update(organizationId: string, appId: string, patchContainerAppCrdRequestBody: PatchContainerAppCrdRequestBody): APIPromise<void>` | `PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd` | nothing |
+| `client.containerApps.crd.restart(organizationId: string, appId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart` | nothing |
+| `client.containerApps.crd.create(organizationId: string, harborId: string, createContainerAppCrdRequestBody: CreateContainerAppCrdRequestBody): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd` | nothing |
+
+### Container apps pods
+
+[`client.containerApps.pods`](src/api/containerAppsPods.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.containerApps.pods.list(organizationId: string, appId: string): APIPromise<ContainerAppPodInfo[]>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods` | [`ContainerAppPodInfo`](src/models/containerAppPodInfo.ts) list |
+| `client.containerApps.pods.listLogs(organizationId: string, appId: string, podName: string, options?: ContainerAppsPodsListLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs` | event stream |
+
+## Container apps git source
+
+[`client.containerAppsGitSource`](src/api/containerAppsGitSource.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+### Container apps git source container apps
+
+[`client.containerAppsGitSource.containerApps`](src/api/containerAppsGitSourceContainerApps.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Container apps git source container apps image source
+
+[`client.containerAppsGitSource.containerApps.imageSource`](src/api/containerAppsGitSourceContainerAppsImageSource.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.containerAppsGitSource.containerApps.imageSource.check(organizationId: string, appId: string): APIPromise<CheckImageSourceResponse>` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/check` | [`CheckImageSourceResponse`](src/models/checkImageSourceResponse.ts) |
+| `client.containerAppsGitSource.containerApps.imageSource.detach(organizationId: string, appId: string, detachImageSourceRequest: DetachImageSourceRequest): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/detach` | nothing |
+| `client.containerAppsGitSource.containerApps.imageSource.sync(organizationId: string, appId: string, syncImageSourceRequest: SyncImageSourceRequest): APIPromise<SyncImageSourceResponse>` | `POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/sync` | [`SyncImageSourceResponse`](src/models/syncImageSourceResponse.ts) |
+| `client.containerAppsGitSource.containerApps.imageSource.listSyncs(organizationId: string, appId: string, options?: ContainerAppsGitSourceContainerAppsImageSourceListSyncsOptions): PagePromise<ImageSourceSyncsPage, SourceSyncEvent>` | `GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/syncs` | [`ImageSourceSyncsPage`](src/models/imageSourceSyncsPage.ts) pages of [`SourceSyncEvent`](src/models/sourceSyncEvent.ts) |
+
+### Container apps git source harbors
+
+[`client.containerAppsGitSource.harbors`](src/api/containerAppsGitSourceHarbors.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Container apps git source harbors container apps
+
+[`client.containerAppsGitSource.harbors.containerApps`](src/api/containerAppsGitSourceHarborsContainerApps.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.containerAppsGitSource.harbors.containerApps.imageSourceForgejoCredential(organizationId: string, harborId: string, linkForgejoCredentialRequest: LinkForgejoCredentialRequest): APIPromise<LinkForgejoCredentialResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/forgejo-credential` | [`LinkForgejoCredentialResponse`](src/models/linkForgejoCredentialResponse.ts) |
+| `client.containerAppsGitSource.harbors.containerApps.previewImageSource(organizationId: string, harborId: string, previewImageSourceRequest: PreviewImageSourceRequest): APIPromise<PreviewImageSourceResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/preview` | [`PreviewImageSourceResponse`](src/models/previewImageSourceResponse.ts) |
+| `client.containerAppsGitSource.harbors.containerApps.testGitCredential(organizationId: string, harborId: string, testGitCredentialRequest: TestGitCredentialRequest): APIPromise<TestGitCredentialResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/test-credential` | [`TestGitCredentialResponse`](src/models/testGitCredentialResponse.ts) |
 
 ## Converters
 
@@ -374,19 +493,6 @@ in [`src/models`](src/models).
 | --- | --- | --- |
 | `client.createSignupRequest.createSignupRequest(createSignupRequestBody: CreateSignupRequestBody): APIPromise<CreateSignupRequestResponse>` | `POST /api/v1/signup-requests` | [`CreateSignupRequestResponse`](src/models/createSignupRequestResponse.ts) |
 
-## Dagsters
-
-[`client.dagsters`](src/api/dagsters.ts)
-
-| Method | Request | Returns |
-| --- | --- | --- |
-| `client.dagsters.retrieve(organizationId: string, instanceId: string): APIPromise<DagsterResponse>` | `GET /api/v1/organizations/{organization_id}/dagsters/{instance_id}` | [`DagsterResponse`](src/models/dagsterResponse.ts) |
-| `client.dagsters.retrieveCrd(organizationId: string, instanceId: string): APIPromise<DagsterCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/dagsters/{instance_id}/crd` | [`DagsterCrdSpecResponse`](src/models/dagsterCrdSpecResponse.ts) |
-| `client.dagsters.deleteCrd(organizationId: string, instanceId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/dagsters/{instance_id}/crd` | nothing |
-| `client.dagsters.updateCrd(organizationId: string, instanceId: string, patchDagsterCrdRequestBody: PatchDagsterCrdRequestBody): APIPromise<void>` | `PATCH /api/v1/organizations/{organization_id}/dagsters/{instance_id}/crd` | nothing |
-| `client.dagsters.list(organizationId: string, harborId: string): APIPromise<DagsterResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/dagsters` | [`DagsterResponse`](src/models/dagsterResponse.ts) list |
-| `client.dagsters.createCrd(organizationId: string, harborId: string, createDagsterCrdRequestBody: CreateDagsterCrdRequestBody): APIPromise<DagsterResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/dagsters/crd` | [`DagsterResponse`](src/models/dagsterResponse.ts) |
-
 ## Dashboards
 
 [`client.dashboards`](src/api/dashboards.ts)
@@ -404,8 +510,15 @@ in [`src/models`](src/models).
 | `client.dashboards.checkHealth(harborId: string, dashboardId: string): APIPromise<WidgetHealth[]>` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/health` | [`WidgetHealth`](src/models/widgetHealth.ts) list |
 | `client.dashboards.restore(harborId: string, dashboardId: string): APIPromise<Dashboard>` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/restore` | [`Dashboard`](src/models/dashboard.ts) |
 | `client.dashboards.transfer(harborId: string, dashboardId: string, transferDashboardRequest: TransferDashboardRequest): APIPromise<Dashboard>` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/transfer` | [`Dashboard`](src/models/dashboard.ts) |
-| `client.dashboards.listVersions(harborId: string, dashboardId: string): APIPromise<DashboardVersionSummary[]>` | `GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions` | [`DashboardVersionSummary`](src/models/dashboardVersionSummary.ts) list |
-| `client.dashboards.restoreVersion(harborId: string, dashboardId: string, versionNo: number): APIPromise<Dashboard>` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore` | [`Dashboard`](src/models/dashboard.ts) |
+
+### Dashboards versions
+
+[`client.dashboards.versions`](src/api/dashboardsVersions.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dashboards.versions.list(harborId: string, dashboardId: string): APIPromise<DashboardVersionSummary[]>` | `GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions` | [`DashboardVersionSummary`](src/models/dashboardVersionSummary.ts) list |
+| `client.dashboards.versions.restore(harborId: string, dashboardId: string, versionNo: number): APIPromise<Dashboard>` | `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore` | [`Dashboard`](src/models/dashboard.ts) |
 
 ## Data docks
 
@@ -415,11 +528,18 @@ in [`src/models`](src/models).
 | --- | --- | --- |
 | `client.dataDocks.createCrd(createDataDockRequestBody: CreateDataDockRequestBody): APIPromise<DataDockExternalResponseData>` | `POST /api/v1/data-docks/crd` | [`DataDockExternalResponseData`](src/models/dataDockExternalResponseData.ts) |
 | `client.dataDocks.update(dataDockId: string, updateDataDockRequest: UpdateDataDockRequest): APIPromise<DataDockExternalResponseData>` | `PATCH /api/v1/data-docks/{data_dock_id}` | [`DataDockExternalResponseData`](src/models/dataDockExternalResponseData.ts) |
-| `client.dataDocks.retrieveCatalog(dataDockId: string): APIPromise<TrinoMetadata>` | `GET /api/v1/data-docks/{data_dock_id}/catalog` | [`TrinoMetadata`](src/models/trinoMetadata.ts) |
-| `client.dataDocks.refreshCatalog(dataDockId: string): APIPromise<void>` | `POST /api/v1/data-docks/{data_dock_id}/catalog/refresh` | nothing |
 | `client.dataDocks.deleteCrd(dataDockId: string): APIPromise<void>` | `DELETE /api/v1/data-docks/{data_dock_id}/crd` | nothing |
 | `client.dataDocks.sleep(dataDockId: string): APIPromise<void>` | `POST /api/v1/data-docks/{data_dock_id}/sleep` | nothing |
 | `client.dataDocks.wakeUp(dataDockId: string): APIPromise<void>` | `POST /api/v1/data-docks/{data_dock_id}/wake-up` | nothing |
+
+### Data docks catalog
+
+[`client.dataDocks.catalog`](src/api/dataDocksCatalog.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.dataDocks.catalog.retrieve(dataDockId: string): APIPromise<TrinoMetadata>` | `GET /api/v1/data-docks/{data_dock_id}/catalog` | [`TrinoMetadata`](src/models/trinoMetadata.ts) |
+| `client.dataDocks.catalog.refresh(dataDockId: string): APIPromise<void>` | `POST /api/v1/data-docks/{data_dock_id}/catalog/refresh` | nothing |
 
 ## Decline invitation
 
@@ -444,9 +564,16 @@ in [`src/models`](src/models).
 | `client.devWorkstations.updateDevWorkstationNetwork(id: string, updateDevWorkstationNetworkRequest: UpdateDevWorkstationNetworkRequest): APIPromise<DevWorkstationEgressResponse>` | `PATCH /api/dev/workstations/{id}/network` | [`DevWorkstationEgressResponse`](src/models/devWorkstationEgressResponse.ts) |
 | `client.devWorkstations.listDevWorkstationSkillRegistries(id: string): APIPromise<WorkstationSkillRegistriesResponse>` | `GET /api/dev/workstations/{id}/skill-registries` | [`WorkstationSkillRegistriesResponse`](src/models/workstationSkillRegistriesResponse.ts) |
 | `client.devWorkstations.updateDevWorkstationSkillRegistries(id: string, updateWorkstationSkillRegistriesRequest: UpdateWorkstationSkillRegistriesRequest): APIPromise<WorkstationSkillRegistriesResponse>` | `PATCH /api/dev/workstations/{id}/skill-registries` | [`WorkstationSkillRegistriesResponse`](src/models/workstationSkillRegistriesResponse.ts) |
-| `client.devWorkstations.listDevWorkstationTerminals(id: string): APIPromise<string[]>` | `GET /api/dev/workstations/{id}/terminals` | `string[]` |
-| `client.devWorkstations.deleteDevWorkstationTerminal(id: string, name: string): APIPromise<void>` | `DELETE /api/dev/workstations/{id}/terminals/{name}` | nothing |
-| `client.devWorkstations.updateDevWorkstationTerminal(id: string, name: string, renameTerminalRequest: RenameTerminalRequest): APIPromise<string[]>` | `PATCH /api/dev/workstations/{id}/terminals/{name}` | `string[]` |
+
+### Dev workstations terminals
+
+[`client.devWorkstations.terminals`](src/api/devWorkstationsTerminals.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.devWorkstations.terminals.list(id: string): APIPromise<string[]>` | `GET /api/dev/workstations/{id}/terminals` | `string[]` |
+| `client.devWorkstations.terminals.delete(id: string, name: string): APIPromise<void>` | `DELETE /api/dev/workstations/{id}/terminals/{name}` | nothing |
+| `client.devWorkstations.terminals.update(id: string, name: string, renameTerminalRequest: RenameTerminalRequest): APIPromise<string[]>` | `PATCH /api/dev/workstations/{id}/terminals/{name}` | `string[]` |
 
 ## Dev workstations agent chat
 
@@ -458,24 +585,59 @@ in [`src/models`](src/models).
 | `client.devWorkstationsAgentChat.listDevWorkstationAgentFiles(id: string, options?: DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions): APIPromise<WorkstationFile[]>` | `GET /api/dev/workstations/{id}/agent/files` | [`WorkstationFile`](src/models/workstationFile.ts) list |
 | `client.devWorkstationsAgentChat.listDevWorkstationAgentModels(id: string): APIPromise<ModelOption[]>` | `GET /api/dev/workstations/{id}/agent/models` | [`ModelOption`](src/models/modelOption.ts) list |
 | `client.devWorkstationsAgentChat.listDevWorkstationAgentModes(id: string): APIPromise<AgentMode[]>` | `GET /api/dev/workstations/{id}/agent/modes` | [`AgentMode`](src/models/agentMode.ts) list |
-| `client.devWorkstationsAgentChat.retrieveDevWorkstationAgentPermissionPolicy(id: string): APIPromise<PermissionPolicyView>` | `GET /api/dev/workstations/{id}/agent/permission-policy` | [`PermissionPolicyView`](src/models/permissionPolicyView.ts) |
-| `client.devWorkstationsAgentChat.updateDevWorkstationAgentPermissionPolicy(id: string, updatePermissionPolicyRequest: UpdatePermissionPolicyRequest): APIPromise<PermissionPolicyView>` | `PUT /api/dev/workstations/{id}/agent/permission-policy` | [`PermissionPolicyView`](src/models/permissionPolicyView.ts) |
-| `client.devWorkstationsAgentChat.agentPermissionPolicyResetSessionDevWorkstation(id: string): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/permission-policy/reset-session` | nothing |
 | `client.devWorkstationsAgentChat.listDevWorkstationAgentPermissions(id: string): APIPromise<PendingPermission[]>` | `GET /api/dev/workstations/{id}/agent/permissions` | [`PendingPermission`](src/models/pendingPermission.ts) list |
-| `client.devWorkstationsAgentChat.listDevWorkstationAgentQuestions(id: string): APIPromise<PendingQuestion[]>` | `GET /api/dev/workstations/{id}/agent/questions` | [`PendingQuestion`](src/models/pendingQuestion.ts) list |
-| `client.devWorkstationsAgentChat.rejectDevWorkstationAgentQuestion(id: string, rid: string): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/questions/{rid}/reject` | nothing |
-| `client.devWorkstationsAgentChat.replyDevWorkstationAgentQuestion(id: string, rid: string, questionReplyRequest: QuestionReplyRequest): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/questions/{rid}/reply` | nothing |
-| `client.devWorkstationsAgentChat.listDevWorkstationAgentSessions(id: string): APIPromise<SessionSummary[]>` | `GET /api/dev/workstations/{id}/agent/sessions` | [`SessionSummary`](src/models/sessionSummary.ts) list |
-| `client.devWorkstationsAgentChat.createDevWorkstationAgentSession(id: string, createSessionRequest: CreateSessionRequest): APIPromise<CreateSessionResponse>` | `POST /api/dev/workstations/{id}/agent/sessions` | [`CreateSessionResponse`](src/models/createSessionResponse.ts) |
-| `client.devWorkstationsAgentChat.deleteDevWorkstationAgentSession(id: string, sid: string): APIPromise<void>` | `DELETE /api/dev/workstations/{id}/agent/sessions/{sid}` | nothing |
-| `client.devWorkstationsAgentChat.abortDevWorkstationAgentSession(id: string, sid: string): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/abort` | nothing |
-| `client.devWorkstationsAgentChat.compactDevWorkstationAgentSession(id: string, sid: string): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/compact` | nothing |
-| `client.devWorkstationsAgentChat.listDevWorkstationAgentSessionMessages(id: string, sid: string): APIPromise<NormalizedMessage[]>` | `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages` | [`NormalizedMessage`](src/models/normalizedMessage.ts) list |
-| `client.devWorkstationsAgentChat.createDevWorkstationAgentSessionMessage(id: string, sid: string, postMessageRequest: PostMessageRequest): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/messages` | nothing |
-| `client.devWorkstationsAgentChat.retrieveDevWorkstationAgentSessionMessagePartContent(id: string, sid: string, mid: string, pid: string): APIPromise<Uint8Array>` | `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages/{mid}/parts/{pid}/content` | bytes |
-| `client.devWorkstationsAgentChat.replyDevWorkstationAgentSessionPermission(id: string, sid: string, rid: string, permissionReplyRequest: PermissionReplyRequest): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/permissions/{rid}/reply` | nothing |
-| `client.devWorkstationsAgentChat.listDevWorkstationAgentWorkspaces(id: string, options?: DevWorkstationsAgentChatListDevWorkstationAgentWorkspacesOptions): APIPromise<AgentWorkspaces>` | `GET /api/dev/workstations/{id}/agent/workspaces` | [`AgentWorkspaces`](src/models/agentWorkspaces.ts) |
-| `client.devWorkstationsAgentChat.agentWorkspacesPrepareDevWorkstation(id: string, sessionWorkspaceRequest: SessionWorkspaceRequest): APIPromise<SessionWorkspace>` | `POST /api/dev/workstations/{id}/agent/workspaces/prepare` | [`SessionWorkspace`](src/models/sessionWorkspace.ts) |
+
+### Dev workstations agent chat permission policy
+
+[`client.devWorkstationsAgentChat.permissionPolicy`](src/api/devWorkstationsAgentChatPermissionPolicy.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.devWorkstationsAgentChat.permissionPolicy.retrieve(id: string): APIPromise<PermissionPolicyView>` | `GET /api/dev/workstations/{id}/agent/permission-policy` | [`PermissionPolicyView`](src/models/permissionPolicyView.ts) |
+| `client.devWorkstationsAgentChat.permissionPolicy.update(id: string, updatePermissionPolicyRequest: UpdatePermissionPolicyRequest): APIPromise<PermissionPolicyView>` | `PUT /api/dev/workstations/{id}/agent/permission-policy` | [`PermissionPolicyView`](src/models/permissionPolicyView.ts) |
+| `client.devWorkstationsAgentChat.permissionPolicy.resetSession(id: string): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/permission-policy/reset-session` | nothing |
+
+### Dev workstations agent chat questions
+
+[`client.devWorkstationsAgentChat.questions`](src/api/devWorkstationsAgentChatQuestions.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.devWorkstationsAgentChat.questions.list(id: string): APIPromise<PendingQuestion[]>` | `GET /api/dev/workstations/{id}/agent/questions` | [`PendingQuestion`](src/models/pendingQuestion.ts) list |
+| `client.devWorkstationsAgentChat.questions.reject(id: string, rid: string): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/questions/{rid}/reject` | nothing |
+| `client.devWorkstationsAgentChat.questions.reply(id: string, rid: string, questionReplyRequest: QuestionReplyRequest): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/questions/{rid}/reply` | nothing |
+
+### Dev workstations agent chat sessions
+
+[`client.devWorkstationsAgentChat.sessions`](src/api/devWorkstationsAgentChatSessions.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.devWorkstationsAgentChat.sessions.list(id: string): APIPromise<SessionSummary[]>` | `GET /api/dev/workstations/{id}/agent/sessions` | [`SessionSummary`](src/models/sessionSummary.ts) list |
+| `client.devWorkstationsAgentChat.sessions.create(id: string, createSessionRequest: CreateSessionRequest): APIPromise<CreateSessionResponse>` | `POST /api/dev/workstations/{id}/agent/sessions` | [`CreateSessionResponse`](src/models/createSessionResponse.ts) |
+| `client.devWorkstationsAgentChat.sessions.delete(id: string, sid: string): APIPromise<void>` | `DELETE /api/dev/workstations/{id}/agent/sessions/{sid}` | nothing |
+| `client.devWorkstationsAgentChat.sessions.abort(id: string, sid: string): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/abort` | nothing |
+| `client.devWorkstationsAgentChat.sessions.compact(id: string, sid: string): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/compact` | nothing |
+| `client.devWorkstationsAgentChat.sessions.replyPermission(id: string, sid: string, rid: string, permissionReplyRequest: PermissionReplyRequest): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/permissions/{rid}/reply` | nothing |
+
+#### Dev workstations agent chat sessions messages
+
+[`client.devWorkstationsAgentChat.sessions.messages`](src/api/devWorkstationsAgentChatSessionsMessages.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.devWorkstationsAgentChat.sessions.messages.list(id: string, sid: string): APIPromise<NormalizedMessage[]>` | `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages` | [`NormalizedMessage`](src/models/normalizedMessage.ts) list |
+| `client.devWorkstationsAgentChat.sessions.messages.create(id: string, sid: string, postMessageRequest: PostMessageRequest): APIPromise<void>` | `POST /api/dev/workstations/{id}/agent/sessions/{sid}/messages` | nothing |
+| `client.devWorkstationsAgentChat.sessions.messages.retrievePartContent(id: string, sid: string, mid: string, pid: string): APIPromise<Uint8Array>` | `GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages/{mid}/parts/{pid}/content` | bytes |
+
+### Dev workstations agent chat workspaces
+
+[`client.devWorkstationsAgentChat.workspaces`](src/api/devWorkstationsAgentChatWorkspaces.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.devWorkstationsAgentChat.workspaces.list(id: string, options?: DevWorkstationsAgentChatWorkspacesListOptions): APIPromise<AgentWorkspaces>` | `GET /api/dev/workstations/{id}/agent/workspaces` | [`AgentWorkspaces`](src/models/agentWorkspaces.ts) |
+| `client.devWorkstationsAgentChat.workspaces.prepare(id: string, sessionWorkspaceRequest: SessionWorkspaceRequest): APIPromise<SessionWorkspace>` | `POST /api/dev/workstations/{id}/agent/workspaces/prepare` | [`SessionWorkspace`](src/models/sessionWorkspace.ts) |
 
 ## Dev workstations ai
 
@@ -589,6 +751,8 @@ in [`src/models`](src/models).
 | --- | --- | --- |
 | `client.devWorkstationsScm.listDevScmBranches(secretId: string, options: DevWorkstationsScmListDevScmBranchesOptions): APIPromise<ScmBranch[]>` | `GET /api/dev/scm/{secret_id}/branches` | [`ScmBranch`](src/models/scmBranch.ts) list |
 | `client.devWorkstationsScm.listDevScmRepositories(secretId: string, options?: DevWorkstationsScmListDevScmRepositoriesOptions): APIPromise<ScmRepository[]>` | `GET /api/dev/scm/{secret_id}/repositories` | [`ScmRepository`](src/models/scmRepository.ts) list |
+| `client.devWorkstationsScm.listScmBranches(secretId: string, options: DevWorkstationsScmListScmBranchesOptions): APIPromise<ScmBranch[]>` | `GET /api/v1/scm/{secret_id}/branches` | [`ScmBranch`](src/models/scmBranch.ts) list |
+| `client.devWorkstationsScm.listScmRepositories(secretId: string, options?: DevWorkstationsScmListScmRepositoriesOptions): APIPromise<ScmRepository[]>` | `GET /api/v1/scm/{secret_id}/repositories` | [`ScmRepository`](src/models/scmRepository.ts) list |
 
 ## Dev workstations skill registries
 
@@ -602,9 +766,16 @@ in [`src/models`](src/models).
 | `client.devWorkstationsSkillRegistries.retrieveDevHarborSkillRegistry(harborId: string, registryId: string): APIPromise<SkillRegistryResponse>` | `GET /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}` | [`SkillRegistryResponse`](src/models/skillRegistryResponse.ts) |
 | `client.devWorkstationsSkillRegistries.deleteDevHarborSkillRegistry(harborId: string, registryId: string): APIPromise<void>` | `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}` | nothing |
 | `client.devWorkstationsSkillRegistries.updateDevHarborSkillRegistry(harborId: string, registryId: string, updateSkillRegistryRequest: UpdateSkillRegistryRequest): APIPromise<SkillRegistryResponse>` | `PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}` | [`SkillRegistryResponse`](src/models/skillRegistryResponse.ts) |
-| `client.devWorkstationsSkillRegistries.createDevHarborSkillRegistrySkill(harborId: string, registryId: string, createSkillRequest: CreateSkillRequest): APIPromise<SkillResponse>` | `POST /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills` | [`SkillResponse`](src/models/skillResponse.ts) |
-| `client.devWorkstationsSkillRegistries.deleteDevHarborSkillRegistrySkill(harborId: string, registryId: string, skillId: string): APIPromise<void>` | `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | nothing |
-| `client.devWorkstationsSkillRegistries.updateDevHarborSkillRegistrySkill(harborId: string, registryId: string, skillId: string, updateSkillRequest: UpdateSkillRequest): APIPromise<SkillResponse>` | `PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | [`SkillResponse`](src/models/skillResponse.ts) |
+
+### Dev workstations skill registries skills
+
+[`client.devWorkstationsSkillRegistries.skills`](src/api/devWorkstationsSkillRegistriesSkills.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.devWorkstationsSkillRegistries.skills.create(harborId: string, registryId: string, createSkillRequest: CreateSkillRequest): APIPromise<SkillResponse>` | `POST /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills` | [`SkillResponse`](src/models/skillResponse.ts) |
+| `client.devWorkstationsSkillRegistries.skills.delete(harborId: string, registryId: string, skillId: string): APIPromise<void>` | `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | nothing |
+| `client.devWorkstationsSkillRegistries.skills.update(harborId: string, registryId: string, skillId: string, updateSkillRequest: UpdateSkillRequest): APIPromise<SkillResponse>` | `PATCH /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}` | [`SkillResponse`](src/models/skillResponse.ts) |
 
 ## Domain verifications
 
@@ -788,9 +959,16 @@ in [`src/models`](src/models).
 | `client.harbors.listDataDocks(harborId: string, options?: HarborsListDataDocksOptions): APIPromise<DataDockExternalResponseData[]>` | `GET /api/v1/harbors/{harbor_id}/data-docks` | [`DataDockExternalResponseData`](src/models/dataDockExternalResponseData.ts) list |
 | `client.harbors.enableSqlEngine(harborId: string, enableSqlEngineRequest: EnableSqlEngineRequest): APIPromise<EnableSqlEngineResponse>` | `POST /api/v1/harbors/{harbor_id}/sql-engine/enable` | [`EnableSqlEngineResponse`](src/models/enableSqlEngineResponse.ts) |
 | `client.harbors.list(organizationId: string, options?: HarborsListOptions): APIPromise<Harbor[]>` | `GET /api/v1/organizations/{organization_id}/harbors` | [`Harbor`](src/models/harbor.ts) list |
-| `client.harbors.createCrd(organizationId: string, createHarborCrdRequestBody: CreateHarborCrdRequestBody): APIPromise<Harbor>` | `POST /api/v1/organizations/{organization_id}/harbors/crd` | [`Harbor`](src/models/harbor.ts) |
-| `client.harbors.deleteCrd(organizationId: string, harborSlug: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}` | nothing |
 | `client.harbors.retrieveNetworkIsolation(organizationId: string, harborId: string): APIPromise<HarborNetworkIsolationResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation` | [`HarborNetworkIsolationResponse`](src/models/harborNetworkIsolationResponse.ts) |
+
+### Harbors crd
+
+[`client.harbors.crd`](src/api/harborsCrd.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.harbors.crd.create(organizationId: string, createHarborCrdRequestBody: CreateHarborCrdRequestBody): APIPromise<Harbor>` | `POST /api/v1/organizations/{organization_id}/harbors/crd` | [`Harbor`](src/models/harbor.ts) |
+| `client.harbors.crd.delete(organizationId: string, harborSlug: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}` | nothing |
 
 ## Hf key value caches
 
@@ -799,7 +977,7 @@ in [`src/models`](src/models).
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.hfKeyValueCaches.list(organizationId: string, harborId: string): APIPromise<HfKeyValueCacheResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches` | [`HfKeyValueCacheResponse`](src/models/hfKeyValueCacheResponse.ts) list |
-| `client.hfKeyValueCaches.createHfKeyValueCacheCrd(organizationId: string, harborId: string, createHfKeyValueCacheCrdRequestBody: CreateHfKeyValueCacheCrdRequestBody): APIPromise<HfKeyValueCacheResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd` | [`HfKeyValueCacheResponse`](src/models/hfKeyValueCacheResponse.ts) |
+| `client.hfKeyValueCaches.createCrd(organizationId: string, harborId: string, createHfKeyValueCacheCrdRequestBody: CreateHfKeyValueCacheCrdRequestBody): APIPromise<HfKeyValueCacheResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd` | [`HfKeyValueCacheResponse`](src/models/hfKeyValueCacheResponse.ts) |
 | `client.hfKeyValueCaches.retrieve(organizationId: string, cacheId: string): APIPromise<HfKeyValueCacheResponse>` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}` | [`HfKeyValueCacheResponse`](src/models/hfKeyValueCacheResponse.ts) |
 | `client.hfKeyValueCaches.retrieveCrd(organizationId: string, cacheId: string): APIPromise<HfKeyValueCacheCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | [`HfKeyValueCacheCrdSpecResponse`](src/models/hfKeyValueCacheCrdSpecResponse.ts) |
 | `client.hfKeyValueCaches.deleteCrd(organizationId: string, cacheId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd` | nothing |
@@ -884,9 +1062,16 @@ in [`src/models`](src/models).
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.icebergHealth.checkHealth(dataContainerId: string): APIPromise<IcebergHealthReport>` | `GET /api/v1/data-containers/{data_container_id}/health` | [`IcebergHealthReport`](src/models/icebergHealthReport.ts) |
-| `client.icebergHealth.healthScanDataContainer(dataContainerId: string): APIPromise<StartHealthScanResponse>` | `POST /api/v1/data-containers/{data_container_id}/health/scan` | [`StartHealthScanResponse`](src/models/startHealthScanResponse.ts) |
-| `client.icebergHealth.retrieveDataContainerHealthScanLatest(dataContainerId: string): APIPromise<IcebergHealthScan \| undefined>` | `GET /api/v1/data-containers/{data_container_id}/health/scan/latest` | [`IcebergHealthScan`](src/models/icebergHealthScan.ts) |
 | `client.icebergHealth.retrieveDataContainerHealthTable(dataContainerId: string, schemaName: string, tableName: string): APIPromise<IcebergTableHealth \| undefined>` | `GET /api/v1/data-containers/{data_container_id}/health/tables/{schema_name}/{table_name}` | [`IcebergTableHealth`](src/models/icebergTableHealth.ts) |
+
+### Iceberg health scan api
+
+[`client.icebergHealth.scan`](src/api/icebergHealthScanApi.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.icebergHealth.scan.create(dataContainerId: string): APIPromise<StartHealthScanResponse>` | `POST /api/v1/data-containers/{data_container_id}/health/scan` | [`StartHealthScanResponse`](src/models/startHealthScanResponse.ts) |
+| `client.icebergHealth.scan.retrieveLatest(dataContainerId: string): APIPromise<IcebergHealthScan \| undefined>` | `GET /api/v1/data-containers/{data_container_id}/health/scan/latest` | [`IcebergHealthScan`](src/models/icebergHealthScan.ts) |
 
 ## Iceberg optimize
 
@@ -894,17 +1079,21 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.icebergOptimize.createRun(optimizeName: string, registerOptimizeRunRequest: RegisterOptimizeRunRequest): APIPromise<RegisterOptimizeRunResponse>` | `POST /api/internal/iceberg-optimize/{optimize_name}/runs` | [`RegisterOptimizeRunResponse`](src/models/registerOptimizeRunResponse.ts) |
-| `client.icebergOptimize.updateRunStatus(optimizeName: string, runId: string, updateOptimizeRunStatusRequest: UpdateOptimizeRunStatusRequest): APIPromise<OptimizeStatusAck>` | `PATCH /api/internal/iceberg-optimize/{optimize_name}/runs/{run_id}/status` | [`OptimizeStatusAck`](src/models/optimizeStatusAck.ts) |
-| `client.icebergOptimize.updateStatus(optimizeName: string, updateOptimizeRunStatusRequest: UpdateOptimizeRunStatusRequest): APIPromise<OptimizeStatusAck>` | `PATCH /api/internal/iceberg-optimize/{optimize_name}/status` | [`OptimizeStatusAck`](src/models/optimizeStatusAck.ts) |
 | `client.icebergOptimize.retrieveDataContainerOptimize(dataContainerId: string): APIPromise<IcebergOptimizeConfig>` | `GET /api/v1/data-containers/{data_container_id}/optimize` | [`IcebergOptimizeConfig`](src/models/icebergOptimizeConfig.ts) |
 | `client.icebergOptimize.updateDataContainerOptimize(dataContainerId: string, upsertOptimizeConfigRequest: UpsertOptimizeConfigRequest): APIPromise<IcebergOptimizeConfig>` | `PUT /api/v1/data-containers/{data_container_id}/optimize` | [`IcebergOptimizeConfig`](src/models/icebergOptimizeConfig.ts) |
 | `client.icebergOptimize.deleteDataContainerOptimize(dataContainerId: string): APIPromise<void>` | `DELETE /api/v1/data-containers/{data_container_id}/optimize` | nothing |
-| `client.icebergOptimize.listDataContainerOptimizeHistory(dataContainerId: string, options?: IcebergOptimizeListDataContainerOptimizeHistoryOptions): APIPromise<IcebergOptimizeRun[]>` | `GET /api/v1/data-containers/{data_container_id}/optimize/history` | [`IcebergOptimizeRun`](src/models/icebergOptimizeRun.ts) list |
-| `client.icebergOptimize.retrieveDataContainerOptimizeRun(dataContainerId: string, runId: string): APIPromise<IcebergOptimizeRun>` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}` | [`IcebergOptimizeRun`](src/models/icebergOptimizeRun.ts) |
-| `client.icebergOptimize.listDataContainerOptimizeRunLogs(dataContainerId: string, runId: string, options?: IcebergOptimizeListDataContainerOptimizeRunLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
+| `client.icebergOptimize.listDataContainerOptimizeHistory(dataContainerId: string, options?: IcebergOptimizeListDataContainerOptimizeHistoryOptions): PagePromise<IcebergOptimizeRunsPage, IcebergOptimizeRun>` | `GET /api/v1/data-containers/{data_container_id}/optimize/history` | [`IcebergOptimizeRunsPage`](src/models/icebergOptimizeRunsPage.ts) pages of [`IcebergOptimizeRun`](src/models/icebergOptimizeRun.ts) |
 | `client.icebergOptimize.retrieveDataContainerOptimizeSummary(dataContainerId: string): APIPromise<IcebergOptimizeSummary>` | `GET /api/v1/data-containers/{data_container_id}/optimize/summary` | [`IcebergOptimizeSummary`](src/models/icebergOptimizeSummary.ts) |
 | `client.icebergOptimize.optimizeTriggerDataContainer(dataContainerId: string): APIPromise<IcebergOptimizeRun>` | `POST /api/v1/data-containers/{data_container_id}/optimize/trigger` | [`IcebergOptimizeRun`](src/models/icebergOptimizeRun.ts) |
+
+### Iceberg optimize runs
+
+[`client.icebergOptimize.runs`](src/api/icebergOptimizeRuns.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.icebergOptimize.runs.retrieve(dataContainerId: string, runId: string): APIPromise<IcebergOptimizeRun>` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}` | [`IcebergOptimizeRun`](src/models/icebergOptimizeRun.ts) |
+| `client.icebergOptimize.runs.listLogs(dataContainerId: string, runId: string, options?: IcebergOptimizeRunsListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
 
 ## Identity providers
 
@@ -968,11 +1157,18 @@ in [`src/models`](src/models).
 | Method | Request | Returns |
 | --- | --- | --- |
 | `client.llmCredits.listOrganizationSapienceCredits(organizationId: string): APIPromise<CreditBalance>` | `GET /api/v1/organizations/{organization_id}/sapience/credits` | [`CreditBalance`](src/models/creditBalance.ts) |
-| `client.llmCredits.listOrganizationSapienceCreditsBudgets(organizationId: string): APIPromise<CreditBudgetsResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/credits/budgets` | [`CreditBudgetsResponse`](src/models/creditBudgetsResponse.ts) |
-| `client.llmCredits.updateOrganizationSapienceCreditsBudgets(organizationId: string, setKeyBudgetBody: SetKeyBudgetBody): APIPromise<SpendBudget>` | `PUT /api/v1/organizations/{organization_id}/sapience/credits/budgets` | [`SpendBudget`](src/models/spendBudget.ts) |
-| `client.llmCredits.deleteOrganizationSapienceCreditBudget(organizationId: string, budgetId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/sapience/credits/budgets/{budget_id}` | nothing |
 | `client.llmCredits.retrieveOrganizationSapienceCreditsByModel(organizationId: string): APIPromise<CreditSpendByModelResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/credits/by-model` | [`CreditSpendByModelResponse`](src/models/creditSpendByModelResponse.ts) |
-| `client.llmCredits.retrieveOrganizationSapienceCreditsLedger(organizationId: string, options?: LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions): APIPromise<CreditLedgerResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/credits/ledger` | [`CreditLedgerResponse`](src/models/creditLedgerResponse.ts) |
+| `client.llmCredits.retrieveOrganizationSapienceCreditsLedger(organizationId: string, options?: LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions): PagePromise<CreditLedgerResponse, CreditLedgerLine>` | `GET /api/v1/organizations/{organization_id}/sapience/credits/ledger` | [`CreditLedgerResponse`](src/models/creditLedgerResponse.ts) pages of [`CreditLedgerLine`](src/models/creditLedgerLine.ts) |
+
+### Llm credits budgets
+
+[`client.llmCredits.budgets`](src/api/llmCreditsBudgets.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.llmCredits.budgets.list(organizationId: string): APIPromise<CreditBudgetsResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/credits/budgets` | [`CreditBudgetsResponse`](src/models/creditBudgetsResponse.ts) |
+| `client.llmCredits.budgets.update(organizationId: string, setKeyBudgetBody: SetKeyBudgetBody): APIPromise<SpendBudget>` | `PUT /api/v1/organizations/{organization_id}/sapience/credits/budgets` | [`SpendBudget`](src/models/spendBudget.ts) |
+| `client.llmCredits.budgets.delete(organizationId: string, budgetId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/sapience/credits/budgets/{budget_id}` | nothing |
 
 ## Managed postgre sq ls
 
@@ -980,13 +1176,34 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.managedPostgreSqLs.listOrganizationHarborManagedPostgresqls(organizationId: string, harborId: string): APIPromise<ManagedPostgresqlResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](src/models/managedPostgresqlResponse.ts) list |
-| `client.managedPostgreSqLs.createManagedPostgresqlCrd(organizationId: string, harborId: string, createManagedPostgresqlCrdRequestBody: CreateManagedPostgresqlCrdRequestBody): APIPromise<ManagedPostgresqlResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd` | [`ManagedPostgresqlResponse`](src/models/managedPostgresqlResponse.ts) |
-| `client.managedPostgreSqLs.retrieveOrganizationManagedPostgresql(organizationId: string, instanceId: string): APIPromise<ManagedPostgresqlResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}` | [`ManagedPostgresqlResponse`](src/models/managedPostgresqlResponse.ts) |
-| `client.managedPostgreSqLs.retrieveOrganizationManagedPostgresqlCrd(organizationId: string, instanceId: string): APIPromise<ManagedPostgresqlCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | [`ManagedPostgresqlCrdSpecResponse`](src/models/managedPostgresqlCrdSpecResponse.ts) |
-| `client.managedPostgreSqLs.deleteOrganizationManagedPostgresqlCrd(organizationId: string, instanceId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
-| `client.managedPostgreSqLs.updateOrganizationManagedPostgresqlCrd(organizationId: string, instanceId: string, patchManagedPostgresqlCrdRequestBody: PatchManagedPostgresqlCrdRequestBody): APIPromise<void>` | `PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
-| `client.managedPostgreSqLs.listOrganizationManagedPostgresqlLogs(organizationId: string, instanceId: string, options?: ManagedPostgreSqLsListOrganizationManagedPostgresqlLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/logs` | event stream |
+
+### Managed postgre sq ls harbors
+
+[`client.managedPostgreSqLs.harbors`](src/api/managedPostgreSqLsHarbors.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Managed postgre sq ls harbors managed postgresqls
+
+[`client.managedPostgreSqLs.harbors.managedPostgresqls`](src/api/managedPostgreSqLsHarborsManagedPostgresqls.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.managedPostgreSqLs.harbors.managedPostgresqls.list(organizationId: string, harborId: string): APIPromise<ManagedPostgresqlResponse[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls` | [`ManagedPostgresqlResponse`](src/models/managedPostgresqlResponse.ts) list |
+| `client.managedPostgreSqLs.harbors.managedPostgresqls.createCrd(organizationId: string, harborId: string, createManagedPostgresqlCrdRequestBody: CreateManagedPostgresqlCrdRequestBody): APIPromise<ManagedPostgresqlResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd` | [`ManagedPostgresqlResponse`](src/models/managedPostgresqlResponse.ts) |
+
+### Managed postgre sq ls managed postgresqls
+
+[`client.managedPostgreSqLs.managedPostgresqls`](src/api/managedPostgreSqLsManagedPostgresqls.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.managedPostgreSqLs.managedPostgresqls.retrieve(organizationId: string, instanceId: string): APIPromise<ManagedPostgresqlResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}` | [`ManagedPostgresqlResponse`](src/models/managedPostgresqlResponse.ts) |
+| `client.managedPostgreSqLs.managedPostgresqls.retrieveCrd(organizationId: string, instanceId: string): APIPromise<ManagedPostgresqlCrdSpecResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | [`ManagedPostgresqlCrdSpecResponse`](src/models/managedPostgresqlCrdSpecResponse.ts) |
+| `client.managedPostgreSqLs.managedPostgresqls.deleteCrd(organizationId: string, instanceId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
+| `client.managedPostgreSqLs.managedPostgresqls.updateCrd(organizationId: string, instanceId: string, patchManagedPostgresqlCrdRequestBody: PatchManagedPostgresqlCrdRequestBody): APIPromise<void>` | `PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd` | nothing |
+| `client.managedPostgreSqLs.managedPostgresqls.listLogs(organizationId: string, instanceId: string, options?: ManagedPostgreSqLsManagedPostgresqlsListLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/logs` | event stream |
 
 ## Managed postgre sql users
 
@@ -1010,7 +1227,7 @@ in [`src/models`](src/models).
 | `client.managedPostgresqlBackups.retrieve(organizationId: string, backupId: string): APIPromise<ManagedPostgresqlBackupResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}` | [`ManagedPostgresqlBackupResponse`](src/models/managedPostgresqlBackupResponse.ts) |
 | `client.managedPostgresqlBackups.retrieveCrd(organizationId: string, backupId: string): APIPromise<ManagedPostgresqlBackupCrdResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}/crd` | [`ManagedPostgresqlBackupCrdResponse`](src/models/managedPostgresqlBackupCrdResponse.ts) |
 | `client.managedPostgresqlBackups.deleteCrd(organizationId: string, backupId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}/crd` | nothing |
-| `client.managedPostgresqlBackups.listOrganizationManagedPostgresqlBackups(organizationId: string, managedPostgresqlId: string, options?: ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions): APIPromise<ManagedPostgresqlBackupsPage>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups` | [`ManagedPostgresqlBackupsPage`](src/models/managedPostgresqlBackupsPage.ts) |
+| `client.managedPostgresqlBackups.listOrganizationManagedPostgresqlBackups(organizationId: string, managedPostgresqlId: string, options?: ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions): PagePromise<ManagedPostgresqlBackupsPage, ManagedPostgresqlBackupResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups` | [`ManagedPostgresqlBackupsPage`](src/models/managedPostgresqlBackupsPage.ts) pages of [`ManagedPostgresqlBackupResponse`](src/models/managedPostgresqlBackupResponse.ts) |
 | `client.managedPostgresqlBackups.createCrd(organizationId: string, managedPostgresqlId: string, createManagedPostgresqlBackupCrdRequestBody: CreateManagedPostgresqlBackupCrdRequestBody): APIPromise<ManagedPostgresqlBackupResponse>` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups/crd` | [`ManagedPostgresqlBackupResponse`](src/models/managedPostgresqlBackupResponse.ts) |
 
 ## Managed postgresql imports
@@ -1022,7 +1239,7 @@ in [`src/models`](src/models).
 | `client.managedPostgresqlImports.retrieve(organizationId: string, importId: string): APIPromise<ManagedPostgresqlImportResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}` | [`ManagedPostgresqlImportResponse`](src/models/managedPostgresqlImportResponse.ts) |
 | `client.managedPostgresqlImports.retrieveCrd(organizationId: string, importId: string): APIPromise<ManagedPostgresqlImportCrdResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/crd` | [`ManagedPostgresqlImportCrdResponse`](src/models/managedPostgresqlImportCrdResponse.ts) |
 | `client.managedPostgresqlImports.deleteCrd(organizationId: string, importId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/crd` | nothing |
-| `client.managedPostgresqlImports.listOrganizationManagedPostgresqlImports(organizationId: string, managedPostgresqlId: string, options?: ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions): APIPromise<ManagedPostgresqlImportsPage>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports` | [`ManagedPostgresqlImportsPage`](src/models/managedPostgresqlImportsPage.ts) |
+| `client.managedPostgresqlImports.listOrganizationManagedPostgresqlImports(organizationId: string, managedPostgresqlId: string, options?: ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions): PagePromise<ManagedPostgresqlImportsPage, ManagedPostgresqlImportResponse>` | `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports` | [`ManagedPostgresqlImportsPage`](src/models/managedPostgresqlImportsPage.ts) pages of [`ManagedPostgresqlImportResponse`](src/models/managedPostgresqlImportResponse.ts) |
 | `client.managedPostgresqlImports.importsAbortMultipartOrganizationManagedPostgresql(organizationId: string, managedPostgresqlId: string, abortManagedPostgresqlImportUploadRequestBody: AbortManagedPostgresqlImportUploadRequestBody): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/abort-multipart` | nothing |
 | `client.managedPostgresqlImports.completeUpload(organizationId: string, managedPostgresqlId: string, completeManagedPostgresqlImportUploadRequestBody: CompleteManagedPostgresqlImportUploadRequestBody): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/complete-multipart` | nothing |
 | `client.managedPostgresqlImports.createCrd(organizationId: string, managedPostgresqlId: string, createManagedPostgresqlImportCrdRequestBody: CreateManagedPostgresqlImportCrdRequestBody): APIPromise<ManagedPostgresqlImportResponse>` | `POST /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/crd` | [`ManagedPostgresqlImportResponse`](src/models/managedPostgresqlImportResponse.ts) |
@@ -1035,7 +1252,7 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.modelCatalog.retrieve(organizationId: string, options?: ModelCatalogRetrieveOptions): APIPromise<ModelCatalogResponse>` | `GET /api/v1/organizations/{organization_id}/sapience/model-catalog` | [`ModelCatalogResponse`](src/models/modelCatalogResponse.ts) |
+| `client.modelCatalog.retrieve(organizationId: string, options?: ModelCatalogRetrieveOptions): PagePromise<ModelCatalogResponse, CatalogModel>` | `GET /api/v1/organizations/{organization_id}/sapience/model-catalog` | [`ModelCatalogResponse`](src/models/modelCatalogResponse.ts) pages of [`CatalogModel`](src/models/catalogModel.ts) |
 
 ## Model serving
 
@@ -1058,45 +1275,122 @@ in [`src/models`](src/models).
 | --- | --- | --- |
 | `client.monitoring.listAiAgentMetrics(organizationId: string, agentId: string, options?: MonitoringListAiAgentMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/ai-agents/{agent_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
 | `client.monitoring.listAirflowLogs(organizationId: string, instanceId: string, options?: MonitoringListAirflowLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
-| `client.monitoring.listBifrostEvents(organizationId: string, options?: MonitoringListBifrostEventsOptions): APIPromise<BifrostEventsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/events` | [`BifrostEventsResponse`](src/models/bifrostEventsResponse.ts) |
-| `client.monitoring.retrieveBifrostOverview(organizationId: string, options?: MonitoringRetrieveBifrostOverviewOptions): APIPromise<BifrostOverviewResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/overview` | [`BifrostOverviewResponse`](src/models/bifrostOverviewResponse.ts) |
-| `client.monitoring.listBifrostTimeseries(organizationId: string, options: MonitoringListBifrostTimeseriesOptions): APIPromise<BifrostTimeseriesResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/timeseries` | [`BifrostTimeseriesResponse`](src/models/bifrostTimeseriesResponse.ts) |
-| `client.monitoring.retrieveBifrostTop(organizationId: string, options: MonitoringRetrieveBifrostTopOptions): APIPromise<BifrostTopResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/top` | [`BifrostTopResponse`](src/models/bifrostTopResponse.ts) |
-| `client.monitoring.listComputeDockLogs(organizationId: string, computeDockId: string, options?: MonitoringListComputeDockLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
-| `client.monitoring.listComputeDockMetrics(organizationId: string, computeDockId: string, options?: MonitoringListComputeDockMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
-| `client.monitoring.listContainerAppCustomMetricsNames(organizationId: string, appId: string, options?: MonitoringListContainerAppCustomMetricsNamesOptions): APIPromise<CustomMetricNamesResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/names` | [`CustomMetricNamesResponse`](src/models/customMetricNamesResponse.ts) |
-| `client.monitoring.customMetricsQueryContainerApp(organizationId: string, appId: string, customMetricsQueryRequest: CustomMetricsQueryRequest): APIPromise<CustomMetricsQueryResponse>` | `POST /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/query` | [`CustomMetricsQueryResponse`](src/models/customMetricsQueryResponse.ts) |
-| `client.monitoring.listContainerAppLogs(organizationId: string, appId: string, options?: MonitoringListContainerAppLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
-| `client.monitoring.listContainerAppMetrics(organizationId: string, appId: string, options?: MonitoringListContainerAppMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
-| `client.monitoring.listContainerAppVolumes(organizationId: string, appId: string): APIPromise<ContainerAppVolumesResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/volumes` | [`ContainerAppVolumesResponse`](src/models/containerAppVolumesResponse.ts) |
-| `client.monitoring.listDataDockLogs(organizationId: string, dataDockId: string, options?: MonitoringListDataDockLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
-| `client.monitoring.listDataDockMetrics(organizationId: string, dataDockId: string, options?: MonitoringListDataDockMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
-| `client.monitoring.listDevWorkstationLogs(organizationId: string, workstationId: string, options?: MonitoringListDevWorkstationLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
-| `client.monitoring.listDevWorkstationMetrics(organizationId: string, workstationId: string, options?: MonitoringListDevWorkstationMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
-| `client.monitoring.retrieveDevWorkstationSetupReport(organizationId: string, workstationId: string): APIPromise<DevWorkstationSetupReportResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/setup-report` | [`DevWorkstationSetupReportResponse`](src/models/devWorkstationSetupReportResponse.ts) |
-| `client.monitoring.listHarborGithubRunnerEgressFlows(organizationId: string, harborId: string, name: string, options?: MonitoringListHarborGithubRunnerEgressFlowsOptions): APIPromise<GithubRunnerPoolEgressFlowsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/egress-flows` | [`GithubRunnerPoolEgressFlowsResponse`](src/models/githubRunnerPoolEgressFlowsResponse.ts) |
-| `client.monitoring.listHarborGithubRunnerLogs(organizationId: string, harborId: string, name: string, options?: MonitoringListHarborGithubRunnerLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
-| `client.monitoring.listHarborGithubRunnerMetrics(organizationId: string, harborId: string, name: string, options?: MonitoringListHarborGithubRunnerMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
-| `client.monitoring.listHfKeyValueCachLogs(organizationId: string, cacheId: string, options?: MonitoringListHfKeyValueCachLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
-| `client.monitoring.listHfKeyValueCachMetrics(organizationId: string, cacheId: string, options?: MonitoringListHfKeyValueCachMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
-| `client.monitoring.listKafkaServiceLogs(organizationId: string, kafkaServiceId: string, options?: MonitoringListKafkaServiceLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
-| `client.monitoring.listKafkaServiceMetrics(organizationId: string, kafkaServiceId: string, options?: MonitoringListKafkaServiceMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
 | `client.monitoring.listLogs(organizationId: string, options?: MonitoringListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
-| `client.monitoring.listManagedPostgresqlLogs(organizationId: string, instanceId: string, options?: MonitoringListManagedPostgresqlLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
-| `client.monitoring.listManagedPostgresqlMetrics(organizationId: string, instanceId: string, options?: MonitoringListManagedPostgresqlMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
-| `client.monitoring.listModelServingLogs(organizationId: string, name: string, options?: MonitoringListModelServingLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
-| `client.monitoring.listModelServingMetrics(organizationId: string, name: string, options?: MonitoringListModelServingMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
 | `client.monitoring.listNextflowRunLogs(organizationId: string, nextflowId: string, runId: string, options?: MonitoringListNextflowRunLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/nextflows/{nextflow_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
 | `client.monitoring.retrieveOverview(organizationId: string, options?: MonitoringRetrieveOverviewOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/overview` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
+| `client.monitoring.listScheduledQueryMetrics(organizationId: string, queryId: string, options?: MonitoringListScheduledQueryMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/scheduled-queries/{query_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
 
-## Newsletter
+### Monitoring bifrost
 
-[`client.newsletter`](src/api/newsletter.ts)
+[`client.monitoring.bifrost`](src/api/monitoringBifrost.ts)
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.newsletter.retrieveUnsubscribe(token: string): APIPromise<string>` | `GET /api/v1/newsletter/unsubscribe/{token}` | text |
-| `client.newsletter.updateUnsubscribe(token: string): APIPromise<string>` | `POST /api/v1/newsletter/unsubscribe/{token}` | text |
+| `client.monitoring.bifrost.listEvents(organizationId: string, options?: MonitoringBifrostListEventsOptions): PagePromise<BifrostEventsResponse, BifrostEventDto>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/events` | [`BifrostEventsResponse`](src/models/bifrostEventsResponse.ts) pages of [`BifrostEventDto`](src/models/bifrostEventDto.ts) |
+| `client.monitoring.bifrost.retrieveOverview(organizationId: string, options?: MonitoringBifrostRetrieveOverviewOptions): APIPromise<BifrostOverviewResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/overview` | [`BifrostOverviewResponse`](src/models/bifrostOverviewResponse.ts) |
+| `client.monitoring.bifrost.listTimeseries(organizationId: string, options: MonitoringBifrostListTimeseriesOptions): APIPromise<BifrostTimeseriesResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/timeseries` | [`BifrostTimeseriesResponse`](src/models/bifrostTimeseriesResponse.ts) |
+| `client.monitoring.bifrost.retrieveTop(organizationId: string, options: MonitoringBifrostRetrieveTopOptions): APIPromise<BifrostTopResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/bifrost/top` | [`BifrostTopResponse`](src/models/bifrostTopResponse.ts) |
+
+### Monitoring compute docks
+
+[`client.monitoring.computeDocks`](src/api/monitoringComputeDocks.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.computeDocks.listLogs(organizationId: string, computeDockId: string, options?: MonitoringComputeDocksListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
+| `client.monitoring.computeDocks.listMetrics(organizationId: string, computeDockId: string, options?: MonitoringComputeDocksListMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/compute-docks/{compute_dock_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
+
+### Monitoring container apps
+
+[`client.monitoring.containerApps`](src/api/monitoringContainerApps.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.containerApps.listLogs(organizationId: string, appId: string, options?: MonitoringContainerAppsListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
+| `client.monitoring.containerApps.listMetrics(organizationId: string, appId: string, options?: MonitoringContainerAppsListMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
+| `client.monitoring.containerApps.listVolumes(organizationId: string, appId: string): APIPromise<ContainerAppVolumesResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/volumes` | [`ContainerAppVolumesResponse`](src/models/containerAppVolumesResponse.ts) |
+
+#### Monitoring container apps custom metrics
+
+[`client.monitoring.containerApps.customMetrics`](src/api/monitoringContainerAppsCustomMetrics.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.containerApps.customMetrics.listNames(organizationId: string, appId: string, options?: MonitoringContainerAppsCustomMetricsListNamesOptions): APIPromise<CustomMetricNamesResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/names` | [`CustomMetricNamesResponse`](src/models/customMetricNamesResponse.ts) |
+| `client.monitoring.containerApps.customMetrics.query(organizationId: string, appId: string, customMetricsQueryRequest: CustomMetricsQueryRequest): APIPromise<CustomMetricsQueryResponse>` | `POST /api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/query` | [`CustomMetricsQueryResponse`](src/models/customMetricsQueryResponse.ts) |
+
+### Monitoring data docks
+
+[`client.monitoring.dataDocks`](src/api/monitoringDataDocks.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.dataDocks.listLogs(organizationId: string, dataDockId: string, options?: MonitoringDataDocksListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
+| `client.monitoring.dataDocks.listMetrics(organizationId: string, dataDockId: string, options?: MonitoringDataDocksListMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/data-docks/{data_dock_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
+
+### Monitoring dev workstations
+
+[`client.monitoring.devWorkstations`](src/api/monitoringDevWorkstations.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.devWorkstations.listLogs(organizationId: string, workstationId: string, options?: MonitoringDevWorkstationsListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
+| `client.monitoring.devWorkstations.listMetrics(organizationId: string, workstationId: string, options?: MonitoringDevWorkstationsListMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
+| `client.monitoring.devWorkstations.retrieveSetupReport(organizationId: string, workstationId: string): APIPromise<DevWorkstationSetupReportResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/dev-workstations/{workstation_id}/setup-report` | [`DevWorkstationSetupReportResponse`](src/models/devWorkstationSetupReportResponse.ts) |
+
+### Monitoring harbors
+
+[`client.monitoring.harbors`](src/api/monitoringHarbors.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.harbors.retrieveContainerAppsUsage(organizationId: string, harborId: string, options?: MonitoringHarborsRetrieveContainerAppsUsageOptions): APIPromise<ContainerAppsUsageResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/container-apps/usage` | [`ContainerAppsUsageResponse`](src/models/containerAppsUsageResponse.ts) |
+
+#### Monitoring harbors github runners
+
+[`client.monitoring.harbors.githubRunners`](src/api/monitoringHarborsGithubRunners.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.harbors.githubRunners.listEgressFlows(organizationId: string, harborId: string, name: string, options?: MonitoringHarborsGithubRunnersListEgressFlowsOptions): APIPromise<GithubRunnerPoolEgressFlowsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/egress-flows` | [`GithubRunnerPoolEgressFlowsResponse`](src/models/githubRunnerPoolEgressFlowsResponse.ts) |
+| `client.monitoring.harbors.githubRunners.listLogs(organizationId: string, harborId: string, name: string, options?: MonitoringHarborsGithubRunnersListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
+| `client.monitoring.harbors.githubRunners.listMetrics(organizationId: string, harborId: string, name: string, options?: MonitoringHarborsGithubRunnersListMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
+
+### Monitoring hf key value caches
+
+[`client.monitoring.hfKeyValueCaches`](src/api/monitoringHfKeyValueCaches.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.hfKeyValueCaches.listLogs(organizationId: string, cacheId: string, options?: MonitoringHfKeyValueCachesListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
+| `client.monitoring.hfKeyValueCaches.listMetrics(organizationId: string, cacheId: string, options?: MonitoringHfKeyValueCachesListMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/hf-key-value-caches/{cache_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
+
+### Monitoring kafka services
+
+[`client.monitoring.kafkaServices`](src/api/monitoringKafkaServices.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.kafkaServices.listLogs(organizationId: string, kafkaServiceId: string, options?: MonitoringKafkaServicesListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
+| `client.monitoring.kafkaServices.listMetrics(organizationId: string, kafkaServiceId: string, options?: MonitoringKafkaServicesListMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/kafka-services/{kafka_service_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
+
+### Monitoring managed postgresqls
+
+[`client.monitoring.managedPostgresqls`](src/api/monitoringManagedPostgresqls.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.managedPostgresqls.listLogs(organizationId: string, instanceId: string, options?: MonitoringManagedPostgresqlsListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
+| `client.monitoring.managedPostgresqls.listMetrics(organizationId: string, instanceId: string, options?: MonitoringManagedPostgresqlsListMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
+
+### Monitoring model servings
+
+[`client.monitoring.modelServings`](src/api/monitoringModelServings.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.monitoring.modelServings.listLogs(organizationId: string, name: string, options?: MonitoringModelServingsListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
+| `client.monitoring.modelServings.listMetrics(organizationId: string, name: string, options?: MonitoringModelServingsListMetricsOptions): APIPromise<ResourceMetricsResponse>` | `GET /api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/metrics` | [`ResourceMetricsResponse`](src/models/resourceMetricsResponse.ts) |
 
 ## Nextflow
 
@@ -1111,14 +1405,28 @@ in [`src/models`](src/models).
 | `client.nextflow.retrieveCrd(organizationId: string, nextflowId: string): APIPromise<NextflowCrdResponse>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/crd` | [`NextflowCrdResponse`](src/models/nextflowCrdResponse.ts) |
 | `client.nextflow.deleteCrd(organizationId: string, nextflowId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/crd` | nothing |
 | `client.nextflow.updateCrd(organizationId: string, nextflowId: string, patchNextflowCrdRequestBody: PatchNextflowCrdRequestBody): APIPromise<void>` | `PATCH /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/crd` | nothing |
-| `client.nextflow.listRuns(organizationId: string, nextflowId: string): APIPromise<NextflowRunResponse[]>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs` | [`NextflowRunResponse`](src/models/nextflowRunResponse.ts) list |
-| `client.nextflow.createRun(organizationId: string, nextflowId: string, launchNextflowRunRequestBody: LaunchNextflowRunRequestBody): APIPromise<NextflowRunResponse>` | `POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs` | [`NextflowRunResponse`](src/models/nextflowRunResponse.ts) |
-| `client.nextflow.retrieveRun(organizationId: string, nextflowId: string, runId: string): APIPromise<NextflowRunDetailResponse>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}` | [`NextflowRunDetailResponse`](src/models/nextflowRunDetailResponse.ts) |
-| `client.nextflow.deleteRun(organizationId: string, nextflowId: string, runId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}` | nothing |
-| `client.nextflow.cancelRun(organizationId: string, nextflowId: string, runId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/cancel` | nothing |
-| `client.nextflow.listRunLogs(organizationId: string, nextflowId: string, runId: string, options?: NextflowListRunLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/logs` | event stream |
-| `client.nextflow.listRunTasks(organizationId: string, nextflowId: string, runId: string): APIPromise<NextflowRunTaskResponse[]>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks` | [`NextflowRunTaskResponse`](src/models/nextflowRunTaskResponse.ts) list |
-| `client.nextflow.listRunTaskLogs(organizationId: string, nextflowId: string, runId: string, podName: string, options?: NextflowListRunTaskLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks/{pod_name}/logs` | event stream |
+
+### Nextflow runs
+
+[`client.nextflow.runs`](src/api/nextflowRuns.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.nextflow.runs.list(organizationId: string, nextflowId: string): APIPromise<NextflowRunResponse[]>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs` | [`NextflowRunResponse`](src/models/nextflowRunResponse.ts) list |
+| `client.nextflow.runs.create(organizationId: string, nextflowId: string, launchNextflowRunRequestBody: LaunchNextflowRunRequestBody): APIPromise<NextflowRunResponse>` | `POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs` | [`NextflowRunResponse`](src/models/nextflowRunResponse.ts) |
+| `client.nextflow.runs.retrieve(organizationId: string, nextflowId: string, runId: string): APIPromise<NextflowRunDetailResponse>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}` | [`NextflowRunDetailResponse`](src/models/nextflowRunDetailResponse.ts) |
+| `client.nextflow.runs.delete(organizationId: string, nextflowId: string, runId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}` | nothing |
+| `client.nextflow.runs.cancel(organizationId: string, nextflowId: string, runId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/cancel` | nothing |
+| `client.nextflow.runs.listLogs(organizationId: string, nextflowId: string, runId: string, options?: NextflowRunsListLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/logs` | event stream |
+
+#### Nextflow runs tasks
+
+[`client.nextflow.runs.tasks`](src/api/nextflowRunsTasks.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.nextflow.runs.tasks.list(organizationId: string, nextflowId: string, runId: string): APIPromise<NextflowRunTaskResponse[]>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks` | [`NextflowRunTaskResponse`](src/models/nextflowRunTaskResponse.ts) list |
+| `client.nextflow.runs.tasks.listLogs(organizationId: string, nextflowId: string, runId: string, podName: string, options?: NextflowRunsTasksListLogsOptions): APIPromise<EventStream>` | `GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks/{pod_name}/logs` | event stream |
 
 ## Ontology
 
@@ -1126,31 +1434,66 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.ontology.listActionTypes(organizationId: string): APIPromise<ActionType[]>` | `GET /api/v1/orgs/{organization_id}/ontology/action-types` | [`ActionType`](src/models/actionType.ts) list |
-| `client.ontology.createActionType(organizationId: string, createActionTypeRequest: CreateActionTypeRequest): APIPromise<ActionType>` | `POST /api/v1/orgs/{organization_id}/ontology/action-types` | [`ActionType`](src/models/actionType.ts) |
-| `client.ontology.retrieveActionType(organizationId: string, actionTypeId: string): APIPromise<ActionType>` | `GET /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | [`ActionType`](src/models/actionType.ts) |
-| `client.ontology.deleteActionType(organizationId: string, actionTypeId: string): APIPromise<void>` | `DELETE /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | nothing |
-| `client.ontology.updateActionType(organizationId: string, actionTypeId: string, updateActionTypeRequest: UpdateActionTypeRequest): APIPromise<ActionType>` | `PATCH /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | [`ActionType`](src/models/actionType.ts) |
-| `client.ontology.executeActionType(organizationId: string, actionTypeId: string, executeActionRequest: ExecuteActionRequest): APIPromise<ActionResult>` | `POST /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}/execute` | [`ActionResult`](src/models/actionResult.ts) |
 | `client.ontology.apply(organizationId: string, applyOntologyProposalRequest: ApplyOntologyProposalRequest): APIPromise<AppliedProposal>` | `POST /api/v1/orgs/{organization_id}/ontology/apply` | [`AppliedProposal`](src/models/appliedProposal.ts) |
 | `client.ontology.assistant(organizationId: string, assistantRequest: AssistantRequest): APIPromise<AssistantAnswer>` | `POST /api/v1/orgs/{organization_id}/ontology/assistant` | [`AssistantAnswer`](src/models/assistantAnswer.ts) |
 | `client.ontology.generate(organizationId: string, generateOntologyRequest: GenerateOntologyRequest): APIPromise<OntologyProposal>` | `POST /api/v1/orgs/{organization_id}/ontology/generate` | [`OntologyProposal`](src/models/ontologyProposal.ts) |
-| `client.ontology.listLinkTypes(organizationId: string): APIPromise<LinkType[]>` | `GET /api/v1/orgs/{organization_id}/ontology/link-types` | [`LinkType`](src/models/linkType.ts) list |
-| `client.ontology.createLinkType(organizationId: string, createLinkTypeRequest: CreateLinkTypeRequest): APIPromise<LinkType>` | `POST /api/v1/orgs/{organization_id}/ontology/link-types` | [`LinkType`](src/models/linkType.ts) |
-| `client.ontology.retrieveLinkType(organizationId: string, linkTypeId: string): APIPromise<LinkType>` | `GET /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | [`LinkType`](src/models/linkType.ts) |
-| `client.ontology.deleteLinkType(organizationId: string, linkTypeId: string): APIPromise<void>` | `DELETE /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | nothing |
-| `client.ontology.updateLinkType(organizationId: string, linkTypeId: string, updateLinkTypeRequest: UpdateLinkTypeRequest): APIPromise<LinkType>` | `PATCH /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | [`LinkType`](src/models/linkType.ts) |
-| `client.ontology.listObjectTypes(organizationId: string): APIPromise<ObjectType[]>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types` | [`ObjectType`](src/models/objectType.ts) list |
-| `client.ontology.createObjectType(organizationId: string, createObjectTypeRequest: CreateObjectTypeRequest): APIPromise<ObjectType>` | `POST /api/v1/orgs/{organization_id}/ontology/object-types` | [`ObjectType`](src/models/objectType.ts) |
-| `client.ontology.retrieveObjectType(organizationId: string, objectTypeId: string): APIPromise<ObjectTypeWithProperties>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | [`ObjectTypeWithProperties`](src/models/objectTypeWithProperties.ts) |
-| `client.ontology.deleteObjectType(organizationId: string, objectTypeId: string): APIPromise<void>` | `DELETE /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | nothing |
-| `client.ontology.updateObjectType(organizationId: string, objectTypeId: string, updateObjectTypeRequest: UpdateObjectTypeRequest): APIPromise<ObjectType>` | `PATCH /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | [`ObjectType`](src/models/objectType.ts) |
-| `client.ontology.listObjectTypeInstances(organizationId: string, objectTypeId: string, options?: OntologyListObjectTypeInstancesOptions): APIPromise<InstancePage>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances` | [`InstancePage`](src/models/instancePage.ts) |
-| `client.ontology.retrieveObjectTypeInstance(organizationId: string, objectTypeId: string, primaryKey: string): APIPromise<ObjectInstance>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}` | [`ObjectInstance`](src/models/objectInstance.ts) |
-| `client.ontology.retrieveObjectTypeInstanceLink(organizationId: string, objectTypeId: string, primaryKey: string, linkTypeId: string, options?: OntologyRetrieveObjectTypeInstanceLinkOptions): APIPromise<InstancePage>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}/links/{link_type_id}` | [`InstancePage`](src/models/instancePage.ts) |
-| `client.ontology.createObjectTypeProperty(organizationId: string, objectTypeId: string, createPropertyDefinitionRequest: CreatePropertyDefinitionRequest): APIPromise<PropertyDefinition>` | `POST /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/properties` | [`PropertyDefinition`](src/models/propertyDefinition.ts) |
-| `client.ontology.deleteProperty(organizationId: string, propertyId: string): APIPromise<void>` | `DELETE /api/v1/orgs/{organization_id}/ontology/properties/{property_id}` | nothing |
-| `client.ontology.updateProperty(organizationId: string, propertyId: string, updatePropertyDefinitionRequest: UpdatePropertyDefinitionRequest): APIPromise<PropertyDefinition>` | `PATCH /api/v1/orgs/{organization_id}/ontology/properties/{property_id}` | [`PropertyDefinition`](src/models/propertyDefinition.ts) |
+
+### Ontology action types
+
+[`client.ontology.actionTypes`](src/api/ontologyActionTypes.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology.actionTypes.list(organizationId: string): APIPromise<ActionType[]>` | `GET /api/v1/orgs/{organization_id}/ontology/action-types` | [`ActionType`](src/models/actionType.ts) list |
+| `client.ontology.actionTypes.create(organizationId: string, createActionTypeRequest: CreateActionTypeRequest): APIPromise<ActionType>` | `POST /api/v1/orgs/{organization_id}/ontology/action-types` | [`ActionType`](src/models/actionType.ts) |
+| `client.ontology.actionTypes.retrieve(organizationId: string, actionTypeId: string): APIPromise<ActionType>` | `GET /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | [`ActionType`](src/models/actionType.ts) |
+| `client.ontology.actionTypes.delete(organizationId: string, actionTypeId: string): APIPromise<void>` | `DELETE /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | nothing |
+| `client.ontology.actionTypes.update(organizationId: string, actionTypeId: string, updateActionTypeRequest: UpdateActionTypeRequest): APIPromise<ActionType>` | `PATCH /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}` | [`ActionType`](src/models/actionType.ts) |
+| `client.ontology.actionTypes.execute(organizationId: string, actionTypeId: string, executeActionRequest: ExecuteActionRequest): APIPromise<ActionResult>` | `POST /api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}/execute` | [`ActionResult`](src/models/actionResult.ts) |
+
+### Ontology link types
+
+[`client.ontology.linkTypes`](src/api/ontologyLinkTypes.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology.linkTypes.list(organizationId: string): APIPromise<LinkType[]>` | `GET /api/v1/orgs/{organization_id}/ontology/link-types` | [`LinkType`](src/models/linkType.ts) list |
+| `client.ontology.linkTypes.create(organizationId: string, createLinkTypeRequest: CreateLinkTypeRequest): APIPromise<LinkType>` | `POST /api/v1/orgs/{organization_id}/ontology/link-types` | [`LinkType`](src/models/linkType.ts) |
+| `client.ontology.linkTypes.retrieve(organizationId: string, linkTypeId: string): APIPromise<LinkType>` | `GET /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | [`LinkType`](src/models/linkType.ts) |
+| `client.ontology.linkTypes.delete(organizationId: string, linkTypeId: string): APIPromise<void>` | `DELETE /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | nothing |
+| `client.ontology.linkTypes.update(organizationId: string, linkTypeId: string, updateLinkTypeRequest: UpdateLinkTypeRequest): APIPromise<LinkType>` | `PATCH /api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}` | [`LinkType`](src/models/linkType.ts) |
+
+### Ontology object types
+
+[`client.ontology.objectTypes`](src/api/ontologyObjectTypes.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology.objectTypes.list(organizationId: string): APIPromise<ObjectType[]>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types` | [`ObjectType`](src/models/objectType.ts) list |
+| `client.ontology.objectTypes.create(organizationId: string, createObjectTypeRequest: CreateObjectTypeRequest): APIPromise<ObjectType>` | `POST /api/v1/orgs/{organization_id}/ontology/object-types` | [`ObjectType`](src/models/objectType.ts) |
+| `client.ontology.objectTypes.retrieve(organizationId: string, objectTypeId: string): APIPromise<ObjectTypeWithProperties>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | [`ObjectTypeWithProperties`](src/models/objectTypeWithProperties.ts) |
+| `client.ontology.objectTypes.delete(organizationId: string, objectTypeId: string): APIPromise<void>` | `DELETE /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | nothing |
+| `client.ontology.objectTypes.update(organizationId: string, objectTypeId: string, updateObjectTypeRequest: UpdateObjectTypeRequest): APIPromise<ObjectType>` | `PATCH /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}` | [`ObjectType`](src/models/objectType.ts) |
+| `client.ontology.objectTypes.createProperty(organizationId: string, objectTypeId: string, createPropertyDefinitionRequest: CreatePropertyDefinitionRequest): APIPromise<PropertyDefinition>` | `POST /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/properties` | [`PropertyDefinition`](src/models/propertyDefinition.ts) |
+
+#### Ontology object types instances
+
+[`client.ontology.objectTypes.instances`](src/api/ontologyObjectTypesInstances.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology.objectTypes.instances.list(organizationId: string, objectTypeId: string, options?: OntologyObjectTypesInstancesListOptions): PagePromise<InstancePage, ObjectInstance>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances` | [`InstancePage`](src/models/instancePage.ts) pages of [`ObjectInstance`](src/models/objectInstance.ts) |
+| `client.ontology.objectTypes.instances.retrieve(organizationId: string, objectTypeId: string, primaryKey: string): APIPromise<ObjectInstance>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}` | [`ObjectInstance`](src/models/objectInstance.ts) |
+| `client.ontology.objectTypes.instances.retrieveLink(organizationId: string, objectTypeId: string, primaryKey: string, linkTypeId: string, options?: OntologyObjectTypesInstancesRetrieveLinkOptions): PagePromise<InstancePage, ObjectInstance>` | `GET /api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}/links/{link_type_id}` | [`InstancePage`](src/models/instancePage.ts) pages of [`ObjectInstance`](src/models/objectInstance.ts) |
+
+### Ontology properties
+
+[`client.ontology.properties`](src/api/ontologyProperties.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.ontology.properties.delete(organizationId: string, propertyId: string): APIPromise<void>` | `DELETE /api/v1/orgs/{organization_id}/ontology/properties/{property_id}` | nothing |
+| `client.ontology.properties.update(organizationId: string, propertyId: string, updatePropertyDefinitionRequest: UpdatePropertyDefinitionRequest): APIPromise<PropertyDefinition>` | `PATCH /api/v1/orgs/{organization_id}/ontology/properties/{property_id}` | [`PropertyDefinition`](src/models/propertyDefinition.ts) |
 
 ## Open data
 
@@ -1170,10 +1513,33 @@ in [`src/models`](src/models).
 | --- | --- | --- |
 | `client.orgStorage.retrieveOrganizationStorage(organizationId: string): APIPromise<OrgStorageView>` | `GET /api/v1/organizations/{organization_id}/storage` | [`OrgStorageView`](src/models/orgStorageView.ts) |
 | `client.orgStorage.updateOrganizationStorage(organizationId: string, patchOrgStorageRequest: PatchOrgStorageRequest): APIPromise<OrgStorageView>` | `PATCH /api/v1/organizations/{organization_id}/storage` | [`OrgStorageView`](src/models/orgStorageView.ts) |
-| `client.orgStorage.listOrganizationStorageHarbors(organizationId: string): APIPromise<HarborStorageBindingView[]>` | `GET /api/v1/organizations/{organization_id}/storage/harbors` | [`HarborStorageBindingView`](src/models/harborStorageBindingView.ts) list |
-| `client.orgStorage.updateOrganizationStorageHarbor(organizationId: string, harborSlug: string, patchHarborStorageBindingRequest: PatchHarborStorageBindingRequest): APIPromise<HarborStorageBindingView>` | `PATCH /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}` | [`HarborStorageBindingView`](src/models/harborStorageBindingView.ts) |
-| `client.orgStorage.listOrganizationStorageZones(organizationId: string): APIPromise<StorageZoneView[]>` | `GET /api/v1/organizations/{organization_id}/storage/zones` | [`StorageZoneView`](src/models/storageZoneView.ts) list |
-| `client.orgStorage.enableZone(organizationId: string, zoneId: string): APIPromise<OrgStorageView>` | `POST /api/v1/organizations/{organization_id}/storage/zones/{zone_id}` | [`OrgStorageView`](src/models/orgStorageView.ts) |
+
+### Org storage harbors
+
+[`client.orgStorage.harbors`](src/api/orgStorageHarbors.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.orgStorage.harbors.list(organizationId: string): APIPromise<HarborStorageBindingView[]>` | `GET /api/v1/organizations/{organization_id}/storage/harbors` | [`HarborStorageBindingView`](src/models/harborStorageBindingView.ts) list |
+| `client.orgStorage.harbors.update(organizationId: string, harborSlug: string, patchHarborStorageBindingRequest: PatchHarborStorageBindingRequest): APIPromise<HarborStorageBindingView>` | `PATCH /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}` | [`HarborStorageBindingView`](src/models/harborStorageBindingView.ts) |
+
+#### Org storage harbors zones
+
+[`client.orgStorage.harbors.zones`](src/api/orgStorageHarborsZones.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.orgStorage.harbors.zones.enableStorage(organizationId: string, harborSlug: string, zoneId: string): APIPromise<HarborStorageBindingView>` | `POST /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}/zones/{zone_id}` | [`HarborStorageBindingView`](src/models/harborStorageBindingView.ts) |
+| `client.orgStorage.harbors.zones.disableStorage(organizationId: string, harborSlug: string, zoneId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}/zones/{zone_id}` | nothing |
+
+### Org storage zones
+
+[`client.orgStorage.zones`](src/api/orgStorageZones.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.orgStorage.zones.list(organizationId: string): APIPromise<StorageZoneView[]>` | `GET /api/v1/organizations/{organization_id}/storage/zones` | [`StorageZoneView`](src/models/storageZoneView.ts) list |
+| `client.orgStorage.zones.enable(organizationId: string, zoneId: string): APIPromise<OrgStorageView>` | `POST /api/v1/organizations/{organization_id}/storage/zones/{zone_id}` | [`OrgStorageView`](src/models/orgStorageView.ts) |
 
 ## Organization features
 
@@ -1203,8 +1569,15 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.orgs.listDataDocks(organizationId: string, options?: OrgsListDataDocksOptions): APIPromise<DataDock[]>` | `GET /api/v1/orgs/{organization_id}/data-docks` | [`DataDock`](src/models/dataDock.ts) list |
-| `client.orgs.refreshDataDocks(organizationId: string): APIPromise<RefreshDataDocksResponse>` | `POST /api/v1/orgs/{organization_id}/data-docks/refresh` | [`RefreshDataDocksResponse`](src/models/refreshDataDocksResponse.ts) |
+
+### Orgs data docks
+
+[`client.orgs.dataDocks`](src/api/orgsDataDocks.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.orgs.dataDocks.list(organizationId: string, options?: OrgsDataDocksListOptions): APIPromise<DataDock[]>` | `GET /api/v1/orgs/{organization_id}/data-docks` | [`DataDock`](src/models/dataDock.ts) list |
+| `client.orgs.dataDocks.refresh(organizationId: string): APIPromise<RefreshDataDocksResponse>` | `POST /api/v1/orgs/{organization_id}/data-docks/refresh` | [`RefreshDataDocksResponse`](src/models/refreshDataDocksResponse.ts) |
 
 ## Petite requete
 
@@ -1215,18 +1588,21 @@ in [`src/models`](src/models).
 | `client.petiteRequete.listHarborTinyQueryAnalyticsSlowQueries(harborId: string, options?: PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions): APIPromise<QueryHistoryEntry[]>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries` | [`QueryHistoryEntry`](src/models/queryHistoryEntry.ts) list |
 | `client.petiteRequete.retrieveHarborTinyQueryAnalyticsSummary(harborId: string, options?: PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions): APIPromise<AnalyticsSummary>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/summary` | [`AnalyticsSummary`](src/models/analyticsSummary.ts) |
 | `client.petiteRequete.listHarborTinyQueryAnalyticsTrends(harborId: string, options?: PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions): APIPromise<AnalyticsTrends>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/analytics/trends` | [`AnalyticsTrends`](src/models/analyticsTrends.ts) |
-| `client.petiteRequete.listHarborTinyQueryHistory(harborId: string, options?: PetiteRequeteListHarborTinyQueryHistoryOptions): APIPromise<QueryHistoryPage>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/history` | [`QueryHistoryPage`](src/models/queryHistoryPage.ts) |
-| `client.petiteRequete.listHarborTinyQueryQueries(harborId: string, options?: PetiteRequeteListHarborTinyQueryQueriesOptions): APIPromise<SavedQueriesPage>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/queries` | [`SavedQueriesPage`](src/models/savedQueriesPage.ts) |
-| `client.petiteRequete.cancelQueryHandler(trinoQueryId: string, options: PetiteRequeteCancelQueryHandlerOptions): APIPromise<void>` | `POST /api/v1/tiny-query/cancel/{trino_query_id}` | nothing |
+| `client.petiteRequete.listHarborTinyQueryHistory(harborId: string, options?: PetiteRequeteListHarborTinyQueryHistoryOptions): PagePromise<QueryHistoryPage, QueryHistoryEntry>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/history` | [`QueryHistoryPage`](src/models/queryHistoryPage.ts) pages of [`QueryHistoryEntry`](src/models/queryHistoryEntry.ts) |
+| `client.petiteRequete.listHarborTinyQueryLimits(harborId: string): APIPromise<TinyQueryLimitsResponse>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` | [`TinyQueryLimitsResponse`](src/models/tinyQueryLimitsResponse.ts) |
+| `client.petiteRequete.listHarborTinyQueryQueries(harborId: string, options?: PetiteRequeteListHarborTinyQueryQueriesOptions): PagePromise<SavedQueriesPage, SavedQuery>` | `GET /api/v1/harbors/{harbor_id}/tiny-query/queries` | [`SavedQueriesPage`](src/models/savedQueriesPage.ts) pages of [`SavedQuery`](src/models/savedQuery.ts) |
 | `client.petiteRequete.tinyQueryCopilotGenerate(sqlCopilotRequest: SqlCopilotRequest): APIPromise<SqlCopilotResponse>` | `POST /api/v1/tiny-query/copilot/generate` | [`SqlCopilotResponse`](src/models/sqlCopilotResponse.ts) |
 | `client.petiteRequete.tinyQueryExecute(executeRequest: ExecuteRequest): APIPromise<QueryResult>` | `POST /api/v1/tiny-query/execute` | [`QueryResult`](src/models/queryResult.ts) |
 | `client.petiteRequete.retrieveTinyQueryHistory(historyId: string): APIPromise<QueryHistoryEntry>` | `GET /api/v1/tiny-query/history/{history_id}` | [`QueryHistoryEntry`](src/models/queryHistoryEntry.ts) |
+| `client.petiteRequete.cancelTinyQueryHistory(historyId: string): APIPromise<void>` | `POST /api/v1/tiny-query/history/{history_id}/cancel` | nothing |
 | `client.petiteRequete.createTinyQueryQuery(createSavedQueryRequest: CreateSavedQueryRequest): APIPromise<SavedQuery>` | `POST /api/v1/tiny-query/queries` | [`SavedQuery`](src/models/savedQuery.ts) |
 | `client.petiteRequete.retrieveTinyQueryQuery(queryId: string): APIPromise<SavedQuery>` | `GET /api/v1/tiny-query/queries/{query_id}` | [`SavedQuery`](src/models/savedQuery.ts) |
 | `client.petiteRequete.updateTinyQueryQuery(queryId: string, updateSavedQueryRequest: UpdateSavedQueryRequest): APIPromise<SavedQuery>` | `PUT /api/v1/tiny-query/queries/{query_id}` | [`SavedQuery`](src/models/savedQuery.ts) |
 | `client.petiteRequete.deleteTinyQueryQuery(queryId: string): APIPromise<void>` | `DELETE /api/v1/tiny-query/queries/{query_id}` | nothing |
 | `client.petiteRequete.runTinyQueryQuery(queryId: string): APIPromise<QueryResult>` | `POST /api/v1/tiny-query/queries/{query_id}/run` | [`QueryResult`](src/models/queryResult.ts) |
 | `client.petiteRequete.retrieveTinyQueryResult(queryId: string, options?: PetiteRequeteRetrieveTinyQueryResultOptions): APIPromise<ResultsPage>` | `GET /api/v1/tiny-query/results/{query_id}` | [`ResultsPage`](src/models/resultsPage.ts) |
+| `client.petiteRequete.createTinyQueryRun(executeRequest: ExecuteRequest): APIPromise<QueryRun>` | `POST /api/v1/tiny-query/runs` | [`QueryRun`](src/models/queryRun.ts) |
+| `client.petiteRequete.retrieveTinyQueryRun(queryId: string, options?: PetiteRequeteRetrieveTinyQueryRunOptions): APIPromise<QueryRun>` | `GET /api/v1/tiny-query/runs/{query_id}` | [`QueryRun`](src/models/queryRun.ts) |
 | `client.petiteRequete.retrieveTinyQuerySchema(dataDockId: string, options?: PetiteRequeteRetrieveTinyQuerySchemaOptions): APIPromise<TrinoMetadata>` | `GET /api/v1/tiny-query/schema/{data_dock_id}` | [`TrinoMetadata`](src/models/trinoMetadata.ts) |
 
 ## Pipelines
@@ -1235,8 +1611,7 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.pipelines.list(organizationId: string, options?: PipelinesListOptions): APIPromise<PipelinesPage>` | `GET /api/v1/organizations/{organization_id}/pipelines` | [`PipelinesPage`](src/models/pipelinesPage.ts) |
-| `client.pipelines.getPipelinesStats(organizationId: string, options?: PipelinesGetPipelinesStatsOptions): APIPromise<PipelinesStats>` | `GET /api/v1/organizations/{organization_id}/pipelines/stats` | [`PipelinesStats`](src/models/pipelinesStats.ts) |
+| `client.pipelines.list(organizationId: string, options?: PipelinesListOptions): PagePromise<PipelinesPage, PipelineResponseData>` | `GET /api/v1/organizations/{organization_id}/pipelines` | [`PipelinesPage`](src/models/pipelinesPage.ts) pages of [`PipelineResponseData`](src/models/pipelineResponseData.ts) |
 | `client.pipelines.testImapConnection(organizationId: string, testImapConnectionRequest: TestImapConnectionRequest): APIPromise<TestImapConnectionResponse>` | `POST /api/v1/organizations/{organization_id}/pipelines/test-imap-connection` | [`TestImapConnectionResponse`](src/models/testImapConnectionResponse.ts) |
 | `client.pipelines.retrieve(organizationId: string, pipelineId: string): APIPromise<PipelineDetailResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}` | [`PipelineDetailResponse`](src/models/pipelineDetailResponse.ts) |
 | `client.pipelines.delete(organizationId: string, pipelineId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}` | nothing |
@@ -1245,16 +1620,32 @@ in [`src/models`](src/models).
 | `client.pipelines.refreshCredentials(organizationId: string, pipelineId: string): APIPromise<RefreshCredentialsSummary>` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials` | [`RefreshCredentialsSummary`](src/models/refreshCredentialsSummary.ts) |
 | `client.pipelines.countPipelineRefs(organizationId: string, pipelineId: string, options?: PipelinesCountPipelineRefsOptions): APIPromise<string>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refs` | text |
 | `client.pipelines.resume(organizationId: string, pipelineId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/resume` | nothing |
-| `client.pipelines.listRuns(organizationId: string, pipelineId: string): APIPromise<ListRunsResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs` | [`ListRunsResponse`](src/models/listRunsResponse.ts) |
-| `client.pipelines.retrieveRun(organizationId: string, pipelineId: string, runId: string): APIPromise<GetRunResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}` | [`GetRunResponse`](src/models/getRunResponse.ts) |
-| `client.pipelines.listRunLogs(organizationId: string, pipelineId: string, runId: string, options?: PipelinesListRunLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
-| `client.pipelines.getPipelineStats(organizationId: string, pipelineId: string): APIPromise<PipelineStats>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats` | [`PipelineStats`](src/models/pipelineStats.ts) |
 | `client.pipelines.suspend(organizationId: string, pipelineId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/suspend` | nothing |
 | `client.pipelines.trigger(organizationId: string, pipelineId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger` | nothing |
+| `client.pipelines.countRefs(countRefRequest: CountRefRequest): APIPromise<string>` | `POST /api/v1/refs/count` | text |
 | `client.pipelines.listRefsList(options?: PipelinesListRefsListOptions): APIPromise<Ref[]>` | `GET /api/v1/refs/list` | [`Ref`](src/models/ref.ts) list |
 | `client.pipelines.createManyRefs(createRefRequest: CreateRefRequest[]): APIPromise<Ref[]>` | `POST /api/v1/refs/many` | [`Ref`](src/models/ref.ts) list |
 | `client.pipelines.updateRef(key: string, updateRefRequest: UpdateRefRequest): APIPromise<Ref>` | `PUT /api/v1/refs/{key}` | [`Ref`](src/models/ref.ts) |
 | `client.pipelines.create(createPipelineRequestV2: CreatePipelineRequestV2): APIPromise<PipelineResponseData>` | `POST /api/v2/pipelines` | [`PipelineResponseData`](src/models/pipelineResponseData.ts) |
+
+### Pipelines runs
+
+[`client.pipelines.runs`](src/api/pipelinesRuns.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.pipelines.runs.list(organizationId: string, pipelineId: string): APIPromise<ListRunsResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs` | [`ListRunsResponse`](src/models/listRunsResponse.ts) |
+| `client.pipelines.runs.retrieve(organizationId: string, pipelineId: string, runId: string): APIPromise<GetRunResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}` | [`GetRunResponse`](src/models/getRunResponse.ts) |
+| `client.pipelines.runs.listLogs(organizationId: string, pipelineId: string, runId: string, options?: PipelinesRunsListLogsOptions): APIPromise<ResourceLogsResponse>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs` | [`ResourceLogsResponse`](src/models/resourceLogsResponse.ts) |
+
+### Pipelines stats api
+
+[`client.pipelines.stats`](src/api/pipelinesStatsApi.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.pipelines.stats.getPipelinesStats(organizationId: string, options?: PipelinesStatsApiGetPipelinesStatsOptions): APIPromise<PipelinesStats>` | `GET /api/v1/organizations/{organization_id}/pipelines/stats` | [`PipelinesStats`](src/models/pipelinesStats.ts) |
+| `client.pipelines.stats.getPipelineStats(organizationId: string, pipelineId: string): APIPromise<PipelineStats>` | `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats` | [`PipelineStats`](src/models/pipelineStats.ts) |
 
 ## Postgresql create postgresql data container
 
@@ -1308,14 +1699,6 @@ in [`src/models`](src/models).
 | `client.registries.deleteCrd(organizationId: string, harborId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registries/crd` | nothing |
 | `client.registries.retrieve(organizationId: string, harborId: string): APIPromise<RegistryResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry` | [`RegistryResponse`](src/models/registryResponse.ts) |
 
-## Registry
-
-[`client.registry`](src/api/registry.ts)
-
-| Method | Request | Returns |
-| --- | --- | --- |
-| `client.registry.retrieveToken(options?: RegistryRetrieveTokenOptions): APIPromise<RegistryTokenResponse>` | `GET /registry/token` | [`RegistryTokenResponse`](src/models/registryTokenResponse.ts) |
-
 ## Registry projects
 
 [`client.registryProjects`](src/api/registryProjects.ts)
@@ -1336,12 +1719,26 @@ in [`src/models`](src/models).
 | `client.registryViews.retrieveOrganizationHarborRegistryCatalog(organizationId: string, harborId: string): APIPromise<CatalogResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/catalog` | [`CatalogResponse`](src/models/catalogResponse.ts) |
 | `client.registryViews.retrieveOrganizationHarborRegistry(organizationId: string, harborId: string): APIPromise<GcStatusResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/gc` | [`GcStatusResponse`](src/models/gcStatusResponse.ts) |
 | `client.registryViews.registryOrganizationHarbor(organizationId: string, harborId: string): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/gc` | nothing |
-| `client.registryViews.deleteOrganizationHarborRegistryProjectImage(organizationId: string, harborId: string, projectId: string, image: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}` | nothing |
-| `client.registryViews.deleteOrganizationHarborRegistryProjectImageManifest(organizationId: string, harborId: string, projectId: string, image: string, digest: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/manifests/{digest}` | nothing |
-| `client.registryViews.retrieveOrganizationHarborRegistryProjectImageScan(organizationId: string, harborId: string, projectId: string, image: string, options?: RegistryViewsRetrieveOrganizationHarborRegistryProjectImageScanOptions): APIPromise<ImageScan>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan` | [`ImageScan`](src/models/imageScan.ts) |
-| `client.registryViews.scanOrganizationHarborRegistryProjectImage(organizationId: string, harborId: string, projectId: string, image: string, options?: RegistryViewsScanOrganizationHarborRegistryProjectImageOptions): APIPromise<ImageScan>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan` | [`ImageScan`](src/models/imageScan.ts) |
-| `client.registryViews.listOrganizationHarborRegistryProjectImageTags(organizationId: string, harborId: string, projectId: string, image: string): APIPromise<TagsResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/tags` | [`TagsResponse`](src/models/tagsResponse.ts) |
 | `client.registryViews.retrieveOrganizationHarborRegistryUsage(organizationId: string, harborId: string): APIPromise<RegistryUsageResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/usage` | [`RegistryUsageResponse`](src/models/registryUsageResponse.ts) |
+
+### Registry views projects
+
+[`client.registryViews.projects`](src/api/registryViewsProjects.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+
+#### Registry views projects images
+
+[`client.registryViews.projects.images`](src/api/registryViewsProjectsImages.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.registryViews.projects.images.delete(organizationId: string, harborId: string, projectId: string, image: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}` | nothing |
+| `client.registryViews.projects.images.deleteManifest(organizationId: string, harborId: string, projectId: string, image: string, digest: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/manifests/{digest}` | nothing |
+| `client.registryViews.projects.images.retrieveScan(organizationId: string, harborId: string, projectId: string, image: string, options?: RegistryViewsProjectsImagesRetrieveScanOptions): APIPromise<ImageScan>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan` | [`ImageScan`](src/models/imageScan.ts) |
+| `client.registryViews.projects.images.scan(organizationId: string, harborId: string, projectId: string, image: string, options?: RegistryViewsProjectsImagesScanOptions): APIPromise<ImageScan>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan` | [`ImageScan`](src/models/imageScan.ts) |
+| `client.registryViews.projects.images.listTags(organizationId: string, harborId: string, projectId: string, image: string): APIPromise<TagsResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/tags` | [`TagsResponse`](src/models/tagsResponse.ts) |
 
 ## Resend invitation
 
@@ -1365,10 +1762,17 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.s3LongLivedKeys.listHarborS3Keys(harborId: string, options?: S3LongLivedKeysListHarborS3KeysOptions): APIPromise<S3KeyListEntry[]>` | `GET /api/v1/harbors/{harbor_id}/s3-keys` | [`S3KeyListEntry`](src/models/s3KeyListEntry.ts) list |
-| `client.s3LongLivedKeys.createHarborS3Key(harborId: string, issueS3KeyRequest: IssueS3KeyRequest): APIPromise<IssuedS3Key>` | `POST /api/v1/harbors/{harbor_id}/s3-keys` | [`IssuedS3Key`](src/models/issuedS3Key.ts) |
-| `client.s3LongLivedKeys.revokeS3Key(harborId: string, keyId: string, options?: S3LongLivedKeysRevokeS3KeyOptions): APIPromise<RevokedS3Key>` | `DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}` | [`RevokedS3Key`](src/models/revokedS3Key.ts) |
 | `client.s3LongLivedKeys.createHarborScopedS3Key(harborId: string, issueScopedS3KeyRequest: IssueScopedS3KeyRequest): APIPromise<IssuedScopedS3Key>` | `POST /api/v1/harbors/{harbor_id}/scoped-s3-keys` | [`IssuedScopedS3Key`](src/models/issuedScopedS3Key.ts) |
+
+### S3 long lived keys s3 keys
+
+[`client.s3LongLivedKeys.s3Keys`](src/api/s3LongLivedKeysS3Keys.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.s3LongLivedKeys.s3Keys.list(harborId: string, options?: S3LongLivedKeysS3KeysListOptions): APIPromise<S3KeyListEntry[]>` | `GET /api/v1/harbors/{harbor_id}/s3-keys` | [`S3KeyListEntry`](src/models/s3KeyListEntry.ts) list |
+| `client.s3LongLivedKeys.s3Keys.create(harborId: string, issueS3KeyRequest: IssueS3KeyRequest): APIPromise<IssuedS3Key>` | `POST /api/v1/harbors/{harbor_id}/s3-keys` | [`IssuedS3Key`](src/models/issuedS3Key.ts) |
+| `client.s3LongLivedKeys.s3Keys.revoke(harborId: string, keyId: string, options?: S3LongLivedKeysS3KeysRevokeOptions): APIPromise<RevokedS3Key>` | `DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}` | [`RevokedS3Key`](src/models/revokedS3Key.ts) |
 
 ## S3 sessions
 
@@ -1392,7 +1796,7 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.secrets.list(organizationId: string, options?: SecretsListOptions): APIPromise<ListSecretsResponse>` | `GET /api/v1/organizations/{organization_id}/secrets` | [`ListSecretsResponse`](src/models/listSecretsResponse.ts) |
+| `client.secrets.list(organizationId: string, options?: SecretsListOptions): PagePromise<ListSecretsResponse, SecretMetadataResponse>` | `GET /api/v1/organizations/{organization_id}/secrets` | [`ListSecretsResponse`](src/models/listSecretsResponse.ts) pages of [`SecretMetadataResponse`](src/models/secretMetadataResponse.ts) |
 | `client.secrets.create(organizationId: string, createSecretRequestBody: CreateSecretRequestBody): APIPromise<SecretMetadataResponse>` | `POST /api/v1/organizations/{organization_id}/secrets` | [`SecretMetadataResponse`](src/models/secretMetadataResponse.ts) |
 | `client.secrets.count(organizationId: string, options?: SecretsCountOptions): APIPromise<CountSecretsResponse>` | `GET /api/v1/organizations/{organization_id}/secrets/count` | [`CountSecretsResponse`](src/models/countSecretsResponse.ts) |
 | `client.secrets.deleteDirectory(organizationId: string, options: SecretsDeleteDirectoryOptions): APIPromise<DeleteDirectoryResponse>` | `DELETE /api/v1/organizations/{organization_id}/secrets/directory` | [`DeleteDirectoryResponse`](src/models/deleteDirectoryResponse.ts) |
@@ -1414,16 +1818,31 @@ in [`src/models`](src/models).
 | `client.securityApi.retrieveContextualRestriction(restrictionId: string): APIPromise<ContextualRestrictionResponse>` | `GET /api/v1/contextual-restrictions/{restriction_id}` | [`ContextualRestrictionResponse`](src/models/contextualRestrictionResponse.ts) |
 | `client.securityApi.updateContextualRestriction(restrictionId: string, updateContextualRestrictionBody: UpdateContextualRestrictionBody): APIPromise<ContextualRestrictionResponse>` | `PUT /api/v1/contextual-restrictions/{restriction_id}` | [`ContextualRestrictionResponse`](src/models/contextualRestrictionResponse.ts) |
 | `client.securityApi.deleteContextualRestriction(restrictionId: string): APIPromise<void>` | `DELETE /api/v1/contextual-restrictions/{restriction_id}` | nothing |
-| `client.securityApi.getDataDockSecuritySettingsHandler(dataDockId: string): APIPromise<DataDockSecuritySettingsResponse>` | `GET /api/v1/data-docks/{data_dock_id}/security/settings` | [`DataDockSecuritySettingsResponse`](src/models/dataDockSecuritySettingsResponse.ts) |
-| `client.securityApi.updateDataDockSecuritySettingsHandler(dataDockId: string, updateDataDockSecuritySettingsBody: UpdateDataDockSecuritySettingsBody): APIPromise<DataDockSecuritySettingsResponse>` | `PUT /api/v1/data-docks/{data_dock_id}/security/settings` | [`DataDockSecuritySettingsResponse`](src/models/dataDockSecuritySettingsResponse.ts) |
 | `client.securityApi.listOrgContextProviders(organizationId: string): APIPromise<ListContextProvidersResponse>` | `GET /api/v1/orgs/{organization_id}/context-providers` | [`ListContextProvidersResponse`](src/models/listContextProvidersResponse.ts) |
 | `client.securityApi.createOrgContextProvider(organizationId: string, createContextProviderBody: CreateContextProviderBody): APIPromise<ContextProviderResponse>` | `POST /api/v1/orgs/{organization_id}/context-providers` | [`ContextProviderResponse`](src/models/contextProviderResponse.ts) |
 | `client.securityApi.listOrgContextualRestrictions(organizationId: string, options?: SecurityApiListOrgContextualRestrictionsOptions): APIPromise<ListContextualRestrictionsResponse>` | `GET /api/v1/orgs/{organization_id}/contextual-restrictions` | [`ListContextualRestrictionsResponse`](src/models/listContextualRestrictionsResponse.ts) |
 | `client.securityApi.createOrgContextualRestriction(organizationId: string, createContextualRestrictionBody: CreateContextualRestrictionBody, options?: SecurityApiCreateOrgContextualRestrictionOptions): APIPromise<ContextualRestrictionResponse>` | `POST /api/v1/orgs/{organization_id}/contextual-restrictions` | [`ContextualRestrictionResponse`](src/models/contextualRestrictionResponse.ts) |
 | `client.securityApi.retrieveEffective(organizationId: string, dataDockId: string): APIPromise<EffectiveSecuritySettingsResponse>` | `GET /api/v1/orgs/{organization_id}/data-docks/{data_dock_id}/security/effective` | [`EffectiveSecuritySettingsResponse`](src/models/effectiveSecuritySettingsResponse.ts) |
-| `client.securityApi.getOrgSecuritySettingsHandler(organizationId: string): APIPromise<OrgSecuritySettingsResponse>` | `GET /api/v1/orgs/{organization_id}/security/settings` | [`OrgSecuritySettingsResponse`](src/models/orgSecuritySettingsResponse.ts) |
-| `client.securityApi.updateOrgSecuritySettingsHandler(organizationId: string, updateOrgSecuritySettingsBody: UpdateOrgSecuritySettingsBody): APIPromise<OrgSecuritySettingsResponse>` | `PUT /api/v1/orgs/{organization_id}/security/settings` | [`OrgSecuritySettingsResponse`](src/models/orgSecuritySettingsResponse.ts) |
 | `client.securityApi.retrieveOrgUserContext(organizationId: string, userId: string): APIPromise<UserContextResponse>` | `GET /api/v1/orgs/{organization_id}/users/{user_id}/context` | [`UserContextResponse`](src/models/userContextResponse.ts) |
+
+### Security settings
+
+[`client.securityApi.settings`](src/api/securitySettings.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.securityApi.settings.getDataDockSecuritySettingsHandler(dataDockId: string): APIPromise<DataDockSecuritySettingsResponse>` | `GET /api/v1/data-docks/{data_dock_id}/security/settings` | [`DataDockSecuritySettingsResponse`](src/models/dataDockSecuritySettingsResponse.ts) |
+| `client.securityApi.settings.updateDataDockSecuritySettingsHandler(dataDockId: string, updateDataDockSecuritySettingsBody: UpdateDataDockSecuritySettingsBody): APIPromise<DataDockSecuritySettingsResponse>` | `PUT /api/v1/data-docks/{data_dock_id}/security/settings` | [`DataDockSecuritySettingsResponse`](src/models/dataDockSecuritySettingsResponse.ts) |
+| `client.securityApi.settings.getOrgSecuritySettingsHandler(organizationId: string): APIPromise<OrgSecuritySettingsResponse>` | `GET /api/v1/orgs/{organization_id}/security/settings` | [`OrgSecuritySettingsResponse`](src/models/orgSecuritySettingsResponse.ts) |
+| `client.securityApi.settings.updateOrgSecuritySettingsHandler(organizationId: string, updateOrgSecuritySettingsBody: UpdateOrgSecuritySettingsBody): APIPromise<OrgSecuritySettingsResponse>` | `PUT /api/v1/orgs/{organization_id}/security/settings` | [`OrgSecuritySettingsResponse`](src/models/orgSecuritySettingsResponse.ts) |
+
+## Security policies
+
+[`client.securityPolicies`](src/api/securityPolicies.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.securityPolicies.list(organizationId: string): APIPromise<OrgSecurityPoliciesResponse>` | `GET /api/v1/orgs/{organization_id}/security-policies` | [`OrgSecurityPoliciesResponse`](src/models/orgSecurityPoliciesResponse.ts) |
 
 ## Service accounts
 
@@ -1431,17 +1850,31 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.serviceAccounts.createCrd(organizationId: string, createServiceAccountCrdRequestBody: CreateServiceAccountCrdRequestBody): APIPromise<ServiceAccount>` | `POST /api/v1/organizations/{organization_id}/service-accounts/crd` | [`ServiceAccount`](src/models/serviceAccount.ts) |
-| `client.serviceAccounts.retrieveCrd(organizationId: string, clientId: string): APIPromise<ServiceAccountCrdConfig>` | `GET /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | [`ServiceAccountCrdConfig`](src/models/serviceAccountCrdConfig.ts) |
-| `client.serviceAccounts.updateCrd(organizationId: string, clientId: string, updateServiceAccountCrdRequestBody: UpdateServiceAccountCrdRequestBody): APIPromise<ServiceAccountCrdConfig>` | `PUT /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | [`ServiceAccountCrdConfig`](src/models/serviceAccountCrdConfig.ts) |
-| `client.serviceAccounts.deleteCrd(organizationId: string, clientId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | nothing |
-| `client.serviceAccounts.rotateSecretCrd(organizationId: string, clientId: string): APIPromise<ServiceAccountCrdConfig>` | `POST /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}/rotate-secret` | [`ServiceAccountCrdConfig`](src/models/serviceAccountCrdConfig.ts) |
-| `client.serviceAccounts.listAttributes(organizationId: string, serviceAccountId: string): APIPromise<ServiceAccountAttributesResponse>` | `GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | [`ServiceAccountAttributesResponse`](src/models/serviceAccountAttributesResponse.ts) |
-| `client.serviceAccounts.updateAttributes(organizationId: string, serviceAccountId: string, setServiceAccountAttributesRequest: SetServiceAccountAttributesRequest): APIPromise<void>` | `PUT /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | nothing |
-| `client.serviceAccounts.createAttribute(organizationId: string, serviceAccountId: string, addServiceAccountAttributeRequest: AddServiceAccountAttributeRequest): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | nothing |
-| `client.serviceAccounts.deleteAttribute(organizationId: string, serviceAccountId: string, attribute: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes/{attribute}` | nothing |
 | `client.serviceAccounts.list(organizationId: string, options?: ServiceAccountsListOptions): APIPromise<ListServiceAccountsResponseData>` | `GET /api/v1/orgs/{organization_id}/service-accounts` | [`ListServiceAccountsResponseData`](src/models/listServiceAccountsResponseData.ts) |
 | `client.serviceAccounts.download(organizationId: string, serviceAccountId: string): APIPromise<DownloadServiceAccountResponse>` | `GET /api/v1/orgs/{organization_id}/service-accounts/{service_account_id}/download` | [`DownloadServiceAccountResponse`](src/models/downloadServiceAccountResponse.ts) |
+
+### Service accounts attributes
+
+[`client.serviceAccounts.attributes`](src/api/serviceAccountsAttributes.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.serviceAccounts.attributes.list(organizationId: string, serviceAccountId: string): APIPromise<ServiceAccountAttributesResponse>` | `GET /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | [`ServiceAccountAttributesResponse`](src/models/serviceAccountAttributesResponse.ts) |
+| `client.serviceAccounts.attributes.update(organizationId: string, serviceAccountId: string, setServiceAccountAttributesRequest: SetServiceAccountAttributesRequest): APIPromise<void>` | `PUT /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | nothing |
+| `client.serviceAccounts.attributes.create(organizationId: string, serviceAccountId: string, addServiceAccountAttributeRequest: AddServiceAccountAttributeRequest): APIPromise<void>` | `POST /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes` | nothing |
+| `client.serviceAccounts.attributes.delete(organizationId: string, serviceAccountId: string, attribute: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes/{attribute}` | nothing |
+
+### Service accounts crd
+
+[`client.serviceAccounts.crd`](src/api/serviceAccountsCrd.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.serviceAccounts.crd.create(organizationId: string, createServiceAccountCrdRequestBody: CreateServiceAccountCrdRequestBody): APIPromise<ServiceAccount>` | `POST /api/v1/organizations/{organization_id}/service-accounts/crd` | [`ServiceAccount`](src/models/serviceAccount.ts) |
+| `client.serviceAccounts.crd.retrieve(organizationId: string, clientId: string): APIPromise<ServiceAccountCrdConfig>` | `GET /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | [`ServiceAccountCrdConfig`](src/models/serviceAccountCrdConfig.ts) |
+| `client.serviceAccounts.crd.update(organizationId: string, clientId: string, updateServiceAccountCrdRequestBody: UpdateServiceAccountCrdRequestBody): APIPromise<ServiceAccountCrdConfig>` | `PUT /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | [`ServiceAccountCrdConfig`](src/models/serviceAccountCrdConfig.ts) |
+| `client.serviceAccounts.crd.delete(organizationId: string, clientId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}` | nothing |
+| `client.serviceAccounts.crd.rotateSecret(organizationId: string, clientId: string): APIPromise<ServiceAccountCrdConfig>` | `POST /api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}/rotate-secret` | [`ServiceAccountCrdConfig`](src/models/serviceAccountCrdConfig.ts) |
 
 ## Service links
 
@@ -1481,6 +1914,14 @@ in [`src/models`](src/models).
 | `client.superCatalogHandlers.listDataDockCatalogs(dataDockId: string): APIPromise<DataDockCatalogInfo[]>` | `GET /api/v1/data-docks/{data_dock_id}/catalogs` | [`DataDockCatalogInfo`](src/models/dataDockCatalogInfo.ts) list |
 | `client.superCatalogHandlers.createDataDockCatalog(dataDockId: string, createDataDockCatalogRequest: CreateDataDockCatalogRequest): APIPromise<CreateDataDockCatalogResponse>` | `POST /api/v1/data-docks/{data_dock_id}/catalogs` | [`CreateDataDockCatalogResponse`](src/models/createDataDockCatalogResponse.ts) |
 | `client.superCatalogHandlers.deleteDataDockCatalog(dataDockId: string, catalogName: string): APIPromise<void>` | `DELETE /api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}` | nothing |
+
+## Super data access handlers
+
+[`client.superDataAccessHandlers`](src/api/superDataAccessHandlers.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.superDataAccessHandlers.retrieveOrgDataDockDataAccessEffective(organizationId: string, dataDockId: string, options: SuperDataAccessHandlersRetrieveOrgDataDockDataAccessEffectiveOptions): APIPromise<EffectiveDataAccessResponse>` | `GET /api/v1/orgs/{organization_id}/data-docks/{data_dock_id}/data-access/effective` | [`EffectiveDataAccessResponse`](src/models/effectiveDataAccessResponse.ts) |
 
 ## Super internet exposure handlers
 
@@ -1522,13 +1963,27 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.support.listTickets(organizationId: string, options?: SupportListTicketsOptions): APIPromise<SupportTicketResponse[]>` | `GET /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](src/models/supportTicketResponse.ts) list |
-| `client.support.createTicket(organizationId: string, createSupportTicketRequest: CreateSupportTicketRequest): APIPromise<SupportTicketResponse>` | `POST /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](src/models/supportTicketResponse.ts) |
-| `client.support.retrieveTicket(organizationId: string, ticketId: string): APIPromise<SupportTicketResponse>` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}` | [`SupportTicketResponse`](src/models/supportTicketResponse.ts) |
-| `client.support.listTicketEvents(organizationId: string, ticketId: string): APIPromise<SupportTicketEventResponse[]>` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/events` | [`SupportTicketEventResponse`](src/models/supportTicketEventResponse.ts) list |
-| `client.support.listTicketMessages(organizationId: string, ticketId: string): APIPromise<SupportTicketMessageResponse[]>` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages` | [`SupportTicketMessageResponse`](src/models/supportTicketMessageResponse.ts) list |
-| `client.support.createTicketMessage(organizationId: string, ticketId: string, createSupportMessageRequest: CreateSupportMessageRequest): APIPromise<SupportTicketMessageResponse>` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages` | [`SupportTicketMessageResponse`](src/models/supportTicketMessageResponse.ts) |
-| `client.support.statusTicket(organizationId: string, ticketId: string, updateTicketStatusRequest: UpdateTicketStatusRequest): APIPromise<SupportTicketResponse>` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/status` | [`SupportTicketResponse`](src/models/supportTicketResponse.ts) |
+
+### Support tickets
+
+[`client.support.tickets`](src/api/supportTickets.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.support.tickets.list(organizationId: string, options?: SupportTicketsListOptions): APIPromise<SupportTicketResponse[]>` | `GET /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](src/models/supportTicketResponse.ts) list |
+| `client.support.tickets.create(organizationId: string, createSupportTicketRequest: CreateSupportTicketRequest): APIPromise<SupportTicketResponse>` | `POST /api/v1/organizations/{organization_id}/support/tickets` | [`SupportTicketResponse`](src/models/supportTicketResponse.ts) |
+| `client.support.tickets.retrieve(organizationId: string, ticketId: string): APIPromise<SupportTicketResponse>` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}` | [`SupportTicketResponse`](src/models/supportTicketResponse.ts) |
+| `client.support.tickets.listEvents(organizationId: string, ticketId: string): APIPromise<SupportTicketEventResponse[]>` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/events` | [`SupportTicketEventResponse`](src/models/supportTicketEventResponse.ts) list |
+| `client.support.tickets.status(organizationId: string, ticketId: string, updateTicketStatusRequest: UpdateTicketStatusRequest): APIPromise<SupportTicketResponse>` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/status` | [`SupportTicketResponse`](src/models/supportTicketResponse.ts) |
+
+#### Support tickets messages
+
+[`client.support.tickets.messages`](src/api/supportTicketsMessages.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.support.tickets.messages.list(organizationId: string, ticketId: string): APIPromise<SupportTicketMessageResponse[]>` | `GET /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages` | [`SupportTicketMessageResponse`](src/models/supportTicketMessageResponse.ts) list |
+| `client.support.tickets.messages.create(organizationId: string, ticketId: string, createSupportMessageRequest: CreateSupportMessageRequest): APIPromise<SupportTicketMessageResponse>` | `POST /api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages` | [`SupportTicketMessageResponse`](src/models/supportTicketMessageResponse.ts) |
 
 ## Table classifications
 
@@ -1549,10 +2004,7 @@ in [`src/models`](src/models).
 
 | Method | Request | Returns |
 | --- | --- | --- |
-| `client.terraformRegistry.retrieveTerraform(): APIPromise<DiscoveryResponse>` | `GET /.well-known/terraform.json` | [`DiscoveryResponse`](src/models/discoveryResponse.ts) |
-| `client.terraformRegistry.downloadArtifact(version: string, filename: string): APIPromise<void>` | `GET /downloads/terraform-provider/{version}/{filename}` | nothing |
 | `client.terraformRegistry.listProviderVersions(namespace: string, providerType: string): APIPromise<VersionsResponse>` | `GET /v1/providers/{namespace}/{provider_type}/versions` | [`VersionsResponse`](src/models/versionsResponse.ts) |
-| `client.terraformRegistry.download(namespace: string, providerType: string, version: string, os: string, arch: string): APIPromise<DownloadResponse>` | `GET /v1/providers/{namespace}/{provider_type}/{version}/download/{os}/{arch}` | [`DownloadResponse`](src/models/downloadResponse.ts) |
 
 ## Token usage
 
@@ -1564,8 +2016,15 @@ in [`src/models`](src/models).
 | `client.tokenUsage.listByPrincipal(organizationId: string, options?: TokenUsageListByPrincipalOptions): APIPromise<PrincipalUsage[]>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/by-principal` | [`PrincipalUsage`](src/models/principalUsage.ts) list |
 | `client.tokenUsage.retrieveReport(organizationId: string, options?: TokenUsageRetrieveReportOptions): APIPromise<Uint8Array>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/report.pdf` | bytes |
 | `client.tokenUsage.retrieveSummary(organizationId: string, options?: TokenUsageRetrieveSummaryOptions): APIPromise<UsageSummary>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/summary` | [`UsageSummary`](src/models/usageSummary.ts) |
-| `client.tokenUsage.listTimeseriesByModel(organizationId: string, options?: TokenUsageListTimeseriesByModelOptions): APIPromise<ModelUsageTimePoint[]>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model` | [`ModelUsageTimePoint`](src/models/modelUsageTimePoint.ts) list |
-| `client.tokenUsage.listTimeseriesByPrincipal(organizationId: string, options?: TokenUsageListTimeseriesByPrincipalOptions): APIPromise<PrincipalUsageTimePoint[]>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal` | [`PrincipalUsageTimePoint`](src/models/principalUsageTimePoint.ts) list |
+
+### Token usage timeseries
+
+[`client.tokenUsage.timeseries`](src/api/tokenUsageTimeseries.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.tokenUsage.timeseries.listByModel(organizationId: string, options?: TokenUsageTimeseriesListByModelOptions): APIPromise<ModelUsageTimePoint[]>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model` | [`ModelUsageTimePoint`](src/models/modelUsageTimePoint.ts) list |
+| `client.tokenUsage.timeseries.listByPrincipal(organizationId: string, options?: TokenUsageTimeseriesListByPrincipalOptions): APIPromise<PrincipalUsageTimePoint[]>` | `GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal` | [`PrincipalUsageTimePoint`](src/models/principalUsageTimePoint.ts) list |
 
 ## Trino connectors
 
@@ -1603,6 +2062,30 @@ in [`src/models`](src/models).
 | --- | --- | --- |
 | `client.verifySignupRequest.verifySignupRequest(id: string, verifySignupRequestBody: VerifySignupRequestBody): APIPromise<void>` | `POST /api/v1/signup-requests/{id}/verify` | nothing |
 
+## Virtual machine users
+
+[`client.virtualMachineUsers`](src/api/virtualMachineUsers.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.virtualMachineUsers.listOrganizationVirtualMachineUsers(organizationId: string, vmId: string, options?: VirtualMachineUsersListOrganizationVirtualMachineUsersOptions): PagePromise<VirtualMachineUsersPage, VirtualMachineUserResponse>` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users` | [`VirtualMachineUsersPage`](src/models/virtualMachineUsersPage.ts) pages of [`VirtualMachineUserResponse`](src/models/virtualMachineUserResponse.ts) |
+| `client.virtualMachineUsers.createCrd(organizationId: string, vmId: string, createVirtualMachineUserCrdRequestBody: CreateVirtualMachineUserCrdRequestBody): APIPromise<VirtualMachineUserResponse>` | `POST /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/crd` | [`VirtualMachineUserResponse`](src/models/virtualMachineUserResponse.ts) |
+| `client.virtualMachineUsers.retrieveOrganizationVirtualMachineUser(organizationId: string, vmId: string, userId: string): APIPromise<VirtualMachineUserResponse>` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}` | [`VirtualMachineUserResponse`](src/models/virtualMachineUserResponse.ts) |
+| `client.virtualMachineUsers.deleteOrganizationVirtualMachineUserCrd(organizationId: string, vmId: string, userId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd` | nothing |
+
+## Virtual machines
+
+[`client.virtualMachines`](src/api/virtualMachines.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.virtualMachines.list(organizationId: string, harborId: string, options?: VirtualMachinesListOptions): PagePromise<VirtualMachinesPage, VirtualMachineResponse>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines` | [`VirtualMachinesPage`](src/models/virtualMachinesPage.ts) pages of [`VirtualMachineResponse`](src/models/virtualMachineResponse.ts) |
+| `client.virtualMachines.createCrd(organizationId: string, harborId: string, createVirtualMachineCrdRequestBody: CreateVirtualMachineCrdRequestBody): APIPromise<VirtualMachineResponse>` | `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd` | [`VirtualMachineResponse`](src/models/virtualMachineResponse.ts) |
+| `client.virtualMachines.retrieveImageCatalog(organizationId: string, harborId: string): APIPromise<VirtualMachineImageCatalog>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/image-catalog` | [`VirtualMachineImageCatalog`](src/models/virtualMachineImageCatalog.ts) |
+| `client.virtualMachines.retrieve(organizationId: string, instanceId: string): APIPromise<VirtualMachineResponse>` | `GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}` | [`VirtualMachineResponse`](src/models/virtualMachineResponse.ts) |
+| `client.virtualMachines.deleteCrd(organizationId: string, instanceId: string): APIPromise<void>` | `DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+| `client.virtualMachines.updateCrd(organizationId: string, instanceId: string, patchVirtualMachineCrdRequestBody: PatchVirtualMachineCrdRequestBody): APIPromise<void>` | `PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd` | nothing |
+
 ## Workload security
 
 [`client.workloadSecurity`](src/api/workloadSecurity.ts)
@@ -1612,13 +2095,27 @@ in [`src/models`](src/models).
 | `client.workloadSecurity.listFlows(organizationId: string, harborId: string): APIPromise<ObservedFlows>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/flows` | [`ObservedFlows`](src/models/observedFlows.ts) |
 | `client.workloadSecurity.listMapBadges(organizationId: string, harborId: string): APIPromise<MapBadge[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/map-badges` | [`MapBadge`](src/models/mapBadge.ts) list |
 | `client.workloadSecurity.listRestarts(organizationId: string, harborId: string, options?: WorkloadSecurityListRestartsOptions): APIPromise<RestartRow[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/restarts` | [`RestartRow`](src/models/restartRow.ts) list |
-| `client.workloadSecurity.listWorkloads(organizationId: string, harborId: string): APIPromise<WorkloadRow[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads` | [`WorkloadRow`](src/models/workloadRow.ts) list |
-| `client.workloadSecurity.retrieveWorkload(organizationId: string, harborId: string, namespace: string, kind: WorkloadKind, name: string): APIPromise<WorkloadDetail>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}` | [`WorkloadDetail`](src/models/workloadDetail.ts) |
 | `client.workloadSecurity.retrieveImage(organizationId: string, digest: string): APIPromise<ImageScanDetail>` | `GET /api/v1/organizations/{organization_id}/workload-security/images/{digest}` | [`ImageScanDetail`](src/models/imageScanDetail.ts) |
 | `client.workloadSecurity.retrieveOverview(organizationId: string): APIPromise<OrganizationWorkloadView>` | `GET /api/v1/organizations/{organization_id}/workload-security/overview` | [`OrganizationWorkloadView`](src/models/organizationWorkloadView.ts) |
 | `client.workloadSecurity.rescan(organizationId: string, orgRescanRequestBody: OrgRescanRequestBody): APIPromise<RescanResponse>` | `POST /api/v1/organizations/{organization_id}/workload-security/rescan` | [`RescanResponse`](src/models/rescanResponse.ts) |
-| `client.workloadSecurity.listSettings(organizationId: string): APIPromise<OrgWorkloadScanSettingsResponse>` | `GET /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](src/models/orgWorkloadScanSettingsResponse.ts) |
-| `client.workloadSecurity.updateSettings(organizationId: string, setOrgSettingsBody: SetOrgSettingsBody): APIPromise<OrgWorkloadScanSettingsResponse>` | `PUT /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](src/models/orgWorkloadScanSettingsResponse.ts) |
+
+### Workload security settings
+
+[`client.workloadSecurity.settings`](src/api/workloadSecuritySettings.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.workloadSecurity.settings.list(organizationId: string): APIPromise<OrgWorkloadScanSettingsResponse>` | `GET /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](src/models/orgWorkloadScanSettingsResponse.ts) |
+| `client.workloadSecurity.settings.update(organizationId: string, setOrgSettingsBody: SetOrgSettingsBody): APIPromise<OrgWorkloadScanSettingsResponse>` | `PUT /api/v1/organizations/{organization_id}/workload-security/settings` | [`OrgWorkloadScanSettingsResponse`](src/models/orgWorkloadScanSettingsResponse.ts) |
+
+### Workload security workloads
+
+[`client.workloadSecurity.workloads`](src/api/workloadSecurityWorkloads.ts)
+
+| Method | Request | Returns |
+| --- | --- | --- |
+| `client.workloadSecurity.workloads.list(organizationId: string, harborId: string): APIPromise<WorkloadRow[]>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads` | [`WorkloadRow`](src/models/workloadRow.ts) list |
+| `client.workloadSecurity.workloads.retrieve(organizationId: string, harborId: string, namespace: string, kind: WorkloadKind, name: string): APIPromise<WorkloadDetail>` | `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}` | [`WorkloadDetail`](src/models/workloadDetail.ts) |
 
 ## Workstation templates
 

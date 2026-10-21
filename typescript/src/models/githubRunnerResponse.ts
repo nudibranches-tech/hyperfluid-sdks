@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type GithubRunnerEgressModeDto,
   GithubRunnerEgressModeDtoSerializer,
 } from "./githubRunnerEgressModeDto.js";
@@ -64,7 +71,8 @@ export interface GithubRunnerResponse {
 
 /** Converts `GithubRunnerResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GithubRunnerResponseSerializer = {
-  parse(json: any): GithubRunnerResponse {
+  parse(json: any, path = "$"): GithubRunnerResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "connection",
@@ -83,21 +91,47 @@ export const GithubRunnerResponseSerializer = {
         "runs_on",
         "status",
       ]),
-      connection: json["connection"],
-      egressMode: GithubRunnerEgressModeDtoSerializer.parse(json["egress_mode"]),
-      extraEgressFqdns: json["extra_egress_fqdns"],
-      flavor: RunnerFlavorDtoSerializer.parse(json["flavor"]),
-      githubConfigUrl: json["github_config_url"],
-      harborId: json["harbor_id"],
-      maxRunners: json["max_runners"],
-      minRunners: json["min_runners"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      resources: RunnerResourcesDtoSerializer.parse(json["resources"]),
-      runnerGroup: json["runner_group"],
-      runnerImage: json["runner_image"],
-      runsOn: json["runs_on"],
-      status: GithubRunnerStatusResponseSerializer.parse(json["status"]),
+      connection: decodeString(json["connection"], path, "connection"),
+      egressMode: GithubRunnerEgressModeDtoSerializer.parse(
+        json["egress_mode"],
+        decodePath(path, "egress_mode")
+      ),
+      extraEgressFqdns:
+        json["extra_egress_fqdns"] != null
+          ? decodeList(
+              json["extra_egress_fqdns"],
+              path,
+              "extra_egress_fqdns",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["extra_egress_fqdns"],
+      flavor: RunnerFlavorDtoSerializer.parse(json["flavor"], decodePath(path, "flavor")),
+      githubConfigUrl: decodeString(json["github_config_url"], path, "github_config_url"),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      maxRunners: decodeInteger(json["max_runners"], path, "max_runners"),
+      minRunners: decodeInteger(json["min_runners"], path, "min_runners"),
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      resources: RunnerResourcesDtoSerializer.parse(
+        json["resources"],
+        decodePath(path, "resources")
+      ),
+      runnerGroup:
+        json["runner_group"] != null
+          ? decodeString(json["runner_group"], path, "runner_group")
+          : json["runner_group"],
+      runnerImage:
+        json["runner_image"] != null
+          ? decodeString(json["runner_image"], path, "runner_image")
+          : json["runner_image"],
+      runsOn:
+        json["runs_on"] != null
+          ? decodeString(json["runs_on"], path, "runs_on")
+          : json["runs_on"],
+      status: GithubRunnerStatusResponseSerializer.parse(
+        json["status"],
+        decodePath(path, "status")
+      ),
     };
   },
 

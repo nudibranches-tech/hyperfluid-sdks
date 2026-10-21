@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type CreatePipelineRequestV2ContextEnricherVariant,
   CreatePipelineRequestV2ContextEnricherVariantSerializer,
@@ -104,61 +105,62 @@ export type CreatePipelineRequestV2 =
 
 /** Converts `CreatePipelineRequestV2` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePipelineRequestV2Serializer = {
-  parse(json: any): CreatePipelineRequestV2 {
+  parse(json: any, path = "$"): CreatePipelineRequestV2 {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "file_sorter":
         return {
-          ...CreatePipelineRequestV2FileSorterVariantSerializer.parse(json),
+          ...CreatePipelineRequestV2FileSorterVariantSerializer.parse(json, path),
           type: "file_sorter",
         };
       case "trino":
         return {
-          ...CreatePipelineRequestV2TrinoVariantSerializer.parse(json),
+          ...CreatePipelineRequestV2TrinoVariantSerializer.parse(json, path),
           type: "trino",
         };
       case "file_router":
         return {
-          ...CreatePipelineRequestV2FileRouterVariantSerializer.parse(json),
+          ...CreatePipelineRequestV2FileRouterVariantSerializer.parse(json, path),
           type: "file_router",
         };
       case "copy":
         return {
-          ...CreatePipelineRequestV2CopyVariantSerializer.parse(json),
+          ...CreatePipelineRequestV2CopyVariantSerializer.parse(json, path),
           type: "copy",
         };
       case "s3_copy":
         return {
-          ...CreatePipelineRequestV2s3CopyVariantSerializer.parse(json),
+          ...CreatePipelineRequestV2s3CopyVariantSerializer.parse(json, path),
           type: "s3_copy",
         };
       case "page_splitter":
         return {
-          ...CreatePipelineRequestV2PageSplitterVariantSerializer.parse(json),
+          ...CreatePipelineRequestV2PageSplitterVariantSerializer.parse(json, path),
           type: "page_splitter",
         };
       case "context_enricher":
         return {
-          ...CreatePipelineRequestV2ContextEnricherVariantSerializer.parse(json),
+          ...CreatePipelineRequestV2ContextEnricherVariantSerializer.parse(json, path),
           type: "context_enricher",
         };
       case "g_drive":
         return {
-          ...CreatePipelineRequestV2gDriveVariantSerializer.parse(json),
+          ...CreatePipelineRequestV2gDriveVariantSerializer.parse(json, path),
           type: "g_drive",
         };
       case "inbound_email":
         return {
-          ...CreatePipelineRequestV2InboundEmailVariantSerializer.parse(json),
+          ...CreatePipelineRequestV2InboundEmailVariantSerializer.parse(json, path),
           type: "inbound_email",
         };
       case "open_data":
         return {
-          ...CreatePipelineRequestV2OpenDataVariantSerializer.parse(json),
+          ...CreatePipelineRequestV2OpenDataVariantSerializer.parse(json, path),
           type: "open_data",
         };
       case "share_point":
         return {
-          ...CreatePipelineRequestV2SharePointVariantSerializer.parse(json),
+          ...CreatePipelineRequestV2SharePointVariantSerializer.parse(json, path),
           type: "share_point",
         };
       default:

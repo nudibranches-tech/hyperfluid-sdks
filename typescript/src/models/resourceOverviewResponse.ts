@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 /**
  * One line of the org overview: the total across the organization plus the
  * slugs of the harbors that hold at least one. `harbors` is empty and
@@ -18,12 +25,18 @@ export interface ResourceOverviewResponse {
 
 /** Converts `ResourceOverviewResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceOverviewResponseSerializer = {
-  parse(json: any): ResourceOverviewResponse {
+  parse(json: any, path = "$"): ResourceOverviewResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["count", "harbors", "is_org_wide"]),
-      count: json["count"],
-      harbors: json["harbors"],
-      isOrgWide: json["is_org_wide"],
+      count: decodeInteger(json["count"], path, "count"),
+      harbors: decodeList(
+        json["harbors"],
+        path,
+        "harbors",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      isOrgWide: decodeBoolean(json["is_org_wide"], path, "is_org_wide"),
     };
   },
 

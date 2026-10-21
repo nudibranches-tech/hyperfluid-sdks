@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface OciRegistryAuth {
   auth: string;
@@ -9,12 +10,13 @@ export interface OciRegistryAuth {
 
 /** Converts `OciRegistryAuth` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OciRegistryAuthSerializer = {
-  parse(json: any): OciRegistryAuth {
+  parse(json: any, path = "$"): OciRegistryAuth {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["auth", "password", "username"]),
-      auth: json["auth"],
-      password: json["password"],
-      username: json["username"],
+      auth: decodeString(json["auth"], path, "auth"),
+      password: decodeString(json["password"], path, "password"),
+      username: decodeString(json["username"], path, "username"),
     };
   },
 

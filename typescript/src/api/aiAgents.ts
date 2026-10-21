@@ -17,14 +17,6 @@ import {
   AiAgentResponseSerializer,
 } from "../models/aiAgentResponse.js";
 import {
-  type AiAgentSessionTurnsResponse,
-  AiAgentSessionTurnsResponseSerializer,
-} from "../models/aiAgentSessionTurnsResponse.js";
-import {
-  type AiAgentSessionsResponse,
-  AiAgentSessionsResponseSerializer,
-} from "../models/aiAgentSessionsResponse.js";
-import {
   type AskAiAgentRequest,
   AskAiAgentRequestSerializer,
 } from "../models/askAiAgentRequest.js";
@@ -40,6 +32,8 @@ import {
   type UpdateAiAgentRequest,
   UpdateAiAgentRequestSerializer,
 } from "../models/updateAiAgentRequest.js";
+import { decodeList, decodePath } from "../decode.js";
+import { AiAgentsSessions } from "./aiAgentsSessions.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -49,8 +43,15 @@ import {
 
 /** The ai agents operations, reached through the client's `aiAgents`. */
 export class AiAgents {
+  private _sessions?: AiAgentsSessions;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The sessions operations. */
+  public get sessions(): AiAgentsSessions {
+    this._sessions ??= new AiAgentsSessions(this.requestCtx);
+    return this._sessions;
+  }
 
   /** `GET /api/v1/organizations/{organization_id}/ai-agents`. */
   public list(
@@ -65,7 +66,10 @@ export class AiAgents {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => AiAgentResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          AiAgentResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -222,65 +226,5 @@ export class AiAgents {
       AiAgentMemoryResponseSerializer.parse,
       requestOptions
     );
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions`. */
-  public listSessions(
-    organizationId: string,
-    id: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<AiAgentSessionsResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("id", id, "simple", false);
-    return request.send(
-      this.requestCtx,
-      AiAgentSessionsResponseSerializer.parse,
-      requestOptions
-    );
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}`. */
-  public retrieveSession(
-    organizationId: string,
-    id: string,
-    sessionId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<AiAgentSessionTurnsResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("id", id, "simple", false);
-    request.setStyledPathParam("session_id", sessionId, "simple", false);
-    return request.send(
-      this.requestCtx,
-      AiAgentSessionTurnsResponseSerializer.parse,
-      requestOptions
-    );
-  }
-
-  /** `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}`. */
-  public deleteSession(
-    organizationId: string,
-    id: string,
-    sessionId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<void> {
-    const request = new HyperfluidRequest(
-      "DELETE",
-      "/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("id", id, "simple", false);
-    request.setStyledPathParam("session_id", sessionId, "simple", false);
-    return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 }

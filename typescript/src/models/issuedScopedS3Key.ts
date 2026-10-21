@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodeString } from "../decode.js";
 
 export interface IssuedScopedS3Key {
   accessKeyId: string;
@@ -22,7 +23,8 @@ export interface IssuedScopedS3Key {
 
 /** Converts `IssuedScopedS3Key` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IssuedScopedS3KeySerializer = {
-  parse(json: any): IssuedScopedS3Key {
+  parse(json: any, path = "$"): IssuedScopedS3Key {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "access_key_id",
@@ -37,17 +39,35 @@ export const IssuedScopedS3KeySerializer = {
         "service_account_id",
         "tenant",
       ]),
-      accessKeyId: json["access_key_id"],
-      endpoint: json["endpoint"],
-      id: json["id"],
-      keyEpoch: json["key_epoch"],
-      permissions: json["permissions"],
-      region: json["region"],
-      scopes: json["scopes"],
-      secretAccessKey: json["secret_access_key"],
-      serviceAccountClientId: json["service_account_client_id"],
-      serviceAccountId: json["service_account_id"],
-      tenant: json["tenant"],
+      accessKeyId: decodeString(json["access_key_id"], path, "access_key_id"),
+      endpoint: decodeString(json["endpoint"], path, "endpoint"),
+      id: decodeString(json["id"], path, "id"),
+      keyEpoch: decodeInteger(json["key_epoch"], path, "key_epoch"),
+      permissions: decodeList(
+        json["permissions"],
+        path,
+        "permissions",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      region: decodeString(json["region"], path, "region"),
+      scopes: decodeList(
+        json["scopes"],
+        path,
+        "scopes",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      secretAccessKey: decodeString(json["secret_access_key"], path, "secret_access_key"),
+      serviceAccountClientId: decodeString(
+        json["service_account_client_id"],
+        path,
+        "service_account_client_id"
+      ),
+      serviceAccountId: decodeString(
+        json["service_account_id"],
+        path,
+        "service_account_id"
+      ),
+      tenant: decodeString(json["tenant"], path, "tenant"),
     };
   },
 

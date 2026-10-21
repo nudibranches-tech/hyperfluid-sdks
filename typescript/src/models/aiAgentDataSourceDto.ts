@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /** A data dock the agent may read. */
 export interface AiAgentDataSourceDto {
   dataDockId: string;
@@ -14,12 +15,21 @@ export interface AiAgentDataSourceDto {
 
 /** Converts `AiAgentDataSourceDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentDataSourceDtoSerializer = {
-  parse(json: any): AiAgentDataSourceDto {
+  parse(json: any, path = "$"): AiAgentDataSourceDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data_dock_id", "slug", "tables"]),
-      dataDockId: json["data_dock_id"],
-      slug: json["slug"],
-      tables: json["tables"],
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      slug: decodeString(json["slug"], path, "slug"),
+      tables:
+        json["tables"] != null
+          ? decodeList(
+              json["tables"],
+              path,
+              "tables",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
     };
   },
 

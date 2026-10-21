@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreateHarborCrdRequestBody {
   name: string;
@@ -8,11 +9,12 @@ export interface CreateHarborCrdRequestBody {
 
 /** Converts `CreateHarborCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateHarborCrdRequestBodySerializer = {
-  parse(json: any): CreateHarborCrdRequestBody {
+  parse(json: any, path = "$"): CreateHarborCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["name", "slug"]),
-      name: json["name"],
-      slug: json["slug"],
+      name: decodeString(json["name"], path, "name"),
+      slug: decodeString(json["slug"], path, "slug"),
     };
   },
 

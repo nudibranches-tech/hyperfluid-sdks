@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type ManagedPostgresqlBackupResponse,
   ManagedPostgresqlBackupResponseSerializer,
@@ -14,15 +15,16 @@ export interface ManagedPostgresqlBackupsPage {
 
 /** Converts `ManagedPostgresqlBackupsPage` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlBackupsPageSerializer = {
-  parse(json: any): ManagedPostgresqlBackupsPage {
+  parse(json: any, path = "$"): ManagedPostgresqlBackupsPage {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "limit", "page", "total"]),
-      data: json["data"].map((item: any) =>
-        ManagedPostgresqlBackupResponseSerializer.parse(item)
+      data: decodeList(json["data"], path, "data", (item: any, p: string, i: number) =>
+        ManagedPostgresqlBackupResponseSerializer.parse(item, decodePath(p, i))
       ),
-      limit: json["limit"],
-      page: json["page"],
-      total: json["total"],
+      limit: decodeInteger(json["limit"], path, "limit"),
+      page: decodeInteger(json["page"], path, "page"),
+      total: decodeInteger(json["total"], path, "total"),
     };
   },
 

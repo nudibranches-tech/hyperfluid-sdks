@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 /**
  * Result of persisting an [`OntologyProposal`] — counts only, not the
  * created rows themselves (the caller re-lists if it needs them). An
@@ -22,7 +23,8 @@ export interface AppliedProposal {
 
 /** Converts `AppliedProposal` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AppliedProposalSerializer = {
-  parse(json: any): AppliedProposal {
+  parse(json: any, path = "$"): AppliedProposal {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "link_types_created",
@@ -32,12 +34,36 @@ export const AppliedProposalSerializer = {
         "properties_created",
         "properties_skipped",
       ]),
-      linkTypesCreated: json["link_types_created"],
-      linkTypesSkipped: json["link_types_skipped"],
-      objectTypesCreated: json["object_types_created"],
-      objectTypesSkipped: json["object_types_skipped"],
-      propertiesCreated: json["properties_created"],
-      propertiesSkipped: json["properties_skipped"],
+      linkTypesCreated: decodeInteger(
+        json["link_types_created"],
+        path,
+        "link_types_created"
+      ),
+      linkTypesSkipped: decodeInteger(
+        json["link_types_skipped"],
+        path,
+        "link_types_skipped"
+      ),
+      objectTypesCreated: decodeInteger(
+        json["object_types_created"],
+        path,
+        "object_types_created"
+      ),
+      objectTypesSkipped: decodeInteger(
+        json["object_types_skipped"],
+        path,
+        "object_types_skipped"
+      ),
+      propertiesCreated: decodeInteger(
+        json["properties_created"],
+        path,
+        "properties_created"
+      ),
+      propertiesSkipped: decodeInteger(
+        json["properties_skipped"],
+        path,
+        "properties_skipped"
+      ),
     };
   },
 

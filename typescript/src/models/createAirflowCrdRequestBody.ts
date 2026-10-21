@@ -1,6 +1,15 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeMap,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type AirflowEgressRequest,
   AirflowEgressRequestSerializer,
 } from "./airflowEgressRequest.js";
@@ -55,7 +64,8 @@ export interface CreateAirflowCrdRequestBody {
 
 /** Converts `CreateAirflowCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateAirflowCrdRequestBodySerializer = {
-  parse(json: any): CreateAirflowCrdRequestBody {
+  parse(json: any, path = "$"): CreateAirflowCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "config",
@@ -71,24 +81,64 @@ export const CreateAirflowCrdRequestBodySerializer = {
         "task_quota_max_pods",
         "triggerer_enabled",
       ]),
-      config: json["config"],
-      dagBucketRef: json["dag_bucket_ref"],
-      description: json["description"],
+      config:
+        json["config"] != null
+          ? decodeMap(
+              json["config"],
+              path,
+              "config",
+              (entry: any, p: string, key: string) => decodeString(entry, p, key)
+            )
+          : json["config"],
+      dagBucketRef:
+        json["dag_bucket_ref"] != null
+          ? decodeString(json["dag_bucket_ref"], path, "dag_bucket_ref")
+          : json["dag_bucket_ref"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
       egress:
         json["egress"] != null
-          ? AirflowEgressRequestSerializer.parse(json["egress"])
+          ? AirflowEgressRequestSerializer.parse(
+              json["egress"],
+              decodePath(path, "egress")
+            )
           : json["egress"],
-      name: json["name"],
+      name: decodeString(json["name"], path, "name"),
       nodeTier:
         json["node_tier"] != null
-          ? AirflowNodeTierSerializer.parse(json["node_tier"])
+          ? AirflowNodeTierSerializer.parse(
+              json["node_tier"],
+              decodePath(path, "node_tier")
+            )
           : undefined,
-      postgresRef: json["postgres_ref"],
-      runtimeImage: json["runtime_image"],
-      sleepMode: json["sleep_mode"],
-      tags: json["tags"],
-      taskQuotaMaxPods: json["task_quota_max_pods"],
-      triggererEnabled: json["triggerer_enabled"],
+      postgresRef:
+        json["postgres_ref"] != null
+          ? decodeString(json["postgres_ref"], path, "postgres_ref")
+          : json["postgres_ref"],
+      runtimeImage:
+        json["runtime_image"] != null
+          ? decodeString(json["runtime_image"], path, "runtime_image")
+          : json["runtime_image"],
+      sleepMode:
+        json["sleep_mode"] != null
+          ? decodeBoolean(json["sleep_mode"], path, "sleep_mode")
+          : undefined,
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : undefined,
+      taskQuotaMaxPods:
+        json["task_quota_max_pods"] != null
+          ? decodeInteger(json["task_quota_max_pods"], path, "task_quota_max_pods")
+          : json["task_quota_max_pods"],
+      triggererEnabled:
+        json["triggerer_enabled"] != null
+          ? decodeBoolean(json["triggerer_enabled"], path, "triggerer_enabled")
+          : undefined,
     };
   },
 

@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 /** Lifecycle status of the Forgejo runner, derived from `ForgejoRunnerStatus`. */
 export interface ForgejoRunnerStatusResponse {
   /**
@@ -35,7 +42,8 @@ export interface ForgejoRunnerStatusResponse {
 
 /** Converts `ForgejoRunnerStatusResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ForgejoRunnerStatusResponseSerializer = {
-  parse(json: any): ForgejoRunnerStatusResponse {
+  parse(json: any, path = "$"): ForgejoRunnerStatusResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "effective_egress_fqdns",
@@ -46,13 +54,39 @@ export const ForgejoRunnerStatusResponseSerializer = {
         "registered",
         "unresolved_allowlists",
       ]),
-      effectiveEgressFqdns: json["effective_egress_fqdns"],
-      egressObservedGeneration: json["egress_observed_generation"],
-      message: json["message"],
-      observedPod: json["observed_pod"],
-      phase: json["phase"],
-      registered: json["registered"],
-      unresolvedAllowlists: json["unresolved_allowlists"],
+      effectiveEgressFqdns: decodeList(
+        json["effective_egress_fqdns"],
+        path,
+        "effective_egress_fqdns",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      egressObservedGeneration:
+        json["egress_observed_generation"] != null
+          ? decodeInteger(
+              json["egress_observed_generation"],
+              path,
+              "egress_observed_generation"
+            )
+          : json["egress_observed_generation"],
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      observedPod:
+        json["observed_pod"] != null
+          ? decodeString(json["observed_pod"], path, "observed_pod")
+          : json["observed_pod"],
+      phase:
+        json["phase"] != null
+          ? decodeString(json["phase"], path, "phase")
+          : json["phase"],
+      registered: decodeBoolean(json["registered"], path, "registered"),
+      unresolvedAllowlists: decodeList(
+        json["unresolved_allowlists"],
+        path,
+        "unresolved_allowlists",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

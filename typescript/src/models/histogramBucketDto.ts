@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 /**
  * A single volume-histogram bucket — a line count for one fixed time bucket.
  * Powers the logs explorer's volume-over-time bar chart above the entries
@@ -15,11 +16,12 @@ export interface HistogramBucketDto {
 
 /** Converts `HistogramBucketDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const HistogramBucketDtoSerializer = {
-  parse(json: any): HistogramBucketDto {
+  parse(json: any, path = "$"): HistogramBucketDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["count", "ts"]),
-      count: json["count"],
-      ts: json["ts"],
+      count: decodeInteger(json["count"], path, "count"),
+      ts: decodeInteger(json["ts"], path, "ts"),
     };
   },
 

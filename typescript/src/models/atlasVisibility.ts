@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const AtlasVisibility = {
   Private: "private",
@@ -10,8 +11,8 @@ export type AtlasVisibility =
 
 /** Converts `AtlasVisibility` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasVisibilitySerializer = {
-  parse(json: any): AtlasVisibility {
-    return json;
+  parse(json: any, path = "$"): AtlasVisibility {
+    return decodeString(json, path);
   },
 
   serialize(value: AtlasVisibility): any {

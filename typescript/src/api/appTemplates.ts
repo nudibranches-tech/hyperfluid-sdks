@@ -4,6 +4,7 @@ import {
   type AppTemplateResponse,
   AppTemplateResponseSerializer,
 } from "../models/appTemplateResponse.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -22,7 +23,10 @@ export class AppTemplates {
 
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => AppTemplateResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          AppTemplateResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

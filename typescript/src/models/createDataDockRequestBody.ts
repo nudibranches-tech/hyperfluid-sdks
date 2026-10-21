@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type DataDockKindRequest,
   DataDockKindRequestSerializer,
@@ -14,13 +15,17 @@ export interface CreateDataDockRequestBody {
 
 /** Converts `CreateDataDockRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateDataDockRequestBodySerializer = {
-  parse(json: any): CreateDataDockRequestBody {
+  parse(json: any, path = "$"): CreateDataDockRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["connection_kind", "harbor_id", "name", "slug"]),
-      connectionKind: DataDockKindRequestSerializer.parse(json["connection_kind"]),
-      harborId: json["harbor_id"],
-      name: json["name"],
-      slug: json["slug"],
+      connectionKind: DataDockKindRequestSerializer.parse(
+        json["connection_kind"],
+        decodePath(path, "connection_kind")
+      ),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      name: decodeString(json["name"], path, "name"),
+      slug: decodeString(json["slug"], path, "slug"),
     };
   },
 

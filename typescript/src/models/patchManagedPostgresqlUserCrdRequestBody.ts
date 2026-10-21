@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type PermissionLevel, PermissionLevelSerializer } from "./permissionLevel.js";
 
 export interface PatchManagedPostgresqlUserCrdRequestBody {
@@ -12,15 +13,27 @@ export interface PatchManagedPostgresqlUserCrdRequestBody {
 
 /** Converts `PatchManagedPostgresqlUserCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PatchManagedPostgresqlUserCrdRequestBodySerializer = {
-  parse(json: any): PatchManagedPostgresqlUserCrdRequestBody {
+  parse(json: any, path = "$"): PatchManagedPostgresqlUserCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["description", "permission_level", "tags"]),
-      description: json["description"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
       permissionLevel:
         json["permission_level"] != null
-          ? PermissionLevelSerializer.parse(json["permission_level"])
+          ? PermissionLevelSerializer.parse(
+              json["permission_level"],
+              decodePath(path, "permission_level")
+            )
           : json["permission_level"],
-      tags: json["tags"],
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : json["tags"],
     };
   },
 

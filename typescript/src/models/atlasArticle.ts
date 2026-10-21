@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type AtlasArticleSummary,
   AtlasArticleSummarySerializer,
@@ -11,7 +12,8 @@ export interface AtlasArticle extends AtlasArticleSummary {
 
 /** Converts `AtlasArticle` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasArticleSerializer = {
-  parse(json: any): AtlasArticle {
+  parse(json: any, path = "$"): AtlasArticle {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "markdown",
@@ -31,7 +33,7 @@ export const AtlasArticleSerializer = {
         "title",
         "verification",
       ]),
-      ...pickProperties(AtlasArticleSummarySerializer.parse(json), [
+      ...pickProperties(AtlasArticleSummarySerializer.parse(json, path), [
         "aliases",
         "capabilityIds",
         "id",
@@ -48,7 +50,7 @@ export const AtlasArticleSerializer = {
         "title",
         "verification",
       ]),
-      markdown: json["markdown"],
+      markdown: decodeString(json["markdown"], path, "markdown"),
     };
   },
 

@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 
 export interface S3SessionCredentials {
   accessKeyId: string;
@@ -19,7 +19,8 @@ export interface S3SessionCredentials {
 
 /** Converts `S3SessionCredentials` values from (`parse`) and to (`serialize`) their JSON form. */
 export const S3SessionCredentialsSerializer = {
-  parse(json: any): S3SessionCredentials {
+  parse(json: any, path = "$"): S3SessionCredentials {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "access_key_id",
@@ -31,17 +32,21 @@ export const S3SessionCredentialsSerializer = {
         "session_token",
         "tenant",
       ]),
-      accessKeyId: json["access_key_id"],
-      endpoint: json["endpoint"],
+      accessKeyId: decodeString(json["access_key_id"], path, "access_key_id"),
+      endpoint: decodeString(json["endpoint"], path, "endpoint"),
       expiresAt:
         json["expires_at"] != null
-          ? parseDateTime(json["expires_at"])
+          ? decodeDateTime(json["expires_at"], path, "expires_at")
           : json["expires_at"],
-      internalEndpoint: json["internal_endpoint"],
-      region: json["region"],
-      secretAccessKey: json["secret_access_key"],
-      sessionToken: json["session_token"],
-      tenant: json["tenant"],
+      internalEndpoint: decodeString(
+        json["internal_endpoint"],
+        path,
+        "internal_endpoint"
+      ),
+      region: decodeString(json["region"], path, "region"),
+      secretAccessKey: decodeString(json["secret_access_key"], path, "secret_access_key"),
+      sessionToken: decodeString(json["session_token"], path, "session_token"),
+      tenant: decodeString(json["tenant"], path, "tenant"),
     };
   },
 

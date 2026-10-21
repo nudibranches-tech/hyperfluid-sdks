@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type DynamicLabelPlaceholder,
   DynamicLabelPlaceholderSerializer,
@@ -18,12 +19,17 @@ export interface DynamicLabel {
 
 /** Converts `DynamicLabel` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DynamicLabelSerializer = {
-  parse(json: any): DynamicLabel {
+  parse(json: any, path = "$"): DynamicLabel {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["format", "placeholders"]),
-      format: json["format"],
-      placeholders: json["placeholders"].map((item: any) =>
-        DynamicLabelPlaceholderSerializer.parse(item)
+      format: decodeString(json["format"], path, "format"),
+      placeholders: decodeList(
+        json["placeholders"],
+        path,
+        "placeholders",
+        (item: any, p: string, i: number) =>
+          DynamicLabelPlaceholderSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

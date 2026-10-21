@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface SqlCopilotResponse {
   /** Model that produced the SQL. */
@@ -24,13 +25,17 @@ export interface SqlCopilotResponse {
 
 /** Converts `SqlCopilotResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SqlCopilotResponseSerializer = {
-  parse(json: any): SqlCopilotResponse {
+  parse(json: any, path = "$"): SqlCopilotResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["model", "notes", "sql", "statement_type"]),
-      model: json["model"],
-      notes: json["notes"],
-      sql: json["sql"],
-      statementType: json["statement_type"],
+      model: decodeString(json["model"], path, "model"),
+      notes:
+        json["notes"] != null
+          ? decodeString(json["notes"], path, "notes")
+          : json["notes"],
+      sql: decodeString(json["sql"], path, "sql"),
+      statementType: decodeString(json["statement_type"], path, "statement_type"),
     };
   },
 

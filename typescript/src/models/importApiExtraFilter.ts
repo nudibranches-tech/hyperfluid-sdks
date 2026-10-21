@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** Filter on a field within the `extra` JSON object returned by the Import API. */
 export interface ImportApiExtraFilter {
   /** Key within `extra` to filter on (e.g. "rubrique_parent_title") */
@@ -10,11 +11,12 @@ export interface ImportApiExtraFilter {
 
 /** Converts `ImportApiExtraFilter` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ImportApiExtraFilterSerializer = {
-  parse(json: any): ImportApiExtraFilter {
+  parse(json: any, path = "$"): ImportApiExtraFilter {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["field", "value"]),
-      field: json["field"],
-      value: json["value"],
+      field: decodeString(json["field"], path, "field"),
+      value: decodeString(json["value"], path, "value"),
     };
   },
 

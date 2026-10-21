@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type S3GatewayGateDeniedLog,
   S3GatewayGateDeniedLogSerializer,
@@ -16,11 +17,18 @@ export interface AuditLogEventS3GatewayGateDeniedVariant {
 
 /** Converts `AuditLogEventS3GatewayGateDeniedVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventS3GatewayGateDeniedVariantSerializer = {
-  parse(json: any): AuditLogEventS3GatewayGateDeniedVariant {
+  parse(json: any, path = "$"): AuditLogEventS3GatewayGateDeniedVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "type"]),
-      data: S3GatewayGateDeniedLogSerializer.parse(json["data"]),
-      type: json["type"] ?? "s3_gateway_gate_denied",
+      data: S3GatewayGateDeniedLogSerializer.parse(
+        json["data"],
+        decodePath(path, "data")
+      ),
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "s3_gateway_gate_denied")
+          : "s3_gateway_gate_denied",
     };
   },
 

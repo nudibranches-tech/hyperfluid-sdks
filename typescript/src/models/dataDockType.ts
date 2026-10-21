@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const DataDockType = {
   Trino: "trino",
@@ -11,8 +12,8 @@ export type DataDockType =
 
 /** Converts `DataDockType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockTypeSerializer = {
-  parse(json: any): DataDockType {
-    return json;
+  parse(json: any, path = "$"): DataDockType {
+    return decodeString(json, path);
   },
 
   serialize(value: DataDockType): any {

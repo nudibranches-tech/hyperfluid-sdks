@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** A control-plane permission key, `<resource_type>:<action>`. */
 export const PermissionKey = {
   OrganizationRead: "organization:read",
@@ -70,10 +71,15 @@ export const PermissionKey = {
   ManagedPostgresqlImportCreate: "managed_postgresql_import:create",
   ManagedPostgresqlImportRead: "managed_postgresql_import:read",
   ManagedPostgresqlImportDelete: "managed_postgresql_import:delete",
-  DagsterCreate: "dagster:create",
-  DagsterRead: "dagster:read",
-  DagsterUpdate: "dagster:update",
-  DagsterDelete: "dagster:delete",
+  VirtualMachineCreate: "virtual_machine:create",
+  VirtualMachineRead: "virtual_machine:read",
+  VirtualMachineUpdate: "virtual_machine:update",
+  VirtualMachineDelete: "virtual_machine:delete",
+  VirtualMachineConsole: "virtual_machine:console",
+  VirtualMachineUserCreate: "virtual_machine_user:create",
+  VirtualMachineUserRead: "virtual_machine_user:read",
+  VirtualMachineUserUpdate: "virtual_machine_user:update",
+  VirtualMachineUserDelete: "virtual_machine_user:delete",
   AirflowCreate: "airflow:create",
   AirflowRead: "airflow:read",
   AirflowUpdate: "airflow:update",
@@ -179,6 +185,15 @@ export const PermissionKey = {
   OntologyExecute: "ontology:execute",
   WorkloadSecurityRead: "workload_security:read",
   WorkloadSecurityScan: "workload_security:scan",
+  SqlEngineTableDescribe: "sql_engine_table:describe",
+  SqlEngineTableSelect: "sql_engine_table:select",
+  SqlEngineTableInsert: "sql_engine_table:insert",
+  SqlEngineTableUpdate: "sql_engine_table:update",
+  SqlEngineTableDelete: "sql_engine_table:delete",
+  SqlEngineTableAnnotate: "sql_engine_table:annotate",
+  SqlEngineTableAlter: "sql_engine_table:alter",
+  SqlEngineTableCreate: "sql_engine_table:create",
+  SqlEngineTableDrop: "sql_engine_table:drop",
 } as const;
 export type PermissionKey =
   | (typeof PermissionKey)[keyof typeof PermissionKey]
@@ -186,8 +201,8 @@ export type PermissionKey =
 
 /** Converts `PermissionKey` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PermissionKeySerializer = {
-  parse(json: any): PermissionKey {
-    return json;
+  parse(json: any, path = "$"): PermissionKey {
+    return decodeString(json, path);
   },
 
   serialize(value: PermissionKey): any {

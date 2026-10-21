@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Extraction step type for the GDrive connector */
 export const GDriveExtractionType = {
   Omnifeed: "omnifeed",
@@ -10,8 +11,8 @@ export type GDriveExtractionType =
 
 /** Converts `GDriveExtractionType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GDriveExtractionTypeSerializer = {
-  parse(json: any): GDriveExtractionType {
-    return json;
+  parse(json: any, path = "$"): GDriveExtractionType {
+    return decodeString(json, path);
   },
 
   serialize(value: GDriveExtractionType): any {

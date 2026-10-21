@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** Where the platform serves an app of a given name in a given harbor. */
 export interface ContainerAppPlatformUrlResponse {
   /**
@@ -20,12 +21,14 @@ export interface ContainerAppPlatformUrlResponse {
 
 /** Converts `ContainerAppPlatformUrlResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ContainerAppPlatformUrlResponseSerializer = {
-  parse(json: any): ContainerAppPlatformUrlResponse {
+  parse(json: any, path = "$"): ContainerAppPlatformUrlResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["fqdn", "host", "url"]),
-      fqdn: json["fqdn"],
-      host: json["host"],
-      url: json["url"],
+      fqdn:
+        json["fqdn"] != null ? decodeString(json["fqdn"], path, "fqdn") : json["fqdn"],
+      host: decodeString(json["host"], path, "host"),
+      url: json["url"] != null ? decodeString(json["url"], path, "url") : json["url"],
     };
   },
 

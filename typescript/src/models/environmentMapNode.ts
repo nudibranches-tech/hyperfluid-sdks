@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ServiceLinkKind, ServiceLinkKindSerializer } from "./serviceLinkKind.js";
 /**
  * One service node in the environment map — a linkable resource of a known
@@ -20,13 +21,14 @@ export interface EnvironmentMapNode {
 
 /** Converts `EnvironmentMapNode` values from (`parse`) and to (`serialize`) their JSON form. */
 export const EnvironmentMapNodeSerializer = {
-  parse(json: any): EnvironmentMapNode {
+  parse(json: any, path = "$"): EnvironmentMapNode {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["exposed", "id", "kind", "name"]),
-      exposed: json["exposed"],
-      id: json["id"],
-      kind: ServiceLinkKindSerializer.parse(json["kind"]),
-      name: json["name"],
+      exposed: decodeBoolean(json["exposed"], path, "exposed"),
+      id: json["id"] != null ? decodeString(json["id"], path, "id") : json["id"],
+      kind: ServiceLinkKindSerializer.parse(json["kind"], decodePath(path, "kind")),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

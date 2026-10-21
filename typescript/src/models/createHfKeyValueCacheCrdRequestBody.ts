@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type ResourceRequirementsSpec,
   ResourceRequirementsSpecSerializer,
@@ -30,7 +31,8 @@ export interface CreateHfKeyValueCacheCrdRequestBody {
 
 /** Converts `CreateHfKeyValueCacheCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateHfKeyValueCacheCrdRequestBodySerializer = {
-  parse(json: any): CreateHfKeyValueCacheCrdRequestBody {
+  parse(json: any, path = "$"): CreateHfKeyValueCacheCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "description",
@@ -41,16 +43,36 @@ export const CreateHfKeyValueCacheCrdRequestBodySerializer = {
         "resources",
         "tags",
       ]),
-      description: json["description"],
-      image: json["image"],
-      maxmemory: json["maxmemory"],
-      maxmemoryPolicy: json["maxmemory_policy"],
-      name: json["name"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      image:
+        json["image"] != null
+          ? decodeString(json["image"], path, "image")
+          : json["image"],
+      maxmemory:
+        json["maxmemory"] != null
+          ? decodeString(json["maxmemory"], path, "maxmemory")
+          : json["maxmemory"],
+      maxmemoryPolicy:
+        json["maxmemory_policy"] != null
+          ? decodeString(json["maxmemory_policy"], path, "maxmemory_policy")
+          : json["maxmemory_policy"],
+      name: decodeString(json["name"], path, "name"),
       resources:
         json["resources"] != null
-          ? ResourceRequirementsSpecSerializer.parse(json["resources"])
+          ? ResourceRequirementsSpecSerializer.parse(
+              json["resources"],
+              decodePath(path, "resources")
+            )
           : json["resources"],
-      tags: json["tags"],
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : undefined,
     };
   },
 

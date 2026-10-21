@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type QuotaProfileResponse,
   QuotaProfileResponseSerializer,
@@ -11,11 +12,16 @@ export interface ListQuotaProfilesResponse {
 
 /** Converts `ListQuotaProfilesResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ListQuotaProfilesResponseSerializer = {
-  parse(json: any): ListQuotaProfilesResponse {
+  parse(json: any, path = "$"): ListQuotaProfilesResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["profiles"]),
-      profiles: json["profiles"].map((item: any) =>
-        QuotaProfileResponseSerializer.parse(item)
+      profiles: decodeList(
+        json["profiles"],
+        path,
+        "profiles",
+        (item: any, p: string, i: number) =>
+          QuotaProfileResponseSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

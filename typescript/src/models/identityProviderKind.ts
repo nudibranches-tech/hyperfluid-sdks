@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Which external identity provider a broker federates to. */
 export const IdentityProviderKind = {
   Github: "github",
@@ -11,8 +12,8 @@ export type IdentityProviderKind =
 
 /** Converts `IdentityProviderKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IdentityProviderKindSerializer = {
-  parse(json: any): IdentityProviderKind {
-    return json;
+  parse(json: any, path = "$"): IdentityProviderKind {
+    return decodeString(json, path);
   },
 
   serialize(value: IdentityProviderKind): any {

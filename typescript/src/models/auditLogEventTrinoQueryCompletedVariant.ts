@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type TrinoQueryCompletedLog,
   TrinoQueryCompletedLogSerializer,
@@ -16,11 +17,18 @@ export interface AuditLogEventTrinoQueryCompletedVariant {
 
 /** Converts `AuditLogEventTrinoQueryCompletedVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventTrinoQueryCompletedVariantSerializer = {
-  parse(json: any): AuditLogEventTrinoQueryCompletedVariant {
+  parse(json: any, path = "$"): AuditLogEventTrinoQueryCompletedVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "type"]),
-      data: TrinoQueryCompletedLogSerializer.parse(json["data"]),
-      type: json["type"] ?? "trino_query_completed",
+      data: TrinoQueryCompletedLogSerializer.parse(
+        json["data"],
+        decodePath(path, "data")
+      ),
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "trino_query_completed")
+          : "trino_query_completed",
     };
   },
 

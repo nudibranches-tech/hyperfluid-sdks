@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 
 export interface SetBindingsBody {
   /** Channels that receive this signal. Empty = every enabled channel. */
@@ -8,10 +9,16 @@ export interface SetBindingsBody {
 
 /** Converts `SetBindingsBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SetBindingsBodySerializer = {
-  parse(json: any): SetBindingsBody {
+  parse(json: any, path = "$"): SetBindingsBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["channel_ids"]),
-      channelIds: json["channel_ids"],
+      channelIds: decodeList(
+        json["channel_ids"],
+        path,
+        "channel_ids",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** One selectable choice of a question. */
 export interface QuestionOption {
   /** Explanation of what choosing this option means. */
@@ -10,11 +11,12 @@ export interface QuestionOption {
 
 /** Converts `QuestionOption` values from (`parse`) and to (`serialize`) their JSON form. */
 export const QuestionOptionSerializer = {
-  parse(json: any): QuestionOption {
+  parse(json: any, path = "$"): QuestionOption {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["description", "label"]),
-      description: json["description"],
-      label: json["label"],
+      description: decodeString(json["description"], path, "description"),
+      label: decodeString(json["label"], path, "label"),
     };
   },
 

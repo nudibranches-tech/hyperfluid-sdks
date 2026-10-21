@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const FlowVerdict = {
   Forwarded: "forwarded",
@@ -8,8 +9,8 @@ export type FlowVerdict = (typeof FlowVerdict)[keyof typeof FlowVerdict] | (stri
 
 /** Converts `FlowVerdict` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FlowVerdictSerializer = {
-  parse(json: any): FlowVerdict {
-    return json;
+  parse(json: any, path = "$"): FlowVerdict {
+    return decodeString(json, path);
   },
 
   serialize(value: FlowVerdict): any {

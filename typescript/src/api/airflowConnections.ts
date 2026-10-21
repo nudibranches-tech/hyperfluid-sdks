@@ -16,6 +16,7 @@ import {
   type PatchAirflowConnectionRequest,
   PatchAirflowConnectionRequestSerializer,
 } from "../models/patchAirflowConnectionRequest.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -43,8 +44,10 @@ export class AirflowConnections {
     request.setStyledPathParam("instance_id", instanceId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) =>
-        json.map((item) => AirflowConnectionResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          AirflowConnectionResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

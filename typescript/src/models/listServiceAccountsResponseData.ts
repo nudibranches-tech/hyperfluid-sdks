@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import { type ServiceAccount, ServiceAccountSerializer } from "./serviceAccount.js";
 
 export interface ListServiceAccountsResponseData {
@@ -8,11 +9,16 @@ export interface ListServiceAccountsResponseData {
 
 /** Converts `ListServiceAccountsResponseData` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ListServiceAccountsResponseDataSerializer = {
-  parse(json: any): ListServiceAccountsResponseData {
+  parse(json: any, path = "$"): ListServiceAccountsResponseData {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["service_accounts"]),
-      serviceAccounts: json["service_accounts"].map((item: any) =>
-        ServiceAccountSerializer.parse(item)
+      serviceAccounts: decodeList(
+        json["service_accounts"],
+        path,
+        "service_accounts",
+        (item: any, p: string, i: number) =>
+          ServiceAccountSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

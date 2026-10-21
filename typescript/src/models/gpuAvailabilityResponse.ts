@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject } from "../decode.js";
 /**
  * What the deploy surface needs to decide whether to offer the form at all,
  * and how big a GPU count it may offer (#3710).
@@ -34,7 +35,8 @@ export interface GpuAvailabilityResponse {
 
 /** Converts `GpuAvailabilityResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GpuAvailabilityResponseSerializer = {
-  parse(json: any): GpuAvailabilityResponse {
+  parse(json: any, path = "$"): GpuAvailabilityResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "budget",
@@ -46,14 +48,22 @@ export const GpuAvailabilityResponseSerializer = {
         "held",
         "max_grantable",
       ]),
-      budget: json["budget"],
-      budgetRemaining: json["budget_remaining"],
-      entitled: json["entitled"],
-      fleetAllocatable: json["fleet_allocatable"],
-      fleetFree: json["fleet_free"],
-      fleetSchedulableAllocatable: json["fleet_schedulable_allocatable"],
-      held: json["held"],
-      maxGrantable: json["max_grantable"],
+      budget: decodeInteger(json["budget"], path, "budget"),
+      budgetRemaining: decodeInteger(json["budget_remaining"], path, "budget_remaining"),
+      entitled: decodeBoolean(json["entitled"], path, "entitled"),
+      fleetAllocatable: decodeInteger(
+        json["fleet_allocatable"],
+        path,
+        "fleet_allocatable"
+      ),
+      fleetFree: decodeInteger(json["fleet_free"], path, "fleet_free"),
+      fleetSchedulableAllocatable: decodeInteger(
+        json["fleet_schedulable_allocatable"],
+        path,
+        "fleet_schedulable_allocatable"
+      ),
+      held: decodeInteger(json["held"], path, "held"),
+      maxGrantable: decodeInteger(json["max_grantable"], path, "max_grantable"),
     };
   },
 

@@ -1,5 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeNumber,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type Comparator, ComparatorSerializer } from "./comparator.js";
 import { type ResourceKind, ResourceKindSerializer } from "./resourceKind.js";
 /** Write payload; maps 1:1 to [`AlertRuleInput`]. */
@@ -29,7 +37,8 @@ export interface AlertRuleBody {
 
 /** Converts `AlertRuleBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AlertRuleBodySerializer = {
-  parse(json: any): AlertRuleBody {
+  parse(json: any, path = "$"): AlertRuleBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "comparator",
@@ -42,15 +51,33 @@ export const AlertRuleBodySerializer = {
         "resource_ref",
         "warning_value",
       ]),
-      comparator: ComparatorSerializer.parse(json["comparator"]),
-      criticalValue: json["critical_value"],
-      enabled: json["enabled"],
-      forSeconds: json["for_seconds"],
-      panelId: json["panel_id"],
-      resourceKind: ResourceKindSerializer.parse(json["resource_kind"]),
-      resourceName: json["resource_name"],
-      resourceRef: json["resource_ref"],
-      warningValue: json["warning_value"],
+      comparator: ComparatorSerializer.parse(
+        json["comparator"],
+        decodePath(path, "comparator")
+      ),
+      criticalValue:
+        json["critical_value"] != null
+          ? decodeNumber(json["critical_value"], path, "critical_value")
+          : json["critical_value"],
+      enabled:
+        json["enabled"] != null
+          ? decodeBoolean(json["enabled"], path, "enabled")
+          : undefined,
+      forSeconds:
+        json["for_seconds"] != null
+          ? decodeInteger(json["for_seconds"], path, "for_seconds")
+          : undefined,
+      panelId: decodeString(json["panel_id"], path, "panel_id"),
+      resourceKind: ResourceKindSerializer.parse(
+        json["resource_kind"],
+        decodePath(path, "resource_kind")
+      ),
+      resourceName: decodeString(json["resource_name"], path, "resource_name"),
+      resourceRef: decodeString(json["resource_ref"], path, "resource_ref"),
+      warningValue:
+        json["warning_value"] != null
+          ? decodeNumber(json["warning_value"], path, "warning_value")
+          : json["warning_value"],
     };
   },
 

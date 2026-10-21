@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * What audit mode does to the workstation preview proxy.
  *
@@ -18,8 +19,8 @@ export type PreviewPosture =
 
 /** Converts `PreviewPosture` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PreviewPostureSerializer = {
-  parse(json: any): PreviewPosture {
-    return json;
+  parse(json: any, path = "$"): PreviewPosture {
+    return decodeString(json, path);
   },
 
   serialize(value: PreviewPosture): any {

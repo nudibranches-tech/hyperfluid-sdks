@@ -1,30 +1,35 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Summary returned by `PipelineCrdPublisher::refresh_pipeline_credentials`.
- * Lists which backing source (`legacy` per-DataDock Vault, `shared_rgw` per-Org
- * RGW) supplied creds for each S3 connection that was rewritten.
+ * Lists which backing source supplied creds for each S3 connection that was
+ * rewritten: always `s0`, the org's S3 gateway.
  */
 export interface RefreshCredentialsSummary {
   pipelineId: string;
   refreshedAt: Date;
   /**
-   * Backing source per refreshed S3 connection. Values are `"legacy"` or
-   * `"shared_rgw"`. Duplicates are kept so callers can see one entry per
-   * connection that was patched.
+   * Backing source per refreshed S3 connection: `"s0"`. Duplicates are kept
+   * so callers can see one entry per connection that was patched.
    */
   sources: string[];
 }
 
 /** Converts `RefreshCredentialsSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RefreshCredentialsSummarySerializer = {
-  parse(json: any): RefreshCredentialsSummary {
+  parse(json: any, path = "$"): RefreshCredentialsSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["pipeline_id", "refreshed_at", "sources"]),
-      pipelineId: json["pipeline_id"],
-      refreshedAt: parseDateTime(json["refreshed_at"]),
-      sources: json["sources"],
+      pipelineId: decodeString(json["pipeline_id"], path, "pipeline_id"),
+      refreshedAt: decodeDateTime(json["refreshed_at"], path, "refreshed_at"),
+      sources: decodeList(
+        json["sources"],
+        path,
+        "sources",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

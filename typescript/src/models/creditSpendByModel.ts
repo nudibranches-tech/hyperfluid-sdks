@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Consumption grouped by model, for the credits panel. */
 export interface CreditSpendByModel {
   calls: number;
@@ -9,12 +10,17 @@ export interface CreditSpendByModel {
 
 /** Converts `CreditSpendByModel` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreditSpendByModelSerializer = {
-  parse(json: any): CreditSpendByModel {
+  parse(json: any, path = "$"): CreditSpendByModel {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["calls", "model_id", "spent_micro_credits"]),
-      calls: json["calls"],
-      modelId: json["model_id"],
-      spentMicroCredits: json["spent_micro_credits"],
+      calls: decodeInteger(json["calls"], path, "calls"),
+      modelId: decodeString(json["model_id"], path, "model_id"),
+      spentMicroCredits: decodeInteger(
+        json["spent_micro_credits"],
+        path,
+        "spent_micro_credits"
+      ),
     };
   },
 

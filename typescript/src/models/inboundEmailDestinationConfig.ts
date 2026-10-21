@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type InboundEmailDestinationConfigDataContainerVariant,
   InboundEmailDestinationConfigDataContainerVariantSerializer,
@@ -33,16 +34,20 @@ export type InboundEmailDestinationConfig =
 
 /** Converts `InboundEmailDestinationConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const InboundEmailDestinationConfigSerializer = {
-  parse(json: any): InboundEmailDestinationConfig {
+  parse(json: any, path = "$"): InboundEmailDestinationConfig {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "data_container":
         return {
-          ...InboundEmailDestinationConfigDataContainerVariantSerializer.parse(json),
+          ...InboundEmailDestinationConfigDataContainerVariantSerializer.parse(
+            json,
+            path
+          ),
           type: "data_container",
         };
       case "harbor_bucket":
         return {
-          ...InboundEmailDestinationConfigHarborBucketVariantSerializer.parse(json),
+          ...InboundEmailDestinationConfigHarborBucketVariantSerializer.parse(json, path),
           type: "harbor_bucket",
         };
       default:

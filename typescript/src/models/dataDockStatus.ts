@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const DataDockStatus = {
   Offline: "Offline",
@@ -14,8 +15,8 @@ export type DataDockStatus =
 
 /** Converts `DataDockStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockStatusSerializer = {
-  parse(json: any): DataDockStatus {
-    return json;
+  parse(json: any, path = "$"): DataDockStatus {
+    return decodeString(json, path);
   },
 
   serialize(value: DataDockStatus): any {

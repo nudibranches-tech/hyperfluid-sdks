@@ -33,6 +33,7 @@ export class GetSignupPageCopy {
     const request = new HyperfluidRequest("GET", "/api/v1/signup-page-copy/{locale}");
 
     request.setPathParam("locale", locale);
+    request.setSecurity([]);
     return request.send(
       this.requestCtx,
       PublicSignupPageCopySerializer.parse,

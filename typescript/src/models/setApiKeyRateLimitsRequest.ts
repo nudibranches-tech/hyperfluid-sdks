@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 /**
  * Replace this key's tenant-set rate ceilings. Sent whole, never merged: an
  * absent (or null) axis CLEARS that ceiling, because clearing one is exactly
@@ -13,11 +14,18 @@ export interface SetApiKeyRateLimitsRequest {
 
 /** Converts `SetApiKeyRateLimitsRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SetApiKeyRateLimitsRequestSerializer = {
-  parse(json: any): SetApiKeyRateLimitsRequest {
+  parse(json: any, path = "$"): SetApiKeyRateLimitsRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["max_llm_rpm", "max_llm_tpm"]),
-      maxLlmRpm: json["max_llm_rpm"],
-      maxLlmTpm: json["max_llm_tpm"],
+      maxLlmRpm:
+        json["max_llm_rpm"] != null
+          ? decodeInteger(json["max_llm_rpm"], path, "max_llm_rpm")
+          : json["max_llm_rpm"],
+      maxLlmTpm:
+        json["max_llm_tpm"] != null
+          ? decodeInteger(json["max_llm_tpm"], path, "max_llm_tpm")
+          : json["max_llm_tpm"],
     };
   },
 

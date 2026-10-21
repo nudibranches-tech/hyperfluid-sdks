@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Sortable columns of the saved-queries list. A closed vocabulary rather
  * than a free-text column name: the repository maps each variant to a fixed
@@ -17,8 +18,8 @@ export type SavedQuerySort =
 
 /** Converts `SavedQuerySort` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SavedQuerySortSerializer = {
-  parse(json: any): SavedQuerySort {
-    return json;
+  parse(json: any, path = "$"): SavedQuerySort {
+    return decodeString(json, path);
   },
 
   serialize(value: SavedQuerySort): any {

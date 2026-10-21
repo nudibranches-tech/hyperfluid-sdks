@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type AiAgentMailModeDto,
   AiAgentMailModeDtoSerializer,
@@ -27,15 +28,25 @@ export interface AiAgentMailStatusDto {
 
 /** Converts `AiAgentMailStatusDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentMailStatusDtoSerializer = {
-  parse(json: any): AiAgentMailStatusDto {
+  parse(json: any, path = "$"): AiAgentMailStatusDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["address", "message", "mode", "phase"]),
-      address: json["address"],
-      message: json["message"],
-      mode: AiAgentMailModeDtoSerializer.parse(json["mode"]),
+      address:
+        json["address"] != null
+          ? decodeString(json["address"], path, "address")
+          : json["address"],
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      mode: AiAgentMailModeDtoSerializer.parse(json["mode"], decodePath(path, "mode")),
       phase:
         json["phase"] != null
-          ? AiAgentMailboxPhaseDtoSerializer.parse(json["phase"])
+          ? AiAgentMailboxPhaseDtoSerializer.parse(
+              json["phase"],
+              decodePath(path, "phase")
+            )
           : json["phase"],
     };
   },

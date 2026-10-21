@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Editable Keycloak-client settings. `client_id` is not among them — the CRD
  * marks it immutable, since changing it would re-point the account's grants.
@@ -18,7 +19,8 @@ export interface UpdateServiceAccountCrdRequestBody {
 
 /** Converts `UpdateServiceAccountCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateServiceAccountCrdRequestBodySerializer = {
-  parse(json: any): UpdateServiceAccountCrdRequestBody {
+  parse(json: any, path = "$"): UpdateServiceAccountCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "description",
@@ -27,11 +29,24 @@ export const UpdateServiceAccountCrdRequestBodySerializer = {
         "redirect_uris",
         "web_origins",
       ]),
-      description: json["description"],
-      enabled: json["enabled"],
-      publicClient: json["public_client"],
-      redirectUris: json["redirect_uris"],
-      webOrigins: json["web_origins"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      publicClient: decodeBoolean(json["public_client"], path, "public_client"),
+      redirectUris: decodeList(
+        json["redirect_uris"],
+        path,
+        "redirect_uris",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      webOrigins: decodeList(
+        json["web_origins"],
+        path,
+        "web_origins",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

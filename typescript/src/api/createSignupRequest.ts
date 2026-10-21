@@ -31,6 +31,7 @@ export class CreateSignupRequest {
   ): APIPromise<CreateSignupRequestResponse> {
     const request = new HyperfluidRequest("POST", "/api/v1/signup-requests");
 
+    request.setSecurity([]);
     request.setBody(CreateSignupRequestBodySerializer.serialize(createSignupRequestBody));
     return request.send(
       this.requestCtx,

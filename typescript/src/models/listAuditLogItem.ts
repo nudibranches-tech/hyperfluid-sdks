@@ -1,9 +1,9 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodePath, decodeString } from "../decode.js";
+import { type AuditActor, AuditActorSerializer } from "./auditActor.js";
 import { type AuditActorKind, AuditActorKindSerializer } from "./auditActorKind.js";
 import { type AuditLogEvent, AuditLogEventSerializer } from "./auditLogEvent.js";
-import { type User, UserSerializer } from "./user.js";
 
 export interface ListAuditLogItem {
   actorKind: AuditActorKind;
@@ -18,12 +18,13 @@ export interface ListAuditLogItem {
   /** Set only when `actor_kind` is `service_account`. */
   serviceAccountId?: string | null | undefined;
   serviceAccountName?: string | null | undefined;
-  user?: User | null | undefined;
+  user?: AuditActor | null | undefined;
 }
 
 /** Converts `ListAuditLogItem` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ListAuditLogItemSerializer = {
-  parse(json: any): ListAuditLogItem {
+  parse(json: any, path = "$"): ListAuditLogItem {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "actor_kind",
@@ -38,17 +39,36 @@ export const ListAuditLogItemSerializer = {
         "service_account_name",
         "user",
       ]),
-      actorKind: AuditActorKindSerializer.parse(json["actor_kind"]),
-      createdAt: parseDateTime(json["created_at"]),
-      event: AuditLogEventSerializer.parse(json["event"]),
-      id: json["id"],
-      oauthId: json["oauth_id"],
-      organizationId: json["organization_id"],
-      originalTimestamp: parseDateTime(json["original_timestamp"]),
-      platformClientId: json["platform_client_id"],
-      serviceAccountId: json["service_account_id"],
-      serviceAccountName: json["service_account_name"],
-      user: json["user"] != null ? UserSerializer.parse(json["user"]) : json["user"],
+      actorKind: AuditActorKindSerializer.parse(
+        json["actor_kind"],
+        decodePath(path, "actor_kind")
+      ),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      event: AuditLogEventSerializer.parse(json["event"], decodePath(path, "event")),
+      id: decodeString(json["id"], path, "id"),
+      oauthId: decodeString(json["oauth_id"], path, "oauth_id"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      originalTimestamp: decodeDateTime(
+        json["original_timestamp"],
+        path,
+        "original_timestamp"
+      ),
+      platformClientId:
+        json["platform_client_id"] != null
+          ? decodeString(json["platform_client_id"], path, "platform_client_id")
+          : json["platform_client_id"],
+      serviceAccountId:
+        json["service_account_id"] != null
+          ? decodeString(json["service_account_id"], path, "service_account_id")
+          : json["service_account_id"],
+      serviceAccountName:
+        json["service_account_name"] != null
+          ? decodeString(json["service_account_name"], path, "service_account_name")
+          : json["service_account_name"],
+      user:
+        json["user"] != null
+          ? AuditActorSerializer.parse(json["user"], decodePath(path, "user"))
+          : json["user"],
     };
   },
 
@@ -77,7 +97,7 @@ export const ListAuditLogItemSerializer = {
       platform_client_id: value.platformClientId,
       service_account_id: value.serviceAccountId,
       service_account_name: value.serviceAccountName,
-      user: value.user != null ? UserSerializer.serialize(value.user) : value.user,
+      user: value.user != null ? AuditActorSerializer.serialize(value.user) : value.user,
     };
   },
 };

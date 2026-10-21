@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * A dashboard-level filter (issue #2948). Its value is substituted into
  * widget SQL wherever `{{name}}` appears; substitution happens client-side
@@ -21,14 +22,24 @@ export interface DashboardVariable {
 
 /** Converts `DashboardVariable` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DashboardVariableSerializer = {
-  parse(json: any): DashboardVariable {
+  parse(json: any, path = "$"): DashboardVariable {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["default", "label", "name", "options_sql", "var_type"]),
-      default: json["default"],
-      label: json["label"],
-      name: json["name"],
-      optionsSql: json["options_sql"],
-      varType: json["var_type"],
+      default:
+        json["default"] != null
+          ? decodeString(json["default"], path, "default")
+          : json["default"],
+      label:
+        json["label"] != null
+          ? decodeString(json["label"], path, "label")
+          : json["label"],
+      name: decodeString(json["name"], path, "name"),
+      optionsSql:
+        json["options_sql"] != null
+          ? decodeString(json["options_sql"], path, "options_sql")
+          : json["options_sql"],
+      varType: decodeString(json["var_type"], path, "var_type"),
     };
   },
 

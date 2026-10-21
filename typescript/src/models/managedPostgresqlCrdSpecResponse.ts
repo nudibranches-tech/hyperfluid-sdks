@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface ManagedPostgresqlCrdSpecResponse {
   backupRetention?: string | null | undefined;
@@ -21,7 +22,8 @@ export interface ManagedPostgresqlCrdSpecResponse {
 
 /** Converts `ManagedPostgresqlCrdSpecResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlCrdSpecResponseSerializer = {
-  parse(json: any): ManagedPostgresqlCrdSpecResponse {
+  parse(json: any, path = "$"): ManagedPostgresqlCrdSpecResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "backup_retention",
@@ -40,21 +42,50 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
         "storage_size",
         "version",
       ]),
-      backupRetention: json["backup_retention"],
-      backupSchedule: json["backup_schedule"],
-      cpuLimit: json["cpu_limit"],
-      cpuRequest: json["cpu_request"],
-      enableSuperuserAccess: json["enable_superuser_access"],
-      engine: json["engine"],
-      exposeToInternet: json["expose_to_internet"],
-      hasBackup: json["has_backup"],
-      hasPooler: json["has_pooler"],
-      instances: json["instances"],
-      memoryLimit: json["memory_limit"],
-      memoryRequest: json["memory_request"],
-      storageClass: json["storage_class"],
-      storageSize: json["storage_size"],
-      version: json["version"],
+      backupRetention:
+        json["backup_retention"] != null
+          ? decodeString(json["backup_retention"], path, "backup_retention")
+          : json["backup_retention"],
+      backupSchedule:
+        json["backup_schedule"] != null
+          ? decodeString(json["backup_schedule"], path, "backup_schedule")
+          : json["backup_schedule"],
+      cpuLimit:
+        json["cpu_limit"] != null
+          ? decodeString(json["cpu_limit"], path, "cpu_limit")
+          : json["cpu_limit"],
+      cpuRequest:
+        json["cpu_request"] != null
+          ? decodeString(json["cpu_request"], path, "cpu_request")
+          : json["cpu_request"],
+      enableSuperuserAccess: decodeBoolean(
+        json["enable_superuser_access"],
+        path,
+        "enable_superuser_access"
+      ),
+      engine: decodeString(json["engine"], path, "engine"),
+      exposeToInternet: decodeBoolean(
+        json["expose_to_internet"],
+        path,
+        "expose_to_internet"
+      ),
+      hasBackup: decodeBoolean(json["has_backup"], path, "has_backup"),
+      hasPooler: decodeBoolean(json["has_pooler"], path, "has_pooler"),
+      instances: decodeInteger(json["instances"], path, "instances"),
+      memoryLimit:
+        json["memory_limit"] != null
+          ? decodeString(json["memory_limit"], path, "memory_limit")
+          : json["memory_limit"],
+      memoryRequest:
+        json["memory_request"] != null
+          ? decodeString(json["memory_request"], path, "memory_request")
+          : json["memory_request"],
+      storageClass:
+        json["storage_class"] != null
+          ? decodeString(json["storage_class"], path, "storage_class")
+          : json["storage_class"],
+      storageSize: decodeString(json["storage_size"], path, "storage_size"),
+      version: decodeString(json["version"], path, "version"),
     };
   },
 

@@ -66,6 +66,20 @@ test("petite_requete.list_harbor_tiny_query_history", async () => {
   ]);
 });
 
+test("petite_requete.list_harbor_tiny_query_limits", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"default_timeout_seconds":-9007199254740993,"max_timeout_seconds":9007199254740993,"min_timeout_seconds":-9007199254740993}',
+  });
+  await client.petiteRequete.listHarborTinyQueryLimits(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/tiny-query/limits",
+  ]);
+});
+
 test("petite_requete.list_harbor_tiny_query_queries", async () => {
   const { client, requests } = mock({
     status: 200,
@@ -122,6 +136,20 @@ test("petite_requete.retrieve_tiny_query_history", async () => {
   ]);
 });
 
+test("petite_requete.cancel_tiny_query_history", async () => {
+  const { client, requests } = mock({
+    status: 204,
+    contentType: null,
+    body: "",
+  });
+  await client.petiteRequete.cancelTinyQueryHistory(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "POST /api/v1/tiny-query/history/3fa85f64-5717-4562-b3fc-2c963f66afa6/cancel",
+  ]);
+});
+
 test("petite_requete.create_tiny_query_query", async () => {
   const { client, requests } = mock({
     status: 200,
@@ -131,7 +159,7 @@ test("petite_requete.create_tiny_query_query", async () => {
   await client.petiteRequete.createTinyQueryQuery(
     CreateSavedQueryRequestSerializer.parse(
       parseJson(
-        '{"data_dock_id":"00000000-0000-0000-0000-000000000000","sql_text":"sample","title":"sample"}'
+        '{"data_dock_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","sql_text":"sample","title":"sample"}'
       )
     )
   );
@@ -202,6 +230,32 @@ test("petite_requete.retrieve_tiny_query_result", async () => {
   );
   assert.deepEqual(requests, [
     "GET /api/v1/tiny-query/results/3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  ]);
+});
+
+test("petite_requete.create_tiny_query_run", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"query_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","status":"completed"}',
+  });
+  await client.petiteRequete.createTinyQueryRun(
+    ExecuteRequestSerializer.parse(
+      parseJson('{"data_dock_id":"00000000-0000-0000-0000-000000000000","sql":"sample"}')
+    )
+  );
+  assert.deepEqual(requests, ["POST /api/v1/tiny-query/runs"]);
+});
+
+test("petite_requete.retrieve_tiny_query_run", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"query_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","status":"completed"}',
+  });
+  await client.petiteRequete.retrieveTinyQueryRun("3fa85f64-5717-4562-b3fc-2c963f66afa6");
+  assert.deepEqual(requests, [
+    "GET /api/v1/tiny-query/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6",
   ]);
 });
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /**
  * One declared parameter of an [`ActionType`] — a named input mapped to a
  * backing column *through* a property of the target object type
@@ -27,7 +28,8 @@ export interface ActionParameter {
 
 /** Converts `ActionParameter` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ActionParameterSerializer = {
-  parse(json: any): ActionParameter {
+  parse(json: any, path = "$"): ActionParameter {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "api_name",
@@ -36,11 +38,14 @@ export const ActionParameterSerializer = {
         "property_api_name",
         "required",
       ]),
-      apiName: json["api_name"],
-      dataType: json["data_type"],
-      displayName: json["display_name"],
-      propertyApiName: json["property_api_name"],
-      required: json["required"],
+      apiName: decodeString(json["api_name"], path, "api_name"),
+      dataType: decodeString(json["data_type"], path, "data_type"),
+      displayName: decodeString(json["display_name"], path, "display_name"),
+      propertyApiName: decodeString(json["property_api_name"], path, "property_api_name"),
+      required:
+        json["required"] != null
+          ? decodeBoolean(json["required"], path, "required")
+          : undefined,
     };
   },
 

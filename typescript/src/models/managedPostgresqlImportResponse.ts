@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type ManagedPostgresqlImportCompression,
   ManagedPostgresqlImportCompressionSerializer,
@@ -49,7 +55,8 @@ export interface ManagedPostgresqlImportResponse {
 
 /** Converts `ManagedPostgresqlImportResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlImportResponseSerializer = {
-  parse(json: any): ManagedPostgresqlImportResponse {
+  parse(json: any, path = "$"): ManagedPostgresqlImportResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bucket_name",
@@ -77,41 +84,66 @@ export const ManagedPostgresqlImportResponseSerializer = {
         "stopped_at",
         "updated_at",
       ]),
-      bucketName: json["bucket_name"],
+      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
       compression: ManagedPostgresqlImportCompressionSerializer.parse(
-        json["compression"]
+        json["compression"],
+        decodePath(path, "compression")
       ),
       conditions: json["conditions"],
-      createdAt: parseDateTime(json["created_at"]),
-      dbUsername: json["db_username"],
-      error: json["error"],
-      errorCode: json["error_code"],
-      etag: json["etag"],
-      fileName: json["file_name"],
-      format: ManagedPostgresqlImportFormatSerializer.parse(json["format"]),
-      harborId: json["harbor_id"],
-      id: json["id"],
-      managedPostgresqlId: json["managed_postgresql_id"],
-      managedPostgresqlUserId: json["managed_postgresql_user_id"],
-      name: json["name"],
-      objectKey: json["object_key"],
-      organizationId: json["organization_id"],
-      phase: ManagedPostgresqlImportPhaseSerializer.parse(json["phase"]),
-      sizeBytes: json["size_bytes"],
-      slug: json["slug"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      dbUsername: decodeString(json["db_username"], path, "db_username"),
+      error:
+        json["error"] != null
+          ? decodeString(json["error"], path, "error")
+          : json["error"],
+      errorCode:
+        json["error_code"] != null
+          ? decodeString(json["error_code"], path, "error_code")
+          : json["error_code"],
+      etag:
+        json["etag"] != null ? decodeString(json["etag"], path, "etag") : json["etag"],
+      fileName: decodeString(json["file_name"], path, "file_name"),
+      format: ManagedPostgresqlImportFormatSerializer.parse(
+        json["format"],
+        decodePath(path, "format")
+      ),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      managedPostgresqlId: decodeString(
+        json["managed_postgresql_id"],
+        path,
+        "managed_postgresql_id"
+      ),
+      managedPostgresqlUserId:
+        json["managed_postgresql_user_id"] != null
+          ? decodeString(
+              json["managed_postgresql_user_id"],
+              path,
+              "managed_postgresql_user_id"
+            )
+          : json["managed_postgresql_user_id"],
+      name: decodeString(json["name"], path, "name"),
+      objectKey: decodeString(json["object_key"], path, "object_key"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      phase: ManagedPostgresqlImportPhaseSerializer.parse(
+        json["phase"],
+        decodePath(path, "phase")
+      ),
+      sizeBytes: decodeInteger(json["size_bytes"], path, "size_bytes"),
+      slug: decodeString(json["slug"], path, "slug"),
       sourceDeletedAt:
         json["source_deleted_at"] != null
-          ? parseDateTime(json["source_deleted_at"])
+          ? decodeDateTime(json["source_deleted_at"], path, "source_deleted_at")
           : json["source_deleted_at"],
       startedAt:
         json["started_at"] != null
-          ? parseDateTime(json["started_at"])
+          ? decodeDateTime(json["started_at"], path, "started_at")
           : json["started_at"],
       stoppedAt:
         json["stopped_at"] != null
-          ? parseDateTime(json["stopped_at"])
+          ? decodeDateTime(json["stopped_at"], path, "stopped_at")
           : json["stopped_at"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

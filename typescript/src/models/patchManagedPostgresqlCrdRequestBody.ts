@@ -1,5 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type BackupPolicy, BackupPolicySerializer } from "./backupPolicy.js";
 import { type Configuration, ConfigurationSerializer } from "./configuration.js";
 import { type NodeTier, NodeTierSerializer } from "./nodeTier.js";
@@ -30,7 +38,8 @@ export interface PatchManagedPostgresqlCrdRequestBody {
 
 /** Converts `PatchManagedPostgresqlCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PatchManagedPostgresqlCrdRequestBodySerializer = {
-  parse(json: any): PatchManagedPostgresqlCrdRequestBody {
+  parse(json: any, path = "$"): PatchManagedPostgresqlCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "backup_policy",
@@ -45,23 +54,48 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
       ]),
       backupPolicy:
         json["backup_policy"] != null
-          ? BackupPolicySerializer.parse(json["backup_policy"])
+          ? BackupPolicySerializer.parse(
+              json["backup_policy"],
+              decodePath(path, "backup_policy")
+            )
           : json["backup_policy"],
-      backupTargetId: json["backup_target_id"],
+      backupTargetId:
+        json["backup_target_id"] != null
+          ? decodeString(json["backup_target_id"], path, "backup_target_id")
+          : json["backup_target_id"],
       configuration:
         json["configuration"] != null
-          ? ConfigurationSerializer.parse(json["configuration"])
+          ? ConfigurationSerializer.parse(
+              json["configuration"],
+              decodePath(path, "configuration")
+            )
           : json["configuration"],
-      description: json["description"],
-      exposeToInternet: json["expose_to_internet"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      exposeToInternet:
+        json["expose_to_internet"] != null
+          ? decodeBoolean(json["expose_to_internet"], path, "expose_to_internet")
+          : json["expose_to_internet"],
       nodeTier:
         json["node_tier"] != null
-          ? NodeTierSerializer.parse(json["node_tier"])
+          ? NodeTierSerializer.parse(json["node_tier"], decodePath(path, "node_tier"))
           : json["node_tier"],
       pitr:
-        json["pitr"] != null ? PitrRequestSerializer.parse(json["pitr"]) : json["pitr"],
-      storageCapacity: json["storage_capacity"],
-      tags: json["tags"],
+        json["pitr"] != null
+          ? PitrRequestSerializer.parse(json["pitr"], decodePath(path, "pitr"))
+          : json["pitr"],
+      storageCapacity:
+        json["storage_capacity"] != null
+          ? decodeInteger(json["storage_capacity"], path, "storage_capacity")
+          : json["storage_capacity"],
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : json["tags"],
     };
   },
 

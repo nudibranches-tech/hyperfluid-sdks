@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Grouping dimension for `GET .../bifrost/top` (ADR-0022).
  *
@@ -22,8 +23,8 @@ export type TopDimension =
 
 /** Converts `TopDimension` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TopDimensionSerializer = {
-  parse(json: any): TopDimension {
-    return json;
+  parse(json: any, path = "$"): TopDimension {
+    return decodeString(json, path);
   },
 
   serialize(value: TopDimension): any {

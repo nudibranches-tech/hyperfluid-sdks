@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type IdentityProviderKind,
   IdentityProviderKindSerializer,
@@ -21,7 +22,8 @@ export interface IdentityProvider {
 
 /** Converts `IdentityProvider` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IdentityProviderSerializer = {
-  parse(json: any): IdentityProvider {
+  parse(json: any, path = "$"): IdentityProvider {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "alias",
@@ -31,12 +33,15 @@ export const IdentityProviderSerializer = {
         "kind",
         "oidc_base_url",
       ]),
-      alias: json["alias"],
-      clientId: json["client_id"],
-      displayName: json["display_name"],
-      enabled: json["enabled"],
-      kind: IdentityProviderKindSerializer.parse(json["kind"]),
-      oidcBaseUrl: json["oidc_base_url"],
+      alias: decodeString(json["alias"], path, "alias"),
+      clientId: decodeString(json["client_id"], path, "client_id"),
+      displayName: decodeString(json["display_name"], path, "display_name"),
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      kind: IdentityProviderKindSerializer.parse(json["kind"], decodePath(path, "kind")),
+      oidcBaseUrl:
+        json["oidc_base_url"] != null
+          ? decodeString(json["oidc_base_url"], path, "oidc_base_url")
+          : json["oidc_base_url"],
     };
   },
 

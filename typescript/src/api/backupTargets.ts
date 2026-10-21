@@ -16,6 +16,7 @@ import {
   type PatchBackupTargetCrdRequestBody,
   PatchBackupTargetCrdRequestBodySerializer,
 } from "../models/patchBackupTargetCrdRequestBody.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -119,7 +120,10 @@ export class BackupTargets {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => BackupTargetResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          BackupTargetResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

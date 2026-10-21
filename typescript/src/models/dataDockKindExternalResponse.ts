@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type DataDockKindExternalResponseTrinoInternalVariant,
   DataDockKindExternalResponseTrinoInternalVariantSerializer,
@@ -13,11 +14,12 @@ export type DataDockKindExternalResponse = DataDockKindExternalResponseTrinoInte
 
 /** Converts `DataDockKindExternalResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockKindExternalResponseSerializer = {
-  parse(json: any): DataDockKindExternalResponse {
+  parse(json: any, path = "$"): DataDockKindExternalResponse {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "TrinoInternal":
         return {
-          ...DataDockKindExternalResponseTrinoInternalVariantSerializer.parse(json),
+          ...DataDockKindExternalResponseTrinoInternalVariantSerializer.parse(json, path),
           type: "TrinoInternal",
         };
       default:

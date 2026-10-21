@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type MessagePartFileVariant,
   MessagePartFileVariantSerializer,
@@ -51,31 +52,32 @@ export type MessagePart =
 
 /** Converts `MessagePart` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MessagePartSerializer = {
-  parse(json: any): MessagePart {
+  parse(json: any, path = "$"): MessagePart {
+    decodeObject(json, path);
     switch (json["kind"]) {
       case "text":
         return {
-          ...MessagePartTextVariantSerializer.parse(json),
+          ...MessagePartTextVariantSerializer.parse(json, path),
           kind: "text",
         };
       case "reasoning":
         return {
-          ...MessagePartReasoningVariantSerializer.parse(json),
+          ...MessagePartReasoningVariantSerializer.parse(json, path),
           kind: "reasoning",
         };
       case "tool":
         return {
-          ...MessagePartToolVariantSerializer.parse(json),
+          ...MessagePartToolVariantSerializer.parse(json, path),
           kind: "tool",
         };
       case "patch":
         return {
-          ...MessagePartPatchVariantSerializer.parse(json),
+          ...MessagePartPatchVariantSerializer.parse(json, path),
           kind: "patch",
         };
       case "file":
         return {
-          ...MessagePartFileVariantSerializer.parse(json),
+          ...MessagePartFileVariantSerializer.parse(json, path),
           kind: "file",
         };
       default:

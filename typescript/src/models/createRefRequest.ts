@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type RefStatus, RefStatusSerializer } from "./refStatus.js";
 
 export interface CreateRefRequest {
@@ -11,15 +12,20 @@ export interface CreateRefRequest {
 
 /** Converts `CreateRefRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateRefRequestSerializer = {
-  parse(json: any): CreateRefRequest {
+  parse(json: any, path = "$"): CreateRefRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["key", "pipeline_checksum", "pipeline_id", "status"]),
-      key: json["key"],
-      pipelineChecksum: json["pipeline_checksum"],
-      pipelineId: json["pipeline_id"],
+      key: decodeString(json["key"], path, "key"),
+      pipelineChecksum: decodeString(
+        json["pipeline_checksum"],
+        path,
+        "pipeline_checksum"
+      ),
+      pipelineId: decodeString(json["pipeline_id"], path, "pipeline_id"),
       status:
         json["status"] != null
-          ? RefStatusSerializer.parse(json["status"])
+          ? RefStatusSerializer.parse(json["status"], decodePath(path, "status"))
           : json["status"],
     };
   },

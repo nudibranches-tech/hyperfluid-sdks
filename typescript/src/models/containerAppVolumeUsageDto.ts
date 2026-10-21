@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeNumber, decodeObject, decodeString } from "../decode.js";
 /** One persistent volume of a container app with its current fill. */
 export interface ContainerAppVolumeUsageDto {
   /**
@@ -31,7 +32,8 @@ export interface ContainerAppVolumeUsageDto {
 
 /** Converts `ContainerAppVolumeUsageDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ContainerAppVolumeUsageDtoSerializer = {
-  parse(json: any): ContainerAppVolumeUsageDto {
+  parse(json: any, path = "$"): ContainerAppVolumeUsageDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "capacity_bytes",
@@ -43,14 +45,26 @@ export const ContainerAppVolumeUsageDtoSerializer = {
         "usage_percent",
         "used_bytes",
       ]),
-      capacityBytes: json["capacity_bytes"],
-      claimName: json["claim_name"],
-      mountPath: json["mount_path"],
-      name: json["name"],
-      size: json["size"],
-      storageClass: json["storage_class"],
-      usagePercent: json["usage_percent"],
-      usedBytes: json["used_bytes"],
+      capacityBytes:
+        json["capacity_bytes"] != null
+          ? decodeInteger(json["capacity_bytes"], path, "capacity_bytes")
+          : json["capacity_bytes"],
+      claimName: decodeString(json["claim_name"], path, "claim_name"),
+      mountPath: decodeString(json["mount_path"], path, "mount_path"),
+      name: decodeString(json["name"], path, "name"),
+      size: decodeString(json["size"], path, "size"),
+      storageClass:
+        json["storage_class"] != null
+          ? decodeString(json["storage_class"], path, "storage_class")
+          : json["storage_class"],
+      usagePercent:
+        json["usage_percent"] != null
+          ? decodeNumber(json["usage_percent"], path, "usage_percent")
+          : json["usage_percent"],
+      usedBytes:
+        json["used_bytes"] != null
+          ? decodeInteger(json["used_bytes"], path, "used_bytes")
+          : json["used_bytes"],
     };
   },
 

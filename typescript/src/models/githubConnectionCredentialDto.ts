@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type GithubConnectionCredentialDtoGithubAppVariant,
   GithubConnectionCredentialDtoGithubAppVariantSerializer,
@@ -34,16 +35,17 @@ export type GithubConnectionCredentialDto =
 
 /** Converts `GithubConnectionCredentialDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GithubConnectionCredentialDtoSerializer = {
-  parse(json: any): GithubConnectionCredentialDto {
+  parse(json: any, path = "$"): GithubConnectionCredentialDto {
+    decodeObject(json, path);
     switch (json["kind"]) {
       case "pat":
         return {
-          ...GithubConnectionCredentialDtoPatVariantSerializer.parse(json),
+          ...GithubConnectionCredentialDtoPatVariantSerializer.parse(json, path),
           kind: "pat",
         };
       case "github_app":
         return {
-          ...GithubConnectionCredentialDtoGithubAppVariantSerializer.parse(json),
+          ...GithubConnectionCredentialDtoGithubAppVariantSerializer.parse(json, path),
           kind: "github_app",
         };
       default:

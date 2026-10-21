@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** What an organization holds right now. */
 export interface CreditBalance {
   /**
@@ -16,7 +16,8 @@ export interface CreditBalance {
 
 /** Converts `CreditBalance` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreditBalanceSerializer = {
-  parse(json: any): CreditBalance {
+  parse(json: any, path = "$"): CreditBalance {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "balance_micro_credits",
@@ -24,10 +25,18 @@ export const CreditBalanceSerializer = {
         "organization_id",
         "updated_at",
       ]),
-      balanceMicroCredits: json["balance_micro_credits"],
-      lifetimeGrantedMicroCredits: json["lifetime_granted_micro_credits"],
-      organizationId: json["organization_id"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      balanceMicroCredits: decodeInteger(
+        json["balance_micro_credits"],
+        path,
+        "balance_micro_credits"
+      ),
+      lifetimeGrantedMicroCredits: decodeInteger(
+        json["lifetime_granted_micro_credits"],
+        path,
+        "lifetime_granted_micro_credits"
+      ),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

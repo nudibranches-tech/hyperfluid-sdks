@@ -29,7 +29,6 @@ export class UnifiedCatalog {
   ): APIPromise<UnifiedCatalogResponse> {
     const request = new HyperfluidRequest("GET", "/api/v1/unified-catalog");
 
-    request.setSecurity([["api_key"]]);
     request.setQueryParam("harbor_id", options?.harborId);
     return request.send(
       this.requestCtx,

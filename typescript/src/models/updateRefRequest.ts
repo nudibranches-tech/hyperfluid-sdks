@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type RefStatus, RefStatusSerializer } from "./refStatus.js";
 
 export interface UpdateRefRequest {
@@ -24,7 +31,8 @@ export interface UpdateRefRequest {
 
 /** Converts `UpdateRefRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateRefRequestSerializer = {
-  parse(json: any): UpdateRefRequest {
+  parse(json: any, path = "$"): UpdateRefRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "attempts",
@@ -37,16 +45,36 @@ export const UpdateRefRequestSerializer = {
         "pipeline_id",
         "status",
       ]),
-      attempts: json["attempts"],
-      errorMessage: json["error_message"],
-      key: json["key"],
-      labels: json["labels"],
+      attempts: decodeInteger(json["attempts"], path, "attempts"),
+      errorMessage:
+        json["error_message"] != null
+          ? decodeString(json["error_message"], path, "error_message")
+          : json["error_message"],
+      key: decodeString(json["key"], path, "key"),
+      labels:
+        json["labels"] != null
+          ? decodeList(
+              json["labels"],
+              path,
+              "labels",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
       lockedAt:
-        json["locked_at"] != null ? parseDateTime(json["locked_at"]) : json["locked_at"],
-      lockedBy: json["locked_by"],
-      pipelineChecksum: json["pipeline_checksum"],
-      pipelineId: json["pipeline_id"],
-      status: RefStatusSerializer.parse(json["status"]),
+        json["locked_at"] != null
+          ? decodeDateTime(json["locked_at"], path, "locked_at")
+          : json["locked_at"],
+      lockedBy:
+        json["locked_by"] != null
+          ? decodeString(json["locked_by"], path, "locked_by")
+          : json["locked_by"],
+      pipelineChecksum: decodeString(
+        json["pipeline_checksum"],
+        path,
+        "pipeline_checksum"
+      ),
+      pipelineId: decodeString(json["pipeline_id"], path, "pipeline_id"),
+      status: RefStatusSerializer.parse(json["status"], decodePath(path, "status")),
     };
   },
 

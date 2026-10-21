@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeMap, decodeObject, decodePath } from "../decode.js";
 import {
   type DestinationConfig,
   DestinationConfigSerializer,
@@ -20,21 +21,34 @@ export interface CreateFileRouterPipelineRequest {
 
 /** Converts `CreateFileRouterPipelineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateFileRouterPipelineRequestSerializer = {
-  parse(json: any): CreateFileRouterPipelineRequest {
+  parse(json: any, path = "$"): CreateFileRouterPipelineRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["default_route", "pipeline", "routing_rules", "source"]),
       defaultRoute:
         json["default_route"] != null
-          ? DestinationConfigSerializer.parse(json["default_route"])
+          ? DestinationConfigSerializer.parse(
+              json["default_route"],
+              decodePath(path, "default_route")
+            )
           : json["default_route"],
-      pipeline: PipelineMetadataSerializer.parse(json["pipeline"]),
-      routingRules: Object.fromEntries(
-        Object.entries(json["routing_rules"]).map(([key, entry]: [string, any]) => [
-          key,
-          entry.map((item: any) => DestinationConfigSerializer.parse(item)),
-        ])
+      pipeline: PipelineMetadataSerializer.parse(
+        json["pipeline"],
+        decodePath(path, "pipeline")
       ),
-      source: FileSorterSourceConfigSerializer.parse(json["source"]),
+      routingRules: decodeMap(
+        json["routing_rules"],
+        path,
+        "routing_rules",
+        (entry: any, p: string, key: string) =>
+          decodeList(entry, p, key, (item: any, p: string, i: number) =>
+            DestinationConfigSerializer.parse(item, decodePath(p, i))
+          )
+      ),
+      source: FileSorterSourceConfigSerializer.parse(
+        json["source"],
+        decodePath(path, "source")
+      ),
     };
   },
 

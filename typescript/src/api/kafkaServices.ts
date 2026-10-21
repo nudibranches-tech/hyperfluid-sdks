@@ -13,6 +13,7 @@ import {
   type UpdateKafkaHfServiceRequest,
   UpdateKafkaHfServiceRequestSerializer,
 } from "../models/updateKafkaHfServiceRequest.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -133,7 +134,10 @@ export class KafkaServices {
     request.setQueryParam("offset", options?.offset);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => KafkaHfServiceResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          KafkaHfServiceResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

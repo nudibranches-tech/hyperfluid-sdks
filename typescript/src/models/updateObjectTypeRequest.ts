@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * `api_name` is deliberately absent — see [`ObjectType::api_name`].
  *
@@ -24,7 +25,8 @@ export interface UpdateObjectTypeRequest {
 
 /** Converts `UpdateObjectTypeRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateObjectTypeRequestSerializer = {
-  parse(json: any): UpdateObjectTypeRequest {
+  parse(json: any, path = "$"): UpdateObjectTypeRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "backing_catalog",
@@ -38,16 +40,44 @@ export const UpdateObjectTypeRequestSerializer = {
         "plural_display_name",
         "primary_key_column",
       ]),
-      backingCatalog: json["backing_catalog"],
-      backingSchema: json["backing_schema"],
-      backingTable: json["backing_table"],
-      color: json["color"],
-      dataDockId: json["data_dock_id"],
-      description: json["description"],
-      displayName: json["display_name"],
-      icon: json["icon"],
-      pluralDisplayName: json["plural_display_name"],
-      primaryKeyColumn: json["primary_key_column"],
+      backingCatalog:
+        json["backing_catalog"] != null
+          ? decodeString(json["backing_catalog"], path, "backing_catalog")
+          : json["backing_catalog"],
+      backingSchema:
+        json["backing_schema"] != null
+          ? decodeString(json["backing_schema"], path, "backing_schema")
+          : json["backing_schema"],
+      backingTable:
+        json["backing_table"] != null
+          ? decodeString(json["backing_table"], path, "backing_table")
+          : json["backing_table"],
+      color:
+        json["color"] != null
+          ? decodeString(json["color"], path, "color")
+          : json["color"],
+      dataDockId:
+        json["data_dock_id"] != null
+          ? decodeString(json["data_dock_id"], path, "data_dock_id")
+          : json["data_dock_id"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName:
+        json["display_name"] != null
+          ? decodeString(json["display_name"], path, "display_name")
+          : json["display_name"],
+      icon:
+        json["icon"] != null ? decodeString(json["icon"], path, "icon") : json["icon"],
+      pluralDisplayName:
+        json["plural_display_name"] != null
+          ? decodeString(json["plural_display_name"], path, "plural_display_name")
+          : json["plural_display_name"],
+      primaryKeyColumn:
+        json["primary_key_column"] != null
+          ? decodeString(json["primary_key_column"], path, "primary_key_column")
+          : json["primary_key_column"],
     };
   },
 

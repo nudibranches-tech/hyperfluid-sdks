@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ScanStatus, ScanStatusSerializer } from "./scanStatus.js";
 import {
   type VulnerabilityCounts,
@@ -20,7 +20,8 @@ export interface ScanSummary {
 
 /** Converts `ScanSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ScanSummarySerializer = {
-  parse(json: any): ScanSummary {
+  parse(json: any, path = "$"): ScanSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "counts",
@@ -29,14 +30,20 @@ export const ScanSummarySerializer = {
         "severity_max",
         "status",
       ]),
-      counts: VulnerabilityCountsSerializer.parse(json["counts"]),
-      digest: json["digest"],
+      counts: VulnerabilityCountsSerializer.parse(
+        json["counts"],
+        decodePath(path, "counts")
+      ),
+      digest: decodeString(json["digest"], path, "digest"),
       scannedAt:
         json["scanned_at"] != null
-          ? parseDateTime(json["scanned_at"])
+          ? decodeDateTime(json["scanned_at"], path, "scanned_at")
           : json["scanned_at"],
-      severityMax: json["severity_max"],
-      status: ScanStatusSerializer.parse(json["status"]),
+      severityMax:
+        json["severity_max"] != null
+          ? decodeString(json["severity_max"], path, "severity_max")
+          : json["severity_max"],
+      status: ScanStatusSerializer.parse(json["status"], decodePath(path, "status")),
     };
   },
 

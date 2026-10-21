@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** A named rung's identity in the catalog. */
 export const RunnerFlavorName = {
   S: "s",
@@ -16,8 +17,8 @@ export type RunnerFlavorName =
 
 /** Converts `RunnerFlavorName` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RunnerFlavorNameSerializer = {
-  parse(json: any): RunnerFlavorName {
-    return json;
+  parse(json: any, path = "$"): RunnerFlavorName {
+    return decodeString(json, path);
   },
 
   serialize(value: RunnerFlavorName): any {

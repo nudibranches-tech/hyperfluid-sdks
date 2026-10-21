@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeNumber, decodeObject } from "../decode.js";
 /**
  * What "too small", "too many deletes" and "too much history" currently mean
  * for this catalog.
@@ -21,16 +22,25 @@ export interface HealthThresholds {
 
 /** Converts `HealthThresholds` values from (`parse`) and to (`serialize`) their JSON form. */
 export const HealthThresholdsSerializer = {
-  parse(json: any): HealthThresholds {
+  parse(json: any, path = "$"): HealthThresholds {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "from_schedule",
         "small_file_threshold_bytes",
         "snapshot_retention_days",
       ]),
-      fromSchedule: json["from_schedule"],
-      smallFileThresholdBytes: json["small_file_threshold_bytes"],
-      snapshotRetentionDays: json["snapshot_retention_days"],
+      fromSchedule: decodeBoolean(json["from_schedule"], path, "from_schedule"),
+      smallFileThresholdBytes: decodeInteger(
+        json["small_file_threshold_bytes"],
+        path,
+        "small_file_threshold_bytes"
+      ),
+      snapshotRetentionDays: decodeNumber(
+        json["snapshot_retention_days"],
+        path,
+        "snapshot_retention_days"
+      ),
     };
   },
 

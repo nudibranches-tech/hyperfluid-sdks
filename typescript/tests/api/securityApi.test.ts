@@ -5,10 +5,8 @@ import {
   parseJson,
   UpdateContextProviderBodySerializer,
   UpdateContextualRestrictionBodySerializer,
-  UpdateDataDockSecuritySettingsBodySerializer,
   CreateContextProviderBodySerializer,
   CreateContextualRestrictionBodySerializer,
-  UpdateOrgSecuritySettingsBodySerializer,
 } from "../../src/index.js";
 import { mock } from "./mock.js";
 
@@ -108,35 +106,6 @@ test("security_api.delete_contextual_restriction", async () => {
   ]);
 });
 
-test("security_api.get_data_dock_security_settings_handler", async () => {
-  const { client, requests } = mock({
-    status: 200,
-    contentType: "application/json",
-    body: '{"column_label_matching":false,"contextual_restrictions_enabled":true,"created_at":"2023-12-31T23:59:59.999-05:30","data_dock_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","read_only_mode":true,"rls_enabled_catalogs":["sample"],"rls_enabled_schemas":["sample"],"rls_enabled_tables":["sample"],"rls_label_column":"sample","sensitivity_enforcement":false,"table_label_matching":true,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
-  });
-  await client.securityApi.getDataDockSecuritySettingsHandler(
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-  );
-  assert.deepEqual(requests, [
-    "GET /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/security/settings",
-  ]);
-});
-
-test("security_api.update_data_dock_security_settings_handler", async () => {
-  const { client, requests } = mock({
-    status: 200,
-    contentType: "application/json",
-    body: '{"column_label_matching":false,"contextual_restrictions_enabled":true,"created_at":"2023-12-31T23:59:59.999-05:30","data_dock_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","read_only_mode":true,"rls_enabled_catalogs":["sample"],"rls_enabled_schemas":["sample"],"rls_enabled_tables":["sample"],"rls_label_column":"sample","sensitivity_enforcement":false,"table_label_matching":true,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
-  });
-  await client.securityApi.updateDataDockSecuritySettingsHandler(
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    UpdateDataDockSecuritySettingsBodySerializer.parse(parseJson("{}"))
-  );
-  assert.deepEqual(requests, [
-    "PUT /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/security/settings",
-  ]);
-});
-
 test("security_api.list_org_context_providers", async () => {
   const { client, requests } = mock({
     status: 200,
@@ -207,7 +176,7 @@ test("security_api.retrieve_effective", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"column_label_matching":false,"contextual_restrictions_enabled":true,"office_hours_enabled":false,"read_only_mode":true,"rls_enabled_catalogs":["sample"],"rls_enabled_schemas":["sample"],"rls_enabled_tables":["sample"],"rls_label_column":"sample","sensitivity_enforcement":false,"table_label_matching":true,"zero_trust_mode":false}',
+    body: '{"column_label_matching":false,"contextual_restrictions_enabled":true,"data_access_baseline":"all","office_hours_enabled":true,"read_only_mode":false,"rls_enabled_catalogs":["sample"],"rls_enabled_schemas":["sample"],"rls_enabled_tables":["sample"],"rls_label_column":"sample","sensitivity_enforcement":true,"table_label_matching":false,"zero_trust_mode":false}',
   });
   await client.securityApi.retrieveEffective(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
@@ -215,35 +184,6 @@ test("security_api.retrieve_effective", async () => {
   );
   assert.deepEqual(requests, [
     "GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/security/effective",
-  ]);
-});
-
-test("security_api.get_org_security_settings_handler", async () => {
-  const { client, requests } = mock({
-    status: 200,
-    contentType: "application/json",
-    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","office_hours_enabled":true,"organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00","zero_trust_mode":false}',
-  });
-  await client.securityApi.getOrgSecuritySettingsHandler(
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-  );
-  assert.deepEqual(requests, [
-    "GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/security/settings",
-  ]);
-});
-
-test("security_api.update_org_security_settings_handler", async () => {
-  const { client, requests } = mock({
-    status: 200,
-    contentType: "application/json",
-    body: '{"created_at":"2023-12-31T23:59:59.999-05:30","office_hours_enabled":true,"organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00","zero_trust_mode":false}',
-  });
-  await client.securityApi.updateOrgSecuritySettingsHandler(
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    UpdateOrgSecuritySettingsBodySerializer.parse(parseJson("{}"))
-  );
-  assert.deepEqual(requests, [
-    "PUT /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/security/settings",
   ]);
 });
 

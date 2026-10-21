@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const BackupTargetInstance = {
   Primary: "primary",
@@ -10,8 +11,8 @@ export type BackupTargetInstance =
 
 /** Converts `BackupTargetInstance` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BackupTargetInstanceSerializer = {
-  parse(json: any): BackupTargetInstance {
-    return json;
+  parse(json: any, path = "$"): BackupTargetInstance {
+    return decodeString(json, path);
   },
 
   serialize(value: BackupTargetInstance): any {

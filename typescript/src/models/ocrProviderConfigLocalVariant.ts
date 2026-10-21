@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SecretRef, SecretRefSerializer } from "./secretRef.js";
 /** Use a local vLLM OCR model (e.g. DeepSeek-OCR on GPU) */
 export interface OcrProviderConfigLocalVariant {
@@ -17,7 +18,8 @@ export interface OcrProviderConfigLocalVariant {
 
 /** Converts `OcrProviderConfigLocalVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OcrProviderConfigLocalVariantSerializer = {
-  parse(json: any): OcrProviderConfigLocalVariant {
+  parse(json: any, path = "$"): OcrProviderConfigLocalVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "api_key",
@@ -27,15 +29,30 @@ export const OcrProviderConfigLocalVariantSerializer = {
         "type",
         "url",
       ]),
-      apiKey: json["api_key"],
+      apiKey:
+        json["api_key"] != null
+          ? decodeString(json["api_key"], path, "api_key")
+          : json["api_key"],
       apiKeySecret:
         json["api_key_secret"] != null
-          ? SecretRefSerializer.parse(json["api_key_secret"])
+          ? SecretRefSerializer.parse(
+              json["api_key_secret"],
+              decodePath(path, "api_key_secret")
+            )
           : json["api_key_secret"],
-      model: json["model"],
-      textLayerFastpath: json["text_layer_fastpath"],
-      type: json["type"] ?? "local",
-      url: json["url"],
+      model:
+        json["model"] != null
+          ? decodeString(json["model"], path, "model")
+          : json["model"],
+      textLayerFastpath:
+        json["text_layer_fastpath"] != null
+          ? decodeBoolean(json["text_layer_fastpath"], path, "text_layer_fastpath")
+          : json["text_layer_fastpath"],
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "local")
+          : "local",
+      url: decodeString(json["url"], path, "url"),
     };
   },
 

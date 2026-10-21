@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type ComputeDockPartitionStatus,
   ComputeDockPartitionStatusSerializer,
@@ -26,7 +33,8 @@ export interface ComputeDockResponse {
 
 /** Converts `ComputeDockResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ComputeDockResponseSerializer = {
-  parse(json: any): ComputeDockResponse {
+  parse(json: any, path = "$"): ComputeDockResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -45,26 +53,44 @@ export const ComputeDockResponseSerializer = {
         "tags",
         "updated_at",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      description: json["description"],
-      enabled: json["enabled"],
-      engine: json["engine"],
-      harborId: json["harbor_id"],
-      id: json["id"],
-      name: json["name"],
-      organizationId: json["organization_id"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      engine: decodeString(json["engine"], path, "engine"),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
       partitions:
         json["partitions"] != null
-          ? json["partitions"].map((item: any) =>
-              ComputeDockPartitionStatusSerializer.parse(item)
+          ? decodeList(
+              json["partitions"],
+              path,
+              "partitions",
+              (item: any, p: string, i: number) =>
+                ComputeDockPartitionStatusSerializer.parse(item, decodePath(p, i))
             )
           : json["partitions"],
-      phase: json["phase"],
-      restEndpoint: json["rest_endpoint"],
-      slug: json["slug"],
-      sshEndpoint: json["ssh_endpoint"],
-      tags: json["tags"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      phase:
+        json["phase"] != null
+          ? decodeString(json["phase"], path, "phase")
+          : json["phase"],
+      restEndpoint:
+        json["rest_endpoint"] != null
+          ? decodeString(json["rest_endpoint"], path, "rest_endpoint")
+          : json["rest_endpoint"],
+      slug: decodeString(json["slug"], path, "slug"),
+      sshEndpoint:
+        json["ssh_endpoint"] != null
+          ? decodeString(json["ssh_endpoint"], path, "ssh_endpoint")
+          : json["ssh_endpoint"],
+      tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

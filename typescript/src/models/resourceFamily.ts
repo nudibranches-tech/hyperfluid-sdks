@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** One node of the resource hierarchy: a family and the family it nests under. */
 export interface ResourceFamily {
   /** Family key, e.g. `secret`, `data_dock`, `bucket`. */
@@ -13,11 +14,15 @@ export interface ResourceFamily {
 
 /** Converts `ResourceFamily` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceFamilySerializer = {
-  parse(json: any): ResourceFamily {
+  parse(json: any, path = "$"): ResourceFamily {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["family", "parent"]),
-      family: json["family"],
-      parent: json["parent"],
+      family: decodeString(json["family"], path, "family"),
+      parent:
+        json["parent"] != null
+          ? decodeString(json["parent"], path, "parent")
+          : json["parent"],
     };
   },
 

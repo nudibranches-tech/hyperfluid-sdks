@@ -23,13 +23,13 @@ test("hf_key_value_caches.list", async () => {
   ]);
 });
 
-test("hf_key_value_caches.create_hf_key_value_cache_crd", async () => {
+test("hf_key_value_caches.create_crd", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
     body: '{"created_at":"2023-12-31T23:59:59.999-05:30","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","image":"sample","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
   });
-  await client.hfKeyValueCaches.createHfKeyValueCacheCrd(
+  await client.hfKeyValueCaches.createCrd(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     CreateHfKeyValueCacheCrdRequestBodySerializer.parse(parseJson('{"name":"sample"}'))

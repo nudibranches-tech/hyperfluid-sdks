@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type NextflowScmPlatform,
   NextflowScmPlatformSerializer,
@@ -19,13 +20,21 @@ export interface NextflowScmRequest {
 
 /** Converts `NextflowScmRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NextflowScmRequestSerializer = {
-  parse(json: any): NextflowScmRequest {
+  parse(json: any, path = "$"): NextflowScmRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["platform", "server", "token_secret", "user"]),
-      platform: NextflowScmPlatformSerializer.parse(json["platform"]),
-      server: json["server"],
-      tokenSecret: json["token_secret"],
-      user: json["user"],
+      platform: NextflowScmPlatformSerializer.parse(
+        json["platform"],
+        decodePath(path, "platform")
+      ),
+      server:
+        json["server"] != null
+          ? decodeString(json["server"], path, "server")
+          : json["server"],
+      tokenSecret: decodeString(json["token_secret"], path, "token_secret"),
+      user:
+        json["user"] != null ? decodeString(json["user"], path, "user") : json["user"],
     };
   },
 

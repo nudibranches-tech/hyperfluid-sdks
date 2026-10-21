@@ -1,13 +1,22 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ConditionView, ConditionViewSerializer } from "./conditionView.js";
 
 export interface HarborStorageBindingView {
   /**
    * Full set of `.status.conditions` from the HarborStorageBinding CRD,
    * surfaced to the UI so operators can see per-subsystem state
-   * (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady).
+   * (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady,
+   * OwnerIamCapsRevoked).
    */
   conditions?: ConditionView[] | undefined;
   harborSlug: string;
@@ -34,7 +43,8 @@ export interface HarborStorageBindingView {
 
 /** Converts `HarborStorageBindingView` values from (`parse`) and to (`serialize`) their JSON form. */
 export const HarborStorageBindingViewSerializer = {
-  parse(json: any): HarborStorageBindingView {
+  parse(json: any, path = "$"): HarborStorageBindingView {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "conditions",
@@ -55,25 +65,51 @@ export const HarborStorageBindingViewSerializer = {
       ]),
       conditions:
         json["conditions"] != null
-          ? json["conditions"].map((item: any) => ConditionViewSerializer.parse(item))
+          ? decodeList(
+              json["conditions"],
+              path,
+              "conditions",
+              (item: any, p: string, i: number) =>
+                ConditionViewSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
-      harborSlug: json["harbor_slug"],
-      lastMessage: json["last_message"],
+      harborSlug: decodeString(json["harbor_slug"], path, "harbor_slug"),
+      lastMessage:
+        json["last_message"] != null
+          ? decodeString(json["last_message"], path, "last_message")
+          : json["last_message"],
       lastTransitionTime:
         json["last_transition_time"] != null
-          ? parseDateTime(json["last_transition_time"])
+          ? decodeDateTime(json["last_transition_time"], path, "last_transition_time")
           : json["last_transition_time"],
-      name: json["name"],
-      namespace: json["namespace"],
-      ownerCredentialsSecretRef: json["owner_credentials_secret_ref"],
-      ownerUserEnsured: json["owner_user_ensured"],
-      quotaGb: json["quota_gb"],
-      ready: json["ready"],
-      rgwUser: json["rgw_user"],
-      stsRoleArn: json["sts_role_arn"],
-      tenant: json["tenant"],
-      tenantEnsured: json["tenant_ensured"],
-      zoneId: json["zone_id"],
+      name: decodeString(json["name"], path, "name"),
+      namespace: decodeString(json["namespace"], path, "namespace"),
+      ownerCredentialsSecretRef:
+        json["owner_credentials_secret_ref"] != null
+          ? decodeString(
+              json["owner_credentials_secret_ref"],
+              path,
+              "owner_credentials_secret_ref"
+            )
+          : json["owner_credentials_secret_ref"],
+      ownerUserEnsured: decodeBoolean(
+        json["owner_user_ensured"],
+        path,
+        "owner_user_ensured"
+      ),
+      quotaGb: decodeInteger(json["quota_gb"], path, "quota_gb"),
+      ready: decodeBoolean(json["ready"], path, "ready"),
+      rgwUser:
+        json["rgw_user"] != null
+          ? decodeString(json["rgw_user"], path, "rgw_user")
+          : json["rgw_user"],
+      stsRoleArn:
+        json["sts_role_arn"] != null
+          ? decodeString(json["sts_role_arn"], path, "sts_role_arn")
+          : json["sts_role_arn"],
+      tenant: decodeString(json["tenant"], path, "tenant"),
+      tenantEnsured: decodeBoolean(json["tenant_ensured"], path, "tenant_ensured"),
+      zoneId: decodeString(json["zone_id"], path, "zone_id"),
     };
   },
 

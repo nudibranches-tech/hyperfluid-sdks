@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject } from "../decode.js";
 
 export interface BifrostFeatureStatusResponse {
   fullTextSearchEnabled: boolean;
@@ -12,7 +13,8 @@ export interface BifrostFeatureStatusResponse {
 
 /** Converts `BifrostFeatureStatusResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BifrostFeatureStatusResponseSerializer = {
-  parse(json: any): BifrostFeatureStatusResponse {
+  parse(json: any, path = "$"): BifrostFeatureStatusResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "full_text_search_enabled",
@@ -22,12 +24,24 @@ export const BifrostFeatureStatusResponseSerializer = {
         "postgresql_enabled",
         "vector_search_enabled",
       ]),
-      fullTextSearchEnabled: json["full_text_search_enabled"],
-      graphqlEnabled: json["graphql_enabled"],
-      mcpEnabled: json["mcp_enabled"],
-      openapiEnabled: json["openapi_enabled"],
-      postgresqlEnabled: json["postgresql_enabled"],
-      vectorSearchEnabled: json["vector_search_enabled"],
+      fullTextSearchEnabled: decodeBoolean(
+        json["full_text_search_enabled"],
+        path,
+        "full_text_search_enabled"
+      ),
+      graphqlEnabled: decodeBoolean(json["graphql_enabled"], path, "graphql_enabled"),
+      mcpEnabled: decodeBoolean(json["mcp_enabled"], path, "mcp_enabled"),
+      openapiEnabled: decodeBoolean(json["openapi_enabled"], path, "openapi_enabled"),
+      postgresqlEnabled: decodeBoolean(
+        json["postgresql_enabled"],
+        path,
+        "postgresql_enabled"
+      ),
+      vectorSearchEnabled: decodeBoolean(
+        json["vector_search_enabled"],
+        path,
+        "vector_search_enabled"
+      ),
     };
   },
 

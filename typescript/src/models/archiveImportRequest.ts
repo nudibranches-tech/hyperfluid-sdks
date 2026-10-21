@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type DedupingStrategy, DedupingStrategySerializer } from "./dedupingStrategy.js";
 
 export interface ArchiveImportRequest {
@@ -14,7 +15,8 @@ export interface ArchiveImportRequest {
 
 /** Converts `ArchiveImportRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ArchiveImportRequestSerializer = {
-  parse(json: any): ArchiveImportRequest {
+  parse(json: any, path = "$"): ArchiveImportRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "deduping_strategy",
@@ -24,11 +26,21 @@ export const ArchiveImportRequestSerializer = {
       ]),
       dedupingStrategy:
         json["deduping_strategy"] != null
-          ? DedupingStrategySerializer.parse(json["deduping_strategy"])
+          ? DedupingStrategySerializer.parse(
+              json["deduping_strategy"],
+              decodePath(path, "deduping_strategy")
+            )
           : json["deduping_strategy"],
-      destinationBucketName: json["destination_bucket_name"],
-      filePath: json["file_path"],
-      prefix: json["prefix"],
+      destinationBucketName: decodeString(
+        json["destination_bucket_name"],
+        path,
+        "destination_bucket_name"
+      ),
+      filePath: decodeString(json["file_path"], path, "file_path"),
+      prefix:
+        json["prefix"] != null
+          ? decodeString(json["prefix"], path, "prefix")
+          : json["prefix"],
     };
   },
 

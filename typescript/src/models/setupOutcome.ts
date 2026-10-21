@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Verdict on the LATEST template-setup run of the workstation's pod. */
 export const SetupOutcome = {
   Succeeded: "succeeded",
@@ -12,8 +13,8 @@ export type SetupOutcome =
 
 /** Converts `SetupOutcome` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SetupOutcomeSerializer = {
-  parse(json: any): SetupOutcome {
-    return json;
+  parse(json: any, path = "$"): SetupOutcome {
+    return decodeString(json, path);
   },
 
   serialize(value: SetupOutcome): any {

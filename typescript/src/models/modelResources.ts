@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Resource requests for the model serving instance. */
 export interface ModelResources {
   /** CPU request (e.g. "2", "4") */
@@ -12,12 +13,14 @@ export interface ModelResources {
 
 /** Converts `ModelResources` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ModelResourcesSerializer = {
-  parse(json: any): ModelResources {
+  parse(json: any, path = "$"): ModelResources {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["cpu", "gpu", "memory"]),
-      cpu: json["cpu"],
-      gpu: json["gpu"],
-      memory: json["memory"],
+      cpu: json["cpu"] != null ? decodeString(json["cpu"], path, "cpu") : undefined,
+      gpu: json["gpu"] != null ? decodeInteger(json["gpu"], path, "gpu") : undefined,
+      memory:
+        json["memory"] != null ? decodeString(json["memory"], path, "memory") : undefined,
     };
   },
 

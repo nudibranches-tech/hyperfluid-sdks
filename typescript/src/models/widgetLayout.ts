@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 /** Position and size on the dashboard's 12-column grid. */
 export interface WidgetLayout {
   h: number;
@@ -10,13 +11,14 @@ export interface WidgetLayout {
 
 /** Converts `WidgetLayout` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WidgetLayoutSerializer = {
-  parse(json: any): WidgetLayout {
+  parse(json: any, path = "$"): WidgetLayout {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["h", "w", "x", "y"]),
-      h: json["h"],
-      w: json["w"],
-      x: json["x"],
-      y: json["y"],
+      h: decodeInteger(json["h"], path, "h"),
+      w: decodeInteger(json["w"], path, "w"),
+      x: decodeInteger(json["x"], path, "x"),
+      y: decodeInteger(json["y"], path, "y"),
     };
   },
 

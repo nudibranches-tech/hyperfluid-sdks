@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const AtlasEntryKind = {
   Bookmark: "bookmark",
@@ -13,8 +14,8 @@ export type AtlasEntryKind =
 
 /** Converts `AtlasEntryKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasEntryKindSerializer = {
-  parse(json: any): AtlasEntryKind {
-    return json;
+  parse(json: any, path = "$"): AtlasEntryKind {
+    return decodeString(json, path);
   },
 
   serialize(value: AtlasEntryKind): any {

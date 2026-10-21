@@ -19,6 +19,7 @@ import { type GitRepoStatus, GitRepoStatusSerializer } from "../models/gitRepoSt
 import { type PrRequest, PrRequestSerializer } from "../models/prRequest.js";
 import { type PrResponse, PrResponseSerializer } from "../models/prResponse.js";
 import { type PrSummary, PrSummarySerializer } from "../models/prSummary.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -213,7 +214,10 @@ export class DevWorkstationsGitOps {
     request.setQueryParam("repo", options?.repo);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => PrSummarySerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          PrSummarySerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -231,7 +235,10 @@ export class DevWorkstationsGitOps {
     request.setStyledPathParam("id", id, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => GitRepoStatusSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          GitRepoStatusSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Who is requesting a trial (public signup form). Stored as the matching
  * lowercase/snake_case string in `signup_requests.requester_kind` (see the
@@ -16,8 +17,8 @@ export type RequesterKind =
 
 /** Converts `RequesterKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RequesterKindSerializer = {
-  parse(json: any): RequesterKind {
-    return json;
+  parse(json: any, path = "$"): RequesterKind {
+    return decodeString(json, path);
   },
 
   serialize(value: RequesterKind): any {

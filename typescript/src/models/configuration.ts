@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const Configuration = {
   Standalone: "standalone",
@@ -10,8 +11,8 @@ export type Configuration =
 
 /** Converts `Configuration` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ConfigurationSerializer = {
-  parse(json: any): Configuration {
-    return json;
+  parse(json: any, path = "$"): Configuration {
+    return decodeString(json, path);
   },
 
   serialize(value: Configuration): any {

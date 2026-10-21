@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type ContainerAppVolumeUsageDto,
   ContainerAppVolumeUsageDtoSerializer,
@@ -16,12 +17,17 @@ export interface ContainerAppVolumesResponse {
 
 /** Converts `ContainerAppVolumesResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ContainerAppVolumesResponseSerializer = {
-  parse(json: any): ContainerAppVolumesResponse {
+  parse(json: any, path = "$"): ContainerAppVolumesResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["resource_id", "volumes"]),
-      resourceId: json["resource_id"],
-      volumes: json["volumes"].map((item: any) =>
-        ContainerAppVolumeUsageDtoSerializer.parse(item)
+      resourceId: decodeString(json["resource_id"], path, "resource_id"),
+      volumes: decodeList(
+        json["volumes"],
+        path,
+        "volumes",
+        (item: any, p: string, i: number) =>
+          ContainerAppVolumeUsageDtoSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

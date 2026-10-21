@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Outcome of a saved query's most recent scheduled run.
  *
@@ -17,8 +18,8 @@ export type ScheduledRunStatus =
 
 /** Converts `ScheduledRunStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ScheduledRunStatusSerializer = {
-  parse(json: any): ScheduledRunStatus {
-    return json;
+  parse(json: any, path = "$"): ScheduledRunStatus {
+    return decodeString(json, path);
   },
 
   serialize(value: ScheduledRunStatus): any {

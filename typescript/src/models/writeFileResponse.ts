@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface WriteFileResponse {
   /**
@@ -11,10 +12,11 @@ export interface WriteFileResponse {
 
 /** Converts `WriteFileResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WriteFileResponseSerializer = {
-  parse(json: any): WriteFileResponse {
+  parse(json: any, path = "$"): WriteFileResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["hash"]),
-      hash: json["hash"],
+      hash: decodeString(json["hash"], path, "hash"),
     };
   },
 

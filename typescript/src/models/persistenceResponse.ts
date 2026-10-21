@@ -1,7 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
+import {
+  type PersistenceAccess,
+  PersistenceAccessSerializer,
+} from "./persistenceAccess.js";
 /** One persistent volume attached to the container, as returned to the UI. */
 export interface PersistenceResponse {
+  access: PersistenceAccess;
   mountPath: string;
   name: string;
   size: string;
@@ -10,19 +16,28 @@ export interface PersistenceResponse {
 
 /** Converts `PersistenceResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PersistenceResponseSerializer = {
-  parse(json: any): PersistenceResponse {
+  parse(json: any, path = "$"): PersistenceResponse {
+    decodeObject(json, path);
     return {
-      ...extraProperties(json, ["mount_path", "name", "size", "storage_class"]),
-      mountPath: json["mount_path"],
-      name: json["name"],
-      size: json["size"],
-      storageClass: json["storage_class"],
+      ...extraProperties(json, ["access", "mount_path", "name", "size", "storage_class"]),
+      access: PersistenceAccessSerializer.parse(
+        json["access"],
+        decodePath(path, "access")
+      ),
+      mountPath: decodeString(json["mount_path"], path, "mount_path"),
+      name: decodeString(json["name"], path, "name"),
+      size: decodeString(json["size"], path, "size"),
+      storageClass:
+        json["storage_class"] != null
+          ? decodeString(json["storage_class"], path, "storage_class")
+          : json["storage_class"],
     };
   },
 
   serialize(value: PersistenceResponse): any {
     return {
-      ...extraProperties(value, ["mountPath", "name", "size", "storageClass"]),
+      ...extraProperties(value, ["access", "mountPath", "name", "size", "storageClass"]),
+      access: PersistenceAccessSerializer.serialize(value.access),
       mount_path: value.mountPath,
       name: value.name,
       size: value.size,

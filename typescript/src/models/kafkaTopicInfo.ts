@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface KafkaTopicInfo {
   cleanupPolicy?: string | null | undefined;
@@ -11,7 +12,8 @@ export interface KafkaTopicInfo {
 
 /** Converts `KafkaTopicInfo` values from (`parse`) and to (`serialize`) their JSON form. */
 export const KafkaTopicInfoSerializer = {
-  parse(json: any): KafkaTopicInfo {
+  parse(json: any, path = "$"): KafkaTopicInfo {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "cleanup_policy",
@@ -20,11 +22,21 @@ export const KafkaTopicInfoSerializer = {
         "replication_factor",
         "retention_ms",
       ]),
-      cleanupPolicy: json["cleanup_policy"],
-      name: json["name"],
-      partitions: json["partitions"],
-      replicationFactor: json["replication_factor"],
-      retentionMs: json["retention_ms"],
+      cleanupPolicy:
+        json["cleanup_policy"] != null
+          ? decodeString(json["cleanup_policy"], path, "cleanup_policy")
+          : json["cleanup_policy"],
+      name: decodeString(json["name"], path, "name"),
+      partitions: decodeInteger(json["partitions"], path, "partitions"),
+      replicationFactor: decodeInteger(
+        json["replication_factor"],
+        path,
+        "replication_factor"
+      ),
+      retentionMs:
+        json["retention_ms"] != null
+          ? decodeInteger(json["retention_ms"], path, "retention_ms")
+          : json["retention_ms"],
     };
   },
 

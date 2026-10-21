@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Which store backs a consumption read.
  *
@@ -15,8 +16,8 @@ export type UsageSource = (typeof UsageSource)[keyof typeof UsageSource] | (stri
 
 /** Converts `UsageSource` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UsageSourceSerializer = {
-  parse(json: any): UsageSource {
-    return json;
+  parse(json: any, path = "$"): UsageSource {
+    return decodeString(json, path);
   },
 
   serialize(value: UsageSource): any {

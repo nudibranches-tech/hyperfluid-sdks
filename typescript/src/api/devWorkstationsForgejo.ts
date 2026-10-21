@@ -4,6 +4,7 @@ import {
   type ForgejoRepoEntry,
   ForgejoRepoEntrySerializer,
 } from "../models/forgejoRepoEntry.js";
+import { decodeList, decodePath, decodeString } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -37,7 +38,10 @@ export class DevWorkstationsForgejo {
     request.setQueryParam("q", options?.q);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => ForgejoRepoEntrySerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          ForgejoRepoEntrySerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -57,6 +61,13 @@ export class DevWorkstationsForgejo {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     request.setPathParam("owner", owner);
     request.setPathParam("name", name);
-    return request.send(this.requestCtx, (json: any) => json, requestOptions);
+    return request.send(
+      this.requestCtx,
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          decodeString(item, p, i)
+        ),
+      requestOptions
+    );
   }
 }

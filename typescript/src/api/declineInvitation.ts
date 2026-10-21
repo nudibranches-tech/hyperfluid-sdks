@@ -20,6 +20,7 @@ export class DeclineInvitation {
     const request = new HyperfluidRequest("POST", "/api/v1/invitations/{token}/decline");
 
     request.setPathParam("token", token);
+    request.setSecurity([]);
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 }

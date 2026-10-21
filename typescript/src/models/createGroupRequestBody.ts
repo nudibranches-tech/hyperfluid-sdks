@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreateGroupRequestBody {
   description?: string | null | undefined;
@@ -9,11 +10,15 @@ export interface CreateGroupRequestBody {
 
 /** Converts `CreateGroupRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateGroupRequestBodySerializer = {
-  parse(json: any): CreateGroupRequestBody {
+  parse(json: any, path = "$"): CreateGroupRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["description", "name"]),
-      description: json["description"],
-      name: json["name"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

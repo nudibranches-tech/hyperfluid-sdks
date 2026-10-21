@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface S3KeyListEntry {
   accessKeyId: string;
@@ -51,7 +58,8 @@ export interface S3KeyListEntry {
 
 /** Converts `S3KeyListEntry` values from (`parse`) and to (`serialize`) their JSON form. */
 export const S3KeyListEntrySerializer = {
-  parse(json: any): S3KeyListEntry {
+  parse(json: any, path = "$"): S3KeyListEntry {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "access_key_id",
@@ -69,23 +77,43 @@ export const S3KeyListEntrySerializer = {
         "subject",
         "tenant",
       ]),
-      accessKeyId: json["access_key_id"],
-      active: json["active"],
-      createdAt: parseDateTime(json["created_at"]),
-      id: json["id"],
-      isGenerated: json["is_generated"],
-      isPlatformManaged: json["is_platform_managed"],
-      keyEpoch: json["key_epoch"],
-      label: json["label"],
-      permissions: json["permissions"],
+      accessKeyId: decodeString(json["access_key_id"], path, "access_key_id"),
+      active: decodeBoolean(json["active"], path, "active"),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      id: decodeString(json["id"], path, "id"),
+      isGenerated: decodeBoolean(json["is_generated"], path, "is_generated"),
+      isPlatformManaged: decodeBoolean(
+        json["is_platform_managed"],
+        path,
+        "is_platform_managed"
+      ),
+      keyEpoch: decodeInteger(json["key_epoch"], path, "key_epoch"),
+      label:
+        json["label"] != null
+          ? decodeString(json["label"], path, "label")
+          : json["label"],
+      permissions: decodeList(
+        json["permissions"],
+        path,
+        "permissions",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
       revokedAt:
         json["revoked_at"] != null
-          ? parseDateTime(json["revoked_at"])
+          ? decodeDateTime(json["revoked_at"], path, "revoked_at")
           : json["revoked_at"],
-      scopes: json["scopes"],
-      serviceAccountId: json["service_account_id"],
-      subject: json["subject"],
-      tenant: json["tenant"],
+      scopes: decodeList(
+        json["scopes"],
+        path,
+        "scopes",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      serviceAccountId:
+        json["service_account_id"] != null
+          ? decodeString(json["service_account_id"], path, "service_account_id")
+          : json["service_account_id"],
+      subject: decodeString(json["subject"], path, "subject"),
+      tenant: decodeString(json["tenant"], path, "tenant"),
     };
   },
 

@@ -1,6 +1,15 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import { type AutoscalingSpec, AutoscalingSpecSerializer } from "./autoscalingSpec.js";
+import {
   type ContainerAppMetrics,
   ContainerAppMetricsSerializer,
 } from "./containerAppMetrics.js";
@@ -18,12 +27,34 @@ import {
 } from "./customResourceInput.js";
 import { type EnvVarInput, EnvVarInputSerializer } from "./envVarInput.js";
 import { type FileMountInput, FileMountInputSerializer } from "./fileMountInput.js";
+import { type ImageSource, ImageSourceSerializer } from "./imageSource.js";
+import {
+  type InitContainerInput,
+  InitContainerInputSerializer,
+} from "./initContainerInput.js";
 import { type PersistenceInput, PersistenceInputSerializer } from "./persistenceInput.js";
 import { type ResourceMode, ResourceModeSerializer } from "./resourceMode.js";
 import { type ResourceTier, ResourceTierSerializer } from "./resourceTier.js";
 import { type SecretRefInput, SecretRefInputSerializer } from "./secretRefInput.js";
 
 export interface PatchContainerAppCrdRequestBody {
+  /**
+   * Enable or disable the default "Git sync failed" alert rule of an app
+   * with a Git source. Omit to leave it unchanged.
+   */
+  alertOnSyncFailure?: boolean | null | undefined;
+  /**
+   * Main container arguments. PATCH semantics: `null` (omit) leaves the
+   * current value alone; an empty array clears it back to the image's CMD;
+   * a non-empty array replaces it.
+   */
+  args?: string[] | null | undefined;
+  autoscaling?: AutoscalingSpec | null | undefined;
+  /**
+   * When `true`, removes the autoscaling: the app runs `replicas` again.
+   * Mutually exclusive with `autoscaling`.
+   */
+  clearAutoscaling?: boolean | null | undefined;
   /**
    * When `true`, removes any existing health check from the spec. Mutually
    * exclusive with `health_check_path` / `health_check_port`: sending both
@@ -35,6 +66,21 @@ export interface PatchContainerAppCrdRequestBody {
    * `metrics`.
    */
   clearMetrics?: boolean | null | undefined;
+  /**
+   * Main container entrypoint. PATCH semantics: `null` (omit) leaves the
+   * current value alone; an empty array clears it back to the image's
+   * ENTRYPOINT; a non-empty array replaces it.
+   */
+  command?: string[] | null | undefined;
+  /**
+   * Must be `true` to lower the replica reservation (`replicas`, or
+   * `autoscaling.maxReplicas` for an autoscaled app) of an app with a
+   * `perReplica` volume: the volumes of the replicas above the new
+   * reservation are deleted once those replicas are gone, with their data.
+   * Without it such a patch is refused with 400. Stopping the app
+   * (`enabled: false`) keeps every volume and needs no confirmation.
+   */
+  confirmVolumeDeletion?: boolean | null | undefined;
   /**
    * Custom domains to expose the app on. PATCH semantics: `null` (omit)
    * leaves existing entries alone; an empty array clears them; a non-empty
@@ -68,8 +114,18 @@ export interface PatchContainerAppCrdRequestBody {
   healthCheckPort?: number | null | undefined;
   /** Names of secrets from the secret store to use as image pull secrets. Replaces existing pull secrets when set. */
   imagePullSecrets?: string[] | null | undefined;
+  /** Refused with 409 while a Git source is attached: Git owns the image. */
   imageRepository?: string | null | undefined;
+  imageSource?: ImageSource | null | undefined;
+  /** Refused with 409 while a Git source is attached: Git owns the image. */
   imageTag?: string | null | undefined;
+  /**
+   * Init containers. PATCH semantics: `null` (omit) leaves existing entries
+   * alone, which is what protects a template-provisioned init container
+   * (e.g. Forgejo's `bootstrap-oidc`) from an unrelated edit; an empty
+   * array clears every entry; a non-empty array replaces the full list.
+   */
+  initContainers?: InitContainerInput[] | null | undefined;
   metrics?: ContainerAppMetrics | null | undefined;
   /**
    * Persistent volumes attached to the container. PATCH semantics: `null`
@@ -114,11 +170,18 @@ export interface PatchContainerAppCrdRequestBody {
 
 /** Converts `PatchContainerAppCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PatchContainerAppCrdRequestBodySerializer = {
-  parse(json: any): PatchContainerAppCrdRequestBody {
+  parse(json: any, path = "$"): PatchContainerAppCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "alert_on_sync_failure",
+        "args",
+        "autoscaling",
+        "clear_autoscaling",
         "clear_health_check",
         "clear_metrics",
+        "command",
+        "confirm_volume_deletion",
         "custom_domains",
         "custom_resources",
         "enabled",
@@ -129,7 +192,9 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "health_check_port",
         "image_pull_secrets",
         "image_repository",
+        "image_source",
         "image_tag",
+        "init_containers",
         "metrics",
         "persistence",
         "port",
@@ -140,59 +205,191 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "resource_version",
         "secret_refs",
       ]),
-      clearHealthCheck: json["clear_health_check"],
-      clearMetrics: json["clear_metrics"],
+      alertOnSyncFailure:
+        json["alert_on_sync_failure"] != null
+          ? decodeBoolean(json["alert_on_sync_failure"], path, "alert_on_sync_failure")
+          : json["alert_on_sync_failure"],
+      args:
+        json["args"] != null
+          ? decodeList(json["args"], path, "args", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : json["args"],
+      autoscaling:
+        json["autoscaling"] != null
+          ? AutoscalingSpecSerializer.parse(
+              json["autoscaling"],
+              decodePath(path, "autoscaling")
+            )
+          : json["autoscaling"],
+      clearAutoscaling:
+        json["clear_autoscaling"] != null
+          ? decodeBoolean(json["clear_autoscaling"], path, "clear_autoscaling")
+          : json["clear_autoscaling"],
+      clearHealthCheck:
+        json["clear_health_check"] != null
+          ? decodeBoolean(json["clear_health_check"], path, "clear_health_check")
+          : json["clear_health_check"],
+      clearMetrics:
+        json["clear_metrics"] != null
+          ? decodeBoolean(json["clear_metrics"], path, "clear_metrics")
+          : json["clear_metrics"],
+      command:
+        json["command"] != null
+          ? decodeList(
+              json["command"],
+              path,
+              "command",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["command"],
+      confirmVolumeDeletion:
+        json["confirm_volume_deletion"] != null
+          ? decodeBoolean(
+              json["confirm_volume_deletion"],
+              path,
+              "confirm_volume_deletion"
+            )
+          : json["confirm_volume_deletion"],
       customDomains:
         json["custom_domains"] != null
-          ? json["custom_domains"].map((item: any) =>
-              CustomDomainInputSerializer.parse(item)
+          ? decodeList(
+              json["custom_domains"],
+              path,
+              "custom_domains",
+              (item: any, p: string, i: number) =>
+                CustomDomainInputSerializer.parse(item, decodePath(p, i))
             )
           : json["custom_domains"],
       customResources:
         json["custom_resources"] != null
-          ? CustomResourceInputSerializer.parse(json["custom_resources"])
+          ? CustomResourceInputSerializer.parse(
+              json["custom_resources"],
+              decodePath(path, "custom_resources")
+            )
           : json["custom_resources"],
-      enabled: json["enabled"],
+      enabled:
+        json["enabled"] != null
+          ? decodeBoolean(json["enabled"], path, "enabled")
+          : json["enabled"],
       env:
         json["env"] != null
-          ? json["env"].map((item: any) => EnvVarInputSerializer.parse(item))
+          ? decodeList(json["env"], path, "env", (item: any, p: string, i: number) =>
+              EnvVarInputSerializer.parse(item, decodePath(p, i))
+            )
           : json["env"],
-      exposeToInternet: json["expose_to_internet"],
+      exposeToInternet:
+        json["expose_to_internet"] != null
+          ? decodeBoolean(json["expose_to_internet"], path, "expose_to_internet")
+          : json["expose_to_internet"],
       fileMounts:
         json["file_mounts"] != null
-          ? json["file_mounts"].map((item: any) => FileMountInputSerializer.parse(item))
+          ? decodeList(
+              json["file_mounts"],
+              path,
+              "file_mounts",
+              (item: any, p: string, i: number) =>
+                FileMountInputSerializer.parse(item, decodePath(p, i))
+            )
           : json["file_mounts"],
-      healthCheckPath: json["health_check_path"],
-      healthCheckPort: json["health_check_port"],
-      imagePullSecrets: json["image_pull_secrets"],
-      imageRepository: json["image_repository"],
-      imageTag: json["image_tag"],
+      healthCheckPath:
+        json["health_check_path"] != null
+          ? decodeString(json["health_check_path"], path, "health_check_path")
+          : json["health_check_path"],
+      healthCheckPort:
+        json["health_check_port"] != null
+          ? decodeInteger(json["health_check_port"], path, "health_check_port")
+          : json["health_check_port"],
+      imagePullSecrets:
+        json["image_pull_secrets"] != null
+          ? decodeList(
+              json["image_pull_secrets"],
+              path,
+              "image_pull_secrets",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["image_pull_secrets"],
+      imageRepository:
+        json["image_repository"] != null
+          ? decodeString(json["image_repository"], path, "image_repository")
+          : json["image_repository"],
+      imageSource:
+        json["image_source"] != null
+          ? ImageSourceSerializer.parse(
+              json["image_source"],
+              decodePath(path, "image_source")
+            )
+          : json["image_source"],
+      imageTag:
+        json["image_tag"] != null
+          ? decodeString(json["image_tag"], path, "image_tag")
+          : json["image_tag"],
+      initContainers:
+        json["init_containers"] != null
+          ? decodeList(
+              json["init_containers"],
+              path,
+              "init_containers",
+              (item: any, p: string, i: number) =>
+                InitContainerInputSerializer.parse(item, decodePath(p, i))
+            )
+          : json["init_containers"],
       metrics:
         json["metrics"] != null
-          ? ContainerAppMetricsSerializer.parse(json["metrics"])
+          ? ContainerAppMetricsSerializer.parse(
+              json["metrics"],
+              decodePath(path, "metrics")
+            )
           : json["metrics"],
       persistence:
         json["persistence"] != null
-          ? json["persistence"].map((item: any) => PersistenceInputSerializer.parse(item))
+          ? decodeList(
+              json["persistence"],
+              path,
+              "persistence",
+              (item: any, p: string, i: number) =>
+                PersistenceInputSerializer.parse(item, decodePath(p, i))
+            )
           : json["persistence"],
-      port: json["port"],
+      port:
+        json["port"] != null ? decodeInteger(json["port"], path, "port") : json["port"],
       ports:
         json["ports"] != null
-          ? json["ports"].map((item: any) => ContainerAppPortInputSerializer.parse(item))
+          ? decodeList(json["ports"], path, "ports", (item: any, p: string, i: number) =>
+              ContainerAppPortInputSerializer.parse(item, decodePath(p, i))
+            )
           : json["ports"],
-      replicas: json["replicas"],
+      replicas:
+        json["replicas"] != null
+          ? decodeInteger(json["replicas"], path, "replicas")
+          : json["replicas"],
       resourceMode:
         json["resource_mode"] != null
-          ? ResourceModeSerializer.parse(json["resource_mode"])
+          ? ResourceModeSerializer.parse(
+              json["resource_mode"],
+              decodePath(path, "resource_mode")
+            )
           : json["resource_mode"],
       resourceTier:
         json["resource_tier"] != null
-          ? ResourceTierSerializer.parse(json["resource_tier"])
+          ? ResourceTierSerializer.parse(
+              json["resource_tier"],
+              decodePath(path, "resource_tier")
+            )
           : json["resource_tier"],
-      resourceVersion: json["resource_version"],
+      resourceVersion:
+        json["resource_version"] != null
+          ? decodeString(json["resource_version"], path, "resource_version")
+          : json["resource_version"],
       secretRefs:
         json["secret_refs"] != null
-          ? json["secret_refs"].map((item: any) => SecretRefInputSerializer.parse(item))
+          ? decodeList(
+              json["secret_refs"],
+              path,
+              "secret_refs",
+              (item: any, p: string, i: number) =>
+                SecretRefInputSerializer.parse(item, decodePath(p, i))
+            )
           : json["secret_refs"],
     };
   },
@@ -200,8 +397,14 @@ export const PatchContainerAppCrdRequestBodySerializer = {
   serialize(value: PatchContainerAppCrdRequestBody): any {
     return {
       ...extraProperties(value, [
+        "alertOnSyncFailure",
+        "args",
+        "autoscaling",
+        "clearAutoscaling",
         "clearHealthCheck",
         "clearMetrics",
+        "command",
+        "confirmVolumeDeletion",
         "customDomains",
         "customResources",
         "enabled",
@@ -212,7 +415,9 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "healthCheckPort",
         "imagePullSecrets",
         "imageRepository",
+        "imageSource",
         "imageTag",
+        "initContainers",
         "metrics",
         "persistence",
         "port",
@@ -223,8 +428,17 @@ export const PatchContainerAppCrdRequestBodySerializer = {
         "resourceVersion",
         "secretRefs",
       ]),
+      alert_on_sync_failure: value.alertOnSyncFailure,
+      args: value.args,
+      autoscaling:
+        value.autoscaling != null
+          ? AutoscalingSpecSerializer.serialize(value.autoscaling)
+          : value.autoscaling,
+      clear_autoscaling: value.clearAutoscaling,
       clear_health_check: value.clearHealthCheck,
       clear_metrics: value.clearMetrics,
+      command: value.command,
+      confirm_volume_deletion: value.confirmVolumeDeletion,
       custom_domains:
         value.customDomains != null
           ? value.customDomains.map((item: any) =>
@@ -249,7 +463,17 @@ export const PatchContainerAppCrdRequestBodySerializer = {
       health_check_port: value.healthCheckPort,
       image_pull_secrets: value.imagePullSecrets,
       image_repository: value.imageRepository,
+      image_source:
+        value.imageSource != null
+          ? ImageSourceSerializer.serialize(value.imageSource)
+          : value.imageSource,
       image_tag: value.imageTag,
+      init_containers:
+        value.initContainers != null
+          ? value.initContainers.map((item: any) =>
+              InitContainerInputSerializer.serialize(item)
+            )
+          : value.initContainers,
       metrics:
         value.metrics != null
           ? ContainerAppMetricsSerializer.serialize(value.metrics)

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeNumber, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type TableHealthFindingKind,
   TableHealthFindingKindSerializer,
@@ -29,14 +30,21 @@ export interface TableHealthFinding {
 
 /** Converts `TableHealthFinding` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TableHealthFindingSerializer = {
-  parse(json: any): TableHealthFinding {
+  parse(json: any, path = "$"): TableHealthFinding {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["kind", "observed", "remedy", "severity", "threshold"]),
-      kind: TableHealthFindingKindSerializer.parse(json["kind"]),
-      observed: json["observed"],
-      remedy: json["remedy"],
-      severity: TableHealthSeveritySerializer.parse(json["severity"]),
-      threshold: json["threshold"],
+      kind: TableHealthFindingKindSerializer.parse(
+        json["kind"],
+        decodePath(path, "kind")
+      ),
+      observed: decodeNumber(json["observed"], path, "observed"),
+      remedy: decodeString(json["remedy"], path, "remedy"),
+      severity: TableHealthSeveritySerializer.parse(
+        json["severity"],
+        decodePath(path, "severity")
+      ),
+      threshold: decodeNumber(json["threshold"], path, "threshold"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import { type FakerFieldType, FakerFieldTypeSerializer } from "./fakerFieldType.js";
 import {
   type FakerTableTemplate,
@@ -13,12 +14,19 @@ export interface GetFakerFieldTypesResponse {
 
 /** Converts `GetFakerFieldTypesResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GetFakerFieldTypesResponseSerializer = {
-  parse(json: any): GetFakerFieldTypesResponse {
+  parse(json: any, path = "$"): GetFakerFieldTypesResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "templates"]),
-      data: json["data"].map((item: any) => FakerFieldTypeSerializer.parse(item)),
-      templates: json["templates"].map((item: any) =>
-        FakerTableTemplateSerializer.parse(item)
+      data: decodeList(json["data"], path, "data", (item: any, p: string, i: number) =>
+        FakerFieldTypeSerializer.parse(item, decodePath(p, i))
+      ),
+      templates: decodeList(
+        json["templates"],
+        path,
+        "templates",
+        (item: any, p: string, i: number) =>
+          FakerTableTemplateSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Caller supplies a fully-formed S3 endpoint and pre-existing
  * control-plane secrets. Used for external backends (AWS, etc.).
@@ -18,7 +19,8 @@ export interface BackupTargetSourceRequestExternalVariant {
 
 /** Converts `BackupTargetSourceRequestExternalVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BackupTargetSourceRequestExternalVariantSerializer = {
-  parse(json: any): BackupTargetSourceRequestExternalVariant {
+  parse(json: any, path = "$"): BackupTargetSourceRequestExternalVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "access_key_secret_name",
@@ -27,11 +29,22 @@ export const BackupTargetSourceRequestExternalVariantSerializer = {
         "mode",
         "secret_access_key_secret_name",
       ]),
-      accessKeySecretName: json["access_key_secret_name"],
-      destinationPath: json["destination_path"],
-      endpointUrl: json["endpoint_url"],
-      mode: json["mode"] ?? "external",
-      secretAccessKeySecretName: json["secret_access_key_secret_name"],
+      accessKeySecretName: decodeString(
+        json["access_key_secret_name"],
+        path,
+        "access_key_secret_name"
+      ),
+      destinationPath: decodeString(json["destination_path"], path, "destination_path"),
+      endpointUrl: decodeString(json["endpoint_url"], path, "endpoint_url"),
+      mode:
+        json["mode"] != null
+          ? (decodeString(json["mode"], path, "mode") as "external")
+          : "external",
+      secretAccessKeySecretName: decodeString(
+        json["secret_access_key_secret_name"],
+        path,
+        "secret_access_key_secret_name"
+      ),
     };
   },
 

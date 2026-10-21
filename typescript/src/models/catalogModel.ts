@@ -1,6 +1,14 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeMap,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 /**
  * A model in the catalog, in our units.
  *
@@ -41,7 +49,8 @@ export interface CatalogModel {
 
 /** Converts `CatalogModel` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CatalogModelSerializer = {
-  parse(json: any): CatalogModel {
+  parse(json: any, path = "$"): CatalogModel {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "available",
@@ -69,31 +78,104 @@ export const CatalogModelSerializer = {
         "vendor",
         "web_search_micro_credits_per_unit",
       ]),
-      available: json["available"],
-      cacheReadMicroCreditsPerMtok: json["cache_read_micro_credits_per_mtok"],
-      cacheWriteMicroCreditsPerMtok: json["cache_write_micro_credits_per_mtok"],
-      completionMicroCreditsPerMtok: json["completion_micro_credits_per_mtok"],
-      contextLength: json["context_length"],
-      description: json["description"],
-      displayName: json["display_name"],
-      firstSeenAt: parseDateTime(json["first_seen_at"]),
-      hasPriceTiers: json["has_price_tiers"],
-      imageMicroCreditsPerUnit: json["image_micro_credits_per_unit"],
-      inputModalities: json["input_modalities"],
+      available: decodeBoolean(json["available"], path, "available"),
+      cacheReadMicroCreditsPerMtok:
+        json["cache_read_micro_credits_per_mtok"] != null
+          ? decodeInteger(
+              json["cache_read_micro_credits_per_mtok"],
+              path,
+              "cache_read_micro_credits_per_mtok"
+            )
+          : json["cache_read_micro_credits_per_mtok"],
+      cacheWriteMicroCreditsPerMtok:
+        json["cache_write_micro_credits_per_mtok"] != null
+          ? decodeInteger(
+              json["cache_write_micro_credits_per_mtok"],
+              path,
+              "cache_write_micro_credits_per_mtok"
+            )
+          : json["cache_write_micro_credits_per_mtok"],
+      completionMicroCreditsPerMtok: decodeInteger(
+        json["completion_micro_credits_per_mtok"],
+        path,
+        "completion_micro_credits_per_mtok"
+      ),
+      contextLength:
+        json["context_length"] != null
+          ? decodeInteger(json["context_length"], path, "context_length")
+          : json["context_length"],
+      description: decodeString(json["description"], path, "description"),
+      displayName: decodeString(json["display_name"], path, "display_name"),
+      firstSeenAt: decodeDateTime(json["first_seen_at"], path, "first_seen_at"),
+      hasPriceTiers: decodeBoolean(json["has_price_tiers"], path, "has_price_tiers"),
+      imageMicroCreditsPerUnit:
+        json["image_micro_credits_per_unit"] != null
+          ? decodeInteger(
+              json["image_micro_credits_per_unit"],
+              path,
+              "image_micro_credits_per_unit"
+            )
+          : json["image_micro_credits_per_unit"],
+      inputModalities: decodeList(
+        json["input_modalities"],
+        path,
+        "input_modalities",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
       internalReasoningMicroCreditsPerMtok:
-        json["internal_reasoning_micro_credits_per_mtok"],
-      lastSeenAt: parseDateTime(json["last_seen_at"]),
-      maxCompletionTokens: json["max_completion_tokens"],
-      modelId: json["model_id"],
-      outputModalities: json["output_modalities"],
-      pricing: json["pricing"],
-      promptMicroCreditsPerMtok: json["prompt_micro_credits_per_mtok"],
-      requestMicroCreditsPerUnit: json["request_micro_credits_per_unit"],
-      supportedParameters: json["supported_parameters"],
-      tokenizer: json["tokenizer"],
-      updatedAt: parseDateTime(json["updated_at"]),
-      vendor: json["vendor"],
-      webSearchMicroCreditsPerUnit: json["web_search_micro_credits_per_unit"],
+        json["internal_reasoning_micro_credits_per_mtok"] != null
+          ? decodeInteger(
+              json["internal_reasoning_micro_credits_per_mtok"],
+              path,
+              "internal_reasoning_micro_credits_per_mtok"
+            )
+          : json["internal_reasoning_micro_credits_per_mtok"],
+      lastSeenAt: decodeDateTime(json["last_seen_at"], path, "last_seen_at"),
+      maxCompletionTokens:
+        json["max_completion_tokens"] != null
+          ? decodeInteger(json["max_completion_tokens"], path, "max_completion_tokens")
+          : json["max_completion_tokens"],
+      modelId: decodeString(json["model_id"], path, "model_id"),
+      outputModalities: decodeList(
+        json["output_modalities"],
+        path,
+        "output_modalities",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      pricing: decodeMap(json["pricing"], path, "pricing", (entry: any) => entry),
+      promptMicroCreditsPerMtok: decodeInteger(
+        json["prompt_micro_credits_per_mtok"],
+        path,
+        "prompt_micro_credits_per_mtok"
+      ),
+      requestMicroCreditsPerUnit:
+        json["request_micro_credits_per_unit"] != null
+          ? decodeInteger(
+              json["request_micro_credits_per_unit"],
+              path,
+              "request_micro_credits_per_unit"
+            )
+          : json["request_micro_credits_per_unit"],
+      supportedParameters: decodeList(
+        json["supported_parameters"],
+        path,
+        "supported_parameters",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      tokenizer:
+        json["tokenizer"] != null
+          ? decodeString(json["tokenizer"], path, "tokenizer")
+          : json["tokenizer"],
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
+      vendor: decodeString(json["vendor"], path, "vendor"),
+      webSearchMicroCreditsPerUnit:
+        json["web_search_micro_credits_per_unit"] != null
+          ? decodeInteger(
+              json["web_search_micro_credits_per_unit"],
+              path,
+              "web_search_micro_credits_per_unit"
+            )
+          : json["web_search_micro_credits_per_unit"],
     };
   },
 

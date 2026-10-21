@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** The envelope a `custom` flavor must fit in, as quantity strings. */
 export interface CustomFlavorBoundsDto {
   cpuMax: string;
@@ -12,7 +13,8 @@ export interface CustomFlavorBoundsDto {
 
 /** Converts `CustomFlavorBoundsDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CustomFlavorBoundsDtoSerializer = {
-  parse(json: any): CustomFlavorBoundsDto {
+  parse(json: any, path = "$"): CustomFlavorBoundsDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "cpu_max",
@@ -22,12 +24,12 @@ export const CustomFlavorBoundsDtoSerializer = {
         "memory_max",
         "memory_min",
       ]),
-      cpuMax: json["cpu_max"],
-      cpuMin: json["cpu_min"],
-      diskMax: json["disk_max"],
-      diskMin: json["disk_min"],
-      memoryMax: json["memory_max"],
-      memoryMin: json["memory_min"],
+      cpuMax: decodeString(json["cpu_max"], path, "cpu_max"),
+      cpuMin: decodeString(json["cpu_min"], path, "cpu_min"),
+      diskMax: decodeString(json["disk_max"], path, "disk_max"),
+      diskMin: decodeString(json["disk_min"], path, "disk_min"),
+      memoryMax: decodeString(json["memory_max"], path, "memory_max"),
+      memoryMin: decodeString(json["memory_min"], path, "memory_min"),
     };
   },
 

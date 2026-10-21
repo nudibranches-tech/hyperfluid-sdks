@@ -16,6 +16,7 @@ import {
   type WorkstationTemplateResponse,
   WorkstationTemplateResponseSerializer,
 } from "../models/workstationTemplateResponse.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -40,8 +41,10 @@ export class WorkstationTemplates {
 
     return request.send(
       this.requestCtx,
-      (json: any[]) =>
-        json.map((item) => WorkstationTemplateResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          WorkstationTemplateResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -85,7 +88,10 @@ export class WorkstationTemplates {
 
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => VettedBaseResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          VettedBaseResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

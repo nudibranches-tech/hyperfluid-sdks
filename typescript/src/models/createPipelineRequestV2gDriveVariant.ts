@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type CreateGDrivePipelineRequest,
   CreateGDrivePipelineRequestSerializer,
@@ -12,7 +13,8 @@ export interface CreatePipelineRequestV2gDriveVariant
 
 /** Converts `CreatePipelineRequestV2gDriveVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePipelineRequestV2gDriveVariantSerializer = {
-  parse(json: any): CreatePipelineRequestV2gDriveVariant {
+  parse(json: any, path = "$"): CreatePipelineRequestV2gDriveVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "type",
@@ -23,7 +25,7 @@ export const CreatePipelineRequestV2gDriveVariantSerializer = {
         "pipeline",
         "source",
       ]),
-      ...pickProperties(CreateGDrivePipelineRequestSerializer.parse(json), [
+      ...pickProperties(CreateGDrivePipelineRequestSerializer.parse(json, path), [
         "bucketName",
         "destinationPrefix",
         "extraction",
@@ -31,7 +33,10 @@ export const CreatePipelineRequestV2gDriveVariantSerializer = {
         "pipeline",
         "source",
       ]),
-      type: json["type"] ?? "g_drive",
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "g_drive")
+          : "g_drive",
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * One `(digest, image_ref)` pair, the minimal image identity a workload row
  * lists.
@@ -11,11 +12,12 @@ export interface ImageRef {
 
 /** Converts `ImageRef` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ImageRefSerializer = {
-  parse(json: any): ImageRef {
+  parse(json: any, path = "$"): ImageRef {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["digest", "image_ref"]),
-      digest: json["digest"],
-      imageRef: json["image_ref"],
+      digest: decodeString(json["digest"], path, "digest"),
+      imageRef: decodeString(json["image_ref"], path, "image_ref"),
     };
   },
 

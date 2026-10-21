@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * The dimensions that can be capacity-constrained.
  *
@@ -21,8 +22,8 @@ export type QuotaCapacityDimension =
 
 /** Converts `QuotaCapacityDimension` values from (`parse`) and to (`serialize`) their JSON form. */
 export const QuotaCapacityDimensionSerializer = {
-  parse(json: any): QuotaCapacityDimension {
-    return json;
+  parse(json: any, path = "$"): QuotaCapacityDimension {
+    return decodeString(json, path);
   },
 
   serialize(value: QuotaCapacityDimension): any {

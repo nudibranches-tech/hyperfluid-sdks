@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface DashboardVersionSummary {
   createdAt: Date;
@@ -12,7 +12,8 @@ export interface DashboardVersionSummary {
 
 /** Converts `DashboardVersionSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DashboardVersionSummarySerializer = {
-  parse(json: any): DashboardVersionSummary {
+  parse(json: any, path = "$"): DashboardVersionSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -21,11 +22,11 @@ export const DashboardVersionSummarySerializer = {
         "version_no",
         "widget_count",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      createdBy: json["created_by"],
-      name: json["name"],
-      versionNo: json["version_no"],
-      widgetCount: json["widget_count"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      createdBy: decodeString(json["created_by"], path, "created_by"),
+      name: decodeString(json["name"], path, "name"),
+      versionNo: decodeInteger(json["version_no"], path, "version_no"),
+      widgetCount: decodeInteger(json["widget_count"], path, "widget_count"),
     };
   },
 

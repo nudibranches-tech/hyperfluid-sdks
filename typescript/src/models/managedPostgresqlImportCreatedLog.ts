@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * Audit payload for an import started into a managed PostgreSQL instance.
  * The actor is the enclosing request's `oauth_id`.
@@ -31,7 +32,8 @@ export interface ManagedPostgresqlImportCreatedLog {
 
 /** Converts `ManagedPostgresqlImportCreatedLog` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlImportCreatedLogSerializer = {
-  parse(json: any): ManagedPostgresqlImportCreatedLog {
+  parse(json: any, path = "$"): ManagedPostgresqlImportCreatedLog {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bucket_name",
@@ -45,16 +47,20 @@ export const ManagedPostgresqlImportCreatedLogSerializer = {
         "size_bytes",
         "target_database",
       ]),
-      bucketName: json["bucket_name"],
-      compression: json["compression"],
-      dbUsername: json["db_username"],
-      format: json["format"],
-      importId: json["import_id"],
-      managedPostgresqlId: json["managed_postgresql_id"],
-      objectKey: json["object_key"],
-      resourceId: json["resource_id"],
-      sizeBytes: json["size_bytes"],
-      targetDatabase: json["target_database"],
+      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
+      compression: decodeString(json["compression"], path, "compression"),
+      dbUsername: decodeString(json["db_username"], path, "db_username"),
+      format: decodeString(json["format"], path, "format"),
+      importId: decodeString(json["import_id"], path, "import_id"),
+      managedPostgresqlId: decodeString(
+        json["managed_postgresql_id"],
+        path,
+        "managed_postgresql_id"
+      ),
+      objectKey: decodeString(json["object_key"], path, "object_key"),
+      resourceId: decodeString(json["resource_id"], path, "resource_id"),
+      sizeBytes: decodeInteger(json["size_bytes"], path, "size_bytes"),
+      targetDatabase: decodeString(json["target_database"], path, "target_database"),
     };
   },
 

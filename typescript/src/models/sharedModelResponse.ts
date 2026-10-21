@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ModelProtocol, ModelProtocolSerializer } from "./modelProtocol.js";
 
 export interface SharedModelResponse {
@@ -94,7 +101,8 @@ export interface SharedModelResponse {
 
 /** Converts `SharedModelResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SharedModelResponseSerializer = {
-  parse(json: any): SharedModelResponse {
+  parse(json: any, path = "$"): SharedModelResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "active_model",
@@ -117,28 +125,58 @@ export const SharedModelResponseSerializer = {
         "unservable_detail",
         "unservable_reason",
       ]),
-      activeModel: json["active_model"],
-      contextTokens: json["context_tokens"],
-      cpu: json["cpu"],
-      endpoint: json["endpoint"],
-      gpu: json["gpu"],
-      kind: json["kind"],
-      maxReplicas: json["max_replicas"],
-      memory: json["memory"],
-      modelType: json["model_type"],
-      name: json["name"],
-      phase: json["phase"],
+      activeModel:
+        json["active_model"] != null
+          ? decodeString(json["active_model"], path, "active_model")
+          : json["active_model"],
+      contextTokens:
+        json["context_tokens"] != null
+          ? decodeInteger(json["context_tokens"], path, "context_tokens")
+          : json["context_tokens"],
+      cpu: decodeString(json["cpu"], path, "cpu"),
+      endpoint:
+        json["endpoint"] != null
+          ? decodeString(json["endpoint"], path, "endpoint")
+          : json["endpoint"],
+      gpu: decodeInteger(json["gpu"], path, "gpu"),
+      kind: decodeString(json["kind"], path, "kind"),
+      maxReplicas:
+        json["max_replicas"] != null
+          ? decodeInteger(json["max_replicas"], path, "max_replicas")
+          : json["max_replicas"],
+      memory: decodeString(json["memory"], path, "memory"),
+      modelType: decodeString(json["model_type"], path, "model_type"),
+      name: decodeString(json["name"], path, "name"),
+      phase: decodeString(json["phase"], path, "phase"),
       protocol:
         json["protocol"] != null
-          ? ModelProtocolSerializer.parse(json["protocol"])
+          ? ModelProtocolSerializer.parse(json["protocol"], decodePath(path, "protocol"))
           : undefined,
-      replicas: json["replicas"],
-      runtime: json["runtime"],
-      servable: json["servable"],
-      servedModelName: json["served_model_name"],
-      toolCalling: json["tool_calling"],
-      unservableDetail: json["unservable_detail"],
-      unservableReason: json["unservable_reason"],
+      replicas:
+        json["replicas"] != null
+          ? decodeInteger(json["replicas"], path, "replicas")
+          : json["replicas"],
+      runtime: decodeString(json["runtime"], path, "runtime"),
+      servable:
+        json["servable"] != null
+          ? decodeBoolean(json["servable"], path, "servable")
+          : undefined,
+      servedModelName:
+        json["served_model_name"] != null
+          ? decodeString(json["served_model_name"], path, "served_model_name")
+          : json["served_model_name"],
+      toolCalling:
+        json["tool_calling"] != null
+          ? decodeBoolean(json["tool_calling"], path, "tool_calling")
+          : json["tool_calling"],
+      unservableDetail:
+        json["unservable_detail"] != null
+          ? decodeString(json["unservable_detail"], path, "unservable_detail")
+          : json["unservable_detail"],
+      unservableReason:
+        json["unservable_reason"] != null
+          ? decodeString(json["unservable_reason"], path, "unservable_reason")
+          : json["unservable_reason"],
     };
   },
 

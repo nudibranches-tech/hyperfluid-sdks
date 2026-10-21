@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type QuestionOption, QuestionOptionSerializer } from "./questionOption.js";
 /** One question inside a pending question request. */
 export interface QuestionInfo {
@@ -20,14 +27,21 @@ export interface QuestionInfo {
 
 /** Converts `QuestionInfo` values from (`parse`) and to (`serialize`) their JSON form. */
 export const QuestionInfoSerializer = {
-  parse(json: any): QuestionInfo {
+  parse(json: any, path = "$"): QuestionInfo {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["custom", "header", "multiple", "options", "question"]),
-      custom: json["custom"],
-      header: json["header"],
-      multiple: json["multiple"],
-      options: json["options"].map((item: any) => QuestionOptionSerializer.parse(item)),
-      question: json["question"],
+      custom: decodeBoolean(json["custom"], path, "custom"),
+      header: decodeString(json["header"], path, "header"),
+      multiple: decodeBoolean(json["multiple"], path, "multiple"),
+      options: decodeList(
+        json["options"],
+        path,
+        "options",
+        (item: any, p: string, i: number) =>
+          QuestionOptionSerializer.parse(item, decodePath(p, i))
+      ),
+      question: decodeString(json["question"], path, "question"),
     };
   },
 

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * How the mailbox is provisioned (ADR-0027 / PRD-006). `External` is the
  * default: the create-agent payload predating this field (or one that omits
@@ -14,8 +15,8 @@ export type AiAgentMailModeDto =
 
 /** Converts `AiAgentMailModeDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentMailModeDtoSerializer = {
-  parse(json: any): AiAgentMailModeDto {
-    return json;
+  parse(json: any, path = "$"): AiAgentMailModeDto {
+    return decodeString(json, path);
   },
 
   serialize(value: AiAgentMailModeDto): any {

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /** Wire shape of `DevWorkstation.spec.network`. */
 export interface DevWorkstationNetworkResponse {
   allowlists: string[];
@@ -10,7 +11,8 @@ export interface DevWorkstationNetworkResponse {
 
 /** Converts `DevWorkstationNetworkResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DevWorkstationNetworkResponseSerializer = {
-  parse(json: any): DevWorkstationNetworkResponse {
+  parse(json: any, path = "$"): DevWorkstationNetworkResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "allowlists",
@@ -18,10 +20,25 @@ export const DevWorkstationNetworkResponseSerializer = {
         "extra_fqdns",
         "llm_providers",
       ]),
-      allowlists: json["allowlists"],
-      egressProfile: json["egress_profile"],
-      extraFqdns: json["extra_fqdns"],
-      llmProviders: json["llm_providers"],
+      allowlists: decodeList(
+        json["allowlists"],
+        path,
+        "allowlists",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      egressProfile: decodeString(json["egress_profile"], path, "egress_profile"),
+      extraFqdns: decodeList(
+        json["extra_fqdns"],
+        path,
+        "extra_fqdns",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      llmProviders: decodeList(
+        json["llm_providers"],
+        path,
+        "llm_providers",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

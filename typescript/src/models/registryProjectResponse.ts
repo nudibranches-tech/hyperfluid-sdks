@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 
 export interface RegistryProjectResponse {
   createdAt: Date;
@@ -13,7 +13,8 @@ export interface RegistryProjectResponse {
 
 /** Converts `RegistryProjectResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RegistryProjectResponseSerializer = {
-  parse(json: any): RegistryProjectResponse {
+  parse(json: any, path = "$"): RegistryProjectResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -23,12 +24,15 @@ export const RegistryProjectResponseSerializer = {
         "registry_id",
         "updated_at",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      description: json["description"],
-      id: json["id"],
-      name: json["name"],
-      registryId: json["registry_id"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      registryId: decodeString(json["registry_id"], path, "registry_id"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

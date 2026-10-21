@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import { type PreviewPort, PreviewPortSerializer } from "./previewPort.js";
 import {
   type SkippedPreviewPort,
@@ -17,12 +18,19 @@ export interface PreviewPortsResponse {
 
 /** Converts `PreviewPortsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PreviewPortsResponseSerializer = {
-  parse(json: any): PreviewPortsResponse {
+  parse(json: any, path = "$"): PreviewPortsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["ports", "skipped"]),
-      ports: json["ports"].map((item: any) => PreviewPortSerializer.parse(item)),
-      skipped: json["skipped"].map((item: any) =>
-        SkippedPreviewPortSerializer.parse(item)
+      ports: decodeList(json["ports"], path, "ports", (item: any, p: string, i: number) =>
+        PreviewPortSerializer.parse(item, decodePath(p, i))
+      ),
+      skipped: decodeList(
+        json["skipped"],
+        path,
+        "skipped",
+        (item: any, p: string, i: number) =>
+          SkippedPreviewPortSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

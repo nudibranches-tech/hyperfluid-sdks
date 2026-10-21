@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Runtime engine for serving the model. */
 export const ModelRuntime = {
   Vllm: "vllm",
@@ -11,8 +12,8 @@ export type ModelRuntime =
 
 /** Converts `ModelRuntime` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ModelRuntimeSerializer = {
-  parse(json: any): ModelRuntime {
-    return json;
+  parse(json: any, path = "$"): ModelRuntime {
+    return decodeString(json, path);
   },
 
   serialize(value: ModelRuntime): any {

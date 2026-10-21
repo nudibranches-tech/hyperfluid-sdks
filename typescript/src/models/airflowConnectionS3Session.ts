@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /**
  * A short-lived object-store credential for one bucket connection.
  *
@@ -23,7 +23,8 @@ export interface AirflowConnectionS3Session {
 
 /** Converts `AirflowConnectionS3Session` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AirflowConnectionS3SessionSerializer = {
-  parse(json: any): AirflowConnectionS3Session {
+  parse(json: any, path = "$"): AirflowConnectionS3Session {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "access_key_id",
@@ -33,15 +34,15 @@ export const AirflowConnectionS3SessionSerializer = {
         "secret_access_key",
         "session_token",
       ]),
-      accessKeyId: json["access_key_id"],
-      endpoint: json["endpoint"],
+      accessKeyId: decodeString(json["access_key_id"], path, "access_key_id"),
+      endpoint: decodeString(json["endpoint"], path, "endpoint"),
       expiresAt:
         json["expires_at"] != null
-          ? parseDateTime(json["expires_at"])
+          ? decodeDateTime(json["expires_at"], path, "expires_at")
           : json["expires_at"],
-      region: json["region"],
-      secretAccessKey: json["secret_access_key"],
-      sessionToken: json["session_token"],
+      region: decodeString(json["region"], path, "region"),
+      secretAccessKey: decodeString(json["secret_access_key"], path, "secret_access_key"),
+      sessionToken: decodeString(json["session_token"], path, "session_token"),
     };
   },
 

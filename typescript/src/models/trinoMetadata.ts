@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type CatalogIntrospectionFailure,
   CatalogIntrospectionFailureSerializer,
@@ -23,14 +24,25 @@ export interface TrinoMetadata {
 
 /** Converts `TrinoMetadata` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TrinoMetadataSerializer = {
-  parse(json: any): TrinoMetadata {
+  parse(json: any, path = "$"): TrinoMetadata {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["catalogs", "failed_catalogs"]),
-      catalogs: json["catalogs"].map((item: any) => TrinoCatalogSerializer.parse(item)),
+      catalogs: decodeList(
+        json["catalogs"],
+        path,
+        "catalogs",
+        (item: any, p: string, i: number) =>
+          TrinoCatalogSerializer.parse(item, decodePath(p, i))
+      ),
       failedCatalogs:
         json["failed_catalogs"] != null
-          ? json["failed_catalogs"].map((item: any) =>
-              CatalogIntrospectionFailureSerializer.parse(item)
+          ? decodeList(
+              json["failed_catalogs"],
+              path,
+              "failed_catalogs",
+              (item: any, p: string, i: number) =>
+                CatalogIntrospectionFailureSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
     };

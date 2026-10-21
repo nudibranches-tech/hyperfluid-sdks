@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type ChangelogEntryResponse,
   ChangelogEntryResponseSerializer,
@@ -12,11 +13,16 @@ export interface ListChangelogsResponse {
 
 /** Converts `ListChangelogsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ListChangelogsResponseSerializer = {
-  parse(json: any): ListChangelogsResponse {
+  parse(json: any, path = "$"): ListChangelogsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["entries"]),
-      entries: json["entries"].map((item: any) =>
-        ChangelogEntryResponseSerializer.parse(item)
+      entries: decodeList(
+        json["entries"],
+        path,
+        "entries",
+        (item: any, p: string, i: number) =>
+          ChangelogEntryResponseSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

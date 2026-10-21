@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * A downstream resource that will be affected by the delete.
  * Currently scoped to child tables for a schema preview; the shape is
@@ -19,12 +20,16 @@ export interface DeletePreviewDownstream {
 
 /** Converts `DeletePreviewDownstream` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DeletePreviewDownstreamSerializer = {
-  parse(json: any): DeletePreviewDownstream {
+  parse(json: any, path = "$"): DeletePreviewDownstream {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["detail", "kind", "name"]),
-      detail: json["detail"],
-      kind: json["kind"],
-      name: json["name"],
+      detail:
+        json["detail"] != null
+          ? decodeString(json["detail"], path, "detail")
+          : json["detail"],
+      kind: decodeString(json["kind"], path, "kind"),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

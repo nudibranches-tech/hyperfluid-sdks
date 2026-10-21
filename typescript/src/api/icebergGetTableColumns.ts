@@ -4,6 +4,7 @@ import {
   type IcebergColumnDefinition,
   IcebergColumnDefinitionSerializer,
 } from "../models/icebergColumnDefinition.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -38,7 +39,10 @@ export class IcebergGetTableColumns {
     request.setPathParam("table_name", tableName);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => IcebergColumnDefinitionSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          IcebergColumnDefinitionSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

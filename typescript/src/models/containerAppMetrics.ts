@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** Where a `ContainerApp` serves its Prometheus metrics. */
 export interface ContainerAppMetrics {
   /**
@@ -19,11 +20,13 @@ export interface ContainerAppMetrics {
 
 /** Converts `ContainerAppMetrics` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ContainerAppMetricsSerializer = {
-  parse(json: any): ContainerAppMetrics {
+  parse(json: any, path = "$"): ContainerAppMetrics {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["path", "port"]),
-      path: json["path"],
-      port: json["port"],
+      path:
+        json["path"] != null ? decodeString(json["path"], path, "path") : json["path"],
+      port: decodeString(json["port"], path, "port"),
     };
   },
 

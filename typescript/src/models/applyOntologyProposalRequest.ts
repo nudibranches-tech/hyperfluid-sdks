@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type OntologyProposal, OntologyProposalSerializer } from "./ontologyProposal.js";
 /**
  * Body for `POST /ontology/apply` — the reviewed proposal plus the
@@ -15,13 +16,17 @@ export interface ApplyOntologyProposalRequest {
 
 /** Converts `ApplyOntologyProposalRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ApplyOntologyProposalRequestSerializer = {
-  parse(json: any): ApplyOntologyProposalRequest {
+  parse(json: any, path = "$"): ApplyOntologyProposalRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["catalog", "data_dock_id", "proposal", "schema"]),
-      catalog: json["catalog"],
-      dataDockId: json["data_dock_id"],
-      proposal: OntologyProposalSerializer.parse(json["proposal"]),
-      schema: json["schema"],
+      catalog: decodeString(json["catalog"], path, "catalog"),
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      proposal: OntologyProposalSerializer.parse(
+        json["proposal"],
+        decodePath(path, "proposal")
+      ),
+      schema: decodeString(json["schema"], path, "schema"),
     };
   },
 

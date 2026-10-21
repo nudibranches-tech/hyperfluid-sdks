@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * What a flavor resolves to on the pod, as the operator renders it —
  * request = limit on each container, and the data-root PVC size.
@@ -15,7 +16,8 @@ export interface RunnerResourcesDto {
 
 /** Converts `RunnerResourcesDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RunnerResourcesDtoSerializer = {
-  parse(json: any): RunnerResourcesDto {
+  parse(json: any, path = "$"): RunnerResourcesDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "dind_cpu",
@@ -24,11 +26,11 @@ export const RunnerResourcesDtoSerializer = {
         "runner_cpu",
         "runner_memory",
       ]),
-      dindCpu: json["dind_cpu"],
-      dindMemory: json["dind_memory"],
-      disk: json["disk"],
-      runnerCpu: json["runner_cpu"],
-      runnerMemory: json["runner_memory"],
+      dindCpu: decodeString(json["dind_cpu"], path, "dind_cpu"),
+      dindMemory: decodeString(json["dind_memory"], path, "dind_memory"),
+      disk: decodeString(json["disk"], path, "disk"),
+      runnerCpu: decodeString(json["runner_cpu"], path, "runner_cpu"),
+      runnerMemory: decodeString(json["runner_memory"], path, "runner_memory"),
     };
   },
 

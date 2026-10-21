@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type MessageAuthorKind,
   MessageAuthorKindSerializer,
@@ -24,7 +24,8 @@ export interface SupportTicketMessageResponse {
 
 /** Converts `SupportTicketMessageResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SupportTicketMessageResponseSerializer = {
-  parse(json: any): SupportTicketMessageResponse {
+  parse(json: any, path = "$"): SupportTicketMessageResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "author_display",
@@ -34,12 +35,15 @@ export const SupportTicketMessageResponseSerializer = {
         "id",
         "ticket_id",
       ]),
-      authorDisplay: json["author_display"],
-      authorKind: MessageAuthorKindSerializer.parse(json["author_kind"]),
-      bodyMarkdown: json["body_markdown"],
-      createdAt: parseDateTime(json["created_at"]),
-      id: json["id"],
-      ticketId: json["ticket_id"],
+      authorDisplay: decodeString(json["author_display"], path, "author_display"),
+      authorKind: MessageAuthorKindSerializer.parse(
+        json["author_kind"],
+        decodePath(path, "author_kind")
+      ),
+      bodyMarkdown: decodeString(json["body_markdown"], path, "body_markdown"),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      id: decodeString(json["id"], path, "id"),
+      ticketId: decodeString(json["ticket_id"], path, "ticket_id"),
     };
   },
 

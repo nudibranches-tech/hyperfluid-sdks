@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * One table of the catalog as seen by the curation page: present in the
  * introspected Trino metadata, flagged with its current Bifrost visibility.
@@ -13,13 +14,14 @@ export interface CatalogExposureTableEntry {
 
 /** Converts `CatalogExposureTableEntry` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CatalogExposureTableEntrySerializer = {
-  parse(json: any): CatalogExposureTableEntry {
+  parse(json: any, path = "$"): CatalogExposureTableEntry {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["column_count", "exposed", "schema_name", "table_name"]),
-      columnCount: json["column_count"],
-      exposed: json["exposed"],
-      schemaName: json["schema_name"],
-      tableName: json["table_name"],
+      columnCount: decodeInteger(json["column_count"], path, "column_count"),
+      exposed: decodeBoolean(json["exposed"], path, "exposed"),
+      schemaName: decodeString(json["schema_name"], path, "schema_name"),
+      tableName: decodeString(json["table_name"], path, "table_name"),
     };
   },
 

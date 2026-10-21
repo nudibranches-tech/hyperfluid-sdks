@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * One signal's effective thresholds. `*_is_override` tells the UI whether it
  * is showing a platform default or the org's own value, so "reset to default"
@@ -19,7 +20,8 @@ export interface SignalThresholdsDto {
 
 /** Converts `SignalThresholdsDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SignalThresholdsDtoSerializer = {
-  parse(json: any): SignalThresholdsDto {
+  parse(json: any, path = "$"): SignalThresholdsDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "critical_is_override",
@@ -28,11 +30,19 @@ export const SignalThresholdsDtoSerializer = {
         "warning_is_override",
         "warning_pct",
       ]),
-      criticalIsOverride: json["critical_is_override"],
-      criticalPct: json["critical_pct"],
-      signal: json["signal"],
-      warningIsOverride: json["warning_is_override"],
-      warningPct: json["warning_pct"],
+      criticalIsOverride: decodeBoolean(
+        json["critical_is_override"],
+        path,
+        "critical_is_override"
+      ),
+      criticalPct: decodeInteger(json["critical_pct"], path, "critical_pct"),
+      signal: decodeString(json["signal"], path, "signal"),
+      warningIsOverride: decodeBoolean(
+        json["warning_is_override"],
+        path,
+        "warning_is_override"
+      ),
+      warningPct: decodeInteger(json["warning_pct"], path, "warning_pct"),
     };
   },
 

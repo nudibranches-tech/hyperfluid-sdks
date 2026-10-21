@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type CrdOwnerGitopsVariant,
   CrdOwnerGitopsVariantSerializer,
@@ -38,26 +39,27 @@ export type CrdOwner = CrdOwnerUi | CrdOwnerPipeline | CrdOwnerGitops | CrdOwner
 
 /** Converts `CrdOwner` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CrdOwnerSerializer = {
-  parse(json: any): CrdOwner {
+  parse(json: any, path = "$"): CrdOwner {
+    decodeObject(json, path);
     switch (json["kind"]) {
       case "ui":
         return {
-          ...CrdOwnerUiVariantSerializer.parse(json),
+          ...CrdOwnerUiVariantSerializer.parse(json, path),
           kind: "ui",
         };
       case "pipeline":
         return {
-          ...CrdOwnerPipelineVariantSerializer.parse(json),
+          ...CrdOwnerPipelineVariantSerializer.parse(json, path),
           kind: "pipeline",
         };
       case "gitops":
         return {
-          ...CrdOwnerGitopsVariantSerializer.parse(json),
+          ...CrdOwnerGitopsVariantSerializer.parse(json, path),
           kind: "gitops",
         };
       case "unknown":
         return {
-          ...CrdOwnerUnknownVariantSerializer.parse(json),
+          ...CrdOwnerUnknownVariantSerializer.parse(json, path),
           kind: "unknown",
         };
       default:

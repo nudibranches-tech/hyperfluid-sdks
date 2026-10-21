@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type CopyDestinationConfigDataContainerVariant,
   CopyDestinationConfigDataContainerVariantSerializer,
@@ -38,16 +39,17 @@ export type CopyDestinationConfig =
 
 /** Converts `CopyDestinationConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CopyDestinationConfigSerializer = {
-  parse(json: any): CopyDestinationConfig {
+  parse(json: any, path = "$"): CopyDestinationConfig {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "data_container":
         return {
-          ...CopyDestinationConfigDataContainerVariantSerializer.parse(json),
+          ...CopyDestinationConfigDataContainerVariantSerializer.parse(json, path),
           type: "data_container",
         };
       case "harbor_bucket":
         return {
-          ...CopyDestinationConfigHarborBucketVariantSerializer.parse(json),
+          ...CopyDestinationConfigHarborBucketVariantSerializer.parse(json, path),
           type: "harbor_bucket",
         };
       default:

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface ManagedPostgresqlUserCrdSpecResponse {
   clusterName: string;
@@ -9,12 +10,13 @@ export interface ManagedPostgresqlUserCrdSpecResponse {
 
 /** Converts `ManagedPostgresqlUserCrdSpecResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlUserCrdSpecResponseSerializer = {
-  parse(json: any): ManagedPostgresqlUserCrdSpecResponse {
+  parse(json: any, path = "$"): ManagedPostgresqlUserCrdSpecResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["cluster_name", "permission_level", "username"]),
-      clusterName: json["cluster_name"],
-      permissionLevel: json["permission_level"],
-      username: json["username"],
+      clusterName: decodeString(json["cluster_name"], path, "cluster_name"),
+      permissionLevel: decodeString(json["permission_level"], path, "permission_level"),
+      username: decodeString(json["username"], path, "username"),
     };
   },
 

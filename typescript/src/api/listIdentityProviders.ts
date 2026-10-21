@@ -4,6 +4,7 @@ import {
   type InvitationIdentityProvider,
   InvitationIdentityProviderSerializer,
 } from "../models/invitationIdentityProvider.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -27,10 +28,13 @@ export class ListIdentityProviders {
     );
 
     request.setPathParam("token", token);
+    request.setSecurity([]);
     return request.send(
       this.requestCtx,
-      (json: any[]) =>
-        json.map((item) => InvitationIdentityProviderSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          InvitationIdentityProviderSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

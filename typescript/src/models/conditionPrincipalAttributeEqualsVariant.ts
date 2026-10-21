@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Applies only if the principal carries attribute `key` with `value` among
  * its values. Sourced from the identity: curated claims (`email`,
@@ -14,12 +15,16 @@ export interface ConditionPrincipalAttributeEqualsVariant {
 
 /** Converts `ConditionPrincipalAttributeEqualsVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ConditionPrincipalAttributeEqualsVariantSerializer = {
-  parse(json: any): ConditionPrincipalAttributeEqualsVariant {
+  parse(json: any, path = "$"): ConditionPrincipalAttributeEqualsVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["key", "kind", "value"]),
-      key: json["key"],
-      kind: json["kind"] ?? "principal_attribute_equals",
-      value: json["value"],
+      key: decodeString(json["key"], path, "key"),
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "principal_attribute_equals")
+          : "principal_attribute_equals",
+      value: decodeString(json["value"], path, "value"),
     };
   },
 

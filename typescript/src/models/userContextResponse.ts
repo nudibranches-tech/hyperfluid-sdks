@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeMap, decodeObject, decodeString } from "../decode.js";
 /** Response for user context. */
 export interface UserContextResponse {
   /** Maps attribute names to the provider name that supplied them. */
@@ -10,12 +11,18 @@ export interface UserContextResponse {
 
 /** Converts `UserContextResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UserContextResponseSerializer = {
-  parse(json: any): UserContextResponse {
+  parse(json: any, path = "$"): UserContextResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["attribute_sources", "attributes", "user_id"]),
-      attributeSources: json["attribute_sources"],
+      attributeSources: decodeMap(
+        json["attribute_sources"],
+        path,
+        "attribute_sources",
+        (entry: any, p: string, key: string) => decodeString(entry, p, key)
+      ),
       attributes: json["attributes"],
-      userId: json["user_id"],
+      userId: decodeString(json["user_id"], path, "user_id"),
     };
   },
 

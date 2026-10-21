@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type ManagedPostgresqlImportCompression,
   ManagedPostgresqlImportCompressionSerializer,
 } from "./managedPostgresqlImportCompression.js";
@@ -37,7 +44,8 @@ export interface ManagedPostgresqlImportCrdResponse {
 
 /** Converts `ManagedPostgresqlImportCrdResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlImportCrdResponseSerializer = {
-  parse(json: any): ManagedPostgresqlImportCrdResponse {
+  parse(json: any, path = "$"): ManagedPostgresqlImportCrdResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bucket_name",
@@ -56,28 +64,54 @@ export const ManagedPostgresqlImportCrdResponseSerializer = {
         "started_at",
         "user_name",
       ]),
-      bucketName: json["bucket_name"],
-      clusterName: json["cluster_name"],
-      completedAt: json["completed_at"],
+      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
+      clusterName: decodeString(json["cluster_name"], path, "cluster_name"),
+      completedAt:
+        json["completed_at"] != null
+          ? decodeString(json["completed_at"], path, "completed_at")
+          : json["completed_at"],
       compression: ManagedPostgresqlImportCompressionSerializer.parse(
-        json["compression"]
+        json["compression"],
+        decodePath(path, "compression")
       ),
-      conditions: json["conditions"].map((item: any) =>
-        ManagedPostgresqlImportConditionSerializer.parse(item)
+      conditions: decodeList(
+        json["conditions"],
+        path,
+        "conditions",
+        (item: any, p: string, i: number) =>
+          ManagedPostgresqlImportConditionSerializer.parse(item, decodePath(p, i))
       ),
-      error: json["error"],
-      errorCode: json["error_code"],
-      fileName: json["file_name"],
-      format: ManagedPostgresqlImportFormatSerializer.parse(json["format"]),
-      jobName: json["job_name"],
-      objectKey: json["object_key"],
+      error:
+        json["error"] != null
+          ? decodeString(json["error"], path, "error")
+          : json["error"],
+      errorCode:
+        json["error_code"] != null
+          ? decodeString(json["error_code"], path, "error_code")
+          : json["error_code"],
+      fileName: decodeString(json["file_name"], path, "file_name"),
+      format: ManagedPostgresqlImportFormatSerializer.parse(
+        json["format"],
+        decodePath(path, "format")
+      ),
+      jobName:
+        json["job_name"] != null
+          ? decodeString(json["job_name"], path, "job_name")
+          : json["job_name"],
+      objectKey: decodeString(json["object_key"], path, "object_key"),
       phase:
         json["phase"] != null
-          ? ManagedPostgresqlImportPhaseSerializer.parse(json["phase"])
+          ? ManagedPostgresqlImportPhaseSerializer.parse(
+              json["phase"],
+              decodePath(path, "phase")
+            )
           : json["phase"],
-      sizeBytes: json["size_bytes"],
-      startedAt: json["started_at"],
-      userName: json["user_name"],
+      sizeBytes: decodeInteger(json["size_bytes"], path, "size_bytes"),
+      startedAt:
+        json["started_at"] != null
+          ? decodeString(json["started_at"], path, "started_at")
+          : json["started_at"],
+      userName: decodeString(json["user_name"], path, "user_name"),
     };
   },
 

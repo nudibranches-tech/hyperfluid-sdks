@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type ConsoleAuthzDecisionLog,
   ConsoleAuthzDecisionLogSerializer,
@@ -12,11 +13,18 @@ export interface AuditLogEventConsoleAuthzDecisionVariant {
 
 /** Converts `AuditLogEventConsoleAuthzDecisionVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventConsoleAuthzDecisionVariantSerializer = {
-  parse(json: any): AuditLogEventConsoleAuthzDecisionVariant {
+  parse(json: any, path = "$"): AuditLogEventConsoleAuthzDecisionVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "type"]),
-      data: ConsoleAuthzDecisionLogSerializer.parse(json["data"]),
-      type: json["type"] ?? "console_authz_decision",
+      data: ConsoleAuthzDecisionLogSerializer.parse(
+        json["data"],
+        decodePath(path, "data")
+      ),
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "console_authz_decision")
+          : "console_authz_decision",
     };
   },
 

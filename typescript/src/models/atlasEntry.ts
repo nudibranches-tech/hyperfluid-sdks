@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeDateTime, decodeInteger, decodeObject, decodeString } from "../decode.js";
 import { type AtlasSaveEntry, AtlasSaveEntrySerializer } from "./atlasSaveEntry.js";
 
 export interface AtlasEntry extends AtlasSaveEntry {
@@ -12,7 +12,8 @@ export interface AtlasEntry extends AtlasSaveEntry {
 
 /** Converts `AtlasEntry` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasEntrySerializer = {
-  parse(json: any): AtlasEntry {
+  parse(json: any, path = "$"): AtlasEntry {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "id",
@@ -29,7 +30,7 @@ export const AtlasEntrySerializer = {
         "title",
         "visibility",
       ]),
-      ...pickProperties(AtlasSaveEntrySerializer.parse(json), [
+      ...pickProperties(AtlasSaveEntrySerializer.parse(json, path), [
         "body",
         "docId",
         "docIds",
@@ -40,10 +41,10 @@ export const AtlasEntrySerializer = {
         "title",
         "visibility",
       ]),
-      id: json["id"],
-      ownerId: json["owner_id"],
-      revision: json["revision"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      id: decodeString(json["id"], path, "id"),
+      ownerId: decodeString(json["owner_id"], path, "owner_id"),
+      revision: decodeInteger(json["revision"], path, "revision"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

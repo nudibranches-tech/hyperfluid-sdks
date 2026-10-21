@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface AppTemplateResponse {
   createdAt: Date;
@@ -22,7 +28,8 @@ export interface AppTemplateResponse {
 
 /** Converts `AppTemplateResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AppTemplateResponseSerializer = {
-  parse(json: any): AppTemplateResponse {
+  parse(json: any, path = "$"): AppTemplateResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -40,20 +47,38 @@ export const AppTemplateResponseSerializer = {
         "updated_at",
         "version",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      description: json["description"],
-      displayName: json["display_name"],
-      icon: json["icon"],
-      id: json["id"],
-      license: json["license"],
-      maintainer: json["maintainer"],
-      name: json["name"],
-      singleton: json["singleton"],
-      sourceUrl: json["source_url"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName:
+        json["display_name"] != null
+          ? decodeString(json["display_name"], path, "display_name")
+          : json["display_name"],
+      icon:
+        json["icon"] != null ? decodeString(json["icon"], path, "icon") : json["icon"],
+      id: decodeString(json["id"], path, "id"),
+      license:
+        json["license"] != null
+          ? decodeString(json["license"], path, "license")
+          : json["license"],
+      maintainer:
+        json["maintainer"] != null
+          ? decodeString(json["maintainer"], path, "maintainer")
+          : json["maintainer"],
+      name: decodeString(json["name"], path, "name"),
+      singleton: decodeBoolean(json["singleton"], path, "singleton"),
+      sourceUrl:
+        json["source_url"] != null
+          ? decodeString(json["source_url"], path, "source_url")
+          : json["source_url"],
       spec: json["spec"],
-      tags: json["tags"],
-      updatedAt: parseDateTime(json["updated_at"]),
-      version: json["version"],
+      tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
+      version: decodeString(json["version"], path, "version"),
     };
   },
 

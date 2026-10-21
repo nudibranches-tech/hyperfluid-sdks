@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject } from "../decode.js";
 /**
  * How far the durable audit log has been rolled up. Platform-wide, not per org: the rollup
  * advances one watermark for every tenant.
@@ -15,12 +15,13 @@ export interface AuditLogFreshness {
 
 /** Converts `AuditLogFreshness` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogFreshnessSerializer = {
-  parse(json: any): AuditLogFreshness {
+  parse(json: any, path = "$"): AuditLogFreshness {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["complete_as_of"]),
       completeAsOf:
         json["complete_as_of"] != null
-          ? parseDateTime(json["complete_as_of"])
+          ? decodeDateTime(json["complete_as_of"], path, "complete_as_of")
           : json["complete_as_of"],
     };
   },

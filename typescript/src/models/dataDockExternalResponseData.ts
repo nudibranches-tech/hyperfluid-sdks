@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type DataDockKindExternalResponse,
   DataDockKindExternalResponseSerializer,
@@ -23,7 +29,8 @@ export interface DataDockExternalResponseData {
 
 /** Converts `DataDockExternalResponseData` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockExternalResponseDataSerializer = {
-  parse(json: any): DataDockExternalResponseData {
+  parse(json: any, path = "$"): DataDockExternalResponseData {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "connection_kind",
@@ -39,21 +46,22 @@ export const DataDockExternalResponseDataSerializer = {
         "status",
       ]),
       connectionKind: DataDockKindExternalResponseSerializer.parse(
-        json["connection_kind"]
+        json["connection_kind"],
+        decodePath(path, "connection_kind")
       ),
-      description: json["description"],
-      harborId: json["harbor_id"],
-      host: json["host"],
-      id: json["id"],
-      name: json["name"],
-      port: json["port"],
-      refreshInterval: json["refresh_interval"],
+      description: decodeString(json["description"], path, "description"),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      host: decodeString(json["host"], path, "host"),
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      port: decodeInteger(json["port"], path, "port"),
+      refreshInterval: decodeInteger(json["refresh_interval"], path, "refresh_interval"),
       refreshedAt:
         json["refreshed_at"] != null
-          ? parseDateTime(json["refreshed_at"])
+          ? decodeDateTime(json["refreshed_at"], path, "refreshed_at")
           : json["refreshed_at"],
-      slug: json["slug"],
-      status: DataDockStatusSerializer.parse(json["status"]),
+      slug: decodeString(json["slug"], path, "slug"),
+      status: DataDockStatusSerializer.parse(json["status"], decodePath(path, "status")),
     };
   },
 

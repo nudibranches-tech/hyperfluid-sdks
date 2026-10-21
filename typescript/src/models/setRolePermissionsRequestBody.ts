@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Replace a role's whole permission bundle in one request. The role editor
  * stages adds/removes locally and saves the final set here, so a save is one
@@ -12,10 +13,16 @@ export interface SetRolePermissionsRequestBody {
 
 /** Converts `SetRolePermissionsRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SetRolePermissionsRequestBodySerializer = {
-  parse(json: any): SetRolePermissionsRequestBody {
+  parse(json: any, path = "$"): SetRolePermissionsRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["permission_ids"]),
-      permissionIds: json["permission_ids"],
+      permissionIds: decodeList(
+        json["permission_ids"],
+        path,
+        "permission_ids",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

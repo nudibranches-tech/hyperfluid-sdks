@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** How a numeric cell is displayed (issue #2959). */
 export const ValueFormat = {
   Number: "number",
@@ -10,8 +11,8 @@ export type ValueFormat = (typeof ValueFormat)[keyof typeof ValueFormat] | (stri
 
 /** Converts `ValueFormat` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ValueFormatSerializer = {
-  parse(json: any): ValueFormat {
-    return json;
+  parse(json: any, path = "$"): ValueFormat {
+    return decodeString(json, path);
   },
 
   serialize(value: ValueFormat): any {

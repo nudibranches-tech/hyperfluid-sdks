@@ -1,5 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type AutoSuspendInput, AutoSuspendInputSerializer } from "./autoSuspendInput.js";
 import {
   type ComputeEngineInput,
@@ -55,7 +63,8 @@ export interface CreateComputeDockCrdRequestBody {
 
 /** Converts `CreateComputeDockCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateComputeDockCrdRequestBodySerializer = {
-  parse(json: any): CreateComputeDockCrdRequestBody {
+  parse(json: any, path = "$"): CreateComputeDockCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "accounting_enabled",
@@ -75,30 +84,75 @@ export const CreateComputeDockCrdRequestBodySerializer = {
         "tags",
         "version",
       ]),
-      accountingEnabled: json["accounting_enabled"],
+      accountingEnabled:
+        json["accounting_enabled"] != null
+          ? decodeBoolean(json["accounting_enabled"], path, "accounting_enabled")
+          : undefined,
       autoSuspend:
         json["auto_suspend"] != null
-          ? AutoSuspendInputSerializer.parse(json["auto_suspend"])
+          ? AutoSuspendInputSerializer.parse(
+              json["auto_suspend"],
+              decodePath(path, "auto_suspend")
+            )
           : json["auto_suspend"],
-      description: json["description"],
-      enabled: json["enabled"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      enabled:
+        json["enabled"] != null
+          ? decodeBoolean(json["enabled"], path, "enabled")
+          : undefined,
       engine:
         json["engine"] != null
-          ? ComputeEngineInputSerializer.parse(json["engine"])
+          ? ComputeEngineInputSerializer.parse(json["engine"], decodePath(path, "engine"))
           : undefined,
-      homeSize: json["home_size"],
-      homeStorageClass: json["home_storage_class"],
-      loginEnabled: json["login_enabled"],
-      loginReplicas: json["login_replicas"],
-      name: json["name"],
-      ociJobs: json["oci_jobs"],
-      partitions: json["partitions"].map((item: any) =>
-        PartitionInputSerializer.parse(item)
+      homeSize:
+        json["home_size"] != null
+          ? decodeString(json["home_size"], path, "home_size")
+          : undefined,
+      homeStorageClass:
+        json["home_storage_class"] != null
+          ? decodeString(json["home_storage_class"], path, "home_storage_class")
+          : json["home_storage_class"],
+      loginEnabled:
+        json["login_enabled"] != null
+          ? decodeBoolean(json["login_enabled"], path, "login_enabled")
+          : undefined,
+      loginReplicas:
+        json["login_replicas"] != null
+          ? decodeInteger(json["login_replicas"], path, "login_replicas")
+          : undefined,
+      name: decodeString(json["name"], path, "name"),
+      ociJobs:
+        json["oci_jobs"] != null
+          ? decodeBoolean(json["oci_jobs"], path, "oci_jobs")
+          : undefined,
+      partitions: decodeList(
+        json["partitions"],
+        path,
+        "partitions",
+        (item: any, p: string, i: number) =>
+          PartitionInputSerializer.parse(item, decodePath(p, i))
       ),
-      restApiEnabled: json["rest_api_enabled"],
-      restApiReplicas: json["rest_api_replicas"],
-      tags: json["tags"],
-      version: json["version"],
+      restApiEnabled:
+        json["rest_api_enabled"] != null
+          ? decodeBoolean(json["rest_api_enabled"], path, "rest_api_enabled")
+          : undefined,
+      restApiReplicas:
+        json["rest_api_replicas"] != null
+          ? decodeInteger(json["rest_api_replicas"], path, "rest_api_replicas")
+          : undefined,
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : undefined,
+      version:
+        json["version"] != null
+          ? decodeString(json["version"], path, "version")
+          : json["version"],
     };
   },
 

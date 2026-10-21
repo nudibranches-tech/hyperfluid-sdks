@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import {
   type CopyDestinationConfig,
   CopyDestinationConfigSerializer,
@@ -18,12 +19,22 @@ export interface CreateS3CopyPipelineRequest {
 
 /** Converts `CreateS3CopyPipelineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateS3CopyPipelineRequestSerializer = {
-  parse(json: any): CreateS3CopyPipelineRequest {
+  parse(json: any, path = "$"): CreateS3CopyPipelineRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["destination", "pipeline", "source"]),
-      destination: CopyDestinationConfigSerializer.parse(json["destination"]),
-      pipeline: PipelineMetadataSerializer.parse(json["pipeline"]),
-      source: CopyS3SourceConfigSerializer.parse(json["source"]),
+      destination: CopyDestinationConfigSerializer.parse(
+        json["destination"],
+        decodePath(path, "destination")
+      ),
+      pipeline: PipelineMetadataSerializer.parse(
+        json["pipeline"],
+        decodePath(path, "pipeline")
+      ),
+      source: CopyS3SourceConfigSerializer.parse(
+        json["source"],
+        decodePath(path, "source")
+      ),
     };
   },
 

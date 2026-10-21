@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type WidgetChart, WidgetChartSerializer } from "./widgetChart.js";
 import { type WidgetLayout, WidgetLayoutSerializer } from "./widgetLayout.js";
 /**
@@ -45,7 +46,8 @@ export interface DashboardWidget {
 
 /** Converts `DashboardWidget` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DashboardWidgetSerializer = {
-  parse(json: any): DashboardWidget {
+  parse(json: any, path = "$"): DashboardWidget {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "chart",
@@ -57,14 +59,23 @@ export const DashboardWidgetSerializer = {
         "sql",
         "title",
       ]),
-      chart: WidgetChartSerializer.parse(json["chart"]),
-      containerAppId: json["container_app_id"],
-      dataDockId: json["data_dock_id"],
-      id: json["id"],
-      layout: WidgetLayoutSerializer.parse(json["layout"]),
-      promql: json["promql"],
-      sql: json["sql"],
-      title: json["title"],
+      chart: WidgetChartSerializer.parse(json["chart"], decodePath(path, "chart")),
+      containerAppId:
+        json["container_app_id"] != null
+          ? decodeString(json["container_app_id"], path, "container_app_id")
+          : json["container_app_id"],
+      dataDockId:
+        json["data_dock_id"] != null
+          ? decodeString(json["data_dock_id"], path, "data_dock_id")
+          : json["data_dock_id"],
+      id: decodeString(json["id"], path, "id"),
+      layout: WidgetLayoutSerializer.parse(json["layout"], decodePath(path, "layout")),
+      promql:
+        json["promql"] != null
+          ? decodeString(json["promql"], path, "promql")
+          : json["promql"],
+      sql: json["sql"] != null ? decodeString(json["sql"], path, "sql") : undefined,
+      title: decodeString(json["title"], path, "title"),
     };
   },
 

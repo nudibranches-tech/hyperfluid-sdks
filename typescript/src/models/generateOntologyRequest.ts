@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Body for `POST /ontology/generate` — points the copilot at a Data Dock
  * (and optionally narrows the grounding to one catalog/schema/table set).
@@ -34,7 +35,8 @@ export interface GenerateOntologyRequest {
 
 /** Converts `GenerateOntologyRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GenerateOntologyRequestSerializer = {
-  parse(json: any): GenerateOntologyRequest {
+  parse(json: any, path = "$"): GenerateOntologyRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "catalog",
@@ -44,12 +46,32 @@ export const GenerateOntologyRequestSerializer = {
         "schema",
         "tables",
       ]),
-      catalog: json["catalog"],
-      dataDockId: json["data_dock_id"],
-      instructions: json["instructions"],
-      model: json["model"],
-      schema: json["schema"],
-      tables: json["tables"],
+      catalog:
+        json["catalog"] != null
+          ? decodeString(json["catalog"], path, "catalog")
+          : json["catalog"],
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      instructions:
+        json["instructions"] != null
+          ? decodeString(json["instructions"], path, "instructions")
+          : json["instructions"],
+      model:
+        json["model"] != null
+          ? decodeString(json["model"], path, "model")
+          : json["model"],
+      schema:
+        json["schema"] != null
+          ? decodeString(json["schema"], path, "schema")
+          : json["schema"],
+      tables:
+        json["tables"] != null
+          ? decodeList(
+              json["tables"],
+              path,
+              "tables",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
     };
   },
 

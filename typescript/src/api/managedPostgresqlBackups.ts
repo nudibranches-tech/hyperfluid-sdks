@@ -17,6 +17,7 @@ import {
   ManagedPostgresqlBackupsPageSerializer,
 } from "../models/managedPostgresqlBackupsPage.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -92,8 +93,37 @@ export class ManagedPostgresqlBackups {
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
-  /** `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups`. */
+  /**
+   * `GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups`.
+   *
+   * Await it for the first page: the response body, its properties read on the page, with
+   * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
+   * over every item of every page, fetched on demand.
+   */
   public listOrganizationManagedPostgresqlBackups(
+    organizationId: string,
+    managedPostgresqlId: string,
+    options?: ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<ManagedPostgresqlBackupsPage, ManagedPostgresqlBackupResponse> {
+    return new PagePromise<ManagedPostgresqlBackupsPage, ManagedPostgresqlBackupResponse>(
+      {
+        style: "page",
+        items: (page) => page.data,
+        firstPage: 0,
+        fetch: (page) =>
+          this.#listOrganizationManagedPostgresqlBackups(
+            organizationId,
+            managedPostgresqlId,
+            { ...options, page: page },
+            requestOptions
+          ),
+      },
+      options?.page
+    );
+  }
+
+  #listOrganizationManagedPostgresqlBackups(
     organizationId: string,
     managedPostgresqlId: string,
     options?: ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions,

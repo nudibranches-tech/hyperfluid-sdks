@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Time range selector for metrics and logs queries. */
 export const MetricsRange = {
   Value5m: "5m",
@@ -16,8 +17,8 @@ export type MetricsRange =
 
 /** Converts `MetricsRange` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MetricsRangeSerializer = {
-  parse(json: any): MetricsRange {
-    return json;
+  parse(json: any, path = "$"): MetricsRange {
+    return decodeString(json, path);
   },
 
   serialize(value: MetricsRange): any {

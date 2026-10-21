@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type GitFileStatus, GitFileStatusSerializer } from "./gitFileStatus.js";
 
 export interface GitDiff {
@@ -12,12 +19,15 @@ export interface GitDiff {
 
 /** Converts `GitDiff` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GitDiffSerializer = {
-  parse(json: any): GitDiff {
+  parse(json: any, path = "$"): GitDiff {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["clean", "diff", "files"]),
-      clean: json["clean"],
-      diff: json["diff"],
-      files: json["files"].map((item: any) => GitFileStatusSerializer.parse(item)),
+      clean: decodeBoolean(json["clean"], path, "clean"),
+      diff: decodeString(json["diff"], path, "diff"),
+      files: decodeList(json["files"], path, "files", (item: any, p: string, i: number) =>
+        GitFileStatusSerializer.parse(item, decodePath(p, i))
+      ),
     };
   },
 

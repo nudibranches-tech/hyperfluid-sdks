@@ -1,6 +1,14 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type ComputeDockCrdPartition,
   ComputeDockCrdPartitionSerializer,
 } from "./computeDockCrdPartition.js";
@@ -23,7 +31,8 @@ export interface ComputeDockCrdSpecResponse {
 
 /** Converts `ComputeDockCrdSpecResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ComputeDockCrdSpecResponseSerializer = {
-  parse(json: any): ComputeDockCrdSpecResponse {
+  parse(json: any, path = "$"): ComputeDockCrdSpecResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "accounting_enabled",
@@ -40,21 +49,50 @@ export const ComputeDockCrdSpecResponseSerializer = {
         "rest_api_replicas",
         "version",
       ]),
-      accountingEnabled: json["accounting_enabled"],
-      autoSuspendEnabled: json["auto_suspend_enabled"],
-      autoSuspendIdleMinutes: json["auto_suspend_idle_minutes"],
-      enabled: json["enabled"],
-      engine: json["engine"],
-      homeSize: json["home_size"],
-      homeStorageClass: json["home_storage_class"],
-      loginEnabled: json["login_enabled"],
-      loginReplicas: json["login_replicas"],
-      partitions: json["partitions"].map((item: any) =>
-        ComputeDockCrdPartitionSerializer.parse(item)
+      accountingEnabled: decodeBoolean(
+        json["accounting_enabled"],
+        path,
+        "accounting_enabled"
       ),
-      restApiEnabled: json["rest_api_enabled"],
-      restApiReplicas: json["rest_api_replicas"],
-      version: json["version"],
+      autoSuspendEnabled: decodeBoolean(
+        json["auto_suspend_enabled"],
+        path,
+        "auto_suspend_enabled"
+      ),
+      autoSuspendIdleMinutes:
+        json["auto_suspend_idle_minutes"] != null
+          ? decodeInteger(
+              json["auto_suspend_idle_minutes"],
+              path,
+              "auto_suspend_idle_minutes"
+            )
+          : json["auto_suspend_idle_minutes"],
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      engine: decodeString(json["engine"], path, "engine"),
+      homeSize: decodeString(json["home_size"], path, "home_size"),
+      homeStorageClass:
+        json["home_storage_class"] != null
+          ? decodeString(json["home_storage_class"], path, "home_storage_class")
+          : json["home_storage_class"],
+      loginEnabled: decodeBoolean(json["login_enabled"], path, "login_enabled"),
+      loginReplicas: decodeInteger(json["login_replicas"], path, "login_replicas"),
+      partitions: decodeList(
+        json["partitions"],
+        path,
+        "partitions",
+        (item: any, p: string, i: number) =>
+          ComputeDockCrdPartitionSerializer.parse(item, decodePath(p, i))
+      ),
+      restApiEnabled: decodeBoolean(json["rest_api_enabled"], path, "rest_api_enabled"),
+      restApiReplicas: decodeInteger(
+        json["rest_api_replicas"],
+        path,
+        "rest_api_replicas"
+      ),
+      version:
+        json["version"] != null
+          ? decodeString(json["version"], path, "version")
+          : json["version"],
     };
   },
 

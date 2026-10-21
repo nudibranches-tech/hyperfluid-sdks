@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * The assistant's grounded answer plus machine-usable pointers the UI turns
  * into one-click chips: `suggested_object_types`/`suggested_actions` are
@@ -15,12 +16,29 @@ export interface AssistantAnswer {
 
 /** Converts `AssistantAnswer` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AssistantAnswerSerializer = {
-  parse(json: any): AssistantAnswer {
+  parse(json: any, path = "$"): AssistantAnswer {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["answer", "suggested_actions", "suggested_object_types"]),
-      answer: json["answer"],
-      suggestedActions: json["suggested_actions"],
-      suggestedObjectTypes: json["suggested_object_types"],
+      answer: decodeString(json["answer"], path, "answer"),
+      suggestedActions:
+        json["suggested_actions"] != null
+          ? decodeList(
+              json["suggested_actions"],
+              path,
+              "suggested_actions",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      suggestedObjectTypes:
+        json["suggested_object_types"] != null
+          ? decodeList(
+              json["suggested_object_types"],
+              path,
+              "suggested_object_types",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
     };
   },
 

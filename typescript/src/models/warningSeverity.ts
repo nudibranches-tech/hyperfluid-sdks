@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Severity shapes the UI's visual treatment: `danger` is red (Argo/Flux
  * resurrection), `warning` is amber (pipeline resurrection, cascading
@@ -15,8 +16,8 @@ export type WarningSeverity =
 
 /** Converts `WarningSeverity` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WarningSeveritySerializer = {
-  parse(json: any): WarningSeverity {
-    return json;
+  parse(json: any, path = "$"): WarningSeverity {
+    return decodeString(json, path);
   },
 
   serialize(value: WarningSeverity): any {

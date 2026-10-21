@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const TestImagePullFailureReason = {
   Auth: "AUTH",
@@ -13,8 +14,8 @@ export type TestImagePullFailureReason =
 
 /** Converts `TestImagePullFailureReason` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TestImagePullFailureReasonSerializer = {
-  parse(json: any): TestImagePullFailureReason {
-    return json;
+  parse(json: any, path = "$"): TestImagePullFailureReason {
+    return decodeString(json, path);
   },
 
   serialize(value: TestImagePullFailureReason): any {

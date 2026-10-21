@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type DataDockKind, DataDockKindSerializer } from "./dataDockKind.js";
 import { type DataDockStatus, DataDockStatusSerializer } from "./dataDockStatus.js";
 import { type TrinoMetadata, TrinoMetadataSerializer } from "./trinoMetadata.js";
@@ -30,6 +36,8 @@ export interface DataDock {
   maintenanceIdentitySubject?: string | null | undefined;
   name: string;
   opaUri?: string | null | undefined;
+  /** JWT `sub` of the dock's `<dock>-trino-oauth-sa`, written by the operator. */
+  operatorIdentitySubject?: string | null | undefined;
   /** This is i16 to match the sqlx type for port but this should never be negative (constraints are already in place in the db) */
   port: number;
   refreshInterval: number;
@@ -47,7 +55,8 @@ export interface DataDock {
 
 /** Converts `DataDock` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockSerializer = {
-  parse(json: any): DataDock {
+  parse(json: any, path = "$"): DataDock {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "catalog",
@@ -61,6 +70,7 @@ export const DataDockSerializer = {
         "maintenance_identity_subject",
         "name",
         "opa_uri",
+        "operator_identity_subject",
         "port",
         "refresh_interval",
         "refreshed_at",
@@ -72,29 +82,65 @@ export const DataDockSerializer = {
       ]),
       catalog:
         json["catalog"] != null
-          ? TrinoMetadataSerializer.parse(json["catalog"])
+          ? TrinoMetadataSerializer.parse(json["catalog"], decodePath(path, "catalog"))
           : json["catalog"],
-      description: json["description"],
-      harborId: json["harbor_id"],
-      host: json["host"],
-      id: json["id"],
-      internalHost: json["internal_host"],
-      internalPort: json["internal_port"],
-      kind: DataDockKindSerializer.parse(json["kind"]),
-      maintenanceIdentitySubject: json["maintenance_identity_subject"],
-      name: json["name"],
-      opaUri: json["opa_uri"],
-      port: json["port"],
-      refreshInterval: json["refresh_interval"],
+      description: decodeString(json["description"], path, "description"),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      host: decodeString(json["host"], path, "host"),
+      id: decodeString(json["id"], path, "id"),
+      internalHost:
+        json["internal_host"] != null
+          ? decodeString(json["internal_host"], path, "internal_host")
+          : json["internal_host"],
+      internalPort:
+        json["internal_port"] != null
+          ? decodeInteger(json["internal_port"], path, "internal_port")
+          : json["internal_port"],
+      kind: DataDockKindSerializer.parse(json["kind"], decodePath(path, "kind")),
+      maintenanceIdentitySubject:
+        json["maintenance_identity_subject"] != null
+          ? decodeString(
+              json["maintenance_identity_subject"],
+              path,
+              "maintenance_identity_subject"
+            )
+          : json["maintenance_identity_subject"],
+      name: decodeString(json["name"], path, "name"),
+      opaUri:
+        json["opa_uri"] != null
+          ? decodeString(json["opa_uri"], path, "opa_uri")
+          : json["opa_uri"],
+      operatorIdentitySubject:
+        json["operator_identity_subject"] != null
+          ? decodeString(
+              json["operator_identity_subject"],
+              path,
+              "operator_identity_subject"
+            )
+          : json["operator_identity_subject"],
+      port: decodeInteger(json["port"], path, "port"),
+      refreshInterval: decodeInteger(json["refresh_interval"], path, "refresh_interval"),
       refreshedAt:
         json["refreshed_at"] != null
-          ? parseDateTime(json["refreshed_at"])
+          ? decodeDateTime(json["refreshed_at"], path, "refreshed_at")
           : json["refreshed_at"],
-      serviceAccountId: json["service_account_id"],
-      serviceAccountSecret: json["service_account_secret"],
-      slug: json["slug"],
-      status: DataDockStatusSerializer.parse(json["status"]),
-      tokenIssuerEndpoint: json["token_issuer_endpoint"],
+      serviceAccountId: decodeString(
+        json["service_account_id"],
+        path,
+        "service_account_id"
+      ),
+      serviceAccountSecret: decodeString(
+        json["service_account_secret"],
+        path,
+        "service_account_secret"
+      ),
+      slug: decodeString(json["slug"], path, "slug"),
+      status: DataDockStatusSerializer.parse(json["status"], decodePath(path, "status")),
+      tokenIssuerEndpoint: decodeString(
+        json["token_issuer_endpoint"],
+        path,
+        "token_issuer_endpoint"
+      ),
     };
   },
 
@@ -112,6 +158,7 @@ export const DataDockSerializer = {
         "maintenanceIdentitySubject",
         "name",
         "opaUri",
+        "operatorIdentitySubject",
         "port",
         "refreshInterval",
         "refreshedAt",
@@ -135,6 +182,7 @@ export const DataDockSerializer = {
       maintenance_identity_subject: value.maintenanceIdentitySubject,
       name: value.name,
       opa_uri: value.opaUri,
+      operator_identity_subject: value.operatorIdentitySubject,
       port: value.port,
       refresh_interval: value.refreshInterval,
       refreshed_at: value.refreshedAt,

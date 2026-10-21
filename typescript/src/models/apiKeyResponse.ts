@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface ApiKeyResponse {
   createdAt: Date;
@@ -27,7 +33,8 @@ export interface ApiKeyResponse {
 
 /** Converts `ApiKeyResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ApiKeyResponseSerializer = {
-  parse(json: any): ApiKeyResponse {
+  parse(json: any, path = "$"): ApiKeyResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -44,25 +51,48 @@ export const ApiKeyResponseSerializer = {
         "platform_max_llm_tpm",
         "scopes",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      effectiveMaxLlmRpm: json["effective_max_llm_rpm"],
-      effectiveMaxLlmTpm: json["effective_max_llm_tpm"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      effectiveMaxLlmRpm:
+        json["effective_max_llm_rpm"] != null
+          ? decodeInteger(json["effective_max_llm_rpm"], path, "effective_max_llm_rpm")
+          : json["effective_max_llm_rpm"],
+      effectiveMaxLlmTpm:
+        json["effective_max_llm_tpm"] != null
+          ? decodeInteger(json["effective_max_llm_tpm"], path, "effective_max_llm_tpm")
+          : json["effective_max_llm_tpm"],
       expiresAt:
         json["expires_at"] != null
-          ? parseDateTime(json["expires_at"])
+          ? decodeDateTime(json["expires_at"], path, "expires_at")
           : json["expires_at"],
-      id: json["id"],
-      keyPrefix: json["key_prefix"],
+      id: decodeString(json["id"], path, "id"),
+      keyPrefix: decodeString(json["key_prefix"], path, "key_prefix"),
       lastUsedAt:
         json["last_used_at"] != null
-          ? parseDateTime(json["last_used_at"])
+          ? decodeDateTime(json["last_used_at"], path, "last_used_at")
           : json["last_used_at"],
-      maxLlmRpm: json["max_llm_rpm"],
-      maxLlmTpm: json["max_llm_tpm"],
-      name: json["name"],
-      platformMaxLlmRpm: json["platform_max_llm_rpm"],
-      platformMaxLlmTpm: json["platform_max_llm_tpm"],
-      scopes: json["scopes"],
+      maxLlmRpm:
+        json["max_llm_rpm"] != null
+          ? decodeInteger(json["max_llm_rpm"], path, "max_llm_rpm")
+          : json["max_llm_rpm"],
+      maxLlmTpm:
+        json["max_llm_tpm"] != null
+          ? decodeInteger(json["max_llm_tpm"], path, "max_llm_tpm")
+          : json["max_llm_tpm"],
+      name: decodeString(json["name"], path, "name"),
+      platformMaxLlmRpm:
+        json["platform_max_llm_rpm"] != null
+          ? decodeInteger(json["platform_max_llm_rpm"], path, "platform_max_llm_rpm")
+          : json["platform_max_llm_rpm"],
+      platformMaxLlmTpm:
+        json["platform_max_llm_tpm"] != null
+          ? decodeInteger(json["platform_max_llm_tpm"], path, "platform_max_llm_tpm")
+          : json["platform_max_llm_tpm"],
+      scopes: decodeList(
+        json["scopes"],
+        path,
+        "scopes",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

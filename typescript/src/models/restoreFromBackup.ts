@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /**
  * Optional restore descriptor: bootstrap the new database from an existing
  * backup, or from a source database's continuous archive, instead of
@@ -43,7 +43,8 @@ export interface RestoreFromBackup {
 
 /** Converts `RestoreFromBackup` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RestoreFromBackupSerializer = {
-  parse(json: any): RestoreFromBackup {
+  parse(json: any, path = "$"): RestoreFromBackup {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "backup_id",
@@ -51,12 +52,21 @@ export const RestoreFromBackupSerializer = {
         "source_instance_id",
         "target_time",
       ]),
-      backupId: json["backup_id"],
-      exclusive: json["exclusive"],
-      sourceInstanceId: json["source_instance_id"],
+      backupId:
+        json["backup_id"] != null
+          ? decodeString(json["backup_id"], path, "backup_id")
+          : json["backup_id"],
+      exclusive:
+        json["exclusive"] != null
+          ? decodeBoolean(json["exclusive"], path, "exclusive")
+          : json["exclusive"],
+      sourceInstanceId:
+        json["source_instance_id"] != null
+          ? decodeString(json["source_instance_id"], path, "source_instance_id")
+          : json["source_instance_id"],
       targetTime:
         json["target_time"] != null
-          ? parseDateTime(json["target_time"])
+          ? decodeDateTime(json["target_time"], path, "target_time")
           : json["target_time"],
     };
   },

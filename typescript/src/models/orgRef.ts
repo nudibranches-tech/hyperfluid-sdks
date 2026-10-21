@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface OrgRef {
   organizationId: string;
@@ -8,11 +9,13 @@ export interface OrgRef {
 
 /** Converts `OrgRef` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OrgRefSerializer = {
-  parse(json: any): OrgRef {
+  parse(json: any, path = "$"): OrgRef {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["organization_id", "slug"]),
-      organizationId: json["organization_id"],
-      slug: json["slug"],
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      slug:
+        json["slug"] != null ? decodeString(json["slug"], path, "slug") : json["slug"],
     };
   },
 

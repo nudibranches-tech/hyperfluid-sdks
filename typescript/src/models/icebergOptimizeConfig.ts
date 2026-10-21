@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface IcebergOptimizeConfig {
   analyzeStatisticsEnabled: boolean;
@@ -39,7 +46,8 @@ export interface IcebergOptimizeConfig {
 
 /** Converts `IcebergOptimizeConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IcebergOptimizeConfigSerializer = {
-  parse(json: any): IcebergOptimizeConfig {
+  parse(json: any, path = "$"): IcebergOptimizeConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "analyze_statistics_enabled",
@@ -64,30 +72,90 @@ export const IcebergOptimizeConfigSerializer = {
         "tables_optimized",
         "updated_at",
       ]),
-      analyzeStatisticsEnabled: json["analyze_statistics_enabled"],
-      compactFilesEnabled: json["compact_files_enabled"],
-      compactFilesSizeThreshold: json["compact_files_size_threshold"],
-      createdAt: parseDateTime(json["created_at"]),
-      dataContainerId: json["data_container_id"],
-      excludePatterns: json["exclude_patterns"],
-      expireSnapshotsEnabled: json["expire_snapshots_enabled"],
-      expireSnapshotsRetention: json["expire_snapshots_retention"],
-      id: json["id"],
-      includePatterns: json["include_patterns"],
+      analyzeStatisticsEnabled: decodeBoolean(
+        json["analyze_statistics_enabled"],
+        path,
+        "analyze_statistics_enabled"
+      ),
+      compactFilesEnabled: decodeBoolean(
+        json["compact_files_enabled"],
+        path,
+        "compact_files_enabled"
+      ),
+      compactFilesSizeThreshold:
+        json["compact_files_size_threshold"] != null
+          ? decodeString(
+              json["compact_files_size_threshold"],
+              path,
+              "compact_files_size_threshold"
+            )
+          : json["compact_files_size_threshold"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      dataContainerId: decodeString(json["data_container_id"], path, "data_container_id"),
+      excludePatterns: decodeList(
+        json["exclude_patterns"],
+        path,
+        "exclude_patterns",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      expireSnapshotsEnabled: decodeBoolean(
+        json["expire_snapshots_enabled"],
+        path,
+        "expire_snapshots_enabled"
+      ),
+      expireSnapshotsRetention:
+        json["expire_snapshots_retention"] != null
+          ? decodeString(
+              json["expire_snapshots_retention"],
+              path,
+              "expire_snapshots_retention"
+            )
+          : json["expire_snapshots_retention"],
+      id: decodeString(json["id"], path, "id"),
+      includePatterns: decodeList(
+        json["include_patterns"],
+        path,
+        "include_patterns",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
       lastRunAt:
         json["last_run_at"] != null
-          ? parseDateTime(json["last_run_at"])
+          ? decodeDateTime(json["last_run_at"], path, "last_run_at")
           : json["last_run_at"],
-      lastRunStatus: json["last_run_status"],
-      maxDurationMinutes: json["max_duration_minutes"],
-      maxParallelTables: json["max_parallel_tables"],
-      removeOrphanFilesEnabled: json["remove_orphan_files_enabled"],
-      removeOrphanFilesRetention: json["remove_orphan_files_retention"],
-      schedule: json["schedule"],
-      skipUnchanged: json["skip_unchanged"],
-      suspend: json["suspend"],
-      tablesOptimized: json["tables_optimized"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      lastRunStatus:
+        json["last_run_status"] != null
+          ? decodeString(json["last_run_status"], path, "last_run_status")
+          : json["last_run_status"],
+      maxDurationMinutes:
+        json["max_duration_minutes"] != null
+          ? decodeInteger(json["max_duration_minutes"], path, "max_duration_minutes")
+          : json["max_duration_minutes"],
+      maxParallelTables: decodeInteger(
+        json["max_parallel_tables"],
+        path,
+        "max_parallel_tables"
+      ),
+      removeOrphanFilesEnabled: decodeBoolean(
+        json["remove_orphan_files_enabled"],
+        path,
+        "remove_orphan_files_enabled"
+      ),
+      removeOrphanFilesRetention:
+        json["remove_orphan_files_retention"] != null
+          ? decodeString(
+              json["remove_orphan_files_retention"],
+              path,
+              "remove_orphan_files_retention"
+            )
+          : json["remove_orphan_files_retention"],
+      schedule: decodeString(json["schedule"], path, "schedule"),
+      skipUnchanged: decodeBoolean(json["skip_unchanged"], path, "skip_unchanged"),
+      suspend: decodeBoolean(json["suspend"], path, "suspend"),
+      tablesOptimized:
+        json["tables_optimized"] != null
+          ? decodeInteger(json["tables_optimized"], path, "tables_optimized")
+          : json["tables_optimized"],
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

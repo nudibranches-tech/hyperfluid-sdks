@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const Unit = {
   Cores: "cores",
@@ -15,8 +16,8 @@ export type Unit = (typeof Unit)[keyof typeof Unit] | (string & {});
 
 /** Converts `Unit` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UnitSerializer = {
-  parse(json: any): Unit {
-    return json;
+  parse(json: any, path = "$"): Unit {
+    return decodeString(json, path);
   },
 
   serialize(value: Unit): any {

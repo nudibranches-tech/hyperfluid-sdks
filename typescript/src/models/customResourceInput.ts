@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 /**
  * Explicit CPU + memory for a "custom" flavor (#4275) — the alternative to
  * `resource_tier` for a customer whose workload sits between two catalog
@@ -26,11 +27,12 @@ export interface CustomResourceInput {
 
 /** Converts `CustomResourceInput` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CustomResourceInputSerializer = {
-  parse(json: any): CustomResourceInput {
+  parse(json: any, path = "$"): CustomResourceInput {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["cpu_millis", "memory_mib"]),
-      cpuMillis: json["cpu_millis"],
-      memoryMib: json["memory_mib"],
+      cpuMillis: decodeInteger(json["cpu_millis"], path, "cpu_millis"),
+      memoryMib: decodeInteger(json["memory_mib"], path, "memory_mib"),
     };
   },
 

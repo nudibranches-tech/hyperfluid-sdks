@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type CopilotRepairContext,
   CopilotRepairContextSerializer,
@@ -30,7 +31,8 @@ export interface CopilotGenerateRequest {
 
 /** Converts `CopilotGenerateRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CopilotGenerateRequestSerializer = {
-  parse(json: any): CopilotGenerateRequest {
+  parse(json: any, path = "$"): CopilotGenerateRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "current_widget",
@@ -43,19 +45,43 @@ export const CopilotGenerateRequestSerializer = {
       ]),
       currentWidget:
         json["current_widget"] != null
-          ? DashboardWidgetSerializer.parse(json["current_widget"])
+          ? DashboardWidgetSerializer.parse(
+              json["current_widget"],
+              decodePath(path, "current_widget")
+            )
           : json["current_widget"],
-      dataDockId: json["data_dock_id"],
-      existingWidgetTitles: json["existing_widget_titles"],
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      existingWidgetTitles:
+        json["existing_widget_titles"] != null
+          ? decodeList(
+              json["existing_widget_titles"],
+              path,
+              "existing_widget_titles",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
       history:
         json["history"] != null
-          ? json["history"].map((item: any) => CopilotTurnSerializer.parse(item))
+          ? decodeList(
+              json["history"],
+              path,
+              "history",
+              (item: any, p: string, i: number) =>
+                CopilotTurnSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
-      model: json["model"],
-      prompt: json["prompt"],
+      model:
+        json["model"] != null
+          ? decodeString(json["model"], path, "model")
+          : json["model"],
+      prompt:
+        json["prompt"] != null ? decodeString(json["prompt"], path, "prompt") : undefined,
       repair:
         json["repair"] != null
-          ? CopilotRepairContextSerializer.parse(json["repair"])
+          ? CopilotRepairContextSerializer.parse(
+              json["repair"],
+              decodePath(path, "repair")
+            )
           : json["repair"],
     };
   },

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ActionParameter, ActionParameterSerializer } from "./actionParameter.js";
 /**
  * `api_name` and `object_type_id` are deliberately absent — like
@@ -20,7 +21,8 @@ export interface UpdateActionTypeRequest {
 
 /** Converts `UpdateActionTypeRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateActionTypeRequestSerializer = {
-  parse(json: any): UpdateActionTypeRequest {
+  parse(json: any, path = "$"): UpdateActionTypeRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "description",
@@ -28,12 +30,27 @@ export const UpdateActionTypeRequestSerializer = {
         "operation",
         "parameters",
       ]),
-      description: json["description"],
-      displayName: json["display_name"],
-      operation: json["operation"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName:
+        json["display_name"] != null
+          ? decodeString(json["display_name"], path, "display_name")
+          : json["display_name"],
+      operation:
+        json["operation"] != null
+          ? decodeString(json["operation"], path, "operation")
+          : json["operation"],
       parameters:
         json["parameters"] != null
-          ? json["parameters"].map((item: any) => ActionParameterSerializer.parse(item))
+          ? decodeList(
+              json["parameters"],
+              path,
+              "parameters",
+              (item: any, p: string, i: number) =>
+                ActionParameterSerializer.parse(item, decodePath(p, i))
+            )
           : json["parameters"],
     };
   },

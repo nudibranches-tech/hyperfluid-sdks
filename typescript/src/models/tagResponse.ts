@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type Platform, PlatformSerializer } from "./platform.js";
 import { type ScanSummary, ScanSummarySerializer } from "./scanSummary.js";
 /** One tag with its manifest digest, best-effort size, and platforms. */
@@ -46,7 +53,8 @@ export interface TagResponse {
 
 /** Converts `TagResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TagResponseSerializer = {
-  parse(json: any): TagResponse {
+  parse(json: any, path = "$"): TagResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "digest",
@@ -56,19 +64,27 @@ export const TagResponseSerializer = {
         "size_bytes",
         "tag",
       ]),
-      digest: json["digest"],
+      digest: decodeString(json["digest"], path, "digest"),
       imageCreatedAt:
         json["image_created_at"] != null
-          ? parseDateTime(json["image_created_at"])
+          ? decodeDateTime(json["image_created_at"], path, "image_created_at")
           : json["image_created_at"],
       platforms:
         json["platforms"] != null
-          ? json["platforms"].map((item: any) => PlatformSerializer.parse(item))
+          ? decodeList(
+              json["platforms"],
+              path,
+              "platforms",
+              (item: any, p: string, i: number) =>
+                PlatformSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
       scan:
-        json["scan"] != null ? ScanSummarySerializer.parse(json["scan"]) : json["scan"],
-      sizeBytes: json["size_bytes"],
-      tag: json["tag"],
+        json["scan"] != null
+          ? ScanSummarySerializer.parse(json["scan"], decodePath(path, "scan"))
+          : json["scan"],
+      sizeBytes: decodeInteger(json["size_bytes"], path, "size_bytes"),
+      tag: decodeString(json["tag"], path, "tag"),
     };
   },
 

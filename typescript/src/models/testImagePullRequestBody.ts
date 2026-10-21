@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface TestImagePullRequestBody {
   /** Optional secret-manager entry name with OCI credentials. Omit for public images. */
@@ -12,12 +13,16 @@ export interface TestImagePullRequestBody {
 
 /** Converts `TestImagePullRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TestImagePullRequestBodySerializer = {
-  parse(json: any): TestImagePullRequestBody {
+  parse(json: any, path = "$"): TestImagePullRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["image_pull_secret", "image_repository", "image_tag"]),
-      imagePullSecret: json["image_pull_secret"],
-      imageRepository: json["image_repository"],
-      imageTag: json["image_tag"],
+      imagePullSecret:
+        json["image_pull_secret"] != null
+          ? decodeString(json["image_pull_secret"], path, "image_pull_secret")
+          : json["image_pull_secret"],
+      imageRepository: decodeString(json["image_repository"], path, "image_repository"),
+      imageTag: decodeString(json["image_tag"], path, "image_tag"),
     };
   },
 

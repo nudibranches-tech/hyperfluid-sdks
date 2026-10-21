@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeNumber, decodeObject, decodeString } from "../decode.js";
 
 export interface AlertEventDto {
   firedAt: Date;
@@ -17,7 +17,8 @@ export interface AlertEventDto {
 
 /** Converts `AlertEventDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AlertEventDtoSerializer = {
-  parse(json: any): AlertEventDto {
+  parse(json: any, path = "$"): AlertEventDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "fired_at",
@@ -31,22 +32,22 @@ export const AlertEventDtoSerializer = {
         "status",
         "value_pct",
       ]),
-      firedAt: parseDateTime(json["fired_at"]),
-      id: json["id"],
+      firedAt: decodeDateTime(json["fired_at"], path, "fired_at"),
+      id: decodeString(json["id"], path, "id"),
       lastNotifiedAt:
         json["last_notified_at"] != null
-          ? parseDateTime(json["last_notified_at"])
+          ? decodeDateTime(json["last_notified_at"], path, "last_notified_at")
           : json["last_notified_at"],
       resolvedAt:
         json["resolved_at"] != null
-          ? parseDateTime(json["resolved_at"])
+          ? decodeDateTime(json["resolved_at"], path, "resolved_at")
           : json["resolved_at"],
-      resourceId: json["resource_id"],
-      resourceName: json["resource_name"],
-      severity: json["severity"],
-      signal: json["signal"],
-      status: json["status"],
-      valuePct: json["value_pct"],
+      resourceId: decodeString(json["resource_id"], path, "resource_id"),
+      resourceName: decodeString(json["resource_name"], path, "resource_name"),
+      severity: decodeString(json["severity"], path, "severity"),
+      signal: decodeString(json["signal"], path, "signal"),
+      status: decodeString(json["status"], path, "status"),
+      valuePct: decodeNumber(json["value_pct"], path, "value_pct"),
     };
   },
 

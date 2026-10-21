@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface LogEntryDto {
   container?: string | null | undefined;
@@ -14,7 +15,8 @@ export interface LogEntryDto {
 
 /** Converts `LogEntryDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const LogEntryDtoSerializer = {
-  parse(json: any): LogEntryDto {
+  parse(json: any, path = "$"): LogEntryDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "container",
@@ -24,12 +26,21 @@ export const LogEntryDtoSerializer = {
         "stream",
         "ts",
       ]),
-      container: json["container"],
-      message: json["message"],
-      namespace: json["namespace"],
-      pod: json["pod"],
-      stream: json["stream"],
-      ts: json["ts"],
+      container:
+        json["container"] != null
+          ? decodeString(json["container"], path, "container")
+          : json["container"],
+      message: decodeString(json["message"], path, "message"),
+      namespace:
+        json["namespace"] != null
+          ? decodeString(json["namespace"], path, "namespace")
+          : json["namespace"],
+      pod: json["pod"] != null ? decodeString(json["pod"], path, "pod") : json["pod"],
+      stream:
+        json["stream"] != null
+          ? decodeString(json["stream"], path, "stream")
+          : json["stream"],
+      ts: decodeString(json["ts"], path, "ts"),
     };
   },
 

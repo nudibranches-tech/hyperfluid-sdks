@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type FileMountSourceResponseInlineVariant,
   FileMountSourceResponseInlineVariantSerializer,
@@ -30,16 +31,17 @@ export type FileMountSourceResponse =
 
 /** Converts `FileMountSourceResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FileMountSourceResponseSerializer = {
-  parse(json: any): FileMountSourceResponse {
+  parse(json: any, path = "$"): FileMountSourceResponse {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "Inline":
         return {
-          ...FileMountSourceResponseInlineVariantSerializer.parse(json),
+          ...FileMountSourceResponseInlineVariantSerializer.parse(json, path),
           type: "Inline",
         };
       case "SecretManager":
         return {
-          ...FileMountSourceResponseSecretManagerVariantSerializer.parse(json),
+          ...FileMountSourceResponseSecretManagerVariantSerializer.parse(json, path),
           type: "SecretManager",
         };
       default:

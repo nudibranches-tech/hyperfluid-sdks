@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 /** Response for classification statistics. */
 export interface ClassificationStatsResponse {
   aiClassifiedCount: number;
@@ -19,7 +20,8 @@ export interface ClassificationStatsResponse {
 
 /** Converts `ClassificationStatsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ClassificationStatsResponseSerializer = {
-  parse(json: any): ClassificationStatsResponse {
+  parse(json: any, path = "$"): ClassificationStatsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "ai_classified_count",
@@ -36,19 +38,31 @@ export const ClassificationStatsResponseSerializer = {
         "restricted_count",
         "total_tables",
       ]),
-      aiClassifiedCount: json["ai_classified_count"],
-      classifiedCount: json["classified_count"],
-      confidentialCount: json["confidential_count"],
-      financialCount: json["financial_count"],
-      internalCount: json["internal_count"],
-      legalCount: json["legal_count"],
-      manualClassifiedCount: json["manual_classified_count"],
-      pciCount: json["pci_count"],
-      phiCount: json["phi_count"],
-      piiCount: json["pii_count"],
-      publicCount: json["public_count"],
-      restrictedCount: json["restricted_count"],
-      totalTables: json["total_tables"],
+      aiClassifiedCount: decodeInteger(
+        json["ai_classified_count"],
+        path,
+        "ai_classified_count"
+      ),
+      classifiedCount: decodeInteger(json["classified_count"], path, "classified_count"),
+      confidentialCount: decodeInteger(
+        json["confidential_count"],
+        path,
+        "confidential_count"
+      ),
+      financialCount: decodeInteger(json["financial_count"], path, "financial_count"),
+      internalCount: decodeInteger(json["internal_count"], path, "internal_count"),
+      legalCount: decodeInteger(json["legal_count"], path, "legal_count"),
+      manualClassifiedCount: decodeInteger(
+        json["manual_classified_count"],
+        path,
+        "manual_classified_count"
+      ),
+      pciCount: decodeInteger(json["pci_count"], path, "pci_count"),
+      phiCount: decodeInteger(json["phi_count"], path, "phi_count"),
+      piiCount: decodeInteger(json["pii_count"], path, "pii_count"),
+      publicCount: decodeInteger(json["public_count"], path, "public_count"),
+      restrictedCount: decodeInteger(json["restricted_count"], path, "restricted_count"),
+      totalTables: decodeInteger(json["total_tables"], path, "total_tables"),
     };
   },
 

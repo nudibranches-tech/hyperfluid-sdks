@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type CreateOpenDataPipelineRequest,
   CreateOpenDataPipelineRequestSerializer,
@@ -12,15 +13,19 @@ export interface CreatePipelineRequestV2OpenDataVariant
 
 /** Converts `CreatePipelineRequestV2OpenDataVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePipelineRequestV2OpenDataVariantSerializer = {
-  parse(json: any): CreatePipelineRequestV2OpenDataVariant {
+  parse(json: any, path = "$"): CreatePipelineRequestV2OpenDataVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["type", "destination", "pipeline", "source"]),
-      ...pickProperties(CreateOpenDataPipelineRequestSerializer.parse(json), [
+      ...pickProperties(CreateOpenDataPipelineRequestSerializer.parse(json, path), [
         "destination",
         "pipeline",
         "source",
       ]),
-      type: json["type"] ?? "open_data",
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "open_data")
+          : "open_data",
     };
   },
 

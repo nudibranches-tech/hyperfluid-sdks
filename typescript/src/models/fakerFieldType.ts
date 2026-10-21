@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface FakerFieldType {
   category: string;
@@ -11,7 +12,8 @@ export interface FakerFieldType {
 
 /** Converts `FakerFieldType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FakerFieldTypeSerializer = {
-  parse(json: any): FakerFieldType {
+  parse(json: any, path = "$"): FakerFieldType {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "category",
@@ -20,11 +22,14 @@ export const FakerFieldTypeSerializer = {
         "generator",
         "name",
       ]),
-      category: json["category"],
-      description: json["description"],
-      fieldType: json["field_type"],
-      generator: json["generator"],
-      name: json["name"],
+      category: decodeString(json["category"], path, "category"),
+      description: decodeString(json["description"], path, "description"),
+      fieldType: decodeString(json["field_type"], path, "field_type"),
+      generator:
+        json["generator"] != null
+          ? decodeString(json["generator"], path, "generator")
+          : json["generator"],
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * The service kinds an environment may be granted egress to — exactly the
  * kinds the ServiceLink controller's `pod_selector_labels` can resolve into a
@@ -26,8 +27,8 @@ export type AirflowLinkKind =
 
 /** Converts `AirflowLinkKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AirflowLinkKindSerializer = {
-  parse(json: any): AirflowLinkKind {
-    return json;
+  parse(json: any, path = "$"): AirflowLinkKind {
+    return decodeString(json, path);
   },
 
   serialize(value: AirflowLinkKind): any {

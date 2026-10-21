@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type CustomDomainTlsModeInput,
   CustomDomainTlsModeInputSerializer,
@@ -15,12 +16,19 @@ export interface CustomDomainInput {
 
 /** Converts `CustomDomainInput` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CustomDomainInputSerializer = {
-  parse(json: any): CustomDomainInput {
+  parse(json: any, path = "$"): CustomDomainInput {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["fqdn", "tls_mode", "tls_secret_name"]),
-      fqdn: json["fqdn"],
-      tlsMode: CustomDomainTlsModeInputSerializer.parse(json["tls_mode"]),
-      tlsSecretName: json["tls_secret_name"],
+      fqdn: decodeString(json["fqdn"], path, "fqdn"),
+      tlsMode: CustomDomainTlsModeInputSerializer.parse(
+        json["tls_mode"],
+        decodePath(path, "tls_mode")
+      ),
+      tlsSecretName:
+        json["tls_secret_name"] != null
+          ? decodeString(json["tls_secret_name"], path, "tls_secret_name")
+          : json["tls_secret_name"],
     };
   },
 

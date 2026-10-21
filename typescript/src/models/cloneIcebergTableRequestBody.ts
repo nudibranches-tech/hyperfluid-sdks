@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CloneIcebergTableRequestBody {
   sourceSchemaName: string;
@@ -10,7 +11,8 @@ export interface CloneIcebergTableRequestBody {
 
 /** Converts `CloneIcebergTableRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CloneIcebergTableRequestBodySerializer = {
-  parse(json: any): CloneIcebergTableRequestBody {
+  parse(json: any, path = "$"): CloneIcebergTableRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "source_schema_name",
@@ -18,10 +20,18 @@ export const CloneIcebergTableRequestBodySerializer = {
         "target_schema_name",
         "target_table_name",
       ]),
-      sourceSchemaName: json["source_schema_name"],
-      sourceTableName: json["source_table_name"],
-      targetSchemaName: json["target_schema_name"],
-      targetTableName: json["target_table_name"],
+      sourceSchemaName: decodeString(
+        json["source_schema_name"],
+        path,
+        "source_schema_name"
+      ),
+      sourceTableName: decodeString(json["source_table_name"], path, "source_table_name"),
+      targetSchemaName: decodeString(
+        json["target_schema_name"],
+        path,
+        "target_schema_name"
+      ),
+      targetTableName: decodeString(json["target_table_name"], path, "target_table_name"),
     };
   },
 

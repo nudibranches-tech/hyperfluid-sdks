@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * One selector, matching a query against a group.
  *
@@ -26,14 +27,30 @@ export interface TrinoResourceGroupSelector {
 
 /** Converts `TrinoResourceGroupSelector` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TrinoResourceGroupSelectorSerializer = {
-  parse(json: any): TrinoResourceGroupSelector {
+  parse(json: any, path = "$"): TrinoResourceGroupSelector {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["clientTags", "group", "queryType", "source", "user"]),
-      clientTags: json["clientTags"],
-      group: json["group"],
-      queryType: json["queryType"],
-      source: json["source"],
-      user: json["user"],
+      clientTags:
+        json["clientTags"] != null
+          ? decodeList(
+              json["clientTags"],
+              path,
+              "clientTags",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      group: decodeString(json["group"], path, "group"),
+      queryType:
+        json["queryType"] != null
+          ? decodeString(json["queryType"], path, "queryType")
+          : json["queryType"],
+      source:
+        json["source"] != null
+          ? decodeString(json["source"], path, "source")
+          : json["source"],
+      user:
+        json["user"] != null ? decodeString(json["user"], path, "user") : json["user"],
     };
   },
 

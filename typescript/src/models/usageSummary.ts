@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject } from "../decode.js";
 /** Aggregate token totals for a query window. */
 export interface UsageSummary {
   inputTokens: number;
@@ -10,7 +11,8 @@ export interface UsageSummary {
 
 /** Converts `UsageSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UsageSummarySerializer = {
-  parse(json: any): UsageSummary {
+  parse(json: any, path = "$"): UsageSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "input_tokens",
@@ -18,10 +20,10 @@ export const UsageSummarySerializer = {
         "request_count",
         "total_tokens",
       ]),
-      inputTokens: json["input_tokens"],
-      outputTokens: json["output_tokens"],
-      requestCount: json["request_count"],
-      totalTokens: json["total_tokens"],
+      inputTokens: decodeInteger(json["input_tokens"], path, "input_tokens"),
+      outputTokens: decodeInteger(json["output_tokens"], path, "output_tokens"),
+      requestCount: decodeInteger(json["request_count"], path, "request_count"),
+      totalTokens: decodeInteger(json["total_tokens"], path, "total_tokens"),
     };
   },
 

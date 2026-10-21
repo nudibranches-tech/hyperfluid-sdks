@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * One resource group.
  *
@@ -31,7 +32,8 @@ export interface TrinoResourceGroup {
 
 /** Converts `TrinoResourceGroup` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TrinoResourceGroupSerializer = {
-  parse(json: any): TrinoResourceGroup {
+  parse(json: any, path = "$"): TrinoResourceGroup {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "hardConcurrencyLimit",
@@ -40,11 +42,21 @@ export const TrinoResourceGroupSerializer = {
         "schedulingPolicy",
         "softMemoryLimit",
       ]),
-      hardConcurrencyLimit: json["hardConcurrencyLimit"],
-      maxQueued: json["maxQueued"],
-      name: json["name"],
-      schedulingPolicy: json["schedulingPolicy"],
-      softMemoryLimit: json["softMemoryLimit"],
+      hardConcurrencyLimit: decodeInteger(
+        json["hardConcurrencyLimit"],
+        path,
+        "hardConcurrencyLimit"
+      ),
+      maxQueued: decodeInteger(json["maxQueued"], path, "maxQueued"),
+      name: decodeString(json["name"], path, "name"),
+      schedulingPolicy:
+        json["schedulingPolicy"] != null
+          ? decodeString(json["schedulingPolicy"], path, "schedulingPolicy")
+          : json["schedulingPolicy"],
+      softMemoryLimit:
+        json["softMemoryLimit"] != null
+          ? decodeString(json["softMemoryLimit"], path, "softMemoryLimit")
+          : json["softMemoryLimit"],
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /** One proposed [`PropertyDefinition`] on a [`ProposedObjectType`]. */
 export interface ProposedProperty {
   apiName: string;
@@ -18,7 +19,8 @@ export interface ProposedProperty {
 
 /** Converts `ProposedProperty` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ProposedPropertySerializer = {
-  parse(json: any): ProposedProperty {
+  parse(json: any, path = "$"): ProposedProperty {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "api_name",
@@ -29,13 +31,22 @@ export const ProposedPropertySerializer = {
         "is_title",
         "source_column",
       ]),
-      apiName: json["api_name"],
-      dataType: json["data_type"],
-      description: json["description"],
-      displayName: json["display_name"],
-      isPrimaryKey: json["is_primary_key"],
-      isTitle: json["is_title"],
-      sourceColumn: json["source_column"],
+      apiName: decodeString(json["api_name"], path, "api_name"),
+      dataType: decodeString(json["data_type"], path, "data_type"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName: decodeString(json["display_name"], path, "display_name"),
+      isPrimaryKey:
+        json["is_primary_key"] != null
+          ? decodeBoolean(json["is_primary_key"], path, "is_primary_key")
+          : undefined,
+      isTitle:
+        json["is_title"] != null
+          ? decodeBoolean(json["is_title"], path, "is_title")
+          : undefined,
+      sourceColumn: decodeString(json["source_column"], path, "source_column"),
     };
   },
 

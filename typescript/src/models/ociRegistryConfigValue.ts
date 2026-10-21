@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeMap, decodeObject, decodePath } from "../decode.js";
 import { type OciRegistryAuth, OciRegistryAuthSerializer } from "./ociRegistryAuth.js";
 
 export interface OciRegistryConfigValue {
@@ -8,14 +9,16 @@ export interface OciRegistryConfigValue {
 
 /** Converts `OciRegistryConfigValue` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OciRegistryConfigValueSerializer = {
-  parse(json: any): OciRegistryConfigValue {
+  parse(json: any, path = "$"): OciRegistryConfigValue {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["auths"]),
-      auths: Object.fromEntries(
-        Object.entries(json["auths"]).map(([key, entry]: [string, any]) => [
-          key,
-          OciRegistryAuthSerializer.parse(entry),
-        ])
+      auths: decodeMap(
+        json["auths"],
+        path,
+        "auths",
+        (entry: any, p: string, key: string) =>
+          OciRegistryAuthSerializer.parse(entry, decodePath(p, key))
       ),
     };
   },

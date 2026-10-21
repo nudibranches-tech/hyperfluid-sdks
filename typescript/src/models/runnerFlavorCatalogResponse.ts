@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type CustomFlavorBoundsDto,
   CustomFlavorBoundsDtoSerializer,
@@ -18,13 +19,24 @@ export interface RunnerFlavorCatalogResponse {
 
 /** Converts `RunnerFlavorCatalogResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RunnerFlavorCatalogResponseSerializer = {
-  parse(json: any): RunnerFlavorCatalogResponse {
+  parse(json: any, path = "$"): RunnerFlavorCatalogResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["custom_bounds", "default_flavor", "flavors"]),
-      customBounds: CustomFlavorBoundsDtoSerializer.parse(json["custom_bounds"]),
-      defaultFlavor: RunnerFlavorNameSerializer.parse(json["default_flavor"]),
-      flavors: json["flavors"].map((item: any) =>
-        RunnerFlavorCatalogEntrySerializer.parse(item)
+      customBounds: CustomFlavorBoundsDtoSerializer.parse(
+        json["custom_bounds"],
+        decodePath(path, "custom_bounds")
+      ),
+      defaultFlavor: RunnerFlavorNameSerializer.parse(
+        json["default_flavor"],
+        decodePath(path, "default_flavor")
+      ),
+      flavors: decodeList(
+        json["flavors"],
+        path,
+        "flavors",
+        (item: any, p: string, i: number) =>
+          RunnerFlavorCatalogEntrySerializer.parse(item, decodePath(p, i))
       ),
     };
   },

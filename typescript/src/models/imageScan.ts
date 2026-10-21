@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ScanStatus, ScanStatusSerializer } from "./scanStatus.js";
 import { type ScanTrigger, ScanTriggerSerializer } from "./scanTrigger.js";
 import {
@@ -36,7 +36,8 @@ export interface ImageScan {
 
 /** Converts `ImageScan` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ImageScanSerializer = {
-  parse(json: any): ImageScan {
+  parse(json: any, path = "$"): ImageScan {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "counts",
@@ -54,23 +55,35 @@ export const ImageScanSerializer = {
         "trigger",
         "updated_at",
       ]),
-      counts: VulnerabilityCountsSerializer.parse(json["counts"]),
-      createdAt: parseDateTime(json["created_at"]),
-      digest: json["digest"],
-      error: json["error"],
-      id: json["id"],
-      registryId: json["registry_id"],
+      counts: VulnerabilityCountsSerializer.parse(
+        json["counts"],
+        decodePath(path, "counts")
+      ),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      digest: decodeString(json["digest"], path, "digest"),
+      error:
+        json["error"] != null
+          ? decodeString(json["error"], path, "error")
+          : json["error"],
+      id: decodeString(json["id"], path, "id"),
+      registryId: decodeString(json["registry_id"], path, "registry_id"),
       report: json["report"],
-      repository: json["repository"],
+      repository: decodeString(json["repository"], path, "repository"),
       scannedAt:
         json["scanned_at"] != null
-          ? parseDateTime(json["scanned_at"])
+          ? decodeDateTime(json["scanned_at"], path, "scanned_at")
           : json["scanned_at"],
-      scannerVersion: json["scanner_version"],
-      severityMax: json["severity_max"],
-      status: ScanStatusSerializer.parse(json["status"]),
-      trigger: ScanTriggerSerializer.parse(json["trigger"]),
-      updatedAt: parseDateTime(json["updated_at"]),
+      scannerVersion:
+        json["scanner_version"] != null
+          ? decodeString(json["scanner_version"], path, "scanner_version")
+          : json["scanner_version"],
+      severityMax:
+        json["severity_max"] != null
+          ? decodeString(json["severity_max"], path, "severity_max")
+          : json["severity_max"],
+      status: ScanStatusSerializer.parse(json["status"], decodePath(path, "status")),
+      trigger: ScanTriggerSerializer.parse(json["trigger"], decodePath(path, "trigger")),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

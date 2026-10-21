@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type CustomDomainDnsRecord,
   CustomDomainDnsRecordSerializer,
@@ -31,7 +32,8 @@ export interface CustomDomainAvailabilityResponse {
 
 /** Converts `CustomDomainAvailabilityResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CustomDomainAvailabilityResponseSerializer = {
-  parse(json: any): CustomDomainAvailabilityResponse {
+  parse(json: any, path = "$"): CustomDomainAvailabilityResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "available",
@@ -43,20 +45,36 @@ export const CustomDomainAvailabilityResponseSerializer = {
         "required_apex",
         "verified_by_apex",
       ]),
-      available: json["available"],
+      available: decodeBoolean(json["available"], path, "available"),
       dnsRecord:
         json["dns_record"] != null
-          ? CustomDomainDnsRecordSerializer.parse(json["dns_record"])
+          ? CustomDomainDnsRecordSerializer.parse(
+              json["dns_record"],
+              decodePath(path, "dns_record")
+            )
           : json["dns_record"],
-      fqdn: json["fqdn"],
+      fqdn: decodeString(json["fqdn"], path, "fqdn"),
       holder:
         json["holder"] != null
-          ? CustomDomainHolderSerializer.parse(json["holder"])
+          ? CustomDomainHolderSerializer.parse(json["holder"], decodePath(path, "holder"))
           : json["holder"],
-      ownershipVerified: json["ownership_verified"],
-      reason: json["reason"],
-      requiredApex: json["required_apex"],
-      verifiedByApex: json["verified_by_apex"],
+      ownershipVerified: decodeBoolean(
+        json["ownership_verified"],
+        path,
+        "ownership_verified"
+      ),
+      reason:
+        json["reason"] != null
+          ? decodeString(json["reason"], path, "reason")
+          : json["reason"],
+      requiredApex:
+        json["required_apex"] != null
+          ? decodeString(json["required_apex"], path, "required_apex")
+          : json["required_apex"],
+      verifiedByApex:
+        json["verified_by_apex"] != null
+          ? decodeString(json["verified_by_apex"], path, "verified_by_apex")
+          : json["verified_by_apex"],
     };
   },
 

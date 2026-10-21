@@ -12,6 +12,7 @@ import {
   type WorkstationRepositoryResponse,
   WorkstationRepositoryResponseSerializer,
 } from "../models/workstationRepositoryResponse.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -37,8 +38,10 @@ export class DevWorkstationsRepositories {
     request.setStyledPathParam("id", id, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) =>
-        json.map((item) => WorkstationRepositoryResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          WorkstationRepositoryResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

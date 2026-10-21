@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Where a ticket stands, from the point of view of who owes the next move.
  *
@@ -20,8 +21,8 @@ export type TicketStatus =
 
 /** Converts `TicketStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TicketStatusSerializer = {
-  parse(json: any): TicketStatus {
-    return json;
+  parse(json: any, path = "$"): TicketStatus {
+    return decodeString(json, path);
   },
 
   serialize(value: TicketStatus): any {

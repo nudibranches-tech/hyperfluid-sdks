@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * What kind of workload a container belongs to, as the operator's inventory
  * classifies it (label-first, then ownerRef-chain — see
@@ -14,7 +15,6 @@ export const WorkloadKind = {
   AppInstance: "AppInstance",
   Pipeline: "Pipeline",
   Airflow: "Airflow",
-  Dagster: "Dagster",
   ComputeDock: "ComputeDock",
   DevWorkstation: "DevWorkstation",
   AiAgent: "AiAgent",
@@ -36,8 +36,8 @@ export type WorkloadKind =
 
 /** Converts `WorkloadKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkloadKindSerializer = {
-  parse(json: any): WorkloadKind {
-    return json;
+  parse(json: any, path = "$"): WorkloadKind {
+    return decodeString(json, path);
   },
 
   serialize(value: WorkloadKind): any {

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type UpdatePipelineConfigRequestGDriveVariant,
   UpdatePipelineConfigRequestGDriveVariantSerializer,
@@ -35,16 +36,17 @@ export type UpdatePipelineConfigRequest =
 
 /** Converts `UpdatePipelineConfigRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdatePipelineConfigRequestSerializer = {
-  parse(json: any): UpdatePipelineConfigRequest {
+  parse(json: any, path = "$"): UpdatePipelineConfigRequest {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "share_point":
         return {
-          ...UpdatePipelineConfigRequestSharePointVariantSerializer.parse(json),
+          ...UpdatePipelineConfigRequestSharePointVariantSerializer.parse(json, path),
           type: "share_point",
         };
       case "g_drive":
         return {
-          ...UpdatePipelineConfigRequestGDriveVariantSerializer.parse(json),
+          ...UpdatePipelineConfigRequestGDriveVariantSerializer.parse(json, path),
           type: "g_drive",
         };
       default:

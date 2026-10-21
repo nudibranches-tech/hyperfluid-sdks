@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreateUser {
   email: string;
@@ -11,7 +12,8 @@ export interface CreateUser {
 
 /** Converts `CreateUser` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateUserSerializer = {
-  parse(json: any): CreateUser {
+  parse(json: any, path = "$"): CreateUser {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "email",
@@ -20,11 +22,14 @@ export const CreateUserSerializer = {
         "oauth_id",
         "organization_id",
       ]),
-      email: json["email"],
-      firstName: json["first_name"],
-      lastName: json["last_name"],
-      oauthId: json["oauth_id"],
-      organizationId: json["organization_id"],
+      email: decodeString(json["email"], path, "email"),
+      firstName: decodeString(json["first_name"], path, "first_name"),
+      lastName: decodeString(json["last_name"], path, "last_name"),
+      oauthId: decodeString(json["oauth_id"], path, "oauth_id"),
+      organizationId:
+        json["organization_id"] != null
+          ? decodeString(json["organization_id"], path, "organization_id")
+          : json["organization_id"],
     };
   },
 

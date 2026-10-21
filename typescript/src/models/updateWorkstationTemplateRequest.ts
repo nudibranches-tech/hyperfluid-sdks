@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type WorkstationToolDto,
   WorkstationToolDtoSerializer,
@@ -29,7 +30,8 @@ export interface UpdateWorkstationTemplateRequest {
 
 /** Converts `UpdateWorkstationTemplateRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateWorkstationTemplateRequestSerializer = {
-  parse(json: any): UpdateWorkstationTemplateRequest {
+  parse(json: any, path = "$"): UpdateWorkstationTemplateRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "baseImage",
@@ -41,17 +43,42 @@ export const UpdateWorkstationTemplateRequestSerializer = {
         "tooling",
         "version",
       ]),
-      baseImage: json["baseImage"],
-      description: json["description"],
-      displayName: json["displayName"],
-      icon: json["icon"],
-      language: json["language"],
-      script: json["script"],
+      baseImage:
+        json["baseImage"] != null
+          ? decodeString(json["baseImage"], path, "baseImage")
+          : json["baseImage"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName:
+        json["displayName"] != null
+          ? decodeString(json["displayName"], path, "displayName")
+          : json["displayName"],
+      icon:
+        json["icon"] != null ? decodeString(json["icon"], path, "icon") : json["icon"],
+      language:
+        json["language"] != null
+          ? decodeString(json["language"], path, "language")
+          : json["language"],
+      script:
+        json["script"] != null
+          ? decodeString(json["script"], path, "script")
+          : json["script"],
       tooling:
         json["tooling"] != null
-          ? json["tooling"].map((item: any) => WorkstationToolDtoSerializer.parse(item))
+          ? decodeList(
+              json["tooling"],
+              path,
+              "tooling",
+              (item: any, p: string, i: number) =>
+                WorkstationToolDtoSerializer.parse(item, decodePath(p, i))
+            )
           : json["tooling"],
-      version: json["version"],
+      version:
+        json["version"] != null
+          ? decodeString(json["version"], path, "version")
+          : json["version"],
     };
   },
 

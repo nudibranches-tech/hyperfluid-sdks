@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreateAppInstanceCrdRequestBody {
   /**
@@ -20,7 +21,8 @@ export interface CreateAppInstanceCrdRequestBody {
 
 /** Converts `CreateAppInstanceCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateAppInstanceCrdRequestBodySerializer = {
-  parse(json: any): CreateAppInstanceCrdRequestBody {
+  parse(json: any, path = "$"): CreateAppInstanceCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "parameters",
@@ -29,9 +31,9 @@ export const CreateAppInstanceCrdRequestBodySerializer = {
         "template_version",
       ]),
       parameters: json["parameters"],
-      slug: json["slug"],
-      templateName: json["template_name"],
-      templateVersion: json["template_version"],
+      slug: decodeString(json["slug"], path, "slug"),
+      templateName: decodeString(json["template_name"], path, "template_name"),
+      templateVersion: decodeString(json["template_version"], path, "template_version"),
     };
   },
 

@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /** Iceberg table metadata stored in Hyperfluid */
 export interface IcebergTableMetadata {
   createdAt: Date;
@@ -14,7 +14,8 @@ export interface IcebergTableMetadata {
 
 /** Converts `IcebergTableMetadata` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IcebergTableMetadataSerializer = {
-  parse(json: any): IcebergTableMetadata {
+  parse(json: any, path = "$"): IcebergTableMetadata {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -25,13 +26,13 @@ export const IcebergTableMetadataSerializer = {
         "table_name",
         "updated_at",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      creatorId: json["creator_id"],
-      ddlStatement: json["ddl_statement"],
-      id: json["id"],
-      schemaId: json["schema_id"],
-      tableName: json["table_name"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      creatorId: decodeString(json["creator_id"], path, "creator_id"),
+      ddlStatement: decodeString(json["ddl_statement"], path, "ddl_statement"),
+      id: decodeString(json["id"], path, "id"),
+      schemaId: decodeString(json["schema_id"], path, "schema_id"),
+      tableName: decodeString(json["table_name"], path, "table_name"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

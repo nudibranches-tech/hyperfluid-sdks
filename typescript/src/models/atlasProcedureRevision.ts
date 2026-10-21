@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type AtlasSaveEntry, AtlasSaveEntrySerializer } from "./atlasSaveEntry.js";
 
 export interface AtlasProcedureRevision {
@@ -12,13 +18,20 @@ export interface AtlasProcedureRevision {
 
 /** Converts `AtlasProcedureRevision` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasProcedureRevisionSerializer = {
-  parse(json: any): AtlasProcedureRevision {
+  parse(json: any, path = "$"): AtlasProcedureRevision {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["actor_id", "content", "created_at", "revision"]),
-      actorId: json["actor_id"],
-      content: AtlasSaveEntrySerializer.parse(json["content"]),
-      createdAt: parseDateTime(json["created_at"]),
-      revision: json["revision"],
+      actorId:
+        json["actor_id"] != null
+          ? decodeString(json["actor_id"], path, "actor_id")
+          : json["actor_id"],
+      content: AtlasSaveEntrySerializer.parse(
+        json["content"],
+        decodePath(path, "content")
+      ),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      revision: decodeInteger(json["revision"], path, "revision"),
     };
   },
 

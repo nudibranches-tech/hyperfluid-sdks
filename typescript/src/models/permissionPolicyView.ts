@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeList, decodeObject, decodePath } from "../decode.js";
 import { type PolicyPreset, PolicyPresetSerializer } from "./policyPreset.js";
 import { type ToolPermission, ToolPermissionSerializer } from "./toolPermission.js";
 /**
@@ -22,12 +23,15 @@ export interface PermissionPolicyView {
 
 /** Converts `PermissionPolicyView` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PermissionPolicyViewSerializer = {
-  parse(json: any): PermissionPolicyView {
+  parse(json: any, path = "$"): PermissionPolicyView {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["allow_all", "preset", "tools"]),
-      allowAll: json["allow_all"],
-      preset: PolicyPresetSerializer.parse(json["preset"]),
-      tools: json["tools"].map((item: any) => ToolPermissionSerializer.parse(item)),
+      allowAll: decodeBoolean(json["allow_all"], path, "allow_all"),
+      preset: PolicyPresetSerializer.parse(json["preset"], decodePath(path, "preset")),
+      tools: decodeList(json["tools"], path, "tools", (item: any, p: string, i: number) =>
+        ToolPermissionSerializer.parse(item, decodePath(p, i))
+      ),
     };
   },
 

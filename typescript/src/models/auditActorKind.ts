@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Which kind of principal an audited `oauth_id` resolved to. `Platform` is a
  * client the operator provisioned for the platform's own components in the
@@ -18,8 +19,8 @@ export type AuditActorKind =
 
 /** Converts `AuditActorKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditActorKindSerializer = {
-  parse(json: any): AuditActorKind {
-    return json;
+  parse(json: any, path = "$"): AuditActorKind {
+    return decodeString(json, path);
   },
 
   serialize(value: AuditActorKind): any {

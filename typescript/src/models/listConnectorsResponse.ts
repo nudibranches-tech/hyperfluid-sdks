@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type ConnectorDescriptorResponse,
   ConnectorDescriptorResponseSerializer,
@@ -11,11 +12,16 @@ export interface ListConnectorsResponse {
 
 /** Converts `ListConnectorsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ListConnectorsResponseSerializer = {
-  parse(json: any): ListConnectorsResponse {
+  parse(json: any, path = "$"): ListConnectorsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["connectors"]),
-      connectors: json["connectors"].map((item: any) =>
-        ConnectorDescriptorResponseSerializer.parse(item)
+      connectors: decodeList(
+        json["connectors"],
+        path,
+        "connectors",
+        (item: any, p: string, i: number) =>
+          ConnectorDescriptorResponseSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type InboundEmailSourceConfigImapVariant,
   InboundEmailSourceConfigImapVariantSerializer,
@@ -17,11 +18,12 @@ export type InboundEmailSourceConfig = InboundEmailSourceConfigImap;
 
 /** Converts `InboundEmailSourceConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const InboundEmailSourceConfigSerializer = {
-  parse(json: any): InboundEmailSourceConfig {
+  parse(json: any, path = "$"): InboundEmailSourceConfig {
+    decodeObject(json, path);
     switch (json["transport"]) {
       case "imap":
         return {
-          ...InboundEmailSourceConfigImapVariantSerializer.parse(json),
+          ...InboundEmailSourceConfigImapVariantSerializer.parse(json, path),
           transport: "imap",
         };
       default:

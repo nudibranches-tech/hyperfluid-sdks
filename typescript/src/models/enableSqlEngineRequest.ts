@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * Request body for `POST /api/v1/harbors/{harbor_id}/sql-engine/enable`.
  *
@@ -53,7 +54,8 @@ export interface EnableSqlEngineRequest {
 
 /** Converts `EnableSqlEngineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const EnableSqlEngineRequestSerializer = {
-  parse(json: any): EnableSqlEngineRequest {
+  parse(json: any, path = "$"): EnableSqlEngineRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bucket_name",
@@ -64,13 +66,28 @@ export const EnableSqlEngineRequestSerializer = {
         "slug",
         "worker_replicas",
       ]),
-      bucketName: json["bucket_name"],
-      catalogName: json["catalog_name"],
-      exposeToInternet: json["expose_to_internet"],
-      name: json["name"],
-      seedDemoCatalog: json["seed_demo_catalog"],
-      slug: json["slug"],
-      workerReplicas: json["worker_replicas"],
+      bucketName:
+        json["bucket_name"] != null
+          ? decodeString(json["bucket_name"], path, "bucket_name")
+          : undefined,
+      catalogName:
+        json["catalog_name"] != null
+          ? decodeString(json["catalog_name"], path, "catalog_name")
+          : undefined,
+      exposeToInternet:
+        json["expose_to_internet"] != null
+          ? decodeBoolean(json["expose_to_internet"], path, "expose_to_internet")
+          : json["expose_to_internet"],
+      name: decodeString(json["name"], path, "name"),
+      seedDemoCatalog:
+        json["seed_demo_catalog"] != null
+          ? decodeBoolean(json["seed_demo_catalog"], path, "seed_demo_catalog")
+          : undefined,
+      slug: decodeString(json["slug"], path, "slug"),
+      workerReplicas:
+        json["worker_replicas"] != null
+          ? decodeInteger(json["worker_replicas"], path, "worker_replicas")
+          : undefined,
     };
   },
 

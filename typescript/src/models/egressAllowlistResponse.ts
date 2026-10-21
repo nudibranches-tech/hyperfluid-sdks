@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /** An `EgressAllowlist` CR as returned by the harbor-scoped egress-allowlists API. */
 export interface EgressAllowlistResponse {
   /**
@@ -20,7 +21,8 @@ export interface EgressAllowlistResponse {
 
 /** Converts `EgressAllowlistResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const EgressAllowlistResponseSerializer = {
-  parse(json: any): EgressAllowlistResponse {
+  parse(json: any, path = "$"): EgressAllowlistResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -29,11 +31,22 @@ export const EgressAllowlistResponseSerializer = {
         "fqdns",
         "name",
       ]),
-      createdAt: json["created_at"],
-      description: json["description"],
-      displayName: json["display_name"],
-      fqdns: json["fqdns"],
-      name: json["name"],
+      createdAt:
+        json["created_at"] != null
+          ? decodeString(json["created_at"], path, "created_at")
+          : json["created_at"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName:
+        json["display_name"] != null
+          ? decodeString(json["display_name"], path, "display_name")
+          : json["display_name"],
+      fqdns: decodeList(json["fqdns"], path, "fqdns", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

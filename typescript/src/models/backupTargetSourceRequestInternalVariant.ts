@@ -1,15 +1,18 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
- * Backup written to the harbor's default per-org Ceph bucket. The operator
- * resolves the endpoint, bucket name, and credentials at reconcile time from
- * the OrgStorage → HarborStorageBinding chain. The named HFBucket CR must
- * exist in the harbor's org namespace.
+ * Backup written to a bucket of this environment, on whichever storage
+ * backend the bucket lives. The operator resolves the endpoint, bucket
+ * name, and credentials at reconcile time, through the bucket's own
+ * storage gateway. The bucket must already exist, belong to this
+ * environment, and sit on a backend the organization's grant covers for
+ * it (403 otherwise).
  */
 export interface BackupTargetSourceRequestInternalVariant {
   /**
-   * Name of the HFBucket CR in the harbor's org namespace
-   * (e.g. `"my-harbor-backup"`). The bucket must already exist.
+   * The bucket's object name (e.g. `"my-harbor-backup"`), as the
+   * bucket routes and `HFBucket` name it. The bucket must already exist.
    */
   bucketName: string;
   mode: "internal";
@@ -17,11 +20,15 @@ export interface BackupTargetSourceRequestInternalVariant {
 
 /** Converts `BackupTargetSourceRequestInternalVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BackupTargetSourceRequestInternalVariantSerializer = {
-  parse(json: any): BackupTargetSourceRequestInternalVariant {
+  parse(json: any, path = "$"): BackupTargetSourceRequestInternalVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["bucket_name", "mode"]),
-      bucketName: json["bucket_name"],
-      mode: json["mode"] ?? "internal",
+      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
+      mode:
+        json["mode"] != null
+          ? (decodeString(json["mode"], path, "mode") as "internal")
+          : "internal",
     };
   },
 

@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type Finding, FindingSerializer } from "./finding.js";
 import { type FixableCounts, FixableCountsSerializer } from "./fixableCounts.js";
 import { type ScanState, ScanStateSerializer } from "./scanState.js";
@@ -39,7 +46,8 @@ export interface ImageScanDetail {
 
 /** Converts `ImageScanDetail` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ImageScanDetailSerializer = {
-  parse(json: any): ImageScanDetail {
+  parse(json: any, path = "$"): ImageScanDetail {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "counts",
@@ -59,30 +67,74 @@ export const ImageScanDetailSerializer = {
         "trigger",
         "vuln_db_updated_at",
       ]),
-      counts: VulnerabilityCountsSerializer.parse(json["counts"]),
-      digest: json["digest"],
-      error: json["error"],
+      counts: VulnerabilityCountsSerializer.parse(
+        json["counts"],
+        decodePath(path, "counts")
+      ),
+      digest: decodeString(json["digest"], path, "digest"),
+      error:
+        json["error"] != null
+          ? decodeString(json["error"], path, "error")
+          : json["error"],
       findings:
         json["findings"] != null
-          ? json["findings"].map((item: any) => FindingSerializer.parse(item))
+          ? decodeList(
+              json["findings"],
+              path,
+              "findings",
+              (item: any, p: string, i: number) =>
+                FindingSerializer.parse(item, decodePath(p, i))
+            )
           : json["findings"],
-      findingsTruncated: json["findings_truncated"],
-      fixable: FixableCountsSerializer.parse(json["fixable"]),
-      imageRef: json["image_ref"],
-      runningIn: json["running_in"].map((item: any) => WorkloadRefSerializer.parse(item)),
-      scanState: ScanStateSerializer.parse(json["scan_state"]),
+      findingsTruncated: decodeBoolean(
+        json["findings_truncated"],
+        path,
+        "findings_truncated"
+      ),
+      fixable: FixableCountsSerializer.parse(
+        json["fixable"],
+        decodePath(path, "fixable")
+      ),
+      imageRef: decodeString(json["image_ref"], path, "image_ref"),
+      runningIn: decodeList(
+        json["running_in"],
+        path,
+        "running_in",
+        (item: any, p: string, i: number) =>
+          WorkloadRefSerializer.parse(item, decodePath(p, i))
+      ),
+      scanState: ScanStateSerializer.parse(
+        json["scan_state"],
+        decodePath(path, "scan_state")
+      ),
       scannedAt:
         json["scanned_at"] != null
-          ? parseDateTime(json["scanned_at"])
+          ? decodeDateTime(json["scanned_at"], path, "scanned_at")
           : json["scanned_at"],
-      scannerVersion: json["scanner_version"],
-      severityMax: json["severity_max"],
-      sharedFromRegistryScan: json["shared_from_registry_scan"],
-      status: ScanStatusSerializer.parse(json["status"]),
-      trigger: WorkloadScanTriggerSerializer.parse(json["trigger"]),
+      scannerVersion:
+        json["scanner_version"] != null
+          ? decodeString(json["scanner_version"], path, "scanner_version")
+          : json["scanner_version"],
+      severityMax:
+        json["severity_max"] != null
+          ? decodeString(json["severity_max"], path, "severity_max")
+          : json["severity_max"],
+      sharedFromRegistryScan:
+        json["shared_from_registry_scan"] != null
+          ? decodeBoolean(
+              json["shared_from_registry_scan"],
+              path,
+              "shared_from_registry_scan"
+            )
+          : undefined,
+      status: ScanStatusSerializer.parse(json["status"], decodePath(path, "status")),
+      trigger: WorkloadScanTriggerSerializer.parse(
+        json["trigger"],
+        decodePath(path, "trigger")
+      ),
       vulnDbUpdatedAt:
         json["vuln_db_updated_at"] != null
-          ? parseDateTime(json["vuln_db_updated_at"])
+          ? decodeDateTime(json["vuln_db_updated_at"], path, "vuln_db_updated_at")
           : json["vuln_db_updated_at"],
     };
   },

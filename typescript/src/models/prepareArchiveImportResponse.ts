@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type PrepareArchiveImportResponseMultipartVariant,
   PrepareArchiveImportResponseMultipartVariantSerializer,
@@ -23,16 +24,17 @@ export type PrepareArchiveImportResponse =
 
 /** Converts `PrepareArchiveImportResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PrepareArchiveImportResponseSerializer = {
-  parse(json: any): PrepareArchiveImportResponse {
+  parse(json: any, path = "$"): PrepareArchiveImportResponse {
+    decodeObject(json, path);
     switch (json["upload_type"]) {
       case "simple":
         return {
-          ...PrepareArchiveImportResponseSimpleVariantSerializer.parse(json),
+          ...PrepareArchiveImportResponseSimpleVariantSerializer.parse(json, path),
           uploadType: "simple",
         };
       case "multipart":
         return {
-          ...PrepareArchiveImportResponseMultipartVariantSerializer.parse(json),
+          ...PrepareArchiveImportResponseMultipartVariantSerializer.parse(json, path),
           uploadType: "multipart",
         };
       default:

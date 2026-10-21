@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ActionParameter, ActionParameterSerializer } from "./actionParameter.js";
 /**
  * A governed, parameterized write-back to an object type's backing Iceberg
@@ -31,7 +37,8 @@ export interface ActionType {
 
 /** Converts `ActionType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ActionTypeSerializer = {
-  parse(json: any): ActionType {
+  parse(json: any, path = "$"): ActionType {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "api_name",
@@ -46,19 +53,26 @@ export const ActionTypeSerializer = {
         "parameters",
         "updated_at",
       ]),
-      apiName: json["api_name"],
-      createdAt: parseDateTime(json["created_at"]),
-      creatorId: json["creator_id"],
-      description: json["description"],
-      displayName: json["display_name"],
-      id: json["id"],
-      objectTypeId: json["object_type_id"],
-      operation: json["operation"],
-      organizationId: json["organization_id"],
-      parameters: json["parameters"].map((item: any) =>
-        ActionParameterSerializer.parse(item)
+      apiName: decodeString(json["api_name"], path, "api_name"),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      creatorId: decodeString(json["creator_id"], path, "creator_id"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName: decodeString(json["display_name"], path, "display_name"),
+      id: decodeString(json["id"], path, "id"),
+      objectTypeId: decodeString(json["object_type_id"], path, "object_type_id"),
+      operation: decodeString(json["operation"], path, "operation"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      parameters: decodeList(
+        json["parameters"],
+        path,
+        "parameters",
+        (item: any, p: string, i: number) =>
+          ActionParameterSerializer.parse(item, decodePath(p, i))
       ),
-      updatedAt: parseDateTime(json["updated_at"]),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

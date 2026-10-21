@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type PermissionLevel, PermissionLevelSerializer } from "./permissionLevel.js";
 
 export interface CreateAirflowConnectionRequest {
@@ -48,7 +49,8 @@ export interface CreateAirflowConnectionRequest {
 
 /** Converts `CreateAirflowConnectionRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateAirflowConnectionRequestSerializer = {
-  parse(json: any): CreateAirflowConnectionRequest {
+  parse(json: any, path = "$"): CreateAirflowConnectionRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bucket_ref",
@@ -58,15 +60,30 @@ export const CreateAirflowConnectionRequestSerializer = {
         "permission_level",
         "trino_ref",
       ]),
-      bucketRef: json["bucket_ref"],
-      catalog: json["catalog"],
-      connId: json["conn_id"],
-      managedPostgresqlRef: json["managed_postgresql_ref"],
+      bucketRef:
+        json["bucket_ref"] != null
+          ? decodeString(json["bucket_ref"], path, "bucket_ref")
+          : json["bucket_ref"],
+      catalog:
+        json["catalog"] != null
+          ? decodeString(json["catalog"], path, "catalog")
+          : json["catalog"],
+      connId: decodeString(json["conn_id"], path, "conn_id"),
+      managedPostgresqlRef:
+        json["managed_postgresql_ref"] != null
+          ? decodeString(json["managed_postgresql_ref"], path, "managed_postgresql_ref")
+          : json["managed_postgresql_ref"],
       permissionLevel:
         json["permission_level"] != null
-          ? PermissionLevelSerializer.parse(json["permission_level"])
+          ? PermissionLevelSerializer.parse(
+              json["permission_level"],
+              decodePath(path, "permission_level")
+            )
           : json["permission_level"],
-      trinoRef: json["trino_ref"],
+      trinoRef:
+        json["trino_ref"] != null
+          ? decodeString(json["trino_ref"], path, "trino_ref")
+          : json["trino_ref"],
     };
   },
 

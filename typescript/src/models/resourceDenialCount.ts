@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Count of denials for a resource. */
 export interface ResourceDenialCount {
   count: number;
@@ -8,11 +9,12 @@ export interface ResourceDenialCount {
 
 /** Converts `ResourceDenialCount` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceDenialCountSerializer = {
-  parse(json: any): ResourceDenialCount {
+  parse(json: any, path = "$"): ResourceDenialCount {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["count", "resource_path"]),
-      count: json["count"],
-      resourcePath: json["resource_path"],
+      count: decodeInteger(json["count"], path, "count"),
+      resourcePath: decodeString(json["resource_path"], path, "resource_path"),
     };
   },
 

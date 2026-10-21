@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** CPU / memory quantity for a single resource axis (e.g. "500m", "256Mi"). */
 export interface ResourceSpec {
   /** CPU quantity (e.g. "250m", "1") */
@@ -10,11 +11,15 @@ export interface ResourceSpec {
 
 /** Converts `ResourceSpec` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceSpecSerializer = {
-  parse(json: any): ResourceSpec {
+  parse(json: any, path = "$"): ResourceSpec {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["cpu", "memory"]),
-      cpu: json["cpu"],
-      memory: json["memory"],
+      cpu: json["cpu"] != null ? decodeString(json["cpu"], path, "cpu") : json["cpu"],
+      memory:
+        json["memory"] != null
+          ? decodeString(json["memory"], path, "memory")
+          : json["memory"],
     };
   },
 

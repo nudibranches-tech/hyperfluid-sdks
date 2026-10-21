@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ResourceTier, ResourceTierSerializer } from "./resourceTier.js";
 /**
  * One row of the tier catalog: everything `ResourceTier::to_resource_requirements`
@@ -32,7 +33,8 @@ export interface ResourceTierCatalogEntry {
 
 /** Converts `ResourceTierCatalogEntry` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceTierCatalogEntrySerializer = {
-  parse(json: any): ResourceTierCatalogEntry {
+  parse(json: any, path = "$"): ResourceTierCatalogEntry {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bonus_cpu_millis",
@@ -42,12 +44,20 @@ export const ResourceTierCatalogEntrySerializer = {
         "memory",
         "tier",
       ]),
-      bonusCpuMillis: json["bonus_cpu_millis"],
-      cpuLimitMillis: json["cpu_limit_millis"],
-      cpuRequestMillis: json["cpu_request_millis"],
-      entitlementCpuMillis: json["entitlement_cpu_millis"],
-      memory: json["memory"],
-      tier: ResourceTierSerializer.parse(json["tier"]),
+      bonusCpuMillis: decodeInteger(json["bonus_cpu_millis"], path, "bonus_cpu_millis"),
+      cpuLimitMillis: decodeInteger(json["cpu_limit_millis"], path, "cpu_limit_millis"),
+      cpuRequestMillis: decodeInteger(
+        json["cpu_request_millis"],
+        path,
+        "cpu_request_millis"
+      ),
+      entitlementCpuMillis: decodeInteger(
+        json["entitlement_cpu_millis"],
+        path,
+        "entitlement_cpu_millis"
+      ),
+      memory: decodeString(json["memory"], path, "memory"),
+      tier: ResourceTierSerializer.parse(json["tier"], decodePath(path, "tier")),
     };
   },
 

@@ -4,6 +4,7 @@ import {
   type SharedModelResponse,
   SharedModelResponseSerializer,
 } from "../models/sharedModelResponse.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -22,7 +23,10 @@ export class SharedModels {
 
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => SharedModelResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          SharedModelResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const PipelineRunStatus = {
   Pending: "pending",
@@ -12,8 +13,8 @@ export type PipelineRunStatus =
 
 /** Converts `PipelineRunStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineRunStatusSerializer = {
-  parse(json: any): PipelineRunStatus {
-    return json;
+  parse(json: any, path = "$"): PipelineRunStatus {
+    return decodeString(json, path);
   },
 
   serialize(value: PipelineRunStatus): any {

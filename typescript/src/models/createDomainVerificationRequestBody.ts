@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreateDomainVerificationRequestBody {
   /**
@@ -11,10 +12,11 @@ export interface CreateDomainVerificationRequestBody {
 
 /** Converts `CreateDomainVerificationRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateDomainVerificationRequestBodySerializer = {
-  parse(json: any): CreateDomainVerificationRequestBody {
+  parse(json: any, path = "$"): CreateDomainVerificationRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["apex"]),
-      apex: json["apex"],
+      apex: decodeString(json["apex"], path, "apex"),
     };
   },
 

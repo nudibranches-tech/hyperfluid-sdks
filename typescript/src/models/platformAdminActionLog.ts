@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeMap, decodeObject, decodeString } from "../decode.js";
 /**
  * Audit payload for a cockpit mutation. `actor` is the platform admin's
  * email (fallback: Keycloak sub); `action` is a stable machine key
@@ -16,12 +17,13 @@ export interface PlatformAdminActionLog {
 
 /** Converts `PlatformAdminActionLog` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PlatformAdminActionLogSerializer = {
-  parse(json: any): PlatformAdminActionLog {
+  parse(json: any, path = "$"): PlatformAdminActionLog {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["action", "actor", "details"]),
-      action: json["action"],
-      actor: json["actor"],
-      details: json["details"],
+      action: decodeString(json["action"], path, "action"),
+      actor: decodeString(json["actor"], path, "actor"),
+      details: decodeMap(json["details"], path, "details", (entry: any) => entry),
     };
   },
 

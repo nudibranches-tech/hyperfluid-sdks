@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeMap,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface KafkaHfTopicResponse {
   config: { [key: string]: string };
@@ -20,7 +26,8 @@ export interface KafkaHfTopicResponse {
 
 /** Converts `KafkaHfTopicResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const KafkaHfTopicResponseSerializer = {
-  parse(json: any): KafkaHfTopicResponse {
+  parse(json: any, path = "$"): KafkaHfTopicResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "config",
@@ -37,19 +44,39 @@ export const KafkaHfTopicResponseSerializer = {
         "topic_id",
         "updated_at",
       ]),
-      config: json["config"],
-      createdAt: parseDateTime(json["created_at"]),
-      id: json["id"],
-      kafkaServiceId: json["kafka_service_id"],
-      message: json["message"],
-      name: json["name"],
-      observedPartitions: json["observed_partitions"],
-      observedReplicas: json["observed_replicas"],
-      partitions: json["partitions"],
-      replicas: json["replicas"],
-      status: json["status"],
-      topicId: json["topic_id"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      config: decodeMap(
+        json["config"],
+        path,
+        "config",
+        (entry: any, p: string, key: string) => decodeString(entry, p, key)
+      ),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      id: decodeString(json["id"], path, "id"),
+      kafkaServiceId: decodeString(json["kafka_service_id"], path, "kafka_service_id"),
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      name: decodeString(json["name"], path, "name"),
+      observedPartitions:
+        json["observed_partitions"] != null
+          ? decodeInteger(json["observed_partitions"], path, "observed_partitions")
+          : json["observed_partitions"],
+      observedReplicas:
+        json["observed_replicas"] != null
+          ? decodeInteger(json["observed_replicas"], path, "observed_replicas")
+          : json["observed_replicas"],
+      partitions: decodeInteger(json["partitions"], path, "partitions"),
+      replicas:
+        json["replicas"] != null
+          ? decodeInteger(json["replicas"], path, "replicas")
+          : json["replicas"],
+      status: decodeString(json["status"], path, "status"),
+      topicId:
+        json["topic_id"] != null
+          ? decodeString(json["topic_id"], path, "topic_id")
+          : json["topic_id"],
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Connector kind — the non-blocking management-UI-facing catalog variants.
  *
@@ -31,8 +32,8 @@ export type DataDockCatalogKind =
 
 /** Converts `DataDockCatalogKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockCatalogKindSerializer = {
-  parse(json: any): DataDockCatalogKind {
-    return json;
+  parse(json: any, path = "$"): DataDockCatalogKind {
+    return decodeString(json, path);
   },
 
   serialize(value: DataDockCatalogKind): any {

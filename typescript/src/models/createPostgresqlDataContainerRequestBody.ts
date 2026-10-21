@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreatePostgresqlDataContainerRequestBody {
   dataDockId: string;
@@ -16,12 +17,17 @@ export interface CreatePostgresqlDataContainerRequestBody {
 
 /** Converts `CreatePostgresqlDataContainerRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePostgresqlDataContainerRequestBodySerializer = {
-  parse(json: any): CreatePostgresqlDataContainerRequestBody {
+  parse(json: any, path = "$"): CreatePostgresqlDataContainerRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data_dock_id", "managed_postgresql_user_id", "name"]),
-      dataDockId: json["data_dock_id"],
-      managedPostgresqlUserId: json["managed_postgresql_user_id"],
-      name: json["name"],
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      managedPostgresqlUserId: decodeString(
+        json["managed_postgresql_user_id"],
+        path,
+        "managed_postgresql_user_id"
+      ),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

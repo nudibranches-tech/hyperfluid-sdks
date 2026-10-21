@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type SkillRegistryRefDto,
   SkillRegistryRefDtoSerializer,
 } from "./skillRegistryRefDto.js";
@@ -30,7 +37,7 @@ export interface CreateDevWorkstationRequest {
   harborId: string;
   /**
    * Provider-qualified opencode model id the agent defaults to, e.g.
-   * `deepseek/deepseek-chat` or `anthropic/claude-3.5-sonnet`. When omitted,
+   * `<provider>/<model>`. When omitted,
    * the workstation entrypoint's curated default for the provider applies.
    */
   inferenceModel?: string | null | undefined;
@@ -121,7 +128,8 @@ export interface CreateDevWorkstationRequest {
 
 /** Converts `CreateDevWorkstationRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateDevWorkstationRequestSerializer = {
-  parse(json: any): CreateDevWorkstationRequest {
+  parse(json: any, path = "$"): CreateDevWorkstationRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "additional_repositories",
@@ -147,34 +155,106 @@ export const CreateDevWorkstationRequestSerializer = {
       ]),
       additionalRepositories:
         json["additional_repositories"] != null
-          ? json["additional_repositories"].map((item: any) =>
-              WorkstationRepositoryInputSerializer.parse(item)
+          ? decodeList(
+              json["additional_repositories"],
+              path,
+              "additional_repositories",
+              (item: any, p: string, i: number) =>
+                WorkstationRepositoryInputSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
-      allowlists: json["allowlists"],
-      egressProfile: json["egress_profile"],
-      extraFqdns: json["extra_fqdns"],
-      harborId: json["harbor_id"],
-      inferenceModel: json["inference_model"],
-      inferenceProvider: json["inference_provider"],
-      llmProviders: json["llm_providers"],
-      name: json["name"],
-      ociEnabled: json["oci_enabled"],
-      ociStoreSize: json["oci_store_size"],
-      openrouterKeySecretId: json["openrouter_key_secret_id"],
-      repoProvider: json["repo_provider"],
-      repoRef: json["repo_ref"],
-      repoUrl: json["repo_url"],
-      scmSecretId: json["scm_secret_id"],
-      serviceAccountId: json["service_account_id"],
+      allowlists:
+        json["allowlists"] != null
+          ? decodeList(
+              json["allowlists"],
+              path,
+              "allowlists",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      egressProfile:
+        json["egress_profile"] != null
+          ? decodeString(json["egress_profile"], path, "egress_profile")
+          : json["egress_profile"],
+      extraFqdns:
+        json["extra_fqdns"] != null
+          ? decodeList(
+              json["extra_fqdns"],
+              path,
+              "extra_fqdns",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      inferenceModel:
+        json["inference_model"] != null
+          ? decodeString(json["inference_model"], path, "inference_model")
+          : json["inference_model"],
+      inferenceProvider:
+        json["inference_provider"] != null
+          ? decodeString(json["inference_provider"], path, "inference_provider")
+          : json["inference_provider"],
+      llmProviders:
+        json["llm_providers"] != null
+          ? decodeList(
+              json["llm_providers"],
+              path,
+              "llm_providers",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["llm_providers"],
+      name: decodeString(json["name"], path, "name"),
+      ociEnabled:
+        json["oci_enabled"] != null
+          ? decodeBoolean(json["oci_enabled"], path, "oci_enabled")
+          : json["oci_enabled"],
+      ociStoreSize:
+        json["oci_store_size"] != null
+          ? decodeString(json["oci_store_size"], path, "oci_store_size")
+          : json["oci_store_size"],
+      openrouterKeySecretId:
+        json["openrouter_key_secret_id"] != null
+          ? decodeString(
+              json["openrouter_key_secret_id"],
+              path,
+              "openrouter_key_secret_id"
+            )
+          : json["openrouter_key_secret_id"],
+      repoProvider:
+        json["repo_provider"] != null
+          ? decodeString(json["repo_provider"], path, "repo_provider")
+          : json["repo_provider"],
+      repoRef:
+        json["repo_ref"] != null
+          ? decodeString(json["repo_ref"], path, "repo_ref")
+          : json["repo_ref"],
+      repoUrl: decodeString(json["repo_url"], path, "repo_url"),
+      scmSecretId:
+        json["scm_secret_id"] != null
+          ? decodeString(json["scm_secret_id"], path, "scm_secret_id")
+          : json["scm_secret_id"],
+      serviceAccountId:
+        json["service_account_id"] != null
+          ? decodeString(json["service_account_id"], path, "service_account_id")
+          : json["service_account_id"],
       skillRegistries:
         json["skill_registries"] != null
-          ? json["skill_registries"].map((item: any) =>
-              SkillRegistryRefDtoSerializer.parse(item)
+          ? decodeList(
+              json["skill_registries"],
+              path,
+              "skill_registries",
+              (item: any, p: string, i: number) =>
+                SkillRegistryRefDtoSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
-      templateRef: json["template_ref"],
-      templateVersion: json["template_version"],
+      templateRef:
+        json["template_ref"] != null
+          ? decodeString(json["template_ref"], path, "template_ref")
+          : json["template_ref"],
+      templateVersion:
+        json["template_version"] != null
+          ? decodeString(json["template_version"], path, "template_version")
+          : json["template_version"],
     };
   },
 

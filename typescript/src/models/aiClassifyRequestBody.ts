@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /** Request for AI classification. */
 export interface AiClassifyRequestBody {
   dataDockId: string;
@@ -11,12 +12,21 @@ export interface AiClassifyRequestBody {
 
 /** Converts `AiClassifyRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiClassifyRequestBodySerializer = {
-  parse(json: any): AiClassifyRequestBody {
+  parse(json: any, path = "$"): AiClassifyRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data_dock_id", "model_name", "table_fqdns"]),
-      dataDockId: json["data_dock_id"],
-      modelName: json["model_name"],
-      tableFqdns: json["table_fqdns"],
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      modelName:
+        json["model_name"] != null
+          ? decodeString(json["model_name"], path, "model_name")
+          : json["model_name"],
+      tableFqdns: decodeList(
+        json["table_fqdns"],
+        path,
+        "table_fqdns",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

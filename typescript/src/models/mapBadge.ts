@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ScanState, ScanStateSerializer } from "./scanState.js";
 import { type WorkloadKind, WorkloadKindSerializer } from "./workloadKind.js";
 
@@ -23,7 +30,8 @@ export interface MapBadge {
 
 /** Converts `MapBadge` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MapBadgeSerializer = {
-  parse(json: any): MapBadge {
+  parse(json: any, path = "$"): MapBadge {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "critical",
@@ -36,15 +44,21 @@ export const MapBadgeSerializer = {
         "scan_state",
         "severity_max",
       ]),
-      critical: json["critical"],
-      exposed: json["exposed"],
-      fixable: json["fixable"],
-      fixableHigh: json["fixable_high"],
-      high: json["high"],
-      kind: WorkloadKindSerializer.parse(json["kind"]),
-      name: json["name"],
-      scanState: ScanStateSerializer.parse(json["scan_state"]),
-      severityMax: json["severity_max"],
+      critical: decodeInteger(json["critical"], path, "critical"),
+      exposed: decodeBoolean(json["exposed"], path, "exposed"),
+      fixable: decodeInteger(json["fixable"], path, "fixable"),
+      fixableHigh: decodeInteger(json["fixable_high"], path, "fixable_high"),
+      high: decodeInteger(json["high"], path, "high"),
+      kind: WorkloadKindSerializer.parse(json["kind"], decodePath(path, "kind")),
+      name: decodeString(json["name"], path, "name"),
+      scanState: ScanStateSerializer.parse(
+        json["scan_state"],
+        decodePath(path, "scan_state")
+      ),
+      severityMax:
+        json["severity_max"] != null
+          ? decodeString(json["severity_max"], path, "severity_max")
+          : json["severity_max"],
     };
   },
 

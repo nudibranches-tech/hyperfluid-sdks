@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Compression wrapped around the dump. Absent means `none`. */
 export const ManagedPostgresqlImportCompression = {
   None: "none",
@@ -10,8 +11,8 @@ export type ManagedPostgresqlImportCompression =
 
 /** Converts `ManagedPostgresqlImportCompression` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlImportCompressionSerializer = {
-  parse(json: any): ManagedPostgresqlImportCompression {
-    return json;
+  parse(json: any, path = "$"): ManagedPostgresqlImportCompression {
+    return decodeString(json, path);
   },
 
   serialize(value: ManagedPostgresqlImportCompression): any {

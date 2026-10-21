@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type TestImagePullFailure,
   TestImagePullFailureSerializer,
@@ -29,15 +30,22 @@ export interface TestImagePullResponse {
 
 /** Converts `TestImagePullResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TestImagePullResponseSerializer = {
-  parse(json: any): TestImagePullResponse {
+  parse(json: any, path = "$"): TestImagePullResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["failure", "ok", "resolved_digest"]),
       failure:
         json["failure"] != null
-          ? TestImagePullFailureSerializer.parse(json["failure"])
+          ? TestImagePullFailureSerializer.parse(
+              json["failure"],
+              decodePath(path, "failure")
+            )
           : json["failure"],
-      ok: json["ok"],
-      resolvedDigest: json["resolved_digest"],
+      ok: decodeBoolean(json["ok"], path, "ok"),
+      resolvedDigest:
+        json["resolved_digest"] != null
+          ? decodeString(json["resolved_digest"], path, "resolved_digest")
+          : json["resolved_digest"],
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * One point of the consumption-over-time series, for a single principal.
  *
@@ -20,7 +21,8 @@ export interface PrincipalUsageTimePoint {
 
 /** Converts `PrincipalUsageTimePoint` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PrincipalUsageTimePointSerializer = {
-  parse(json: any): PrincipalUsageTimePoint {
+  parse(json: any, path = "$"): PrincipalUsageTimePoint {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "input_tokens",
@@ -31,13 +33,17 @@ export const PrincipalUsageTimePointSerializer = {
         "principal_type",
         "ts",
       ]),
-      inputTokens: json["input_tokens"],
-      keyPrefix: json["key_prefix"],
-      name: json["name"],
-      outputTokens: json["output_tokens"],
-      principalId: json["principal_id"],
-      principalType: json["principal_type"],
-      ts: json["ts"],
+      inputTokens: decodeInteger(json["input_tokens"], path, "input_tokens"),
+      keyPrefix:
+        json["key_prefix"] != null
+          ? decodeString(json["key_prefix"], path, "key_prefix")
+          : json["key_prefix"],
+      name:
+        json["name"] != null ? decodeString(json["name"], path, "name") : json["name"],
+      outputTokens: decodeInteger(json["output_tokens"], path, "output_tokens"),
+      principalId: decodeString(json["principal_id"], path, "principal_id"),
+      principalType: decodeString(json["principal_type"], path, "principal_type"),
+      ts: decodeInteger(json["ts"], path, "ts"),
     };
   },
 

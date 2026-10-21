@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /**
  * An invitation row as returned to API callers.
  *
@@ -26,7 +26,8 @@ export interface OrganizationInvitation {
 
 /** Converts `OrganizationInvitation` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OrganizationInvitationSerializer = {
-  parse(json: any): OrganizationInvitation {
+  parse(json: any, path = "$"): OrganizationInvitation {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -39,18 +40,24 @@ export const OrganizationInvitationSerializer = {
         "role_id",
         "status",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      email: json["email"],
-      expiresAt: parseDateTime(json["expires_at"]),
-      id: json["id"],
-      invitedBy: json["invited_by"],
-      organizationId: json["organization_id"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      email: decodeString(json["email"], path, "email"),
+      expiresAt: decodeDateTime(json["expires_at"], path, "expires_at"),
+      id: decodeString(json["id"], path, "id"),
+      invitedBy:
+        json["invited_by"] != null
+          ? decodeString(json["invited_by"], path, "invited_by")
+          : json["invited_by"],
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
       respondedAt:
         json["responded_at"] != null
-          ? parseDateTime(json["responded_at"])
+          ? decodeDateTime(json["responded_at"], path, "responded_at")
           : json["responded_at"],
-      roleId: json["role_id"],
-      status: json["status"],
+      roleId:
+        json["role_id"] != null
+          ? decodeString(json["role_id"], path, "role_id")
+          : json["role_id"],
+      status: decodeString(json["status"], path, "status"),
     };
   },
 

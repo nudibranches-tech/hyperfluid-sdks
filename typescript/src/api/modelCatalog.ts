@@ -1,10 +1,12 @@
 // this file is @generated
 
+import type { CatalogModel } from "../models/catalogModel.js";
 import {
   type ModelCatalogResponse,
   ModelCatalogResponseSerializer,
 } from "../models/modelCatalogResponse.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -24,8 +26,31 @@ export class ModelCatalog {
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
-  /** The models this organization may add, cheapest first. */
+  /**
+   * The models this organization may add, cheapest first.
+   *
+   * Await it for the first page: the response body, its properties read on the page, with
+   * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
+   * over every item of every page, fetched on demand.
+   */
   public retrieve(
+    organizationId: string,
+    options?: ModelCatalogRetrieveOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<ModelCatalogResponse, CatalogModel> {
+    return new PagePromise<ModelCatalogResponse, CatalogModel>(
+      {
+        style: "offset",
+        items: (page) => page.models,
+        total: (page) => page.total,
+        fetch: (offset) =>
+          this.#retrieve(organizationId, { ...options, offset: offset }, requestOptions),
+      },
+      options?.offset
+    );
+  }
+
+  #retrieve(
     organizationId: string,
     options?: ModelCatalogRetrieveOptions,
     requestOptions?: RequestOptions

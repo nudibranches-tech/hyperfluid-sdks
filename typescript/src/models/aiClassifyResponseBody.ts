@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type AiClassificationResultResponse,
   AiClassificationResultResponseSerializer,
@@ -13,13 +14,18 @@ export interface AiClassifyResponseBody {
 
 /** Converts `AiClassifyResponseBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiClassifyResponseBodySerializer = {
-  parse(json: any): AiClassifyResponseBody {
+  parse(json: any, path = "$"): AiClassifyResponseBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["classified_count", "failed_count", "results"]),
-      classifiedCount: json["classified_count"],
-      failedCount: json["failed_count"],
-      results: json["results"].map((item: any) =>
-        AiClassificationResultResponseSerializer.parse(item)
+      classifiedCount: decodeInteger(json["classified_count"], path, "classified_count"),
+      failedCount: decodeInteger(json["failed_count"], path, "failed_count"),
+      results: decodeList(
+        json["results"],
+        path,
+        "results",
+        (item: any, p: string, i: number) =>
+          AiClassificationResultResponseSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

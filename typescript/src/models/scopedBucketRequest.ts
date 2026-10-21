@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 
 export interface ScopedBucketRequest {
   bucket: string;
@@ -12,11 +13,20 @@ export interface ScopedBucketRequest {
 
 /** Converts `ScopedBucketRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ScopedBucketRequestSerializer = {
-  parse(json: any): ScopedBucketRequest {
+  parse(json: any, path = "$"): ScopedBucketRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["bucket", "prefixes"]),
-      bucket: json["bucket"],
-      prefixes: json["prefixes"],
+      bucket: decodeString(json["bucket"], path, "bucket"),
+      prefixes:
+        json["prefixes"] != null
+          ? decodeList(
+              json["prefixes"],
+              path,
+              "prefixes",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
     };
   },
 

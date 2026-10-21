@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type IntendedUse, IntendedUseSerializer } from "./intendedUse.js";
 import { type RequestedSize, RequestedSizeSerializer } from "./requestedSize.js";
 import { type RequesterKind, RequesterKindSerializer } from "./requesterKind.js";
@@ -19,7 +20,8 @@ export interface CreateSignupRequestBody {
 
 /** Converts `CreateSignupRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateSignupRequestBodySerializer = {
-  parse(json: any): CreateSignupRequestBody {
+  parse(json: any, path = "$"): CreateSignupRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "email",
@@ -29,12 +31,24 @@ export const CreateSignupRequestBodySerializer = {
         "requester_kind",
         "use_case",
       ]),
-      email: json["email"],
-      intendedUse: IntendedUseSerializer.parse(json["intended_use"]),
-      organizationName: json["organization_name"],
-      requestedSize: RequestedSizeSerializer.parse(json["requested_size"]),
-      requesterKind: RequesterKindSerializer.parse(json["requester_kind"]),
-      useCase: json["use_case"],
+      email: decodeString(json["email"], path, "email"),
+      intendedUse: IntendedUseSerializer.parse(
+        json["intended_use"],
+        decodePath(path, "intended_use")
+      ),
+      organizationName:
+        json["organization_name"] != null
+          ? decodeString(json["organization_name"], path, "organization_name")
+          : json["organization_name"],
+      requestedSize: RequestedSizeSerializer.parse(
+        json["requested_size"],
+        decodePath(path, "requested_size")
+      ),
+      requesterKind: RequesterKindSerializer.parse(
+        json["requester_kind"],
+        decodePath(path, "requester_kind")
+      ),
+      useCase: decodeString(json["use_case"], path, "use_case"),
     };
   },
 

@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type TicketCategory, TicketCategorySerializer } from "./ticketCategory.js";
 import { type TicketPriority, TicketPrioritySerializer } from "./ticketPriority.js";
 import { type TicketStatus, TicketStatusSerializer } from "./ticketStatus.js";
@@ -34,7 +34,8 @@ export interface SupportTicketResponse {
 
 /** Converts `SupportTicketResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SupportTicketResponseSerializer = {
-  parse(json: any): SupportTicketResponse {
+  parse(json: any, path = "$"): SupportTicketResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "category",
@@ -54,22 +55,47 @@ export const SupportTicketResponseSerializer = {
         "subject",
         "updated_at",
       ]),
-      category: TicketCategorySerializer.parse(json["category"]),
-      createdAt: parseDateTime(json["created_at"]),
-      createdByDisplay: json["created_by_display"],
-      createdByUserId: json["created_by_user_id"],
-      harborId: json["harbor_id"],
-      hyperfluidVersion: json["hyperfluid_version"],
-      id: json["id"],
-      lastActivityAt: parseDateTime(json["last_activity_at"]),
-      organizationId: json["organization_id"],
-      priority: TicketPrioritySerializer.parse(json["priority"]),
-      reference: json["reference"],
-      resourceId: json["resource_id"],
-      resourceKind: json["resource_kind"],
-      status: TicketStatusSerializer.parse(json["status"]),
-      subject: json["subject"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      category: TicketCategorySerializer.parse(
+        json["category"],
+        decodePath(path, "category")
+      ),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      createdByDisplay: decodeString(
+        json["created_by_display"],
+        path,
+        "created_by_display"
+      ),
+      createdByUserId:
+        json["created_by_user_id"] != null
+          ? decodeString(json["created_by_user_id"], path, "created_by_user_id")
+          : json["created_by_user_id"],
+      harborId:
+        json["harbor_id"] != null
+          ? decodeString(json["harbor_id"], path, "harbor_id")
+          : json["harbor_id"],
+      hyperfluidVersion:
+        json["hyperfluid_version"] != null
+          ? decodeString(json["hyperfluid_version"], path, "hyperfluid_version")
+          : json["hyperfluid_version"],
+      id: decodeString(json["id"], path, "id"),
+      lastActivityAt: decodeDateTime(json["last_activity_at"], path, "last_activity_at"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      priority: TicketPrioritySerializer.parse(
+        json["priority"],
+        decodePath(path, "priority")
+      ),
+      reference: decodeString(json["reference"], path, "reference"),
+      resourceId:
+        json["resource_id"] != null
+          ? decodeString(json["resource_id"], path, "resource_id")
+          : json["resource_id"],
+      resourceKind:
+        json["resource_kind"] != null
+          ? decodeString(json["resource_kind"], path, "resource_kind")
+          : json["resource_kind"],
+      status: TicketStatusSerializer.parse(json["status"], decodePath(path, "status")),
+      subject: decodeString(json["subject"], path, "subject"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

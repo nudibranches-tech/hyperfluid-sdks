@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type NextflowRunCountsResponse,
   NextflowRunCountsResponseSerializer,
@@ -33,7 +40,8 @@ export interface NextflowResponse {
 
 /** Converts `NextflowResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NextflowResponseSerializer = {
-  parse(json: any): NextflowResponse {
+  parse(json: any, path = "$"): NextflowResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "accepts_runs",
@@ -54,23 +62,43 @@ export const NextflowResponseSerializer = {
         "updated_at",
         "work_volume_capacity",
       ]),
-      acceptsRuns: json["accepts_runs"],
-      createdAt: parseDateTime(json["created_at"]),
-      description: json["description"],
-      harborId: json["harbor_id"],
-      id: json["id"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      resolvedRuntimeImage: json["resolved_runtime_image"],
-      runCounts: NextflowRunCountsResponseSerializer.parse(json["run_counts"]),
-      runtimeImage: json["runtime_image"],
-      slug: json["slug"],
-      status: json["status"],
-      storageSize: json["storage_size"],
-      tags: json["tags"],
-      taskNamespace: json["task_namespace"],
-      updatedAt: parseDateTime(json["updated_at"]),
-      workVolumeCapacity: json["work_volume_capacity"],
+      acceptsRuns: decodeBoolean(json["accepts_runs"], path, "accepts_runs"),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      description: decodeString(json["description"], path, "description"),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      resolvedRuntimeImage:
+        json["resolved_runtime_image"] != null
+          ? decodeString(json["resolved_runtime_image"], path, "resolved_runtime_image")
+          : json["resolved_runtime_image"],
+      runCounts: NextflowRunCountsResponseSerializer.parse(
+        json["run_counts"],
+        decodePath(path, "run_counts")
+      ),
+      runtimeImage:
+        json["runtime_image"] != null
+          ? decodeString(json["runtime_image"], path, "runtime_image")
+          : json["runtime_image"],
+      slug: decodeString(json["slug"], path, "slug"),
+      status: decodeString(json["status"], path, "status"),
+      storageSize:
+        json["storage_size"] != null
+          ? decodeString(json["storage_size"], path, "storage_size")
+          : json["storage_size"],
+      tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      taskNamespace:
+        json["task_namespace"] != null
+          ? decodeString(json["task_namespace"], path, "task_namespace")
+          : json["task_namespace"],
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
+      workVolumeCapacity:
+        json["work_volume_capacity"] != null
+          ? decodeString(json["work_volume_capacity"], path, "work_volume_capacity")
+          : json["work_volume_capacity"],
     };
   },
 

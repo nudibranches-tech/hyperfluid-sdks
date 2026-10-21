@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import { type ServiceLinkPort, ServiceLinkPortSerializer } from "./serviceLinkPort.js";
 import { type ServiceRef, ServiceRefSerializer } from "./serviceRef.js";
 
@@ -15,14 +16,24 @@ export interface CreateServiceLinkRequestBody {
 
 /** Converts `CreateServiceLinkRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateServiceLinkRequestBodySerializer = {
-  parse(json: any): CreateServiceLinkRequestBody {
+  parse(json: any, path = "$"): CreateServiceLinkRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["consumer", "target", "target_ports"]),
-      consumer: ServiceRefSerializer.parse(json["consumer"]),
-      target: ServiceRefSerializer.parse(json["target"]),
+      consumer: ServiceRefSerializer.parse(
+        json["consumer"],
+        decodePath(path, "consumer")
+      ),
+      target: ServiceRefSerializer.parse(json["target"], decodePath(path, "target")),
       targetPorts:
         json["target_ports"] != null
-          ? json["target_ports"].map((item: any) => ServiceLinkPortSerializer.parse(item))
+          ? decodeList(
+              json["target_ports"],
+              path,
+              "target_ports",
+              (item: any, p: string, i: number) =>
+                ServiceLinkPortSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
     };
   },

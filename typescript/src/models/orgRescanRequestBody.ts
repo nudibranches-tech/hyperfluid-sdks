@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type RescanScope, RescanScopeSerializer } from "./rescanScope.js";
 import { type WorkloadKind, WorkloadKindSerializer } from "./workloadKind.js";
 
@@ -14,7 +15,8 @@ export interface OrgRescanRequestBody {
 
 /** Converts `OrgRescanRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OrgRescanRequestBodySerializer = {
-  parse(json: any): OrgRescanRequestBody {
+  parse(json: any, path = "$"): OrgRescanRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "digest",
@@ -24,13 +26,25 @@ export const OrgRescanRequestBodySerializer = {
         "organization_id",
         "scope",
       ]),
-      digest: json["digest"],
+      digest:
+        json["digest"] != null
+          ? decodeString(json["digest"], path, "digest")
+          : json["digest"],
       kind:
-        json["kind"] != null ? WorkloadKindSerializer.parse(json["kind"]) : json["kind"],
-      name: json["name"],
-      namespace: json["namespace"],
-      organizationId: json["organization_id"],
-      scope: RescanScopeSerializer.parse(json["scope"]),
+        json["kind"] != null
+          ? WorkloadKindSerializer.parse(json["kind"], decodePath(path, "kind"))
+          : json["kind"],
+      name:
+        json["name"] != null ? decodeString(json["name"], path, "name") : json["name"],
+      namespace:
+        json["namespace"] != null
+          ? decodeString(json["namespace"], path, "namespace")
+          : json["namespace"],
+      organizationId:
+        json["organization_id"] != null
+          ? decodeString(json["organization_id"], path, "organization_id")
+          : json["organization_id"],
+      scope: RescanScopeSerializer.parse(json["scope"], decodePath(path, "scope")),
     };
   },
 

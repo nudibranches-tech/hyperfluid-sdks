@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Placeholder definition for dynamic labels.
  * Used to extract variable parts from documents (dates, names, etc.)
@@ -17,13 +18,19 @@ export interface DynamicLabelPlaceholder {
 
 /** Converts `DynamicLabelPlaceholder` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DynamicLabelPlaceholderSerializer = {
-  parse(json: any): DynamicLabelPlaceholder {
+  parse(json: any, path = "$"): DynamicLabelPlaceholder {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["format", "id", "rules", "source"]),
-      format: json["format"],
-      id: json["id"],
-      rules: json["rules"],
-      source: json["source"],
+      format: decodeString(json["format"], path, "format"),
+      id: decodeString(json["id"], path, "id"),
+      rules:
+        json["rules"] != null
+          ? decodeList(json["rules"], path, "rules", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : undefined,
+      source: decodeString(json["source"], path, "source"),
     };
   },
 

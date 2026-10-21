@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type MetadataStorageConfig,
   MetadataStorageConfigSerializer,
@@ -18,14 +19,24 @@ export interface InboundEmailExtractionConfig {
 
 /** Converts `InboundEmailExtractionConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const InboundEmailExtractionConfigSerializer = {
-  parse(json: any): InboundEmailExtractionConfig {
+  parse(json: any, path = "$"): InboundEmailExtractionConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["metadata_storage", "ocr_api_key", "ocr_provider"]),
-      metadataStorage: MetadataStorageConfigSerializer.parse(json["metadata_storage"]),
-      ocrApiKey: json["ocr_api_key"],
+      metadataStorage: MetadataStorageConfigSerializer.parse(
+        json["metadata_storage"],
+        decodePath(path, "metadata_storage")
+      ),
+      ocrApiKey:
+        json["ocr_api_key"] != null
+          ? decodeString(json["ocr_api_key"], path, "ocr_api_key")
+          : json["ocr_api_key"],
       ocrProvider:
         json["ocr_provider"] != null
-          ? OcrProviderConfigSerializer.parse(json["ocr_provider"])
+          ? OcrProviderConfigSerializer.parse(
+              json["ocr_provider"],
+              decodePath(path, "ocr_provider")
+            )
           : json["ocr_provider"],
     };
   },

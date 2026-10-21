@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreateSignupRequestResponse {
   id: string;
@@ -7,10 +8,11 @@ export interface CreateSignupRequestResponse {
 
 /** Converts `CreateSignupRequestResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateSignupRequestResponseSerializer = {
-  parse(json: any): CreateSignupRequestResponse {
+  parse(json: any, path = "$"): CreateSignupRequestResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["id"]),
-      id: json["id"],
+      id: decodeString(json["id"], path, "id"),
     };
   },
 

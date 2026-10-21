@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /** Metadata for a stored `GithubConnection` (never includes the credential). */
 export interface GithubConnectionResponse {
   /** GitHub base URL (`https://github.com` unless GHES). */
@@ -14,13 +14,14 @@ export interface GithubConnectionResponse {
 
 /** Converts `GithubConnectionResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GithubConnectionResponseSerializer = {
-  parse(json: any): GithubConnectionResponse {
+  parse(json: any, path = "$"): GithubConnectionResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["base_url", "created_at", "kind", "name"]),
-      baseUrl: json["base_url"],
-      createdAt: parseDateTime(json["created_at"]),
-      kind: json["kind"],
-      name: json["name"],
+      baseUrl: decodeString(json["base_url"], path, "base_url"),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      kind: decodeString(json["kind"], path, "kind"),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * An OS/architecture pair. Shared with the registry read views
  * ([`TagResponse`](crate::hf_console::inbound::http::handlers::registry_views::TagResponse)`::platforms`)
@@ -12,11 +13,12 @@ export interface Platform {
 
 /** Converts `Platform` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PlatformSerializer = {
-  parse(json: any): Platform {
+  parse(json: any, path = "$"): Platform {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["arch", "os"]),
-      arch: json["arch"],
-      os: json["os"],
+      arch: decodeString(json["arch"], path, "arch"),
+      os: decodeString(json["os"], path, "os"),
     };
   },
 

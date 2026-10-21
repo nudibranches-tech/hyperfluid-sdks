@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type ManagedPostgresqlImportCompression,
   ManagedPostgresqlImportCompressionSerializer,
@@ -25,7 +26,8 @@ export interface CreateManagedPostgresqlImportCrdRequestBody {
 
 /** Converts `CreateManagedPostgresqlImportCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateManagedPostgresqlImportCrdRequestBodySerializer = {
-  parse(json: any): CreateManagedPostgresqlImportCrdRequestBody {
+  parse(json: any, path = "$"): CreateManagedPostgresqlImportCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bucket_name",
@@ -34,14 +36,24 @@ export const CreateManagedPostgresqlImportCrdRequestBodySerializer = {
         "managed_postgresql_user_id",
         "object_key",
       ]),
-      bucketName: json["bucket_name"],
+      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
       compression:
         json["compression"] != null
-          ? ManagedPostgresqlImportCompressionSerializer.parse(json["compression"])
+          ? ManagedPostgresqlImportCompressionSerializer.parse(
+              json["compression"],
+              decodePath(path, "compression")
+            )
           : json["compression"],
-      format: ManagedPostgresqlImportFormatSerializer.parse(json["format"]),
-      managedPostgresqlUserId: json["managed_postgresql_user_id"],
-      objectKey: json["object_key"],
+      format: ManagedPostgresqlImportFormatSerializer.parse(
+        json["format"],
+        decodePath(path, "format")
+      ),
+      managedPostgresqlUserId: decodeString(
+        json["managed_postgresql_user_id"],
+        path,
+        "managed_postgresql_user_id"
+      ),
+      objectKey: decodeString(json["object_key"], path, "object_key"),
     };
   },
 

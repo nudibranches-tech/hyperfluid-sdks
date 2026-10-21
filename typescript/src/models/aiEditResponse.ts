@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface AiEditResponse {
   /** The rewritten selection — what the editor diffs against the original. */
@@ -10,11 +11,12 @@ export interface AiEditResponse {
 
 /** Converts `AiEditResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiEditResponseSerializer = {
-  parse(json: any): AiEditResponse {
+  parse(json: any, path = "$"): AiEditResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["edited_code", "model"]),
-      editedCode: json["edited_code"],
-      model: json["model"],
+      editedCode: decodeString(json["edited_code"], path, "edited_code"),
+      model: decodeString(json["model"], path, "model"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type PipelineResponseData,
   PipelineResponseDataSerializer,
@@ -25,13 +26,16 @@ export interface PipelinesPage {
 
 /** Converts `PipelinesPage` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelinesPageSerializer = {
-  parse(json: any): PipelinesPage {
+  parse(json: any, path = "$"): PipelinesPage {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "limit", "page", "total"]),
-      data: json["data"].map((item: any) => PipelineResponseDataSerializer.parse(item)),
-      limit: json["limit"],
-      page: json["page"],
-      total: json["total"],
+      data: decodeList(json["data"], path, "data", (item: any, p: string, i: number) =>
+        PipelineResponseDataSerializer.parse(item, decodePath(p, i))
+      ),
+      limit: decodeInteger(json["limit"], path, "limit"),
+      page: decodeInteger(json["page"], path, "page"),
+      total: decodeInteger(json["total"], path, "total"),
     };
   },
 

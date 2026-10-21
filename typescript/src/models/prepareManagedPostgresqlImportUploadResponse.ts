@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type ManagedPostgresqlImportUpload,
   ManagedPostgresqlImportUploadSerializer,
@@ -19,7 +19,8 @@ export interface PrepareManagedPostgresqlImportUploadResponse {
 
 /** Converts `PrepareManagedPostgresqlImportUploadResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PrepareManagedPostgresqlImportUploadResponseSerializer = {
-  parse(json: any): PrepareManagedPostgresqlImportUploadResponse {
+  parse(json: any, path = "$"): PrepareManagedPostgresqlImportUploadResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bucket_name",
@@ -28,11 +29,14 @@ export const PrepareManagedPostgresqlImportUploadResponseSerializer = {
         "object_key",
         "upload",
       ]),
-      bucketName: json["bucket_name"],
-      expiresAt: parseDateTime(json["expires_at"]),
-      fileName: json["file_name"],
-      objectKey: json["object_key"],
-      upload: ManagedPostgresqlImportUploadSerializer.parse(json["upload"]),
+      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
+      expiresAt: decodeDateTime(json["expires_at"], path, "expires_at"),
+      fileName: decodeString(json["file_name"], path, "file_name"),
+      objectKey: decodeString(json["object_key"], path, "object_key"),
+      upload: ManagedPostgresqlImportUploadSerializer.parse(
+        json["upload"],
+        decodePath(path, "upload")
+      ),
     };
   },
 

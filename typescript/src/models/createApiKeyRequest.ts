@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodeString } from "../decode.js";
 
 export interface CreateApiKeyRequest {
   expiresInDays?: number | null | undefined;
@@ -16,7 +17,8 @@ export interface CreateApiKeyRequest {
 
 /** Converts `CreateApiKeyRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateApiKeyRequestSerializer = {
-  parse(json: any): CreateApiKeyRequest {
+  parse(json: any, path = "$"): CreateApiKeyRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "expires_in_days",
@@ -25,11 +27,28 @@ export const CreateApiKeyRequestSerializer = {
         "name",
         "scopes",
       ]),
-      expiresInDays: json["expires_in_days"],
-      maxLlmRpm: json["max_llm_rpm"],
-      maxLlmTpm: json["max_llm_tpm"],
-      name: json["name"],
-      scopes: json["scopes"],
+      expiresInDays:
+        json["expires_in_days"] != null
+          ? decodeInteger(json["expires_in_days"], path, "expires_in_days")
+          : json["expires_in_days"],
+      maxLlmRpm:
+        json["max_llm_rpm"] != null
+          ? decodeInteger(json["max_llm_rpm"], path, "max_llm_rpm")
+          : json["max_llm_rpm"],
+      maxLlmTpm:
+        json["max_llm_tpm"] != null
+          ? decodeInteger(json["max_llm_tpm"], path, "max_llm_tpm")
+          : json["max_llm_tpm"],
+      name: decodeString(json["name"], path, "name"),
+      scopes:
+        json["scopes"] != null
+          ? decodeList(
+              json["scopes"],
+              path,
+              "scopes",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
     };
   },
 

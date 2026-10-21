@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type ResourceRequirementsSpec,
   ResourceRequirementsSpecSerializer,
@@ -14,15 +15,25 @@ export interface HfKeyValueCacheCrdSpecResponse {
 
 /** Converts `HfKeyValueCacheCrdSpecResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const HfKeyValueCacheCrdSpecResponseSerializer = {
-  parse(json: any): HfKeyValueCacheCrdSpecResponse {
+  parse(json: any, path = "$"): HfKeyValueCacheCrdSpecResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["image", "maxmemory", "maxmemory_policy", "resources"]),
-      image: json["image"],
-      maxmemory: json["maxmemory"],
-      maxmemoryPolicy: json["maxmemory_policy"],
+      image: decodeString(json["image"], path, "image"),
+      maxmemory:
+        json["maxmemory"] != null
+          ? decodeString(json["maxmemory"], path, "maxmemory")
+          : json["maxmemory"],
+      maxmemoryPolicy:
+        json["maxmemory_policy"] != null
+          ? decodeString(json["maxmemory_policy"], path, "maxmemory_policy")
+          : json["maxmemory_policy"],
       resources:
         json["resources"] != null
-          ? ResourceRequirementsSpecSerializer.parse(json["resources"])
+          ? ResourceRequirementsSpecSerializer.parse(
+              json["resources"],
+              decodePath(path, "resources")
+            )
           : json["resources"],
     };
   },

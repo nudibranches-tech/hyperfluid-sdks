@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type RunnerFlavorDtoC2Variant,
   RunnerFlavorDtoC2VariantSerializer,
@@ -83,51 +84,52 @@ export type RunnerFlavorDto =
 
 /** Converts `RunnerFlavorDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RunnerFlavorDtoSerializer = {
-  parse(json: any): RunnerFlavorDto {
+  parse(json: any, path = "$"): RunnerFlavorDto {
+    decodeObject(json, path);
     switch (json["kind"]) {
       case "s":
         return {
-          ...RunnerFlavorDtoSVariantSerializer.parse(json),
+          ...RunnerFlavorDtoSVariantSerializer.parse(json, path),
           kind: "s",
         };
       case "m":
         return {
-          ...RunnerFlavorDtoMVariantSerializer.parse(json),
+          ...RunnerFlavorDtoMVariantSerializer.parse(json, path),
           kind: "m",
         };
       case "l":
         return {
-          ...RunnerFlavorDtoLVariantSerializer.parse(json),
+          ...RunnerFlavorDtoLVariantSerializer.parse(json, path),
           kind: "l",
         };
       case "xl":
         return {
-          ...RunnerFlavorDtoXlVariantSerializer.parse(json),
+          ...RunnerFlavorDtoXlVariantSerializer.parse(json, path),
           kind: "xl",
         };
       case "c2":
         return {
-          ...RunnerFlavorDtoC2VariantSerializer.parse(json),
+          ...RunnerFlavorDtoC2VariantSerializer.parse(json, path),
           kind: "c2",
         };
       case "c3":
         return {
-          ...RunnerFlavorDtoC3VariantSerializer.parse(json),
+          ...RunnerFlavorDtoC3VariantSerializer.parse(json, path),
           kind: "c3",
         };
       case "c4":
         return {
-          ...RunnerFlavorDtoC4VariantSerializer.parse(json),
+          ...RunnerFlavorDtoC4VariantSerializer.parse(json, path),
           kind: "c4",
         };
       case "c8":
         return {
-          ...RunnerFlavorDtoC8VariantSerializer.parse(json),
+          ...RunnerFlavorDtoC8VariantSerializer.parse(json, path),
           kind: "c8",
         };
       case "custom":
         return {
-          ...RunnerFlavorDtoCustomVariantSerializer.parse(json),
+          ...RunnerFlavorDtoCustomVariantSerializer.parse(json, path),
           kind: "custom",
         };
       default:

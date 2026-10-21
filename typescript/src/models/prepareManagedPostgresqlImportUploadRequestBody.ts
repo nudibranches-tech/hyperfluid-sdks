@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface PrepareManagedPostgresqlImportUploadRequestBody {
   /** One of the instance's harbor's buckets, where the file is staged. */
@@ -18,12 +19,13 @@ export interface PrepareManagedPostgresqlImportUploadRequestBody {
 
 /** Converts `PrepareManagedPostgresqlImportUploadRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PrepareManagedPostgresqlImportUploadRequestBodySerializer = {
-  parse(json: any): PrepareManagedPostgresqlImportUploadRequestBody {
+  parse(json: any, path = "$"): PrepareManagedPostgresqlImportUploadRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["bucket_name", "file_name", "size_bytes"]),
-      bucketName: json["bucket_name"],
-      fileName: json["file_name"],
-      sizeBytes: json["size_bytes"],
+      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
+      fileName: decodeString(json["file_name"], path, "file_name"),
+      sizeBytes: decodeInteger(json["size_bytes"], path, "size_bytes"),
     };
   },
 

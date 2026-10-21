@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type BucketObject, BucketObjectSerializer } from "./bucketObject.js";
 
 export interface BucketObjectListing {
@@ -13,7 +20,8 @@ export interface BucketObjectListing {
 
 /** Converts `BucketObjectListing` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BucketObjectListingSerializer = {
-  parse(json: any): BucketObjectListing {
+  parse(json: any, path = "$"): BucketObjectListing {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "common_prefixes",
@@ -22,11 +30,25 @@ export const BucketObjectListingSerializer = {
         "objects",
         "prefix",
       ]),
-      commonPrefixes: json["common_prefixes"],
-      continuationToken: json["continuation_token"],
-      isTruncated: json["is_truncated"],
-      objects: json["objects"].map((item: any) => BucketObjectSerializer.parse(item)),
-      prefix: json["prefix"],
+      commonPrefixes: decodeList(
+        json["common_prefixes"],
+        path,
+        "common_prefixes",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      continuationToken:
+        json["continuation_token"] != null
+          ? decodeString(json["continuation_token"], path, "continuation_token")
+          : json["continuation_token"],
+      isTruncated: decodeBoolean(json["is_truncated"], path, "is_truncated"),
+      objects: decodeList(
+        json["objects"],
+        path,
+        "objects",
+        (item: any, p: string, i: number) =>
+          BucketObjectSerializer.parse(item, decodePath(p, i))
+      ),
+      prefix: decodeString(json["prefix"], path, "prefix"),
     };
   },
 

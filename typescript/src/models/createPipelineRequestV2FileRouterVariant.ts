@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type CreateFileRouterPipelineRequest,
   CreateFileRouterPipelineRequestSerializer,
@@ -12,7 +13,8 @@ export interface CreatePipelineRequestV2FileRouterVariant
 
 /** Converts `CreatePipelineRequestV2FileRouterVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePipelineRequestV2FileRouterVariantSerializer = {
-  parse(json: any): CreatePipelineRequestV2FileRouterVariant {
+  parse(json: any, path = "$"): CreatePipelineRequestV2FileRouterVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "type",
@@ -21,13 +23,16 @@ export const CreatePipelineRequestV2FileRouterVariantSerializer = {
         "routing_rules",
         "source",
       ]),
-      ...pickProperties(CreateFileRouterPipelineRequestSerializer.parse(json), [
+      ...pickProperties(CreateFileRouterPipelineRequestSerializer.parse(json, path), [
         "defaultRoute",
         "pipeline",
         "routingRules",
         "source",
       ]),
-      type: json["type"] ?? "file_router",
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "file_router")
+          : "file_router",
     };
   },
 

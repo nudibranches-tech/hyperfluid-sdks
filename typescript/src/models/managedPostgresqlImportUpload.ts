@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type ManagedPostgresqlImportUploadMultipartVariant,
   ManagedPostgresqlImportUploadMultipartVariantSerializer,
@@ -24,16 +25,17 @@ export type ManagedPostgresqlImportUpload =
 
 /** Converts `ManagedPostgresqlImportUpload` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlImportUploadSerializer = {
-  parse(json: any): ManagedPostgresqlImportUpload {
+  parse(json: any, path = "$"): ManagedPostgresqlImportUpload {
+    decodeObject(json, path);
     switch (json["upload_type"]) {
       case "simple":
         return {
-          ...ManagedPostgresqlImportUploadSimpleVariantSerializer.parse(json),
+          ...ManagedPostgresqlImportUploadSimpleVariantSerializer.parse(json, path),
           uploadType: "simple",
         };
       case "multipart":
         return {
-          ...ManagedPostgresqlImportUploadMultipartVariantSerializer.parse(json),
+          ...ManagedPostgresqlImportUploadMultipartVariantSerializer.parse(json, path),
           uploadType: "multipart",
         };
       default:

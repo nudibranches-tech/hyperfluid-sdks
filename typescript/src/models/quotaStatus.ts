@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const QuotaStatus = {
   Ok: "ok",
@@ -9,8 +10,8 @@ export type QuotaStatus = (typeof QuotaStatus)[keyof typeof QuotaStatus] | (stri
 
 /** Converts `QuotaStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const QuotaStatusSerializer = {
-  parse(json: any): QuotaStatus {
-    return json;
+  parse(json: any, path = "$"): QuotaStatus {
+    return decodeString(json, path);
   },
 
   serialize(value: QuotaStatus): any {

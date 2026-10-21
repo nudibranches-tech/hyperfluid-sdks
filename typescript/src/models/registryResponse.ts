@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /**
  * The `registries` row returned by both the internal (operator) and external
  * (UI) registry routes. Defined once here to avoid the `RegistryResponse` /
@@ -39,7 +39,8 @@ export interface RegistryResponse {
 
 /** Converts `RegistryResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RegistryResponseSerializer = {
-  parse(json: any): RegistryResponse {
+  parse(json: any, path = "$"): RegistryResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -53,16 +54,23 @@ export const RegistryResponseSerializer = {
         "slug",
         "updated_at",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      externalEndpoint: json["external_endpoint"],
-      harborId: json["harbor_id"],
-      id: json["id"],
-      isReady: json["is_ready"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      registryBaseDomain: json["registry_base_domain"],
-      slug: json["slug"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      externalEndpoint:
+        json["external_endpoint"] != null
+          ? decodeString(json["external_endpoint"], path, "external_endpoint")
+          : json["external_endpoint"],
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      isReady: decodeBoolean(json["is_ready"], path, "is_ready"),
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      registryBaseDomain: decodeString(
+        json["registry_base_domain"],
+        path,
+        "registry_base_domain"
+      ),
+      slug: decodeString(json["slug"], path, "slug"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

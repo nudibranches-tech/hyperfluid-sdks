@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 /**
  * The pipeline's own health, independent of any single scan's outcome — see
  * [`crate::hf_console::domain::workload_security::risk::pipeline_health`].
@@ -35,7 +42,8 @@ export interface ScanPipelineHealth {
 
 /** Converts `ScanPipelineHealth` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ScanPipelineHealthSerializer = {
-  parse(json: any): ScanPipelineHealth {
+  parse(json: any, path = "$"): ScanPipelineHealth {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "broken",
@@ -48,15 +56,33 @@ export const ScanPipelineHealthSerializer = {
         "reasons",
         "trivy_db_age_hours",
       ]),
-      broken: json["broken"],
-      degraded: json["degraded"],
-      disabled: json["disabled"],
-      failed: json["failed"],
-      inflight: json["inflight"],
-      inventoryAgeSeconds: json["inventory_age_seconds"],
-      oldestSuccessAgeSeconds: json["oldest_success_age_seconds"],
-      reasons: json["reasons"],
-      trivyDbAgeHours: json["trivy_db_age_hours"],
+      broken: decodeBoolean(json["broken"], path, "broken"),
+      degraded: decodeBoolean(json["degraded"], path, "degraded"),
+      disabled: decodeBoolean(json["disabled"], path, "disabled"),
+      failed: decodeInteger(json["failed"], path, "failed"),
+      inflight: decodeInteger(json["inflight"], path, "inflight"),
+      inventoryAgeSeconds:
+        json["inventory_age_seconds"] != null
+          ? decodeInteger(json["inventory_age_seconds"], path, "inventory_age_seconds")
+          : json["inventory_age_seconds"],
+      oldestSuccessAgeSeconds:
+        json["oldest_success_age_seconds"] != null
+          ? decodeInteger(
+              json["oldest_success_age_seconds"],
+              path,
+              "oldest_success_age_seconds"
+            )
+          : json["oldest_success_age_seconds"],
+      reasons: decodeList(
+        json["reasons"],
+        path,
+        "reasons",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      trivyDbAgeHours:
+        json["trivy_db_age_hours"] != null
+          ? decodeInteger(json["trivy_db_age_hours"], path, "trivy_db_age_hours")
+          : json["trivy_db_age_hours"],
     };
   },
 

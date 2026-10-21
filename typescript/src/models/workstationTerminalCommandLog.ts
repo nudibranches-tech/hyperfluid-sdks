@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * Audit payload for one command line submitted in a workstation terminal.
  *
@@ -48,7 +49,8 @@ export interface WorkstationTerminalCommandLog {
 
 /** Converts `WorkstationTerminalCommandLog` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkstationTerminalCommandLogSerializer = {
-  parse(json: any): WorkstationTerminalCommandLog {
+  parse(json: any, path = "$"): WorkstationTerminalCommandLog {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "agent_cli",
@@ -61,15 +63,21 @@ export const WorkstationTerminalCommandLogSerializer = {
         "workstation_id",
         "workstation_name",
       ]),
-      agentCli: json["agent_cli"],
-      approximate: json["approximate"],
-      connectionId: json["connection_id"],
-      resourceId: json["resource_id"],
-      sequence: json["sequence"],
-      tmuxSession: json["tmux_session"],
-      visibleLen: json["visible_len"],
-      workstationId: json["workstation_id"],
-      workstationName: json["workstation_name"],
+      agentCli:
+        json["agent_cli"] != null
+          ? decodeString(json["agent_cli"], path, "agent_cli")
+          : json["agent_cli"],
+      approximate: decodeBoolean(json["approximate"], path, "approximate"),
+      connectionId: decodeString(json["connection_id"], path, "connection_id"),
+      resourceId: decodeString(json["resource_id"], path, "resource_id"),
+      sequence: decodeInteger(json["sequence"], path, "sequence"),
+      tmuxSession:
+        json["tmux_session"] != null
+          ? decodeString(json["tmux_session"], path, "tmux_session")
+          : json["tmux_session"],
+      visibleLen: decodeInteger(json["visible_len"], path, "visible_len"),
+      workstationId: decodeString(json["workstation_id"], path, "workstation_id"),
+      workstationName: decodeString(json["workstation_name"], path, "workstation_name"),
     };
   },
 

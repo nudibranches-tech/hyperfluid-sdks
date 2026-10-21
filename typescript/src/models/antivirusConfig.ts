@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /** Antivirus scanning configuration. Disabled by default; ClamAV slot for future use. */
 export interface AntivirusConfig {
   /** Enable AV scanning. Requires `endpoint` to be set. */
@@ -15,12 +16,22 @@ export interface AntivirusConfig {
 
 /** Converts `AntivirusConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AntivirusConfigSerializer = {
-  parse(json: any): AntivirusConfig {
+  parse(json: any, path = "$"): AntivirusConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["enabled", "endpoint", "quarantine_prefix"]),
-      enabled: json["enabled"],
-      endpoint: json["endpoint"],
-      quarantinePrefix: json["quarantine_prefix"],
+      enabled:
+        json["enabled"] != null
+          ? decodeBoolean(json["enabled"], path, "enabled")
+          : undefined,
+      endpoint:
+        json["endpoint"] != null
+          ? decodeString(json["endpoint"], path, "endpoint")
+          : json["endpoint"],
+      quarantinePrefix:
+        json["quarantine_prefix"] != null
+          ? decodeString(json["quarantine_prefix"], path, "quarantine_prefix")
+          : json["quarantine_prefix"],
     };
   },
 

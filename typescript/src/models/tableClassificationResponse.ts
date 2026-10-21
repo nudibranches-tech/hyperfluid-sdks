@@ -1,6 +1,14 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeList,
+  decodeNumber,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type SensitivityLevel, SensitivityLevelSerializer } from "./sensitivityLevel.js";
 /** Response for a table classification. */
 export interface TableClassificationResponse {
@@ -21,7 +29,8 @@ export interface TableClassificationResponse {
 
 /** Converts `TableClassificationResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TableClassificationResponseSerializer = {
-  parse(json: any): TableClassificationResponse {
+  parse(json: any, path = "$"): TableClassificationResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "ai_confidence",
@@ -38,19 +47,36 @@ export const TableClassificationResponseSerializer = {
         "table_fqdn",
         "updated_at",
       ]),
-      aiConfidence: json["ai_confidence"],
-      aiGenerated: json["ai_generated"],
-      aiReasoning: json["ai_reasoning"],
-      classifiedAt: parseDateTime(json["classified_at"]),
-      classifiedBy: json["classified_by"],
-      complianceTags: json["compliance_tags"],
-      createdAt: parseDateTime(json["created_at"]),
-      dataDockId: json["data_dock_id"],
-      id: json["id"],
-      organizationId: json["organization_id"],
-      sensitivity: SensitivityLevelSerializer.parse(json["sensitivity"]),
-      tableFqdn: json["table_fqdn"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      aiConfidence:
+        json["ai_confidence"] != null
+          ? decodeNumber(json["ai_confidence"], path, "ai_confidence")
+          : json["ai_confidence"],
+      aiGenerated: decodeBoolean(json["ai_generated"], path, "ai_generated"),
+      aiReasoning:
+        json["ai_reasoning"] != null
+          ? decodeString(json["ai_reasoning"], path, "ai_reasoning")
+          : json["ai_reasoning"],
+      classifiedAt: decodeDateTime(json["classified_at"], path, "classified_at"),
+      classifiedBy:
+        json["classified_by"] != null
+          ? decodeString(json["classified_by"], path, "classified_by")
+          : json["classified_by"],
+      complianceTags: decodeList(
+        json["compliance_tags"],
+        path,
+        "compliance_tags",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      id: decodeString(json["id"], path, "id"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      sensitivity: SensitivityLevelSerializer.parse(
+        json["sensitivity"],
+        decodePath(path, "sensitivity")
+      ),
+      tableFqdn: decodeString(json["table_fqdn"], path, "table_fqdn"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

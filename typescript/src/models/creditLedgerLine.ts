@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** One line of the statement. */
 export interface CreditLedgerLine {
   /**
@@ -23,7 +23,8 @@ export interface CreditLedgerLine {
 
 /** Converts `CreditLedgerLine` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreditLedgerLineSerializer = {
-  parse(json: any): CreditLedgerLine {
+  parse(json: any, path = "$"): CreditLedgerLine {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "actor",
@@ -39,18 +40,45 @@ export const CreditLedgerLineSerializer = {
         "principal_type",
         "prompt_tokens",
       ]),
-      actor: json["actor"],
-      amountMicroCredits: json["amount_micro_credits"],
-      balanceAfterMicroCredits: json["balance_after_micro_credits"],
-      completionTokens: json["completion_tokens"],
-      createdAt: parseDateTime(json["created_at"]),
-      id: json["id"],
-      kind: json["kind"],
-      modelId: json["model_id"],
-      note: json["note"],
-      principalId: json["principal_id"],
-      principalType: json["principal_type"],
-      promptTokens: json["prompt_tokens"],
+      actor:
+        json["actor"] != null
+          ? decodeString(json["actor"], path, "actor")
+          : json["actor"],
+      amountMicroCredits: decodeInteger(
+        json["amount_micro_credits"],
+        path,
+        "amount_micro_credits"
+      ),
+      balanceAfterMicroCredits: decodeInteger(
+        json["balance_after_micro_credits"],
+        path,
+        "balance_after_micro_credits"
+      ),
+      completionTokens:
+        json["completion_tokens"] != null
+          ? decodeInteger(json["completion_tokens"], path, "completion_tokens")
+          : json["completion_tokens"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      id: decodeString(json["id"], path, "id"),
+      kind: decodeString(json["kind"], path, "kind"),
+      modelId:
+        json["model_id"] != null
+          ? decodeString(json["model_id"], path, "model_id")
+          : json["model_id"],
+      note:
+        json["note"] != null ? decodeString(json["note"], path, "note") : json["note"],
+      principalId:
+        json["principal_id"] != null
+          ? decodeString(json["principal_id"], path, "principal_id")
+          : json["principal_id"],
+      principalType:
+        json["principal_type"] != null
+          ? decodeString(json["principal_type"], path, "principal_type")
+          : json["principal_type"],
+      promptTokens:
+        json["prompt_tokens"] != null
+          ? decodeInteger(json["prompt_tokens"], path, "prompt_tokens")
+          : json["prompt_tokens"],
     };
   },
 

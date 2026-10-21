@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeDateTime, decodeObject, decodeString } from "../decode.js";
 
 export interface ServiceAccount {
   createdAt: Date;
@@ -44,7 +44,8 @@ export interface ServiceAccount {
 
 /** Converts `ServiceAccount` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ServiceAccountSerializer = {
-  parse(json: any): ServiceAccount {
+  parse(json: any, path = "$"): ServiceAccount {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -62,20 +63,40 @@ export const ServiceAccountSerializer = {
         "public_client",
         "updated_at",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      description: json["description"],
-      enabled: json["enabled"],
-      iamSaClientId: json["iam_sa_client_id"],
-      iamSaCredentialsPath: json["iam_sa_credentials_path"],
-      iamSaId: json["iam_sa_id"],
-      iamSaSubject: json["iam_sa_subject"],
-      id: json["id"],
-      managedByResourceId: json["managed_by_resource_id"],
-      managedByResourceType: json["managed_by_resource_type"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      publicClient: json["public_client"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      iamSaClientId: decodeString(json["iam_sa_client_id"], path, "iam_sa_client_id"),
+      iamSaCredentialsPath: decodeString(
+        json["iam_sa_credentials_path"],
+        path,
+        "iam_sa_credentials_path"
+      ),
+      iamSaId: decodeString(json["iam_sa_id"], path, "iam_sa_id"),
+      iamSaSubject:
+        json["iam_sa_subject"] != null
+          ? decodeString(json["iam_sa_subject"], path, "iam_sa_subject")
+          : json["iam_sa_subject"],
+      id: decodeString(json["id"], path, "id"),
+      managedByResourceId:
+        json["managed_by_resource_id"] != null
+          ? decodeString(json["managed_by_resource_id"], path, "managed_by_resource_id")
+          : json["managed_by_resource_id"],
+      managedByResourceType:
+        json["managed_by_resource_type"] != null
+          ? decodeString(
+              json["managed_by_resource_type"],
+              path,
+              "managed_by_resource_type"
+            )
+          : json["managed_by_resource_type"],
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      publicClient: decodeBoolean(json["public_client"], path, "public_client"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

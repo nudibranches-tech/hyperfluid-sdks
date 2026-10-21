@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type HarborRef, HarborRefSerializer } from "./harborRef.js";
 import { type ServiceLinkPort, ServiceLinkPortSerializer } from "./serviceLinkPort.js";
 import { type ServiceRef, ServiceRefSerializer } from "./serviceRef.js";
@@ -24,7 +31,8 @@ export interface ServiceLinkResponse {
 
 /** Converts `ServiceLinkResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ServiceLinkResponseSerializer = {
-  parse(json: any): ServiceLinkResponse {
+  parse(json: any, path = "$"): ServiceLinkResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "consumer",
@@ -34,12 +42,17 @@ export const ServiceLinkResponseSerializer = {
         "ready",
         "target",
       ]),
-      consumer: ServiceRefSerializer.parse(json["consumer"]),
-      harbor: HarborRefSerializer.parse(json["harbor"]),
-      name: json["name"],
-      ports: json["ports"].map((item: any) => ServiceLinkPortSerializer.parse(item)),
-      ready: json["ready"],
-      target: ServiceRefSerializer.parse(json["target"]),
+      consumer: ServiceRefSerializer.parse(
+        json["consumer"],
+        decodePath(path, "consumer")
+      ),
+      harbor: HarborRefSerializer.parse(json["harbor"], decodePath(path, "harbor")),
+      name: decodeString(json["name"], path, "name"),
+      ports: decodeList(json["ports"], path, "ports", (item: any, p: string, i: number) =>
+        ServiceLinkPortSerializer.parse(item, decodePath(p, i))
+      ),
+      ready: decodeBoolean(json["ready"], path, "ready"),
+      target: ServiceRefSerializer.parse(json["target"], decodePath(path, "target")),
     };
   },
 

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * How the pool's `CiliumNetworkPolicy` treats egress the built-in preset and
  * the allow-list do not cover.
@@ -13,8 +14,8 @@ export type GithubRunnerEgressModeDto =
 
 /** Converts `GithubRunnerEgressModeDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GithubRunnerEgressModeDtoSerializer = {
-  parse(json: any): GithubRunnerEgressModeDto {
-    return json;
+  parse(json: any, path = "$"): GithubRunnerEgressModeDto {
+    return decodeString(json, path);
   },
 
   serialize(value: GithubRunnerEgressModeDto): any {

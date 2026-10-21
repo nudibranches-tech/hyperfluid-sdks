@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface FileContent {
   /** UTF-8 content. Empty for binary, too-large, missing, or non-regular files. */
@@ -26,15 +27,19 @@ export interface FileContent {
 
 /** Converts `FileContent` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FileContentSerializer = {
-  parse(json: any): FileContent {
+  parse(json: any, path = "$"): FileContent {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["content", "editable", "hash", "path", "reason", "size"]),
-      content: json["content"],
-      editable: json["editable"],
-      hash: json["hash"],
-      path: json["path"],
-      reason: json["reason"],
-      size: json["size"],
+      content: decodeString(json["content"], path, "content"),
+      editable: decodeBoolean(json["editable"], path, "editable"),
+      hash: decodeString(json["hash"], path, "hash"),
+      path: decodeString(json["path"], path, "path"),
+      reason:
+        json["reason"] != null
+          ? decodeString(json["reason"], path, "reason")
+          : json["reason"],
+      size: decodeInteger(json["size"], path, "size"),
     };
   },
 

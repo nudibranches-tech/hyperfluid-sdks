@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SecretScope, SecretScopeSerializer } from "./secretScope.js";
 import { type SecretType, SecretTypeSerializer } from "./secretType.js";
 
@@ -23,7 +24,8 @@ export interface CreateSecretRequestBody {
 
 /** Converts `CreateSecretRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateSecretRequestBodySerializer = {
-  parse(json: any): CreateSecretRequestBody {
+  parse(json: any, path = "$"): CreateSecretRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "description",
@@ -33,14 +35,25 @@ export const CreateSecretRequestBodySerializer = {
         "tags",
         "value",
       ]),
-      description: json["description"],
-      name: json["name"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      name: decodeString(json["name"], path, "name"),
       scope:
         json["scope"] != null
-          ? SecretScopeSerializer.parse(json["scope"])
+          ? SecretScopeSerializer.parse(json["scope"], decodePath(path, "scope"))
           : json["scope"],
-      secretType: SecretTypeSerializer.parse(json["secret_type"]),
-      tags: json["tags"],
+      secretType: SecretTypeSerializer.parse(
+        json["secret_type"],
+        decodePath(path, "secret_type")
+      ),
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : undefined,
       value: json["value"],
     };
   },

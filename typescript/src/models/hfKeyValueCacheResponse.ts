@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface HfKeyValueCacheResponse {
   createdAt: Date;
@@ -24,7 +30,8 @@ export interface HfKeyValueCacheResponse {
 
 /** Converts `HfKeyValueCacheResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const HfKeyValueCacheResponseSerializer = {
-  parse(json: any): HfKeyValueCacheResponse {
+  parse(json: any, path = "$"): HfKeyValueCacheResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -45,23 +52,45 @@ export const HfKeyValueCacheResponseSerializer = {
         "tags",
         "updated_at",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      credentialsSecretName: json["credentials_secret_name"],
-      description: json["description"],
-      harborId: json["harbor_id"],
-      host: json["host"],
-      id: json["id"],
-      image: json["image"],
-      maxmemory: json["maxmemory"],
-      maxmemoryPolicy: json["maxmemory_policy"],
-      message: json["message"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      phase: json["phase"],
-      port: json["port"],
-      slug: json["slug"],
-      tags: json["tags"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      credentialsSecretName:
+        json["credentials_secret_name"] != null
+          ? decodeString(json["credentials_secret_name"], path, "credentials_secret_name")
+          : json["credentials_secret_name"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      host:
+        json["host"] != null ? decodeString(json["host"], path, "host") : json["host"],
+      id: decodeString(json["id"], path, "id"),
+      image: decodeString(json["image"], path, "image"),
+      maxmemory:
+        json["maxmemory"] != null
+          ? decodeString(json["maxmemory"], path, "maxmemory")
+          : json["maxmemory"],
+      maxmemoryPolicy:
+        json["maxmemory_policy"] != null
+          ? decodeString(json["maxmemory_policy"], path, "maxmemory_policy")
+          : json["maxmemory_policy"],
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      phase:
+        json["phase"] != null
+          ? decodeString(json["phase"], path, "phase")
+          : json["phase"],
+      port:
+        json["port"] != null ? decodeInteger(json["port"], path, "port") : json["port"],
+      slug: decodeString(json["slug"], path, "slug"),
+      tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** A repository in the org's in-cluster Forgejo. */
 export interface ForgejoRepoEntry {
   /**
@@ -18,12 +19,13 @@ export interface ForgejoRepoEntry {
 
 /** Converts `ForgejoRepoEntry` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ForgejoRepoEntrySerializer = {
-  parse(json: any): ForgejoRepoEntry {
+  parse(json: any, path = "$"): ForgejoRepoEntry {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["clone_url", "default_branch", "full_name"]),
-      cloneUrl: json["clone_url"],
-      defaultBranch: json["default_branch"],
-      fullName: json["full_name"],
+      cloneUrl: decodeString(json["clone_url"], path, "clone_url"),
+      defaultBranch: decodeString(json["default_branch"], path, "default_branch"),
+      fullName: decodeString(json["full_name"], path, "full_name"),
     };
   },
 

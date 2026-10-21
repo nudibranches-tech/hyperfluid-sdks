@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeMap, decodeObject, decodeString } from "../decode.js";
 /** A tool invocation: read / edit / write / bash / grep / glob / list / ... */
 export interface MessagePartToolVariant {
   /**
@@ -26,7 +27,8 @@ export interface MessagePartToolVariant {
 
 /** Converts `MessagePartToolVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MessagePartToolVariantSerializer = {
-  parse(json: any): MessagePartToolVariant {
+  parse(json: any, path = "$"): MessagePartToolVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "call_id",
@@ -38,14 +40,20 @@ export const MessagePartToolVariantSerializer = {
         "title",
         "tool",
       ]),
-      callId: json["call_id"],
-      id: json["id"],
-      input: json["input"],
-      kind: json["kind"] ?? "tool",
-      output: json["output"],
-      status: json["status"],
-      title: json["title"],
-      tool: json["tool"],
+      callId:
+        json["call_id"] != null
+          ? decodeString(json["call_id"], path, "call_id")
+          : json["call_id"],
+      id: json["id"] != null ? decodeString(json["id"], path, "id") : json["id"],
+      input: decodeMap(json["input"], path, "input", (entry: any) => entry),
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "tool")
+          : "tool",
+      output: decodeString(json["output"], path, "output"),
+      status: decodeString(json["status"], path, "status"),
+      title: decodeString(json["title"], path, "title"),
+      tool: decodeString(json["tool"], path, "tool"),
     };
   },
 

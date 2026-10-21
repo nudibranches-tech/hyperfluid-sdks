@@ -1,6 +1,10 @@
 // this file is @generated
 
 import {
+  type CountRefRequest,
+  CountRefRequestSerializer,
+} from "../models/countRefRequest.js";
+import {
   type CreatePipelineRequestV2,
   CreatePipelineRequestV2Serializer,
 } from "../models/createPipelineRequestV2.js";
@@ -9,17 +13,6 @@ import {
   CreateRefRequestSerializer,
 } from "../models/createRefRequest.js";
 import {
-  type GetRunResponse,
-  GetRunResponseSerializer,
-} from "../models/getRunResponse.js";
-import {
-  type ListRunsResponse,
-  ListRunsResponseSerializer,
-} from "../models/listRunsResponse.js";
-import type { LogLevel } from "../models/logLevel.js";
-import type { LogStream } from "../models/logStream.js";
-import type { MetricsRange } from "../models/metricsRange.js";
-import {
   type PipelineDetailResponse,
   PipelineDetailResponseSerializer,
 } from "../models/pipelineDetailResponse.js";
@@ -27,24 +20,14 @@ import {
   type PipelineResponseData,
   PipelineResponseDataSerializer,
 } from "../models/pipelineResponseData.js";
-import { type PipelineStats, PipelineStatsSerializer } from "../models/pipelineStats.js";
 import type { PipelineStatusFilter } from "../models/pipelineStatusFilter.js";
 import { type PipelinesPage, PipelinesPageSerializer } from "../models/pipelinesPage.js";
-import {
-  type PipelinesStats,
-  PipelinesStatsSerializer,
-} from "../models/pipelinesStats.js";
 import { type Ref, RefSerializer } from "../models/ref.js";
 import type { RefStatus } from "../models/refStatus.js";
 import {
   type RefreshCredentialsSummary,
   RefreshCredentialsSummarySerializer,
 } from "../models/refreshCredentialsSummary.js";
-import {
-  type ResourceLogsResponse,
-  ResourceLogsResponseSerializer,
-} from "../models/resourceLogsResponse.js";
-import type { SearchMode } from "../models/searchMode.js";
 import {
   type TestImapConnectionRequest,
   TestImapConnectionRequestSerializer,
@@ -65,7 +48,11 @@ import {
   type UpdateRefRequest,
   UpdateRefRequestSerializer,
 } from "../models/updateRefRequest.js";
+import { decodeList, decodePath } from "../decode.js";
+import { PipelinesRuns } from "./pipelinesRuns.js";
+import { PipelinesStatsApi } from "./pipelinesStatsApi.js";
 import type { APIPromise } from "../apiPromise.js";
+import { PagePromise } from "../pagination.js";
 import {
   HyperfluidRequest,
   type HyperfluidRequestContext,
@@ -87,16 +74,10 @@ export interface PipelinesListOptions {
   status?: PipelineStatusFilter | undefined;
   /**
    * Restrict to one harbor of this organization (exact match). Absent
-   * matches every pipeline in the org.
-   */
-  harborId?: string | undefined;
-}
-
-/** The query and header parameters of `getPipelinesStats`. */
-export interface PipelinesGetPipelinesStatsOptions {
-  /**
-   * Restrict the counts and `recent` rows to one harbor of this organization
-   * (exact match). Absent covers the whole org.
+   * matches every pipeline in the org. The request is authorized against
+   * this harbor when it is given and against the whole organization when it
+   * is not, so a grant scoped to one harbor admits only a request that names
+   * that harbor.
    */
   harborId?: string | undefined;
 }
@@ -108,60 +89,6 @@ export interface PipelinesCountPipelineRefsOptions {
   locked?: boolean | undefined;
   updatedAtBefore?: Date | undefined;
   updatedAtAfter?: Date | undefined;
-}
-
-/** The query and header parameters of `listRunLogs`. */
-export interface PipelinesListRunLogsOptions {
-  range?: MetricsRange | undefined;
-  /**
-   * Optional free-text search term, matched against the log message.
-   * Embedded as an escaped, case-insensitive LogsQL regex filter — never
-   * raw query syntax. Interpreted according to `search_mode`.
-   */
-  search?: string | undefined;
-  /**
-   * How to interpret `search`: `text` (default, case-insensitive substring)
-   * or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
-   */
-  searchMode?: SearchMode | undefined;
-  /**
-   * Optional exact `kubernetes.pod_name` source filter (one entry from the
-   * `sources` facet). Validated as a plausible k8s name and embedded as an
-   * exact `:=` filter.
-   */
-  pod?: string | undefined;
-  /**
-   * Optional exact `kubernetes.container_name` source filter (one entry from
-   * the `sources` facet). Validated as a plausible k8s name and embedded as
-   * an exact `:=` filter.
-   */
-  container?: string | undefined;
-  /**
-   * Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-   * `stream:="…"` LogsQL filter.
-   */
-  stream?: LogStream | undefined;
-  /**
-   * Optional severity filter. Maps to a static case-insensitive
-   * prefix-token LogsQL clause over the unstructured message text
-   * (heuristic — see ADR-0020; false positives accepted).
-   */
-  level?: LogLevel | undefined;
-  /**
-   * Optional custom window start (unix epoch SECONDS). When BOTH `start`
-   * and `end` are provided they define the query window and `range` is
-   * ignored; otherwise `range` applies. The effective (possibly
-   * org-retention-clamped) window is echoed back in the response
-   * `start`/`end` fields.
-   */
-  start?: number | undefined;
-  /**
-   * Optional custom window end (unix epoch SECONDS). See `start`. May be
-   * slightly in the future (client clock slack); it is clamped to "now".
-   */
-  end?: number | undefined;
-  /** Maximum number of entries to return (clamped to 1..=1000, default 500). */
-  limit?: number | undefined;
 }
 
 /** The query and header parameters of `listRefsList`. */
@@ -181,11 +108,48 @@ export interface PipelinesListRefsListOptions {
 
 /** The pipelines operations, reached through the client's `pipelines`. */
 export class Pipelines {
+  private _runs?: PipelinesRuns;
+  private _stats?: PipelinesStatsApi;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
 
-  /** `GET /api/v1/organizations/{organization_id}/pipelines`. */
+  /** The runs operations. */
+  public get runs(): PipelinesRuns {
+    this._runs ??= new PipelinesRuns(this.requestCtx);
+    return this._runs;
+  }
+
+  /** The stats operations. */
+  public get stats(): PipelinesStatsApi {
+    this._stats ??= new PipelinesStatsApi(this.requestCtx);
+    return this._stats;
+  }
+
+  /**
+   * `GET /api/v1/organizations/{organization_id}/pipelines`.
+   *
+   * Await it for the first page: the response body, its properties read on the page, with
+   * `items`, `hasNextPage()`, `getNextPage()` and `iterPages()`. Or iterate it with `for await`
+   * over every item of every page, fetched on demand.
+   */
   public list(
+    organizationId: string,
+    options?: PipelinesListOptions,
+    requestOptions?: RequestOptions
+  ): PagePromise<PipelinesPage, PipelineResponseData> {
+    return new PagePromise<PipelinesPage, PipelineResponseData>(
+      {
+        style: "page",
+        items: (page) => page.data,
+        firstPage: 0,
+        fetch: (page) =>
+          this.#list(organizationId, { ...options, page: page }, requestOptions),
+      },
+      options?.page
+    );
+  }
+
+  #list(
     organizationId: string,
     options?: PipelinesListOptions,
     requestOptions?: RequestOptions
@@ -202,22 +166,6 @@ export class Pipelines {
     request.setQueryParam("status", options?.status);
     request.setQueryParam("harbor_id", options?.harborId);
     return request.send(this.requestCtx, PipelinesPageSerializer.parse, requestOptions);
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/pipelines/stats`. */
-  public getPipelinesStats(
-    organizationId: string,
-    options?: PipelinesGetPipelinesStatsOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<PipelinesStats> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/pipelines/stats"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setQueryParam("harbor_id", options?.harborId);
-    return request.send(this.requestCtx, PipelinesStatsSerializer.parse, requestOptions);
   }
 
   /** `POST /api/v1/organizations/{organization_id}/pipelines/test-imap-connection`. */
@@ -333,6 +281,8 @@ export class Pipelines {
    * - `404` if neither the DB row nor the CRD for the pipeline exists
    * - `409` if the pipeline currently has a run in `Running` status — swapping
    *    creds out from under a running task would corrupt the in-flight transfer
+   * - `409` if the pipeline's CR runs outside its environment's namespace, where
+   *    no refresh can reach it; deleting the pipeline and creating it again can
    */
   public refreshCredentials(
     organizationId: string,
@@ -391,102 +341,6 @@ export class Pipelines {
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
-  /** `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs`. */
-  public listRuns(
-    organizationId: string,
-    pipelineId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<ListRunsResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("pipeline_id", pipelineId, "simple", false);
-    return request.send(
-      this.requestCtx,
-      ListRunsResponseSerializer.parse,
-      requestOptions
-    );
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}`. */
-  public retrieveRun(
-    organizationId: string,
-    pipelineId: string,
-    runId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<GetRunResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("pipeline_id", pipelineId, "simple", false);
-    request.setStyledPathParam("run_id", runId, "simple", false);
-    return request.send(this.requestCtx, GetRunResponseSerializer.parse, requestOptions);
-  }
-
-  /**
-   * List the logs of one pipeline run, newest first.
-   *
-   * Scoped to the pod that executed the run, so the `pod` query parameter is
-   * accepted (the shared logs parameter set) but **ignored** — the run already
-   * pins exactly one pod. `search`, `level`, `container`, `stream` and `limit`
-   * all apply. The query window defaults to the run's own span, so no `range`
-   * or `start`/`end` is needed to read an old run; supplying both `start` and
-   * `end` overrides it.
-   */
-  public listRunLogs(
-    organizationId: string,
-    pipelineId: string,
-    runId: string,
-    options?: PipelinesListRunLogsOptions,
-    requestOptions?: RequestOptions
-  ): APIPromise<ResourceLogsResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("pipeline_id", pipelineId, "simple", false);
-    request.setStyledPathParam("run_id", runId, "simple", false);
-    request.setQueryParam("range", options?.range);
-    request.setQueryParam("search", options?.search);
-    request.setQueryParam("search_mode", options?.searchMode);
-    request.setQueryParam("pod", options?.pod);
-    request.setQueryParam("container", options?.container);
-    request.setQueryParam("stream", options?.stream);
-    request.setQueryParam("level", options?.level);
-    request.setQueryParam("start", options?.start);
-    request.setQueryParam("end", options?.end);
-    request.setQueryParam("limit", options?.limit);
-    return request.send(
-      this.requestCtx,
-      ResourceLogsResponseSerializer.parse,
-      requestOptions
-    );
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats`. */
-  public getPipelineStats(
-    organizationId: string,
-    pipelineId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<PipelineStats> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("pipeline_id", pipelineId, "simple", false);
-    return request.send(this.requestCtx, PipelineStatsSerializer.parse, requestOptions);
-  }
-
   /** `POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/suspend`. */
   public suspend(
     organizationId: string,
@@ -519,6 +373,17 @@ export class Pipelines {
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
+  /** `POST /api/v1/refs/count`. */
+  public countRefs(
+    countRefRequest: CountRefRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<string> {
+    const request = new HyperfluidRequest("POST", "/api/v1/refs/count");
+
+    request.setBody(CountRefRequestSerializer.serialize(countRefRequest));
+    return request.sendText(this.requestCtx, requestOptions);
+  }
+
   /** `GET /api/v1/refs/list`. */
   public listRefsList(
     options?: PipelinesListRefsListOptions,
@@ -538,7 +403,10 @@ export class Pipelines {
     request.setQueryParam("offset", options?.offset);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => RefSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          RefSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -567,7 +435,10 @@ export class Pipelines {
     );
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => RefSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          RefSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

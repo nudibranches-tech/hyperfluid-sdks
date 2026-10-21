@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const TestOciLoginFailureReason = {
   Auth: "AUTH",
@@ -11,8 +12,8 @@ export type TestOciLoginFailureReason =
 
 /** Converts `TestOciLoginFailureReason` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TestOciLoginFailureReasonSerializer = {
-  parse(json: any): TestOciLoginFailureReason {
-    return json;
+  parse(json: any, path = "$"): TestOciLoginFailureReason {
+    return decodeString(json, path);
   },
 
   serialize(value: TestOciLoginFailureReason): any {

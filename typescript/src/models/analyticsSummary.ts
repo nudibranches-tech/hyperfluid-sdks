@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeNumber, decodeObject } from "../decode.js";
 
 export interface AnalyticsSummary {
   avgExecutionTimeMs?: number | null | undefined;
@@ -14,7 +15,8 @@ export interface AnalyticsSummary {
 
 /** Converts `AnalyticsSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AnalyticsSummarySerializer = {
-  parse(json: any): AnalyticsSummary {
+  parse(json: any, path = "$"): AnalyticsSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "avg_execution_time_ms",
@@ -26,14 +28,30 @@ export const AnalyticsSummarySerializer = {
         "total_bytes_scanned",
         "total_queries",
       ]),
-      avgExecutionTimeMs: json["avg_execution_time_ms"],
-      avgPeakMemoryBytes: json["avg_peak_memory_bytes"],
-      failedQueries: json["failed_queries"],
-      p95ExecutionTimeMs: json["p95_execution_time_ms"],
-      successRate: json["success_rate"],
-      successfulQueries: json["successful_queries"],
-      totalBytesScanned: json["total_bytes_scanned"],
-      totalQueries: json["total_queries"],
+      avgExecutionTimeMs:
+        json["avg_execution_time_ms"] != null
+          ? decodeNumber(json["avg_execution_time_ms"], path, "avg_execution_time_ms")
+          : json["avg_execution_time_ms"],
+      avgPeakMemoryBytes:
+        json["avg_peak_memory_bytes"] != null
+          ? decodeNumber(json["avg_peak_memory_bytes"], path, "avg_peak_memory_bytes")
+          : json["avg_peak_memory_bytes"],
+      failedQueries: decodeInteger(json["failed_queries"], path, "failed_queries"),
+      p95ExecutionTimeMs:
+        json["p95_execution_time_ms"] != null
+          ? decodeNumber(json["p95_execution_time_ms"], path, "p95_execution_time_ms")
+          : json["p95_execution_time_ms"],
+      successRate: decodeNumber(json["success_rate"], path, "success_rate"),
+      successfulQueries: decodeInteger(
+        json["successful_queries"],
+        path,
+        "successful_queries"
+      ),
+      totalBytesScanned:
+        json["total_bytes_scanned"] != null
+          ? decodeInteger(json["total_bytes_scanned"], path, "total_bytes_scanned")
+          : json["total_bytes_scanned"],
+      totalQueries: decodeInteger(json["total_queries"], path, "total_queries"),
     };
   },
 

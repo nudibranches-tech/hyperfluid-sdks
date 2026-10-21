@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface AtlasSearchRequest {
   /** Filter before ranking and limiting results. */
@@ -13,7 +14,8 @@ export interface AtlasSearchRequest {
 
 /** Converts `AtlasSearchRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasSearchRequestSerializer = {
-  parse(json: any): AtlasSearchRequest {
+  parse(json: any, path = "$"): AtlasSearchRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "kind",
@@ -23,12 +25,25 @@ export const AtlasSearchRequestSerializer = {
         "query",
         "service",
       ]),
-      kind: json["kind"],
-      limit: json["limit"],
-      locale: json["locale"],
-      persona: json["persona"],
-      query: json["query"],
-      service: json["service"],
+      kind:
+        json["kind"] != null ? decodeString(json["kind"], path, "kind") : json["kind"],
+      limit:
+        json["limit"] != null
+          ? decodeInteger(json["limit"], path, "limit")
+          : json["limit"],
+      locale:
+        json["locale"] != null
+          ? decodeString(json["locale"], path, "locale")
+          : json["locale"],
+      persona:
+        json["persona"] != null
+          ? decodeString(json["persona"], path, "persona")
+          : json["persona"],
+      query: decodeString(json["query"], path, "query"),
+      service:
+        json["service"] != null
+          ? decodeString(json["service"], path, "service")
+          : json["service"],
     };
   },
 

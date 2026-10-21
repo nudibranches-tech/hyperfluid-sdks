@@ -1,6 +1,14 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type AiAgentMailModeDto,
   AiAgentMailModeDtoSerializer,
 } from "./aiAgentMailModeDto.js";
@@ -61,7 +69,8 @@ export interface AiAgentMailDto {
 
 /** Converts `AiAgentMailDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentMailDtoSerializer = {
-  parse(json: any): AiAgentMailDto {
+  parse(json: any, path = "$"): AiAgentMailDto {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "allowed_senders",
@@ -76,20 +85,55 @@ export const AiAgentMailDtoSerializer = {
         "use_tls",
         "username",
       ]),
-      allowedSenders: json["allowed_senders"],
-      displayName: json["display_name"],
-      fromAddress: json["from_address"],
-      imapHost: json["imap_host"],
-      imapPort: json["imap_port"],
+      allowedSenders:
+        json["allowed_senders"] != null
+          ? decodeList(
+              json["allowed_senders"],
+              path,
+              "allowed_senders",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      displayName:
+        json["display_name"] != null
+          ? decodeString(json["display_name"], path, "display_name")
+          : json["display_name"],
+      fromAddress:
+        json["from_address"] != null
+          ? decodeString(json["from_address"], path, "from_address")
+          : json["from_address"],
+      imapHost:
+        json["imap_host"] != null
+          ? decodeString(json["imap_host"], path, "imap_host")
+          : json["imap_host"],
+      imapPort:
+        json["imap_port"] != null
+          ? decodeInteger(json["imap_port"], path, "imap_port")
+          : json["imap_port"],
       mode:
         json["mode"] != null
-          ? AiAgentMailModeDtoSerializer.parse(json["mode"])
+          ? AiAgentMailModeDtoSerializer.parse(json["mode"], decodePath(path, "mode"))
           : undefined,
-      passwordSecretId: json["password_secret_id"],
-      smtpHost: json["smtp_host"],
-      smtpPort: json["smtp_port"],
-      useTls: json["use_tls"],
-      username: json["username"],
+      passwordSecretId:
+        json["password_secret_id"] != null
+          ? decodeString(json["password_secret_id"], path, "password_secret_id")
+          : json["password_secret_id"],
+      smtpHost:
+        json["smtp_host"] != null
+          ? decodeString(json["smtp_host"], path, "smtp_host")
+          : json["smtp_host"],
+      smtpPort:
+        json["smtp_port"] != null
+          ? decodeInteger(json["smtp_port"], path, "smtp_port")
+          : json["smtp_port"],
+      useTls:
+        json["use_tls"] != null
+          ? decodeBoolean(json["use_tls"], path, "use_tls")
+          : json["use_tls"],
+      username:
+        json["username"] != null
+          ? decodeString(json["username"], path, "username")
+          : json["username"],
     };
   },
 

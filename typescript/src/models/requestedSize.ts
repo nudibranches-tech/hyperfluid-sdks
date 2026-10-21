@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * The trial tier requested on the public form; maps to the `trial-s` /
  * `trial-m` quota profiles (`quota_profile_slug`), prefilled as the default
@@ -14,8 +15,8 @@ export type RequestedSize =
 
 /** Converts `RequestedSize` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RequestedSizeSerializer = {
-  parse(json: any): RequestedSize {
-    return json;
+  parse(json: any, path = "$"): RequestedSize {
+    return decodeString(json, path);
   },
 
   serialize(value: RequestedSize): any {

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * A named, org-scoped collection of principals. Binding an access level to a
  * group (a [`Grant`] with `principal_type = "group"` and `principal_id` = this
@@ -21,7 +22,8 @@ export interface Group {
 
 /** Converts `Group` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GroupSerializer = {
-  parse(json: any): Group {
+  parse(json: any, path = "$"): Group {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "description",
@@ -30,11 +32,14 @@ export const GroupSerializer = {
         "name",
         "organization_id",
       ]),
-      description: json["description"],
-      id: json["id"],
-      memberCount: json["member_count"],
-      name: json["name"],
-      organizationId: json["organization_id"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      id: decodeString(json["id"], path, "id"),
+      memberCount: decodeInteger(json["member_count"], path, "member_count"),
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
     };
   },
 

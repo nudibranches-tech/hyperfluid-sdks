@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 
 export interface CheckoutRequest {
   /** Branch to switch to (or create when `create` is true). */
@@ -13,11 +14,15 @@ export interface CheckoutRequest {
 
 /** Converts `CheckoutRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CheckoutRequestSerializer = {
-  parse(json: any): CheckoutRequest {
+  parse(json: any, path = "$"): CheckoutRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["branch", "create"]),
-      branch: json["branch"],
-      create: json["create"],
+      branch: decodeString(json["branch"], path, "branch"),
+      create:
+        json["create"] != null
+          ? decodeBoolean(json["create"], path, "create")
+          : undefined,
     };
   },
 

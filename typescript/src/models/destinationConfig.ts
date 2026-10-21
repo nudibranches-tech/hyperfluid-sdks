@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Configuration for a FileRouter destination
  * Allows routing to different Data Docks with specific prefixes
@@ -15,12 +16,13 @@ export interface DestinationConfig {
 
 /** Converts `DestinationConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DestinationConfigSerializer = {
-  parse(json: any): DestinationConfig {
+  parse(json: any, path = "$"): DestinationConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["bucket_id", "data_dock_id", "prefix"]),
-      bucketId: json["bucket_id"],
-      dataDockId: json["data_dock_id"],
-      prefix: json["prefix"],
+      bucketId: decodeString(json["bucket_id"], path, "bucket_id"),
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      prefix: decodeString(json["prefix"], path, "prefix"),
     };
   },
 

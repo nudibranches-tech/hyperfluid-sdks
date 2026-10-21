@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type CredentialLocation,
   CredentialLocationSerializer,
@@ -23,11 +24,18 @@ export interface PipelineFieldReferenceCredentialVariant {
 
 /** Converts `PipelineFieldReferenceCredentialVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineFieldReferenceCredentialVariantSerializer = {
-  parse(json: any): PipelineFieldReferenceCredentialVariant {
+  parse(json: any, path = "$"): PipelineFieldReferenceCredentialVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["kind", "location"]),
-      kind: json["kind"] ?? "credential",
-      location: CredentialLocationSerializer.parse(json["location"]),
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "credential")
+          : "credential",
+      location: CredentialLocationSerializer.parse(
+        json["location"],
+        decodePath(path, "location")
+      ),
     };
   },
 

@@ -30,6 +30,7 @@ export class VerifySignupRequest {
     const request = new HyperfluidRequest("POST", "/api/v1/signup-requests/{id}/verify");
 
     request.setStyledPathParam("id", id, "simple", false);
+    request.setSecurity([]);
     request.setBody(VerifySignupRequestBodySerializer.serialize(verifySignupRequestBody));
     return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }

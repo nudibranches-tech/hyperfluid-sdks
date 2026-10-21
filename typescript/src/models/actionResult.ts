@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /**
  * Result of executing an [`ActionType`] — the DML ran (and was audited via
  * query history); this reports the outcome, not the affected rows.
@@ -13,13 +14,14 @@ export interface ActionResult {
 
 /** Converts `ActionResult` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ActionResultSerializer = {
-  parse(json: any): ActionResult {
+  parse(json: any, path = "$"): ActionResult {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["action_type_id", "executed", "message", "operation"]),
-      actionTypeId: json["action_type_id"],
-      executed: json["executed"],
-      message: json["message"],
-      operation: json["operation"],
+      actionTypeId: decodeString(json["action_type_id"], path, "action_type_id"),
+      executed: decodeBoolean(json["executed"], path, "executed"),
+      message: decodeString(json["message"], path, "message"),
+      operation: decodeString(json["operation"], path, "operation"),
     };
   },
 

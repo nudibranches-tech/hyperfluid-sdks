@@ -8,6 +8,7 @@ import {
   type DevWorkstationTranscriptEntry,
   DevWorkstationTranscriptEntrySerializer,
 } from "../models/devWorkstationTranscriptEntry.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -64,8 +65,10 @@ export class DevWorkstationsAudit {
     request.setQueryParam("limit", options?.limit);
     return request.send(
       this.requestCtx,
-      (json: any[]) =>
-        json.map((item) => DevWorkstationTranscriptEntrySerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          DevWorkstationTranscriptEntrySerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

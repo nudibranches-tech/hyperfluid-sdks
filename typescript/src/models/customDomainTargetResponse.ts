@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** The DNS record value tenants point custom domains at. */
 export interface CustomDomainTargetResponse {
   /** Always `"A"`. */
@@ -10,11 +11,12 @@ export interface CustomDomainTargetResponse {
 
 /** Converts `CustomDomainTargetResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CustomDomainTargetResponseSerializer = {
-  parse(json: any): CustomDomainTargetResponse {
+  parse(json: any, path = "$"): CustomDomainTargetResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["record_type", "value"]),
-      recordType: json["record_type"],
-      value: json["value"],
+      recordType: decodeString(json["record_type"], path, "record_type"),
+      value: decodeString(json["value"], path, "value"),
     };
   },
 

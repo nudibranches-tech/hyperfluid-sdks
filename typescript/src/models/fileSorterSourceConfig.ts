@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type FileSorterSourceConfigDataContainerVariant,
   FileSorterSourceConfigDataContainerVariantSerializer,
@@ -38,16 +39,17 @@ export type FileSorterSourceConfig =
 
 /** Converts `FileSorterSourceConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FileSorterSourceConfigSerializer = {
-  parse(json: any): FileSorterSourceConfig {
+  parse(json: any, path = "$"): FileSorterSourceConfig {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "data_container":
         return {
-          ...FileSorterSourceConfigDataContainerVariantSerializer.parse(json),
+          ...FileSorterSourceConfigDataContainerVariantSerializer.parse(json, path),
           type: "data_container",
         };
       case "harbor_bucket":
         return {
-          ...FileSorterSourceConfigHarborBucketVariantSerializer.parse(json),
+          ...FileSorterSourceConfigHarborBucketVariantSerializer.parse(json, path),
           type: "harbor_bucket",
         };
       default:

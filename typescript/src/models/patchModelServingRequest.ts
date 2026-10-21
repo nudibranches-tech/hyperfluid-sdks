@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject } from "../decode.js";
 
 export interface PatchModelServingRequest {
   /**
@@ -17,11 +18,18 @@ export interface PatchModelServingRequest {
 
 /** Converts `PatchModelServingRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PatchModelServingRequestSerializer = {
-  parse(json: any): PatchModelServingRequest {
+  parse(json: any, path = "$"): PatchModelServingRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["enabled", "replicas"]),
-      enabled: json["enabled"],
-      replicas: json["replicas"],
+      enabled:
+        json["enabled"] != null
+          ? decodeBoolean(json["enabled"], path, "enabled")
+          : json["enabled"],
+      replicas:
+        json["replicas"] != null
+          ? decodeInteger(json["replicas"], path, "replicas")
+          : json["replicas"],
     };
   },
 

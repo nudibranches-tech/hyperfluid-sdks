@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
   type GithubRunnerEgressModeDto,
   GithubRunnerEgressModeDtoSerializer,
 } from "./githubRunnerEgressModeDto.js";
@@ -78,7 +85,8 @@ export interface UpdateGithubRunnerRequest {
 
 /** Converts `UpdateGithubRunnerRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateGithubRunnerRequestSerializer = {
-  parse(json: any): UpdateGithubRunnerRequest {
+  parse(json: any, path = "$"): UpdateGithubRunnerRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "connection",
@@ -92,24 +100,53 @@ export const UpdateGithubRunnerRequestSerializer = {
         "runs_on",
         "scope",
       ]),
-      connection: json["connection"],
+      connection:
+        json["connection"] != null
+          ? decodeString(json["connection"], path, "connection")
+          : json["connection"],
       egressMode:
         json["egress_mode"] != null
-          ? GithubRunnerEgressModeDtoSerializer.parse(json["egress_mode"])
+          ? GithubRunnerEgressModeDtoSerializer.parse(
+              json["egress_mode"],
+              decodePath(path, "egress_mode")
+            )
           : json["egress_mode"],
-      extraEgressFqdns: json["extra_egress_fqdns"],
+      extraEgressFqdns:
+        json["extra_egress_fqdns"] != null
+          ? decodeList(
+              json["extra_egress_fqdns"],
+              path,
+              "extra_egress_fqdns",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["extra_egress_fqdns"],
       flavor:
         json["flavor"] != null
-          ? RunnerFlavorDtoSerializer.parse(json["flavor"])
+          ? RunnerFlavorDtoSerializer.parse(json["flavor"], decodePath(path, "flavor"))
           : json["flavor"],
-      maxRunners: json["max_runners"],
-      minRunners: json["min_runners"],
-      runnerGroup: json["runner_group"],
-      runnerImage: json["runner_image"],
-      runsOn: json["runs_on"],
+      maxRunners:
+        json["max_runners"] != null
+          ? decodeInteger(json["max_runners"], path, "max_runners")
+          : json["max_runners"],
+      minRunners:
+        json["min_runners"] != null
+          ? decodeInteger(json["min_runners"], path, "min_runners")
+          : json["min_runners"],
+      runnerGroup:
+        json["runner_group"] != null
+          ? decodeString(json["runner_group"], path, "runner_group")
+          : json["runner_group"],
+      runnerImage:
+        json["runner_image"] != null
+          ? decodeString(json["runner_image"], path, "runner_image")
+          : json["runner_image"],
+      runsOn:
+        json["runs_on"] != null
+          ? decodeString(json["runs_on"], path, "runs_on")
+          : json["runs_on"],
       scope:
         json["scope"] != null
-          ? GithubRunnerScopeSerializer.parse(json["scope"])
+          ? GithubRunnerScopeSerializer.parse(json["scope"], decodePath(path, "scope"))
           : json["scope"],
     };
   },

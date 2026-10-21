@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type AirflowInClusterLinkRequest,
   AirflowInClusterLinkRequestSerializer,
@@ -28,15 +29,33 @@ export interface AirflowEgressRequest {
 
 /** Converts `AirflowEgressRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AirflowEgressRequestSerializer = {
-  parse(json: any): AirflowEgressRequest {
+  parse(json: any, path = "$"): AirflowEgressRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["allowlists", "fqdns", "in_cluster"]),
-      allowlists: json["allowlists"],
-      fqdns: json["fqdns"],
+      allowlists:
+        json["allowlists"] != null
+          ? decodeList(
+              json["allowlists"],
+              path,
+              "allowlists",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      fqdns:
+        json["fqdns"] != null
+          ? decodeList(json["fqdns"], path, "fqdns", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : undefined,
       inCluster:
         json["in_cluster"] != null
-          ? json["in_cluster"].map((item: any) =>
-              AirflowInClusterLinkRequestSerializer.parse(item)
+          ? decodeList(
+              json["in_cluster"],
+              path,
+              "in_cluster",
+              (item: any, p: string, i: number) =>
+                AirflowInClusterLinkRequestSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
     };

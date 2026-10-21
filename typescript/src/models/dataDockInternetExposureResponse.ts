@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodePath } from "../decode.js";
 import {
   type InternetExposureState,
   InternetExposureStateSerializer,
@@ -30,7 +31,8 @@ export interface DataDockInternetExposureResponse {
 
 /** Converts `DataDockInternetExposureResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockInternetExposureResponseSerializer = {
-  parse(json: any): DataDockInternetExposureResponse {
+  parse(json: any, path = "$"): DataDockInternetExposureResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "desired_exposed",
@@ -38,10 +40,19 @@ export const DataDockInternetExposureResponseSerializer = {
         "expose_to_internet",
         "state",
       ]),
-      desiredExposed: json["desired_exposed"],
-      enforcedExposed: json["enforced_exposed"],
-      exposeToInternet: json["expose_to_internet"],
-      state: InternetExposureStateSerializer.parse(json["state"]),
+      desiredExposed: decodeBoolean(json["desired_exposed"], path, "desired_exposed"),
+      enforcedExposed:
+        json["enforced_exposed"] != null
+          ? decodeBoolean(json["enforced_exposed"], path, "enforced_exposed")
+          : json["enforced_exposed"],
+      exposeToInternet:
+        json["expose_to_internet"] != null
+          ? decodeBoolean(json["expose_to_internet"], path, "expose_to_internet")
+          : json["expose_to_internet"],
+      state: InternetExposureStateSerializer.parse(
+        json["state"],
+        decodePath(path, "state")
+      ),
     };
   },
 

@@ -1,6 +1,15 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import { type AutoscalingSpec, AutoscalingSpecSerializer } from "./autoscalingSpec.js";
+import {
   type BucketRefSpecResponse,
   BucketRefSpecResponseSerializer,
 } from "./bucketRefSpecResponse.js";
@@ -24,6 +33,15 @@ import {
   type FileMountResponse,
   FileMountResponseSerializer,
 } from "./fileMountResponse.js";
+import { type ImageSource, ImageSourceSerializer } from "./imageSource.js";
+import {
+  type ImageSourceStatus,
+  ImageSourceStatusSerializer,
+} from "./imageSourceStatus.js";
+import {
+  type InitContainerResponse,
+  InitContainerResponseSerializer,
+} from "./initContainerResponse.js";
 import {
   type PersistenceResponse,
   PersistenceResponseSerializer,
@@ -41,6 +59,14 @@ import {
 
 export interface ContainerAppCrdSpecResponse {
   /**
+   * With `image_source`: whether the default "Git sync failed" alert rule
+   * is wanted.
+   */
+  alertOnSyncFailure?: boolean | null | undefined;
+  /** Main container arguments override. Empty = the image's CMD. */
+  args?: string[] | undefined;
+  autoscaling?: AutoscalingSpec | null | undefined;
+  /**
    * The free burst above the sold envelope, in millicores
    * (`cpu_limit millis - entitlement_cpu_millis`), read directly off the live
    * `cpu_limit`/entitlement — not re-derived from `CaasTierConfig` ratios, which
@@ -50,6 +76,8 @@ export interface ContainerAppCrdSpecResponse {
    */
   bonusCpuMillis?: number | null | undefined;
   bucketRefs: BucketRefSpecResponse[];
+  /** Main container entrypoint override. Empty = the image's ENTRYPOINT. */
+  command?: string[] | undefined;
   cpuLimit?: string | null | undefined;
   cpuRequest?: string | null | undefined;
   customDomains: CustomDomainResponse[];
@@ -73,9 +101,20 @@ export interface ContainerAppCrdSpecResponse {
   fileMounts: FileMountResponse[];
   healthCheckPath?: string | null | undefined;
   healthCheckPort?: number | null | undefined;
+  /** Digest the main image is pinned to, when there is one. */
+  imageDigest?: string | null | undefined;
   imagePullSecrets: string[];
   imageRepository: string;
+  imageSource?: ImageSource | null | undefined;
+  imageSourceStatus?: ImageSourceStatus | null | undefined;
   imageTag: string;
+  /**
+   * Init containers, run to completion (in order) before the main
+   * container starts. Defaults to empty so a newer hfctl (or any other
+   * generated client) talking to a server that predates this field does
+   * not fail to deserialize the response.
+   */
+  initContainers?: InitContainerResponse[] | undefined;
   memoryLimit?: string | null | undefined;
   /**
    * `memory_limit` as exact bytes — the ceiling a replica is killed at.
@@ -146,11 +185,16 @@ export interface ContainerAppCrdSpecResponse {
 
 /** Converts `ContainerAppCrdSpecResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ContainerAppCrdSpecResponseSerializer = {
-  parse(json: any): ContainerAppCrdSpecResponse {
+  parse(json: any, path = "$"): ContainerAppCrdSpecResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "alert_on_sync_failure",
+        "args",
+        "autoscaling",
         "bonus_cpu_millis",
         "bucket_refs",
+        "command",
         "cpu_limit",
         "cpu_request",
         "custom_domains",
@@ -161,9 +205,13 @@ export const ContainerAppCrdSpecResponseSerializer = {
         "file_mounts",
         "health_check_path",
         "health_check_port",
+        "image_digest",
         "image_pull_secrets",
         "image_repository",
+        "image_source",
+        "image_source_status",
         "image_tag",
+        "init_containers",
         "memory_limit",
         "memory_limit_bytes",
         "memory_request",
@@ -180,65 +228,197 @@ export const ContainerAppCrdSpecResponseSerializer = {
         "secret_refs",
         "tag_is_floating",
       ]),
-      bonusCpuMillis: json["bonus_cpu_millis"],
-      bucketRefs: json["bucket_refs"].map((item: any) =>
-        BucketRefSpecResponseSerializer.parse(item)
+      alertOnSyncFailure:
+        json["alert_on_sync_failure"] != null
+          ? decodeBoolean(json["alert_on_sync_failure"], path, "alert_on_sync_failure")
+          : json["alert_on_sync_failure"],
+      args:
+        json["args"] != null
+          ? decodeList(json["args"], path, "args", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : undefined,
+      autoscaling:
+        json["autoscaling"] != null
+          ? AutoscalingSpecSerializer.parse(
+              json["autoscaling"],
+              decodePath(path, "autoscaling")
+            )
+          : json["autoscaling"],
+      bonusCpuMillis:
+        json["bonus_cpu_millis"] != null
+          ? decodeInteger(json["bonus_cpu_millis"], path, "bonus_cpu_millis")
+          : json["bonus_cpu_millis"],
+      bucketRefs: decodeList(
+        json["bucket_refs"],
+        path,
+        "bucket_refs",
+        (item: any, p: string, i: number) =>
+          BucketRefSpecResponseSerializer.parse(item, decodePath(p, i))
       ),
-      cpuLimit: json["cpu_limit"],
-      cpuRequest: json["cpu_request"],
-      customDomains: json["custom_domains"].map((item: any) =>
-        CustomDomainResponseSerializer.parse(item)
+      command:
+        json["command"] != null
+          ? decodeList(
+              json["command"],
+              path,
+              "command",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      cpuLimit:
+        json["cpu_limit"] != null
+          ? decodeString(json["cpu_limit"], path, "cpu_limit")
+          : json["cpu_limit"],
+      cpuRequest:
+        json["cpu_request"] != null
+          ? decodeString(json["cpu_request"], path, "cpu_request")
+          : json["cpu_request"],
+      customDomains: decodeList(
+        json["custom_domains"],
+        path,
+        "custom_domains",
+        (item: any, p: string, i: number) =>
+          CustomDomainResponseSerializer.parse(item, decodePath(p, i))
       ),
-      enabled: json["enabled"],
-      entitlementCpuMillis: json["entitlement_cpu_millis"],
-      env: json["env"].map((item: any) => EnvVarSpecResponseSerializer.parse(item)),
-      exposeToInternet: json["expose_to_internet"],
-      fileMounts: json["file_mounts"].map((item: any) =>
-        FileMountResponseSerializer.parse(item)
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      entitlementCpuMillis:
+        json["entitlement_cpu_millis"] != null
+          ? decodeInteger(json["entitlement_cpu_millis"], path, "entitlement_cpu_millis")
+          : json["entitlement_cpu_millis"],
+      env: decodeList(json["env"], path, "env", (item: any, p: string, i: number) =>
+        EnvVarSpecResponseSerializer.parse(item, decodePath(p, i))
       ),
-      healthCheckPath: json["health_check_path"],
-      healthCheckPort: json["health_check_port"],
-      imagePullSecrets: json["image_pull_secrets"],
-      imageRepository: json["image_repository"],
-      imageTag: json["image_tag"],
-      memoryLimit: json["memory_limit"],
-      memoryLimitBytes: json["memory_limit_bytes"],
-      memoryRequest: json["memory_request"],
-      memoryRequestBytes: json["memory_request_bytes"],
+      exposeToInternet: decodeBoolean(
+        json["expose_to_internet"],
+        path,
+        "expose_to_internet"
+      ),
+      fileMounts: decodeList(
+        json["file_mounts"],
+        path,
+        "file_mounts",
+        (item: any, p: string, i: number) =>
+          FileMountResponseSerializer.parse(item, decodePath(p, i))
+      ),
+      healthCheckPath:
+        json["health_check_path"] != null
+          ? decodeString(json["health_check_path"], path, "health_check_path")
+          : json["health_check_path"],
+      healthCheckPort:
+        json["health_check_port"] != null
+          ? decodeInteger(json["health_check_port"], path, "health_check_port")
+          : json["health_check_port"],
+      imageDigest:
+        json["image_digest"] != null
+          ? decodeString(json["image_digest"], path, "image_digest")
+          : json["image_digest"],
+      imagePullSecrets: decodeList(
+        json["image_pull_secrets"],
+        path,
+        "image_pull_secrets",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      imageRepository: decodeString(json["image_repository"], path, "image_repository"),
+      imageSource:
+        json["image_source"] != null
+          ? ImageSourceSerializer.parse(
+              json["image_source"],
+              decodePath(path, "image_source")
+            )
+          : json["image_source"],
+      imageSourceStatus:
+        json["image_source_status"] != null
+          ? ImageSourceStatusSerializer.parse(
+              json["image_source_status"],
+              decodePath(path, "image_source_status")
+            )
+          : json["image_source_status"],
+      imageTag: decodeString(json["image_tag"], path, "image_tag"),
+      initContainers:
+        json["init_containers"] != null
+          ? decodeList(
+              json["init_containers"],
+              path,
+              "init_containers",
+              (item: any, p: string, i: number) =>
+                InitContainerResponseSerializer.parse(item, decodePath(p, i))
+            )
+          : undefined,
+      memoryLimit:
+        json["memory_limit"] != null
+          ? decodeString(json["memory_limit"], path, "memory_limit")
+          : json["memory_limit"],
+      memoryLimitBytes:
+        json["memory_limit_bytes"] != null
+          ? decodeInteger(json["memory_limit_bytes"], path, "memory_limit_bytes")
+          : json["memory_limit_bytes"],
+      memoryRequest:
+        json["memory_request"] != null
+          ? decodeString(json["memory_request"], path, "memory_request")
+          : json["memory_request"],
+      memoryRequestBytes:
+        json["memory_request_bytes"] != null
+          ? decodeInteger(json["memory_request_bytes"], path, "memory_request_bytes")
+          : json["memory_request_bytes"],
       metrics:
         json["metrics"] != null
-          ? ContainerAppMetricsSerializer.parse(json["metrics"])
+          ? ContainerAppMetricsSerializer.parse(
+              json["metrics"],
+              decodePath(path, "metrics")
+            )
           : json["metrics"],
-      persistence: json["persistence"].map((item: any) =>
-        PersistenceResponseSerializer.parse(item)
+      persistence: decodeList(
+        json["persistence"],
+        path,
+        "persistence",
+        (item: any, p: string, i: number) =>
+          PersistenceResponseSerializer.parse(item, decodePath(p, i))
       ),
-      port: json["port"],
-      ports: json["ports"].map((item: any) =>
-        ContainerAppPortResponseSerializer.parse(item)
+      port:
+        json["port"] != null ? decodeInteger(json["port"], path, "port") : json["port"],
+      ports: decodeList(json["ports"], path, "ports", (item: any, p: string, i: number) =>
+        ContainerAppPortResponseSerializer.parse(item, decodePath(p, i))
       ),
-      replicas: json["replicas"],
-      resourceMode: ResourceModeSerializer.parse(json["resource_mode"]),
+      replicas: decodeInteger(json["replicas"], path, "replicas"),
+      resourceMode: ResourceModeSerializer.parse(
+        json["resource_mode"],
+        decodePath(path, "resource_mode")
+      ),
       resourceTier:
         json["resource_tier"] != null
-          ? ResourceTierSerializer.parse(json["resource_tier"])
+          ? ResourceTierSerializer.parse(
+              json["resource_tier"],
+              decodePath(path, "resource_tier")
+            )
           : json["resource_tier"],
-      resourceVersion: json["resource_version"],
+      resourceVersion: decodeString(json["resource_version"], path, "resource_version"),
       rightsizing:
         json["rightsizing"] != null
-          ? RightsizingSuggestionResponseSerializer.parse(json["rightsizing"])
+          ? RightsizingSuggestionResponseSerializer.parse(
+              json["rightsizing"],
+              decodePath(path, "rightsizing")
+            )
           : json["rightsizing"],
-      secretRefs: json["secret_refs"].map((item: any) =>
-        SecretRefSpecResponseSerializer.parse(item)
+      secretRefs: decodeList(
+        json["secret_refs"],
+        path,
+        "secret_refs",
+        (item: any, p: string, i: number) =>
+          SecretRefSpecResponseSerializer.parse(item, decodePath(p, i))
       ),
-      tagIsFloating: json["tag_is_floating"],
+      tagIsFloating: decodeBoolean(json["tag_is_floating"], path, "tag_is_floating"),
     };
   },
 
   serialize(value: ContainerAppCrdSpecResponse): any {
     return {
       ...extraProperties(value, [
+        "alertOnSyncFailure",
+        "args",
+        "autoscaling",
         "bonusCpuMillis",
         "bucketRefs",
+        "command",
         "cpuLimit",
         "cpuRequest",
         "customDomains",
@@ -249,9 +429,13 @@ export const ContainerAppCrdSpecResponseSerializer = {
         "fileMounts",
         "healthCheckPath",
         "healthCheckPort",
+        "imageDigest",
         "imagePullSecrets",
         "imageRepository",
+        "imageSource",
+        "imageSourceStatus",
         "imageTag",
+        "initContainers",
         "memoryLimit",
         "memoryLimitBytes",
         "memoryRequest",
@@ -268,10 +452,17 @@ export const ContainerAppCrdSpecResponseSerializer = {
         "secretRefs",
         "tagIsFloating",
       ]),
+      alert_on_sync_failure: value.alertOnSyncFailure,
+      args: value.args,
+      autoscaling:
+        value.autoscaling != null
+          ? AutoscalingSpecSerializer.serialize(value.autoscaling)
+          : value.autoscaling,
       bonus_cpu_millis: value.bonusCpuMillis,
       bucket_refs: value.bucketRefs.map((item: any) =>
         BucketRefSpecResponseSerializer.serialize(item)
       ),
+      command: value.command,
       cpu_limit: value.cpuLimit,
       cpu_request: value.cpuRequest,
       custom_domains: value.customDomains.map((item: any) =>
@@ -286,9 +477,24 @@ export const ContainerAppCrdSpecResponseSerializer = {
       ),
       health_check_path: value.healthCheckPath,
       health_check_port: value.healthCheckPort,
+      image_digest: value.imageDigest,
       image_pull_secrets: value.imagePullSecrets,
       image_repository: value.imageRepository,
+      image_source:
+        value.imageSource != null
+          ? ImageSourceSerializer.serialize(value.imageSource)
+          : value.imageSource,
+      image_source_status:
+        value.imageSourceStatus != null
+          ? ImageSourceStatusSerializer.serialize(value.imageSourceStatus)
+          : value.imageSourceStatus,
       image_tag: value.imageTag,
+      init_containers:
+        value.initContainers != null
+          ? value.initContainers.map((item: any) =>
+              InitContainerResponseSerializer.serialize(item)
+            )
+          : undefined,
       memory_limit: value.memoryLimit,
       memory_limit_bytes: value.memoryLimitBytes,
       memory_request: value.memoryRequest,

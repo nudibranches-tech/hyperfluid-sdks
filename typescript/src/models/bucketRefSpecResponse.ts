@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type BucketField, BucketFieldSerializer } from "./bucketField.js";
 /**
  * An env var whose value is one fact about an `HFBucket` of the harbor,
@@ -16,12 +17,13 @@ export interface BucketRefSpecResponse {
 
 /** Converts `BucketRefSpecResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BucketRefSpecResponseSerializer = {
-  parse(json: any): BucketRefSpecResponse {
+  parse(json: any, path = "$"): BucketRefSpecResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["bucket_name", "env_var_name", "field"]),
-      bucketName: json["bucket_name"],
-      envVarName: json["env_var_name"],
-      field: BucketFieldSerializer.parse(json["field"]),
+      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
+      envVarName: decodeString(json["env_var_name"], path, "env_var_name"),
+      field: BucketFieldSerializer.parse(json["field"], decodePath(path, "field")),
     };
   },
 

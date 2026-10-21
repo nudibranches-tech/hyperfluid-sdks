@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type AppUsageRef, AppUsageRefSerializer } from "./appUsageRef.js";
 import {
   type DomainVerificationStateDto,
@@ -39,7 +45,8 @@ export interface DomainVerificationResponse {
 
 /** Converts `DomainVerificationResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DomainVerificationResponseSerializer = {
-  parse(json: any): DomainVerificationResponse {
+  parse(json: any, path = "$"): DomainVerificationResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "apex",
@@ -54,25 +61,41 @@ export const DomainVerificationResponseSerializer = {
         "state",
         "verifiedAt",
       ]),
-      apex: json["apex"],
+      apex: decodeString(json["apex"], path, "apex"),
       appsUsing:
         json["appsUsing"] != null
-          ? json["appsUsing"].map((item: any) => AppUsageRefSerializer.parse(item))
+          ? decodeList(
+              json["appsUsing"],
+              path,
+              "appsUsing",
+              (item: any, p: string, i: number) =>
+                AppUsageRefSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
-      createdAt: parseDateTime(json["createdAt"]),
-      expectedTxtRecord: json["expectedTxtRecord"],
-      expectedTxtValue: json["expectedTxtValue"],
-      id: json["id"],
-      lastCheckError: json["lastCheckError"],
+      createdAt: decodeDateTime(json["createdAt"], path, "createdAt"),
+      expectedTxtRecord: decodeString(
+        json["expectedTxtRecord"],
+        path,
+        "expectedTxtRecord"
+      ),
+      expectedTxtValue: decodeString(json["expectedTxtValue"], path, "expectedTxtValue"),
+      id: decodeString(json["id"], path, "id"),
+      lastCheckError:
+        json["lastCheckError"] != null
+          ? decodeString(json["lastCheckError"], path, "lastCheckError")
+          : json["lastCheckError"],
       lastCheckedAt:
         json["lastCheckedAt"] != null
-          ? parseDateTime(json["lastCheckedAt"])
+          ? decodeDateTime(json["lastCheckedAt"], path, "lastCheckedAt")
           : json["lastCheckedAt"],
-      organizationId: json["organizationId"],
-      state: DomainVerificationStateDtoSerializer.parse(json["state"]),
+      organizationId: decodeString(json["organizationId"], path, "organizationId"),
+      state: DomainVerificationStateDtoSerializer.parse(
+        json["state"],
+        decodePath(path, "state")
+      ),
       verifiedAt:
         json["verifiedAt"] != null
-          ? parseDateTime(json["verifiedAt"])
+          ? decodeDateTime(json["verifiedAt"], path, "verifiedAt")
           : json["verifiedAt"],
     };
   },

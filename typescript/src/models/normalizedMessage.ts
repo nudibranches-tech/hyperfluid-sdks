@@ -1,5 +1,14 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeNumber,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type MessagePart, MessagePartSerializer } from "./messagePart.js";
 import { type MessageRole, MessageRoleSerializer } from "./messageRole.js";
 /**
@@ -43,7 +52,8 @@ export interface NormalizedMessage {
 
 /** Converts `NormalizedMessage` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NormalizedMessageSerializer = {
-  parse(json: any): NormalizedMessage {
+  parse(json: any, path = "$"): NormalizedMessage {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "completed",
@@ -57,16 +67,25 @@ export const NormalizedMessageSerializer = {
         "session_id",
         "tokens",
       ]),
-      completed: json["completed"],
-      content: json["content"],
-      cost: json["cost"],
-      createdAt: json["created_at"],
-      error: json["error"],
-      id: json["id"],
-      parts: json["parts"].map((item: any) => MessagePartSerializer.parse(item)),
-      role: MessageRoleSerializer.parse(json["role"]),
-      sessionId: json["session_id"],
-      tokens: json["tokens"],
+      completed: decodeBoolean(json["completed"], path, "completed"),
+      content: decodeString(json["content"], path, "content"),
+      cost:
+        json["cost"] != null ? decodeNumber(json["cost"], path, "cost") : json["cost"],
+      createdAt: decodeString(json["created_at"], path, "created_at"),
+      error:
+        json["error"] != null
+          ? decodeString(json["error"], path, "error")
+          : json["error"],
+      id: decodeString(json["id"], path, "id"),
+      parts: decodeList(json["parts"], path, "parts", (item: any, p: string, i: number) =>
+        MessagePartSerializer.parse(item, decodePath(p, i))
+      ),
+      role: MessageRoleSerializer.parse(json["role"], decodePath(path, "role")),
+      sessionId: decodeString(json["session_id"], path, "session_id"),
+      tokens:
+        json["tokens"] != null
+          ? decodeInteger(json["tokens"], path, "tokens")
+          : json["tokens"],
     };
   },
 

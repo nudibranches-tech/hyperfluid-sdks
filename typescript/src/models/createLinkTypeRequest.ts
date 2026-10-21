@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreateLinkTypeRequest {
   apiName: string;
@@ -14,7 +15,8 @@ export interface CreateLinkTypeRequest {
 
 /** Converts `CreateLinkTypeRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateLinkTypeRequestSerializer = {
-  parse(json: any): CreateLinkTypeRequest {
+  parse(json: any, path = "$"): CreateLinkTypeRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "api_name",
@@ -26,14 +28,31 @@ export const CreateLinkTypeRequestSerializer = {
         "target_object_type_id",
         "target_property",
       ]),
-      apiName: json["api_name"],
-      cardinality: json["cardinality"],
-      description: json["description"],
-      displayName: json["display_name"],
-      sourceObjectTypeId: json["source_object_type_id"],
-      sourceProperty: json["source_property"],
-      targetObjectTypeId: json["target_object_type_id"],
-      targetProperty: json["target_property"],
+      apiName: decodeString(json["api_name"], path, "api_name"),
+      cardinality: decodeString(json["cardinality"], path, "cardinality"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName: decodeString(json["display_name"], path, "display_name"),
+      sourceObjectTypeId: decodeString(
+        json["source_object_type_id"],
+        path,
+        "source_object_type_id"
+      ),
+      sourceProperty:
+        json["source_property"] != null
+          ? decodeString(json["source_property"], path, "source_property")
+          : json["source_property"],
+      targetObjectTypeId: decodeString(
+        json["target_object_type_id"],
+        path,
+        "target_object_type_id"
+      ),
+      targetProperty:
+        json["target_property"] != null
+          ? decodeString(json["target_property"], path, "target_property")
+          : json["target_property"],
     };
   },
 

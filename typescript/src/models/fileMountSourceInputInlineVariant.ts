@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Literal bytes stored inline in the spec. Per-file cap 8 KiB; total
  * cap across all file mounts on the app is 32 KiB.
@@ -11,11 +12,15 @@ export interface FileMountSourceInputInlineVariant {
 
 /** Converts `FileMountSourceInputInlineVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FileMountSourceInputInlineVariantSerializer = {
-  parse(json: any): FileMountSourceInputInlineVariant {
+  parse(json: any, path = "$"): FileMountSourceInputInlineVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["content", "type"]),
-      content: json["content"],
-      type: json["type"] ?? "Inline",
+      content: decodeString(json["content"], path, "content"),
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "Inline")
+          : "Inline",
     };
   },
 

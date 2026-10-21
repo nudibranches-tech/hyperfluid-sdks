@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Which way (if any) this app's measured CPU usage diverges from its
  * current plan — the banner variant for #3636's advisory surface.
@@ -13,8 +14,8 @@ export type RightsizingDirection =
 
 /** Converts `RightsizingDirection` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RightsizingDirectionSerializer = {
-  parse(json: any): RightsizingDirection {
-    return json;
+  parse(json: any, path = "$"): RightsizingDirection {
+    return decodeString(json, path);
   },
 
   serialize(value: RightsizingDirection): any {

@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 
 export interface FakerSchemaOverview {
   createdAt: Date;
@@ -12,7 +12,8 @@ export interface FakerSchemaOverview {
 
 /** Converts `FakerSchemaOverview` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FakerSchemaOverviewSerializer = {
-  parse(json: any): FakerSchemaOverview {
+  parse(json: any, path = "$"): FakerSchemaOverview {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -21,11 +22,11 @@ export const FakerSchemaOverviewSerializer = {
         "name",
         "updated_at",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      dataContainerId: json["data_container_id"],
-      id: json["id"],
-      name: json["name"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      dataContainerId: decodeString(json["data_container_id"], path, "data_container_id"),
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

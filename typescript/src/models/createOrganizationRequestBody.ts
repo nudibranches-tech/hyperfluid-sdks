@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CreateOrganizationRequestBody {
   name: string;
@@ -9,12 +10,16 @@ export interface CreateOrganizationRequestBody {
 
 /** Converts `CreateOrganizationRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateOrganizationRequestBodySerializer = {
-  parse(json: any): CreateOrganizationRequestBody {
+  parse(json: any, path = "$"): CreateOrganizationRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["name", "quota_profile_slug", "slug"]),
-      name: json["name"],
-      quotaProfileSlug: json["quota_profile_slug"],
-      slug: json["slug"],
+      name: decodeString(json["name"], path, "name"),
+      quotaProfileSlug:
+        json["quota_profile_slug"] != null
+          ? decodeString(json["quota_profile_slug"], path, "quota_profile_slug")
+          : json["quota_profile_slug"],
+      slug: decodeString(json["slug"], path, "slug"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type CreateInboundEmailPipelineRequest,
   CreateInboundEmailPipelineRequestSerializer,
@@ -12,7 +13,8 @@ export interface CreatePipelineRequestV2InboundEmailVariant
 
 /** Converts `CreatePipelineRequestV2InboundEmailVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePipelineRequestV2InboundEmailVariantSerializer = {
-  parse(json: any): CreatePipelineRequestV2InboundEmailVariant {
+  parse(json: any, path = "$"): CreatePipelineRequestV2InboundEmailVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "type",
@@ -23,7 +25,7 @@ export const CreatePipelineRequestV2InboundEmailVariantSerializer = {
         "security",
         "source",
       ]),
-      ...pickProperties(CreateInboundEmailPipelineRequestSerializer.parse(json), [
+      ...pickProperties(CreateInboundEmailPipelineRequestSerializer.parse(json, path), [
         "allowedSenders",
         "destination",
         "extraction",
@@ -31,7 +33,10 @@ export const CreatePipelineRequestV2InboundEmailVariantSerializer = {
         "security",
         "source",
       ]),
-      type: json["type"] ?? "inbound_email",
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "inbound_email")
+          : "inbound_email",
     };
   },
 

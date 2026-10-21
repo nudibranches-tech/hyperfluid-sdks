@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /** GC schedule and last-run status for a harbor's registry. */
 export interface GcStatusResponse {
   /**
@@ -23,7 +24,8 @@ export interface GcStatusResponse {
 
 /** Converts `GcStatusResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GcStatusResponseSerializer = {
-  parse(json: any): GcStatusResponse {
+  parse(json: any, path = "$"): GcStatusResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "last_gc_result",
@@ -31,10 +33,16 @@ export const GcStatusResponseSerializer = {
         "schedule",
         "suspended",
       ]),
-      lastGcResult: json["last_gc_result"],
-      lastGcTime: json["last_gc_time"],
-      schedule: json["schedule"],
-      suspended: json["suspended"],
+      lastGcResult:
+        json["last_gc_result"] != null
+          ? decodeString(json["last_gc_result"], path, "last_gc_result")
+          : json["last_gc_result"],
+      lastGcTime:
+        json["last_gc_time"] != null
+          ? decodeString(json["last_gc_time"], path, "last_gc_time")
+          : json["last_gc_time"],
+      schedule: decodeString(json["schedule"], path, "schedule"),
+      suspended: decodeBoolean(json["suspended"], path, "suspended"),
     };
   },
 

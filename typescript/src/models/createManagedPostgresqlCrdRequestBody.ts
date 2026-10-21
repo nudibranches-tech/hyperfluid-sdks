@@ -1,5 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type BackupPolicy, BackupPolicySerializer } from "./backupPolicy.js";
 import { type Configuration, ConfigurationSerializer } from "./configuration.js";
 import { type Engine, EngineSerializer } from "./engine.js";
@@ -48,7 +56,8 @@ export interface CreateManagedPostgresqlCrdRequestBody {
 
 /** Converts `CreateManagedPostgresqlCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateManagedPostgresqlCrdRequestBodySerializer = {
-  parse(json: any): CreateManagedPostgresqlCrdRequestBody {
+  parse(json: any, path = "$"): CreateManagedPostgresqlCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "backup_policy",
@@ -68,31 +77,65 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
       ]),
       backupPolicy:
         json["backup_policy"] != null
-          ? BackupPolicySerializer.parse(json["backup_policy"])
+          ? BackupPolicySerializer.parse(
+              json["backup_policy"],
+              decodePath(path, "backup_policy")
+            )
           : undefined,
-      backupTargetId: json["backup_target_id"],
+      backupTargetId:
+        json["backup_target_id"] != null
+          ? decodeString(json["backup_target_id"], path, "backup_target_id")
+          : json["backup_target_id"],
       configuration:
         json["configuration"] != null
-          ? ConfigurationSerializer.parse(json["configuration"])
+          ? ConfigurationSerializer.parse(
+              json["configuration"],
+              decodePath(path, "configuration")
+            )
           : undefined,
-      databaseName: json["database_name"],
-      description: json["description"],
-      engine: json["engine"] != null ? EngineSerializer.parse(json["engine"]) : undefined,
-      exposeToInternet: json["expose_to_internet"],
-      name: json["name"],
+      databaseName: decodeString(json["database_name"], path, "database_name"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      engine:
+        json["engine"] != null
+          ? EngineSerializer.parse(json["engine"], decodePath(path, "engine"))
+          : undefined,
+      exposeToInternet:
+        json["expose_to_internet"] != null
+          ? decodeBoolean(json["expose_to_internet"], path, "expose_to_internet")
+          : undefined,
+      name: decodeString(json["name"], path, "name"),
       nodeTier:
         json["node_tier"] != null
-          ? NodeTierSerializer.parse(json["node_tier"])
+          ? NodeTierSerializer.parse(json["node_tier"], decodePath(path, "node_tier"))
           : undefined,
       pitr:
-        json["pitr"] != null ? PitrRequestSerializer.parse(json["pitr"]) : json["pitr"],
+        json["pitr"] != null
+          ? PitrRequestSerializer.parse(json["pitr"], decodePath(path, "pitr"))
+          : json["pitr"],
       restore:
         json["restore"] != null
-          ? RestoreFromBackupSerializer.parse(json["restore"])
+          ? RestoreFromBackupSerializer.parse(
+              json["restore"],
+              decodePath(path, "restore")
+            )
           : json["restore"],
-      storageCapacity: json["storage_capacity"],
-      tags: json["tags"],
-      version: json["version"],
+      storageCapacity:
+        json["storage_capacity"] != null
+          ? decodeInteger(json["storage_capacity"], path, "storage_capacity")
+          : undefined,
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : undefined,
+      version:
+        json["version"] != null
+          ? decodeString(json["version"], path, "version")
+          : undefined,
     };
   },
 

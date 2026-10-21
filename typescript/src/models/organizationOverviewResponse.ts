@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath } from "../decode.js";
 import {
   type ResourceOverviewResponse,
   ResourceOverviewResponseSerializer,
@@ -17,7 +18,6 @@ export interface OrganizationOverviewResponse {
   appInstances: ResourceOverviewResponse;
   catalogs: ResourceOverviewResponse;
   containerApps: ResourceOverviewResponse;
-  dagster: ResourceOverviewResponse;
   dashboards: ResourceOverviewResponse;
   databases: ResourceOverviewResponse;
   devWorkstations: ResourceOverviewResponse;
@@ -32,14 +32,14 @@ export interface OrganizationOverviewResponse {
 
 /** Converts `OrganizationOverviewResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OrganizationOverviewResponseSerializer = {
-  parse(json: any): OrganizationOverviewResponse {
+  parse(json: any, path = "$"): OrganizationOverviewResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "ai_agents",
         "app_instances",
         "catalogs",
         "container_apps",
-        "dagster",
         "dashboards",
         "databases",
         "dev_workstations",
@@ -51,23 +51,62 @@ export const OrganizationOverviewResponseSerializer = {
         "registry_projects",
         "sql_clusters",
       ]),
-      aiAgents: ResourceOverviewResponseSerializer.parse(json["ai_agents"]),
-      appInstances: ResourceOverviewResponseSerializer.parse(json["app_instances"]),
-      catalogs: ResourceOverviewResponseSerializer.parse(json["catalogs"]),
-      containerApps: ResourceOverviewResponseSerializer.parse(json["container_apps"]),
-      dagster: ResourceOverviewResponseSerializer.parse(json["dagster"]),
-      dashboards: ResourceOverviewResponseSerializer.parse(json["dashboards"]),
-      databases: ResourceOverviewResponseSerializer.parse(json["databases"]),
-      devWorkstations: ResourceOverviewResponseSerializer.parse(json["dev_workstations"]),
-      keyValueCaches: ResourceOverviewResponseSerializer.parse(json["key_value_caches"]),
-      messageQueues: ResourceOverviewResponseSerializer.parse(json["message_queues"]),
-      modelServings: ResourceOverviewResponseSerializer.parse(json["model_servings"]),
-      nextflow: ResourceOverviewResponseSerializer.parse(json["nextflow"]),
-      pipelines: ResourceOverviewResponseSerializer.parse(json["pipelines"]),
-      registryProjects: ResourceOverviewResponseSerializer.parse(
-        json["registry_projects"]
+      aiAgents: ResourceOverviewResponseSerializer.parse(
+        json["ai_agents"],
+        decodePath(path, "ai_agents")
       ),
-      sqlClusters: ResourceOverviewResponseSerializer.parse(json["sql_clusters"]),
+      appInstances: ResourceOverviewResponseSerializer.parse(
+        json["app_instances"],
+        decodePath(path, "app_instances")
+      ),
+      catalogs: ResourceOverviewResponseSerializer.parse(
+        json["catalogs"],
+        decodePath(path, "catalogs")
+      ),
+      containerApps: ResourceOverviewResponseSerializer.parse(
+        json["container_apps"],
+        decodePath(path, "container_apps")
+      ),
+      dashboards: ResourceOverviewResponseSerializer.parse(
+        json["dashboards"],
+        decodePath(path, "dashboards")
+      ),
+      databases: ResourceOverviewResponseSerializer.parse(
+        json["databases"],
+        decodePath(path, "databases")
+      ),
+      devWorkstations: ResourceOverviewResponseSerializer.parse(
+        json["dev_workstations"],
+        decodePath(path, "dev_workstations")
+      ),
+      keyValueCaches: ResourceOverviewResponseSerializer.parse(
+        json["key_value_caches"],
+        decodePath(path, "key_value_caches")
+      ),
+      messageQueues: ResourceOverviewResponseSerializer.parse(
+        json["message_queues"],
+        decodePath(path, "message_queues")
+      ),
+      modelServings: ResourceOverviewResponseSerializer.parse(
+        json["model_servings"],
+        decodePath(path, "model_servings")
+      ),
+      nextflow: ResourceOverviewResponseSerializer.parse(
+        json["nextflow"],
+        decodePath(path, "nextflow")
+      ),
+      pipelines: ResourceOverviewResponseSerializer.parse(
+        json["pipelines"],
+        decodePath(path, "pipelines")
+      ),
+      registryProjects: ResourceOverviewResponseSerializer.parse(
+        json["registry_projects"],
+        decodePath(path, "registry_projects")
+      ),
+      sqlClusters: ResourceOverviewResponseSerializer.parse(
+        json["sql_clusters"],
+        decodePath(path, "sql_clusters")
+      ),
     };
   },
 
@@ -78,7 +117,6 @@ export const OrganizationOverviewResponseSerializer = {
         "appInstances",
         "catalogs",
         "containerApps",
-        "dagster",
         "dashboards",
         "databases",
         "devWorkstations",
@@ -94,7 +132,6 @@ export const OrganizationOverviewResponseSerializer = {
       app_instances: ResourceOverviewResponseSerializer.serialize(value.appInstances),
       catalogs: ResourceOverviewResponseSerializer.serialize(value.catalogs),
       container_apps: ResourceOverviewResponseSerializer.serialize(value.containerApps),
-      dagster: ResourceOverviewResponseSerializer.serialize(value.dagster),
       dashboards: ResourceOverviewResponseSerializer.serialize(value.dashboards),
       databases: ResourceOverviewResponseSerializer.serialize(value.databases),
       dev_workstations: ResourceOverviewResponseSerializer.serialize(

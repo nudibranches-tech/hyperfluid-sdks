@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * A repository to clone into a workstation. Used both at create time (for the
  * additional repositories) and by the add-a-repository endpoint.
@@ -20,12 +21,19 @@ export interface WorkstationRepositoryInput {
 
 /** Converts `WorkstationRepositoryInput` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkstationRepositoryInputSerializer = {
-  parse(json: any): WorkstationRepositoryInput {
+  parse(json: any, path = "$"): WorkstationRepositoryInput {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["provider", "repo_ref", "url"]),
-      provider: json["provider"],
-      repoRef: json["repo_ref"],
-      url: json["url"],
+      provider:
+        json["provider"] != null
+          ? decodeString(json["provider"], path, "provider")
+          : json["provider"],
+      repoRef:
+        json["repo_ref"] != null
+          ? decodeString(json["repo_ref"], path, "repo_ref")
+          : json["repo_ref"],
+      url: decodeString(json["url"], path, "url"),
     };
   },
 

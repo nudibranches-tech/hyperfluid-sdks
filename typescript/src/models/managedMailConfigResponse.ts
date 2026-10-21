@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /**
  * Managed agent-mail availability (ADR-0027 / PRD-006). Contract with the
  * console wizard — keep this exact shape: `enabled` is always present,
@@ -21,11 +22,15 @@ export interface ManagedMailConfigResponse {
 
 /** Converts `ManagedMailConfigResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedMailConfigResponseSerializer = {
-  parse(json: any): ManagedMailConfigResponse {
+  parse(json: any, path = "$"): ManagedMailConfigResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["domain", "enabled"]),
-      domain: json["domain"],
-      enabled: json["enabled"],
+      domain:
+        json["domain"] != null
+          ? decodeString(json["domain"], path, "domain")
+          : json["domain"],
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * A request the S3 gateway refused at its pre-policy gate. There is no
  * principal to attribute it to (an unsigned request, a forged or expired
@@ -28,7 +29,8 @@ export interface S3GatewayGateDeniedLog {
 
 /** Converts `S3GatewayGateDeniedLog` values from (`parse`) and to (`serialize`) their JSON form. */
 export const S3GatewayGateDeniedLogSerializer = {
-  parse(json: any): S3GatewayGateDeniedLog {
+  parse(json: any, path = "$"): S3GatewayGateDeniedLog {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "access_key_id",
@@ -42,16 +44,32 @@ export const S3GatewayGateDeniedLogSerializer = {
         "tenant",
         "trace_id",
       ]),
-      accessKeyId: json["access_key_id"],
-      decisionId: json["decision_id"],
-      operation: json["operation"],
-      organizationId: json["organization_id"],
-      reason: json["reason"],
-      spanId: json["span_id"],
-      stage: json["stage"],
-      suppressedSinceLast: json["suppressed_since_last"],
-      tenant: json["tenant"],
-      traceId: json["trace_id"],
+      accessKeyId:
+        json["access_key_id"] != null
+          ? decodeString(json["access_key_id"], path, "access_key_id")
+          : json["access_key_id"],
+      decisionId: decodeString(json["decision_id"], path, "decision_id"),
+      operation: decodeString(json["operation"], path, "operation"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      reason: decodeString(json["reason"], path, "reason"),
+      spanId:
+        json["span_id"] != null
+          ? decodeString(json["span_id"], path, "span_id")
+          : json["span_id"],
+      stage: decodeString(json["stage"], path, "stage"),
+      suppressedSinceLast: decodeInteger(
+        json["suppressed_since_last"],
+        path,
+        "suppressed_since_last"
+      ),
+      tenant:
+        json["tenant"] != null
+          ? decodeString(json["tenant"], path, "tenant")
+          : json["tenant"],
+      traceId:
+        json["trace_id"] != null
+          ? decodeString(json["trace_id"], path, "trace_id")
+          : json["trace_id"],
     };
   },
 

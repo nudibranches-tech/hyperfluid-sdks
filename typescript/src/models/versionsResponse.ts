@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import { type VersionEntry, VersionEntrySerializer } from "./versionEntry.js";
 
 export interface VersionsResponse {
@@ -8,10 +9,17 @@ export interface VersionsResponse {
 
 /** Converts `VersionsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const VersionsResponseSerializer = {
-  parse(json: any): VersionsResponse {
+  parse(json: any, path = "$"): VersionsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["versions"]),
-      versions: json["versions"].map((item: any) => VersionEntrySerializer.parse(item)),
+      versions: decodeList(
+        json["versions"],
+        path,
+        "versions",
+        (item: any, p: string, i: number) =>
+          VersionEntrySerializer.parse(item, decodePath(p, i))
+      ),
     };
   },
 

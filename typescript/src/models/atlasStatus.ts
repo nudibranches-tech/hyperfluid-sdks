@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const AtlasStatus = {
   Draft: "draft",
@@ -10,8 +11,8 @@ export type AtlasStatus = (typeof AtlasStatus)[keyof typeof AtlasStatus] | (stri
 
 /** Converts `AtlasStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasStatusSerializer = {
-  parse(json: any): AtlasStatus {
-    return json;
+  parse(json: any, path = "$"): AtlasStatus {
+    return decodeString(json, path);
   },
 
   serialize(value: AtlasStatus): any {

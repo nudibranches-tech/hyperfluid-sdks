@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type GDriveExtractionConfig,
   GDriveExtractionConfigSerializer,
@@ -34,7 +35,8 @@ export interface CreateSharePointPipelineRequest {
 
 /** Converts `CreateSharePointPipelineRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateSharePointPipelineRequestSerializer = {
-  parse(json: any): CreateSharePointPipelineRequest {
+  parse(json: any, path = "$"): CreateSharePointPipelineRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "bucket_name",
@@ -44,15 +46,27 @@ export const CreateSharePointPipelineRequestSerializer = {
         "pipeline",
         "source",
       ]),
-      bucketName: json["bucket_name"],
-      destinationPrefix: json["destination_prefix"],
+      bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
+      destinationPrefix:
+        json["destination_prefix"] != null
+          ? decodeString(json["destination_prefix"], path, "destination_prefix")
+          : json["destination_prefix"],
       extraction:
         json["extraction"] != null
-          ? GDriveExtractionConfigSerializer.parse(json["extraction"])
+          ? GDriveExtractionConfigSerializer.parse(
+              json["extraction"],
+              decodePath(path, "extraction")
+            )
           : json["extraction"],
-      harborId: json["harbor_id"],
-      pipeline: PipelineMetadataSerializer.parse(json["pipeline"]),
-      source: SharePointSourceConfigSerializer.parse(json["source"]),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      pipeline: PipelineMetadataSerializer.parse(
+        json["pipeline"],
+        decodePath(path, "pipeline")
+      ),
+      source: SharePointSourceConfigSerializer.parse(
+        json["source"],
+        decodePath(path, "source")
+      ),
     };
   },
 

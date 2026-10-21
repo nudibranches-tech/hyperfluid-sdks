@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import { type Role, RoleSerializer } from "./role.js";
 import { type User, UserSerializer } from "./user.js";
 
@@ -9,7 +10,8 @@ export interface UserWithRoles extends User {
 
 /** Converts `UserWithRoles` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UserWithRolesSerializer = {
-  parse(json: any): UserWithRoles {
+  parse(json: any, path = "$"): UserWithRoles {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "roles",
@@ -19,14 +21,16 @@ export const UserWithRolesSerializer = {
         "id",
         "last_name",
       ]),
-      ...pickProperties(UserSerializer.parse(json), [
+      ...pickProperties(UserSerializer.parse(json, path), [
         "createdAt",
         "email",
         "firstName",
         "id",
         "lastName",
       ]),
-      roles: json["roles"].map((item: any) => RoleSerializer.parse(item)),
+      roles: decodeList(json["roles"], path, "roles", (item: any, p: string, i: number) =>
+        RoleSerializer.parse(item, decodePath(p, i))
+      ),
     };
   },
 

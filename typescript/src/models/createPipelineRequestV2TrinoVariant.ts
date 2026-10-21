@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type CreateTrinoPipelineRequest,
   CreateTrinoPipelineRequestSerializer,
@@ -11,7 +12,8 @@ export interface CreatePipelineRequestV2TrinoVariant extends CreateTrinoPipeline
 
 /** Converts `CreatePipelineRequestV2TrinoVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePipelineRequestV2TrinoVariantSerializer = {
-  parse(json: any): CreatePipelineRequestV2TrinoVariant {
+  parse(json: any, path = "$"): CreatePipelineRequestV2TrinoVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "type",
@@ -23,7 +25,7 @@ export const CreatePipelineRequestV2TrinoVariantSerializer = {
         "source",
         "split_by_page",
       ]),
-      ...pickProperties(CreateTrinoPipelineRequestSerializer.parse(json), [
+      ...pickProperties(CreateTrinoPipelineRequestSerializer.parse(json, path), [
         "classification",
         "metadataStorage",
         "ocrProvider",
@@ -32,7 +34,10 @@ export const CreatePipelineRequestV2TrinoVariantSerializer = {
         "source",
         "splitByPage",
       ]),
-      type: json["type"] ?? "trino",
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "trino")
+          : "trino",
     };
   },
 

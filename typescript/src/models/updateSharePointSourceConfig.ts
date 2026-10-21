@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SecretRef, SecretRefSerializer } from "./secretRef.js";
 /**
  * [`SharePointSourceConfig`], loosened for an update: the credential pair is
@@ -28,7 +29,8 @@ export interface UpdateSharePointSourceConfig {
 
 /** Converts `UpdateSharePointSourceConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdateSharePointSourceConfigSerializer = {
-  parse(json: any): UpdateSharePointSourceConfig {
+  parse(json: any, path = "$"): UpdateSharePointSourceConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "client_id",
@@ -39,16 +41,28 @@ export const UpdateSharePointSourceConfigSerializer = {
         "site_url",
         "tenant_id",
       ]),
-      clientId: json["client_id"],
-      clientSecret: json["client_secret"],
+      clientId: decodeString(json["client_id"], path, "client_id"),
+      clientSecret:
+        json["client_secret"] != null
+          ? decodeString(json["client_secret"], path, "client_secret")
+          : json["client_secret"],
       clientSecretSecret:
         json["client_secret_secret"] != null
-          ? SecretRefSerializer.parse(json["client_secret_secret"])
+          ? SecretRefSerializer.parse(
+              json["client_secret_secret"],
+              decodePath(path, "client_secret_secret")
+            )
           : json["client_secret_secret"],
-      driveName: json["drive_name"],
-      prefix: json["prefix"],
-      siteUrl: json["site_url"],
-      tenantId: json["tenant_id"],
+      driveName:
+        json["drive_name"] != null
+          ? decodeString(json["drive_name"], path, "drive_name")
+          : json["drive_name"],
+      prefix:
+        json["prefix"] != null
+          ? decodeString(json["prefix"], path, "prefix")
+          : json["prefix"],
+      siteUrl: decodeString(json["site_url"], path, "site_url"),
+      tenantId: decodeString(json["tenant_id"], path, "tenant_id"),
     };
   },
 

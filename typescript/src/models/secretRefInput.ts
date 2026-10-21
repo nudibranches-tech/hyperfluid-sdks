@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface SecretRefInput {
   envVarName: string;
@@ -8,11 +9,12 @@ export interface SecretRefInput {
 
 /** Converts `SecretRefInput` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SecretRefInputSerializer = {
-  parse(json: any): SecretRefInput {
+  parse(json: any, path = "$"): SecretRefInput {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["env_var_name", "secret_name"]),
-      envVarName: json["env_var_name"],
-      secretName: json["secret_name"],
+      envVarName: decodeString(json["env_var_name"], path, "env_var_name"),
+      secretName: decodeString(json["secret_name"], path, "secret_name"),
     };
   },
 

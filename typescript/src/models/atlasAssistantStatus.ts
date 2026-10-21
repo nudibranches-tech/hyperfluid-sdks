@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const AtlasAssistantStatus = {
   Answered: "answered",
@@ -11,8 +12,8 @@ export type AtlasAssistantStatus =
 
 /** Converts `AtlasAssistantStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasAssistantStatusSerializer = {
-  parse(json: any): AtlasAssistantStatus {
-    return json;
+  parse(json: any, path = "$"): AtlasAssistantStatus {
+    return decodeString(json, path);
   },
 
   serialize(value: AtlasAssistantStatus): any {

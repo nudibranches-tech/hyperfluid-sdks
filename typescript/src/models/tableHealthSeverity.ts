@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * How much a table's layout is costing, worst finding first.
  *
@@ -19,8 +20,8 @@ export type TableHealthSeverity =
 
 /** Converts `TableHealthSeverity` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TableHealthSeveritySerializer = {
-  parse(json: any): TableHealthSeverity {
-    return json;
+  parse(json: any, path = "$"): TableHealthSeverity {
+    return decodeString(json, path);
   },
 
   serialize(value: TableHealthSeverity): any {

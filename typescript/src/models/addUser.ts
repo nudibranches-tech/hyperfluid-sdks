@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface AddUser {
   email: string;
@@ -7,10 +8,11 @@ export interface AddUser {
 
 /** Converts `AddUser` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AddUserSerializer = {
-  parse(json: any): AddUser {
+  parse(json: any, path = "$"): AddUser {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["email"]),
-      email: json["email"],
+      email: decodeString(json["email"], path, "email"),
     };
   },
 

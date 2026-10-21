@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface AtlasSearchResult {
   docId: string;
@@ -14,7 +15,8 @@ export interface AtlasSearchResult {
 
 /** Converts `AtlasSearchResult` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasSearchResultSerializer = {
-  parse(json: any): AtlasSearchResult {
+  parse(json: any, path = "$"): AtlasSearchResult {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "doc_id",
@@ -26,14 +28,14 @@ export const AtlasSearchResultSerializer = {
         "summary",
         "title",
       ]),
-      docId: json["doc_id"],
-      excerpt: json["excerpt"],
-      kind: json["kind"],
-      locale: json["locale"],
-      score: json["score"],
-      sectionId: json["section_id"],
-      summary: json["summary"],
-      title: json["title"],
+      docId: decodeString(json["doc_id"], path, "doc_id"),
+      excerpt: decodeString(json["excerpt"], path, "excerpt"),
+      kind: decodeString(json["kind"], path, "kind"),
+      locale: decodeString(json["locale"], path, "locale"),
+      score: decodeInteger(json["score"], path, "score"),
+      sectionId: decodeString(json["section_id"], path, "section_id"),
+      summary: decodeString(json["summary"], path, "summary"),
+      title: decodeString(json["title"], path, "title"),
     };
   },
 

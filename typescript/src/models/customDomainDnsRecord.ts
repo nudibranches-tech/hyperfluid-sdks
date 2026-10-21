@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface CustomDomainDnsRecord {
   /** Record name to create — the FQDN itself. */
@@ -12,12 +13,13 @@ export interface CustomDomainDnsRecord {
 
 /** Converts `CustomDomainDnsRecord` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CustomDomainDnsRecordSerializer = {
-  parse(json: any): CustomDomainDnsRecord {
+  parse(json: any, path = "$"): CustomDomainDnsRecord {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["name", "record_type", "value"]),
-      name: json["name"],
-      recordType: json["record_type"],
-      value: json["value"],
+      name: decodeString(json["name"], path, "name"),
+      recordType: decodeString(json["record_type"], path, "record_type"),
+      value: decodeString(json["value"], path, "value"),
     };
   },
 

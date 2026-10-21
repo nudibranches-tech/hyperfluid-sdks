@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * Mail activity counters as reported by the agent runtime. In-memory on the
  * pod: they reset on restart (persistent activity is a later milestone).
@@ -34,7 +35,8 @@ export interface AiAgentMailStatsResponse {
 
 /** Converts `AiAgentMailStatsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentMailStatsResponseSerializer = {
-  parse(json: any): AiAgentMailStatsResponse {
+  parse(json: any, path = "$"): AiAgentMailStatsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "enabled",
@@ -45,13 +47,19 @@ export const AiAgentMailStatsResponseSerializer = {
         "replied",
         "undelivered",
       ]),
-      enabled: json["enabled"],
-      errors: json["errors"],
-      ignoredSenders: json["ignored_senders"],
-      lastReplyAt: json["last_reply_at"],
-      received: json["received"],
-      replied: json["replied"],
-      undelivered: json["undelivered"],
+      enabled: decodeBoolean(json["enabled"], path, "enabled"),
+      errors: decodeInteger(json["errors"], path, "errors"),
+      ignoredSenders: decodeInteger(json["ignored_senders"], path, "ignored_senders"),
+      lastReplyAt:
+        json["last_reply_at"] != null
+          ? decodeString(json["last_reply_at"], path, "last_reply_at")
+          : json["last_reply_at"],
+      received: decodeInteger(json["received"], path, "received"),
+      replied: decodeInteger(json["replied"], path, "replied"),
+      undelivered:
+        json["undelivered"] != null
+          ? decodeInteger(json["undelivered"], path, "undelivered")
+          : undefined,
     };
   },
 

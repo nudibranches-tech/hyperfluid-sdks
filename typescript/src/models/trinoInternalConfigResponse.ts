@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type WorkerAutoScalingResponse,
   WorkerAutoScalingResponseSerializer,
@@ -21,7 +22,8 @@ export interface TrinoInternalConfigResponse {
 
 /** Converts `TrinoInternalConfigResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TrinoInternalConfigResponseSerializer = {
-  parse(json: any): TrinoInternalConfigResponse {
+  parse(json: any, path = "$"): TrinoInternalConfigResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "coordinator_cpu",
@@ -36,20 +38,54 @@ export const TrinoInternalConfigResponseSerializer = {
         "worker_memory",
         "worker_replicas",
       ]),
-      coordinatorCpu: json["coordinator_cpu"],
-      coordinatorMemory: json["coordinator_memory"],
-      hashPartitionCount: json["hash_partition_count"],
-      maxMemoryPerNode: json["max_memory_per_node"],
-      queryMaxExecutionTime: json["query_max_execution_time"],
-      queryMaxMemory: json["query_max_memory"],
-      taskConcurrency: json["task_concurrency"],
+      coordinatorCpu:
+        json["coordinator_cpu"] != null
+          ? decodeString(json["coordinator_cpu"], path, "coordinator_cpu")
+          : json["coordinator_cpu"],
+      coordinatorMemory:
+        json["coordinator_memory"] != null
+          ? decodeString(json["coordinator_memory"], path, "coordinator_memory")
+          : json["coordinator_memory"],
+      hashPartitionCount:
+        json["hash_partition_count"] != null
+          ? decodeInteger(json["hash_partition_count"], path, "hash_partition_count")
+          : json["hash_partition_count"],
+      maxMemoryPerNode:
+        json["max_memory_per_node"] != null
+          ? decodeString(json["max_memory_per_node"], path, "max_memory_per_node")
+          : json["max_memory_per_node"],
+      queryMaxExecutionTime:
+        json["query_max_execution_time"] != null
+          ? decodeString(
+              json["query_max_execution_time"],
+              path,
+              "query_max_execution_time"
+            )
+          : json["query_max_execution_time"],
+      queryMaxMemory:
+        json["query_max_memory"] != null
+          ? decodeString(json["query_max_memory"], path, "query_max_memory")
+          : json["query_max_memory"],
+      taskConcurrency:
+        json["task_concurrency"] != null
+          ? decodeInteger(json["task_concurrency"], path, "task_concurrency")
+          : json["task_concurrency"],
       workerAutoScaling:
         json["worker_auto_scaling"] != null
-          ? WorkerAutoScalingResponseSerializer.parse(json["worker_auto_scaling"])
+          ? WorkerAutoScalingResponseSerializer.parse(
+              json["worker_auto_scaling"],
+              decodePath(path, "worker_auto_scaling")
+            )
           : json["worker_auto_scaling"],
-      workerCpu: json["worker_cpu"],
-      workerMemory: json["worker_memory"],
-      workerReplicas: json["worker_replicas"],
+      workerCpu:
+        json["worker_cpu"] != null
+          ? decodeString(json["worker_cpu"], path, "worker_cpu")
+          : json["worker_cpu"],
+      workerMemory:
+        json["worker_memory"] != null
+          ? decodeString(json["worker_memory"], path, "worker_memory")
+          : json["worker_memory"],
+      workerReplicas: decodeInteger(json["worker_replicas"], path, "worker_replicas"),
     };
   },
 

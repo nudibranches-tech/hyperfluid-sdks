@@ -1,6 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+} from "../decode.js";
+import {
   type RegistryProjectUsageResponse,
   RegistryProjectUsageResponseSerializer,
 } from "./registryProjectUsageResponse.js";
@@ -44,7 +51,8 @@ export interface RegistryUsageResponse {
 
 /** Converts `RegistryUsageResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RegistryUsageResponseSerializer = {
-  parse(json: any): RegistryUsageResponse {
+  parse(json: any, path = "$"): RegistryUsageResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "approximate_size_bytes",
@@ -54,14 +62,29 @@ export const RegistryUsageResponseSerializer = {
         "repository_count",
         "tag_count",
       ]),
-      approximateSizeBytes: json["approximate_size_bytes"],
-      byteUsagePending: json["byte_usage_pending"],
-      projects: json["projects"].map((item: any) =>
-        RegistryProjectUsageResponseSerializer.parse(item)
+      approximateSizeBytes: decodeInteger(
+        json["approximate_size_bytes"],
+        path,
+        "approximate_size_bytes"
       ),
-      quotaLimitGb: json["quota_limit_gb"],
-      repositoryCount: json["repository_count"],
-      tagCount: json["tag_count"],
+      byteUsagePending: decodeBoolean(
+        json["byte_usage_pending"],
+        path,
+        "byte_usage_pending"
+      ),
+      projects: decodeList(
+        json["projects"],
+        path,
+        "projects",
+        (item: any, p: string, i: number) =>
+          RegistryProjectUsageResponseSerializer.parse(item, decodePath(p, i))
+      ),
+      quotaLimitGb:
+        json["quota_limit_gb"] != null
+          ? decodeInteger(json["quota_limit_gb"], path, "quota_limit_gb")
+          : json["quota_limit_gb"],
+      repositoryCount: decodeInteger(json["repository_count"], path, "repository_count"),
+      tagCount: decodeInteger(json["tag_count"], path, "tag_count"),
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /** One repository of a workstation, as the console shows it. */
 export interface WorkstationRepositoryResponse {
   /**
@@ -20,7 +21,8 @@ export interface WorkstationRepositoryResponse {
 
 /** Converts `WorkstationRepositoryResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkstationRepositoryResponseSerializer = {
-  parse(json: any): WorkstationRepositoryResponse {
+  parse(json: any, path = "$"): WorkstationRepositoryResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "dir",
@@ -30,12 +32,12 @@ export const WorkstationRepositoryResponseSerializer = {
         "repo_ref",
         "url",
       ]),
-      dir: json["dir"],
-      id: json["id"],
-      isPrimary: json["is_primary"],
-      provider: json["provider"],
-      repoRef: json["repo_ref"],
-      url: json["url"],
+      dir: decodeString(json["dir"], path, "dir"),
+      id: json["id"] != null ? decodeString(json["id"], path, "id") : json["id"],
+      isPrimary: decodeBoolean(json["is_primary"], path, "is_primary"),
+      provider: decodeString(json["provider"], path, "provider"),
+      repoRef: decodeString(json["repo_ref"], path, "repo_ref"),
+      url: decodeString(json["url"], path, "url"),
     };
   },
 

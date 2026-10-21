@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /**
  * A class of business entity (Customer, Invoice, Flight...), optionally
  * grounded to one Iceberg table (`backing_*`, all nullable — a type can be
@@ -33,7 +33,8 @@ export interface ObjectType {
 
 /** Converts `ObjectType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ObjectTypeSerializer = {
-  parse(json: any): ObjectType {
+  parse(json: any, path = "$"): ObjectType {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "api_name",
@@ -53,22 +54,47 @@ export const ObjectTypeSerializer = {
         "primary_key_column",
         "updated_at",
       ]),
-      apiName: json["api_name"],
-      backingCatalog: json["backing_catalog"],
-      backingSchema: json["backing_schema"],
-      backingTable: json["backing_table"],
-      color: json["color"],
-      createdAt: parseDateTime(json["created_at"]),
-      creatorId: json["creator_id"],
-      dataDockId: json["data_dock_id"],
-      description: json["description"],
-      displayName: json["display_name"],
-      icon: json["icon"],
-      id: json["id"],
-      organizationId: json["organization_id"],
-      pluralDisplayName: json["plural_display_name"],
-      primaryKeyColumn: json["primary_key_column"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      apiName: decodeString(json["api_name"], path, "api_name"),
+      backingCatalog:
+        json["backing_catalog"] != null
+          ? decodeString(json["backing_catalog"], path, "backing_catalog")
+          : json["backing_catalog"],
+      backingSchema:
+        json["backing_schema"] != null
+          ? decodeString(json["backing_schema"], path, "backing_schema")
+          : json["backing_schema"],
+      backingTable:
+        json["backing_table"] != null
+          ? decodeString(json["backing_table"], path, "backing_table")
+          : json["backing_table"],
+      color:
+        json["color"] != null
+          ? decodeString(json["color"], path, "color")
+          : json["color"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      creatorId: decodeString(json["creator_id"], path, "creator_id"),
+      dataDockId:
+        json["data_dock_id"] != null
+          ? decodeString(json["data_dock_id"], path, "data_dock_id")
+          : json["data_dock_id"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      displayName: decodeString(json["display_name"], path, "display_name"),
+      icon:
+        json["icon"] != null ? decodeString(json["icon"], path, "icon") : json["icon"],
+      id: decodeString(json["id"], path, "id"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      pluralDisplayName:
+        json["plural_display_name"] != null
+          ? decodeString(json["plural_display_name"], path, "plural_display_name")
+          : json["plural_display_name"],
+      primaryKeyColumn:
+        json["primary_key_column"] != null
+          ? decodeString(json["primary_key_column"], path, "primary_key_column")
+          : json["primary_key_column"],
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

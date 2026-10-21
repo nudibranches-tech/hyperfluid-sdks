@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Where a Data Dock's Trino stands between the exposure its spec asks for and
  * the one the operator has actually enforced.
@@ -24,8 +25,8 @@ export type InternetExposureState =
 
 /** Converts `InternetExposureState` values from (`parse`) and to (`serialize`) their JSON form. */
 export const InternetExposureStateSerializer = {
-  parse(json: any): InternetExposureState {
-    return json;
+  parse(json: any, path = "$"): InternetExposureState {
+    return decodeString(json, path);
   },
 
   serialize(value: InternetExposureState): any {

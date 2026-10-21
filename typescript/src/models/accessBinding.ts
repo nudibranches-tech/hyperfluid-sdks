@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 /**
  * One access binding at a resource scope, for the resource-anchored "Access"
  * view (who can do what *here*). A flattened `grants` row joined with the
@@ -48,7 +49,8 @@ export interface AccessBinding {
 
 /** Converts `AccessBinding` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AccessBindingSerializer = {
-  parse(json: any): AccessBinding {
+  parse(json: any, path = "$"): AccessBinding {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "effect",
@@ -64,18 +66,39 @@ export const AccessBindingSerializer = {
         "role_name",
         "scope_path",
       ]),
-      effect: json["effect"],
-      grantId: json["grant_id"],
-      inherited: json["inherited"],
-      permissionId: json["permission_id"],
-      permissionKey: json["permission_key"],
-      principalId: json["principal_id"],
-      principalName: json["principal_name"],
-      principalType: json["principal_type"],
-      resourceUuid: json["resource_uuid"],
-      roleId: json["role_id"],
-      roleName: json["role_name"],
-      scopePath: json["scope_path"],
+      effect: decodeString(json["effect"], path, "effect"),
+      grantId: decodeString(json["grant_id"], path, "grant_id"),
+      inherited:
+        json["inherited"] != null
+          ? decodeBoolean(json["inherited"], path, "inherited")
+          : undefined,
+      permissionId:
+        json["permission_id"] != null
+          ? decodeString(json["permission_id"], path, "permission_id")
+          : json["permission_id"],
+      permissionKey:
+        json["permission_key"] != null
+          ? decodeString(json["permission_key"], path, "permission_key")
+          : json["permission_key"],
+      principalId: decodeString(json["principal_id"], path, "principal_id"),
+      principalName: decodeString(json["principal_name"], path, "principal_name"),
+      principalType: decodeString(json["principal_type"], path, "principal_type"),
+      resourceUuid:
+        json["resource_uuid"] != null
+          ? decodeString(json["resource_uuid"], path, "resource_uuid")
+          : json["resource_uuid"],
+      roleId:
+        json["role_id"] != null
+          ? decodeString(json["role_id"], path, "role_id")
+          : json["role_id"],
+      roleName:
+        json["role_name"] != null
+          ? decodeString(json["role_name"], path, "role_name")
+          : json["role_name"],
+      scopePath:
+        json["scope_path"] != null
+          ? decodeString(json["scope_path"], path, "scope_path")
+          : json["scope_path"],
     };
   },
 

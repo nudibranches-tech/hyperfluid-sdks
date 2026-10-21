@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type GithubRunnerScopeOrgVariant,
   GithubRunnerScopeOrgVariantSerializer,
@@ -20,16 +21,17 @@ export type GithubRunnerScope = GithubRunnerScopeOrg | GithubRunnerScopeRepo;
 
 /** Converts `GithubRunnerScope` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GithubRunnerScopeSerializer = {
-  parse(json: any): GithubRunnerScope {
+  parse(json: any, path = "$"): GithubRunnerScope {
+    decodeObject(json, path);
     switch (json["kind"]) {
       case "org":
         return {
-          ...GithubRunnerScopeOrgVariantSerializer.parse(json),
+          ...GithubRunnerScopeOrgVariantSerializer.parse(json, path),
           kind: "org",
         };
       case "repo":
         return {
-          ...GithubRunnerScopeRepoVariantSerializer.parse(json),
+          ...GithubRunnerScopeRepoVariantSerializer.parse(json, path),
           kind: "repo",
         };
       default:

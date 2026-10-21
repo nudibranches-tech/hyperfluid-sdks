@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type AutoSuspendInput, AutoSuspendInputSerializer } from "./autoSuspendInput.js";
 import { type PartitionInput, PartitionInputSerializer } from "./partitionInput.js";
 
@@ -30,7 +37,8 @@ export interface PatchComputeDockCrdRequestBody {
 
 /** Converts `PatchComputeDockCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PatchComputeDockCrdRequestBodySerializer = {
-  parse(json: any): PatchComputeDockCrdRequestBody {
+  parse(json: any, path = "$"): PatchComputeDockCrdRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "auto_suspend",
@@ -43,17 +51,43 @@ export const PatchComputeDockCrdRequestBodySerializer = {
       ]),
       autoSuspend:
         json["auto_suspend"] != null
-          ? AutoSuspendInputSerializer.parse(json["auto_suspend"])
+          ? AutoSuspendInputSerializer.parse(
+              json["auto_suspend"],
+              decodePath(path, "auto_suspend")
+            )
           : json["auto_suspend"],
-      description: json["description"],
-      enabled: json["enabled"],
-      homeSize: json["home_size"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      enabled:
+        json["enabled"] != null
+          ? decodeBoolean(json["enabled"], path, "enabled")
+          : json["enabled"],
+      homeSize:
+        json["home_size"] != null
+          ? decodeString(json["home_size"], path, "home_size")
+          : json["home_size"],
       partitions:
         json["partitions"] != null
-          ? json["partitions"].map((item: any) => PartitionInputSerializer.parse(item))
+          ? decodeList(
+              json["partitions"],
+              path,
+              "partitions",
+              (item: any, p: string, i: number) =>
+                PartitionInputSerializer.parse(item, decodePath(p, i))
+            )
           : json["partitions"],
-      tags: json["tags"],
-      version: json["version"],
+      tags:
+        json["tags"] != null
+          ? decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : json["tags"],
+      version:
+        json["version"] != null
+          ? decodeString(json["version"], path, "version")
+          : json["version"],
     };
   },
 

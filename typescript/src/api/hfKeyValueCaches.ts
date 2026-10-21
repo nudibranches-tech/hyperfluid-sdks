@@ -16,6 +16,7 @@ import {
   type PatchHfKeyValueCacheCrdRequestBody,
   PatchHfKeyValueCacheCrdRequestBodySerializer,
 } from "../models/patchHfKeyValueCacheCrdRequestBody.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -43,13 +44,16 @@ export class HfKeyValueCaches {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => HfKeyValueCacheResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          HfKeyValueCacheResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
 
   /** `POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd`. */
-  public createHfKeyValueCacheCrd(
+  public createCrd(
     organizationId: string,
     harborId: string,
     createHfKeyValueCacheCrdRequestBody: CreateHfKeyValueCacheCrdRequestBody,

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type UserAttributesEntry,
   UserAttributesEntrySerializer,
@@ -12,10 +13,13 @@ export interface OrgUserAttributesResponse {
 
 /** Converts `OrgUserAttributesResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OrgUserAttributesResponseSerializer = {
-  parse(json: any): OrgUserAttributesResponse {
+  parse(json: any, path = "$"): OrgUserAttributesResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["users"]),
-      users: json["users"].map((item: any) => UserAttributesEntrySerializer.parse(item)),
+      users: decodeList(json["users"], path, "users", (item: any, p: string, i: number) =>
+        UserAttributesEntrySerializer.parse(item, decodePath(p, i))
+      ),
     };
   },
 

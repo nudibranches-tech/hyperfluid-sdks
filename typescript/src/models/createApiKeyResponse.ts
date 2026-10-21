@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeList, decodeObject, decodeString } from "../decode.js";
 
 export interface CreateApiKeyResponse {
   createdAt: Date;
@@ -14,7 +14,8 @@ export interface CreateApiKeyResponse {
 
 /** Converts `CreateApiKeyResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateApiKeyResponseSerializer = {
-  parse(json: any): CreateApiKeyResponse {
+  parse(json: any, path = "$"): CreateApiKeyResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -25,16 +26,21 @@ export const CreateApiKeyResponseSerializer = {
         "name",
         "scopes",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
       expiresAt:
         json["expires_at"] != null
-          ? parseDateTime(json["expires_at"])
+          ? decodeDateTime(json["expires_at"], path, "expires_at")
           : json["expires_at"],
-      id: json["id"],
-      key: json["key"],
-      keyPrefix: json["key_prefix"],
-      name: json["name"],
-      scopes: json["scopes"],
+      id: decodeString(json["id"], path, "id"),
+      key: decodeString(json["key"], path, "key"),
+      keyPrefix: decodeString(json["key_prefix"], path, "key_prefix"),
+      name: decodeString(json["name"], path, "name"),
+      scopes: decodeList(
+        json["scopes"],
+        path,
+        "scopes",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
     };
   },
 

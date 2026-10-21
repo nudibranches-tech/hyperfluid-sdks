@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeMap, decodeObject, decodeString } from "../decode.js";
 /**
  * One entry of a transcript. The event is the typed payload, so the console
  * renders an agent request and a terminal command differently without the
@@ -16,13 +16,14 @@ export interface DevWorkstationTranscriptEntry {
 
 /** Converts `DevWorkstationTranscriptEntry` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DevWorkstationTranscriptEntrySerializer = {
-  parse(json: any): DevWorkstationTranscriptEntry {
+  parse(json: any, path = "$"): DevWorkstationTranscriptEntry {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["actor", "event", "id", "recorded_at"]),
-      actor: json["actor"],
-      event: json["event"],
-      id: json["id"],
-      recordedAt: parseDateTime(json["recorded_at"]),
+      actor: decodeString(json["actor"], path, "actor"),
+      event: decodeMap(json["event"], path, "event", (entry: any) => entry),
+      id: decodeString(json["id"], path, "id"),
+      recordedAt: decodeDateTime(json["recorded_at"], path, "recorded_at"),
     };
   },
 

@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Log severity filter (ADR-0020, Decision 3).
  *
@@ -18,8 +19,8 @@ export type LogLevel = (typeof LogLevel)[keyof typeof LogLevel] | (string & {});
 
 /** Converts `LogLevel` values from (`parse`) and to (`serialize`) their JSON form. */
 export const LogLevelSerializer = {
-  parse(json: any): LogLevel {
-    return json;
+  parse(json: any, path = "$"): LogLevel {
+    return decodeString(json, path);
   },
 
   serialize(value: LogLevel): any {

@@ -1,7 +1,8 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
- * Predefined resource tiers for the Dagster webserver/daemon pods.
- * Memory request and limit are always equal.
+ * Predefined resource tiers for managed PostgreSQL instances.
+ * Memory limits are always equal to memory requests.
  */
 export const NodeTier = {
   Nano: "nano",
@@ -9,13 +10,14 @@ export const NodeTier = {
   Small: "small",
   Medium: "medium",
   Large: "large",
+  Xlarge: "xlarge",
 } as const;
 export type NodeTier = (typeof NodeTier)[keyof typeof NodeTier] | (string & {});
 
 /** Converts `NodeTier` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NodeTierSerializer = {
-  parse(json: any): NodeTier {
-    return json;
+  parse(json: any, path = "$"): NodeTier {
+    return decodeString(json, path);
   },
 
   serialize(value: NodeTier): any {

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Aggregated statistics for a pipeline, derived from its run history. */
 export interface PipelineStats {
   completedRuns: number;
@@ -11,7 +12,8 @@ export interface PipelineStats {
 
 /** Converts `PipelineStats` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineStatsSerializer = {
-  parse(json: any): PipelineStats {
+  parse(json: any, path = "$"): PipelineStats {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "completed_runs",
@@ -20,11 +22,14 @@ export const PipelineStatsSerializer = {
         "total_failures",
         "total_runs",
       ]),
-      completedRuns: json["completed_runs"],
-      failedRuns: json["failed_runs"],
-      lastRunAt: json["last_run_at"],
-      totalFailures: json["total_failures"],
-      totalRuns: json["total_runs"],
+      completedRuns: decodeInteger(json["completed_runs"], path, "completed_runs"),
+      failedRuns: decodeInteger(json["failed_runs"], path, "failed_runs"),
+      lastRunAt:
+        json["last_run_at"] != null
+          ? decodeString(json["last_run_at"], path, "last_run_at")
+          : json["last_run_at"],
+      totalFailures: decodeInteger(json["total_failures"], path, "total_failures"),
+      totalRuns: decodeInteger(json["total_runs"], path, "total_runs"),
     };
   },
 

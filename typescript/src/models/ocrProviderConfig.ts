@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeObject } from "../decode.js";
 import {
   type OcrProviderConfigLocalVariant,
   OcrProviderConfigLocalVariantSerializer,
@@ -20,16 +21,17 @@ export type OcrProviderConfig = OcrProviderConfigMistral | OcrProviderConfigLoca
 
 /** Converts `OcrProviderConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OcrProviderConfigSerializer = {
-  parse(json: any): OcrProviderConfig {
+  parse(json: any, path = "$"): OcrProviderConfig {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "mistral":
         return {
-          ...OcrProviderConfigMistralVariantSerializer.parse(json),
+          ...OcrProviderConfigMistralVariantSerializer.parse(json, path),
           type: "mistral",
         };
       case "local":
         return {
-          ...OcrProviderConfigLocalVariantSerializer.parse(json),
+          ...OcrProviderConfigLocalVariantSerializer.parse(json, path),
           type: "local",
         };
       default:

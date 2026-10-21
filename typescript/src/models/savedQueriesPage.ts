@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
 import { type SavedQuery, SavedQuerySerializer } from "./savedQuery.js";
 /**
  * One page of `GET /api/v1/tiny-query/queries`.
@@ -22,13 +23,16 @@ export interface SavedQueriesPage {
 
 /** Converts `SavedQueriesPage` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SavedQueriesPageSerializer = {
-  parse(json: any): SavedQueriesPage {
+  parse(json: any, path = "$"): SavedQueriesPage {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "limit", "page", "total"]),
-      data: json["data"].map((item: any) => SavedQuerySerializer.parse(item)),
-      limit: json["limit"],
-      page: json["page"],
-      total: json["total"],
+      data: decodeList(json["data"], path, "data", (item: any, p: string, i: number) =>
+        SavedQuerySerializer.parse(item, decodePath(p, i))
+      ),
+      limit: decodeInteger(json["limit"], path, "limit"),
+      page: decodeInteger(json["page"], path, "page"),
+      total: decodeInteger(json["total"], path, "total"),
     };
   },
 

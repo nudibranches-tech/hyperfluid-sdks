@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface AiEditRequest {
   /**
@@ -30,7 +31,8 @@ export interface AiEditRequest {
 
 /** Converts `AiEditRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiEditRequestSerializer = {
-  parse(json: any): AiEditRequest {
+  parse(json: any, path = "$"): AiEditRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "context",
@@ -40,12 +42,24 @@ export const AiEditRequestSerializer = {
         "provider",
         "selection",
       ]),
-      context: json["context"],
-      instruction: json["instruction"],
-      language: json["language"],
-      model: json["model"],
-      provider: json["provider"],
-      selection: json["selection"],
+      context:
+        json["context"] != null
+          ? decodeString(json["context"], path, "context")
+          : json["context"],
+      instruction: decodeString(json["instruction"], path, "instruction"),
+      language:
+        json["language"] != null
+          ? decodeString(json["language"], path, "language")
+          : json["language"],
+      model:
+        json["model"] != null
+          ? decodeString(json["model"], path, "model")
+          : json["model"],
+      provider:
+        json["provider"] != null
+          ? decodeString(json["provider"], path, "provider")
+          : json["provider"],
+      selection: decodeString(json["selection"], path, "selection"),
     };
   },
 

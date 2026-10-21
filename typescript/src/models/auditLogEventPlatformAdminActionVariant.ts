@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type PlatformAdminActionLog,
   PlatformAdminActionLogSerializer,
@@ -16,11 +17,18 @@ export interface AuditLogEventPlatformAdminActionVariant {
 
 /** Converts `AuditLogEventPlatformAdminActionVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventPlatformAdminActionVariantSerializer = {
-  parse(json: any): AuditLogEventPlatformAdminActionVariant {
+  parse(json: any, path = "$"): AuditLogEventPlatformAdminActionVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "type"]),
-      data: PlatformAdminActionLogSerializer.parse(json["data"]),
-      type: json["type"] ?? "platform_admin_action",
+      data: PlatformAdminActionLogSerializer.parse(
+        json["data"],
+        decodePath(path, "data")
+      ),
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "platform_admin_action")
+          : "platform_admin_action",
     };
   },
 

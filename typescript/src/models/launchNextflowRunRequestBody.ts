@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface LaunchNextflowRunRequestBody {
   /** Delete intermediate work files when the run succeeds. */
@@ -35,7 +42,8 @@ export interface LaunchNextflowRunRequestBody {
 
 /** Converts `LaunchNextflowRunRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
 export const LaunchNextflowRunRequestBodySerializer = {
-  parse(json: any): LaunchNextflowRunRequestBody {
+  parse(json: any, path = "$"): LaunchNextflowRunRequestBody {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "cleanup",
@@ -47,14 +55,38 @@ export const LaunchNextflowRunRequestBodySerializer = {
         "revision",
         "timeout_minutes",
       ]),
-      cleanup: json["cleanup"],
-      name: json["name"],
-      params: json["params"],
-      pipeline: json["pipeline"],
-      profiles: json["profiles"],
-      resumeFrom: json["resume_from"],
-      revision: json["revision"],
-      timeoutMinutes: json["timeout_minutes"],
+      cleanup:
+        json["cleanup"] != null
+          ? decodeBoolean(json["cleanup"], path, "cleanup")
+          : json["cleanup"],
+      name:
+        json["name"] != null ? decodeString(json["name"], path, "name") : json["name"],
+      params:
+        json["params"] != null
+          ? decodeString(json["params"], path, "params")
+          : json["params"],
+      pipeline: decodeString(json["pipeline"], path, "pipeline"),
+      profiles:
+        json["profiles"] != null
+          ? decodeList(
+              json["profiles"],
+              path,
+              "profiles",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      resumeFrom:
+        json["resume_from"] != null
+          ? decodeString(json["resume_from"], path, "resume_from")
+          : json["resume_from"],
+      revision:
+        json["revision"] != null
+          ? decodeString(json["revision"], path, "revision")
+          : json["revision"],
+      timeoutMinutes:
+        json["timeout_minutes"] != null
+          ? decodeInteger(json["timeout_minutes"], path, "timeout_minutes")
+          : json["timeout_minutes"],
     };
   },
 

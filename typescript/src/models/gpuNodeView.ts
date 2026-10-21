@@ -1,5 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type GpuConsumerView, GpuConsumerViewSerializer } from "./gpuConsumerView.js";
 /** One GPU node's inventory + allocation, projected from `GpuNode.status`. */
 export interface GpuNodeView {
@@ -36,7 +44,8 @@ export interface GpuNodeView {
 
 /** Converts `GpuNodeView` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GpuNodeViewSerializer = {
-  parse(json: any): GpuNodeView {
+  parse(json: any, path = "$"): GpuNodeView {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "allocatable",
@@ -53,21 +62,42 @@ export const GpuNodeViewSerializer = {
         "vendor",
         "vram_per_device",
       ]),
-      allocatable: json["allocatable"],
-      allocated: json["allocated"],
-      capacity: json["capacity"],
-      consumers: json["consumers"].map((item: any) =>
-        GpuConsumerViewSerializer.parse(item)
+      allocatable: decodeInteger(json["allocatable"], path, "allocatable"),
+      allocated: decodeInteger(json["allocated"], path, "allocated"),
+      capacity: decodeInteger(json["capacity"], path, "capacity"),
+      consumers: decodeList(
+        json["consumers"],
+        path,
+        "consumers",
+        (item: any, p: string, i: number) =>
+          GpuConsumerViewSerializer.parse(item, decodePath(p, i))
       ),
-      free: json["free"],
-      gpuResourceKey: json["gpu_resource_key"],
-      lastObserved: json["last_observed"],
-      nodeName: json["node_name"],
-      productName: json["product_name"],
-      schedulable: json["schedulable"],
-      taints: json["taints"],
-      vendor: json["vendor"],
-      vramPerDevice: json["vram_per_device"],
+      free: decodeInteger(json["free"], path, "free"),
+      gpuResourceKey: decodeString(json["gpu_resource_key"], path, "gpu_resource_key"),
+      lastObserved:
+        json["last_observed"] != null
+          ? decodeString(json["last_observed"], path, "last_observed")
+          : json["last_observed"],
+      nodeName: decodeString(json["node_name"], path, "node_name"),
+      productName:
+        json["product_name"] != null
+          ? decodeString(json["product_name"], path, "product_name")
+          : json["product_name"],
+      schedulable: decodeBoolean(json["schedulable"], path, "schedulable"),
+      taints: decodeList(
+        json["taints"],
+        path,
+        "taints",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      vendor:
+        json["vendor"] != null
+          ? decodeString(json["vendor"], path, "vendor")
+          : json["vendor"],
+      vramPerDevice:
+        json["vram_per_device"] != null
+          ? decodeString(json["vram_per_device"], path, "vram_per_device")
+          : json["vram_per_device"],
     };
   },
 

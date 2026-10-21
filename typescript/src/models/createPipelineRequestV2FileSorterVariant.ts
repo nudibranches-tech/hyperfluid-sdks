@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type CreateFileSorterRequest,
   CreateFileSorterRequestSerializer,
@@ -12,7 +13,8 @@ export interface CreatePipelineRequestV2FileSorterVariant
 
 /** Converts `CreatePipelineRequestV2FileSorterVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePipelineRequestV2FileSorterVariantSerializer = {
-  parse(json: any): CreatePipelineRequestV2FileSorterVariant {
+  parse(json: any, path = "$"): CreatePipelineRequestV2FileSorterVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "type",
@@ -23,7 +25,7 @@ export const CreatePipelineRequestV2FileSorterVariantSerializer = {
         "routing",
         "source",
       ]),
-      ...pickProperties(CreateFileSorterRequestSerializer.parse(json), [
+      ...pickProperties(CreateFileSorterRequestSerializer.parse(json, path), [
         "classification",
         "destination",
         "metadataStorage",
@@ -31,7 +33,10 @@ export const CreatePipelineRequestV2FileSorterVariantSerializer = {
         "routing",
         "source",
       ]),
-      type: json["type"] ?? "file_sorter",
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "file_sorter")
+          : "file_sorter",
     };
   },
 

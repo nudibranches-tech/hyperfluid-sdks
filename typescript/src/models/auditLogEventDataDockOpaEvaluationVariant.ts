@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type OpaDecisionLog, OpaDecisionLogSerializer } from "./opaDecisionLog.js";
 
 export interface AuditLogEventDataDockOpaEvaluationVariant {
@@ -9,11 +10,15 @@ export interface AuditLogEventDataDockOpaEvaluationVariant {
 
 /** Converts `AuditLogEventDataDockOpaEvaluationVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventDataDockOpaEvaluationVariantSerializer = {
-  parse(json: any): AuditLogEventDataDockOpaEvaluationVariant {
+  parse(json: any, path = "$"): AuditLogEventDataDockOpaEvaluationVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "type"]),
-      data: OpaDecisionLogSerializer.parse(json["data"]),
-      type: json["type"] ?? "data_dock_opa_evaluation",
+      data: OpaDecisionLogSerializer.parse(json["data"], decodePath(path, "data")),
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "data_dock_opa_evaluation")
+          : "data_dock_opa_evaluation",
     };
   },
 

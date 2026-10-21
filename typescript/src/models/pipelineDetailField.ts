@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type PipelineFieldReference,
   PipelineFieldReferenceSerializer,
@@ -18,17 +19,21 @@ export interface PipelineDetailField {
 
 /** Converts `PipelineDetailField` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineDetailFieldSerializer = {
-  parse(json: any): PipelineDetailField {
+  parse(json: any, path = "$"): PipelineDetailField {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["copyable", "label", "reference", "sensitive", "value"]),
-      copyable: json["copyable"],
-      label: json["label"],
+      copyable: decodeBoolean(json["copyable"], path, "copyable"),
+      label: decodeString(json["label"], path, "label"),
       reference:
         json["reference"] != null
-          ? PipelineFieldReferenceSerializer.parse(json["reference"])
+          ? PipelineFieldReferenceSerializer.parse(
+              json["reference"],
+              decodePath(path, "reference")
+            )
           : json["reference"],
-      sensitive: json["sensitive"],
-      value: json["value"],
+      sensitive: decodeBoolean(json["sensitive"], path, "sensitive"),
+      value: decodeString(json["value"], path, "value"),
     };
   },
 

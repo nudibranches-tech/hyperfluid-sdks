@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeMap, decodeObject, decodePath, decodeString } from "../decode.js";
 import { type PipelineMetadata, PipelineMetadataSerializer } from "./pipelineMetadata.js";
 /**
  * Connector-based ingest pipeline request: run an opendata connector and load
@@ -29,7 +30,8 @@ export interface CreateConnectorIngestRequest {
 
 /** Converts `CreateConnectorIngestRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateConnectorIngestRequestSerializer = {
-  parse(json: any): CreateConnectorIngestRequest {
+  parse(json: any, path = "$"): CreateConnectorIngestRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "connector_slug",
@@ -39,12 +41,15 @@ export const CreateConnectorIngestRequestSerializer = {
         "schema_name",
         "table_name",
       ]),
-      connectorSlug: json["connector_slug"],
-      dataContainerId: json["data_container_id"],
-      params: json["params"],
-      pipeline: PipelineMetadataSerializer.parse(json["pipeline"]),
-      schemaName: json["schema_name"],
-      tableName: json["table_name"],
+      connectorSlug: decodeString(json["connector_slug"], path, "connector_slug"),
+      dataContainerId: decodeString(json["data_container_id"], path, "data_container_id"),
+      params: decodeMap(json["params"], path, "params", (entry: any) => entry),
+      pipeline: PipelineMetadataSerializer.parse(
+        json["pipeline"],
+        decodePath(path, "pipeline")
+      ),
+      schemaName: decodeString(json["schema_name"], path, "schema_name"),
+      tableName: decodeString(json["table_name"], path, "table_name"),
     };
   },
 

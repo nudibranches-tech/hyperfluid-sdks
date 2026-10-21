@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type CrdOwner, CrdOwnerSerializer } from "./crdOwner.js";
 import {
   type DeletePreviewDownstream,
@@ -41,7 +48,8 @@ export interface DeletePreviewResponse {
 
 /** Converts `DeletePreviewResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DeletePreviewResponseSerializer = {
-  parse(json: any): DeletePreviewResponse {
+  parse(json: any, path = "$"): DeletePreviewResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "crd_present",
@@ -51,15 +59,27 @@ export const DeletePreviewResponseSerializer = {
         "short_name",
         "warnings",
       ]),
-      crdPresent: json["crd_present"],
-      downstream: json["downstream"].map((item: any) =>
-        DeletePreviewDownstreamSerializer.parse(item)
+      crdPresent: decodeBoolean(json["crd_present"], path, "crd_present"),
+      downstream: decodeList(
+        json["downstream"],
+        path,
+        "downstream",
+        (item: any, p: string, i: number) =>
+          DeletePreviewDownstreamSerializer.parse(item, decodePath(p, i))
       ),
-      fqn: json["fqn"],
+      fqn: decodeString(json["fqn"], path, "fqn"),
       owner:
-        json["owner"] != null ? CrdOwnerSerializer.parse(json["owner"]) : json["owner"],
-      shortName: json["short_name"],
-      warnings: json["warnings"].map((item: any) => DeleteWarningSerializer.parse(item)),
+        json["owner"] != null
+          ? CrdOwnerSerializer.parse(json["owner"], decodePath(path, "owner"))
+          : json["owner"],
+      shortName: decodeString(json["short_name"], path, "short_name"),
+      warnings: decodeList(
+        json["warnings"],
+        path,
+        "warnings",
+        (item: any, p: string, i: number) =>
+          DeleteWarningSerializer.parse(item, decodePath(p, i))
+      ),
     };
   },
 

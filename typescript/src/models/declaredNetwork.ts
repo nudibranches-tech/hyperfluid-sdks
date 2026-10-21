@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type DeclaredLink, DeclaredLinkSerializer } from "./declaredLink.js";
 
 export interface DeclaredNetwork {
@@ -14,7 +21,8 @@ export interface DeclaredNetwork {
 
 /** Converts `DeclaredNetwork` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DeclaredNetworkSerializer = {
-  parse(json: any): DeclaredNetwork {
+  parse(json: any, path = "$"): DeclaredNetwork {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "egress_policy",
@@ -25,13 +33,33 @@ export const DeclaredNetworkSerializer = {
         "links_out",
         "network_isolation",
       ]),
-      egressPolicy: json["egress_policy"],
-      exposed: json["exposed"],
-      exposureHosts: json["exposure_hosts"],
-      ingressPolicy: json["ingress_policy"],
-      linksIn: json["links_in"].map((item: any) => DeclaredLinkSerializer.parse(item)),
-      linksOut: json["links_out"].map((item: any) => DeclaredLinkSerializer.parse(item)),
-      networkIsolation: json["network_isolation"],
+      egressPolicy: decodeBoolean(json["egress_policy"], path, "egress_policy"),
+      exposed: decodeBoolean(json["exposed"], path, "exposed"),
+      exposureHosts: decodeList(
+        json["exposure_hosts"],
+        path,
+        "exposure_hosts",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      ingressPolicy: decodeBoolean(json["ingress_policy"], path, "ingress_policy"),
+      linksIn: decodeList(
+        json["links_in"],
+        path,
+        "links_in",
+        (item: any, p: string, i: number) =>
+          DeclaredLinkSerializer.parse(item, decodePath(p, i))
+      ),
+      linksOut: decodeList(
+        json["links_out"],
+        path,
+        "links_out",
+        (item: any, p: string, i: number) =>
+          DeclaredLinkSerializer.parse(item, decodePath(p, i))
+      ),
+      networkIsolation:
+        json["network_isolation"] != null
+          ? decodeString(json["network_isolation"], path, "network_isolation")
+          : json["network_isolation"],
     };
   },
 

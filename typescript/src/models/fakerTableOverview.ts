@@ -1,6 +1,12 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type FakerTableFields, FakerTableFieldsSerializer } from "./fakerTableFields.js";
 
 export interface FakerTableOverview {
@@ -15,7 +21,8 @@ export interface FakerTableOverview {
 
 /** Converts `FakerTableOverview` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FakerTableOverviewSerializer = {
-  parse(json: any): FakerTableOverview {
+  parse(json: any, path = "$"): FakerTableOverview {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "created_at",
@@ -26,13 +33,22 @@ export const FakerTableOverviewSerializer = {
         "raw_sql",
         "updated_at",
       ]),
-      createdAt: parseDateTime(json["created_at"]),
-      dataContainerId: json["data_container_id"],
-      fields: json["fields"].map((item: any) => FakerTableFieldsSerializer.parse(item)),
-      id: json["id"],
-      name: json["name"],
-      rawSql: json["raw_sql"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      dataContainerId: decodeString(json["data_container_id"], path, "data_container_id"),
+      fields: decodeList(
+        json["fields"],
+        path,
+        "fields",
+        (item: any, p: string, i: number) =>
+          FakerTableFieldsSerializer.parse(item, decodePath(p, i))
+      ),
+      id: decodeString(json["id"], path, "id"),
+      name: decodeString(json["name"], path, "name"),
+      rawSql:
+        json["raw_sql"] != null
+          ? decodeString(json["raw_sql"], path, "raw_sql")
+          : json["raw_sql"],
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

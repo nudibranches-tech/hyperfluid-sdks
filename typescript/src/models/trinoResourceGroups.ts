@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type TrinoResourceGroup,
   TrinoResourceGroupSerializer,
@@ -24,17 +25,28 @@ export interface TrinoResourceGroups {
 
 /** Converts `TrinoResourceGroups` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TrinoResourceGroupsSerializer = {
-  parse(json: any): TrinoResourceGroups {
+  parse(json: any, path = "$"): TrinoResourceGroups {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["groups", "selectors"]),
       groups:
         json["groups"] != null
-          ? json["groups"].map((item: any) => TrinoResourceGroupSerializer.parse(item))
+          ? decodeList(
+              json["groups"],
+              path,
+              "groups",
+              (item: any, p: string, i: number) =>
+                TrinoResourceGroupSerializer.parse(item, decodePath(p, i))
+            )
           : undefined,
       selectors:
         json["selectors"] != null
-          ? json["selectors"].map((item: any) =>
-              TrinoResourceGroupSelectorSerializer.parse(item)
+          ? decodeList(
+              json["selectors"],
+              path,
+              "selectors",
+              (item: any, p: string, i: number) =>
+                TrinoResourceGroupSelectorSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
     };

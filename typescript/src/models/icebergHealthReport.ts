@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import { type HealthThresholds, HealthThresholdsSerializer } from "./healthThresholds.js";
 import {
   type IcebergHealthSummary,
@@ -19,12 +20,25 @@ export interface IcebergHealthReport {
 
 /** Converts `IcebergHealthReport` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IcebergHealthReportSerializer = {
-  parse(json: any): IcebergHealthReport {
+  parse(json: any, path = "$"): IcebergHealthReport {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["summary", "tables", "thresholds"]),
-      summary: IcebergHealthSummarySerializer.parse(json["summary"]),
-      tables: json["tables"].map((item: any) => IcebergTableHealthSerializer.parse(item)),
-      thresholds: HealthThresholdsSerializer.parse(json["thresholds"]),
+      summary: IcebergHealthSummarySerializer.parse(
+        json["summary"],
+        decodePath(path, "summary")
+      ),
+      tables: decodeList(
+        json["tables"],
+        path,
+        "tables",
+        (item: any, p: string, i: number) =>
+          IcebergTableHealthSerializer.parse(item, decodePath(p, i))
+      ),
+      thresholds: HealthThresholdsSerializer.parse(
+        json["thresholds"],
+        decodePath(path, "thresholds")
+      ),
     };
   },
 

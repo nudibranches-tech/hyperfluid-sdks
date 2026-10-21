@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type FixableCounts, FixableCountsSerializer } from "./fixableCounts.js";
 import { type OrgRef, OrgRefSerializer } from "./orgRef.js";
 import { type ScanState, ScanStateSerializer } from "./scanState.js";
@@ -23,7 +30,8 @@ export interface ImagePosture {
 
 /** Converts `ImagePosture` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ImagePostureSerializer = {
-  parse(json: any): ImagePosture {
+  parse(json: any, path = "$"): ImagePosture {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "counts",
@@ -36,20 +44,36 @@ export const ImagePostureSerializer = {
         "severity_max",
         "workloads",
       ]),
-      counts: VulnerabilityCountsSerializer.parse(json["counts"]),
-      digest: json["digest"],
-      fixable: FixableCountsSerializer.parse(json["fixable"]),
-      imageRef: json["image_ref"],
-      organizations: json["organizations"].map((item: any) =>
-        OrgRefSerializer.parse(item)
+      counts: VulnerabilityCountsSerializer.parse(
+        json["counts"],
+        decodePath(path, "counts")
       ),
-      scanState: ScanStateSerializer.parse(json["scan_state"]),
+      digest: decodeString(json["digest"], path, "digest"),
+      fixable: FixableCountsSerializer.parse(
+        json["fixable"],
+        decodePath(path, "fixable")
+      ),
+      imageRef: decodeString(json["image_ref"], path, "image_ref"),
+      organizations: decodeList(
+        json["organizations"],
+        path,
+        "organizations",
+        (item: any, p: string, i: number) =>
+          OrgRefSerializer.parse(item, decodePath(p, i))
+      ),
+      scanState: ScanStateSerializer.parse(
+        json["scan_state"],
+        decodePath(path, "scan_state")
+      ),
       scannedAt:
         json["scanned_at"] != null
-          ? parseDateTime(json["scanned_at"])
+          ? decodeDateTime(json["scanned_at"], path, "scanned_at")
           : json["scanned_at"],
-      severityMax: json["severity_max"],
-      workloads: json["workloads"],
+      severityMax:
+        json["severity_max"] != null
+          ? decodeString(json["severity_max"], path, "severity_max")
+          : json["severity_max"],
+      workloads: decodeInteger(json["workloads"], path, "workloads"),
     };
   },
 

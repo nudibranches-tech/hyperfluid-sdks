@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * A pre-baked agent the user can pick from the dropdown. The catalog is the
  * built-in defaults below MERGED with any `Agent` custom resources an org has
@@ -26,7 +27,8 @@ export interface CatalogItem {
 
 /** Converts `CatalogItem` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CatalogItemSerializer = {
-  parse(json: any): CatalogItem {
+  parse(json: any, path = "$"): CatalogItem {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "default_system_prompt",
@@ -36,12 +38,19 @@ export const CatalogItemSerializer = {
         "name",
         "scan_prompt",
       ]),
-      defaultSystemPrompt: json["default_system_prompt"],
-      description: json["description"],
-      id: json["id"],
-      layout: json["layout"],
-      name: json["name"],
-      scanPrompt: json["scan_prompt"],
+      defaultSystemPrompt: decodeString(
+        json["default_system_prompt"],
+        path,
+        "default_system_prompt"
+      ),
+      description: decodeString(json["description"], path, "description"),
+      id: decodeString(json["id"], path, "id"),
+      layout: decodeString(json["layout"], path, "layout"),
+      name: decodeString(json["name"], path, "name"),
+      scanPrompt:
+        json["scan_prompt"] != null
+          ? decodeString(json["scan_prompt"], path, "scan_prompt")
+          : json["scan_prompt"],
     };
   },
 

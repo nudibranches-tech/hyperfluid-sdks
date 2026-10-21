@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type ContextProviderResponse,
   ContextProviderResponseSerializer,
@@ -11,11 +12,16 @@ export interface ListContextProvidersResponse {
 
 /** Converts `ListContextProvidersResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ListContextProvidersResponseSerializer = {
-  parse(json: any): ListContextProvidersResponse {
+  parse(json: any, path = "$"): ListContextProvidersResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["providers"]),
-      providers: json["providers"].map((item: any) =>
-        ContextProviderResponseSerializer.parse(item)
+      providers: decodeList(
+        json["providers"],
+        path,
+        "providers",
+        (item: any, p: string, i: number) =>
+          ContextProviderResponseSerializer.parse(item, decodePath(p, i))
       ),
     };
   },

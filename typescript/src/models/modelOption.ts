@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * A model the user can run a turn on. `id` is the "providerID/modelID" string
  * the message POST forwards to opencode. The list is opencode's OWN view
@@ -13,7 +14,7 @@ export interface ModelOption {
   attachment?: boolean | undefined;
   /** Context window length, when the provider reports it. */
   context?: number | null | undefined;
-  /** "providerID/modelID", e.g. "openrouter/anthropic/claude-3.5-sonnet". */
+  /** "providerID/modelID", e.g. "openrouter/<provider>/<model>". */
   id: string;
   /**
    * True for the model opencode falls back to when a turn sends no explicit
@@ -44,7 +45,8 @@ export interface ModelOption {
 
 /** Converts `ModelOption` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ModelOptionSerializer = {
-  parse(json: any): ModelOption {
+  parse(json: any, path = "$"): ModelOption {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "attachment",
@@ -57,15 +59,33 @@ export const ModelOptionSerializer = {
         "reasoning",
         "tool_call",
       ]),
-      attachment: json["attachment"],
-      context: json["context"],
-      id: json["id"],
-      isDefault: json["is_default"],
-      label: json["label"],
-      provider: json["provider"],
-      providerName: json["provider_name"],
-      reasoning: json["reasoning"],
-      toolCall: json["tool_call"],
+      attachment:
+        json["attachment"] != null
+          ? decodeBoolean(json["attachment"], path, "attachment")
+          : undefined,
+      context:
+        json["context"] != null
+          ? decodeInteger(json["context"], path, "context")
+          : json["context"],
+      id: decodeString(json["id"], path, "id"),
+      isDefault:
+        json["is_default"] != null
+          ? decodeBoolean(json["is_default"], path, "is_default")
+          : undefined,
+      label: decodeString(json["label"], path, "label"),
+      provider: decodeString(json["provider"], path, "provider"),
+      providerName:
+        json["provider_name"] != null
+          ? decodeString(json["provider_name"], path, "provider_name")
+          : undefined,
+      reasoning:
+        json["reasoning"] != null
+          ? decodeBoolean(json["reasoning"], path, "reasoning")
+          : undefined,
+      toolCall:
+        json["tool_call"] != null
+          ? decodeBoolean(json["tool_call"], path, "tool_call")
+          : undefined,
     };
   },
 

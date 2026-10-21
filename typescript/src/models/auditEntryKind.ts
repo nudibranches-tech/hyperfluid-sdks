@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** A compacted SQL query (`query_traces`) or a single audited event (`access_events`). */
 export const AuditEntryKind = {
   Query: "query",
@@ -10,8 +11,8 @@ export type AuditEntryKind =
 
 /** Converts `AuditEntryKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditEntryKindSerializer = {
-  parse(json: any): AuditEntryKind {
-    return json;
+  parse(json: any, path = "$"): AuditEntryKind {
+    return decodeString(json, path);
   },
 
   serialize(value: AuditEntryKind): any {

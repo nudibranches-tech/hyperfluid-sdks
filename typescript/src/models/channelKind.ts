@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Delivery kinds, all three delivered end to end. The two webhook kinds share
  * one transport (an HTTPS POST to a capability URL) and differ only in payload
@@ -13,8 +14,8 @@ export type ChannelKind = (typeof ChannelKind)[keyof typeof ChannelKind] | (stri
 
 /** Converts `ChannelKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ChannelKindSerializer = {
-  parse(json: any): ChannelKind {
-    return json;
+  parse(json: any, path = "$"): ChannelKind {
+    return decodeString(json, path);
   },
 
   serialize(value: ChannelKind): any {

@@ -1,6 +1,14 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type ResourceOrigin, ResourceOriginSerializer } from "./resourceOrigin.js";
 
 export interface ManagedPostgresqlResponse {
@@ -58,7 +66,8 @@ export interface ManagedPostgresqlResponse {
 
 /** Converts `ManagedPostgresqlResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlResponseSerializer = {
-  parse(json: any): ManagedPostgresqlResponse {
+  parse(json: any, path = "$"): ManagedPostgresqlResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "archive_interval_seconds",
@@ -94,50 +103,99 @@ export const ManagedPostgresqlResponseSerializer = {
         "version",
         "write_endpoint",
       ]),
-      archiveIntervalSeconds: json["archive_interval_seconds"],
-      backupPolicy: json["backup_policy"],
-      backupSchedule: json["backup_schedule"],
-      backupScheduleSuspend: json["backup_schedule_suspend"],
-      backupScheduleTarget: json["backup_schedule_target"],
+      archiveIntervalSeconds:
+        json["archive_interval_seconds"] != null
+          ? decodeInteger(
+              json["archive_interval_seconds"],
+              path,
+              "archive_interval_seconds"
+            )
+          : json["archive_interval_seconds"],
+      backupPolicy: decodeString(json["backup_policy"], path, "backup_policy"),
+      backupSchedule:
+        json["backup_schedule"] != null
+          ? decodeString(json["backup_schedule"], path, "backup_schedule")
+          : json["backup_schedule"],
+      backupScheduleSuspend: decodeBoolean(
+        json["backup_schedule_suspend"],
+        path,
+        "backup_schedule_suspend"
+      ),
+      backupScheduleTarget:
+        json["backup_schedule_target"] != null
+          ? decodeString(json["backup_schedule_target"], path, "backup_schedule_target")
+          : json["backup_schedule_target"],
       conditions: json["conditions"],
-      configuration: json["configuration"],
-      createdAt: parseDateTime(json["created_at"]),
-      currentPrimary: json["current_primary"],
-      databaseName: json["database_name"],
-      description: json["description"],
-      engine: json["engine"],
-      externalEndpoint: json["external_endpoint"],
+      configuration: decodeString(json["configuration"], path, "configuration"),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      currentPrimary:
+        json["current_primary"] != null
+          ? decodeString(json["current_primary"], path, "current_primary")
+          : json["current_primary"],
+      databaseName: decodeString(json["database_name"], path, "database_name"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      engine: decodeString(json["engine"], path, "engine"),
+      externalEndpoint:
+        json["external_endpoint"] != null
+          ? decodeString(json["external_endpoint"], path, "external_endpoint")
+          : json["external_endpoint"],
       firstRecoverabilityPoint:
         json["first_recoverability_point"] != null
-          ? parseDateTime(json["first_recoverability_point"])
+          ? decodeDateTime(
+              json["first_recoverability_point"],
+              path,
+              "first_recoverability_point"
+            )
           : json["first_recoverability_point"],
-      harborId: json["harbor_id"],
-      id: json["id"],
-      instances: json["instances"],
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      instances: decodeInteger(json["instances"], path, "instances"),
       lastFailedBackupTime:
         json["last_failed_backup_time"] != null
-          ? parseDateTime(json["last_failed_backup_time"])
+          ? decodeDateTime(
+              json["last_failed_backup_time"],
+              path,
+              "last_failed_backup_time"
+            )
           : json["last_failed_backup_time"],
       lastSuccessfulBackupTime:
         json["last_successful_backup_time"] != null
-          ? parseDateTime(json["last_successful_backup_time"])
+          ? decodeDateTime(
+              json["last_successful_backup_time"],
+              path,
+              "last_successful_backup_time"
+            )
           : json["last_successful_backup_time"],
-      name: json["name"],
-      nodeTier: json["node_tier"],
-      organizationId: json["organization_id"],
-      phase: json["phase"],
-      readEndpoint: json["read_endpoint"],
-      readyInstances: json["ready_instances"],
-      slug: json["slug"],
+      name: decodeString(json["name"], path, "name"),
+      nodeTier: decodeString(json["node_tier"], path, "node_tier"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      phase:
+        json["phase"] != null
+          ? decodeString(json["phase"], path, "phase")
+          : json["phase"],
+      readEndpoint:
+        json["read_endpoint"] != null
+          ? decodeString(json["read_endpoint"], path, "read_endpoint")
+          : json["read_endpoint"],
+      readyInstances: decodeInteger(json["ready_instances"], path, "ready_instances"),
+      slug: decodeString(json["slug"], path, "slug"),
       source:
         json["source"] != null
-          ? ResourceOriginSerializer.parse(json["source"])
+          ? ResourceOriginSerializer.parse(json["source"], decodePath(path, "source"))
           : json["source"],
-      storageSize: json["storage_size"],
-      tags: json["tags"],
-      updatedAt: parseDateTime(json["updated_at"]),
-      version: json["version"],
-      writeEndpoint: json["write_endpoint"],
+      storageSize: decodeString(json["storage_size"], path, "storage_size"),
+      tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
+      version: decodeString(json["version"], path, "version"),
+      writeEndpoint:
+        json["write_endpoint"] != null
+          ? decodeString(json["write_endpoint"], path, "write_endpoint")
+          : json["write_endpoint"],
     };
   },
 

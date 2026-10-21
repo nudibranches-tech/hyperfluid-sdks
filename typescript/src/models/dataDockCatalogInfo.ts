@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * CRD status summary for a single `TrinoCatalog`, as returned by
  * `GET /api/v1/data-docks/{data_dock_id}/catalogs`.
@@ -27,13 +28,20 @@ export interface DataDockCatalogInfo {
 
 /** Converts `DataDockCatalogInfo` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockCatalogInfoSerializer = {
-  parse(json: any): DataDockCatalogInfo {
+  parse(json: any, path = "$"): DataDockCatalogInfo {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["kind", "message", "name", "phase"]),
-      kind: json["kind"],
-      message: json["message"],
-      name: json["name"],
-      phase: json["phase"],
+      kind: decodeString(json["kind"], path, "kind"),
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      name: decodeString(json["name"], path, "name"),
+      phase:
+        json["phase"] != null
+          ? decodeString(json["phase"], path, "phase")
+          : json["phase"],
     };
   },
 

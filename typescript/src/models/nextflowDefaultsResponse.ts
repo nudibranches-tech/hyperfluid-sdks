@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * Platform defaults an absent environment/run field resolves to at reconcile
  * (ADR-0050 §5) - read straight off `hf_lib_domain_nextflow`'s constants, so
@@ -35,7 +36,8 @@ export interface NextflowDefaultsResponse {
 
 /** Converts `NextflowDefaultsResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NextflowDefaultsResponseSerializer = {
-  parse(json: any): NextflowDefaultsResponse {
+  parse(json: any, path = "$"): NextflowDefaultsResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "head_cpu",
@@ -51,18 +53,22 @@ export const NextflowDefaultsResponseSerializer = {
         "task_memory",
         "work_volume_size",
       ]),
-      headCpu: json["head_cpu"],
-      headMemory: json["head_memory"],
-      maxBuckets: json["max_buckets"],
-      maxConfigBytes: json["max_config_bytes"],
-      maxParamsBytes: json["max_params_bytes"],
-      maxRunNameLen: json["max_run_name_len"],
-      nextflowVersion: json["nextflow_version"],
-      runTimeoutMinutes: json["run_timeout_minutes"],
-      taskCpu: json["task_cpu"],
-      taskMaxPods: json["task_max_pods"],
-      taskMemory: json["task_memory"],
-      workVolumeSize: json["work_volume_size"],
+      headCpu: decodeString(json["head_cpu"], path, "head_cpu"),
+      headMemory: decodeString(json["head_memory"], path, "head_memory"),
+      maxBuckets: decodeInteger(json["max_buckets"], path, "max_buckets"),
+      maxConfigBytes: decodeInteger(json["max_config_bytes"], path, "max_config_bytes"),
+      maxParamsBytes: decodeInteger(json["max_params_bytes"], path, "max_params_bytes"),
+      maxRunNameLen: decodeInteger(json["max_run_name_len"], path, "max_run_name_len"),
+      nextflowVersion: decodeString(json["nextflow_version"], path, "nextflow_version"),
+      runTimeoutMinutes: decodeInteger(
+        json["run_timeout_minutes"],
+        path,
+        "run_timeout_minutes"
+      ),
+      taskCpu: decodeString(json["task_cpu"], path, "task_cpu"),
+      taskMaxPods: decodeInteger(json["task_max_pods"], path, "task_max_pods"),
+      taskMemory: decodeString(json["task_memory"], path, "task_memory"),
+      workVolumeSize: decodeString(json["work_volume_size"], path, "work_volume_size"),
     };
   },
 

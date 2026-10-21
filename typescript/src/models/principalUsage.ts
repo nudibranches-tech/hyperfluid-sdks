@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /**
  * Token totals grouped by principal. `principal_type` is `"api_key"` |
  * `"service_account"` | `"user"` | `"unknown"`; `principal_id` is the
@@ -19,7 +20,8 @@ export interface PrincipalUsage {
 
 /** Converts `PrincipalUsage` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PrincipalUsageSerializer = {
-  parse(json: any): PrincipalUsage {
+  parse(json: any, path = "$"): PrincipalUsage {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "input_tokens",
@@ -30,13 +32,17 @@ export const PrincipalUsageSerializer = {
         "principal_type",
         "request_count",
       ]),
-      inputTokens: json["input_tokens"],
-      keyPrefix: json["key_prefix"],
-      name: json["name"],
-      outputTokens: json["output_tokens"],
-      principalId: json["principal_id"],
-      principalType: json["principal_type"],
-      requestCount: json["request_count"],
+      inputTokens: decodeInteger(json["input_tokens"], path, "input_tokens"),
+      keyPrefix:
+        json["key_prefix"] != null
+          ? decodeString(json["key_prefix"], path, "key_prefix")
+          : json["key_prefix"],
+      name:
+        json["name"] != null ? decodeString(json["name"], path, "name") : json["name"],
+      outputTokens: decodeInteger(json["output_tokens"], path, "output_tokens"),
+      principalId: decodeString(json["principal_id"], path, "principal_id"),
+      principalType: decodeString(json["principal_type"], path, "principal_type"),
+      requestCount: decodeInteger(json["request_count"], path, "request_count"),
     };
   },
 

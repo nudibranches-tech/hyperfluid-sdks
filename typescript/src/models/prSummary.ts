@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type PrChecks, PrChecksSerializer } from "./prChecks.js";
 
 export interface PrSummary {
@@ -24,7 +31,8 @@ export interface PrSummary {
 
 /** Converts `PrSummary` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PrSummarySerializer = {
-  parse(json: any): PrSummary {
+  parse(json: any, path = "$"): PrSummary {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "checks",
@@ -35,13 +43,13 @@ export const PrSummarySerializer = {
         "title",
         "url",
       ]),
-      checks: PrChecksSerializer.parse(json["checks"]),
-      fromWorkstation: json["from_workstation"],
-      headRef: json["head_ref"],
-      number: json["number"],
-      state: json["state"],
-      title: json["title"],
-      url: json["url"],
+      checks: PrChecksSerializer.parse(json["checks"], decodePath(path, "checks")),
+      fromWorkstation: decodeBoolean(json["from_workstation"], path, "from_workstation"),
+      headRef: decodeString(json["head_ref"], path, "head_ref"),
+      number: decodeInteger(json["number"], path, "number"),
+      state: decodeString(json["state"], path, "state"),
+      title: decodeString(json["title"], path, "title"),
+      url: decodeString(json["url"], path, "url"),
     };
   },
 

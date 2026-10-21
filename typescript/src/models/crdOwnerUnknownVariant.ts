@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * No ownership markers at all — legacy CRD or created by a tool we
  * don't recognize.
@@ -10,10 +11,14 @@ export interface CrdOwnerUnknownVariant {
 
 /** Converts `CrdOwnerUnknownVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CrdOwnerUnknownVariantSerializer = {
-  parse(json: any): CrdOwnerUnknownVariant {
+  parse(json: any, path = "$"): CrdOwnerUnknownVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["kind"]),
-      kind: json["kind"] ?? "unknown",
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "unknown")
+          : "unknown",
     };
   },
 

@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** Model reasoning / thinking trace. */
 export interface MessagePartReasoningVariant {
   /** opencode part id (`prt_...`); see `Text::id`. */
@@ -10,12 +11,16 @@ export interface MessagePartReasoningVariant {
 
 /** Converts `MessagePartReasoningVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MessagePartReasoningVariantSerializer = {
-  parse(json: any): MessagePartReasoningVariant {
+  parse(json: any, path = "$"): MessagePartReasoningVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["id", "kind", "text"]),
-      id: json["id"],
-      kind: json["kind"] ?? "reasoning",
-      text: json["text"],
+      id: json["id"] != null ? decodeString(json["id"], path, "id") : json["id"],
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "reasoning")
+          : "reasoning",
+      text: decodeString(json["text"], path, "text"),
     };
   },
 

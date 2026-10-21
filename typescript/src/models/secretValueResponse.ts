@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type SecretValue, SecretValueSerializer } from "./secretValue.js";
 
 export interface SecretValueResponse {
@@ -9,11 +10,12 @@ export interface SecretValueResponse {
 
 /** Converts `SecretValueResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SecretValueResponseSerializer = {
-  parse(json: any): SecretValueResponse {
+  parse(json: any, path = "$"): SecretValueResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["name", "value"]),
-      name: json["name"],
-      value: SecretValueSerializer.parse(json["value"]),
+      name: decodeString(json["name"], path, "name"),
+      value: SecretValueSerializer.parse(json["value"], decodePath(path, "value")),
     };
   },
 

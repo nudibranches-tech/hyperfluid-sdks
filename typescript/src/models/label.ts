@@ -1,5 +1,6 @@
 // this file is @generated
 import { omitProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type LabelTypeDynamicVariant,
   LabelTypeDynamicVariantSerializer,
@@ -49,28 +50,29 @@ export type Label = LabelStatic | LabelDynamic;
 
 /** Converts `Label` values from (`parse`) and to (`serialize`) their JSON form. */
 export const LabelSerializer = {
-  parse(json: any): Label {
+  parse(json: any, path = "$"): Label {
+    decodeObject(json, path);
     switch (json["type"]) {
       case "static":
         return {
-          ...omitProperties(LabelTypeStaticVariantSerializer.parse(json), [
+          ...omitProperties(LabelTypeStaticVariantSerializer.parse(json, path), [
             "description",
             "id",
           ]),
 
-          description: json["description"],
-          id: json["id"],
+          description: decodeString(json["description"], path, "description"),
+          id: decodeString(json["id"], path, "id"),
           type: "static",
         };
       case "dynamic":
         return {
-          ...omitProperties(LabelTypeDynamicVariantSerializer.parse(json), [
+          ...omitProperties(LabelTypeDynamicVariantSerializer.parse(json, path), [
             "description",
             "id",
           ]),
 
-          description: json["description"],
-          id: json["id"],
+          description: decodeString(json["description"], path, "description"),
+          id: decodeString(json["id"], path, "id"),
           type: "dynamic",
         };
       default:

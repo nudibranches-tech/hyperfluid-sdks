@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeMap,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import {
   type CrdStatusSnapshot,
   CrdStatusSnapshotSerializer,
@@ -29,7 +36,8 @@ export interface IcebergSchemaMetadata {
 
 /** Converts `IcebergSchemaMetadata` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IcebergSchemaMetadataSerializer = {
-  parse(json: any): IcebergSchemaMetadata {
+  parse(json: any, path = "$"): IcebergSchemaMetadata {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "annotations",
@@ -46,25 +54,36 @@ export const IcebergSchemaMetadataSerializer = {
         "status",
         "updated_at",
       ]),
-      annotations: json["annotations"],
-      cdcEnabled: json["cdc_enabled"],
-      createdAt: parseDateTime(json["created_at"]),
-      creatorId: json["creator_id"],
-      dataContainerId: json["data_container_id"],
-      description: json["description"],
-      id: json["id"],
-      location: json["location"],
-      medallionTier: json["medallion_tier"],
-      schemaName: json["schema_name"],
+      annotations:
+        json["annotations"] != null
+          ? decodeMap(
+              json["annotations"],
+              path,
+              "annotations",
+              (entry: any, p: string, key: string) => decodeString(entry, p, key)
+            )
+          : undefined,
+      cdcEnabled: decodeBoolean(json["cdc_enabled"], path, "cdc_enabled"),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      creatorId: decodeString(json["creator_id"], path, "creator_id"),
+      dataContainerId: decodeString(json["data_container_id"], path, "data_container_id"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      id: decodeString(json["id"], path, "id"),
+      location: decodeString(json["location"], path, "location"),
+      medallionTier: decodeString(json["medallion_tier"], path, "medallion_tier"),
+      schemaName: decodeString(json["schema_name"], path, "schema_name"),
       source:
         json["source"] != null
-          ? ResourceSourceSerializer.parse(json["source"])
+          ? ResourceSourceSerializer.parse(json["source"], decodePath(path, "source"))
           : undefined,
       status:
         json["status"] != null
-          ? CrdStatusSnapshotSerializer.parse(json["status"])
+          ? CrdStatusSnapshotSerializer.parse(json["status"], decodePath(path, "status"))
           : json["status"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

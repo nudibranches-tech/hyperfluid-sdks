@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * The per-org sellable feature entitlements.
  *
@@ -10,7 +11,6 @@
  * entitlements.
  */
 export const OrgFeature = {
-  DagsterEnabled: "dagster_enabled",
   AirflowEnabled: "airflow_enabled",
   SapienceAgentEnabled: "sapience_agent_enabled",
   SapienceResourcesEnabled: "sapience_resources_enabled",
@@ -23,13 +23,15 @@ export const OrgFeature = {
   ComputeDocksEnabled: "compute_docks_enabled",
   ModelCatalogEnabled: "model_catalog_enabled",
   NextflowEnabled: "nextflow_enabled",
+  VirtualMachinesEnabled: "virtual_machines_enabled",
+  ContainerCommandOverrideEnabled: "container_command_override_enabled",
 } as const;
 export type OrgFeature = (typeof OrgFeature)[keyof typeof OrgFeature] | (string & {});
 
 /** Converts `OrgFeature` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OrgFeatureSerializer = {
-  parse(json: any): OrgFeature {
-    return json;
+  parse(json: any, path = "$"): OrgFeature {
+    return decodeString(json, path);
   },
 
   serialize(value: OrgFeature): any {

@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type Label, LabelSerializer } from "./label.js";
 import {
   type OcrProviderConfig,
@@ -43,7 +50,8 @@ export interface ClassificationConfig {
 
 /** Converts `ClassificationConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ClassificationConfigSerializer = {
-  parse(json: any): ClassificationConfig {
+  parse(json: any, path = "$"): ClassificationConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "api_key",
@@ -54,18 +62,38 @@ export const ClassificationConfigSerializer = {
         "model_name",
         "ocr_provider",
       ]),
-      apiKey: json["api_key"],
+      apiKey:
+        json["api_key"] != null
+          ? decodeString(json["api_key"], path, "api_key")
+          : json["api_key"],
       apiKeySecret:
         json["api_key_secret"] != null
-          ? SecretRefSerializer.parse(json["api_key_secret"])
+          ? SecretRefSerializer.parse(
+              json["api_key_secret"],
+              decodePath(path, "api_key_secret")
+            )
           : json["api_key_secret"],
-      labels: json["labels"].map((item: any) => LabelSerializer.parse(item)),
-      maxContentChars: json["max_content_chars"],
-      modelBaseUrl: json["model_base_url"],
-      modelName: json["model_name"],
+      labels: decodeList(
+        json["labels"],
+        path,
+        "labels",
+        (item: any, p: string, i: number) => LabelSerializer.parse(item, decodePath(p, i))
+      ),
+      maxContentChars:
+        json["max_content_chars"] != null
+          ? decodeInteger(json["max_content_chars"], path, "max_content_chars")
+          : json["max_content_chars"],
+      modelBaseUrl:
+        json["model_base_url"] != null
+          ? decodeString(json["model_base_url"], path, "model_base_url")
+          : json["model_base_url"],
+      modelName: decodeString(json["model_name"], path, "model_name"),
       ocrProvider:
         json["ocr_provider"] != null
-          ? OcrProviderConfigSerializer.parse(json["ocr_provider"])
+          ? OcrProviderConfigSerializer.parse(
+              json["ocr_provider"],
+              decodePath(path, "ocr_provider")
+            )
           : json["ocr_provider"],
     };
   },

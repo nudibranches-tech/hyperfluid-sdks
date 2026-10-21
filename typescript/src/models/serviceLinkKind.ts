@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * The kind of a service participating in a link. Constrained to the kinds the
  * ServiceLink controller knows how to resolve into a pod selector + port.
@@ -24,8 +25,8 @@ export type ServiceLinkKind =
 
 /** Converts `ServiceLinkKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ServiceLinkKindSerializer = {
-  parse(json: any): ServiceLinkKind {
-    return json;
+  parse(json: any, path = "$"): ServiceLinkKind {
+    return decodeString(json, path);
   },
 
   serialize(value: ServiceLinkKind): any {

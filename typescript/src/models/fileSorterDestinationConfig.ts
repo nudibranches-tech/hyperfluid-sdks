@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** FileSorter destination configuration (S3 bucket for sorted files) */
 export interface FileSorterDestinationConfig {
   /** Base prefix for sorted files */
@@ -10,11 +11,18 @@ export interface FileSorterDestinationConfig {
 
 /** Converts `FileSorterDestinationConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FileSorterDestinationConfigSerializer = {
-  parse(json: any): FileSorterDestinationConfig {
+  parse(json: any, path = "$"): FileSorterDestinationConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["base_prefix", "data_container_id"]),
-      basePrefix: json["base_prefix"],
-      dataContainerId: json["data_container_id"],
+      basePrefix:
+        json["base_prefix"] != null
+          ? decodeString(json["base_prefix"], path, "base_prefix")
+          : json["base_prefix"],
+      dataContainerId:
+        json["data_container_id"] != null
+          ? decodeString(json["data_container_id"], path, "data_container_id")
+          : json["data_container_id"],
     };
   },
 

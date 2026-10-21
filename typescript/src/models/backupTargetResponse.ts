@@ -1,6 +1,13 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeDateTime,
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodeString,
+} from "../decode.js";
 
 export interface BackupTargetResponse {
   accessKeySecretName?: string | null | undefined;
@@ -25,7 +32,8 @@ export interface BackupTargetResponse {
 
 /** Converts `BackupTargetResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BackupTargetResponseSerializer = {
-  parse(json: any): BackupTargetResponse {
+  parse(json: any, path = "$"): BackupTargetResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "access_key_secret_name",
@@ -46,23 +54,38 @@ export const BackupTargetResponseSerializer = {
         "tags",
         "updated_at",
       ]),
-      accessKeySecretName: json["access_key_secret_name"],
+      accessKeySecretName:
+        json["access_key_secret_name"] != null
+          ? decodeString(json["access_key_secret_name"], path, "access_key_secret_name")
+          : json["access_key_secret_name"],
       conditions: json["conditions"],
-      createdAt: parseDateTime(json["created_at"]),
-      description: json["description"],
-      destinationPath: json["destination_path"],
-      endpointUrl: json["endpoint_url"],
-      harborId: json["harbor_id"],
-      id: json["id"],
-      insecure: json["insecure"],
-      name: json["name"],
-      organizationId: json["organization_id"],
-      phase: json["phase"],
-      retentionDays: json["retention_days"],
-      secretAccessKeySecretName: json["secret_access_key_secret_name"],
-      slug: json["slug"],
-      tags: json["tags"],
-      updatedAt: parseDateTime(json["updated_at"]),
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      destinationPath: decodeString(json["destination_path"], path, "destination_path"),
+      endpointUrl: decodeString(json["endpoint_url"], path, "endpoint_url"),
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      id: decodeString(json["id"], path, "id"),
+      insecure: decodeBoolean(json["insecure"], path, "insecure"),
+      name: decodeString(json["name"], path, "name"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      phase: decodeString(json["phase"], path, "phase"),
+      retentionDays: decodeInteger(json["retention_days"], path, "retention_days"),
+      secretAccessKeySecretName:
+        json["secret_access_key_secret_name"] != null
+          ? decodeString(
+              json["secret_access_key_secret_name"],
+              path,
+              "secret_access_key_secret_name"
+            )
+          : json["secret_access_key_secret_name"],
+      slug: decodeString(json["slug"], path, "slug"),
+      tags: decodeList(json["tags"], path, "tags", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
+      updatedAt: decodeDateTime(json["updated_at"], path, "updated_at"),
     };
   },
 

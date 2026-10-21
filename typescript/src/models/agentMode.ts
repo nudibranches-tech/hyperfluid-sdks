@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * An opencode agent/mode the user can switch between (Build, Plan, ...). The
  * chat toolbar renders one toggle per primary agent.
@@ -15,12 +16,13 @@ export interface AgentMode {
 
 /** Converts `AgentMode` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AgentModeSerializer = {
-  parse(json: any): AgentMode {
+  parse(json: any, path = "$"): AgentMode {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["description", "mode", "name"]),
-      description: json["description"],
-      mode: json["mode"],
-      name: json["name"],
+      description: decodeString(json["description"], path, "description"),
+      mode: decodeString(json["mode"], path, "mode"),
+      name: decodeString(json["name"], path, "name"),
     };
   },
 

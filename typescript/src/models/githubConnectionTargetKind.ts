@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Whether a discovered target is a GitHub organization or a user account. */
 export const GithubConnectionTargetKind = {
   Organization: "organization",
@@ -10,8 +11,8 @@ export type GithubConnectionTargetKind =
 
 /** Converts `GithubConnectionTargetKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GithubConnectionTargetKindSerializer = {
-  parse(json: any): GithubConnectionTargetKind {
-    return json;
+  parse(json: any, path = "$"): GithubConnectionTargetKind {
+    return decodeString(json, path);
   },
 
   serialize(value: GithubConnectionTargetKind): any {

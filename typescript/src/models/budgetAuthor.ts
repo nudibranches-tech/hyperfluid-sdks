@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /** Who set a ceiling, and therefore who may change it. */
 export const BudgetAuthor = {
   Platform: "platform",
@@ -10,8 +11,8 @@ export type BudgetAuthor =
 
 /** Converts `BudgetAuthor` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BudgetAuthorSerializer = {
-  parse(json: any): BudgetAuthor {
-    return json;
+  parse(json: any, path = "$"): BudgetAuthor {
+    return decodeString(json, path);
   },
 
   serialize(value: BudgetAuthor): any {

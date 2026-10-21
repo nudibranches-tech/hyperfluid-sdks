@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 
 export interface ArchiveExportRequest {
   /** Staging bucket the exported archive is written to (same Harbor). */
@@ -14,7 +15,8 @@ export interface ArchiveExportRequest {
 
 /** Converts `ArchiveExportRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ArchiveExportRequestSerializer = {
-  parse(json: any): ArchiveExportRequest {
+  parse(json: any, path = "$"): ArchiveExportRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "destination_bucket_name",
@@ -23,11 +25,28 @@ export const ArchiveExportRequestSerializer = {
         "prefix",
         "strip_prefix",
       ]),
-      destinationBucketName: json["destination_bucket_name"],
-      destinationFileName: json["destination_file_name"],
-      destinationFilePath: json["destination_file_path"],
-      prefix: json["prefix"],
-      stripPrefix: json["strip_prefix"],
+      destinationBucketName: decodeString(
+        json["destination_bucket_name"],
+        path,
+        "destination_bucket_name"
+      ),
+      destinationFileName: decodeString(
+        json["destination_file_name"],
+        path,
+        "destination_file_name"
+      ),
+      destinationFilePath:
+        json["destination_file_path"] != null
+          ? decodeString(json["destination_file_path"], path, "destination_file_path")
+          : json["destination_file_path"],
+      prefix:
+        json["prefix"] != null
+          ? decodeString(json["prefix"], path, "prefix")
+          : json["prefix"],
+      stripPrefix:
+        json["strip_prefix"] != null
+          ? decodeBoolean(json["strip_prefix"], path, "strip_prefix")
+          : json["strip_prefix"],
     };
   },
 

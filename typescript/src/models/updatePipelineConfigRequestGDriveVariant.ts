@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 import {
   type UpdateGDrivePipelineRequest,
   UpdateGDrivePipelineRequestSerializer,
@@ -15,7 +16,8 @@ export interface UpdatePipelineConfigRequestGDriveVariant
 
 /** Converts `UpdatePipelineConfigRequestGDriveVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UpdatePipelineConfigRequestGDriveVariantSerializer = {
-  parse(json: any): UpdatePipelineConfigRequestGDriveVariant {
+  parse(json: any, path = "$"): UpdatePipelineConfigRequestGDriveVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "type",
@@ -24,13 +26,16 @@ export const UpdatePipelineConfigRequestGDriveVariantSerializer = {
         "schedule",
         "source",
       ]),
-      ...pickProperties(UpdateGDrivePipelineRequestSerializer.parse(json), [
+      ...pickProperties(UpdateGDrivePipelineRequestSerializer.parse(json, path), [
         "bucketName",
         "destinationPrefix",
         "schedule",
         "source",
       ]),
-      type: json["type"] ?? "g_drive",
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "g_drive")
+          : "g_drive",
     };
   },
 

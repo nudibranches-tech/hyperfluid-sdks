@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 
 export interface RegisterInvitationRequest {
   firstName: string;
@@ -9,12 +10,13 @@ export interface RegisterInvitationRequest {
 
 /** Converts `RegisterInvitationRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RegisterInvitationRequestSerializer = {
-  parse(json: any): RegisterInvitationRequest {
+  parse(json: any, path = "$"): RegisterInvitationRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["first_name", "last_name", "password"]),
-      firstName: json["first_name"],
-      lastName: json["last_name"],
-      password: json["password"],
+      firstName: decodeString(json["first_name"], path, "first_name"),
+      lastName: decodeString(json["last_name"], path, "last_name"),
+      password: decodeString(json["password"], path, "password"),
     };
   },
 

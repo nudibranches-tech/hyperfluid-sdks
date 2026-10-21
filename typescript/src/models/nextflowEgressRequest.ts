@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /**
  * Egress an environment's head and tasks are granted **on top of** the fixed
  * platform baseline (DNS, the API server, the object store, the platform
@@ -17,11 +18,25 @@ export interface NextflowEgressRequest {
 
 /** Converts `NextflowEgressRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NextflowEgressRequestSerializer = {
-  parse(json: any): NextflowEgressRequest {
+  parse(json: any, path = "$"): NextflowEgressRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["allowlists", "fqdns"]),
-      allowlists: json["allowlists"],
-      fqdns: json["fqdns"],
+      allowlists:
+        json["allowlists"] != null
+          ? decodeList(
+              json["allowlists"],
+              path,
+              "allowlists",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      fqdns:
+        json["fqdns"] != null
+          ? decodeList(json["fqdns"], path, "fqdns", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : undefined,
     };
   },
 

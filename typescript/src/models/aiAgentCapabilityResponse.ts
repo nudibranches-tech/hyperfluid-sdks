@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeList, decodeObject, decodeString } from "../decode.js";
 /** One capability, as a client lists it. */
 export interface AiAgentCapabilityResponse {
   /**
@@ -47,7 +48,8 @@ export interface AiAgentCapabilityResponse {
 
 /** Converts `AiAgentCapabilityResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentCapabilityResponseSerializer = {
-  parse(json: any): AiAgentCapabilityResponse {
+  parse(json: any, path = "$"): AiAgentCapabilityResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "capability",
@@ -58,13 +60,19 @@ export const AiAgentCapabilityResponseSerializer = {
         "preamble",
         "tools",
       ]),
-      capability: json["capability"],
-      defaultEnabled: json["default_enabled"],
-      description: json["description"],
-      name: json["name"],
-      needsDataSource: json["needs_data_source"],
-      preamble: json["preamble"],
-      tools: json["tools"],
+      capability: decodeString(json["capability"], path, "capability"),
+      defaultEnabled: decodeBoolean(json["default_enabled"], path, "default_enabled"),
+      description: decodeString(json["description"], path, "description"),
+      name: decodeString(json["name"], path, "name"),
+      needsDataSource: decodeBoolean(
+        json["needs_data_source"],
+        path,
+        "needs_data_source"
+      ),
+      preamble: decodeString(json["preamble"], path, "preamble"),
+      tools: decodeList(json["tools"], path, "tools", (item: any, p: string, i: number) =>
+        decodeString(item, p, i)
+      ),
     };
   },
 

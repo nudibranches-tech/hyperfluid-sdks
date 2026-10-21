@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type AuthzBreakGlassUsedLog,
   AuthzBreakGlassUsedLogSerializer,
@@ -15,11 +16,18 @@ export interface AuditLogEventAuthzBreakGlassUsedVariant {
 
 /** Converts `AuditLogEventAuthzBreakGlassUsedVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventAuthzBreakGlassUsedVariantSerializer = {
-  parse(json: any): AuditLogEventAuthzBreakGlassUsedVariant {
+  parse(json: any, path = "$"): AuditLogEventAuthzBreakGlassUsedVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["data", "type"]),
-      data: AuthzBreakGlassUsedLogSerializer.parse(json["data"]),
-      type: json["type"] ?? "authz_break_glass_used",
+      data: AuthzBreakGlassUsedLogSerializer.parse(
+        json["data"],
+        decodePath(path, "data")
+      ),
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "authz_break_glass_used")
+          : "authz_break_glass_used",
     };
   },
 

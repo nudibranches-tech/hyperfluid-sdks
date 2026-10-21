@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type AiAgentBudgetsDto,
   AiAgentBudgetsDtoSerializer,
@@ -89,7 +90,8 @@ export interface CreateAiAgentRequest {
 
 /** Converts `CreateAiAgentRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateAiAgentRequestSerializer = {
-  parse(json: any): CreateAiAgentRequest {
+  parse(json: any, path = "$"): CreateAiAgentRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "budgets",
@@ -112,35 +114,91 @@ export const CreateAiAgentRequestSerializer = {
       ]),
       budgets:
         json["budgets"] != null
-          ? AiAgentBudgetsDtoSerializer.parse(json["budgets"])
+          ? AiAgentBudgetsDtoSerializer.parse(
+              json["budgets"],
+              decodePath(path, "budgets")
+            )
           : json["budgets"],
-      context: json["context"],
+      context:
+        json["context"] != null
+          ? decodeString(json["context"], path, "context")
+          : json["context"],
       dataSources:
         json["data_sources"] != null
-          ? json["data_sources"].map((item: any) =>
-              AiAgentDataSourceDtoSerializer.parse(item)
+          ? decodeList(
+              json["data_sources"],
+              path,
+              "data_sources",
+              (item: any, p: string, i: number) =>
+                AiAgentDataSourceDtoSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
-      description: json["description"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
       desiredState:
         json["desired_state"] != null
-          ? AiAgentDesiredStateDtoSerializer.parse(json["desired_state"])
+          ? AiAgentDesiredStateDtoSerializer.parse(
+              json["desired_state"],
+              decodePath(path, "desired_state")
+            )
           : json["desired_state"],
-      harborId: json["harbor_id"],
-      inference: AiAgentInferenceDtoSerializer.parse(json["inference"]),
-      interfaces: json["interfaces"],
+      harborId: decodeString(json["harbor_id"], path, "harbor_id"),
+      inference: AiAgentInferenceDtoSerializer.parse(
+        json["inference"],
+        decodePath(path, "inference")
+      ),
+      interfaces:
+        json["interfaces"] != null
+          ? decodeList(
+              json["interfaces"],
+              path,
+              "interfaces",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["interfaces"],
       mail:
         json["mail"] != null
-          ? AiAgentMailDtoSerializer.parse(json["mail"])
+          ? AiAgentMailDtoSerializer.parse(json["mail"], decodePath(path, "mail"))
           : json["mail"],
-      mission: json["mission"],
-      name: json["name"],
-      questionSet: json["question_set"],
-      serviceAccountId: json["service_account_id"],
-      speciality: json["speciality"],
-      subagentOf: json["subagent_of"],
-      systemPrompt: json["system_prompt"],
-      tools: json["tools"],
+      mission:
+        json["mission"] != null
+          ? decodeString(json["mission"], path, "mission")
+          : json["mission"],
+      name:
+        json["name"] != null ? decodeString(json["name"], path, "name") : json["name"],
+      questionSet:
+        json["question_set"] != null
+          ? decodeList(
+              json["question_set"],
+              path,
+              "question_set",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      serviceAccountId:
+        json["service_account_id"] != null
+          ? decodeString(json["service_account_id"], path, "service_account_id")
+          : json["service_account_id"],
+      speciality:
+        json["speciality"] != null
+          ? decodeString(json["speciality"], path, "speciality")
+          : json["speciality"],
+      subagentOf:
+        json["subagent_of"] != null
+          ? decodeString(json["subagent_of"], path, "subagent_of")
+          : json["subagent_of"],
+      systemPrompt:
+        json["system_prompt"] != null
+          ? decodeString(json["system_prompt"], path, "system_prompt")
+          : json["system_prompt"],
+      tools:
+        json["tools"] != null
+          ? decodeList(json["tools"], path, "tools", (item: any, p: string, i: number) =>
+              decodeString(item, p, i)
+            )
+          : json["tools"],
     };
   },
 

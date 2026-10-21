@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /** Content is stored inline in the spec. */
 export interface FileMountSourceResponseInlineVariant {
   /**
@@ -12,11 +13,15 @@ export interface FileMountSourceResponseInlineVariant {
 
 /** Converts `FileMountSourceResponseInlineVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const FileMountSourceResponseInlineVariantSerializer = {
-  parse(json: any): FileMountSourceResponseInlineVariant {
+  parse(json: any, path = "$"): FileMountSourceResponseInlineVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["content", "type"]),
-      content: json["content"],
-      type: json["type"] ?? "Inline",
+      content: decodeString(json["content"], path, "content"),
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "Inline")
+          : "Inline",
     };
   },
 

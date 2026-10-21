@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 /**
  * Whether the backup was user-initiated or produced by a scheduled run that
  * the operator adopted. Mirrored into the DB column `origin` (VARCHAR(16)
@@ -16,8 +17,8 @@ export type BackupOrigin =
 
 /** Converts `BackupOrigin` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BackupOriginSerializer = {
-  parse(json: any): BackupOrigin {
-    return json;
+  parse(json: any, path = "$"): BackupOrigin {
+    return decodeString(json, path);
   },
 
   serialize(value: BackupOrigin): any {

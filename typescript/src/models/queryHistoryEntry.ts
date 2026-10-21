@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface QueryHistoryEntry {
   analysisTimeMs?: number | null | undefined;
@@ -64,7 +64,8 @@ export interface QueryHistoryEntry {
 
 /** Converts `QueryHistoryEntry` values from (`parse`) and to (`serialize`) their JSON form. */
 export const QueryHistoryEntrySerializer = {
-  parse(json: any): QueryHistoryEntry {
+  parse(json: any, path = "$"): QueryHistoryEntry {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "analysis_time_ms",
@@ -94,32 +95,90 @@ export const QueryHistoryEntrySerializer = {
         "trino_query_id",
         "user_id",
       ]),
-      analysisTimeMs: json["analysis_time_ms"],
-      bytesScanned: json["bytes_scanned"],
-      cpuTimeMs: json["cpu_time_ms"],
-      createdAt: parseDateTime(json["created_at"]),
-      dataDockId: json["data_dock_id"],
-      errorMessage: json["error_message"],
-      executedAsServiceAccountId: json["executed_as_service_account_id"],
-      executionTimeMs: json["execution_time_ms"],
-      id: json["id"],
-      organizationId: json["organization_id"],
-      outputBytes: json["output_bytes"],
-      outputRows: json["output_rows"],
-      peakMemoryBytes: json["peak_memory_bytes"],
-      physicalInputBytes: json["physical_input_bytes"],
-      physicalInputRows: json["physical_input_rows"],
-      planningTimeMs: json["planning_time_ms"],
-      queuedTimeMs: json["queued_time_ms"],
+      analysisTimeMs:
+        json["analysis_time_ms"] != null
+          ? decodeInteger(json["analysis_time_ms"], path, "analysis_time_ms")
+          : json["analysis_time_ms"],
+      bytesScanned:
+        json["bytes_scanned"] != null
+          ? decodeInteger(json["bytes_scanned"], path, "bytes_scanned")
+          : json["bytes_scanned"],
+      cpuTimeMs:
+        json["cpu_time_ms"] != null
+          ? decodeInteger(json["cpu_time_ms"], path, "cpu_time_ms")
+          : json["cpu_time_ms"],
+      createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      dataDockId: decodeString(json["data_dock_id"], path, "data_dock_id"),
+      errorMessage:
+        json["error_message"] != null
+          ? decodeString(json["error_message"], path, "error_message")
+          : json["error_message"],
+      executedAsServiceAccountId:
+        json["executed_as_service_account_id"] != null
+          ? decodeString(
+              json["executed_as_service_account_id"],
+              path,
+              "executed_as_service_account_id"
+            )
+          : json["executed_as_service_account_id"],
+      executionTimeMs:
+        json["execution_time_ms"] != null
+          ? decodeInteger(json["execution_time_ms"], path, "execution_time_ms")
+          : json["execution_time_ms"],
+      id: decodeString(json["id"], path, "id"),
+      organizationId: decodeString(json["organization_id"], path, "organization_id"),
+      outputBytes:
+        json["output_bytes"] != null
+          ? decodeInteger(json["output_bytes"], path, "output_bytes")
+          : json["output_bytes"],
+      outputRows:
+        json["output_rows"] != null
+          ? decodeInteger(json["output_rows"], path, "output_rows")
+          : json["output_rows"],
+      peakMemoryBytes:
+        json["peak_memory_bytes"] != null
+          ? decodeInteger(json["peak_memory_bytes"], path, "peak_memory_bytes")
+          : json["peak_memory_bytes"],
+      physicalInputBytes:
+        json["physical_input_bytes"] != null
+          ? decodeInteger(json["physical_input_bytes"], path, "physical_input_bytes")
+          : json["physical_input_bytes"],
+      physicalInputRows:
+        json["physical_input_rows"] != null
+          ? decodeInteger(json["physical_input_rows"], path, "physical_input_rows")
+          : json["physical_input_rows"],
+      planningTimeMs:
+        json["planning_time_ms"] != null
+          ? decodeInteger(json["planning_time_ms"], path, "planning_time_ms")
+          : json["planning_time_ms"],
+      queuedTimeMs:
+        json["queued_time_ms"] != null
+          ? decodeInteger(json["queued_time_ms"], path, "queued_time_ms")
+          : json["queued_time_ms"],
       resultData: json["result_data"],
-      rowsReturned: json["rows_returned"],
-      savedQueryId: json["saved_query_id"],
-      scheduledQueryId: json["scheduled_query_id"],
-      sqlText: json["sql_text"],
-      statementType: json["statement_type"],
-      status: json["status"],
-      trinoQueryId: json["trino_query_id"],
-      userId: json["user_id"],
+      rowsReturned:
+        json["rows_returned"] != null
+          ? decodeInteger(json["rows_returned"], path, "rows_returned")
+          : json["rows_returned"],
+      savedQueryId:
+        json["saved_query_id"] != null
+          ? decodeString(json["saved_query_id"], path, "saved_query_id")
+          : json["saved_query_id"],
+      scheduledQueryId:
+        json["scheduled_query_id"] != null
+          ? decodeString(json["scheduled_query_id"], path, "scheduled_query_id")
+          : json["scheduled_query_id"],
+      sqlText: decodeString(json["sql_text"], path, "sql_text"),
+      statementType:
+        json["statement_type"] != null
+          ? decodeString(json["statement_type"], path, "statement_type")
+          : json["statement_type"],
+      status: decodeString(json["status"], path, "status"),
+      trinoQueryId:
+        json["trino_query_id"] != null
+          ? decodeString(json["trino_query_id"], path, "trino_query_id")
+          : json["trino_query_id"],
+      userId: decodeString(json["user_id"], path, "user_id"),
     };
   },
 

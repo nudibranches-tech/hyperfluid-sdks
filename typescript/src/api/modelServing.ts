@@ -16,6 +16,7 @@ import {
   type PatchModelServingRequest,
   PatchModelServingRequestSerializer,
 } from "../models/patchModelServingRequest.js";
+import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -41,7 +42,10 @@ export class ModelServing {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => ModelServingResponseSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          ModelServingResponseSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }

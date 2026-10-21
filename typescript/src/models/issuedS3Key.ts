@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 
 export interface IssuedS3Key {
   accessKeyId: string;
@@ -17,7 +18,8 @@ export interface IssuedS3Key {
 
 /** Converts `IssuedS3Key` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IssuedS3KeySerializer = {
-  parse(json: any): IssuedS3Key {
+  parse(json: any, path = "$"): IssuedS3Key {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "access_key_id",
@@ -28,13 +30,13 @@ export const IssuedS3KeySerializer = {
         "secret_access_key",
         "tenant",
       ]),
-      accessKeyId: json["access_key_id"],
-      endpoint: json["endpoint"],
-      id: json["id"],
-      keyEpoch: json["key_epoch"],
-      region: json["region"],
-      secretAccessKey: json["secret_access_key"],
-      tenant: json["tenant"],
+      accessKeyId: decodeString(json["access_key_id"], path, "access_key_id"),
+      endpoint: decodeString(json["endpoint"], path, "endpoint"),
+      id: decodeString(json["id"], path, "id"),
+      keyEpoch: decodeInteger(json["key_epoch"], path, "key_epoch"),
+      region: decodeString(json["region"], path, "region"),
+      secretAccessKey: decodeString(json["secret_access_key"], path, "secret_access_key"),
+      tenant: decodeString(json["tenant"], path, "tenant"),
     };
   },
 

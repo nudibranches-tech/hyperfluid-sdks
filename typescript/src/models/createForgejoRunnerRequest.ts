@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeInteger,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type RunnerFlavorDto, RunnerFlavorDtoSerializer } from "./runnerFlavorDto.js";
 /**
  * Request body for creating a `ForgejoRunner` CR.
@@ -45,7 +52,8 @@ export interface CreateForgejoRunnerRequest {
 
 /** Converts `CreateForgejoRunnerRequest` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreateForgejoRunnerRequestSerializer = {
-  parse(json: any): CreateForgejoRunnerRequest {
+  parse(json: any, path = "$"): CreateForgejoRunnerRequest {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "allowlists",
@@ -56,16 +64,46 @@ export const CreateForgejoRunnerRequestSerializer = {
         "replicas",
         "runner_image",
       ]),
-      allowlists: json["allowlists"],
-      extraEgressFqdns: json["extra_egress_fqdns"],
+      allowlists:
+        json["allowlists"] != null
+          ? decodeList(
+              json["allowlists"],
+              path,
+              "allowlists",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      extraEgressFqdns:
+        json["extra_egress_fqdns"] != null
+          ? decodeList(
+              json["extra_egress_fqdns"],
+              path,
+              "extra_egress_fqdns",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["extra_egress_fqdns"],
       flavor:
         json["flavor"] != null
-          ? RunnerFlavorDtoSerializer.parse(json["flavor"])
+          ? RunnerFlavorDtoSerializer.parse(json["flavor"], decodePath(path, "flavor"))
           : json["flavor"],
-      labels: json["labels"],
-      name: json["name"],
-      replicas: json["replicas"],
-      runnerImage: json["runner_image"],
+      labels:
+        json["labels"] != null
+          ? decodeList(
+              json["labels"],
+              path,
+              "labels",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : json["labels"],
+      name: decodeString(json["name"], path, "name"),
+      replicas:
+        json["replicas"] != null
+          ? decodeInteger(json["replicas"], path, "replicas")
+          : json["replicas"],
+      runnerImage:
+        json["runner_image"] != null
+          ? decodeString(json["runner_image"], path, "runner_image")
+          : json["runner_image"],
     };
   },
 

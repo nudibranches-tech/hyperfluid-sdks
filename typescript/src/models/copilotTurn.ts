@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * One prior exchange, replayed to the model so iteration has context
  * ("add the same for 2025") without the client resending full widgets
@@ -13,11 +14,12 @@ export interface CopilotTurn {
 
 /** Converts `CopilotTurn` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CopilotTurnSerializer = {
-  parse(json: any): CopilotTurn {
+  parse(json: any, path = "$"): CopilotTurn {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["content", "role"]),
-      content: json["content"],
-      role: json["role"],
+      content: decodeString(json["content"], path, "content"),
+      role: decodeString(json["role"], path, "role"),
     };
   },
 

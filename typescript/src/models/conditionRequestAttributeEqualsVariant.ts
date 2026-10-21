@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
 /**
  * Applies only if the request context carries attribute `key` with `value`
  * among its values — attributes projected from the call's own payload at
@@ -13,12 +14,16 @@ export interface ConditionRequestAttributeEqualsVariant {
 
 /** Converts `ConditionRequestAttributeEqualsVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ConditionRequestAttributeEqualsVariantSerializer = {
-  parse(json: any): ConditionRequestAttributeEqualsVariant {
+  parse(json: any, path = "$"): ConditionRequestAttributeEqualsVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["key", "kind", "value"]),
-      key: json["key"],
-      kind: json["kind"] ?? "request_attribute_equals",
-      value: json["value"],
+      key: decodeString(json["key"], path, "key"),
+      kind:
+        json["kind"] != null
+          ? (decodeString(json["kind"], path, "kind") as "request_attribute_equals")
+          : "request_attribute_equals",
+      value: decodeString(json["value"], path, "value"),
     };
   },
 

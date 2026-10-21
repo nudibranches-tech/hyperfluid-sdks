@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 
 export interface BranchList {
   /** All local branches, current included. */
@@ -10,11 +11,17 @@ export interface BranchList {
 
 /** Converts `BranchList` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BranchListSerializer = {
-  parse(json: any): BranchList {
+  parse(json: any, path = "$"): BranchList {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["branches", "current"]),
-      branches: json["branches"],
-      current: json["current"],
+      branches: decodeList(
+        json["branches"],
+        path,
+        "branches",
+        (item: any, p: string, i: number) => decodeString(item, p, i)
+      ),
+      current: decodeString(json["current"], path, "current"),
     };
   },
 

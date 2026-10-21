@@ -7,7 +7,6 @@ import {
   UpdateDevWorkstationRequestSerializer,
   UpdateDevWorkstationNetworkRequestSerializer,
   UpdateWorkstationSkillRegistriesRequestSerializer,
-  RenameTerminalRequestSerializer,
 } from "../../src/index.js";
 import { mock } from "./mock.js";
 
@@ -137,50 +136,5 @@ test("dev_workstations.update_dev_workstation_skill_registries", async () => {
   );
   assert.deepEqual(requests, [
     "PATCH /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/skill-registries",
-  ]);
-});
-
-test("dev_workstations.list_dev_workstation_terminals", async () => {
-  const { client, requests } = mock({
-    status: 200,
-    contentType: "application/json",
-    body: '["sample"]',
-  });
-  await client.devWorkstations.listDevWorkstationTerminals(
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-  );
-  assert.deepEqual(requests, [
-    "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/terminals",
-  ]);
-});
-
-test("dev_workstations.delete_dev_workstation_terminal", async () => {
-  const { client, requests } = mock({
-    status: 204,
-    contentType: null,
-    body: "",
-  });
-  await client.devWorkstations.deleteDevWorkstationTerminal(
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    "name"
-  );
-  assert.deepEqual(requests, [
-    "DELETE /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/terminals/name",
-  ]);
-});
-
-test("dev_workstations.update_dev_workstation_terminal", async () => {
-  const { client, requests } = mock({
-    status: 200,
-    contentType: "application/json",
-    body: '["sample"]',
-  });
-  await client.devWorkstations.updateDevWorkstationTerminal(
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    "name",
-    RenameTerminalRequestSerializer.parse(parseJson('{"name":"sample"}'))
-  );
-  assert.deepEqual(requests, [
-    "PATCH /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/terminals/name",
   ]);
 });

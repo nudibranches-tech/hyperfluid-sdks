@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject } from "../decode.js";
 
 export interface CheckNameAvailabilityResponseData {
   available: boolean;
@@ -7,10 +8,11 @@ export interface CheckNameAvailabilityResponseData {
 
 /** Converts `CheckNameAvailabilityResponseData` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CheckNameAvailabilityResponseDataSerializer = {
-  parse(json: any): CheckNameAvailabilityResponseData {
+  parse(json: any, path = "$"): CheckNameAvailabilityResponseData {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["available"]),
-      available: json["available"],
+      available: decodeBoolean(json["available"], path, "available"),
     };
   },
 

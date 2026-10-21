@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type SecretRef, SecretRefSerializer } from "./secretRef.js";
 /** IMAP transport configuration (used within InboundEmailSourceConfig) */
 export interface ImapTransportConfig {
@@ -31,7 +38,8 @@ export interface ImapTransportConfig {
 
 /** Converts `ImapTransportConfig` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ImapTransportConfigSerializer = {
-  parse(json: any): ImapTransportConfig {
+  parse(json: any, path = "$"): ImapTransportConfig {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "ca_cert",
@@ -44,18 +52,33 @@ export const ImapTransportConfigSerializer = {
         "use_tls",
         "username",
       ]),
-      caCert: json["ca_cert"],
-      catchAll: json["catch_all"],
-      folder: json["folder"],
-      host: json["host"],
-      password: json["password"],
+      caCert:
+        json["ca_cert"] != null
+          ? decodeString(json["ca_cert"], path, "ca_cert")
+          : json["ca_cert"],
+      catchAll:
+        json["catch_all"] != null
+          ? decodeBoolean(json["catch_all"], path, "catch_all")
+          : undefined,
+      folder: decodeString(json["folder"], path, "folder"),
+      host: decodeString(json["host"], path, "host"),
+      password:
+        json["password"] != null
+          ? decodeString(json["password"], path, "password")
+          : json["password"],
       passwordSecret:
         json["password_secret"] != null
-          ? SecretRefSerializer.parse(json["password_secret"])
+          ? SecretRefSerializer.parse(
+              json["password_secret"],
+              decodePath(path, "password_secret")
+            )
           : json["password_secret"],
-      port: json["port"],
-      useTls: json["use_tls"],
-      username: json["username"],
+      port: decodeInteger(json["port"], path, "port"),
+      useTls:
+        json["use_tls"] != null
+          ? decodeBoolean(json["use_tls"], path, "use_tls")
+          : undefined,
+      username: decodeString(json["username"], path, "username"),
     };
   },
 

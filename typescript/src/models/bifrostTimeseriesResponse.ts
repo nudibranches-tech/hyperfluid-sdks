@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeInteger, decodeList, decodeObject, decodePath } from "../decode.js";
 import {
   type BifrostTimeseriesPointDto,
   BifrostTimeseriesPointDtoSerializer,
@@ -17,16 +18,24 @@ export interface BifrostTimeseriesResponse {
 
 /** Converts `BifrostTimeseriesResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BifrostTimeseriesResponseSerializer = {
-  parse(json: any): BifrostTimeseriesResponse {
+  parse(json: any, path = "$"): BifrostTimeseriesResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["end", "metric", "points", "range", "start"]),
-      end: json["end"],
-      metric: TimeseriesMetricSerializer.parse(json["metric"]),
-      points: json["points"].map((item: any) =>
-        BifrostTimeseriesPointDtoSerializer.parse(item)
+      end: decodeInteger(json["end"], path, "end"),
+      metric: TimeseriesMetricSerializer.parse(
+        json["metric"],
+        decodePath(path, "metric")
       ),
-      range: MetricsRangeSerializer.parse(json["range"]),
-      start: json["start"],
+      points: decodeList(
+        json["points"],
+        path,
+        "points",
+        (item: any, p: string, i: number) =>
+          BifrostTimeseriesPointDtoSerializer.parse(item, decodePath(p, i))
+      ),
+      range: MetricsRangeSerializer.parse(json["range"], decodePath(path, "range")),
+      start: decodeInteger(json["start"], path, "start"),
     };
   },
 

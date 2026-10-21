@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeBoolean, decodeObject, decodeString } from "../decode.js";
 
 export interface SessionWorkspace {
   branch: string;
@@ -10,13 +11,14 @@ export interface SessionWorkspace {
 
 /** Converts `SessionWorkspace` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SessionWorkspaceSerializer = {
-  parse(json: any): SessionWorkspace {
+  parse(json: any, path = "$"): SessionWorkspace {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["branch", "directory", "repo", "worktree"]),
-      branch: json["branch"],
-      directory: json["directory"],
-      repo: json["repo"],
-      worktree: json["worktree"],
+      branch: decodeString(json["branch"], path, "branch"),
+      directory: decodeString(json["directory"], path, "directory"),
+      repo: decodeString(json["repo"], path, "repo"),
+      worktree: decodeBoolean(json["worktree"], path, "worktree"),
     };
   },
 

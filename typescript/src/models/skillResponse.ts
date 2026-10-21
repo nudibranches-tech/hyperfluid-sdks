@@ -1,6 +1,6 @@
 // this file is @generated
-import { parseDateTime } from "../datetime.js";
 import { extraProperties } from "../json.js";
+import { decodeDateTime, decodeObject, decodeString } from "../decode.js";
 /**
  * One skill of a registry, with its markdown body.
  *
@@ -21,7 +21,8 @@ export interface SkillResponse {
 
 /** Converts `SkillResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SkillResponseSerializer = {
-  parse(json: any): SkillResponse {
+  parse(json: any, path = "$"): SkillResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "content",
@@ -31,17 +32,20 @@ export const SkillResponseSerializer = {
         "name",
         "updated_at",
       ]),
-      content: json["content"],
+      content: decodeString(json["content"], path, "content"),
       createdAt:
         json["created_at"] != null
-          ? parseDateTime(json["created_at"])
+          ? decodeDateTime(json["created_at"], path, "created_at")
           : json["created_at"],
-      description: json["description"],
-      id: json["id"],
-      name: json["name"],
+      description:
+        json["description"] != null
+          ? decodeString(json["description"], path, "description")
+          : json["description"],
+      id: json["id"] != null ? decodeString(json["id"], path, "id") : json["id"],
+      name: decodeString(json["name"], path, "name"),
       updatedAt:
         json["updated_at"] != null
-          ? parseDateTime(json["updated_at"])
+          ? decodeDateTime(json["updated_at"], path, "updated_at")
           : json["updated_at"],
     };
   },

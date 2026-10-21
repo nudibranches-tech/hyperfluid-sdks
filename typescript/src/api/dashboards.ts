@@ -18,10 +18,6 @@ import {
   DashboardSummarySerializer,
 } from "../models/dashboardSummary.js";
 import {
-  type DashboardVersionSummary,
-  DashboardVersionSummarySerializer,
-} from "../models/dashboardVersionSummary.js";
-import {
   type DuplicateDashboardRequest,
   DuplicateDashboardRequestSerializer,
 } from "../models/duplicateDashboardRequest.js";
@@ -34,6 +30,8 @@ import {
   UpdateDashboardRequestSerializer,
 } from "../models/updateDashboardRequest.js";
 import { type WidgetHealth, WidgetHealthSerializer } from "../models/widgetHealth.js";
+import { decodeList, decodePath } from "../decode.js";
+import { DashboardsVersions } from "./dashboardsVersions.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -49,8 +47,15 @@ export interface DashboardsListOptions {
 
 /** The dashboards operations, reached through the client's `dashboards`. */
 export class Dashboards {
+  private _versions?: DashboardsVersions;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The versions operations. */
+  public get versions(): DashboardsVersions {
+    this._versions ??= new DashboardsVersions(this.requestCtx);
+    return this._versions;
+  }
 
   /** `GET /api/v1/harbors/{harbor_id}/dashboards`. */
   public list(
@@ -67,7 +72,10 @@ export class Dashboards {
     request.setQueryParam("container_app_id", options?.containerAppId);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => DashboardSummarySerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          DashboardSummarySerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -125,7 +133,10 @@ export class Dashboards {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => DashboardSummarySerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          DashboardSummarySerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -215,7 +226,10 @@ export class Dashboards {
     request.setStyledPathParam("dashboard_id", dashboardId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => WidgetHealthSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          WidgetHealthSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -253,44 +267,6 @@ export class Dashboards {
     request.setBody(
       TransferDashboardRequestSerializer.serialize(transferDashboardRequest)
     );
-    return request.send(this.requestCtx, DashboardSerializer.parse, requestOptions);
-  }
-
-  /** `GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions`. */
-  public listVersions(
-    harborId: string,
-    dashboardId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<DashboardVersionSummary[]> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions"
-    );
-
-    request.setStyledPathParam("harbor_id", harborId, "simple", false);
-    request.setStyledPathParam("dashboard_id", dashboardId, "simple", false);
-    return request.send(
-      this.requestCtx,
-      (json: any[]) => json.map((item) => DashboardVersionSummarySerializer.parse(item)),
-      requestOptions
-    );
-  }
-
-  /** `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore`. */
-  public restoreVersion(
-    harborId: string,
-    dashboardId: string,
-    versionNo: number,
-    requestOptions?: RequestOptions
-  ): APIPromise<Dashboard> {
-    const request = new HyperfluidRequest(
-      "POST",
-      "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore"
-    );
-
-    request.setStyledPathParam("harbor_id", harborId, "simple", false);
-    request.setStyledPathParam("dashboard_id", dashboardId, "simple", false);
-    request.setStyledPathParam("version_no", versionNo, "simple", false);
     return request.send(this.requestCtx, DashboardSerializer.parse, requestOptions);
   }
 }

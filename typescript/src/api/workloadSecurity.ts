@@ -11,10 +11,6 @@ import {
   OrgRescanRequestBodySerializer,
 } from "../models/orgRescanRequestBody.js";
 import {
-  type OrgWorkloadScanSettingsResponse,
-  OrgWorkloadScanSettingsResponseSerializer,
-} from "../models/orgWorkloadScanSettingsResponse.js";
-import {
   type OrganizationWorkloadView,
   OrganizationWorkloadViewSerializer,
 } from "../models/organizationWorkloadView.js";
@@ -23,16 +19,9 @@ import {
   RescanResponseSerializer,
 } from "../models/rescanResponse.js";
 import { type RestartRow, RestartRowSerializer } from "../models/restartRow.js";
-import {
-  type SetOrgSettingsBody,
-  SetOrgSettingsBodySerializer,
-} from "../models/setOrgSettingsBody.js";
-import {
-  type WorkloadDetail,
-  WorkloadDetailSerializer,
-} from "../models/workloadDetail.js";
-import { type WorkloadKind, WorkloadKindSerializer } from "../models/workloadKind.js";
-import { type WorkloadRow, WorkloadRowSerializer } from "../models/workloadRow.js";
+import { decodeList, decodePath } from "../decode.js";
+import { WorkloadSecuritySettings } from "./workloadSecuritySettings.js";
+import { WorkloadSecurityWorkloads } from "./workloadSecurityWorkloads.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -47,8 +36,22 @@ export interface WorkloadSecurityListRestartsOptions {
 
 /** The workload security operations, reached through the client's `workloadSecurity`. */
 export class WorkloadSecurity {
+  private _settings?: WorkloadSecuritySettings;
+  private _workloads?: WorkloadSecurityWorkloads;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The settings operations. */
+  public get settings(): WorkloadSecuritySettings {
+    this._settings ??= new WorkloadSecuritySettings(this.requestCtx);
+    return this._settings;
+  }
+
+  /** The workloads operations. */
+  public get workloads(): WorkloadSecurityWorkloads {
+    this._workloads ??= new WorkloadSecurityWorkloads(this.requestCtx);
+    return this._workloads;
+  }
 
   /**
    * The harbor-aggregate form of the per-workload observed-flow read
@@ -88,7 +91,10 @@ export class WorkloadSecurity {
     request.setStyledPathParam("harbor_id", harborId, "simple", false);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => MapBadgeSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          MapBadgeSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
   }
@@ -125,56 +131,12 @@ export class WorkloadSecurity {
     request.setQueryParam("window", options?.window);
     return request.send(
       this.requestCtx,
-      (json: any[]) => json.map((item) => RestartRowSerializer.parse(item)),
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          RestartRowSerializer.parse(item, decodePath(p, i))
+        ),
       requestOptions
     );
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads`. */
-  public listWorkloads(
-    organizationId: string,
-    harborId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<WorkloadRow[]> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("harbor_id", harborId, "simple", false);
-    return request.send(
-      this.requestCtx,
-      (json: any[]) => json.map((item) => WorkloadRowSerializer.parse(item)),
-      requestOptions
-    );
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}`. */
-  public retrieveWorkload(
-    organizationId: string,
-    harborId: string,
-    namespace: string,
-    kind: WorkloadKind,
-    name: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<WorkloadDetail> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setStyledPathParam("harbor_id", harborId, "simple", false);
-    request.setPathParam("namespace", namespace);
-    request.setStyledPathParam(
-      "kind",
-      WorkloadKindSerializer.serialize(kind),
-      "simple",
-      false
-    );
-    request.setPathParam("name", name);
-    return request.send(this.requestCtx, WorkloadDetailSerializer.parse, requestOptions);
   }
 
   /** `GET /api/v1/organizations/{organization_id}/workload-security/images/{digest}`. */
@@ -225,43 +187,5 @@ export class WorkloadSecurity {
     request.setStyledPathParam("organization_id", organizationId, "simple", false);
     request.setBody(OrgRescanRequestBodySerializer.serialize(orgRescanRequestBody));
     return request.send(this.requestCtx, RescanResponseSerializer.parse, requestOptions);
-  }
-
-  /** `GET /api/v1/organizations/{organization_id}/workload-security/settings`. */
-  public listSettings(
-    organizationId: string,
-    requestOptions?: RequestOptions
-  ): APIPromise<OrgWorkloadScanSettingsResponse> {
-    const request = new HyperfluidRequest(
-      "GET",
-      "/api/v1/organizations/{organization_id}/workload-security/settings"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    return request.send(
-      this.requestCtx,
-      OrgWorkloadScanSettingsResponseSerializer.parse,
-      requestOptions
-    );
-  }
-
-  /** `PUT /api/v1/organizations/{organization_id}/workload-security/settings`. */
-  public updateSettings(
-    organizationId: string,
-    setOrgSettingsBody: SetOrgSettingsBody,
-    requestOptions?: RequestOptions
-  ): APIPromise<OrgWorkloadScanSettingsResponse> {
-    const request = new HyperfluidRequest(
-      "PUT",
-      "/api/v1/organizations/{organization_id}/workload-security/settings"
-    );
-
-    request.setStyledPathParam("organization_id", organizationId, "simple", false);
-    request.setBody(SetOrgSettingsBodySerializer.serialize(setOrgSettingsBody));
-    return request.send(
-      this.requestCtx,
-      OrgWorkloadScanSettingsResponseSerializer.parse,
-      requestOptions
-    );
   }
 }

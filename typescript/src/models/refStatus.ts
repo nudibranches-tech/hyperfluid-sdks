@@ -1,4 +1,5 @@
 // this file is @generated
+import { decodeString } from "../decode.js";
 
 export const RefStatus = {
   Pending: "pending",
@@ -10,8 +11,8 @@ export type RefStatus = (typeof RefStatus)[keyof typeof RefStatus] | (string & {
 
 /** Converts `RefStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RefStatusSerializer = {
-  parse(json: any): RefStatus {
-    return json;
+  parse(json: any, path = "$"): RefStatus {
+    return decodeString(json, path);
   },
 
   serialize(value: RefStatus): any {

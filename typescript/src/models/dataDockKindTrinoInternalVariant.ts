@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
 import {
   type TrinoInternalConfig,
   TrinoInternalConfigSerializer,
@@ -12,11 +13,18 @@ export interface DataDockKindTrinoInternalVariant {
 
 /** Converts `DataDockKindTrinoInternalVariant` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockKindTrinoInternalVariantSerializer = {
-  parse(json: any): DataDockKindTrinoInternalVariant {
+  parse(json: any, path = "$"): DataDockKindTrinoInternalVariant {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, ["content", "type"]),
-      content: TrinoInternalConfigSerializer.parse(json["content"]),
-      type: json["type"] ?? "TrinoInternal",
+      content: TrinoInternalConfigSerializer.parse(
+        json["content"],
+        decodePath(path, "content")
+      ),
+      type:
+        json["type"] != null
+          ? (decodeString(json["type"], path, "type") as "TrinoInternal")
+          : "TrinoInternal",
     };
   },
 

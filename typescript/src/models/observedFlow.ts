@@ -1,5 +1,12 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
 import { type FlowDirection, FlowDirectionSerializer } from "./flowDirection.js";
 import { type FlowVerdict, FlowVerdictSerializer } from "./flowVerdict.js";
 
@@ -18,7 +25,8 @@ export interface ObservedFlow {
 
 /** Converts `ObservedFlow` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ObservedFlowSerializer = {
-  parse(json: any): ObservedFlow {
+  parse(json: any, path = "$"): ObservedFlow {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "count",
@@ -28,12 +36,15 @@ export const ObservedFlowSerializer = {
         "peer_workload",
         "verdict",
       ]),
-      count: json["count"],
-      declared: json["declared"],
-      direction: FlowDirectionSerializer.parse(json["direction"]),
-      peerNamespace: json["peer_namespace"],
-      peerWorkload: json["peer_workload"],
-      verdict: FlowVerdictSerializer.parse(json["verdict"]),
+      count: decodeInteger(json["count"], path, "count"),
+      declared: decodeBoolean(json["declared"], path, "declared"),
+      direction: FlowDirectionSerializer.parse(
+        json["direction"],
+        decodePath(path, "direction")
+      ),
+      peerNamespace: decodeString(json["peer_namespace"], path, "peer_namespace"),
+      peerWorkload: decodeString(json["peer_workload"], path, "peer_workload"),
+      verdict: FlowVerdictSerializer.parse(json["verdict"], decodePath(path, "verdict")),
     };
   },
 

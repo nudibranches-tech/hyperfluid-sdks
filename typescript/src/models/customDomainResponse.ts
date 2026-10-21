@@ -1,5 +1,6 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
+import { decodeList, decodeObject, decodeString } from "../decode.js";
 /** Combined spec + status for one `customDomains[]` entry, returned to the UI. */
 export interface CustomDomainResponse {
   /** Live TLS Secret backing the route (either user-provided or cert-manager-issued). */
@@ -28,7 +29,8 @@ export interface CustomDomainResponse {
 
 /** Converts `CustomDomainResponse` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CustomDomainResponseSerializer = {
-  parse(json: any): CustomDomainResponse {
+  parse(json: any, path = "$"): CustomDomainResponse {
+    decodeObject(json, path);
     return {
       ...extraProperties(json, [
         "certificate_secret_name",
@@ -40,14 +42,37 @@ export const CustomDomainResponseSerializer = {
         "tls_mode",
         "tls_secret_name",
       ]),
-      certificateSecretName: json["certificate_secret_name"],
-      fqdn: json["fqdn"],
-      message: json["message"],
-      observedAddresses: json["observed_addresses"],
-      state: json["state"],
-      target: json["target"],
-      tlsMode: json["tls_mode"],
-      tlsSecretName: json["tls_secret_name"],
+      certificateSecretName:
+        json["certificate_secret_name"] != null
+          ? decodeString(json["certificate_secret_name"], path, "certificate_secret_name")
+          : json["certificate_secret_name"],
+      fqdn: decodeString(json["fqdn"], path, "fqdn"),
+      message:
+        json["message"] != null
+          ? decodeString(json["message"], path, "message")
+          : json["message"],
+      observedAddresses:
+        json["observed_addresses"] != null
+          ? decodeList(
+              json["observed_addresses"],
+              path,
+              "observed_addresses",
+              (item: any, p: string, i: number) => decodeString(item, p, i)
+            )
+          : undefined,
+      state:
+        json["state"] != null
+          ? decodeString(json["state"], path, "state")
+          : json["state"],
+      target:
+        json["target"] != null
+          ? decodeString(json["target"], path, "target")
+          : json["target"],
+      tlsMode: decodeString(json["tls_mode"], path, "tls_mode"),
+      tlsSecretName:
+        json["tls_secret_name"] != null
+          ? decodeString(json["tls_secret_name"], path, "tls_secret_name")
+          : json["tls_secret_name"],
     };
   },
 
