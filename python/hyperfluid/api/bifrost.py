@@ -43,6 +43,7 @@ class AsyncBifrost(ApiBaseAsync):
             ApiRequest(
                 method="get",
                 path="/api/v1/bifrost/features",
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -69,6 +70,7 @@ class AsyncBifrost(ApiBaseAsync):
             ApiRequest(
                 method="get",
                 path="/api/v1/bifrost/info",
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -112,6 +114,7 @@ class Bifrost(ApiBaseSync):
             ApiRequest(
                 method="get",
                 path="/api/v1/bifrost/features",
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -138,6 +141,7 @@ class Bifrost(ApiBaseSync):
             ApiRequest(
                 method="get",
                 path="/api/v1/bifrost/info",
+                security=[],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },

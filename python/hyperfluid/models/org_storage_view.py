@@ -42,6 +42,11 @@ class OrgStorageView(BaseModel):
 
     organization_id: UUID | None = None
 
-    rgw_endpoint: str | None = None
+    s3_gateway_endpoint: str | None = None
+    """External HTTPS endpoint of the per-org s0 gateway — the org's only
+    path to object storage (ADR-0048 Amendment 1: s0 is mandatory). `None`
+    until the operator's first reconcile publishes it. Replaces the RGW
+    endpoint this field used to carry (`hfctl storage get`'s data source;
+    decommission PR 5e)."""
 
     storage_namespace: str | None = None

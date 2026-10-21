@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
@@ -11,7 +12,6 @@ from ..models import (
     CreateDevWorkstationRequest,
     DevWorkstationEgressResponse,
     DevWorkstationResponse,
-    RenameTerminalRequest,
     SkillRegistryRefDto,
     UpdateDevWorkstationNetworkRequest,
     UpdateDevWorkstationRequest,
@@ -29,6 +29,12 @@ from .common import (
     decode_response,
     encode_path_param,
 )
+from .dev_workstations_terminals import (
+    AsyncDevWorkstationsTerminals,
+    AsyncDevWorkstationsTerminalsWithRawResponse,
+    DevWorkstationsTerminals,
+    DevWorkstationsTerminalsWithRawResponse,
+)
 
 
 class AsyncDevWorkstations(ApiBaseAsync):
@@ -38,6 +44,11 @@ class AsyncDevWorkstations(ApiBaseAsync):
     def with_raw_response(self) -> AsyncDevWorkstationsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncDevWorkstationsWithRawResponse(self)
+
+    @functools.cached_property
+    def terminals(self) -> AsyncDevWorkstationsTerminals:
+        """The terminals API."""
+        return AsyncDevWorkstationsTerminals(self._cfg, self._httpx_client)
 
     async def list_dev_workstations(
         self,
@@ -100,7 +111,7 @@ class AsyncDevWorkstations(ApiBaseAsync):
         :param allowlists: Names of `EgressAllowlist` CRs (created via the harbor-scoped egress-allowlists API) this workstation may reach on top of `extra_fqdns`. Each must already exist in the harbor's workstation namespace.
         :param egress_profile: Egress allow-list profile: `default` | `restricted` | `extended`.
         :param extra_fqdns: Extra FQDNs this workstation may reach, on top of the profile.
-        :param inference_model: Provider-qualified opencode model id the agent defaults to, e.g. `deepseek/deepseek-chat` or `anthropic/claude-3.5-sonnet`. When omitted, the workstation entrypoint's curated default for the provider applies.
+        :param inference_model: Provider-qualified opencode model id the agent defaults to, e.g. `<provider>/<model>`. When omitted, the workstation entrypoint's curated default for the provider applies.
         :param inference_provider: Inference provider for the agent: `sapience` (in-cluster LLMaaS, default), `openrouter` (external), or `claude` (Claude Code as the workstation agent, Anthropic API). Omitted/empty falls back to `sapience`.
         :param llm_providers: Managed external LLM providers the agent may reach (openrouter, anthropic, openai, gemini). Defaults to [openrouter] when omitted.
         :param oci_enabled: OCI container runtime (Docker engine sidecar + Block-mode PVC store per ADR-0019, amended; requires the Kata runtime class). When enabled, the operator provisions a privileged dockerd sidecar whose privilege is confined to the workstation microVM.  Omitted takes the platform default, which is ON wherever workstations run under Kata (ADR-0019 amendment 2) — pass `false` to opt this workstation out. A template that declares it needs the runtime turns containers on regardless, since its image and setup script assume an engine.
@@ -412,106 +423,12 @@ class AsyncDevWorkstations(ApiBaseAsync):
         )
         return decode_response(response, WorkstationSkillRegistriesResponse)
 
-    async def list_dev_workstation_terminals(
-        self,
-        id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> list[str]:
-        """`GET /api/dev/workstations/{id}/terminals`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/dev/workstations/{id}/terminals",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[str])
-
-    async def delete_dev_workstation_terminal(
-        self,
-        id: UUID,
-        name: str,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/dev/workstations/{id}/terminals/{name}`."""
-        await self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/dev/workstations/{id}/terminals/{name}",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                    "name": name,
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
-    async def update_dev_workstation_terminal(
-        self,
-        id: UUID,
-        name: str,
-        body: RenameTerminalRequest,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> list[str]:
-        """`PATCH /api/dev/workstations/{id}/terminals/{name}`."""
-        response = await self._request(
-            ApiRequest(
-                method="patch",
-                path="/api/dev/workstations/{id}/terminals/{name}",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                    "name": name,
-                },
-                json_body=to_json_value(body, RenameTerminalRequest),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[str])
-
 
 class AsyncDevWorkstationsWithRawResponse:
     """The methods of :class:`AsyncDevWorkstations`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncDevWorkstations) -> None:
+        self._resource = resource
         self.list_dev_workstations = async_to_raw_response_wrapper(
             resource.list_dev_workstations
         )
@@ -539,15 +456,11 @@ class AsyncDevWorkstationsWithRawResponse:
         self.update_dev_workstation_skill_registries = async_to_raw_response_wrapper(
             resource.update_dev_workstation_skill_registries
         )
-        self.list_dev_workstation_terminals = async_to_raw_response_wrapper(
-            resource.list_dev_workstation_terminals
-        )
-        self.delete_dev_workstation_terminal = async_to_raw_response_wrapper(
-            resource.delete_dev_workstation_terminal
-        )
-        self.update_dev_workstation_terminal = async_to_raw_response_wrapper(
-            resource.update_dev_workstation_terminal
-        )
+
+    @property
+    def terminals(self) -> AsyncDevWorkstationsTerminalsWithRawResponse:
+        """The terminals API."""
+        return AsyncDevWorkstationsTerminalsWithRawResponse(self._resource.terminals)
 
 
 class DevWorkstations(ApiBaseSync):
@@ -557,6 +470,11 @@ class DevWorkstations(ApiBaseSync):
     def with_raw_response(self) -> DevWorkstationsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return DevWorkstationsWithRawResponse(self)
+
+    @functools.cached_property
+    def terminals(self) -> DevWorkstationsTerminals:
+        """The terminals API."""
+        return DevWorkstationsTerminals(self._cfg, self._httpx_client)
 
     def list_dev_workstations(
         self,
@@ -619,7 +537,7 @@ class DevWorkstations(ApiBaseSync):
         :param allowlists: Names of `EgressAllowlist` CRs (created via the harbor-scoped egress-allowlists API) this workstation may reach on top of `extra_fqdns`. Each must already exist in the harbor's workstation namespace.
         :param egress_profile: Egress allow-list profile: `default` | `restricted` | `extended`.
         :param extra_fqdns: Extra FQDNs this workstation may reach, on top of the profile.
-        :param inference_model: Provider-qualified opencode model id the agent defaults to, e.g. `deepseek/deepseek-chat` or `anthropic/claude-3.5-sonnet`. When omitted, the workstation entrypoint's curated default for the provider applies.
+        :param inference_model: Provider-qualified opencode model id the agent defaults to, e.g. `<provider>/<model>`. When omitted, the workstation entrypoint's curated default for the provider applies.
         :param inference_provider: Inference provider for the agent: `sapience` (in-cluster LLMaaS, default), `openrouter` (external), or `claude` (Claude Code as the workstation agent, Anthropic API). Omitted/empty falls back to `sapience`.
         :param llm_providers: Managed external LLM providers the agent may reach (openrouter, anthropic, openai, gemini). Defaults to [openrouter] when omitted.
         :param oci_enabled: OCI container runtime (Docker engine sidecar + Block-mode PVC store per ADR-0019, amended; requires the Kata runtime class). When enabled, the operator provisions a privileged dockerd sidecar whose privilege is confined to the workstation microVM.  Omitted takes the platform default, which is ON wherever workstations run under Kata (ADR-0019 amendment 2) — pass `false` to opt this workstation out. A template that declares it needs the runtime turns containers on regardless, since its image and setup script assume an engine.
@@ -931,106 +849,12 @@ class DevWorkstations(ApiBaseSync):
         )
         return decode_response(response, WorkstationSkillRegistriesResponse)
 
-    def list_dev_workstation_terminals(
-        self,
-        id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> list[str]:
-        """`GET /api/dev/workstations/{id}/terminals`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/dev/workstations/{id}/terminals",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[str])
-
-    def delete_dev_workstation_terminal(
-        self,
-        id: UUID,
-        name: str,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/dev/workstations/{id}/terminals/{name}`."""
-        self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/dev/workstations/{id}/terminals/{name}",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                    "name": name,
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
-    def update_dev_workstation_terminal(
-        self,
-        id: UUID,
-        name: str,
-        body: RenameTerminalRequest,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> list[str]:
-        """`PATCH /api/dev/workstations/{id}/terminals/{name}`."""
-        response = self._request(
-            ApiRequest(
-                method="patch",
-                path="/api/dev/workstations/{id}/terminals/{name}",
-                path_params={
-                    "id": encode_path_param("id", id, "simple", False),
-                    "name": name,
-                },
-                json_body=to_json_value(body, RenameTerminalRequest),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[str])
-
 
 class DevWorkstationsWithRawResponse:
     """The methods of :class:`DevWorkstations`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: DevWorkstations) -> None:
+        self._resource = resource
         self.list_dev_workstations = to_raw_response_wrapper(
             resource.list_dev_workstations
         )
@@ -1058,12 +882,8 @@ class DevWorkstationsWithRawResponse:
         self.update_dev_workstation_skill_registries = to_raw_response_wrapper(
             resource.update_dev_workstation_skill_registries
         )
-        self.list_dev_workstation_terminals = to_raw_response_wrapper(
-            resource.list_dev_workstation_terminals
-        )
-        self.delete_dev_workstation_terminal = to_raw_response_wrapper(
-            resource.delete_dev_workstation_terminal
-        )
-        self.update_dev_workstation_terminal = to_raw_response_wrapper(
-            resource.update_dev_workstation_terminal
-        )
+
+    @property
+    def terminals(self) -> DevWorkstationsTerminalsWithRawResponse:
+        """The terminals API."""
+        return DevWorkstationsTerminalsWithRawResponse(self._resource.terminals)

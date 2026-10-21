@@ -2,8 +2,12 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
+
+if t.TYPE_CHECKING:
+    from .persistence_access import PersistenceAccess
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -12,8 +16,8 @@ class PersistenceInput(BaseModel):
 
     Lifecycle is coupled to the `ContainerApp` — deleting the app deletes the
     PVC, which in turn releases the PV per its StorageClass `reclaimPolicy`.
-    PVCs are always `ReadWriteOnce`; `size` and `storageClass` are immutable
-    after creation (volume expansion is out of scope for v1)."""
+    `size`, `storageClass` and `access` are immutable after creation (volume
+    expansion is out of scope for v1)."""
 
     mount_path: str
     """Absolute filesystem path inside the container, e.g. `/data`."""
@@ -25,6 +29,8 @@ class PersistenceInput(BaseModel):
 
     size: str
     """K8s storage quantity, e.g. `"10Gi"`, `"500Mi"`."""
+
+    access: PersistenceAccess | None | Unset = UNSET
 
     storage_class: str | None | Unset = UNSET
     """StorageClass name. When omitted, the cluster default is used."""

@@ -11,6 +11,7 @@ class UpsertOptimizeConfigRequest(BaseModel):
     """The `UpsertOptimizeConfigRequest` object."""
 
     analyze_statistics_enabled: bool | None = None
+    """Collect table statistics with `ANALYZE` on every run. Off by default."""
 
     compact_files_enabled: bool | None = None
 

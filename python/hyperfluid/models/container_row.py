@@ -16,6 +16,11 @@ class ContainerRow(BaseModel):
 
     init_container: bool
 
+    internal: bool
+    """Platform machinery rather than the organization's own container.
+    Always `false` in an organization-facing response (those rows are
+    filtered out, see [`Audience`]); the cockpit renders it as a badge."""
+
     pod: str
 
     pod_phase: str

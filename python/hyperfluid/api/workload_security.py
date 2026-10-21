@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
@@ -13,13 +14,8 @@ from ..models import (
     ObservedFlows,
     OrganizationWorkloadView,
     OrgRescanRequestBody,
-    OrgWorkloadScanSettingsResponse,
     RescanResponse,
     RestartRow,
-    SetOrgSettingsBody,
-    WorkloadDetail,
-    WorkloadKind,
-    WorkloadRow,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -32,6 +28,18 @@ from .common import (
     encode_path_param,
     serialize_query_params,
 )
+from .workload_security_settings import (
+    AsyncWorkloadSecuritySettings,
+    AsyncWorkloadSecuritySettingsWithRawResponse,
+    WorkloadSecuritySettings,
+    WorkloadSecuritySettingsWithRawResponse,
+)
+from .workload_security_workloads import (
+    AsyncWorkloadSecurityWorkloads,
+    AsyncWorkloadSecurityWorkloadsWithRawResponse,
+    WorkloadSecurityWorkloads,
+    WorkloadSecurityWorkloadsWithRawResponse,
+)
 
 
 class AsyncWorkloadSecurity(ApiBaseAsync):
@@ -41,6 +49,16 @@ class AsyncWorkloadSecurity(ApiBaseAsync):
     def with_raw_response(self) -> AsyncWorkloadSecurityWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncWorkloadSecurityWithRawResponse(self)
+
+    @functools.cached_property
+    def settings(self) -> AsyncWorkloadSecuritySettings:
+        """The settings API."""
+        return AsyncWorkloadSecuritySettings(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def workloads(self) -> AsyncWorkloadSecurityWorkloads:
+        """The workloads API."""
+        return AsyncWorkloadSecurityWorkloads(self._cfg, self._httpx_client)
 
     async def list_flows(
         self,
@@ -174,84 +192,6 @@ class AsyncWorkloadSecurity(ApiBaseAsync):
         )
         return decode_response(response, list[RestartRow])
 
-    async def list_workloads(
-        self,
-        organization_id: UUID,
-        harbor_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> list[WorkloadRow]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[WorkloadRow])
-
-    async def retrieve_workload(
-        self,
-        organization_id: UUID,
-        harbor_id: UUID,
-        namespace: str,
-        kind: WorkloadKind,
-        name: str,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> WorkloadDetail:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "namespace": namespace,
-                    "kind": encode_path_param("kind", kind, "simple", False),
-                    "name": name,
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, WorkloadDetail)
-
     async def retrieve_image(
         self,
         organization_id: UUID,
@@ -352,96 +292,30 @@ class AsyncWorkloadSecurity(ApiBaseAsync):
         )
         return decode_response(response, RescanResponse)
 
-    async def list_settings(
-        self,
-        organization_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> OrgWorkloadScanSettingsResponse:
-        """`GET /api/v1/organizations/{organization_id}/workload-security/settings`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/workload-security/settings",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, OrgWorkloadScanSettingsResponse)
-
-    async def update_settings(
-        self,
-        organization_id: UUID,
-        *,
-        scan_interval_hours: int | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> OrgWorkloadScanSettingsResponse:
-        """`PUT /api/v1/organizations/{organization_id}/workload-security/settings`."""
-        response = await self._request(
-            ApiRequest(
-                method="put",
-                path="/api/v1/organizations/{organization_id}/workload-security/settings",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    SetOrgSettingsBody(
-                        scan_interval_hours=scan_interval_hours,
-                    ),
-                    SetOrgSettingsBody,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, OrgWorkloadScanSettingsResponse)
-
 
 class AsyncWorkloadSecurityWithRawResponse:
     """The methods of :class:`AsyncWorkloadSecurity`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncWorkloadSecurity) -> None:
+        self._resource = resource
         self.list_flows = async_to_raw_response_wrapper(resource.list_flows)
         self.list_map_badges = async_to_raw_response_wrapper(resource.list_map_badges)
         self.list_restarts = async_to_raw_response_wrapper(resource.list_restarts)
-        self.list_workloads = async_to_raw_response_wrapper(resource.list_workloads)
-        self.retrieve_workload = async_to_raw_response_wrapper(
-            resource.retrieve_workload
-        )
         self.retrieve_image = async_to_raw_response_wrapper(resource.retrieve_image)
         self.retrieve_overview = async_to_raw_response_wrapper(
             resource.retrieve_overview
         )
         self.rescan = async_to_raw_response_wrapper(resource.rescan)
-        self.list_settings = async_to_raw_response_wrapper(resource.list_settings)
-        self.update_settings = async_to_raw_response_wrapper(resource.update_settings)
+
+    @property
+    def settings(self) -> AsyncWorkloadSecuritySettingsWithRawResponse:
+        """The settings API."""
+        return AsyncWorkloadSecuritySettingsWithRawResponse(self._resource.settings)
+
+    @property
+    def workloads(self) -> AsyncWorkloadSecurityWorkloadsWithRawResponse:
+        """The workloads API."""
+        return AsyncWorkloadSecurityWorkloadsWithRawResponse(self._resource.workloads)
 
 
 class WorkloadSecurity(ApiBaseSync):
@@ -451,6 +325,16 @@ class WorkloadSecurity(ApiBaseSync):
     def with_raw_response(self) -> WorkloadSecurityWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return WorkloadSecurityWithRawResponse(self)
+
+    @functools.cached_property
+    def settings(self) -> WorkloadSecuritySettings:
+        """The settings API."""
+        return WorkloadSecuritySettings(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def workloads(self) -> WorkloadSecurityWorkloads:
+        """The workloads API."""
+        return WorkloadSecurityWorkloads(self._cfg, self._httpx_client)
 
     def list_flows(
         self,
@@ -584,84 +468,6 @@ class WorkloadSecurity(ApiBaseSync):
         )
         return decode_response(response, list[RestartRow])
 
-    def list_workloads(
-        self,
-        organization_id: UUID,
-        harbor_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> list[WorkloadRow]:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[WorkloadRow])
-
-    def retrieve_workload(
-        self,
-        organization_id: UUID,
-        harbor_id: UUID,
-        namespace: str,
-        kind: WorkloadKind,
-        name: str,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> WorkloadDetail:
-        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "namespace": namespace,
-                    "kind": encode_path_param("kind", kind, "simple", False),
-                    "name": name,
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, WorkloadDetail)
-
     def retrieve_image(
         self,
         organization_id: UUID,
@@ -762,89 +568,25 @@ class WorkloadSecurity(ApiBaseSync):
         )
         return decode_response(response, RescanResponse)
 
-    def list_settings(
-        self,
-        organization_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> OrgWorkloadScanSettingsResponse:
-        """`GET /api/v1/organizations/{organization_id}/workload-security/settings`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/workload-security/settings",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, OrgWorkloadScanSettingsResponse)
-
-    def update_settings(
-        self,
-        organization_id: UUID,
-        *,
-        scan_interval_hours: int | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> OrgWorkloadScanSettingsResponse:
-        """`PUT /api/v1/organizations/{organization_id}/workload-security/settings`."""
-        response = self._request(
-            ApiRequest(
-                method="put",
-                path="/api/v1/organizations/{organization_id}/workload-security/settings",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    SetOrgSettingsBody(
-                        scan_interval_hours=scan_interval_hours,
-                    ),
-                    SetOrgSettingsBody,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, OrgWorkloadScanSettingsResponse)
-
 
 class WorkloadSecurityWithRawResponse:
     """The methods of :class:`WorkloadSecurity`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: WorkloadSecurity) -> None:
+        self._resource = resource
         self.list_flows = to_raw_response_wrapper(resource.list_flows)
         self.list_map_badges = to_raw_response_wrapper(resource.list_map_badges)
         self.list_restarts = to_raw_response_wrapper(resource.list_restarts)
-        self.list_workloads = to_raw_response_wrapper(resource.list_workloads)
-        self.retrieve_workload = to_raw_response_wrapper(resource.retrieve_workload)
         self.retrieve_image = to_raw_response_wrapper(resource.retrieve_image)
         self.retrieve_overview = to_raw_response_wrapper(resource.retrieve_overview)
         self.rescan = to_raw_response_wrapper(resource.rescan)
-        self.list_settings = to_raw_response_wrapper(resource.list_settings)
-        self.update_settings = to_raw_response_wrapper(resource.update_settings)
+
+    @property
+    def settings(self) -> WorkloadSecuritySettingsWithRawResponse:
+        """The settings API."""
+        return WorkloadSecuritySettingsWithRawResponse(self._resource.settings)
+
+    @property
+    def workloads(self) -> WorkloadSecurityWorkloadsWithRawResponse:
+        """The workloads API."""
+        return WorkloadSecurityWorkloadsWithRawResponse(self._resource.workloads)

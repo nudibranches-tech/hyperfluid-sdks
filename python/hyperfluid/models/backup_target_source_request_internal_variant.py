@@ -9,13 +9,15 @@ from ..serialization import BaseModel
 
 @dataclasses.dataclass(kw_only=True)
 class BackupTargetSourceRequestInternalVariant(BaseModel):
-    """Backup written to the harbor's default per-org Ceph bucket. The operator
-    resolves the endpoint, bucket name, and credentials at reconcile time from
-    the OrgStorage → HarborStorageBinding chain. The named HFBucket CR must
-    exist in the harbor's org namespace."""
+    """Backup written to a bucket of this environment, on whichever storage
+    backend the bucket lives. The operator resolves the endpoint, bucket
+    name, and credentials at reconcile time, through the bucket's own
+    storage gateway. The bucket must already exist, belong to this
+    environment, and sit on a backend the organization's grant covers for
+    it (403 otherwise)."""
 
     bucket_name: str
-    """Name of the HFBucket CR in the harbor's org namespace
-    (e.g. `"my-harbor-backup"`). The bucket must already exist."""
+    """The bucket's object name (e.g. `"my-harbor-backup"`), as the
+    bucket routes and `HFBucket` name it. The bucket must already exist."""
 
     mode: t.Literal["internal"] = "internal"

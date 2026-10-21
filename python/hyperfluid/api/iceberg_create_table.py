@@ -54,7 +54,9 @@ class AsyncIcebergCreateTable(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> IcebergTableMetadata:
-        """`POST /api/v1/data-containers/iceberg/{data_container_id}/tables`."""
+        """`POST /api/v1/data-containers/iceberg/{data_container_id}/tables`.
+
+        :param ddl_statement: Ignored: the DDL is rendered from `columns`."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -131,7 +133,9 @@ class IcebergCreateTable(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> IcebergTableMetadata:
-        """`POST /api/v1/data-containers/iceberg/{data_container_id}/tables`."""
+        """`POST /api/v1/data-containers/iceberg/{data_container_id}/tables`.
+
+        :param ddl_statement: Ignored: the DDL is rendered from `columns`."""
         response = self._request(
             ApiRequest(
                 method="post",

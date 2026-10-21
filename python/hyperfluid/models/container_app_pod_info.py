@@ -10,6 +10,13 @@ from ..serialization import BaseModel
 class ContainerAppPodInfo(BaseModel):
     """The `ContainerAppPodInfo` object."""
 
+    containers: list[str]
+    """Every container this pod actually has, app container first then init
+    containers in declared order (`pod_container_names`). The log-picker
+    UI builds its options from here, not from the CRD's current spec, so
+    an older or newer pod mid-rollout only ever offers containers it
+    really has."""
+
     image: str
     """The main container's image reference as Kubernetes resolved it. May
     still be a tag rather than a digest. Empty until the container has
@@ -22,6 +29,13 @@ class ContainerAppPodInfo(BaseModel):
     ready: bool
 
     restarts: int
+
+    blocking_container: str | None = None
+    """Name of the container `status_reason`/`status_message` describe, when
+    it names an init container specifically (e.g. `Init:0/1` surfaces as
+    "blocked on init container `bootstrap-oidc`" rather than a bare
+    phase). `None` when the app has no init containers, every init
+    container has already completed, or the pod is ready."""
 
     image_id: str | None = None
     """The digest this pod is actually running (`sha256:...`), read from the

@@ -30,3 +30,6 @@ class UnifiedCatalogResponse(BaseModel):
     tables: dict[str, TableDataProductResponse]
 
     total_count: int
+
+    unavailable_data_docks: list[str] | None = None
+    """Docks left out because their policy engine could not say what the caller may see."""

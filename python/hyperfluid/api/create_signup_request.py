@@ -59,6 +59,7 @@ class AsyncCreateSignupRequest(ApiBaseAsync):
             ApiRequest(
                 method="post",
                 path="/api/v1/signup-requests",
+                security=[],
                 json_body=to_json_value(
                     CreateSignupRequestBody(
                         email=email,
@@ -124,6 +125,7 @@ class CreateSignupRequest(ApiBaseSync):
             ApiRequest(
                 method="post",
                 path="/api/v1/signup-requests",
+                security=[],
                 json_body=to_json_value(
                     CreateSignupRequestBody(
                         email=email,

@@ -4,18 +4,17 @@
 from __future__ import annotations
 
 import builtins
+import functools
 import typing as t
 from uuid import UUID
 
 from .. import models as _models
 from ..models import (
     AbortMultipartUploadRequest,
-    ArchiveDownloadResponse,
     ArchiveExportRequest,
     ArchiveImportRequest,
     BucketArchiveOperation,
     BucketCredentials,
-    BucketObjectListing,
     CompletedPartInfo,
     CompleteMultipartUploadRequest,
     CreateHfBucketRequest,
@@ -28,6 +27,18 @@ from ..models import (
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from .buckets_archive_operations import (
+    AsyncBucketsArchiveOperations,
+    AsyncBucketsArchiveOperationsWithRawResponse,
+    BucketsArchiveOperations,
+    BucketsArchiveOperationsWithRawResponse,
+)
+from .buckets_objects import (
+    AsyncBucketsObjects,
+    AsyncBucketsObjectsWithRawResponse,
+    BucketsObjects,
+    BucketsObjectsWithRawResponse,
+)
 from .common import (
     ApiBaseAsync,
     ApiBaseSync,
@@ -46,6 +57,16 @@ class AsyncBuckets(ApiBaseAsync):
     def with_raw_response(self) -> AsyncBucketsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncBucketsWithRawResponse(self)
+
+    @functools.cached_property
+    def archive_operations(self) -> AsyncBucketsArchiveOperations:
+        """The archive operations API."""
+        return AsyncBucketsArchiveOperations(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def objects(self) -> AsyncBucketsObjects:
+        """The objects API."""
+        return AsyncBucketsObjects(self._cfg, self._httpx_client)
 
     async def list(
         self,
@@ -92,6 +113,8 @@ class AsyncBuckets(ApiBaseAsync):
         harbor_id: UUID,
         *,
         name: str,
+        quota_gb: int | None | Unset = UNSET,
+        sensitivity: str | None | Unset = UNSET,
         zone_id: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -101,6 +124,9 @@ class AsyncBuckets(ApiBaseAsync):
     ) -> HfBucketView:
         """`POST /api/v1/harbors/{harbor_id}/buckets`.
 
+        :param name: On an `s3`-driver zone this is the suffix only: the console prepends the organization's prefix (ADR-0048 D6) before anything is created.
+        :param quota_gb: Per-bucket quota in GB, at least 1. Omit it to take the organization's default per-bucket quota on the zone. A quota above the ceiling of the organization's grant on the zone's backend is refused (403), never lowered (ADR-0048 D4).
+        :param sensitivity: Data classification (ADR-0048 D3, decision 13). `High` is refused when the zone's resolved backend perimeter is `Outside` the customer's certified perimeter. `None` means "unset / low default".
         :param zone_id: Storage zone the bucket lands in; omit for the primary. A non-default value must be a zone the org has enabled."""
         response = await self._request(
             ApiRequest(
@@ -114,6 +140,8 @@ class AsyncBuckets(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateHfBucketRequest(
                         name=name,
+                        quota_gb=quota_gb,
+                        sensitivity=sensitivity,
                         zone_id=zone_id,
                     ),
                     CreateHfBucketRequest,
@@ -204,6 +232,7 @@ class AsyncBuckets(ApiBaseAsync):
         *,
         freeze_writes: bool | None | Unset = UNSET,
         quota_gb: int | None | Unset = UNSET,
+        sensitivity: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -213,7 +242,8 @@ class AsyncBuckets(ApiBaseAsync):
         """`PATCH /api/v1/harbors/{harbor_id}/buckets/{bucket_name}`.
 
         :param freeze_writes: Toggle write freeze. Reads stay unaffected.
-        :param quota_gb: New per-bucket quota in GB. `Some(0)` clears the quota (admins only)."""
+        :param quota_gb: New per-bucket quota in GB. `Some(0)` clears the quota (admins only).
+        :param sensitivity: Raise or lower the data classification (ADR-0048 D3, decision 13). Raising to `High` is refused when the bucket's zone resolves to a backend whose perimeter is `Outside` the customer's certified perimeter."""
         response = await self._request(
             ApiRequest(
                 method="patch",
@@ -228,6 +258,7 @@ class AsyncBuckets(ApiBaseAsync):
                     PatchHfBucketRequest(
                         freeze_writes=freeze_writes,
                         quota_gb=quota_gb,
+                        sensitivity=sensitivity,
                     ),
                     PatchHfBucketRequest,
                 ),
@@ -494,132 +525,6 @@ class AsyncBuckets(ApiBaseAsync):
         )
         return decoded
 
-    async def archive_operations(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        *,
-        limit: int | None = None,
-        offset: int | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> builtins.list[BucketArchiveOperation]:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                },
-                query_params=serialize_query_params(
-                    {
-                        "limit": limit,
-                        "offset": offset,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[BucketArchiveOperation])
-
-    async def retrieve_archive_operation(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        operation_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> BucketArchiveOperation:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                    "operation_id": encode_path_param(
-                        "operation_id", operation_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, BucketArchiveOperation)
-
-    async def download_archive_operation(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        operation_id: UUID,
-        *,
-        expires_in: int | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> ArchiveDownloadResponse:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download`.
-
-        :param expires_in: URL expiration in seconds (default 3600, max 86400)."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                    "operation_id": encode_path_param(
-                        "operation_id", operation_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "expires_in": expires_in,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, ArchiveDownloadResponse)
-
     async def list_credentials(
         self,
         harbor_id: UUID,
@@ -631,10 +536,16 @@ class AsyncBuckets(ApiBaseAsync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> BucketCredentials:
-        """Returns the harbor RGW **tenant-owner** access/secret key
-        (`s3:*` on every bucket in the tenant, not just this one). Requires
-        `bucket:credentials_read` (Owner tier) — deliberately stricter than
-        `bucket:read`, which only gates metadata."""
+        """Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned
+        identity (`PlatformS3Consumer::BucketCredentialsReveal`) holding the full
+        data-plane verb set on this ONE bucket, in place of the harbor-wide RGW
+        tenant-owner key this replaced. Requires `bucket:credentials_read` (Owner
+        tier) — deliberately stricter than `bucket:read`, which only gates
+        metadata.
+
+        Idempotent, like the static secret it replaces: the identity and its key
+        are ensured, not recreated, so a repeat call returns the SAME credential
+        until it is rotated or revoked."""
         response = await self._request(
             ApiRequest(
                 method="get",
@@ -657,173 +568,12 @@ class AsyncBuckets(ApiBaseAsync):
         )
         return decode_response(response, BucketCredentials)
 
-    async def list_objects(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        *,
-        prefix: str | None = None,
-        delimiter: str | None = None,
-        continuation_token: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> BucketObjectListing:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                },
-                query_params=serialize_query_params(
-                    {
-                        "prefix": prefix,
-                        "delimiter": delimiter,
-                        "continuation_token": continuation_token,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, BucketObjectListing)
-
-    async def delete_objects(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        *,
-        key: str,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects`."""
-        await self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                },
-                query_params=serialize_query_params(
-                    {
-                        "key": key,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
-    async def download_object(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        *,
-        key: str,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> bytes:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                },
-                query_params=serialize_query_params(
-                    {
-                        "key": key,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return response.content
-
-    async def upload_object(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        *,
-        key: str,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload`."""
-        await self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                },
-                query_params=serialize_query_params(
-                    {
-                        "key": key,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
 
 class AsyncBucketsWithRawResponse:
     """The methods of :class:`AsyncBuckets`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncBuckets) -> None:
+        self._resource = resource
         self.list = async_to_raw_response_wrapper(resource.list)
         self.create = async_to_raw_response_wrapper(resource.create)
         self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
@@ -840,20 +590,19 @@ class AsyncBucketsWithRawResponse:
         self.archive_import_prepare = async_to_raw_response_wrapper(
             resource.archive_import_prepare
         )
-        self.archive_operations = async_to_raw_response_wrapper(
-            resource.archive_operations
-        )
-        self.retrieve_archive_operation = async_to_raw_response_wrapper(
-            resource.retrieve_archive_operation
-        )
-        self.download_archive_operation = async_to_raw_response_wrapper(
-            resource.download_archive_operation
-        )
         self.list_credentials = async_to_raw_response_wrapper(resource.list_credentials)
-        self.list_objects = async_to_raw_response_wrapper(resource.list_objects)
-        self.delete_objects = async_to_raw_response_wrapper(resource.delete_objects)
-        self.download_object = async_to_raw_response_wrapper(resource.download_object)
-        self.upload_object = async_to_raw_response_wrapper(resource.upload_object)
+
+    @property
+    def archive_operations(self) -> AsyncBucketsArchiveOperationsWithRawResponse:
+        """The archive operations API."""
+        return AsyncBucketsArchiveOperationsWithRawResponse(
+            self._resource.archive_operations
+        )
+
+    @property
+    def objects(self) -> AsyncBucketsObjectsWithRawResponse:
+        """The objects API."""
+        return AsyncBucketsObjectsWithRawResponse(self._resource.objects)
 
 
 class Buckets(ApiBaseSync):
@@ -863,6 +612,16 @@ class Buckets(ApiBaseSync):
     def with_raw_response(self) -> BucketsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return BucketsWithRawResponse(self)
+
+    @functools.cached_property
+    def archive_operations(self) -> BucketsArchiveOperations:
+        """The archive operations API."""
+        return BucketsArchiveOperations(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def objects(self) -> BucketsObjects:
+        """The objects API."""
+        return BucketsObjects(self._cfg, self._httpx_client)
 
     def list(
         self,
@@ -909,6 +668,8 @@ class Buckets(ApiBaseSync):
         harbor_id: UUID,
         *,
         name: str,
+        quota_gb: int | None | Unset = UNSET,
+        sensitivity: str | None | Unset = UNSET,
         zone_id: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -918,6 +679,9 @@ class Buckets(ApiBaseSync):
     ) -> HfBucketView:
         """`POST /api/v1/harbors/{harbor_id}/buckets`.
 
+        :param name: On an `s3`-driver zone this is the suffix only: the console prepends the organization's prefix (ADR-0048 D6) before anything is created.
+        :param quota_gb: Per-bucket quota in GB, at least 1. Omit it to take the organization's default per-bucket quota on the zone. A quota above the ceiling of the organization's grant on the zone's backend is refused (403), never lowered (ADR-0048 D4).
+        :param sensitivity: Data classification (ADR-0048 D3, decision 13). `High` is refused when the zone's resolved backend perimeter is `Outside` the customer's certified perimeter. `None` means "unset / low default".
         :param zone_id: Storage zone the bucket lands in; omit for the primary. A non-default value must be a zone the org has enabled."""
         response = self._request(
             ApiRequest(
@@ -931,6 +695,8 @@ class Buckets(ApiBaseSync):
                 json_body=to_json_value(
                     CreateHfBucketRequest(
                         name=name,
+                        quota_gb=quota_gb,
+                        sensitivity=sensitivity,
                         zone_id=zone_id,
                     ),
                     CreateHfBucketRequest,
@@ -1021,6 +787,7 @@ class Buckets(ApiBaseSync):
         *,
         freeze_writes: bool | None | Unset = UNSET,
         quota_gb: int | None | Unset = UNSET,
+        sensitivity: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -1030,7 +797,8 @@ class Buckets(ApiBaseSync):
         """`PATCH /api/v1/harbors/{harbor_id}/buckets/{bucket_name}`.
 
         :param freeze_writes: Toggle write freeze. Reads stay unaffected.
-        :param quota_gb: New per-bucket quota in GB. `Some(0)` clears the quota (admins only)."""
+        :param quota_gb: New per-bucket quota in GB. `Some(0)` clears the quota (admins only).
+        :param sensitivity: Raise or lower the data classification (ADR-0048 D3, decision 13). Raising to `High` is refused when the bucket's zone resolves to a backend whose perimeter is `Outside` the customer's certified perimeter."""
         response = self._request(
             ApiRequest(
                 method="patch",
@@ -1045,6 +813,7 @@ class Buckets(ApiBaseSync):
                     PatchHfBucketRequest(
                         freeze_writes=freeze_writes,
                         quota_gb=quota_gb,
+                        sensitivity=sensitivity,
                     ),
                     PatchHfBucketRequest,
                 ),
@@ -1311,132 +1080,6 @@ class Buckets(ApiBaseSync):
         )
         return decoded
 
-    def archive_operations(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        *,
-        limit: int | None = None,
-        offset: int | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> builtins.list[BucketArchiveOperation]:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                },
-                query_params=serialize_query_params(
-                    {
-                        "limit": limit,
-                        "offset": offset,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[BucketArchiveOperation])
-
-    def retrieve_archive_operation(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        operation_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> BucketArchiveOperation:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                    "operation_id": encode_path_param(
-                        "operation_id", operation_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, BucketArchiveOperation)
-
-    def download_archive_operation(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        operation_id: UUID,
-        *,
-        expires_in: int | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> ArchiveDownloadResponse:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download`.
-
-        :param expires_in: URL expiration in seconds (default 3600, max 86400)."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                    "operation_id": encode_path_param(
-                        "operation_id", operation_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "expires_in": expires_in,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, ArchiveDownloadResponse)
-
     def list_credentials(
         self,
         harbor_id: UUID,
@@ -1448,10 +1091,16 @@ class Buckets(ApiBaseSync):
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> BucketCredentials:
-        """Returns the harbor RGW **tenant-owner** access/secret key
-        (`s3:*` on every bucket in the tenant, not just this one). Requires
-        `bucket:credentials_read` (Owner tier) — deliberately stricter than
-        `bucket:read`, which only gates metadata."""
+        """Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned
+        identity (`PlatformS3Consumer::BucketCredentialsReveal`) holding the full
+        data-plane verb set on this ONE bucket, in place of the harbor-wide RGW
+        tenant-owner key this replaced. Requires `bucket:credentials_read` (Owner
+        tier) — deliberately stricter than `bucket:read`, which only gates
+        metadata.
+
+        Idempotent, like the static secret it replaces: the identity and its key
+        are ensured, not recreated, so a repeat call returns the SAME credential
+        until it is rotated or revoked."""
         response = self._request(
             ApiRequest(
                 method="get",
@@ -1474,173 +1123,12 @@ class Buckets(ApiBaseSync):
         )
         return decode_response(response, BucketCredentials)
 
-    def list_objects(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        *,
-        prefix: str | None = None,
-        delimiter: str | None = None,
-        continuation_token: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> BucketObjectListing:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                },
-                query_params=serialize_query_params(
-                    {
-                        "prefix": prefix,
-                        "delimiter": delimiter,
-                        "continuation_token": continuation_token,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, BucketObjectListing)
-
-    def delete_objects(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        *,
-        key: str,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects`."""
-        self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                },
-                query_params=serialize_query_params(
-                    {
-                        "key": key,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
-    def download_object(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        *,
-        key: str,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> bytes:
-        """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                },
-                query_params=serialize_query_params(
-                    {
-                        "key": key,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return response.content
-
-    def upload_object(
-        self,
-        harbor_id: UUID,
-        bucket_name: str,
-        *,
-        key: str,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload`."""
-        self._request(
-            ApiRequest(
-                method="post",
-                path="/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "bucket_name": bucket_name,
-                },
-                query_params=serialize_query_params(
-                    {
-                        "key": key,
-                    },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
 
 class BucketsWithRawResponse:
     """The methods of :class:`Buckets`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: Buckets) -> None:
+        self._resource = resource
         self.list = to_raw_response_wrapper(resource.list)
         self.create = to_raw_response_wrapper(resource.create)
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
@@ -1657,15 +1145,16 @@ class BucketsWithRawResponse:
         self.archive_import_prepare = to_raw_response_wrapper(
             resource.archive_import_prepare
         )
-        self.archive_operations = to_raw_response_wrapper(resource.archive_operations)
-        self.retrieve_archive_operation = to_raw_response_wrapper(
-            resource.retrieve_archive_operation
-        )
-        self.download_archive_operation = to_raw_response_wrapper(
-            resource.download_archive_operation
-        )
         self.list_credentials = to_raw_response_wrapper(resource.list_credentials)
-        self.list_objects = to_raw_response_wrapper(resource.list_objects)
-        self.delete_objects = to_raw_response_wrapper(resource.delete_objects)
-        self.download_object = to_raw_response_wrapper(resource.download_object)
-        self.upload_object = to_raw_response_wrapper(resource.upload_object)
+
+    @property
+    def archive_operations(self) -> BucketsArchiveOperationsWithRawResponse:
+        """The archive operations API."""
+        return BucketsArchiveOperationsWithRawResponse(
+            self._resource.archive_operations
+        )
+
+    @property
+    def objects(self) -> BucketsObjectsWithRawResponse:
+        """The objects API."""
+        return BucketsObjectsWithRawResponse(self._resource.objects)

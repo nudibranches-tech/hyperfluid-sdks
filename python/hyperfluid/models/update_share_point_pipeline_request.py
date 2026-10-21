@@ -31,7 +31,8 @@ class UpdateSharePointPipelineRequest(BaseModel):
     read-only from this endpoint too."""
 
     bucket_name: str
-    """HFBucket CRD name (must be Ready), within the pipeline's existing Harbor"""
+    """HFBucket CRD name (must be Ready). The destination is resolved in the
+    harbor that owns the bucket, which may differ from the pipeline's."""
 
     source: UpdateSharePointSourceConfig
 

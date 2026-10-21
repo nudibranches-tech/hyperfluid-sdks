@@ -2,10 +2,14 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 from datetime import datetime
 from uuid import UUID
 
 from ..serialization import BaseModel
+
+if t.TYPE_CHECKING:
+    from .data_access_baseline import DataAccessBaseline
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -35,5 +39,7 @@ class DataDockSecuritySettingsResponse(BaseModel):
     table_label_matching: bool
 
     updated_at: datetime
+
+    data_access_baseline: DataAccessBaseline | None = None
 
     office_hours_enabled: bool | None = None

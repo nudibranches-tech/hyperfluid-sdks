@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import builtins
+import functools
 import typing as t
 from uuid import UUID
 
@@ -13,7 +14,6 @@ from ..models import (
     AirflowEgressRequest,
     AirflowNodeTier,
     AirflowNodeTierLiteral,
-    AirflowPodResponse,
     AirflowResponse,
     CreateAirflowCrdRequestBody,
     PatchAirflowCrdRequestBody,
@@ -23,6 +23,12 @@ from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from ._streaming import (
     AsyncEventStream,
     EventStream,
+)
+from .airflows_pods import (
+    AirflowsPods,
+    AirflowsPodsWithRawResponse,
+    AsyncAirflowsPods,
+    AsyncAirflowsPodsWithRawResponse,
 )
 from .common import (
     ApiBaseAsync,
@@ -42,6 +48,11 @@ class AsyncAirflows(ApiBaseAsync):
     def with_raw_response(self) -> AsyncAirflowsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncAirflowsWithRawResponse(self)
+
+    @functools.cached_property
+    def pods(self) -> AsyncAirflowsPods:
+        """The pods API."""
+        return AsyncAirflowsPods(self._cfg, self._httpx_client)
 
     async def retrieve(
         self,
@@ -261,95 +272,6 @@ class AsyncAirflows(ApiBaseAsync):
         )
         return AsyncEventStream(response)
 
-    async def list_pods(
-        self,
-        organization_id: UUID,
-        instance_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> builtins.list[AirflowPodResponse]:
-        """`GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/airflows/{instance_id}/pods",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "instance_id": encode_path_param(
-                        "instance_id", instance_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[AirflowPodResponse])
-
-    async def list_pod_logs(
-        self,
-        organization_id: UUID,
-        instance_id: UUID,
-        pod_name: str,
-        *,
-        tail_lines: int | None = None,
-        previous: bool | None = None,
-        container: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> AsyncEventStream:
-        """`GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs`.
-
-        :param tail_lines: Number of tail lines to start from (default: 100)
-        :param previous: Read logs from the previous (last terminated) container instance so crash-loop output survives a restart (default: false)
-        :param container: Container to read. Defaults to the component's own container (`airflow-scheduler` and friends, `base` on a task pod); name one explicitly to read a component pod's `dag-sync` sidecar or an init container."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "instance_id": encode_path_param(
-                        "instance_id", instance_id, "simple", False
-                    ),
-                    "pod_name": pod_name,
-                },
-                query_params=serialize_query_params(
-                    {
-                        "tail_lines": tail_lines,
-                        "previous": previous,
-                        "container": container,
-                    },
-                ),
-                stream=True,
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return AsyncEventStream(response)
-
     async def restart(
         self,
         organization_id: UUID,
@@ -502,16 +424,20 @@ class AsyncAirflowsWithRawResponse:
     """The methods of :class:`AsyncAirflows`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncAirflows) -> None:
+        self._resource = resource
         self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
         self.retrieve_crd = async_to_raw_response_wrapper(resource.retrieve_crd)
         self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = async_to_raw_response_wrapper(resource.update_crd)
         self.list_logs = async_to_raw_response_wrapper(resource.list_logs)
-        self.list_pods = async_to_raw_response_wrapper(resource.list_pods)
-        self.list_pod_logs = async_to_raw_response_wrapper(resource.list_pod_logs)
         self.restart = async_to_raw_response_wrapper(resource.restart)
         self.list = async_to_raw_response_wrapper(resource.list)
         self.create_crd = async_to_raw_response_wrapper(resource.create_crd)
+
+    @property
+    def pods(self) -> AsyncAirflowsPodsWithRawResponse:
+        """The pods API."""
+        return AsyncAirflowsPodsWithRawResponse(self._resource.pods)
 
 
 class Airflows(ApiBaseSync):
@@ -521,6 +447,11 @@ class Airflows(ApiBaseSync):
     def with_raw_response(self) -> AirflowsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AirflowsWithRawResponse(self)
+
+    @functools.cached_property
+    def pods(self) -> AirflowsPods:
+        """The pods API."""
+        return AirflowsPods(self._cfg, self._httpx_client)
 
     def retrieve(
         self,
@@ -740,95 +671,6 @@ class Airflows(ApiBaseSync):
         )
         return EventStream(response)
 
-    def list_pods(
-        self,
-        organization_id: UUID,
-        instance_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> builtins.list[AirflowPodResponse]:
-        """`GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/airflows/{instance_id}/pods",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "instance_id": encode_path_param(
-                        "instance_id", instance_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, list[AirflowPodResponse])
-
-    def list_pod_logs(
-        self,
-        organization_id: UUID,
-        instance_id: UUID,
-        pod_name: str,
-        *,
-        tail_lines: int | None = None,
-        previous: bool | None = None,
-        container: str | None = None,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> EventStream:
-        """`GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs`.
-
-        :param tail_lines: Number of tail lines to start from (default: 100)
-        :param previous: Read logs from the previous (last terminated) container instance so crash-loop output survives a restart (default: false)
-        :param container: Container to read. Defaults to the component's own container (`airflow-scheduler` and friends, `base` on a task pod); name one explicitly to read a component pod's `dag-sync` sidecar or an init container."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "instance_id": encode_path_param(
-                        "instance_id", instance_id, "simple", False
-                    ),
-                    "pod_name": pod_name,
-                },
-                query_params=serialize_query_params(
-                    {
-                        "tail_lines": tail_lines,
-                        "previous": previous,
-                        "container": container,
-                    },
-                ),
-                stream=True,
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return EventStream(response)
-
     def restart(
         self,
         organization_id: UUID,
@@ -981,13 +823,17 @@ class AirflowsWithRawResponse:
     """The methods of :class:`Airflows`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: Airflows) -> None:
+        self._resource = resource
         self.retrieve = to_raw_response_wrapper(resource.retrieve)
         self.retrieve_crd = to_raw_response_wrapper(resource.retrieve_crd)
         self.delete_crd = to_raw_response_wrapper(resource.delete_crd)
         self.update_crd = to_raw_response_wrapper(resource.update_crd)
         self.list_logs = to_raw_response_wrapper(resource.list_logs)
-        self.list_pods = to_raw_response_wrapper(resource.list_pods)
-        self.list_pod_logs = to_raw_response_wrapper(resource.list_pod_logs)
         self.restart = to_raw_response_wrapper(resource.restart)
         self.list = to_raw_response_wrapper(resource.list)
         self.create_crd = to_raw_response_wrapper(resource.create_crd)
+
+    @property
+    def pods(self) -> AirflowsPodsWithRawResponse:
+        """The pods API."""
+        return AirflowsPodsWithRawResponse(self._resource.pods)

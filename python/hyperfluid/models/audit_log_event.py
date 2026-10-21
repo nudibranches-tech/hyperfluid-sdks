@@ -13,11 +13,20 @@ from .audit_log_event_authz_organization_policy_revoked_variant import (
 from .audit_log_event_console_authz_decision_variant import (
     AuditLogEventConsoleAuthzDecisionVariant,
 )
+from .audit_log_event_container_app_image_synced_variant import (
+    AuditLogEventContainerAppImageSyncedVariant,
+)
 from .audit_log_event_data_dock_opa_evaluation_variant import (
     AuditLogEventDataDockOpaEvaluationVariant,
 )
 from .audit_log_event_managed_postgresql_import_created_variant import (
     AuditLogEventManagedPostgresqlImportCreatedVariant,
+)
+from .audit_log_event_object_storage_owner_key_revealed_variant import (
+    AuditLogEventObjectStorageOwnerKeyRevealedVariant,
+)
+from .audit_log_event_object_storage_usage_collected_variant import (
+    AuditLogEventObjectStorageUsageCollectedVariant,
 )
 from .audit_log_event_platform_admin_action_variant import (
     AuditLogEventPlatformAdminActionVariant,
@@ -39,6 +48,9 @@ from .audit_log_event_security_decision_variant import (
 )
 from .audit_log_event_trino_query_completed_variant import (
     AuditLogEventTrinoQueryCompletedVariant,
+)
+from .audit_log_event_virtual_machine_console_session_variant import (
+    AuditLogEventVirtualMachineConsoleSessionVariant,
 )
 from .audit_log_event_workstation_agent_request_variant import (
     AuditLogEventWorkstationAgentRequestVariant,
@@ -66,6 +78,10 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
     | AuditLogEventWorkstationTerminalCommandVariant
     | AuditLogEventWorkstationPreviewSessionVariant
     | AuditLogEventManagedPostgresqlImportCreatedVariant
+    | AuditLogEventVirtualMachineConsoleSessionVariant
+    | AuditLogEventContainerAppImageSyncedVariant
+    | AuditLogEventObjectStorageOwnerKeyRevealedVariant
+    | AuditLogEventObjectStorageUsageCollectedVariant
     | UnknownVariant,
     Discriminator(
         "type",
@@ -85,6 +101,10 @@ AuditLogEvent: t.TypeAlias = t.Annotated[
             "workstation_terminal_command": AuditLogEventWorkstationTerminalCommandVariant,
             "workstation_preview_session": AuditLogEventWorkstationPreviewSessionVariant,
             "managed_postgresql_import_created": AuditLogEventManagedPostgresqlImportCreatedVariant,
+            "virtual_machine_console_session": AuditLogEventVirtualMachineConsoleSessionVariant,
+            "container_app_image_synced": AuditLogEventContainerAppImageSyncedVariant,
+            "object_storage_owner_key_revealed": AuditLogEventObjectStorageOwnerKeyRevealedVariant,
+            "object_storage_usage_collected": AuditLogEventObjectStorageUsageCollectedVariant,
         },
     ),
 ]

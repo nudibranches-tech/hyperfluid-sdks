@@ -8,7 +8,6 @@ from hyperfluid.models import (
     UpdateDevWorkstationRequest,
     UpdateDevWorkstationNetworkRequest,
     UpdateWorkstationSkillRegistriesRequest,
-    RenameTerminalRequest,
 )
 
 from perseid_mock import call, decode, mock
@@ -144,47 +143,5 @@ class DevWorkstationsTest(unittest.TestCase):
             requests,
             [
                 "PATCH /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/skill-registries"
-            ],
-        )
-
-    def test_list_dev_workstation_terminals(self) -> None:
-        client, requests = mock(200, "application/json", '["sample"]')
-        call(
-            client.dev_workstations.list_dev_workstation_terminals,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/terminals"
-            ],
-        )
-
-    def test_delete_dev_workstation_terminal(self) -> None:
-        client, requests = mock(204, None, "")
-        call(
-            client.dev_workstations.delete_dev_workstation_terminal,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            "name",
-        )
-        self.assertEqual(
-            requests,
-            [
-                "DELETE /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/terminals/name"
-            ],
-        )
-
-    def test_update_dev_workstation_terminal(self) -> None:
-        client, requests = mock(200, "application/json", '["sample"]')
-        call(
-            client.dev_workstations.update_dev_workstation_terminal,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            "name",
-            body=decode(RenameTerminalRequest, '{"name":"sample"}'),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "PATCH /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/terminals/name"
             ],
         )

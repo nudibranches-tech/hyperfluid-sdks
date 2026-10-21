@@ -17,4 +17,11 @@ class ExecuteRequest(BaseModel):
 
     limit: int | None | Unset = UNSET
 
+    query_id: UUID | None | Unset = UNSET
+    """Id for the run's history entry, chosen by the caller so it can cancel
+    the run while it executes. Generated server-side when absent."""
+
     timeout_seconds: int | None | Unset = UNSET
+    """Seconds before the statement is cancelled. Must sit inside the range
+    `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted,
+    the server default applies."""

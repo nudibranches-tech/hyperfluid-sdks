@@ -19,8 +19,15 @@ class CreateServiceAccountCrdRequestBody(BaseModel):
     and there is no way to recover the old one."""
 
     client_id: str
+    """The Keycloak client id, also the name of the `ServiceAccount` resource:
+    lowercase letters, digits and hyphens. Clients usually derive it from
+    `display_name` as a slug."""
 
     description: str | None | Unset = UNSET
+
+    display_name: str | None | Unset = UNSET
+    """Human-readable name shown in the console; any characters. Defaults to
+    `client_id`."""
 
     enabled: bool | None | Unset = UNSET
 

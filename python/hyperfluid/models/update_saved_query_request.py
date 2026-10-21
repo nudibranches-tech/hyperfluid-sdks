@@ -11,6 +11,9 @@ from ..serialization import UNSET, BaseModel, Unset
 class UpdateSavedQueryRequest(BaseModel):
     """The `UpdateSavedQueryRequest` object."""
 
+    alert_on_failure: bool | None | Unset = UNSET
+    """Omitted leaves the alert choice unchanged."""
+
     description: str | None | Unset = UNSET
 
     schedule: str | None | Unset = UNSET

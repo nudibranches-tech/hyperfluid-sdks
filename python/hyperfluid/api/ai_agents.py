@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import builtins
+import functools
 import typing as t
 from uuid import UUID
 
@@ -19,8 +20,6 @@ from ..models import (
     AiAgentMailStatsResponse,
     AiAgentMemoryResponse,
     AiAgentResponse,
-    AiAgentSessionsResponse,
-    AiAgentSessionTurnsResponse,
     AskAiAgentRequest,
     AskAiAgentResponse,
     CreateAiAgentRequest,
@@ -28,6 +27,12 @@ from ..models import (
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from .ai_agents_sessions import (
+    AiAgentsSessions,
+    AiAgentsSessionsWithRawResponse,
+    AsyncAiAgentsSessions,
+    AsyncAiAgentsSessionsWithRawResponse,
+)
 from .common import (
     ApiBaseAsync,
     ApiBaseSync,
@@ -45,6 +50,11 @@ class AsyncAiAgents(ApiBaseAsync):
     def with_raw_response(self) -> AsyncAiAgentsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncAiAgentsWithRawResponse(self)
+
+    @functools.cached_property
+    def sessions(self) -> AsyncAiAgentsSessions:
+        """The sessions API."""
+        return AsyncAiAgentsSessions(self._cfg, self._httpx_client)
 
     async def list(
         self,
@@ -469,120 +479,12 @@ class AsyncAiAgents(ApiBaseAsync):
         )
         return decode_response(response, AiAgentMemoryResponse)
 
-    async def list_sessions(
-        self,
-        organization_id: UUID,
-        id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> AiAgentSessionsResponse:
-        """`GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "id": encode_path_param("id", id, "simple", False),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, AiAgentSessionsResponse)
-
-    async def retrieve_session(
-        self,
-        organization_id: UUID,
-        id: UUID,
-        session_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> AiAgentSessionTurnsResponse:
-        """`GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}`."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "id": encode_path_param("id", id, "simple", False),
-                    "session_id": encode_path_param(
-                        "session_id", session_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, AiAgentSessionTurnsResponse)
-
-    async def delete_session(
-        self,
-        organization_id: UUID,
-        id: UUID,
-        session_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}`."""
-        await self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "id": encode_path_param("id", id, "simple", False),
-                    "session_id": encode_path_param(
-                        "session_id", session_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
 
 class AsyncAiAgentsWithRawResponse:
     """The methods of :class:`AsyncAiAgents`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncAiAgents) -> None:
+        self._resource = resource
         self.list = async_to_raw_response_wrapper(resource.list)
         self.create = async_to_raw_response_wrapper(resource.create)
         self.list_capabilities = async_to_raw_response_wrapper(
@@ -594,9 +496,11 @@ class AsyncAiAgentsWithRawResponse:
         self.ask = async_to_raw_response_wrapper(resource.ask)
         self.list_mail_stats = async_to_raw_response_wrapper(resource.list_mail_stats)
         self.retrieve_memory = async_to_raw_response_wrapper(resource.retrieve_memory)
-        self.list_sessions = async_to_raw_response_wrapper(resource.list_sessions)
-        self.retrieve_session = async_to_raw_response_wrapper(resource.retrieve_session)
-        self.delete_session = async_to_raw_response_wrapper(resource.delete_session)
+
+    @property
+    def sessions(self) -> AsyncAiAgentsSessionsWithRawResponse:
+        """The sessions API."""
+        return AsyncAiAgentsSessionsWithRawResponse(self._resource.sessions)
 
 
 class AiAgents(ApiBaseSync):
@@ -606,6 +510,11 @@ class AiAgents(ApiBaseSync):
     def with_raw_response(self) -> AiAgentsWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AiAgentsWithRawResponse(self)
+
+    @functools.cached_property
+    def sessions(self) -> AiAgentsSessions:
+        """The sessions API."""
+        return AiAgentsSessions(self._cfg, self._httpx_client)
 
     def list(
         self,
@@ -1030,120 +939,12 @@ class AiAgents(ApiBaseSync):
         )
         return decode_response(response, AiAgentMemoryResponse)
 
-    def list_sessions(
-        self,
-        organization_id: UUID,
-        id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> AiAgentSessionsResponse:
-        """`GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "id": encode_path_param("id", id, "simple", False),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, AiAgentSessionsResponse)
-
-    def retrieve_session(
-        self,
-        organization_id: UUID,
-        id: UUID,
-        session_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> AiAgentSessionTurnsResponse:
-        """`GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}`."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "id": encode_path_param("id", id, "simple", False),
-                    "session_id": encode_path_param(
-                        "session_id", session_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, AiAgentSessionTurnsResponse)
-
-    def delete_session(
-        self,
-        organization_id: UUID,
-        id: UUID,
-        session_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """`DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}`."""
-        self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "id": encode_path_param("id", id, "simple", False),
-                    "session_id": encode_path_param(
-                        "session_id", session_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
 
 class AiAgentsWithRawResponse:
     """The methods of :class:`AiAgents`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AiAgents) -> None:
+        self._resource = resource
         self.list = to_raw_response_wrapper(resource.list)
         self.create = to_raw_response_wrapper(resource.create)
         self.list_capabilities = to_raw_response_wrapper(resource.list_capabilities)
@@ -1153,6 +954,8 @@ class AiAgentsWithRawResponse:
         self.ask = to_raw_response_wrapper(resource.ask)
         self.list_mail_stats = to_raw_response_wrapper(resource.list_mail_stats)
         self.retrieve_memory = to_raw_response_wrapper(resource.retrieve_memory)
-        self.list_sessions = to_raw_response_wrapper(resource.list_sessions)
-        self.retrieve_session = to_raw_response_wrapper(resource.retrieve_session)
-        self.delete_session = to_raw_response_wrapper(resource.delete_session)
+
+    @property
+    def sessions(self) -> AiAgentsSessionsWithRawResponse:
+        """The sessions API."""
+        return AiAgentsSessionsWithRawResponse(self._resource.sessions)

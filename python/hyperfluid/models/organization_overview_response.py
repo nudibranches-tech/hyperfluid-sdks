@@ -27,8 +27,6 @@ class OrganizationOverviewResponse(BaseModel):
 
     container_apps: ResourceOverviewResponse
 
-    dagster: ResourceOverviewResponse
-
     dashboards: ResourceOverviewResponse
 
     databases: ResourceOverviewResponse

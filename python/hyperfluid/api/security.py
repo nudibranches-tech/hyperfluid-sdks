@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
@@ -12,15 +13,11 @@ from ..models import (
     ContextualRestrictionResponse,
     CreateContextProviderBody,
     CreateContextualRestrictionBody,
-    DataDockSecuritySettingsResponse,
     EffectiveSecuritySettingsResponse,
     ListContextProvidersResponse,
     ListContextualRestrictionsResponse,
-    OrgSecuritySettingsResponse,
     UpdateContextProviderBody,
     UpdateContextualRestrictionBody,
-    UpdateDataDockSecuritySettingsBody,
-    UpdateOrgSecuritySettingsBody,
     UserContextResponse,
 )
 from ..serialization import UNSET, Unset, to_json_value
@@ -34,6 +31,12 @@ from .common import (
     encode_path_param,
     serialize_query_params,
 )
+from .security_settings import (
+    AsyncSecuritySettings,
+    AsyncSecuritySettingsWithRawResponse,
+    SecuritySettings,
+    SecuritySettingsWithRawResponse,
+)
 
 
 class AsyncSecurity(ApiBaseAsync):
@@ -43,6 +46,11 @@ class AsyncSecurity(ApiBaseAsync):
     def with_raw_response(self) -> AsyncSecurityWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncSecurityWithRawResponse(self)
+
+    @functools.cached_property
+    def settings(self) -> AsyncSecuritySettings:
+        """The settings API."""
+        return AsyncSecuritySettings(self._cfg, self._httpx_client)
 
     async def retrieve_context_provider(
         self,
@@ -295,97 +303,6 @@ class AsyncSecurity(ApiBaseAsync):
             )
         )
 
-    async def get_data_dock_security_settings_handler(
-        self,
-        data_dock_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> DataDockSecuritySettingsResponse:
-        """Get datadock security settings."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/data-docks/{data_dock_id}/security/settings",
-                path_params={
-                    "data_dock_id": encode_path_param(
-                        "data_dock_id", data_dock_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, DataDockSecuritySettingsResponse)
-
-    async def update_data_dock_security_settings_handler(
-        self,
-        data_dock_id: UUID,
-        *,
-        column_label_matching: bool | None | Unset = UNSET,
-        contextual_restrictions_enabled: bool | None | Unset = UNSET,
-        office_hours_override: str | None | Unset = UNSET,
-        read_only_mode: bool | None | Unset = UNSET,
-        rls_enabled_catalogs: list[str] | None | Unset = UNSET,
-        rls_enabled_schemas: list[str] | None | Unset = UNSET,
-        rls_enabled_tables: list[str] | None | Unset = UNSET,
-        rls_label_column: str | None | Unset = UNSET,
-        sensitivity_enforcement: bool | None | Unset = UNSET,
-        table_label_matching: bool | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> DataDockSecuritySettingsResponse:
-        """Update datadock security settings.
-
-        :param office_hours_override: Office hours override: "inherit", "enabled", or "disabled" """
-        response = await self._request(
-            ApiRequest(
-                method="put",
-                path="/api/v1/data-docks/{data_dock_id}/security/settings",
-                path_params={
-                    "data_dock_id": encode_path_param(
-                        "data_dock_id", data_dock_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    UpdateDataDockSecuritySettingsBody(
-                        column_label_matching=column_label_matching,
-                        contextual_restrictions_enabled=contextual_restrictions_enabled,
-                        office_hours_override=office_hours_override,
-                        read_only_mode=read_only_mode,
-                        rls_enabled_catalogs=rls_enabled_catalogs,
-                        rls_enabled_schemas=rls_enabled_schemas,
-                        rls_enabled_tables=rls_enabled_tables,
-                        rls_label_column=rls_label_column,
-                        sensitivity_enforcement=sensitivity_enforcement,
-                        table_label_matching=table_label_matching,
-                    ),
-                    UpdateDataDockSecuritySettingsBody,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, DataDockSecuritySettingsResponse)
-
     async def list_org_context_providers(
         self,
         organization_id: UUID,
@@ -601,83 +518,6 @@ class AsyncSecurity(ApiBaseAsync):
         )
         return decode_response(response, EffectiveSecuritySettingsResponse)
 
-    async def get_org_security_settings_handler(
-        self,
-        organization_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> OrgSecuritySettingsResponse:
-        """Get organization security settings."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/orgs/{organization_id}/security/settings",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, OrgSecuritySettingsResponse)
-
-    async def update_org_security_settings_handler(
-        self,
-        organization_id: UUID,
-        *,
-        office_hours_enabled: bool | None | Unset = UNSET,
-        office_hours_end_utc: str | None | Unset = UNSET,
-        office_hours_start_utc: str | None | Unset = UNSET,
-        zero_trust_mode: bool | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> OrgSecuritySettingsResponse:
-        """Update organization security settings."""
-        response = await self._request(
-            ApiRequest(
-                method="put",
-                path="/api/v1/orgs/{organization_id}/security/settings",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    UpdateOrgSecuritySettingsBody(
-                        office_hours_enabled=office_hours_enabled,
-                        office_hours_end_utc=office_hours_end_utc,
-                        office_hours_start_utc=office_hours_start_utc,
-                        zero_trust_mode=zero_trust_mode,
-                    ),
-                    UpdateOrgSecuritySettingsBody,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, OrgSecuritySettingsResponse)
-
     async def retrieve_org_user_context(
         self,
         organization_id: UUID,
@@ -717,6 +557,7 @@ class AsyncSecurityWithRawResponse:
     """The methods of :class:`AsyncSecurity`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncSecurity) -> None:
+        self._resource = resource
         self.retrieve_context_provider = async_to_raw_response_wrapper(
             resource.retrieve_context_provider
         )
@@ -738,12 +579,6 @@ class AsyncSecurityWithRawResponse:
         self.delete_contextual_restriction = async_to_raw_response_wrapper(
             resource.delete_contextual_restriction
         )
-        self.get_data_dock_security_settings_handler = async_to_raw_response_wrapper(
-            resource.get_data_dock_security_settings_handler
-        )
-        self.update_data_dock_security_settings_handler = async_to_raw_response_wrapper(
-            resource.update_data_dock_security_settings_handler
-        )
         self.list_org_context_providers = async_to_raw_response_wrapper(
             resource.list_org_context_providers
         )
@@ -759,15 +594,14 @@ class AsyncSecurityWithRawResponse:
         self.retrieve_effective = async_to_raw_response_wrapper(
             resource.retrieve_effective
         )
-        self.get_org_security_settings_handler = async_to_raw_response_wrapper(
-            resource.get_org_security_settings_handler
-        )
-        self.update_org_security_settings_handler = async_to_raw_response_wrapper(
-            resource.update_org_security_settings_handler
-        )
         self.retrieve_org_user_context = async_to_raw_response_wrapper(
             resource.retrieve_org_user_context
         )
+
+    @property
+    def settings(self) -> AsyncSecuritySettingsWithRawResponse:
+        """The settings API."""
+        return AsyncSecuritySettingsWithRawResponse(self._resource.settings)
 
 
 class Security(ApiBaseSync):
@@ -777,6 +611,11 @@ class Security(ApiBaseSync):
     def with_raw_response(self) -> SecurityWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return SecurityWithRawResponse(self)
+
+    @functools.cached_property
+    def settings(self) -> SecuritySettings:
+        """The settings API."""
+        return SecuritySettings(self._cfg, self._httpx_client)
 
     def retrieve_context_provider(
         self,
@@ -1029,97 +868,6 @@ class Security(ApiBaseSync):
             )
         )
 
-    def get_data_dock_security_settings_handler(
-        self,
-        data_dock_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> DataDockSecuritySettingsResponse:
-        """Get datadock security settings."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/data-docks/{data_dock_id}/security/settings",
-                path_params={
-                    "data_dock_id": encode_path_param(
-                        "data_dock_id", data_dock_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, DataDockSecuritySettingsResponse)
-
-    def update_data_dock_security_settings_handler(
-        self,
-        data_dock_id: UUID,
-        *,
-        column_label_matching: bool | None | Unset = UNSET,
-        contextual_restrictions_enabled: bool | None | Unset = UNSET,
-        office_hours_override: str | None | Unset = UNSET,
-        read_only_mode: bool | None | Unset = UNSET,
-        rls_enabled_catalogs: list[str] | None | Unset = UNSET,
-        rls_enabled_schemas: list[str] | None | Unset = UNSET,
-        rls_enabled_tables: list[str] | None | Unset = UNSET,
-        rls_label_column: str | None | Unset = UNSET,
-        sensitivity_enforcement: bool | None | Unset = UNSET,
-        table_label_matching: bool | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> DataDockSecuritySettingsResponse:
-        """Update datadock security settings.
-
-        :param office_hours_override: Office hours override: "inherit", "enabled", or "disabled" """
-        response = self._request(
-            ApiRequest(
-                method="put",
-                path="/api/v1/data-docks/{data_dock_id}/security/settings",
-                path_params={
-                    "data_dock_id": encode_path_param(
-                        "data_dock_id", data_dock_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    UpdateDataDockSecuritySettingsBody(
-                        column_label_matching=column_label_matching,
-                        contextual_restrictions_enabled=contextual_restrictions_enabled,
-                        office_hours_override=office_hours_override,
-                        read_only_mode=read_only_mode,
-                        rls_enabled_catalogs=rls_enabled_catalogs,
-                        rls_enabled_schemas=rls_enabled_schemas,
-                        rls_enabled_tables=rls_enabled_tables,
-                        rls_label_column=rls_label_column,
-                        sensitivity_enforcement=sensitivity_enforcement,
-                        table_label_matching=table_label_matching,
-                    ),
-                    UpdateDataDockSecuritySettingsBody,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, DataDockSecuritySettingsResponse)
-
     def list_org_context_providers(
         self,
         organization_id: UUID,
@@ -1335,83 +1083,6 @@ class Security(ApiBaseSync):
         )
         return decode_response(response, EffectiveSecuritySettingsResponse)
 
-    def get_org_security_settings_handler(
-        self,
-        organization_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> OrgSecuritySettingsResponse:
-        """Get organization security settings."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/orgs/{organization_id}/security/settings",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, OrgSecuritySettingsResponse)
-
-    def update_org_security_settings_handler(
-        self,
-        organization_id: UUID,
-        *,
-        office_hours_enabled: bool | None | Unset = UNSET,
-        office_hours_end_utc: str | None | Unset = UNSET,
-        office_hours_start_utc: str | None | Unset = UNSET,
-        zero_trust_mode: bool | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> OrgSecuritySettingsResponse:
-        """Update organization security settings."""
-        response = self._request(
-            ApiRequest(
-                method="put",
-                path="/api/v1/orgs/{organization_id}/security/settings",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    UpdateOrgSecuritySettingsBody(
-                        office_hours_enabled=office_hours_enabled,
-                        office_hours_end_utc=office_hours_end_utc,
-                        office_hours_start_utc=office_hours_start_utc,
-                        zero_trust_mode=zero_trust_mode,
-                    ),
-                    UpdateOrgSecuritySettingsBody,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, OrgSecuritySettingsResponse)
-
     def retrieve_org_user_context(
         self,
         organization_id: UUID,
@@ -1451,6 +1122,7 @@ class SecurityWithRawResponse:
     """The methods of :class:`Security`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: Security) -> None:
+        self._resource = resource
         self.retrieve_context_provider = to_raw_response_wrapper(
             resource.retrieve_context_provider
         )
@@ -1472,12 +1144,6 @@ class SecurityWithRawResponse:
         self.delete_contextual_restriction = to_raw_response_wrapper(
             resource.delete_contextual_restriction
         )
-        self.get_data_dock_security_settings_handler = to_raw_response_wrapper(
-            resource.get_data_dock_security_settings_handler
-        )
-        self.update_data_dock_security_settings_handler = to_raw_response_wrapper(
-            resource.update_data_dock_security_settings_handler
-        )
         self.list_org_context_providers = to_raw_response_wrapper(
             resource.list_org_context_providers
         )
@@ -1491,12 +1157,11 @@ class SecurityWithRawResponse:
             resource.create_org_contextual_restriction
         )
         self.retrieve_effective = to_raw_response_wrapper(resource.retrieve_effective)
-        self.get_org_security_settings_handler = to_raw_response_wrapper(
-            resource.get_org_security_settings_handler
-        )
-        self.update_org_security_settings_handler = to_raw_response_wrapper(
-            resource.update_org_security_settings_handler
-        )
         self.retrieve_org_user_context = to_raw_response_wrapper(
             resource.retrieve_org_user_context
         )
+
+    @property
+    def settings(self) -> SecuritySettingsWithRawResponse:
+        """The settings API."""
+        return SecuritySettingsWithRawResponse(self._resource.settings)

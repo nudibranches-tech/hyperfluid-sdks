@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import dataclasses
+import functools
 import os
 import typing as t
 
@@ -148,6 +149,12 @@ if t.TYPE_CHECKING:
         ContainerApps,
         ContainerAppsWithRawResponse,
     )
+    from .container_apps_git_source import (
+        AsyncContainerAppsGitSource,
+        AsyncContainerAppsGitSourceWithRawResponse,
+        ContainerAppsGitSource,
+        ContainerAppsGitSourceWithRawResponse,
+    )
     from .converters import (
         AsyncConverters,
         AsyncConvertersWithRawResponse,
@@ -177,12 +184,6 @@ if t.TYPE_CHECKING:
         AsyncCreateSignupRequestWithRawResponse,
         CreateSignupRequest,
         CreateSignupRequestWithRawResponse,
-    )
-    from .dagsters import (
-        AsyncDagsters,
-        AsyncDagstersWithRawResponse,
-        Dagsters,
-        DagstersWithRawResponse,
     )
     from .dashboards import (
         AsyncDashboards,
@@ -562,12 +563,6 @@ if t.TYPE_CHECKING:
         Monitoring,
         MonitoringWithRawResponse,
     )
-    from .newsletter import (
-        AsyncNewsletter,
-        AsyncNewsletterWithRawResponse,
-        Newsletter,
-        NewsletterWithRawResponse,
-    )
     from .nextflow import (
         AsyncNextflow,
         AsyncNextflowWithRawResponse,
@@ -658,12 +653,6 @@ if t.TYPE_CHECKING:
         Registries,
         RegistriesWithRawResponse,
     )
-    from .registry import (
-        AsyncRegistry,
-        AsyncRegistryWithRawResponse,
-        Registry,
-        RegistryWithRawResponse,
-    )
     from .registry_projects import (
         AsyncRegistryProjects,
         AsyncRegistryProjectsWithRawResponse,
@@ -718,6 +707,12 @@ if t.TYPE_CHECKING:
         Security,
         SecurityWithRawResponse,
     )
+    from .security_policies import (
+        AsyncSecurityPolicies,
+        AsyncSecurityPoliciesWithRawResponse,
+        SecurityPolicies,
+        SecurityPoliciesWithRawResponse,
+    )
     from .service_accounts import (
         AsyncServiceAccounts,
         AsyncServiceAccountsWithRawResponse,
@@ -747,6 +742,12 @@ if t.TYPE_CHECKING:
         AsyncSuperCatalogHandlersWithRawResponse,
         SuperCatalogHandlers,
         SuperCatalogHandlersWithRawResponse,
+    )
+    from .super_data_access_handlers import (
+        AsyncSuperDataAccessHandlers,
+        AsyncSuperDataAccessHandlersWithRawResponse,
+        SuperDataAccessHandlers,
+        SuperDataAccessHandlersWithRawResponse,
     )
     from .super_internet_exposure_handlers import (
         AsyncSuperInternetExposureHandlers,
@@ -819,6 +820,18 @@ if t.TYPE_CHECKING:
         AsyncVerifySignupRequestWithRawResponse,
         VerifySignupRequest,
         VerifySignupRequestWithRawResponse,
+    )
+    from .virtual_machine_users import (
+        AsyncVirtualMachineUsers,
+        AsyncVirtualMachineUsersWithRawResponse,
+        VirtualMachineUsers,
+        VirtualMachineUsersWithRawResponse,
+    )
+    from .virtual_machines import (
+        AsyncVirtualMachines,
+        AsyncVirtualMachinesWithRawResponse,
+        VirtualMachines,
+        VirtualMachinesWithRawResponse,
     )
     from .workload_security import (
         AsyncWorkloadSecurity,
@@ -981,168 +994,175 @@ class Hyperfluid:
     def __exit__(self, *exc_info: object) -> None:
         self.close()
 
-    @property
+    @functools.cached_property
     def accept_invitation(self) -> AcceptInvitation:
         """The accept invitation API."""
         from .accept_invitation import AcceptInvitation
 
         return AcceptInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def ai_agents(self) -> AiAgents:
         """The ai agents API."""
         from .ai_agents import AiAgents
 
         return AiAgents(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def airflow_connections(self) -> AirflowConnections:
         """The airflow connections API."""
         from .airflow_connections import AirflowConnections
 
         return AirflowConnections(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def airflows(self) -> Airflows:
         """The airflows API."""
         from .airflows import Airflows
 
         return Airflows(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def alert_rules(self) -> AlertRules:
         """The alert rules API."""
         from .alert_rules import AlertRules
 
         return AlertRules(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def alerting_settings(self) -> AlertingSettings:
         """The alerting settings API."""
         from .alerting_settings import AlertingSettings
 
         return AlertingSettings(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def api_keys(self) -> ApiKeys:
         """The api keys API."""
         from .api_keys import ApiKeys
 
         return ApiKeys(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def app_instances(self) -> AppInstances:
         """The app instances API."""
         from .app_instances import AppInstances
 
         return AppInstances(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def app_templates(self) -> AppTemplates:
         """The app templates API."""
         from .app_templates import AppTemplates
 
         return AppTemplates(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def atlas(self) -> Atlas:
         """The atlas API."""
         from .atlas import Atlas
 
         return Atlas(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def audit_logs(self) -> AuditLogs:
         """The audit logs API."""
         from .audit_logs import AuditLogs
 
         return AuditLogs(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def authorization(self) -> Authorization:
         """The authorization API."""
         from .authorization import Authorization
 
         return Authorization(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def backup_targets(self) -> BackupTargets:
         """The backup targets API."""
         from .backup_targets import BackupTargets
 
         return BackupTargets(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def bifrost(self) -> Bifrost:
         """The bifrost API."""
         from .bifrost import Bifrost
 
         return Bifrost(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def buckets(self) -> Buckets:
         """The buckets API."""
         from .buckets import Buckets
 
         return Buckets(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def changelogs(self) -> Changelogs:
         """The changelogs API."""
         from .changelogs import Changelogs
 
         return Changelogs(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def check_name_availability(self) -> CheckNameAvailability:
         """The check name availability API."""
         from .check_name_availability import CheckNameAvailability
 
         return CheckNameAvailability(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def ci_runners(self) -> CiRunners:
         """The ci runners API."""
         from .ci_runners import CiRunners
 
         return CiRunners(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def cli(self) -> Cli:
         """The cli API."""
         from .cli import Cli
 
         return Cli(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def compute_docks(self) -> ComputeDocks:
         """The compute docks API."""
         from .compute_docks import ComputeDocks
 
         return ComputeDocks(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def console_config(self) -> ConsoleConfig:
         """The console config API."""
         from .console_config import ConsoleConfig
 
         return ConsoleConfig(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def container_apps(self) -> ContainerApps:
         """The container apps API."""
         from .container_apps import ContainerApps
 
         return ContainerApps(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
+    def container_apps_git_source(self) -> ContainerAppsGitSource:
+        """The container apps git source API."""
+        from .container_apps_git_source import ContainerAppsGitSource
+
+        return ContainerAppsGitSource(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def converters(self) -> Converters:
         """The converters API."""
         from .converters import Converters
 
         return Converters(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def crate_hf_console_inbound_http_handlers_data_containers_iceberg_clone_table(
         self,
     ) -> CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable:
@@ -1155,7 +1175,7 @@ class Hyperfluid:
             self._cfg, self._httpx_client
         )
 
-    @property
+    @functools.cached_property
     def crate_hf_console_inbound_http_handlers_data_docks_data_containers_handlers(
         self,
     ) -> CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers:
@@ -1168,301 +1188,294 @@ class Hyperfluid:
             self._cfg, self._httpx_client
         )
 
-    @property
+    @functools.cached_property
     def create_invitation(self) -> CreateInvitation:
         """The create invitation API."""
         from .create_invitation import CreateInvitation
 
         return CreateInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def create_signup_request(self) -> CreateSignupRequest:
         """The create signup request API."""
         from .create_signup_request import CreateSignupRequest
 
         return CreateSignupRequest(self._cfg, self._httpx_client)
 
-    @property
-    def dagsters(self) -> Dagsters:
-        """The dagsters API."""
-        from .dagsters import Dagsters
-
-        return Dagsters(self._cfg, self._httpx_client)
-
-    @property
+    @functools.cached_property
     def dashboards(self) -> Dashboards:
         """The dashboards API."""
         from .dashboards import Dashboards
 
         return Dashboards(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def data_docks(self) -> DataDocks:
         """The data docks API."""
         from .data_docks import DataDocks
 
         return DataDocks(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def decline_invitation(self) -> DeclineInvitation:
         """The decline invitation API."""
         from .decline_invitation import DeclineInvitation
 
         return DeclineInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations(self) -> DevWorkstations:
         """The dev workstations API."""
         from .dev_workstations import DevWorkstations
 
         return DevWorkstations(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_agent_chat(self) -> DevWorkstationsAgentChat:
         """The dev workstations agent chat API."""
         from .dev_workstations_agent_chat import DevWorkstationsAgentChat
 
         return DevWorkstationsAgentChat(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_ai(self) -> DevWorkstationsAi:
         """The dev workstations ai API."""
         from .dev_workstations_ai import DevWorkstationsAi
 
         return DevWorkstationsAi(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_audit(self) -> DevWorkstationsAudit:
         """The dev workstations audit API."""
         from .dev_workstations_audit import DevWorkstationsAudit
 
         return DevWorkstationsAudit(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_egress_allowlists(self) -> DevWorkstationsEgressAllowlists:
         """The dev workstations egress allowlists API."""
         from .dev_workstations_egress_allowlists import DevWorkstationsEgressAllowlists
 
         return DevWorkstationsEgressAllowlists(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_egress_flows(self) -> DevWorkstationsEgressFlows:
         """The dev workstations egress flows API."""
         from .dev_workstations_egress_flows import DevWorkstationsEgressFlows
 
         return DevWorkstationsEgressFlows(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_files(self) -> DevWorkstationsFiles:
         """The dev workstations files API."""
         from .dev_workstations_files import DevWorkstationsFiles
 
         return DevWorkstationsFiles(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_forgejo(self) -> DevWorkstationsForgejo:
         """The dev workstations forgejo API."""
         from .dev_workstations_forgejo import DevWorkstationsForgejo
 
         return DevWorkstationsForgejo(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_git_ops(self) -> DevWorkstationsGitOps:
         """The dev workstations git ops API."""
         from .dev_workstations_git_ops import DevWorkstationsGitOps
 
         return DevWorkstationsGitOps(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_metrics(self) -> DevWorkstationsMetrics:
         """The dev workstations metrics API."""
         from .dev_workstations_metrics import DevWorkstationsMetrics
 
         return DevWorkstationsMetrics(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_preview_ports(self) -> DevWorkstationsPreviewPorts:
         """The dev workstations preview ports API."""
         from .dev_workstations_preview_ports import DevWorkstationsPreviewPorts
 
         return DevWorkstationsPreviewPorts(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_preview_proxy(self) -> DevWorkstationsPreviewProxy:
         """The dev workstations preview proxy API."""
         from .dev_workstations_preview_proxy import DevWorkstationsPreviewProxy
 
         return DevWorkstationsPreviewProxy(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_repositories(self) -> DevWorkstationsRepositories:
         """The dev workstations repositories API."""
         from .dev_workstations_repositories import DevWorkstationsRepositories
 
         return DevWorkstationsRepositories(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_scm(self) -> DevWorkstationsScm:
         """The dev workstations scm API."""
         from .dev_workstations_scm import DevWorkstationsScm
 
         return DevWorkstationsScm(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_skill_registries(self) -> DevWorkstationsSkillRegistries:
         """The dev workstations skill registries API."""
         from .dev_workstations_skill_registries import DevWorkstationsSkillRegistries
 
         return DevWorkstationsSkillRegistries(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def domain_verifications(self) -> DomainVerifications:
         """The domain verifications API."""
         from .domain_verifications import DomainVerifications
 
         return DomainVerifications(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_create_schema(self) -> FakerCreateSchema:
         """The faker create schema API."""
         from .faker_create_schema import FakerCreateSchema
 
         return FakerCreateSchema(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_create_table(self) -> FakerCreateTable:
         """The faker create table API."""
         from .faker_create_table import FakerCreateTable
 
         return FakerCreateTable(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_create_table_structured(self) -> FakerCreateTableStructured:
         """The faker create table structured API."""
         from .faker_create_table_structured import FakerCreateTableStructured
 
         return FakerCreateTableStructured(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_delete_schema(self) -> FakerDeleteSchema:
         """The faker delete schema API."""
         from .faker_delete_schema import FakerDeleteSchema
 
         return FakerDeleteSchema(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_delete_schema_preview(self) -> FakerDeleteSchemaPreview:
         """The faker delete schema preview API."""
         from .faker_delete_schema_preview import FakerDeleteSchemaPreview
 
         return FakerDeleteSchemaPreview(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_delete_table(self) -> FakerDeleteTable:
         """The faker delete table API."""
         from .faker_delete_table import FakerDeleteTable
 
         return FakerDeleteTable(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_delete_table_preview(self) -> FakerDeleteTablePreview:
         """The faker delete table preview API."""
         from .faker_delete_table_preview import FakerDeleteTablePreview
 
         return FakerDeleteTablePreview(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_get_field_types(self) -> FakerGetFieldTypes:
         """The faker get field types API."""
         from .faker_get_field_types import FakerGetFieldTypes
 
         return FakerGetFieldTypes(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_get_schemas(self) -> FakerGetSchemas:
         """The faker get schemas API."""
         from .faker_get_schemas import FakerGetSchemas
 
         return FakerGetSchemas(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_get_table(self) -> FakerGetTable:
         """The faker get table API."""
         from .faker_get_table import FakerGetTable
 
         return FakerGetTable(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_get_tables(self) -> FakerGetTables:
         """The faker get tables API."""
         from .faker_get_tables import FakerGetTables
 
         return FakerGetTables(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_update_table(self) -> FakerUpdateTable:
         """The faker update table API."""
         from .faker_update_table import FakerUpdateTable
 
         return FakerUpdateTable(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def forgejo_runners(self) -> ForgejoRunners:
         """The forgejo runners API."""
         from .forgejo_runners import ForgejoRunners
 
         return ForgejoRunners(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def get_data_container(self) -> GetDataContainer:
         """The get data container API."""
         from .get_data_container import GetDataContainer
 
         return GetDataContainer(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def get_invitation_preview(self) -> GetInvitationPreview:
         """The get invitation preview API."""
         from .get_invitation_preview import GetInvitationPreview
 
         return GetInvitationPreview(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def get_signup_page_copy(self) -> GetSignupPageCopy:
         """The get signup page copy API."""
         from .get_signup_page_copy import GetSignupPageCopy
 
         return GetSignupPageCopy(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def git_hub_runners(self) -> GitHubRunners:
         """The git hub runners API."""
         from .git_hub_runners import GitHubRunners
 
         return GitHubRunners(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def handlers(self) -> Handlers:
         """The handlers API."""
         from .handlers import Handlers
 
         return Handlers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def harbors(self) -> Harbors:
         """The harbors API."""
         from .harbors import Harbors
 
         return Harbors(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def hf_key_value_caches(self) -> HfKeyValueCaches:
         """The hf key value caches API."""
         from .hf_key_value_caches import HfKeyValueCaches
 
         return HfKeyValueCaches(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_create_iceberg_data_container(
         self,
     ) -> IcebergCreateIcebergDataContainer:
@@ -1473,238 +1486,231 @@ class Hyperfluid:
 
         return IcebergCreateIcebergDataContainer(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_create_schema(self) -> IcebergCreateSchema:
         """The iceberg create schema API."""
         from .iceberg_create_schema import IcebergCreateSchema
 
         return IcebergCreateSchema(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_create_table(self) -> IcebergCreateTable:
         """The iceberg create table API."""
         from .iceberg_create_table import IcebergCreateTable
 
         return IcebergCreateTable(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_delete_schema(self) -> IcebergDeleteSchema:
         """The iceberg delete schema API."""
         from .iceberg_delete_schema import IcebergDeleteSchema
 
         return IcebergDeleteSchema(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_delete_table(self) -> IcebergDeleteTable:
         """The iceberg delete table API."""
         from .iceberg_delete_table import IcebergDeleteTable
 
         return IcebergDeleteTable(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_get_iceberg_data_container(self) -> IcebergGetIcebergDataContainer:
         """The iceberg get iceberg data container API."""
         from .iceberg_get_iceberg_data_container import IcebergGetIcebergDataContainer
 
         return IcebergGetIcebergDataContainer(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_get_schemas(self) -> IcebergGetSchemas:
         """The iceberg get schemas API."""
         from .iceberg_get_schemas import IcebergGetSchemas
 
         return IcebergGetSchemas(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_get_table_columns(self) -> IcebergGetTableColumns:
         """The iceberg get table columns API."""
         from .iceberg_get_table_columns import IcebergGetTableColumns
 
         return IcebergGetTableColumns(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_get_tables(self) -> IcebergGetTables:
         """The iceberg get tables API."""
         from .iceberg_get_tables import IcebergGetTables
 
         return IcebergGetTables(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_health(self) -> IcebergHealth:
         """The iceberg health API."""
         from .iceberg_health import IcebergHealth
 
         return IcebergHealth(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_optimize(self) -> IcebergOptimize:
         """The iceberg optimize API."""
         from .iceberg_optimize import IcebergOptimize
 
         return IcebergOptimize(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def identity_providers(self) -> IdentityProviders:
         """The identity providers API."""
         from .identity_providers import IdentityProviders
 
         return IdentityProviders(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def kafka_services(self) -> KafkaServices:
         """The kafka services API."""
         from .kafka_services import KafkaServices
 
         return KafkaServices(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def kafka_topics(self) -> KafkaTopics:
         """The kafka topics API."""
         from .kafka_topics import KafkaTopics
 
         return KafkaTopics(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def list_identity_providers(self) -> ListIdentityProviders:
         """The list identity providers API."""
         from .list_identity_providers import ListIdentityProviders
 
         return ListIdentityProviders(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def list_invitations(self) -> ListInvitations:
         """The list invitations API."""
         from .list_invitations import ListInvitations
 
         return ListInvitations(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def llm_credits(self) -> LlmCredits:
         """The llm credits API."""
         from .llm_credits import LlmCredits
 
         return LlmCredits(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def managed_postgre_sq_ls(self) -> ManagedPostgreSqLs:
         """The managed postgre sq ls API."""
         from .managed_postgre_sq_ls import ManagedPostgreSqLs
 
         return ManagedPostgreSqLs(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def managed_postgre_sql_users(self) -> ManagedPostgreSqlUsers:
         """The managed postgre sql users API."""
         from .managed_postgre_sql_users import ManagedPostgreSqlUsers
 
         return ManagedPostgreSqlUsers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def managed_postgresql_backups(self) -> ManagedPostgresqlBackups:
         """The managed postgresql backups API."""
         from .managed_postgresql_backups import ManagedPostgresqlBackups
 
         return ManagedPostgresqlBackups(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def managed_postgresql_imports(self) -> ManagedPostgresqlImports:
         """The managed postgresql imports API."""
         from .managed_postgresql_imports import ManagedPostgresqlImports
 
         return ManagedPostgresqlImports(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def model_catalog(self) -> ModelCatalog:
         """The model catalog API."""
         from .model_catalog import ModelCatalog
 
         return ModelCatalog(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def model_serving(self) -> ModelServing:
         """The model serving API."""
         from .model_serving import ModelServing
 
         return ModelServing(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def monitoring(self) -> Monitoring:
         """The monitoring API."""
         from .monitoring import Monitoring
 
         return Monitoring(self._cfg, self._httpx_client)
 
-    @property
-    def newsletter(self) -> Newsletter:
-        """The newsletter API."""
-        from .newsletter import Newsletter
-
-        return Newsletter(self._cfg, self._httpx_client)
-
-    @property
+    @functools.cached_property
     def nextflow(self) -> Nextflow:
         """The nextflow API."""
         from .nextflow import Nextflow
 
         return Nextflow(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def ontology(self) -> Ontology:
         """The ontology API."""
         from .ontology import Ontology
 
         return Ontology(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def open_data(self) -> OpenData:
         """The open data API."""
         from .open_data import OpenData
 
         return OpenData(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def org_storage(self) -> OrgStorage:
         """The org storage API."""
         from .org_storage import OrgStorage
 
         return OrgStorage(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def organization_features(self) -> OrganizationFeatures:
         """The organization features API."""
         from .organization_features import OrganizationFeatures
 
         return OrganizationFeatures(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def organizations(self) -> Organizations:
         """The organizations API."""
         from .organizations import Organizations
 
         return Organizations(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def orgs(self) -> Orgs:
         """The orgs API."""
         from .orgs import Orgs
 
         return Orgs(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def petite_requete(self) -> PetiteRequete:
         """The petite requete API."""
         from .petite_requete import PetiteRequete
 
         return PetiteRequete(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def pipelines(self) -> Pipelines:
         """The pipelines API."""
         from .pipelines import Pipelines
 
         return Pipelines(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def postgresql_create_postgresql_data_container(
         self,
     ) -> PostgresqlCreatePostgresqlDataContainer:
@@ -1715,7 +1721,7 @@ class Hyperfluid:
 
         return PostgresqlCreatePostgresqlDataContainer(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def postgresql_get_postgresql_data_container(
         self,
     ) -> PostgresqlGetPostgresqlDataContainer:
@@ -1726,231 +1732,252 @@ class Hyperfluid:
 
         return PostgresqlGetPostgresqlDataContainer(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def quotas(self) -> Quotas:
         """The quotas API."""
         from .quotas import Quotas
 
         return Quotas(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def redeem_invitation(self) -> RedeemInvitation:
         """The redeem invitation API."""
         from .redeem_invitation import RedeemInvitation
 
         return RedeemInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def register_invitation(self) -> RegisterInvitation:
         """The register invitation API."""
         from .register_invitation import RegisterInvitation
 
         return RegisterInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def registries(self) -> Registries:
         """The registries API."""
         from .registries import Registries
 
         return Registries(self._cfg, self._httpx_client)
 
-    @property
-    def registry(self) -> Registry:
-        """The registry API."""
-        from .registry import Registry
-
-        return Registry(self._cfg, self._httpx_client)
-
-    @property
+    @functools.cached_property
     def registry_projects(self) -> RegistryProjects:
         """The registry projects API."""
         from .registry_projects import RegistryProjects
 
         return RegistryProjects(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def registry_views(self) -> RegistryViews:
         """The registry views API."""
         from .registry_views import RegistryViews
 
         return RegistryViews(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def resend_invitation(self) -> ResendInvitation:
         """The resend invitation API."""
         from .resend_invitation import ResendInvitation
 
         return ResendInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def revoke_invitation(self) -> RevokeInvitation:
         """The revoke invitation API."""
         from .revoke_invitation import RevokeInvitation
 
         return RevokeInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def s3_long_lived_keys(self) -> S3LongLivedKeys:
         """The s3 long lived keys API."""
         from .s3_long_lived_keys import S3LongLivedKeys
 
         return S3LongLivedKeys(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def s3_sessions(self) -> S3Sessions:
         """The s3 sessions API."""
         from .s3_sessions import S3Sessions
 
         return S3Sessions(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def sapience_resources(self) -> SapienceResources:
         """The sapience resources API."""
         from .sapience_resources import SapienceResources
 
         return SapienceResources(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def secrets(self) -> Secrets:
         """The secrets API."""
         from .secrets import Secrets
 
         return Secrets(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def security(self) -> Security:
         """The security API."""
         from .security import Security
 
         return Security(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
+    def security_policies(self) -> SecurityPolicies:
+        """The security policies API."""
+        from .security_policies import SecurityPolicies
+
+        return SecurityPolicies(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def service_accounts(self) -> ServiceAccounts:
         """The service accounts API."""
         from .service_accounts import ServiceAccounts
 
         return ServiceAccounts(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def service_links(self) -> ServiceLinks:
         """The service links API."""
         from .service_links import ServiceLinks
 
         return ServiceLinks(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def shared_models(self) -> SharedModels:
         """The shared models API."""
         from .shared_models import SharedModels
 
         return SharedModels(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def super_catalog_exposure_handlers(self) -> SuperCatalogExposureHandlers:
         """The super catalog exposure handlers API."""
         from .super_catalog_exposure_handlers import SuperCatalogExposureHandlers
 
         return SuperCatalogExposureHandlers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def super_catalog_handlers(self) -> SuperCatalogHandlers:
         """The super catalog handlers API."""
         from .super_catalog_handlers import SuperCatalogHandlers
 
         return SuperCatalogHandlers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
+    def super_data_access_handlers(self) -> SuperDataAccessHandlers:
+        """The super data access handlers API."""
+        from .super_data_access_handlers import SuperDataAccessHandlers
+
+        return SuperDataAccessHandlers(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def super_internet_exposure_handlers(self) -> SuperInternetExposureHandlers:
         """The super internet exposure handlers API."""
         from .super_internet_exposure_handlers import SuperInternetExposureHandlers
 
         return SuperInternetExposureHandlers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def super_organizations_list_users(self) -> SuperOrganizationsListUsers:
         """The super organizations list users API."""
         from .super_organizations_list_users import SuperOrganizationsListUsers
 
         return SuperOrganizationsListUsers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def super_resource_groups_handlers(self) -> SuperResourceGroupsHandlers:
         """The super resource groups handlers API."""
         from .super_resource_groups_handlers import SuperResourceGroupsHandlers
 
         return SuperResourceGroupsHandlers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def super_search_handlers(self) -> SuperSearchHandlers:
         """The super search handlers API."""
         from .super_search_handlers import SuperSearchHandlers
 
         return SuperSearchHandlers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def support(self) -> Support:
         """The support API."""
         from .support import Support
 
         return Support(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def table_classifications(self) -> TableClassifications:
         """The table classifications API."""
         from .table_classifications import TableClassifications
 
         return TableClassifications(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def terraform_registry(self) -> TerraformRegistry:
         """The terraform registry API."""
         from .terraform_registry import TerraformRegistry
 
         return TerraformRegistry(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def token_usage(self) -> TokenUsage:
         """The token usage API."""
         from .token_usage import TokenUsage
 
         return TokenUsage(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def trino_connectors(self) -> TrinoConnectors:
         """The trino connectors API."""
         from .trino_connectors import TrinoConnectors
 
         return TrinoConnectors(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def unified_catalog(self) -> UnifiedCatalog:
         """The unified catalog API."""
         from .unified_catalog import UnifiedCatalog
 
         return UnifiedCatalog(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def user_attributes(self) -> UserAttributes:
         """The user attributes API."""
         from .user_attributes import UserAttributes
 
         return UserAttributes(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def verify_signup_request(self) -> VerifySignupRequest:
         """The verify signup request API."""
         from .verify_signup_request import VerifySignupRequest
 
         return VerifySignupRequest(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
+    def virtual_machine_users(self) -> VirtualMachineUsers:
+        """The virtual machine users API."""
+        from .virtual_machine_users import VirtualMachineUsers
+
+        return VirtualMachineUsers(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def virtual_machines(self) -> VirtualMachines:
+        """The virtual machines API."""
+        from .virtual_machines import VirtualMachines
+
+        return VirtualMachines(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def workload_security(self) -> WorkloadSecurity:
         """The workload security API."""
         from .workload_security import WorkloadSecurity
 
         return WorkloadSecurity(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def workstation_templates(self) -> WorkstationTemplates:
         """The workstation templates API."""
         from .workstation_templates import WorkstationTemplates
@@ -2121,6 +2148,15 @@ class HyperfluidWithRawResponse:
         return ContainerAppsWithRawResponse(self._client.container_apps)
 
     @property
+    def container_apps_git_source(self) -> ContainerAppsGitSourceWithRawResponse:
+        """The container apps git source API."""
+        from .container_apps_git_source import ContainerAppsGitSourceWithRawResponse
+
+        return ContainerAppsGitSourceWithRawResponse(
+            self._client.container_apps_git_source
+        )
+
+    @property
     def converters(self) -> ConvertersWithRawResponse:
         """The converters API."""
         from .converters import ConvertersWithRawResponse
@@ -2170,13 +2206,6 @@ class HyperfluidWithRawResponse:
         from .create_signup_request import CreateSignupRequestWithRawResponse
 
         return CreateSignupRequestWithRawResponse(self._client.create_signup_request)
-
-    @property
-    def dagsters(self) -> DagstersWithRawResponse:
-        """The dagsters API."""
-        from .dagsters import DagstersWithRawResponse
-
-        return DagstersWithRawResponse(self._client.dagsters)
 
     @property
     def dashboards(self) -> DashboardsWithRawResponse:
@@ -2696,13 +2725,6 @@ class HyperfluidWithRawResponse:
         return MonitoringWithRawResponse(self._client.monitoring)
 
     @property
-    def newsletter(self) -> NewsletterWithRawResponse:
-        """The newsletter API."""
-        from .newsletter import NewsletterWithRawResponse
-
-        return NewsletterWithRawResponse(self._client.newsletter)
-
-    @property
     def nextflow(self) -> NextflowWithRawResponse:
         """The nextflow API."""
         from .nextflow import NextflowWithRawResponse
@@ -2820,13 +2842,6 @@ class HyperfluidWithRawResponse:
         return RegistriesWithRawResponse(self._client.registries)
 
     @property
-    def registry(self) -> RegistryWithRawResponse:
-        """The registry API."""
-        from .registry import RegistryWithRawResponse
-
-        return RegistryWithRawResponse(self._client.registry)
-
-    @property
     def registry_projects(self) -> RegistryProjectsWithRawResponse:
         """The registry projects API."""
         from .registry_projects import RegistryProjectsWithRawResponse
@@ -2890,6 +2905,13 @@ class HyperfluidWithRawResponse:
         return SecurityWithRawResponse(self._client.security)
 
     @property
+    def security_policies(self) -> SecurityPoliciesWithRawResponse:
+        """The security policies API."""
+        from .security_policies import SecurityPoliciesWithRawResponse
+
+        return SecurityPoliciesWithRawResponse(self._client.security_policies)
+
+    @property
     def service_accounts(self) -> ServiceAccountsWithRawResponse:
         """The service accounts API."""
         from .service_accounts import ServiceAccountsWithRawResponse
@@ -2929,6 +2951,15 @@ class HyperfluidWithRawResponse:
         from .super_catalog_handlers import SuperCatalogHandlersWithRawResponse
 
         return SuperCatalogHandlersWithRawResponse(self._client.super_catalog_handlers)
+
+    @property
+    def super_data_access_handlers(self) -> SuperDataAccessHandlersWithRawResponse:
+        """The super data access handlers API."""
+        from .super_data_access_handlers import SuperDataAccessHandlersWithRawResponse
+
+        return SuperDataAccessHandlersWithRawResponse(
+            self._client.super_data_access_handlers
+        )
 
     @property
     def super_internet_exposure_handlers(
@@ -3031,6 +3062,20 @@ class HyperfluidWithRawResponse:
         from .verify_signup_request import VerifySignupRequestWithRawResponse
 
         return VerifySignupRequestWithRawResponse(self._client.verify_signup_request)
+
+    @property
+    def virtual_machine_users(self) -> VirtualMachineUsersWithRawResponse:
+        """The virtual machine users API."""
+        from .virtual_machine_users import VirtualMachineUsersWithRawResponse
+
+        return VirtualMachineUsersWithRawResponse(self._client.virtual_machine_users)
+
+    @property
+    def virtual_machines(self) -> VirtualMachinesWithRawResponse:
+        """The virtual machines API."""
+        from .virtual_machines import VirtualMachinesWithRawResponse
+
+        return VirtualMachinesWithRawResponse(self._client.virtual_machines)
 
     @property
     def workload_security(self) -> WorkloadSecurityWithRawResponse:
@@ -3153,168 +3198,175 @@ class AsyncHyperfluid:
     async def __aexit__(self, *exc_info: object) -> None:
         await self.aclose()
 
-    @property
+    @functools.cached_property
     def accept_invitation(self) -> AsyncAcceptInvitation:
         """The accept invitation API."""
         from .accept_invitation import AsyncAcceptInvitation
 
         return AsyncAcceptInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def ai_agents(self) -> AsyncAiAgents:
         """The ai agents API."""
         from .ai_agents import AsyncAiAgents
 
         return AsyncAiAgents(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def airflow_connections(self) -> AsyncAirflowConnections:
         """The airflow connections API."""
         from .airflow_connections import AsyncAirflowConnections
 
         return AsyncAirflowConnections(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def airflows(self) -> AsyncAirflows:
         """The airflows API."""
         from .airflows import AsyncAirflows
 
         return AsyncAirflows(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def alert_rules(self) -> AsyncAlertRules:
         """The alert rules API."""
         from .alert_rules import AsyncAlertRules
 
         return AsyncAlertRules(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def alerting_settings(self) -> AsyncAlertingSettings:
         """The alerting settings API."""
         from .alerting_settings import AsyncAlertingSettings
 
         return AsyncAlertingSettings(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def api_keys(self) -> AsyncApiKeys:
         """The api keys API."""
         from .api_keys import AsyncApiKeys
 
         return AsyncApiKeys(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def app_instances(self) -> AsyncAppInstances:
         """The app instances API."""
         from .app_instances import AsyncAppInstances
 
         return AsyncAppInstances(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def app_templates(self) -> AsyncAppTemplates:
         """The app templates API."""
         from .app_templates import AsyncAppTemplates
 
         return AsyncAppTemplates(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def atlas(self) -> AsyncAtlas:
         """The atlas API."""
         from .atlas import AsyncAtlas
 
         return AsyncAtlas(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def audit_logs(self) -> AsyncAuditLogs:
         """The audit logs API."""
         from .audit_logs import AsyncAuditLogs
 
         return AsyncAuditLogs(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def authorization(self) -> AsyncAuthorization:
         """The authorization API."""
         from .authorization import AsyncAuthorization
 
         return AsyncAuthorization(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def backup_targets(self) -> AsyncBackupTargets:
         """The backup targets API."""
         from .backup_targets import AsyncBackupTargets
 
         return AsyncBackupTargets(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def bifrost(self) -> AsyncBifrost:
         """The bifrost API."""
         from .bifrost import AsyncBifrost
 
         return AsyncBifrost(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def buckets(self) -> AsyncBuckets:
         """The buckets API."""
         from .buckets import AsyncBuckets
 
         return AsyncBuckets(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def changelogs(self) -> AsyncChangelogs:
         """The changelogs API."""
         from .changelogs import AsyncChangelogs
 
         return AsyncChangelogs(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def check_name_availability(self) -> AsyncCheckNameAvailability:
         """The check name availability API."""
         from .check_name_availability import AsyncCheckNameAvailability
 
         return AsyncCheckNameAvailability(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def ci_runners(self) -> AsyncCiRunners:
         """The ci runners API."""
         from .ci_runners import AsyncCiRunners
 
         return AsyncCiRunners(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def cli(self) -> AsyncCli:
         """The cli API."""
         from .cli import AsyncCli
 
         return AsyncCli(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def compute_docks(self) -> AsyncComputeDocks:
         """The compute docks API."""
         from .compute_docks import AsyncComputeDocks
 
         return AsyncComputeDocks(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def console_config(self) -> AsyncConsoleConfig:
         """The console config API."""
         from .console_config import AsyncConsoleConfig
 
         return AsyncConsoleConfig(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def container_apps(self) -> AsyncContainerApps:
         """The container apps API."""
         from .container_apps import AsyncContainerApps
 
         return AsyncContainerApps(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
+    def container_apps_git_source(self) -> AsyncContainerAppsGitSource:
+        """The container apps git source API."""
+        from .container_apps_git_source import AsyncContainerAppsGitSource
+
+        return AsyncContainerAppsGitSource(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def converters(self) -> AsyncConverters:
         """The converters API."""
         from .converters import AsyncConverters
 
         return AsyncConverters(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def crate_hf_console_inbound_http_handlers_data_containers_iceberg_clone_table(
         self,
     ) -> AsyncCrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable:
@@ -3327,7 +3379,7 @@ class AsyncHyperfluid:
             self._cfg, self._httpx_client
         )
 
-    @property
+    @functools.cached_property
     def crate_hf_console_inbound_http_handlers_data_docks_data_containers_handlers(
         self,
     ) -> AsyncCrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers:
@@ -3340,77 +3392,70 @@ class AsyncHyperfluid:
             self._cfg, self._httpx_client
         )
 
-    @property
+    @functools.cached_property
     def create_invitation(self) -> AsyncCreateInvitation:
         """The create invitation API."""
         from .create_invitation import AsyncCreateInvitation
 
         return AsyncCreateInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def create_signup_request(self) -> AsyncCreateSignupRequest:
         """The create signup request API."""
         from .create_signup_request import AsyncCreateSignupRequest
 
         return AsyncCreateSignupRequest(self._cfg, self._httpx_client)
 
-    @property
-    def dagsters(self) -> AsyncDagsters:
-        """The dagsters API."""
-        from .dagsters import AsyncDagsters
-
-        return AsyncDagsters(self._cfg, self._httpx_client)
-
-    @property
+    @functools.cached_property
     def dashboards(self) -> AsyncDashboards:
         """The dashboards API."""
         from .dashboards import AsyncDashboards
 
         return AsyncDashboards(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def data_docks(self) -> AsyncDataDocks:
         """The data docks API."""
         from .data_docks import AsyncDataDocks
 
         return AsyncDataDocks(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def decline_invitation(self) -> AsyncDeclineInvitation:
         """The decline invitation API."""
         from .decline_invitation import AsyncDeclineInvitation
 
         return AsyncDeclineInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations(self) -> AsyncDevWorkstations:
         """The dev workstations API."""
         from .dev_workstations import AsyncDevWorkstations
 
         return AsyncDevWorkstations(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_agent_chat(self) -> AsyncDevWorkstationsAgentChat:
         """The dev workstations agent chat API."""
         from .dev_workstations_agent_chat import AsyncDevWorkstationsAgentChat
 
         return AsyncDevWorkstationsAgentChat(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_ai(self) -> AsyncDevWorkstationsAi:
         """The dev workstations ai API."""
         from .dev_workstations_ai import AsyncDevWorkstationsAi
 
         return AsyncDevWorkstationsAi(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_audit(self) -> AsyncDevWorkstationsAudit:
         """The dev workstations audit API."""
         from .dev_workstations_audit import AsyncDevWorkstationsAudit
 
         return AsyncDevWorkstationsAudit(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_egress_allowlists(
         self,
     ) -> AsyncDevWorkstationsEgressAllowlists:
@@ -3421,70 +3466,70 @@ class AsyncHyperfluid:
 
         return AsyncDevWorkstationsEgressAllowlists(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_egress_flows(self) -> AsyncDevWorkstationsEgressFlows:
         """The dev workstations egress flows API."""
         from .dev_workstations_egress_flows import AsyncDevWorkstationsEgressFlows
 
         return AsyncDevWorkstationsEgressFlows(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_files(self) -> AsyncDevWorkstationsFiles:
         """The dev workstations files API."""
         from .dev_workstations_files import AsyncDevWorkstationsFiles
 
         return AsyncDevWorkstationsFiles(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_forgejo(self) -> AsyncDevWorkstationsForgejo:
         """The dev workstations forgejo API."""
         from .dev_workstations_forgejo import AsyncDevWorkstationsForgejo
 
         return AsyncDevWorkstationsForgejo(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_git_ops(self) -> AsyncDevWorkstationsGitOps:
         """The dev workstations git ops API."""
         from .dev_workstations_git_ops import AsyncDevWorkstationsGitOps
 
         return AsyncDevWorkstationsGitOps(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_metrics(self) -> AsyncDevWorkstationsMetrics:
         """The dev workstations metrics API."""
         from .dev_workstations_metrics import AsyncDevWorkstationsMetrics
 
         return AsyncDevWorkstationsMetrics(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_preview_ports(self) -> AsyncDevWorkstationsPreviewPorts:
         """The dev workstations preview ports API."""
         from .dev_workstations_preview_ports import AsyncDevWorkstationsPreviewPorts
 
         return AsyncDevWorkstationsPreviewPorts(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_preview_proxy(self) -> AsyncDevWorkstationsPreviewProxy:
         """The dev workstations preview proxy API."""
         from .dev_workstations_preview_proxy import AsyncDevWorkstationsPreviewProxy
 
         return AsyncDevWorkstationsPreviewProxy(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_repositories(self) -> AsyncDevWorkstationsRepositories:
         """The dev workstations repositories API."""
         from .dev_workstations_repositories import AsyncDevWorkstationsRepositories
 
         return AsyncDevWorkstationsRepositories(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_scm(self) -> AsyncDevWorkstationsScm:
         """The dev workstations scm API."""
         from .dev_workstations_scm import AsyncDevWorkstationsScm
 
         return AsyncDevWorkstationsScm(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def dev_workstations_skill_registries(self) -> AsyncDevWorkstationsSkillRegistries:
         """The dev workstations skill registries API."""
         from .dev_workstations_skill_registries import (
@@ -3493,154 +3538,154 @@ class AsyncHyperfluid:
 
         return AsyncDevWorkstationsSkillRegistries(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def domain_verifications(self) -> AsyncDomainVerifications:
         """The domain verifications API."""
         from .domain_verifications import AsyncDomainVerifications
 
         return AsyncDomainVerifications(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_create_schema(self) -> AsyncFakerCreateSchema:
         """The faker create schema API."""
         from .faker_create_schema import AsyncFakerCreateSchema
 
         return AsyncFakerCreateSchema(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_create_table(self) -> AsyncFakerCreateTable:
         """The faker create table API."""
         from .faker_create_table import AsyncFakerCreateTable
 
         return AsyncFakerCreateTable(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_create_table_structured(self) -> AsyncFakerCreateTableStructured:
         """The faker create table structured API."""
         from .faker_create_table_structured import AsyncFakerCreateTableStructured
 
         return AsyncFakerCreateTableStructured(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_delete_schema(self) -> AsyncFakerDeleteSchema:
         """The faker delete schema API."""
         from .faker_delete_schema import AsyncFakerDeleteSchema
 
         return AsyncFakerDeleteSchema(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_delete_schema_preview(self) -> AsyncFakerDeleteSchemaPreview:
         """The faker delete schema preview API."""
         from .faker_delete_schema_preview import AsyncFakerDeleteSchemaPreview
 
         return AsyncFakerDeleteSchemaPreview(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_delete_table(self) -> AsyncFakerDeleteTable:
         """The faker delete table API."""
         from .faker_delete_table import AsyncFakerDeleteTable
 
         return AsyncFakerDeleteTable(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_delete_table_preview(self) -> AsyncFakerDeleteTablePreview:
         """The faker delete table preview API."""
         from .faker_delete_table_preview import AsyncFakerDeleteTablePreview
 
         return AsyncFakerDeleteTablePreview(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_get_field_types(self) -> AsyncFakerGetFieldTypes:
         """The faker get field types API."""
         from .faker_get_field_types import AsyncFakerGetFieldTypes
 
         return AsyncFakerGetFieldTypes(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_get_schemas(self) -> AsyncFakerGetSchemas:
         """The faker get schemas API."""
         from .faker_get_schemas import AsyncFakerGetSchemas
 
         return AsyncFakerGetSchemas(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_get_table(self) -> AsyncFakerGetTable:
         """The faker get table API."""
         from .faker_get_table import AsyncFakerGetTable
 
         return AsyncFakerGetTable(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_get_tables(self) -> AsyncFakerGetTables:
         """The faker get tables API."""
         from .faker_get_tables import AsyncFakerGetTables
 
         return AsyncFakerGetTables(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def faker_update_table(self) -> AsyncFakerUpdateTable:
         """The faker update table API."""
         from .faker_update_table import AsyncFakerUpdateTable
 
         return AsyncFakerUpdateTable(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def forgejo_runners(self) -> AsyncForgejoRunners:
         """The forgejo runners API."""
         from .forgejo_runners import AsyncForgejoRunners
 
         return AsyncForgejoRunners(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def get_data_container(self) -> AsyncGetDataContainer:
         """The get data container API."""
         from .get_data_container import AsyncGetDataContainer
 
         return AsyncGetDataContainer(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def get_invitation_preview(self) -> AsyncGetInvitationPreview:
         """The get invitation preview API."""
         from .get_invitation_preview import AsyncGetInvitationPreview
 
         return AsyncGetInvitationPreview(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def get_signup_page_copy(self) -> AsyncGetSignupPageCopy:
         """The get signup page copy API."""
         from .get_signup_page_copy import AsyncGetSignupPageCopy
 
         return AsyncGetSignupPageCopy(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def git_hub_runners(self) -> AsyncGitHubRunners:
         """The git hub runners API."""
         from .git_hub_runners import AsyncGitHubRunners
 
         return AsyncGitHubRunners(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def handlers(self) -> AsyncHandlers:
         """The handlers API."""
         from .handlers import AsyncHandlers
 
         return AsyncHandlers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def harbors(self) -> AsyncHarbors:
         """The harbors API."""
         from .harbors import AsyncHarbors
 
         return AsyncHarbors(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def hf_key_value_caches(self) -> AsyncHfKeyValueCaches:
         """The hf key value caches API."""
         from .hf_key_value_caches import AsyncHfKeyValueCaches
 
         return AsyncHfKeyValueCaches(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_create_iceberg_data_container(
         self,
     ) -> AsyncIcebergCreateIcebergDataContainer:
@@ -3651,35 +3696,35 @@ class AsyncHyperfluid:
 
         return AsyncIcebergCreateIcebergDataContainer(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_create_schema(self) -> AsyncIcebergCreateSchema:
         """The iceberg create schema API."""
         from .iceberg_create_schema import AsyncIcebergCreateSchema
 
         return AsyncIcebergCreateSchema(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_create_table(self) -> AsyncIcebergCreateTable:
         """The iceberg create table API."""
         from .iceberg_create_table import AsyncIcebergCreateTable
 
         return AsyncIcebergCreateTable(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_delete_schema(self) -> AsyncIcebergDeleteSchema:
         """The iceberg delete schema API."""
         from .iceberg_delete_schema import AsyncIcebergDeleteSchema
 
         return AsyncIcebergDeleteSchema(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_delete_table(self) -> AsyncIcebergDeleteTable:
         """The iceberg delete table API."""
         from .iceberg_delete_table import AsyncIcebergDeleteTable
 
         return AsyncIcebergDeleteTable(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_get_iceberg_data_container(self) -> AsyncIcebergGetIcebergDataContainer:
         """The iceberg get iceberg data container API."""
         from .iceberg_get_iceberg_data_container import (
@@ -3688,203 +3733,196 @@ class AsyncHyperfluid:
 
         return AsyncIcebergGetIcebergDataContainer(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_get_schemas(self) -> AsyncIcebergGetSchemas:
         """The iceberg get schemas API."""
         from .iceberg_get_schemas import AsyncIcebergGetSchemas
 
         return AsyncIcebergGetSchemas(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_get_table_columns(self) -> AsyncIcebergGetTableColumns:
         """The iceberg get table columns API."""
         from .iceberg_get_table_columns import AsyncIcebergGetTableColumns
 
         return AsyncIcebergGetTableColumns(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_get_tables(self) -> AsyncIcebergGetTables:
         """The iceberg get tables API."""
         from .iceberg_get_tables import AsyncIcebergGetTables
 
         return AsyncIcebergGetTables(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_health(self) -> AsyncIcebergHealth:
         """The iceberg health API."""
         from .iceberg_health import AsyncIcebergHealth
 
         return AsyncIcebergHealth(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def iceberg_optimize(self) -> AsyncIcebergOptimize:
         """The iceberg optimize API."""
         from .iceberg_optimize import AsyncIcebergOptimize
 
         return AsyncIcebergOptimize(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def identity_providers(self) -> AsyncIdentityProviders:
         """The identity providers API."""
         from .identity_providers import AsyncIdentityProviders
 
         return AsyncIdentityProviders(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def kafka_services(self) -> AsyncKafkaServices:
         """The kafka services API."""
         from .kafka_services import AsyncKafkaServices
 
         return AsyncKafkaServices(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def kafka_topics(self) -> AsyncKafkaTopics:
         """The kafka topics API."""
         from .kafka_topics import AsyncKafkaTopics
 
         return AsyncKafkaTopics(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def list_identity_providers(self) -> AsyncListIdentityProviders:
         """The list identity providers API."""
         from .list_identity_providers import AsyncListIdentityProviders
 
         return AsyncListIdentityProviders(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def list_invitations(self) -> AsyncListInvitations:
         """The list invitations API."""
         from .list_invitations import AsyncListInvitations
 
         return AsyncListInvitations(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def llm_credits(self) -> AsyncLlmCredits:
         """The llm credits API."""
         from .llm_credits import AsyncLlmCredits
 
         return AsyncLlmCredits(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def managed_postgre_sq_ls(self) -> AsyncManagedPostgreSqLs:
         """The managed postgre sq ls API."""
         from .managed_postgre_sq_ls import AsyncManagedPostgreSqLs
 
         return AsyncManagedPostgreSqLs(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def managed_postgre_sql_users(self) -> AsyncManagedPostgreSqlUsers:
         """The managed postgre sql users API."""
         from .managed_postgre_sql_users import AsyncManagedPostgreSqlUsers
 
         return AsyncManagedPostgreSqlUsers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def managed_postgresql_backups(self) -> AsyncManagedPostgresqlBackups:
         """The managed postgresql backups API."""
         from .managed_postgresql_backups import AsyncManagedPostgresqlBackups
 
         return AsyncManagedPostgresqlBackups(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def managed_postgresql_imports(self) -> AsyncManagedPostgresqlImports:
         """The managed postgresql imports API."""
         from .managed_postgresql_imports import AsyncManagedPostgresqlImports
 
         return AsyncManagedPostgresqlImports(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def model_catalog(self) -> AsyncModelCatalog:
         """The model catalog API."""
         from .model_catalog import AsyncModelCatalog
 
         return AsyncModelCatalog(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def model_serving(self) -> AsyncModelServing:
         """The model serving API."""
         from .model_serving import AsyncModelServing
 
         return AsyncModelServing(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def monitoring(self) -> AsyncMonitoring:
         """The monitoring API."""
         from .monitoring import AsyncMonitoring
 
         return AsyncMonitoring(self._cfg, self._httpx_client)
 
-    @property
-    def newsletter(self) -> AsyncNewsletter:
-        """The newsletter API."""
-        from .newsletter import AsyncNewsletter
-
-        return AsyncNewsletter(self._cfg, self._httpx_client)
-
-    @property
+    @functools.cached_property
     def nextflow(self) -> AsyncNextflow:
         """The nextflow API."""
         from .nextflow import AsyncNextflow
 
         return AsyncNextflow(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def ontology(self) -> AsyncOntology:
         """The ontology API."""
         from .ontology import AsyncOntology
 
         return AsyncOntology(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def open_data(self) -> AsyncOpenData:
         """The open data API."""
         from .open_data import AsyncOpenData
 
         return AsyncOpenData(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def org_storage(self) -> AsyncOrgStorage:
         """The org storage API."""
         from .org_storage import AsyncOrgStorage
 
         return AsyncOrgStorage(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def organization_features(self) -> AsyncOrganizationFeatures:
         """The organization features API."""
         from .organization_features import AsyncOrganizationFeatures
 
         return AsyncOrganizationFeatures(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def organizations(self) -> AsyncOrganizations:
         """The organizations API."""
         from .organizations import AsyncOrganizations
 
         return AsyncOrganizations(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def orgs(self) -> AsyncOrgs:
         """The orgs API."""
         from .orgs import AsyncOrgs
 
         return AsyncOrgs(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def petite_requete(self) -> AsyncPetiteRequete:
         """The petite requete API."""
         from .petite_requete import AsyncPetiteRequete
 
         return AsyncPetiteRequete(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def pipelines(self) -> AsyncPipelines:
         """The pipelines API."""
         from .pipelines import AsyncPipelines
 
         return AsyncPipelines(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def postgresql_create_postgresql_data_container(
         self,
     ) -> AsyncPostgresqlCreatePostgresqlDataContainer:
@@ -3897,7 +3935,7 @@ class AsyncHyperfluid:
             self._cfg, self._httpx_client
         )
 
-    @property
+    @functools.cached_property
     def postgresql_get_postgresql_data_container(
         self,
     ) -> AsyncPostgresqlGetPostgresqlDataContainer:
@@ -3908,231 +3946,252 @@ class AsyncHyperfluid:
 
         return AsyncPostgresqlGetPostgresqlDataContainer(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def quotas(self) -> AsyncQuotas:
         """The quotas API."""
         from .quotas import AsyncQuotas
 
         return AsyncQuotas(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def redeem_invitation(self) -> AsyncRedeemInvitation:
         """The redeem invitation API."""
         from .redeem_invitation import AsyncRedeemInvitation
 
         return AsyncRedeemInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def register_invitation(self) -> AsyncRegisterInvitation:
         """The register invitation API."""
         from .register_invitation import AsyncRegisterInvitation
 
         return AsyncRegisterInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def registries(self) -> AsyncRegistries:
         """The registries API."""
         from .registries import AsyncRegistries
 
         return AsyncRegistries(self._cfg, self._httpx_client)
 
-    @property
-    def registry(self) -> AsyncRegistry:
-        """The registry API."""
-        from .registry import AsyncRegistry
-
-        return AsyncRegistry(self._cfg, self._httpx_client)
-
-    @property
+    @functools.cached_property
     def registry_projects(self) -> AsyncRegistryProjects:
         """The registry projects API."""
         from .registry_projects import AsyncRegistryProjects
 
         return AsyncRegistryProjects(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def registry_views(self) -> AsyncRegistryViews:
         """The registry views API."""
         from .registry_views import AsyncRegistryViews
 
         return AsyncRegistryViews(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def resend_invitation(self) -> AsyncResendInvitation:
         """The resend invitation API."""
         from .resend_invitation import AsyncResendInvitation
 
         return AsyncResendInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def revoke_invitation(self) -> AsyncRevokeInvitation:
         """The revoke invitation API."""
         from .revoke_invitation import AsyncRevokeInvitation
 
         return AsyncRevokeInvitation(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def s3_long_lived_keys(self) -> AsyncS3LongLivedKeys:
         """The s3 long lived keys API."""
         from .s3_long_lived_keys import AsyncS3LongLivedKeys
 
         return AsyncS3LongLivedKeys(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def s3_sessions(self) -> AsyncS3Sessions:
         """The s3 sessions API."""
         from .s3_sessions import AsyncS3Sessions
 
         return AsyncS3Sessions(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def sapience_resources(self) -> AsyncSapienceResources:
         """The sapience resources API."""
         from .sapience_resources import AsyncSapienceResources
 
         return AsyncSapienceResources(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def secrets(self) -> AsyncSecrets:
         """The secrets API."""
         from .secrets import AsyncSecrets
 
         return AsyncSecrets(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def security(self) -> AsyncSecurity:
         """The security API."""
         from .security import AsyncSecurity
 
         return AsyncSecurity(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
+    def security_policies(self) -> AsyncSecurityPolicies:
+        """The security policies API."""
+        from .security_policies import AsyncSecurityPolicies
+
+        return AsyncSecurityPolicies(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def service_accounts(self) -> AsyncServiceAccounts:
         """The service accounts API."""
         from .service_accounts import AsyncServiceAccounts
 
         return AsyncServiceAccounts(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def service_links(self) -> AsyncServiceLinks:
         """The service links API."""
         from .service_links import AsyncServiceLinks
 
         return AsyncServiceLinks(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def shared_models(self) -> AsyncSharedModels:
         """The shared models API."""
         from .shared_models import AsyncSharedModels
 
         return AsyncSharedModels(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def super_catalog_exposure_handlers(self) -> AsyncSuperCatalogExposureHandlers:
         """The super catalog exposure handlers API."""
         from .super_catalog_exposure_handlers import AsyncSuperCatalogExposureHandlers
 
         return AsyncSuperCatalogExposureHandlers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def super_catalog_handlers(self) -> AsyncSuperCatalogHandlers:
         """The super catalog handlers API."""
         from .super_catalog_handlers import AsyncSuperCatalogHandlers
 
         return AsyncSuperCatalogHandlers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
+    def super_data_access_handlers(self) -> AsyncSuperDataAccessHandlers:
+        """The super data access handlers API."""
+        from .super_data_access_handlers import AsyncSuperDataAccessHandlers
+
+        return AsyncSuperDataAccessHandlers(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def super_internet_exposure_handlers(self) -> AsyncSuperInternetExposureHandlers:
         """The super internet exposure handlers API."""
         from .super_internet_exposure_handlers import AsyncSuperInternetExposureHandlers
 
         return AsyncSuperInternetExposureHandlers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def super_organizations_list_users(self) -> AsyncSuperOrganizationsListUsers:
         """The super organizations list users API."""
         from .super_organizations_list_users import AsyncSuperOrganizationsListUsers
 
         return AsyncSuperOrganizationsListUsers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def super_resource_groups_handlers(self) -> AsyncSuperResourceGroupsHandlers:
         """The super resource groups handlers API."""
         from .super_resource_groups_handlers import AsyncSuperResourceGroupsHandlers
 
         return AsyncSuperResourceGroupsHandlers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def super_search_handlers(self) -> AsyncSuperSearchHandlers:
         """The super search handlers API."""
         from .super_search_handlers import AsyncSuperSearchHandlers
 
         return AsyncSuperSearchHandlers(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def support(self) -> AsyncSupport:
         """The support API."""
         from .support import AsyncSupport
 
         return AsyncSupport(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def table_classifications(self) -> AsyncTableClassifications:
         """The table classifications API."""
         from .table_classifications import AsyncTableClassifications
 
         return AsyncTableClassifications(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def terraform_registry(self) -> AsyncTerraformRegistry:
         """The terraform registry API."""
         from .terraform_registry import AsyncTerraformRegistry
 
         return AsyncTerraformRegistry(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def token_usage(self) -> AsyncTokenUsage:
         """The token usage API."""
         from .token_usage import AsyncTokenUsage
 
         return AsyncTokenUsage(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def trino_connectors(self) -> AsyncTrinoConnectors:
         """The trino connectors API."""
         from .trino_connectors import AsyncTrinoConnectors
 
         return AsyncTrinoConnectors(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def unified_catalog(self) -> AsyncUnifiedCatalog:
         """The unified catalog API."""
         from .unified_catalog import AsyncUnifiedCatalog
 
         return AsyncUnifiedCatalog(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def user_attributes(self) -> AsyncUserAttributes:
         """The user attributes API."""
         from .user_attributes import AsyncUserAttributes
 
         return AsyncUserAttributes(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def verify_signup_request(self) -> AsyncVerifySignupRequest:
         """The verify signup request API."""
         from .verify_signup_request import AsyncVerifySignupRequest
 
         return AsyncVerifySignupRequest(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
+    def virtual_machine_users(self) -> AsyncVirtualMachineUsers:
+        """The virtual machine users API."""
+        from .virtual_machine_users import AsyncVirtualMachineUsers
+
+        return AsyncVirtualMachineUsers(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def virtual_machines(self) -> AsyncVirtualMachines:
+        """The virtual machines API."""
+        from .virtual_machines import AsyncVirtualMachines
+
+        return AsyncVirtualMachines(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def workload_security(self) -> AsyncWorkloadSecurity:
         """The workload security API."""
         from .workload_security import AsyncWorkloadSecurity
 
         return AsyncWorkloadSecurity(self._cfg, self._httpx_client)
 
-    @property
+    @functools.cached_property
     def workstation_templates(self) -> AsyncWorkstationTemplates:
         """The workstation templates API."""
         from .workstation_templates import AsyncWorkstationTemplates
@@ -4303,6 +4362,17 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncContainerAppsWithRawResponse(self._client.container_apps)
 
     @property
+    def container_apps_git_source(self) -> AsyncContainerAppsGitSourceWithRawResponse:
+        """The container apps git source API."""
+        from .container_apps_git_source import (
+            AsyncContainerAppsGitSourceWithRawResponse,
+        )
+
+        return AsyncContainerAppsGitSourceWithRawResponse(
+            self._client.container_apps_git_source
+        )
+
+    @property
     def converters(self) -> AsyncConvertersWithRawResponse:
         """The converters API."""
         from .converters import AsyncConvertersWithRawResponse
@@ -4350,13 +4420,6 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncCreateSignupRequestWithRawResponse(
             self._client.create_signup_request
         )
-
-    @property
-    def dagsters(self) -> AsyncDagstersWithRawResponse:
-        """The dagsters API."""
-        from .dagsters import AsyncDagstersWithRawResponse
-
-        return AsyncDagstersWithRawResponse(self._client.dagsters)
 
     @property
     def dashboards(self) -> AsyncDashboardsWithRawResponse:
@@ -4914,13 +4977,6 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncMonitoringWithRawResponse(self._client.monitoring)
 
     @property
-    def newsletter(self) -> AsyncNewsletterWithRawResponse:
-        """The newsletter API."""
-        from .newsletter import AsyncNewsletterWithRawResponse
-
-        return AsyncNewsletterWithRawResponse(self._client.newsletter)
-
-    @property
     def nextflow(self) -> AsyncNextflowWithRawResponse:
         """The nextflow API."""
         from .nextflow import AsyncNextflowWithRawResponse
@@ -5040,13 +5096,6 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncRegistriesWithRawResponse(self._client.registries)
 
     @property
-    def registry(self) -> AsyncRegistryWithRawResponse:
-        """The registry API."""
-        from .registry import AsyncRegistryWithRawResponse
-
-        return AsyncRegistryWithRawResponse(self._client.registry)
-
-    @property
     def registry_projects(self) -> AsyncRegistryProjectsWithRawResponse:
         """The registry projects API."""
         from .registry_projects import AsyncRegistryProjectsWithRawResponse
@@ -5110,6 +5159,13 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncSecurityWithRawResponse(self._client.security)
 
     @property
+    def security_policies(self) -> AsyncSecurityPoliciesWithRawResponse:
+        """The security policies API."""
+        from .security_policies import AsyncSecurityPoliciesWithRawResponse
+
+        return AsyncSecurityPoliciesWithRawResponse(self._client.security_policies)
+
+    @property
     def service_accounts(self) -> AsyncServiceAccountsWithRawResponse:
         """The service accounts API."""
         from .service_accounts import AsyncServiceAccountsWithRawResponse
@@ -5150,6 +5206,17 @@ class AsyncHyperfluidWithRawResponse:
 
         return AsyncSuperCatalogHandlersWithRawResponse(
             self._client.super_catalog_handlers
+        )
+
+    @property
+    def super_data_access_handlers(self) -> AsyncSuperDataAccessHandlersWithRawResponse:
+        """The super data access handlers API."""
+        from .super_data_access_handlers import (
+            AsyncSuperDataAccessHandlersWithRawResponse,
+        )
+
+        return AsyncSuperDataAccessHandlersWithRawResponse(
+            self._client.super_data_access_handlers
         )
 
     @property
@@ -5259,6 +5326,22 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncVerifySignupRequestWithRawResponse(
             self._client.verify_signup_request
         )
+
+    @property
+    def virtual_machine_users(self) -> AsyncVirtualMachineUsersWithRawResponse:
+        """The virtual machine users API."""
+        from .virtual_machine_users import AsyncVirtualMachineUsersWithRawResponse
+
+        return AsyncVirtualMachineUsersWithRawResponse(
+            self._client.virtual_machine_users
+        )
+
+    @property
+    def virtual_machines(self) -> AsyncVirtualMachinesWithRawResponse:
+        """The virtual machines API."""
+        from .virtual_machines import AsyncVirtualMachinesWithRawResponse
+
+        return AsyncVirtualMachinesWithRawResponse(self._client.virtual_machines)
 
     @property
     def workload_security(self) -> AsyncWorkloadSecurityWithRawResponse:

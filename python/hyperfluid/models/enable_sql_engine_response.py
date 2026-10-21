@@ -20,3 +20,10 @@ class EnableSqlEngineResponse(BaseModel):
     catalog_name: str | None = None
     """Name of the Iceberg catalog CRD that was created, or `null` when
     `seed_demo_catalog` was `false`."""
+
+    demo_bucket_conflict: str | None = None
+    """ADR-0048 D6/P10: set when the demo bucket name is already taken by a
+    DIFFERENT (harbor, zone) — the slug of the harbor that actually owns
+    it. The demo catalog is skipped (no catalog, best-effort), but the
+    `/enable` call itself still succeeds. `null` on a clean create, or on
+    an idempotent re-run of this harbor's own `default`-zone demo bucket."""

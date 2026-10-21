@@ -25,6 +25,7 @@ class ResourceKind(StrEnum):
     HF_KEY_VALUE_CACHE = "hf_key_value_cache"
     DEV_WORKSTATION = "dev_workstation"
     GITHUB_RUNNER_POOL = "github_runner_pool"
+    SCHEDULED_QUERY = "scheduled_query"
 
 
 ResourceKindLiteral: t.TypeAlias = t.Literal[
@@ -36,5 +37,6 @@ ResourceKindLiteral: t.TypeAlias = t.Literal[
     "hf_key_value_cache",
     "dev_workstation",
     "github_runner_pool",
+    "scheduled_query",
 ]
 """The values of :class:`ResourceKind`, which arguments take as plain strings too."""

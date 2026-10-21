@@ -28,5 +28,5 @@ class PostMessageRequest(BaseModel):
 
     model: str | None | Unset = UNSET
     """Model to run this turn on, as "providerID/modelID" (e.g.
-    "openrouter/anthropic/claude-3.5-sonnet"). Split on the FIRST slash.
+    "openrouter/<provider>/<model>"). Split on the FIRST slash.
     Omitted → opencode uses the workstation default model."""

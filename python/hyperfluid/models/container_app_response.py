@@ -60,6 +60,13 @@ class ContainerAppResponse(BaseModel):
     public route. Populated on list/get; the `From` impl leaves it empty because the
     DB row alone does not know about custom domains."""
 
+    image: str | None = None
+    """The image reference the app runs, from its CRD: `spec.image`, or the
+    image its Git source resolved. Populated on list only. Absent when the
+    CRD could not be read, when a Git source has resolved nothing yet, and
+    for a freshly created app until the operator has written its console id
+    back to the CRD status (that id is what the CRD is matched on)."""
+
     phase: str | None = None
 
     source: ResourceOrigin | None = None

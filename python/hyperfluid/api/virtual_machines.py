@@ -1,0 +1,664 @@
+# this file is @generated
+"""Virtual machines API."""
+
+from __future__ import annotations
+
+import builtins
+import typing as t
+from uuid import UUID
+
+from .. import models as _models
+from ..models import (
+    CreateVirtualMachineCrdRequestBody,
+    PatchVirtualMachineCrdRequestBody,
+    VirtualMachineImageCatalog,
+    VirtualMachineResponse,
+    VirtualMachinesPage,
+)
+from ..serialization import UNSET, Unset, to_json_value
+from ._pages import (
+    AsyncVirtualMachinesListPage,
+    VirtualMachinesListPage,
+)
+from ._pagination import (
+    AsyncPaginator,
+    PagePaging,
+)
+from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from .common import (
+    ApiBaseAsync,
+    ApiBaseSync,
+    ApiRequest,
+    Timeout,
+    decode_response,
+    encode_path_param,
+    serialize_query_params,
+)
+
+
+class AsyncVirtualMachines(ApiBaseAsync):
+    """Virtual machines API, for asyncio."""
+
+    @property
+    def with_raw_response(self) -> AsyncVirtualMachinesWithRawResponse:
+        """These methods, returning an :class:`APIResponse` with the status and headers."""
+        return AsyncVirtualMachinesWithRawResponse(self)
+
+    def list(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        page: int | None = None,
+        limit: int | None = None,
+        search: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> AsyncPaginator[VirtualMachineResponse, AsyncVirtualMachinesListPage]:
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines`: the first page, iterate it for every item.
+
+        :param page: Zero-based page index. Absent or omitted defaults to the first page.
+        :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
+        :param search: Case-insensitive substring match on the virtual machine name. Absent matches every name."""
+
+        async def fetch(page_param: int | None) -> VirtualMachinesPage:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
+                        "harbor_id": encode_path_param(
+                            "harbor_id", harbor_id, "simple", False
+                        ),
+                    },
+                    query_params=serialize_query_params(
+                        {
+                            "page": page_param,
+                            "limit": limit,
+                            "search": search,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
+            )
+            return decode_response(response, VirtualMachinesPage)
+
+        paging = PagePaging[VirtualMachinesPage, VirtualMachineResponse](
+            items=lambda body: body.data,
+            first_page=0,
+        )
+        return AsyncPaginator(
+            lambda: AsyncVirtualMachinesListPage._first(fetch, page, paging)
+        )
+
+    async def create_crd(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        cpu: str,
+        disk: str,
+        image_key: str,
+        image_source_ref: str,
+        memory: str,
+        name: str,
+        description: str | None | Unset = UNSET,
+        running: bool | None = None,
+        tags: builtins.list[str] | None = None,
+        user_data_secret_name: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachineResponse:
+        """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd`.
+
+        :param cpu: Number of vCPUs, e.g. "2".
+        :param description: Optional description (DB-only).
+        :param disk: Root disk size, e.g. "40Gi".
+        :param image_key: Object key of an enabled image of that source, from the image catalog.
+        :param image_source_ref: Name of the platform image source, from the image catalog.
+        :param memory: Guest memory, e.g. "4Gi".
+        :param name: VM name, used as the CRD metadata.name. Must be a valid DNS label.
+        :param running: Whether the VM should be running after creation.
+        :param tags: User-defined tags (DB-only).
+        :param user_data_secret_name: Name of a secret-manager entry holding cloud-init user-data. Consumed once at first boot, so it cannot be changed afterwards."""
+        response = await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    CreateVirtualMachineCrdRequestBody(
+                        cpu=cpu,
+                        description=description,
+                        disk=disk,
+                        image_key=image_key,
+                        image_source_ref=image_source_ref,
+                        memory=memory,
+                        name=name,
+                        running=running,
+                        tags=tags,
+                        user_data_secret_name=user_data_secret_name,
+                    ),
+                    CreateVirtualMachineCrdRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VirtualMachineResponse)
+
+    async def retrieve_image_catalog(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachineImageCatalog:
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/image-catalog`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/image-catalog",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VirtualMachineImageCatalog)
+
+    async def retrieve(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachineResponse:
+        """`GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VirtualMachineResponse)
+
+    async def delete_crd(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd`."""
+        await self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    async def update_crd(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        description: str | None | Unset = UNSET,
+        remove_install_media: bool | None | Unset = UNSET,
+        running: bool | None | Unset = UNSET,
+        tags: builtins.list[str] | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd`.
+
+        :param description: Optional description (DB-only, not stored in CRD).
+        :param remove_install_media: Set to `true` to detach the installation media of a VM installed from an installer image. Takes effect at the next restart.
+        :param running: Set to `true` to start the VM, `false` to stop it.
+        :param tags: User-defined tags (DB-only, not stored in CRD)."""
+        await self._request(
+            ApiRequest(
+                method="patch",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    PatchVirtualMachineCrdRequestBody(
+                        description=description,
+                        remove_install_media=remove_install_media,
+                        running=running,
+                        tags=tags,
+                    ),
+                    PatchVirtualMachineCrdRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+
+class AsyncVirtualMachinesWithRawResponse:
+    """The methods of :class:`AsyncVirtualMachines`, returning an :class:`APIResponse`."""
+
+    def __init__(self, resource: AsyncVirtualMachines) -> None:
+        self.list = async_to_raw_response_wrapper(resource.list)
+        self.create_crd = async_to_raw_response_wrapper(resource.create_crd)
+        self.retrieve_image_catalog = async_to_raw_response_wrapper(
+            resource.retrieve_image_catalog
+        )
+        self.retrieve = async_to_raw_response_wrapper(resource.retrieve)
+        self.delete_crd = async_to_raw_response_wrapper(resource.delete_crd)
+        self.update_crd = async_to_raw_response_wrapper(resource.update_crd)
+
+
+class VirtualMachines(ApiBaseSync):
+    """Virtual machines API."""
+
+    @property
+    def with_raw_response(self) -> VirtualMachinesWithRawResponse:
+        """These methods, returning an :class:`APIResponse` with the status and headers."""
+        return VirtualMachinesWithRawResponse(self)
+
+    def list(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        page: int | None = None,
+        limit: int | None = None,
+        search: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachinesListPage:
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines`: the first page, iterate it for every item.
+
+        :param page: Zero-based page index. Absent or omitted defaults to the first page.
+        :param limit: Page size, clamped to `[1, 200]`. Absent defaults to 50.
+        :param search: Case-insensitive substring match on the virtual machine name. Absent matches every name."""
+
+        def fetch(page_param: int | None) -> VirtualMachinesPage:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
+                        "harbor_id": encode_path_param(
+                            "harbor_id", harbor_id, "simple", False
+                        ),
+                    },
+                    query_params=serialize_query_params(
+                        {
+                            "page": page_param,
+                            "limit": limit,
+                            "search": search,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
+            )
+            return decode_response(response, VirtualMachinesPage)
+
+        paging = PagePaging[VirtualMachinesPage, VirtualMachineResponse](
+            items=lambda body: body.data,
+            first_page=0,
+        )
+        return VirtualMachinesListPage._first(fetch, page, paging)
+
+    def create_crd(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        cpu: str,
+        disk: str,
+        image_key: str,
+        image_source_ref: str,
+        memory: str,
+        name: str,
+        description: str | None | Unset = UNSET,
+        running: bool | None = None,
+        tags: builtins.list[str] | None = None,
+        user_data_secret_name: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachineResponse:
+        """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd`.
+
+        :param cpu: Number of vCPUs, e.g. "2".
+        :param description: Optional description (DB-only).
+        :param disk: Root disk size, e.g. "40Gi".
+        :param image_key: Object key of an enabled image of that source, from the image catalog.
+        :param image_source_ref: Name of the platform image source, from the image catalog.
+        :param memory: Guest memory, e.g. "4Gi".
+        :param name: VM name, used as the CRD metadata.name. Must be a valid DNS label.
+        :param running: Whether the VM should be running after creation.
+        :param tags: User-defined tags (DB-only).
+        :param user_data_secret_name: Name of a secret-manager entry holding cloud-init user-data. Consumed once at first boot, so it cannot be changed afterwards."""
+        response = self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    CreateVirtualMachineCrdRequestBody(
+                        cpu=cpu,
+                        description=description,
+                        disk=disk,
+                        image_key=image_key,
+                        image_source_ref=image_source_ref,
+                        memory=memory,
+                        name=name,
+                        running=running,
+                        tags=tags,
+                        user_data_secret_name=user_data_secret_name,
+                    ),
+                    CreateVirtualMachineCrdRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VirtualMachineResponse)
+
+    def retrieve_image_catalog(
+        self,
+        organization_id: UUID,
+        harbor_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachineImageCatalog:
+        """`GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/image-catalog`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/image-catalog",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "harbor_id": encode_path_param(
+                        "harbor_id", harbor_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VirtualMachineImageCatalog)
+
+    def retrieve(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> VirtualMachineResponse:
+        """`GET /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, VirtualMachineResponse)
+
+    def delete_crd(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`DELETE /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd`."""
+        self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    def update_crd(
+        self,
+        organization_id: UUID,
+        instance_id: UUID,
+        *,
+        description: str | None | Unset = UNSET,
+        remove_install_media: bool | None | Unset = UNSET,
+        running: bool | None | Unset = UNSET,
+        tags: builtins.list[str] | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`PATCH /api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd`.
+
+        :param description: Optional description (DB-only, not stored in CRD).
+        :param remove_install_media: Set to `true` to detach the installation media of a VM installed from an installer image. Takes effect at the next restart.
+        :param running: Set to `true` to start the VM, `false` to stop it.
+        :param tags: User-defined tags (DB-only, not stored in CRD)."""
+        self._request(
+            ApiRequest(
+                method="patch",
+                path="/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "instance_id": encode_path_param(
+                        "instance_id", instance_id, "simple", False
+                    ),
+                },
+                json_body=to_json_value(
+                    PatchVirtualMachineCrdRequestBody(
+                        description=description,
+                        remove_install_media=remove_install_media,
+                        running=running,
+                        tags=tags,
+                    ),
+                    PatchVirtualMachineCrdRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+
+class VirtualMachinesWithRawResponse:
+    """The methods of :class:`VirtualMachines`, returning an :class:`APIResponse`."""
+
+    def __init__(self, resource: VirtualMachines) -> None:
+        self.list = to_raw_response_wrapper(resource.list)
+        self.create_crd = to_raw_response_wrapper(resource.create_crd)
+        self.retrieve_image_catalog = to_raw_response_wrapper(
+            resource.retrieve_image_catalog
+        )
+        self.retrieve = to_raw_response_wrapper(resource.retrieve)
+        self.delete_crd = to_raw_response_wrapper(resource.delete_crd)
+        self.update_crd = to_raw_response_wrapper(resource.update_crd)

@@ -7,12 +7,15 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
+    from .autoscaling_spec import AutoscalingSpec
     from .container_app_metrics import ContainerAppMetrics
     from .container_app_port_input import ContainerAppPortInput
     from .custom_domain_input import CustomDomainInput
     from .custom_resource_input import CustomResourceInput
     from .env_var_input import EnvVarInput
     from .file_mount_input import FileMountInput
+    from .image_source import ImageSource
+    from .init_container_input import InitContainerInput
     from .persistence_input import PersistenceInput
     from .resource_mode import ResourceMode
     from .resource_tier import ResourceTier
@@ -23,6 +26,21 @@ if t.TYPE_CHECKING:
 class PatchContainerAppCrdRequestBody(BaseModel):
     """The `PatchContainerAppCrdRequestBody` object."""
 
+    alert_on_sync_failure: bool | None | Unset = UNSET
+    """Enable or disable the default "Git sync failed" alert rule of an app
+    with a Git source. Omit to leave it unchanged."""
+
+    args: list[str] | None | Unset = UNSET
+    """Main container arguments. PATCH semantics: `null` (omit) leaves the
+    current value alone; an empty array clears it back to the image's CMD;
+    a non-empty array replaces it."""
+
+    autoscaling: AutoscalingSpec | None | Unset = UNSET
+
+    clear_autoscaling: bool | None | Unset = UNSET
+    """When `true`, removes the autoscaling: the app runs `replicas` again.
+    Mutually exclusive with `autoscaling`."""
+
     clear_health_check: bool | None | Unset = UNSET
     """When `true`, removes any existing health check from the spec. Mutually
     exclusive with `health_check_path` / `health_check_port`: sending both
@@ -31,6 +49,19 @@ class PatchContainerAppCrdRequestBody(BaseModel):
     clear_metrics: bool | None | Unset = UNSET
     """When `true`, removes the metrics declaration. Mutually exclusive with
     `metrics`."""
+
+    command: list[str] | None | Unset = UNSET
+    """Main container entrypoint. PATCH semantics: `null` (omit) leaves the
+    current value alone; an empty array clears it back to the image's
+    ENTRYPOINT; a non-empty array replaces it."""
+
+    confirm_volume_deletion: bool | None | Unset = UNSET
+    """Must be `true` to lower the replica reservation (`replicas`, or
+    `autoscaling.maxReplicas` for an autoscaled app) of an app with a
+    `perReplica` volume: the volumes of the replicas above the new
+    reservation are deleted once those replicas are gone, with their data.
+    Without it such a patch is refused with 400. Stopping the app
+    (`enabled: false`) keeps every volume and needs no confirmation."""
 
     custom_domains: list[CustomDomainInput] | None | Unset = UNSET
     """Custom domains to expose the app on. PATCH semantics: `null` (omit)
@@ -67,8 +98,18 @@ class PatchContainerAppCrdRequestBody(BaseModel):
     """Names of secrets from the secret store to use as image pull secrets. Replaces existing pull secrets when set."""
 
     image_repository: str | None | Unset = UNSET
+    """Refused with 409 while a Git source is attached: Git owns the image."""
+
+    image_source: ImageSource | None | Unset = UNSET
 
     image_tag: str | None | Unset = UNSET
+    """Refused with 409 while a Git source is attached: Git owns the image."""
+
+    init_containers: list[InitContainerInput] | None | Unset = UNSET
+    """Init containers. PATCH semantics: `null` (omit) leaves existing entries
+    alone, which is what protects a template-provisioned init container
+    (e.g. Forgejo's `bootstrap-oidc`) from an unrelated edit; an empty
+    array clears every entry; a non-empty array replaces the full list."""
 
     metrics: ContainerAppMetrics | None | Unset = UNSET
 

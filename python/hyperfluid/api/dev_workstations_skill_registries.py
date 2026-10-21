@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import functools
 import typing as t
 from uuid import UUID
 
@@ -12,9 +13,7 @@ from ..models import (
     CreateSkillRequest,
     SkillRegistryCatalogEntry,
     SkillRegistryResponse,
-    SkillResponse,
     UpdateSkillRegistryRequest,
-    UpdateSkillRequest,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -26,6 +25,12 @@ from .common import (
     decode_response,
     encode_path_param,
 )
+from .dev_workstations_skill_registries_skills import (
+    AsyncDevWorkstationsSkillRegistriesSkills,
+    AsyncDevWorkstationsSkillRegistriesSkillsWithRawResponse,
+    DevWorkstationsSkillRegistriesSkills,
+    DevWorkstationsSkillRegistriesSkillsWithRawResponse,
+)
 
 
 class AsyncDevWorkstationsSkillRegistries(ApiBaseAsync):
@@ -35,6 +40,11 @@ class AsyncDevWorkstationsSkillRegistries(ApiBaseAsync):
     def with_raw_response(self) -> AsyncDevWorkstationsSkillRegistriesWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncDevWorkstationsSkillRegistriesWithRawResponse(self)
+
+    @functools.cached_property
+    def skills(self) -> AsyncDevWorkstationsSkillRegistriesSkills:
+        """The skills API."""
+        return AsyncDevWorkstationsSkillRegistriesSkills(self._cfg, self._httpx_client)
 
     async def list_dev_harbor_skill_registries(
         self,
@@ -301,155 +311,12 @@ class AsyncDevWorkstationsSkillRegistries(ApiBaseAsync):
         )
         return decode_response(response, SkillRegistryResponse)
 
-    async def create_dev_harbor_skill_registry_skill(
-        self,
-        harbor_id: UUID,
-        registry_id: UUID,
-        *,
-        content: str,
-        name: str,
-        description: str | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> SkillResponse:
-        """Add a skill to a harbor registry. The body is markdown **without** front
-        matter — the operator composes it when rendering the file into the pod.
-
-        :param content: Markdown body, without YAML front matter.
-        :param description: One-line summary. The operator puts it in the rendered front matter, so it is what an agent reads when deciding whether to load the skill.
-        :param name: Slug, same rules as a registry name."""
-        response = await self._request(
-            ApiRequest(
-                method="post",
-                path="/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "registry_id": encode_path_param(
-                        "registry_id", registry_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    CreateSkillRequest(
-                        content=content,
-                        description=description,
-                        name=name,
-                    ),
-                    CreateSkillRequest,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, SkillResponse)
-
-    async def delete_dev_harbor_skill_registry_skill(
-        self,
-        harbor_id: UUID,
-        registry_id: UUID,
-        skill_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """Delete a skill. The registry's revision is bumped and the CR re-applied, so
-        the skill stops reaching attached pods on the operator's next pass."""
-        await self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "registry_id": encode_path_param(
-                        "registry_id", registry_id, "simple", False
-                    ),
-                    "skill_id": encode_path_param(
-                        "skill_id", skill_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
-    async def update_dev_harbor_skill_registry_skill(
-        self,
-        harbor_id: UUID,
-        registry_id: UUID,
-        skill_id: UUID,
-        *,
-        content: str | None | Unset = UNSET,
-        description: str | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> SkillResponse:
-        """Patch a skill's description or body. `name` is immutable.
-
-        :param content: Replaces the body when present. Never cleared: a skill with no body is not a skill.
-        :param description: Empty string clears it."""
-        response = await self._request(
-            ApiRequest(
-                method="patch",
-                path="/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "registry_id": encode_path_param(
-                        "registry_id", registry_id, "simple", False
-                    ),
-                    "skill_id": encode_path_param(
-                        "skill_id", skill_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    UpdateSkillRequest(
-                        content=content,
-                        description=description,
-                    ),
-                    UpdateSkillRequest,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, SkillResponse)
-
 
 class AsyncDevWorkstationsSkillRegistriesWithRawResponse:
     """The methods of :class:`AsyncDevWorkstationsSkillRegistries`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: AsyncDevWorkstationsSkillRegistries) -> None:
+        self._resource = resource
         self.list_dev_harbor_skill_registries = async_to_raw_response_wrapper(
             resource.list_dev_harbor_skill_registries
         )
@@ -470,14 +337,12 @@ class AsyncDevWorkstationsSkillRegistriesWithRawResponse:
         self.update_dev_harbor_skill_registry = async_to_raw_response_wrapper(
             resource.update_dev_harbor_skill_registry
         )
-        self.create_dev_harbor_skill_registry_skill = async_to_raw_response_wrapper(
-            resource.create_dev_harbor_skill_registry_skill
-        )
-        self.delete_dev_harbor_skill_registry_skill = async_to_raw_response_wrapper(
-            resource.delete_dev_harbor_skill_registry_skill
-        )
-        self.update_dev_harbor_skill_registry_skill = async_to_raw_response_wrapper(
-            resource.update_dev_harbor_skill_registry_skill
+
+    @property
+    def skills(self) -> AsyncDevWorkstationsSkillRegistriesSkillsWithRawResponse:
+        """The skills API."""
+        return AsyncDevWorkstationsSkillRegistriesSkillsWithRawResponse(
+            self._resource.skills
         )
 
 
@@ -488,6 +353,11 @@ class DevWorkstationsSkillRegistries(ApiBaseSync):
     def with_raw_response(self) -> DevWorkstationsSkillRegistriesWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return DevWorkstationsSkillRegistriesWithRawResponse(self)
+
+    @functools.cached_property
+    def skills(self) -> DevWorkstationsSkillRegistriesSkills:
+        """The skills API."""
+        return DevWorkstationsSkillRegistriesSkills(self._cfg, self._httpx_client)
 
     def list_dev_harbor_skill_registries(
         self,
@@ -754,155 +624,12 @@ class DevWorkstationsSkillRegistries(ApiBaseSync):
         )
         return decode_response(response, SkillRegistryResponse)
 
-    def create_dev_harbor_skill_registry_skill(
-        self,
-        harbor_id: UUID,
-        registry_id: UUID,
-        *,
-        content: str,
-        name: str,
-        description: str | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> SkillResponse:
-        """Add a skill to a harbor registry. The body is markdown **without** front
-        matter — the operator composes it when rendering the file into the pod.
-
-        :param content: Markdown body, without YAML front matter.
-        :param description: One-line summary. The operator puts it in the rendered front matter, so it is what an agent reads when deciding whether to load the skill.
-        :param name: Slug, same rules as a registry name."""
-        response = self._request(
-            ApiRequest(
-                method="post",
-                path="/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "registry_id": encode_path_param(
-                        "registry_id", registry_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    CreateSkillRequest(
-                        content=content,
-                        description=description,
-                        name=name,
-                    ),
-                    CreateSkillRequest,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, SkillResponse)
-
-    def delete_dev_harbor_skill_registry_skill(
-        self,
-        harbor_id: UUID,
-        registry_id: UUID,
-        skill_id: UUID,
-        *,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> None:
-        """Delete a skill. The registry's revision is bumped and the CR re-applied, so
-        the skill stops reaching attached pods on the operator's next pass."""
-        self._request(
-            ApiRequest(
-                method="delete",
-                path="/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "registry_id": encode_path_param(
-                        "registry_id", registry_id, "simple", False
-                    ),
-                    "skill_id": encode_path_param(
-                        "skill_id", skill_id, "simple", False
-                    ),
-                },
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-
-    def update_dev_harbor_skill_registry_skill(
-        self,
-        harbor_id: UUID,
-        registry_id: UUID,
-        skill_id: UUID,
-        *,
-        content: str | None | Unset = UNSET,
-        description: str | None | Unset = UNSET,
-        extra_headers: t.Mapping[str, str] | None = None,
-        extra_query: t.Mapping[str, object] | None = None,
-        extra_body: t.Mapping[str, object] | None = None,
-        timeout: Timeout | Unset = UNSET,
-        max_retries: int | None = None,
-    ) -> SkillResponse:
-        """Patch a skill's description or body. `name` is immutable.
-
-        :param content: Replaces the body when present. Never cleared: a skill with no body is not a skill.
-        :param description: Empty string clears it."""
-        response = self._request(
-            ApiRequest(
-                method="patch",
-                path="/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}",
-                path_params={
-                    "harbor_id": encode_path_param(
-                        "harbor_id", harbor_id, "simple", False
-                    ),
-                    "registry_id": encode_path_param(
-                        "registry_id", registry_id, "simple", False
-                    ),
-                    "skill_id": encode_path_param(
-                        "skill_id", skill_id, "simple", False
-                    ),
-                },
-                json_body=to_json_value(
-                    UpdateSkillRequest(
-                        content=content,
-                        description=description,
-                    ),
-                    UpdateSkillRequest,
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
-            )
-        )
-        return decode_response(response, SkillResponse)
-
 
 class DevWorkstationsSkillRegistriesWithRawResponse:
     """The methods of :class:`DevWorkstationsSkillRegistries`, returning an :class:`APIResponse`."""
 
     def __init__(self, resource: DevWorkstationsSkillRegistries) -> None:
+        self._resource = resource
         self.list_dev_harbor_skill_registries = to_raw_response_wrapper(
             resource.list_dev_harbor_skill_registries
         )
@@ -921,12 +648,10 @@ class DevWorkstationsSkillRegistriesWithRawResponse:
         self.update_dev_harbor_skill_registry = to_raw_response_wrapper(
             resource.update_dev_harbor_skill_registry
         )
-        self.create_dev_harbor_skill_registry_skill = to_raw_response_wrapper(
-            resource.create_dev_harbor_skill_registry_skill
-        )
-        self.delete_dev_harbor_skill_registry_skill = to_raw_response_wrapper(
-            resource.delete_dev_harbor_skill_registry_skill
-        )
-        self.update_dev_harbor_skill_registry_skill = to_raw_response_wrapper(
-            resource.update_dev_harbor_skill_registry_skill
+
+    @property
+    def skills(self) -> DevWorkstationsSkillRegistriesSkillsWithRawResponse:
+        """The skills API."""
+        return DevWorkstationsSkillRegistriesSkillsWithRawResponse(
+            self._resource.skills
         )

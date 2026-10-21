@@ -82,6 +82,23 @@ class PetiteRequeteTest(unittest.TestCase):
             ],
         )
 
+    def test_list_harbor_tiny_query_limits(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"default_timeout_seconds":-9007199254740993,"max_timeout_seconds":9007199254740993,"min_timeout_seconds":-9007199254740993}',
+        )
+        call(
+            client.petite_requete.list_harbor_tiny_query_limits,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/tiny-query/limits"
+            ],
+        )
+
     def test_list_harbor_tiny_query_queries(self) -> None:
         client, requests = mock(
             200,
@@ -144,6 +161,19 @@ class PetiteRequeteTest(unittest.TestCase):
             ["GET /api/v1/tiny-query/history/3fa85f64-5717-4562-b3fc-2c963f66afa6"],
         )
 
+    def test_cancel_tiny_query_history(self) -> None:
+        client, requests = mock(204, None, "")
+        call(
+            client.petite_requete.cancel_tiny_query_history,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "POST /api/v1/tiny-query/history/3fa85f64-5717-4562-b3fc-2c963f66afa6/cancel"
+            ],
+        )
+
     def test_create_tiny_query_query(self) -> None:
         client, requests = mock(
             200,
@@ -154,7 +184,7 @@ class PetiteRequeteTest(unittest.TestCase):
             client.petite_requete.create_tiny_query_query,
             body=decode(
                 CreateSavedQueryRequest,
-                '{"data_dock_id":"00000000-0000-0000-0000-000000000000","sql_text":"sample","title":"sample"}',
+                '{"data_dock_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","sql_text":"sample","title":"sample"}',
             ),
         )
         self.assertEqual(requests, ["POST /api/v1/tiny-query/queries"])
@@ -231,6 +261,36 @@ class PetiteRequeteTest(unittest.TestCase):
         self.assertEqual(
             requests,
             ["GET /api/v1/tiny-query/results/3fa85f64-5717-4562-b3fc-2c963f66afa6"],
+        )
+
+    def test_create_tiny_query_run(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"query_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","status":"completed"}',
+        )
+        call(
+            client.petite_requete.create_tiny_query_run,
+            body=decode(
+                ExecuteRequest,
+                '{"data_dock_id":"00000000-0000-0000-0000-000000000000","sql":"sample"}',
+            ),
+        )
+        self.assertEqual(requests, ["POST /api/v1/tiny-query/runs"])
+
+    def test_retrieve_tiny_query_run(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"query_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","status":"completed"}',
+        )
+        call(
+            client.petite_requete.retrieve_tiny_query_run,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            ["GET /api/v1/tiny-query/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6"],
         )
 
     def test_retrieve_tiny_query_schema(self) -> None:

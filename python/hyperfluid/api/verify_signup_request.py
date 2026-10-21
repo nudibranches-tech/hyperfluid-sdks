@@ -51,6 +51,7 @@ class AsyncVerifySignupRequest(ApiBaseAsync):
                 path_params={
                     "id": encode_path_param("id", id, "simple", False),
                 },
+                security=[],
                 json_body=to_json_value(
                     VerifySignupRequestBody(
                         code=code,
@@ -108,6 +109,7 @@ class VerifySignupRequest(ApiBaseSync):
                 path_params={
                     "id": encode_path_param("id", id, "simple", False),
                 },
+                security=[],
                 json_body=to_json_value(
                     VerifySignupRequestBody(
                         code=code,

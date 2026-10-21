@@ -62,7 +62,6 @@ class AsyncOrganizations(ApiBaseAsync):
                         "offset": offset,
                     },
                 ),
-                security=[["shared_secret"]],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -163,7 +162,6 @@ class AsyncOrganizations(ApiBaseAsync):
                         "organization_id", organization_id, "simple", False
                     ),
                 },
-                security=[["shared_secret"]],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -237,7 +235,6 @@ class AsyncOrganizations(ApiBaseAsync):
                         "organization_id", organization_id, "simple", False
                     ),
                 },
-                security=[["shared_secret"]],
                 json_body=to_json_value(
                     SetOrganizationLogsRetentionRequestBody(
                         logs_retention_days=logs_retention_days,
@@ -342,7 +339,6 @@ class Organizations(ApiBaseSync):
                         "offset": offset,
                     },
                 ),
-                security=[["shared_secret"]],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -443,7 +439,6 @@ class Organizations(ApiBaseSync):
                         "organization_id", organization_id, "simple", False
                     ),
                 },
-                security=[["shared_secret"]],
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -517,7 +512,6 @@ class Organizations(ApiBaseSync):
                         "organization_id", organization_id, "simple", False
                     ),
                 },
-                security=[["shared_secret"]],
                 json_body=to_json_value(
                     SetOrganizationLogsRetentionRequestBody(
                         logs_retention_days=logs_retention_days,

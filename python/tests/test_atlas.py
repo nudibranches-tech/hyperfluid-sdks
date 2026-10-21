@@ -3,7 +3,7 @@
 import unittest
 from uuid import UUID
 
-from hyperfluid.models import AtlasAssistantRequest, AtlasSaveEntry, AtlasSearchRequest
+from hyperfluid.models import AtlasAssistantRequest, AtlasSearchRequest
 
 from perseid_mock import call, decode, mock
 
@@ -56,46 +56,6 @@ class AtlasTest(unittest.TestCase):
             requests,
             [
                 "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/docs/assistant"
-            ],
-        )
-
-    def test_update_organization_doc_entry(self) -> None:
-        client, requests = mock(
-            200,
-            "application/json",
-            '{"expected_revision":9007199254740993,"kind":"progress","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","owner_id":"00000000-0000-0000-0000-000000000000","revision":9007199254740993,"updated_at":"2023-12-31T23:59:59.999-05:30"}',
-        )
-        call(
-            client.atlas.update_organization_doc_entry,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            body=decode(
-                AtlasSaveEntry,
-                '{"expected_revision":9007199254740993,"kind":"progress"}',
-            ),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/docs/entries/3fa85f64-5717-4562-b3fc-2c963f66afa6"
-            ],
-        )
-
-    def test_list_organization_doc_entry_history(self) -> None:
-        client, requests = mock(
-            200,
-            "application/json",
-            '[{"content":{"expected_revision":9007199254740993,"kind":"collection"},"created_at":"2023-12-31T23:59:59.999-05:30","revision":9007199254740993}]',
-        )
-        call(
-            client.atlas.list_organization_doc_entry_history,
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
-        self.assertEqual(
-            requests,
-            [
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/docs/entries/3fa85f64-5717-4562-b3fc-2c963f66afa6/history"
             ],
         )
 

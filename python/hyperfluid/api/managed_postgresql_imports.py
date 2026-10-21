@@ -24,6 +24,14 @@ from ..models import (
     UploadManagedPostgresqlImportResponse,
 )
 from ..serialization import UNSET, Unset, to_json_value
+from ._pages import (
+    AsyncManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage,
+    ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage,
+)
+from ._pagination import (
+    AsyncPaginator,
+    PagePaging,
+)
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from ._streaming import (
     UploadContent,
@@ -154,7 +162,7 @@ class AsyncManagedPostgresqlImports(ApiBaseAsync):
             )
         )
 
-    async def list_organization_managed_postgresql_imports(
+    def list_organization_managed_postgresql_imports(
         self,
         organization_id: UUID,
         managed_postgresql_id: UUID,
@@ -166,40 +174,60 @@ class AsyncManagedPostgresqlImports(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> ManagedPostgresqlImportsPage:
-        """`GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports`.
+    ) -> AsyncPaginator[
+        ManagedPostgresqlImportResponse,
+        AsyncManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage,
+    ]:
+        """`GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports`: the first page, iterate it for every item.
 
         :param page: Zero-based page index.
         :param limit: Page size (max 50)."""
-        response = await self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "managed_postgresql_id": encode_path_param(
-                        "managed_postgresql_id", managed_postgresql_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "page": page,
-                        "limit": limit,
+
+        async def fetch(page_param: int | None) -> ManagedPostgresqlImportsPage:
+            response = await self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
+                        "managed_postgresql_id": encode_path_param(
+                            "managed_postgresql_id",
+                            managed_postgresql_id,
+                            "simple",
+                            False,
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "page": page_param,
+                            "limit": limit,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
+            )
+            return decode_response(response, ManagedPostgresqlImportsPage)
+
+        paging = PagePaging[
+            ManagedPostgresqlImportsPage, ManagedPostgresqlImportResponse
+        ](
+            items=lambda body: body.data,
+            first_page=0,
+        )
+        return AsyncPaginator(
+            lambda: AsyncManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage._first(
+                fetch, page, paging
             )
         )
-        return decode_response(response, ManagedPostgresqlImportsPage)
 
     async def imports_abort_multipart_organization_managed_postgresql(
         self,
@@ -618,40 +646,57 @@ class ManagedPostgresqlImports(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> ManagedPostgresqlImportsPage:
-        """`GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports`.
+    ) -> ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage:
+        """`GET /api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports`: the first page, iterate it for every item.
 
         :param page: Zero-based page index.
         :param limit: Page size (max 50)."""
-        response = self._request(
-            ApiRequest(
-                method="get",
-                path="/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports",
-                path_params={
-                    "organization_id": encode_path_param(
-                        "organization_id", organization_id, "simple", False
-                    ),
-                    "managed_postgresql_id": encode_path_param(
-                        "managed_postgresql_id", managed_postgresql_id, "simple", False
-                    ),
-                },
-                query_params=serialize_query_params(
-                    {
-                        "page": page,
-                        "limit": limit,
+
+        def fetch(page_param: int | None) -> ManagedPostgresqlImportsPage:
+            response = self._request(
+                ApiRequest(
+                    method="get",
+                    path="/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports",
+                    path_params={
+                        "organization_id": encode_path_param(
+                            "organization_id", organization_id, "simple", False
+                        ),
+                        "managed_postgresql_id": encode_path_param(
+                            "managed_postgresql_id",
+                            managed_postgresql_id,
+                            "simple",
+                            False,
+                        ),
                     },
-                ),
-                error_types={
-                    "default": _models.ApiErrorBody,
-                },
-                extra_headers=extra_headers,
-                extra_query=extra_query,
-                extra_body=extra_body,
-                timeout=timeout,
-                max_retries=max_retries,
+                    query_params=serialize_query_params(
+                        {
+                            "page": page_param,
+                            "limit": limit,
+                        },
+                    ),
+                    error_types={
+                        "default": _models.ApiErrorBody,
+                    },
+                    extra_headers=extra_headers,
+                    extra_query=extra_query,
+                    extra_body=extra_body,
+                    timeout=timeout,
+                    max_retries=max_retries,
+                )
+            )
+            return decode_response(response, ManagedPostgresqlImportsPage)
+
+        paging = PagePaging[
+            ManagedPostgresqlImportsPage, ManagedPostgresqlImportResponse
+        ](
+            items=lambda body: body.data,
+            first_page=0,
+        )
+        return (
+            ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage._first(
+                fetch, page, paging
             )
         )
-        return decode_response(response, ManagedPostgresqlImportsPage)
 
     def imports_abort_multipart_organization_managed_postgresql(
         self,

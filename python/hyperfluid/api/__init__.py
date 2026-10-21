@@ -38,21 +38,84 @@ from ._streaming import (
 from .client import AsyncHyperfluid, Hyperfluid
 
 if t.TYPE_CHECKING:
+    from ._pages import (
+        AsyncAuditLogsGetAuditLogHandlerPage,
+        AsyncAuditLogsGetAuditLogsHandlerPage,
+        AsyncAuditLogsSecurityDecisionsListPage,
+        AsyncContainerAppsGitSourceContainerAppsImageSourceListSyncsPage,
+        AsyncIcebergOptimizeListDataContainerOptimizeHistoryPage,
+        AsyncLlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage,
+        AsyncManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage,
+        AsyncManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage,
+        AsyncModelCatalogRetrievePage,
+        AsyncMonitoringBifrostListEventsPage,
+        AsyncOntologyObjectTypesInstancesListPage,
+        AsyncOntologyObjectTypesInstancesRetrieveLinkPage,
+        AsyncPetiteRequeteListHarborTinyQueryHistoryPage,
+        AsyncPetiteRequeteListHarborTinyQueryQueriesPage,
+        AsyncPipelinesListPage,
+        AsyncSecretsListPage,
+        AsyncVirtualMachinesListPage,
+        AsyncVirtualMachineUsersListOrganizationVirtualMachineUsersPage,
+        AuditLogsGetAuditLogHandlerPage,
+        AuditLogsGetAuditLogsHandlerPage,
+        AuditLogsSecurityDecisionsListPage,
+        ContainerAppsGitSourceContainerAppsImageSourceListSyncsPage,
+        IcebergOptimizeListDataContainerOptimizeHistoryPage,
+        LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage,
+        ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage,
+        ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage,
+        ModelCatalogRetrievePage,
+        MonitoringBifrostListEventsPage,
+        OntologyObjectTypesInstancesListPage,
+        OntologyObjectTypesInstancesRetrieveLinkPage,
+        PetiteRequeteListHarborTinyQueryHistoryPage,
+        PetiteRequeteListHarborTinyQueryQueriesPage,
+        PipelinesListPage,
+        SecretsListPage,
+        VirtualMachinesListPage,
+        VirtualMachineUsersListOrganizationVirtualMachineUsersPage,
+    )
     from .accept_invitation import AcceptInvitation, AsyncAcceptInvitation
     from .ai_agents import AiAgents, AsyncAiAgents
+    from .ai_agents_sessions import AiAgentsSessions, AsyncAiAgentsSessions
     from .airflow_connections import AirflowConnections, AsyncAirflowConnections
     from .airflows import Airflows, AsyncAirflows
+    from .airflows_pods import AirflowsPods, AsyncAirflowsPods
     from .alert_rules import AlertRules, AsyncAlertRules
+    from .alert_rules_rules import AlertRulesRules, AsyncAlertRulesRules
     from .alerting_settings import AlertingSettings, AsyncAlertingSettings
+    from .alerting_settings_bindings import (
+        AlertingSettingsBindings,
+        AsyncAlertingSettingsBindings,
+    )
+    from .alerting_settings_channels import (
+        AlertingSettingsChannels,
+        AsyncAlertingSettingsChannels,
+    )
+    from .alerting_settings_thresholds import (
+        AlertingSettingsThresholds,
+        AsyncAlertingSettingsThresholds,
+    )
     from .api_keys import ApiKeys, AsyncApiKeys
     from .app_instances import AppInstances, AsyncAppInstances
     from .app_templates import AppTemplates, AsyncAppTemplates
     from .atlas import AsyncAtlas, Atlas
+    from .atlas_entries import AsyncAtlasEntries, AtlasEntries
     from .audit_logs import AsyncAuditLogs, AuditLogs
+    from .audit_logs_security_decisions import (
+        AsyncAuditLogsSecurityDecisions,
+        AuditLogsSecurityDecisions,
+    )
     from .authorization import AsyncAuthorization, Authorization
     from .backup_targets import AsyncBackupTargets, BackupTargets
     from .bifrost import AsyncBifrost, Bifrost
     from .buckets import AsyncBuckets, Buckets
+    from .buckets_archive_operations import (
+        AsyncBucketsArchiveOperations,
+        BucketsArchiveOperations,
+    )
+    from .buckets_objects import AsyncBucketsObjects, BucketsObjects
     from .changelogs import AsyncChangelogs, Changelogs
     from .check_name_availability import (
         AsyncCheckNameAvailability,
@@ -63,6 +126,28 @@ if t.TYPE_CHECKING:
     from .compute_docks import AsyncComputeDocks, ComputeDocks
     from .console_config import AsyncConsoleConfig, ConsoleConfig
     from .container_apps import AsyncContainerApps, ContainerApps
+    from .container_apps_crd import AsyncContainerAppsCrd, ContainerAppsCrd
+    from .container_apps_git_source import (
+        AsyncContainerAppsGitSource,
+        ContainerAppsGitSource,
+    )
+    from .container_apps_git_source_container_apps import (
+        AsyncContainerAppsGitSourceContainerApps,
+        ContainerAppsGitSourceContainerApps,
+    )
+    from .container_apps_git_source_container_apps_image_source import (
+        AsyncContainerAppsGitSourceContainerAppsImageSource,
+        ContainerAppsGitSourceContainerAppsImageSource,
+    )
+    from .container_apps_git_source_harbors import (
+        AsyncContainerAppsGitSourceHarbors,
+        ContainerAppsGitSourceHarbors,
+    )
+    from .container_apps_git_source_harbors_container_apps import (
+        AsyncContainerAppsGitSourceHarborsContainerApps,
+        ContainerAppsGitSourceHarborsContainerApps,
+    )
+    from .container_apps_pods import AsyncContainerAppsPods, ContainerAppsPods
     from .converters import (
         AsyncConverters,
         Converters,
@@ -79,14 +164,35 @@ if t.TYPE_CHECKING:
     )
     from .create_invitation import AsyncCreateInvitation, CreateInvitation
     from .create_signup_request import AsyncCreateSignupRequest, CreateSignupRequest
-    from .dagsters import AsyncDagsters, Dagsters
     from .dashboards import AsyncDashboards, Dashboards
+    from .dashboards_versions import AsyncDashboardsVersions, DashboardsVersions
     from .data_docks import AsyncDataDocks, DataDocks
+    from .data_docks_catalog import AsyncDataDocksCatalog, DataDocksCatalog
     from .decline_invitation import AsyncDeclineInvitation, DeclineInvitation
     from .dev_workstations import AsyncDevWorkstations, DevWorkstations
     from .dev_workstations_agent_chat import (
         AsyncDevWorkstationsAgentChat,
         DevWorkstationsAgentChat,
+    )
+    from .dev_workstations_agent_chat_permission_policy import (
+        AsyncDevWorkstationsAgentChatPermissionPolicy,
+        DevWorkstationsAgentChatPermissionPolicy,
+    )
+    from .dev_workstations_agent_chat_questions import (
+        AsyncDevWorkstationsAgentChatQuestions,
+        DevWorkstationsAgentChatQuestions,
+    )
+    from .dev_workstations_agent_chat_sessions import (
+        AsyncDevWorkstationsAgentChatSessions,
+        DevWorkstationsAgentChatSessions,
+    )
+    from .dev_workstations_agent_chat_sessions_messages import (
+        AsyncDevWorkstationsAgentChatSessionsMessages,
+        DevWorkstationsAgentChatSessionsMessages,
+    )
+    from .dev_workstations_agent_chat_workspaces import (
+        AsyncDevWorkstationsAgentChatWorkspaces,
+        DevWorkstationsAgentChatWorkspaces,
     )
     from .dev_workstations_ai import AsyncDevWorkstationsAi, DevWorkstationsAi
     from .dev_workstations_audit import AsyncDevWorkstationsAudit, DevWorkstationsAudit
@@ -128,6 +234,14 @@ if t.TYPE_CHECKING:
         AsyncDevWorkstationsSkillRegistries,
         DevWorkstationsSkillRegistries,
     )
+    from .dev_workstations_skill_registries_skills import (
+        AsyncDevWorkstationsSkillRegistriesSkills,
+        DevWorkstationsSkillRegistriesSkills,
+    )
+    from .dev_workstations_terminals import (
+        AsyncDevWorkstationsTerminals,
+        DevWorkstationsTerminals,
+    )
     from .domain_verifications import AsyncDomainVerifications, DomainVerifications
     from .faker_create_schema import AsyncFakerCreateSchema, FakerCreateSchema
     from .faker_create_table import AsyncFakerCreateTable, FakerCreateTable
@@ -157,6 +271,7 @@ if t.TYPE_CHECKING:
     from .git_hub_runners import AsyncGitHubRunners, GitHubRunners
     from .handlers import AsyncHandlers, Handlers
     from .harbors import AsyncHarbors, Harbors
+    from .harbors_crd import AsyncHarborsCrd, HarborsCrd
     from .hf_key_value_caches import AsyncHfKeyValueCaches, HfKeyValueCaches
     from .iceberg_create_iceberg_data_container import (
         AsyncIcebergCreateIcebergDataContainer,
@@ -177,7 +292,9 @@ if t.TYPE_CHECKING:
     )
     from .iceberg_get_tables import AsyncIcebergGetTables, IcebergGetTables
     from .iceberg_health import AsyncIcebergHealth, IcebergHealth
+    from .iceberg_health_scan_api import AsyncIcebergHealthScanApi, IcebergHealthScanApi
     from .iceberg_optimize import AsyncIcebergOptimize, IcebergOptimize
+    from .iceberg_optimize_runs import AsyncIcebergOptimizeRuns, IcebergOptimizeRuns
     from .identity_providers import AsyncIdentityProviders, IdentityProviders
     from .kafka_services import AsyncKafkaServices, KafkaServices
     from .kafka_topics import AsyncKafkaTopics, KafkaTopics
@@ -187,7 +304,20 @@ if t.TYPE_CHECKING:
     )
     from .list_invitations import AsyncListInvitations, ListInvitations
     from .llm_credits import AsyncLlmCredits, LlmCredits
+    from .llm_credits_budgets import AsyncLlmCreditsBudgets, LlmCreditsBudgets
     from .managed_postgre_sq_ls import AsyncManagedPostgreSqLs, ManagedPostgreSqLs
+    from .managed_postgre_sq_ls_harbors import (
+        AsyncManagedPostgreSqLsHarbors,
+        ManagedPostgreSqLsHarbors,
+    )
+    from .managed_postgre_sq_ls_harbors_managed_postgresqls import (
+        AsyncManagedPostgreSqLsHarborsManagedPostgresqls,
+        ManagedPostgreSqLsHarborsManagedPostgresqls,
+    )
+    from .managed_postgre_sq_ls_managed_postgresqls import (
+        AsyncManagedPostgreSqLsManagedPostgresqls,
+        ManagedPostgreSqLsManagedPostgresqls,
+    )
     from .managed_postgre_sql_users import (
         AsyncManagedPostgreSqlUsers,
         ManagedPostgreSqlUsers,
@@ -203,16 +333,73 @@ if t.TYPE_CHECKING:
     from .model_catalog import AsyncModelCatalog, ModelCatalog
     from .model_serving import AsyncModelServing, ModelServing
     from .monitoring import AsyncMonitoring, Monitoring
-    from .newsletter import AsyncNewsletter, Newsletter
+    from .monitoring_bifrost import AsyncMonitoringBifrost, MonitoringBifrost
+    from .monitoring_compute_docks import (
+        AsyncMonitoringComputeDocks,
+        MonitoringComputeDocks,
+    )
+    from .monitoring_container_apps import (
+        AsyncMonitoringContainerApps,
+        MonitoringContainerApps,
+    )
+    from .monitoring_container_apps_custom_metrics import (
+        AsyncMonitoringContainerAppsCustomMetrics,
+        MonitoringContainerAppsCustomMetrics,
+    )
+    from .monitoring_data_docks import AsyncMonitoringDataDocks, MonitoringDataDocks
+    from .monitoring_dev_workstations import (
+        AsyncMonitoringDevWorkstations,
+        MonitoringDevWorkstations,
+    )
+    from .monitoring_harbors import AsyncMonitoringHarbors, MonitoringHarbors
+    from .monitoring_harbors_github_runners import (
+        AsyncMonitoringHarborsGithubRunners,
+        MonitoringHarborsGithubRunners,
+    )
+    from .monitoring_hf_key_value_caches import (
+        AsyncMonitoringHfKeyValueCaches,
+        MonitoringHfKeyValueCaches,
+    )
+    from .monitoring_kafka_services import (
+        AsyncMonitoringKafkaServices,
+        MonitoringKafkaServices,
+    )
+    from .monitoring_managed_postgresqls import (
+        AsyncMonitoringManagedPostgresqls,
+        MonitoringManagedPostgresqls,
+    )
+    from .monitoring_model_servings import (
+        AsyncMonitoringModelServings,
+        MonitoringModelServings,
+    )
     from .nextflow import AsyncNextflow, Nextflow
+    from .nextflow_runs import AsyncNextflowRuns, NextflowRuns
+    from .nextflow_runs_tasks import AsyncNextflowRunsTasks, NextflowRunsTasks
     from .ontology import AsyncOntology, Ontology
+    from .ontology_action_types import AsyncOntologyActionTypes, OntologyActionTypes
+    from .ontology_link_types import AsyncOntologyLinkTypes, OntologyLinkTypes
+    from .ontology_object_types import AsyncOntologyObjectTypes, OntologyObjectTypes
+    from .ontology_object_types_instances import (
+        AsyncOntologyObjectTypesInstances,
+        OntologyObjectTypesInstances,
+    )
+    from .ontology_properties import AsyncOntologyProperties, OntologyProperties
     from .open_data import AsyncOpenData, OpenData
     from .org_storage import AsyncOrgStorage, OrgStorage
+    from .org_storage_harbors import AsyncOrgStorageHarbors, OrgStorageHarbors
+    from .org_storage_harbors_zones import (
+        AsyncOrgStorageHarborsZones,
+        OrgStorageHarborsZones,
+    )
+    from .org_storage_zones import AsyncOrgStorageZones, OrgStorageZones
     from .organization_features import AsyncOrganizationFeatures, OrganizationFeatures
     from .organizations import AsyncOrganizations, Organizations
     from .orgs import AsyncOrgs, Orgs
+    from .orgs_data_docks import AsyncOrgsDataDocks, OrgsDataDocks
     from .petite_requete import AsyncPetiteRequete, PetiteRequete
     from .pipelines import AsyncPipelines, Pipelines
+    from .pipelines_runs import AsyncPipelinesRuns, PipelinesRuns
+    from .pipelines_stats_api import AsyncPipelinesStatsApi, PipelinesStatsApi
     from .postgresql_create_postgresql_data_container import (
         AsyncPostgresqlCreatePostgresqlDataContainer,
         PostgresqlCreatePostgresqlDataContainer,
@@ -225,17 +412,35 @@ if t.TYPE_CHECKING:
     from .redeem_invitation import AsyncRedeemInvitation, RedeemInvitation
     from .register_invitation import AsyncRegisterInvitation, RegisterInvitation
     from .registries import AsyncRegistries, Registries
-    from .registry import AsyncRegistry, Registry
     from .registry_projects import AsyncRegistryProjects, RegistryProjects
     from .registry_views import AsyncRegistryViews, RegistryViews
+    from .registry_views_projects import (
+        AsyncRegistryViewsProjects,
+        RegistryViewsProjects,
+    )
+    from .registry_views_projects_images import (
+        AsyncRegistryViewsProjectsImages,
+        RegistryViewsProjectsImages,
+    )
     from .resend_invitation import AsyncResendInvitation, ResendInvitation
     from .revoke_invitation import AsyncRevokeInvitation, RevokeInvitation
     from .s3_long_lived_keys import AsyncS3LongLivedKeys, S3LongLivedKeys
+    from .s3_long_lived_keys_s3_keys import (
+        AsyncS3LongLivedKeysS3Keys,
+        S3LongLivedKeysS3Keys,
+    )
     from .s3_sessions import AsyncS3Sessions, S3Sessions
     from .sapience_resources import AsyncSapienceResources, SapienceResources
     from .secrets import AsyncSecrets, Secrets
     from .security import AsyncSecurity, Security
+    from .security_policies import AsyncSecurityPolicies, SecurityPolicies
+    from .security_settings import AsyncSecuritySettings, SecuritySettings
     from .service_accounts import AsyncServiceAccounts, ServiceAccounts
+    from .service_accounts_attributes import (
+        AsyncServiceAccountsAttributes,
+        ServiceAccountsAttributes,
+    )
+    from .service_accounts_crd import AsyncServiceAccountsCrd, ServiceAccountsCrd
     from .service_links import AsyncServiceLinks, ServiceLinks
     from .shared_models import AsyncSharedModels, SharedModels
     from .super_catalog_exposure_handlers import (
@@ -243,6 +448,10 @@ if t.TYPE_CHECKING:
         SuperCatalogExposureHandlers,
     )
     from .super_catalog_handlers import AsyncSuperCatalogHandlers, SuperCatalogHandlers
+    from .super_data_access_handlers import (
+        AsyncSuperDataAccessHandlers,
+        SuperDataAccessHandlers,
+    )
     from .super_internet_exposure_handlers import (
         AsyncSuperInternetExposureHandlers,
         SuperInternetExposureHandlers,
@@ -257,14 +466,30 @@ if t.TYPE_CHECKING:
     )
     from .super_search_handlers import AsyncSuperSearchHandlers, SuperSearchHandlers
     from .support import AsyncSupport, Support
+    from .support_tickets import AsyncSupportTickets, SupportTickets
+    from .support_tickets_messages import (
+        AsyncSupportTicketsMessages,
+        SupportTicketsMessages,
+    )
     from .table_classifications import AsyncTableClassifications, TableClassifications
     from .terraform_registry import AsyncTerraformRegistry, TerraformRegistry
     from .token_usage import AsyncTokenUsage, TokenUsage
+    from .token_usage_timeseries import AsyncTokenUsageTimeseries, TokenUsageTimeseries
     from .trino_connectors import AsyncTrinoConnectors, TrinoConnectors
     from .unified_catalog import AsyncUnifiedCatalog, UnifiedCatalog
     from .user_attributes import AsyncUserAttributes, UserAttributes
     from .verify_signup_request import AsyncVerifySignupRequest, VerifySignupRequest
+    from .virtual_machine_users import AsyncVirtualMachineUsers, VirtualMachineUsers
+    from .virtual_machines import AsyncVirtualMachines, VirtualMachines
     from .workload_security import AsyncWorkloadSecurity, WorkloadSecurity
+    from .workload_security_settings import (
+        AsyncWorkloadSecuritySettings,
+        WorkloadSecuritySettings,
+    )
+    from .workload_security_workloads import (
+        AsyncWorkloadSecurityWorkloads,
+        WorkloadSecurityWorkloads,
+    )
     from .workstation_templates import AsyncWorkstationTemplates, WorkstationTemplates
 
 # Each resource's module is imported the first time it is used.
@@ -273,14 +498,26 @@ _MODULES: dict[str, str] = {
     "AcceptInvitation": "accept_invitation",
     "AsyncAiAgents": "ai_agents",
     "AiAgents": "ai_agents",
+    "AsyncAiAgentsSessions": "ai_agents_sessions",
+    "AiAgentsSessions": "ai_agents_sessions",
     "AsyncAirflowConnections": "airflow_connections",
     "AirflowConnections": "airflow_connections",
     "AsyncAirflows": "airflows",
     "Airflows": "airflows",
+    "AsyncAirflowsPods": "airflows_pods",
+    "AirflowsPods": "airflows_pods",
     "AsyncAlertRules": "alert_rules",
     "AlertRules": "alert_rules",
+    "AsyncAlertRulesRules": "alert_rules_rules",
+    "AlertRulesRules": "alert_rules_rules",
     "AsyncAlertingSettings": "alerting_settings",
     "AlertingSettings": "alerting_settings",
+    "AsyncAlertingSettingsBindings": "alerting_settings_bindings",
+    "AlertingSettingsBindings": "alerting_settings_bindings",
+    "AsyncAlertingSettingsChannels": "alerting_settings_channels",
+    "AlertingSettingsChannels": "alerting_settings_channels",
+    "AsyncAlertingSettingsThresholds": "alerting_settings_thresholds",
+    "AlertingSettingsThresholds": "alerting_settings_thresholds",
     "AsyncApiKeys": "api_keys",
     "ApiKeys": "api_keys",
     "AsyncAppInstances": "app_instances",
@@ -289,8 +526,12 @@ _MODULES: dict[str, str] = {
     "AppTemplates": "app_templates",
     "AsyncAtlas": "atlas",
     "Atlas": "atlas",
+    "AsyncAtlasEntries": "atlas_entries",
+    "AtlasEntries": "atlas_entries",
     "AsyncAuditLogs": "audit_logs",
     "AuditLogs": "audit_logs",
+    "AsyncAuditLogsSecurityDecisions": "audit_logs_security_decisions",
+    "AuditLogsSecurityDecisions": "audit_logs_security_decisions",
     "AsyncAuthorization": "authorization",
     "Authorization": "authorization",
     "AsyncBackupTargets": "backup_targets",
@@ -299,6 +540,10 @@ _MODULES: dict[str, str] = {
     "Bifrost": "bifrost",
     "AsyncBuckets": "buckets",
     "Buckets": "buckets",
+    "AsyncBucketsArchiveOperations": "buckets_archive_operations",
+    "BucketsArchiveOperations": "buckets_archive_operations",
+    "AsyncBucketsObjects": "buckets_objects",
+    "BucketsObjects": "buckets_objects",
     "AsyncChangelogs": "changelogs",
     "Changelogs": "changelogs",
     "AsyncCheckNameAvailability": "check_name_availability",
@@ -313,6 +558,20 @@ _MODULES: dict[str, str] = {
     "ConsoleConfig": "console_config",
     "AsyncContainerApps": "container_apps",
     "ContainerApps": "container_apps",
+    "AsyncContainerAppsCrd": "container_apps_crd",
+    "ContainerAppsCrd": "container_apps_crd",
+    "AsyncContainerAppsPods": "container_apps_pods",
+    "ContainerAppsPods": "container_apps_pods",
+    "AsyncContainerAppsGitSource": "container_apps_git_source",
+    "ContainerAppsGitSource": "container_apps_git_source",
+    "AsyncContainerAppsGitSourceContainerApps": "container_apps_git_source_container_apps",
+    "ContainerAppsGitSourceContainerApps": "container_apps_git_source_container_apps",
+    "AsyncContainerAppsGitSourceContainerAppsImageSource": "container_apps_git_source_container_apps_image_source",
+    "ContainerAppsGitSourceContainerAppsImageSource": "container_apps_git_source_container_apps_image_source",
+    "AsyncContainerAppsGitSourceHarbors": "container_apps_git_source_harbors",
+    "ContainerAppsGitSourceHarbors": "container_apps_git_source_harbors",
+    "AsyncContainerAppsGitSourceHarborsContainerApps": "container_apps_git_source_harbors_container_apps",
+    "ContainerAppsGitSourceHarborsContainerApps": "container_apps_git_source_harbors_container_apps",
     "AsyncConverters": "converters",
     "Converters": "converters",
     "ConvertersFilePreviewBody": "converters",
@@ -325,18 +584,32 @@ _MODULES: dict[str, str] = {
     "CreateInvitation": "create_invitation",
     "AsyncCreateSignupRequest": "create_signup_request",
     "CreateSignupRequest": "create_signup_request",
-    "AsyncDagsters": "dagsters",
-    "Dagsters": "dagsters",
     "AsyncDashboards": "dashboards",
     "Dashboards": "dashboards",
+    "AsyncDashboardsVersions": "dashboards_versions",
+    "DashboardsVersions": "dashboards_versions",
     "AsyncDataDocks": "data_docks",
     "DataDocks": "data_docks",
+    "AsyncDataDocksCatalog": "data_docks_catalog",
+    "DataDocksCatalog": "data_docks_catalog",
     "AsyncDeclineInvitation": "decline_invitation",
     "DeclineInvitation": "decline_invitation",
     "AsyncDevWorkstations": "dev_workstations",
     "DevWorkstations": "dev_workstations",
+    "AsyncDevWorkstationsTerminals": "dev_workstations_terminals",
+    "DevWorkstationsTerminals": "dev_workstations_terminals",
     "AsyncDevWorkstationsAgentChat": "dev_workstations_agent_chat",
     "DevWorkstationsAgentChat": "dev_workstations_agent_chat",
+    "AsyncDevWorkstationsAgentChatPermissionPolicy": "dev_workstations_agent_chat_permission_policy",
+    "DevWorkstationsAgentChatPermissionPolicy": "dev_workstations_agent_chat_permission_policy",
+    "AsyncDevWorkstationsAgentChatQuestions": "dev_workstations_agent_chat_questions",
+    "DevWorkstationsAgentChatQuestions": "dev_workstations_agent_chat_questions",
+    "AsyncDevWorkstationsAgentChatSessions": "dev_workstations_agent_chat_sessions",
+    "DevWorkstationsAgentChatSessions": "dev_workstations_agent_chat_sessions",
+    "AsyncDevWorkstationsAgentChatSessionsMessages": "dev_workstations_agent_chat_sessions_messages",
+    "DevWorkstationsAgentChatSessionsMessages": "dev_workstations_agent_chat_sessions_messages",
+    "AsyncDevWorkstationsAgentChatWorkspaces": "dev_workstations_agent_chat_workspaces",
+    "DevWorkstationsAgentChatWorkspaces": "dev_workstations_agent_chat_workspaces",
     "AsyncDevWorkstationsAi": "dev_workstations_ai",
     "DevWorkstationsAi": "dev_workstations_ai",
     "AsyncDevWorkstationsAudit": "dev_workstations_audit",
@@ -363,6 +636,8 @@ _MODULES: dict[str, str] = {
     "DevWorkstationsScm": "dev_workstations_scm",
     "AsyncDevWorkstationsSkillRegistries": "dev_workstations_skill_registries",
     "DevWorkstationsSkillRegistries": "dev_workstations_skill_registries",
+    "AsyncDevWorkstationsSkillRegistriesSkills": "dev_workstations_skill_registries_skills",
+    "DevWorkstationsSkillRegistriesSkills": "dev_workstations_skill_registries_skills",
     "AsyncDomainVerifications": "domain_verifications",
     "DomainVerifications": "domain_verifications",
     "AsyncFakerCreateSchema": "faker_create_schema",
@@ -403,6 +678,8 @@ _MODULES: dict[str, str] = {
     "Handlers": "handlers",
     "AsyncHarbors": "harbors",
     "Harbors": "harbors",
+    "AsyncHarborsCrd": "harbors_crd",
+    "HarborsCrd": "harbors_crd",
     "AsyncHfKeyValueCaches": "hf_key_value_caches",
     "HfKeyValueCaches": "hf_key_value_caches",
     "AsyncIcebergCreateIcebergDataContainer": "iceberg_create_iceberg_data_container",
@@ -425,8 +702,12 @@ _MODULES: dict[str, str] = {
     "IcebergGetTables": "iceberg_get_tables",
     "AsyncIcebergHealth": "iceberg_health",
     "IcebergHealth": "iceberg_health",
+    "AsyncIcebergHealthScanApi": "iceberg_health_scan_api",
+    "IcebergHealthScanApi": "iceberg_health_scan_api",
     "AsyncIcebergOptimize": "iceberg_optimize",
     "IcebergOptimize": "iceberg_optimize",
+    "AsyncIcebergOptimizeRuns": "iceberg_optimize_runs",
+    "IcebergOptimizeRuns": "iceberg_optimize_runs",
     "AsyncIdentityProviders": "identity_providers",
     "IdentityProviders": "identity_providers",
     "AsyncKafkaServices": "kafka_services",
@@ -439,8 +720,16 @@ _MODULES: dict[str, str] = {
     "ListInvitations": "list_invitations",
     "AsyncLlmCredits": "llm_credits",
     "LlmCredits": "llm_credits",
+    "AsyncLlmCreditsBudgets": "llm_credits_budgets",
+    "LlmCreditsBudgets": "llm_credits_budgets",
     "AsyncManagedPostgreSqLs": "managed_postgre_sq_ls",
     "ManagedPostgreSqLs": "managed_postgre_sq_ls",
+    "AsyncManagedPostgreSqLsHarbors": "managed_postgre_sq_ls_harbors",
+    "ManagedPostgreSqLsHarbors": "managed_postgre_sq_ls_harbors",
+    "AsyncManagedPostgreSqLsHarborsManagedPostgresqls": "managed_postgre_sq_ls_harbors_managed_postgresqls",
+    "ManagedPostgreSqLsHarborsManagedPostgresqls": "managed_postgre_sq_ls_harbors_managed_postgresqls",
+    "AsyncManagedPostgreSqLsManagedPostgresqls": "managed_postgre_sq_ls_managed_postgresqls",
+    "ManagedPostgreSqLsManagedPostgresqls": "managed_postgre_sq_ls_managed_postgresqls",
     "AsyncManagedPostgreSqlUsers": "managed_postgre_sql_users",
     "ManagedPostgreSqlUsers": "managed_postgre_sql_users",
     "AsyncManagedPostgresqlBackups": "managed_postgresql_backups",
@@ -453,26 +742,74 @@ _MODULES: dict[str, str] = {
     "ModelServing": "model_serving",
     "AsyncMonitoring": "monitoring",
     "Monitoring": "monitoring",
-    "AsyncNewsletter": "newsletter",
-    "Newsletter": "newsletter",
+    "AsyncMonitoringBifrost": "monitoring_bifrost",
+    "MonitoringBifrost": "monitoring_bifrost",
+    "AsyncMonitoringComputeDocks": "monitoring_compute_docks",
+    "MonitoringComputeDocks": "monitoring_compute_docks",
+    "AsyncMonitoringContainerApps": "monitoring_container_apps",
+    "MonitoringContainerApps": "monitoring_container_apps",
+    "AsyncMonitoringContainerAppsCustomMetrics": "monitoring_container_apps_custom_metrics",
+    "MonitoringContainerAppsCustomMetrics": "monitoring_container_apps_custom_metrics",
+    "AsyncMonitoringDataDocks": "monitoring_data_docks",
+    "MonitoringDataDocks": "monitoring_data_docks",
+    "AsyncMonitoringDevWorkstations": "monitoring_dev_workstations",
+    "MonitoringDevWorkstations": "monitoring_dev_workstations",
+    "AsyncMonitoringHarbors": "monitoring_harbors",
+    "MonitoringHarbors": "monitoring_harbors",
+    "AsyncMonitoringHarborsGithubRunners": "monitoring_harbors_github_runners",
+    "MonitoringHarborsGithubRunners": "monitoring_harbors_github_runners",
+    "AsyncMonitoringHfKeyValueCaches": "monitoring_hf_key_value_caches",
+    "MonitoringHfKeyValueCaches": "monitoring_hf_key_value_caches",
+    "AsyncMonitoringKafkaServices": "monitoring_kafka_services",
+    "MonitoringKafkaServices": "monitoring_kafka_services",
+    "AsyncMonitoringManagedPostgresqls": "monitoring_managed_postgresqls",
+    "MonitoringManagedPostgresqls": "monitoring_managed_postgresqls",
+    "AsyncMonitoringModelServings": "monitoring_model_servings",
+    "MonitoringModelServings": "monitoring_model_servings",
     "AsyncNextflow": "nextflow",
     "Nextflow": "nextflow",
+    "AsyncNextflowRuns": "nextflow_runs",
+    "NextflowRuns": "nextflow_runs",
+    "AsyncNextflowRunsTasks": "nextflow_runs_tasks",
+    "NextflowRunsTasks": "nextflow_runs_tasks",
     "AsyncOntology": "ontology",
     "Ontology": "ontology",
+    "AsyncOntologyActionTypes": "ontology_action_types",
+    "OntologyActionTypes": "ontology_action_types",
+    "AsyncOntologyLinkTypes": "ontology_link_types",
+    "OntologyLinkTypes": "ontology_link_types",
+    "AsyncOntologyObjectTypes": "ontology_object_types",
+    "OntologyObjectTypes": "ontology_object_types",
+    "AsyncOntologyObjectTypesInstances": "ontology_object_types_instances",
+    "OntologyObjectTypesInstances": "ontology_object_types_instances",
+    "AsyncOntologyProperties": "ontology_properties",
+    "OntologyProperties": "ontology_properties",
     "AsyncOpenData": "open_data",
     "OpenData": "open_data",
     "AsyncOrgStorage": "org_storage",
     "OrgStorage": "org_storage",
+    "AsyncOrgStorageHarbors": "org_storage_harbors",
+    "OrgStorageHarbors": "org_storage_harbors",
+    "AsyncOrgStorageHarborsZones": "org_storage_harbors_zones",
+    "OrgStorageHarborsZones": "org_storage_harbors_zones",
+    "AsyncOrgStorageZones": "org_storage_zones",
+    "OrgStorageZones": "org_storage_zones",
     "AsyncOrganizationFeatures": "organization_features",
     "OrganizationFeatures": "organization_features",
     "AsyncOrganizations": "organizations",
     "Organizations": "organizations",
     "AsyncOrgs": "orgs",
     "Orgs": "orgs",
+    "AsyncOrgsDataDocks": "orgs_data_docks",
+    "OrgsDataDocks": "orgs_data_docks",
     "AsyncPetiteRequete": "petite_requete",
     "PetiteRequete": "petite_requete",
     "AsyncPipelines": "pipelines",
     "Pipelines": "pipelines",
+    "AsyncPipelinesRuns": "pipelines_runs",
+    "PipelinesRuns": "pipelines_runs",
+    "AsyncPipelinesStatsApi": "pipelines_stats_api",
+    "PipelinesStatsApi": "pipelines_stats_api",
     "AsyncPostgresqlCreatePostgresqlDataContainer": "postgresql_create_postgresql_data_container",
     "PostgresqlCreatePostgresqlDataContainer": "postgresql_create_postgresql_data_container",
     "AsyncPostgresqlGetPostgresqlDataContainer": "postgresql_get_postgresql_data_container",
@@ -485,18 +822,22 @@ _MODULES: dict[str, str] = {
     "RegisterInvitation": "register_invitation",
     "AsyncRegistries": "registries",
     "Registries": "registries",
-    "AsyncRegistry": "registry",
-    "Registry": "registry",
     "AsyncRegistryProjects": "registry_projects",
     "RegistryProjects": "registry_projects",
     "AsyncRegistryViews": "registry_views",
     "RegistryViews": "registry_views",
+    "AsyncRegistryViewsProjects": "registry_views_projects",
+    "RegistryViewsProjects": "registry_views_projects",
+    "AsyncRegistryViewsProjectsImages": "registry_views_projects_images",
+    "RegistryViewsProjectsImages": "registry_views_projects_images",
     "AsyncResendInvitation": "resend_invitation",
     "ResendInvitation": "resend_invitation",
     "AsyncRevokeInvitation": "revoke_invitation",
     "RevokeInvitation": "revoke_invitation",
     "AsyncS3LongLivedKeys": "s3_long_lived_keys",
     "S3LongLivedKeys": "s3_long_lived_keys",
+    "AsyncS3LongLivedKeysS3Keys": "s3_long_lived_keys_s3_keys",
+    "S3LongLivedKeysS3Keys": "s3_long_lived_keys_s3_keys",
     "AsyncS3Sessions": "s3_sessions",
     "S3Sessions": "s3_sessions",
     "AsyncSapienceResources": "sapience_resources",
@@ -505,8 +846,16 @@ _MODULES: dict[str, str] = {
     "Secrets": "secrets",
     "AsyncSecurity": "security",
     "Security": "security",
+    "AsyncSecuritySettings": "security_settings",
+    "SecuritySettings": "security_settings",
+    "AsyncSecurityPolicies": "security_policies",
+    "SecurityPolicies": "security_policies",
     "AsyncServiceAccounts": "service_accounts",
     "ServiceAccounts": "service_accounts",
+    "AsyncServiceAccountsAttributes": "service_accounts_attributes",
+    "ServiceAccountsAttributes": "service_accounts_attributes",
+    "AsyncServiceAccountsCrd": "service_accounts_crd",
+    "ServiceAccountsCrd": "service_accounts_crd",
     "AsyncServiceLinks": "service_links",
     "ServiceLinks": "service_links",
     "AsyncSharedModels": "shared_models",
@@ -515,6 +864,8 @@ _MODULES: dict[str, str] = {
     "SuperCatalogExposureHandlers": "super_catalog_exposure_handlers",
     "AsyncSuperCatalogHandlers": "super_catalog_handlers",
     "SuperCatalogHandlers": "super_catalog_handlers",
+    "AsyncSuperDataAccessHandlers": "super_data_access_handlers",
+    "SuperDataAccessHandlers": "super_data_access_handlers",
     "AsyncSuperInternetExposureHandlers": "super_internet_exposure_handlers",
     "SuperInternetExposureHandlers": "super_internet_exposure_handlers",
     "AsyncSuperOrganizationsListUsers": "super_organizations_list_users",
@@ -525,12 +876,18 @@ _MODULES: dict[str, str] = {
     "SuperSearchHandlers": "super_search_handlers",
     "AsyncSupport": "support",
     "Support": "support",
+    "AsyncSupportTickets": "support_tickets",
+    "SupportTickets": "support_tickets",
+    "AsyncSupportTicketsMessages": "support_tickets_messages",
+    "SupportTicketsMessages": "support_tickets_messages",
     "AsyncTableClassifications": "table_classifications",
     "TableClassifications": "table_classifications",
     "AsyncTerraformRegistry": "terraform_registry",
     "TerraformRegistry": "terraform_registry",
     "AsyncTokenUsage": "token_usage",
     "TokenUsage": "token_usage",
+    "AsyncTokenUsageTimeseries": "token_usage_timeseries",
+    "TokenUsageTimeseries": "token_usage_timeseries",
     "AsyncTrinoConnectors": "trino_connectors",
     "TrinoConnectors": "trino_connectors",
     "AsyncUnifiedCatalog": "unified_catalog",
@@ -539,10 +896,54 @@ _MODULES: dict[str, str] = {
     "UserAttributes": "user_attributes",
     "AsyncVerifySignupRequest": "verify_signup_request",
     "VerifySignupRequest": "verify_signup_request",
+    "AsyncVirtualMachineUsers": "virtual_machine_users",
+    "VirtualMachineUsers": "virtual_machine_users",
+    "AsyncVirtualMachines": "virtual_machines",
+    "VirtualMachines": "virtual_machines",
     "AsyncWorkloadSecurity": "workload_security",
     "WorkloadSecurity": "workload_security",
+    "AsyncWorkloadSecuritySettings": "workload_security_settings",
+    "WorkloadSecuritySettings": "workload_security_settings",
+    "AsyncWorkloadSecurityWorkloads": "workload_security_workloads",
+    "WorkloadSecurityWorkloads": "workload_security_workloads",
     "AsyncWorkstationTemplates": "workstation_templates",
     "WorkstationTemplates": "workstation_templates",
+    "AsyncAuditLogsGetAuditLogsHandlerPage": "_pages",
+    "AuditLogsGetAuditLogsHandlerPage": "_pages",
+    "AsyncAuditLogsGetAuditLogHandlerPage": "_pages",
+    "AuditLogsGetAuditLogHandlerPage": "_pages",
+    "AsyncAuditLogsSecurityDecisionsListPage": "_pages",
+    "AuditLogsSecurityDecisionsListPage": "_pages",
+    "AsyncContainerAppsGitSourceContainerAppsImageSourceListSyncsPage": "_pages",
+    "ContainerAppsGitSourceContainerAppsImageSourceListSyncsPage": "_pages",
+    "AsyncIcebergOptimizeListDataContainerOptimizeHistoryPage": "_pages",
+    "IcebergOptimizeListDataContainerOptimizeHistoryPage": "_pages",
+    "AsyncLlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage": "_pages",
+    "LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage": "_pages",
+    "AsyncManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage": "_pages",
+    "ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage": "_pages",
+    "AsyncManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage": "_pages",
+    "ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage": "_pages",
+    "AsyncModelCatalogRetrievePage": "_pages",
+    "ModelCatalogRetrievePage": "_pages",
+    "AsyncMonitoringBifrostListEventsPage": "_pages",
+    "MonitoringBifrostListEventsPage": "_pages",
+    "AsyncOntologyObjectTypesInstancesListPage": "_pages",
+    "OntologyObjectTypesInstancesListPage": "_pages",
+    "AsyncOntologyObjectTypesInstancesRetrieveLinkPage": "_pages",
+    "OntologyObjectTypesInstancesRetrieveLinkPage": "_pages",
+    "AsyncPetiteRequeteListHarborTinyQueryHistoryPage": "_pages",
+    "PetiteRequeteListHarborTinyQueryHistoryPage": "_pages",
+    "AsyncPetiteRequeteListHarborTinyQueryQueriesPage": "_pages",
+    "PetiteRequeteListHarborTinyQueryQueriesPage": "_pages",
+    "AsyncPipelinesListPage": "_pages",
+    "PipelinesListPage": "_pages",
+    "AsyncSecretsListPage": "_pages",
+    "SecretsListPage": "_pages",
+    "AsyncVirtualMachineUsersListOrganizationVirtualMachineUsersPage": "_pages",
+    "VirtualMachineUsersListOrganizationVirtualMachineUsersPage": "_pages",
+    "AsyncVirtualMachinesListPage": "_pages",
+    "VirtualMachinesListPage": "_pages",
 }
 
 
@@ -591,14 +992,26 @@ __all__ = [
     "AcceptInvitation",
     "AsyncAiAgents",
     "AiAgents",
+    "AsyncAiAgentsSessions",
+    "AiAgentsSessions",
     "AsyncAirflowConnections",
     "AirflowConnections",
     "AsyncAirflows",
     "Airflows",
+    "AsyncAirflowsPods",
+    "AirflowsPods",
     "AsyncAlertRules",
     "AlertRules",
+    "AsyncAlertRulesRules",
+    "AlertRulesRules",
     "AsyncAlertingSettings",
     "AlertingSettings",
+    "AsyncAlertingSettingsBindings",
+    "AlertingSettingsBindings",
+    "AsyncAlertingSettingsChannels",
+    "AlertingSettingsChannels",
+    "AsyncAlertingSettingsThresholds",
+    "AlertingSettingsThresholds",
     "AsyncApiKeys",
     "ApiKeys",
     "AsyncAppInstances",
@@ -607,8 +1020,12 @@ __all__ = [
     "AppTemplates",
     "AsyncAtlas",
     "Atlas",
+    "AsyncAtlasEntries",
+    "AtlasEntries",
     "AsyncAuditLogs",
     "AuditLogs",
+    "AsyncAuditLogsSecurityDecisions",
+    "AuditLogsSecurityDecisions",
     "AsyncAuthorization",
     "Authorization",
     "AsyncBackupTargets",
@@ -617,6 +1034,10 @@ __all__ = [
     "Bifrost",
     "AsyncBuckets",
     "Buckets",
+    "AsyncBucketsArchiveOperations",
+    "BucketsArchiveOperations",
+    "AsyncBucketsObjects",
+    "BucketsObjects",
     "AsyncChangelogs",
     "Changelogs",
     "AsyncCheckNameAvailability",
@@ -631,6 +1052,20 @@ __all__ = [
     "ConsoleConfig",
     "AsyncContainerApps",
     "ContainerApps",
+    "AsyncContainerAppsCrd",
+    "ContainerAppsCrd",
+    "AsyncContainerAppsPods",
+    "ContainerAppsPods",
+    "AsyncContainerAppsGitSource",
+    "ContainerAppsGitSource",
+    "AsyncContainerAppsGitSourceContainerApps",
+    "ContainerAppsGitSourceContainerApps",
+    "AsyncContainerAppsGitSourceContainerAppsImageSource",
+    "ContainerAppsGitSourceContainerAppsImageSource",
+    "AsyncContainerAppsGitSourceHarbors",
+    "ContainerAppsGitSourceHarbors",
+    "AsyncContainerAppsGitSourceHarborsContainerApps",
+    "ContainerAppsGitSourceHarborsContainerApps",
     "AsyncConverters",
     "Converters",
     "ConvertersFilePreviewBody",
@@ -643,18 +1078,32 @@ __all__ = [
     "CreateInvitation",
     "AsyncCreateSignupRequest",
     "CreateSignupRequest",
-    "AsyncDagsters",
-    "Dagsters",
     "AsyncDashboards",
     "Dashboards",
+    "AsyncDashboardsVersions",
+    "DashboardsVersions",
     "AsyncDataDocks",
     "DataDocks",
+    "AsyncDataDocksCatalog",
+    "DataDocksCatalog",
     "AsyncDeclineInvitation",
     "DeclineInvitation",
     "AsyncDevWorkstations",
     "DevWorkstations",
+    "AsyncDevWorkstationsTerminals",
+    "DevWorkstationsTerminals",
     "AsyncDevWorkstationsAgentChat",
     "DevWorkstationsAgentChat",
+    "AsyncDevWorkstationsAgentChatPermissionPolicy",
+    "DevWorkstationsAgentChatPermissionPolicy",
+    "AsyncDevWorkstationsAgentChatQuestions",
+    "DevWorkstationsAgentChatQuestions",
+    "AsyncDevWorkstationsAgentChatSessions",
+    "DevWorkstationsAgentChatSessions",
+    "AsyncDevWorkstationsAgentChatSessionsMessages",
+    "DevWorkstationsAgentChatSessionsMessages",
+    "AsyncDevWorkstationsAgentChatWorkspaces",
+    "DevWorkstationsAgentChatWorkspaces",
     "AsyncDevWorkstationsAi",
     "DevWorkstationsAi",
     "AsyncDevWorkstationsAudit",
@@ -681,6 +1130,8 @@ __all__ = [
     "DevWorkstationsScm",
     "AsyncDevWorkstationsSkillRegistries",
     "DevWorkstationsSkillRegistries",
+    "AsyncDevWorkstationsSkillRegistriesSkills",
+    "DevWorkstationsSkillRegistriesSkills",
     "AsyncDomainVerifications",
     "DomainVerifications",
     "AsyncFakerCreateSchema",
@@ -721,6 +1172,8 @@ __all__ = [
     "Handlers",
     "AsyncHarbors",
     "Harbors",
+    "AsyncHarborsCrd",
+    "HarborsCrd",
     "AsyncHfKeyValueCaches",
     "HfKeyValueCaches",
     "AsyncIcebergCreateIcebergDataContainer",
@@ -743,8 +1196,12 @@ __all__ = [
     "IcebergGetTables",
     "AsyncIcebergHealth",
     "IcebergHealth",
+    "AsyncIcebergHealthScanApi",
+    "IcebergHealthScanApi",
     "AsyncIcebergOptimize",
     "IcebergOptimize",
+    "AsyncIcebergOptimizeRuns",
+    "IcebergOptimizeRuns",
     "AsyncIdentityProviders",
     "IdentityProviders",
     "AsyncKafkaServices",
@@ -757,8 +1214,16 @@ __all__ = [
     "ListInvitations",
     "AsyncLlmCredits",
     "LlmCredits",
+    "AsyncLlmCreditsBudgets",
+    "LlmCreditsBudgets",
     "AsyncManagedPostgreSqLs",
     "ManagedPostgreSqLs",
+    "AsyncManagedPostgreSqLsHarbors",
+    "ManagedPostgreSqLsHarbors",
+    "AsyncManagedPostgreSqLsHarborsManagedPostgresqls",
+    "ManagedPostgreSqLsHarborsManagedPostgresqls",
+    "AsyncManagedPostgreSqLsManagedPostgresqls",
+    "ManagedPostgreSqLsManagedPostgresqls",
     "AsyncManagedPostgreSqlUsers",
     "ManagedPostgreSqlUsers",
     "AsyncManagedPostgresqlBackups",
@@ -771,26 +1236,74 @@ __all__ = [
     "ModelServing",
     "AsyncMonitoring",
     "Monitoring",
-    "AsyncNewsletter",
-    "Newsletter",
+    "AsyncMonitoringBifrost",
+    "MonitoringBifrost",
+    "AsyncMonitoringComputeDocks",
+    "MonitoringComputeDocks",
+    "AsyncMonitoringContainerApps",
+    "MonitoringContainerApps",
+    "AsyncMonitoringContainerAppsCustomMetrics",
+    "MonitoringContainerAppsCustomMetrics",
+    "AsyncMonitoringDataDocks",
+    "MonitoringDataDocks",
+    "AsyncMonitoringDevWorkstations",
+    "MonitoringDevWorkstations",
+    "AsyncMonitoringHarbors",
+    "MonitoringHarbors",
+    "AsyncMonitoringHarborsGithubRunners",
+    "MonitoringHarborsGithubRunners",
+    "AsyncMonitoringHfKeyValueCaches",
+    "MonitoringHfKeyValueCaches",
+    "AsyncMonitoringKafkaServices",
+    "MonitoringKafkaServices",
+    "AsyncMonitoringManagedPostgresqls",
+    "MonitoringManagedPostgresqls",
+    "AsyncMonitoringModelServings",
+    "MonitoringModelServings",
     "AsyncNextflow",
     "Nextflow",
+    "AsyncNextflowRuns",
+    "NextflowRuns",
+    "AsyncNextflowRunsTasks",
+    "NextflowRunsTasks",
     "AsyncOntology",
     "Ontology",
+    "AsyncOntologyActionTypes",
+    "OntologyActionTypes",
+    "AsyncOntologyLinkTypes",
+    "OntologyLinkTypes",
+    "AsyncOntologyObjectTypes",
+    "OntologyObjectTypes",
+    "AsyncOntologyObjectTypesInstances",
+    "OntologyObjectTypesInstances",
+    "AsyncOntologyProperties",
+    "OntologyProperties",
     "AsyncOpenData",
     "OpenData",
     "AsyncOrgStorage",
     "OrgStorage",
+    "AsyncOrgStorageHarbors",
+    "OrgStorageHarbors",
+    "AsyncOrgStorageHarborsZones",
+    "OrgStorageHarborsZones",
+    "AsyncOrgStorageZones",
+    "OrgStorageZones",
     "AsyncOrganizationFeatures",
     "OrganizationFeatures",
     "AsyncOrganizations",
     "Organizations",
     "AsyncOrgs",
     "Orgs",
+    "AsyncOrgsDataDocks",
+    "OrgsDataDocks",
     "AsyncPetiteRequete",
     "PetiteRequete",
     "AsyncPipelines",
     "Pipelines",
+    "AsyncPipelinesRuns",
+    "PipelinesRuns",
+    "AsyncPipelinesStatsApi",
+    "PipelinesStatsApi",
     "AsyncPostgresqlCreatePostgresqlDataContainer",
     "PostgresqlCreatePostgresqlDataContainer",
     "AsyncPostgresqlGetPostgresqlDataContainer",
@@ -803,18 +1316,22 @@ __all__ = [
     "RegisterInvitation",
     "AsyncRegistries",
     "Registries",
-    "AsyncRegistry",
-    "Registry",
     "AsyncRegistryProjects",
     "RegistryProjects",
     "AsyncRegistryViews",
     "RegistryViews",
+    "AsyncRegistryViewsProjects",
+    "RegistryViewsProjects",
+    "AsyncRegistryViewsProjectsImages",
+    "RegistryViewsProjectsImages",
     "AsyncResendInvitation",
     "ResendInvitation",
     "AsyncRevokeInvitation",
     "RevokeInvitation",
     "AsyncS3LongLivedKeys",
     "S3LongLivedKeys",
+    "AsyncS3LongLivedKeysS3Keys",
+    "S3LongLivedKeysS3Keys",
     "AsyncS3Sessions",
     "S3Sessions",
     "AsyncSapienceResources",
@@ -823,8 +1340,16 @@ __all__ = [
     "Secrets",
     "AsyncSecurity",
     "Security",
+    "AsyncSecuritySettings",
+    "SecuritySettings",
+    "AsyncSecurityPolicies",
+    "SecurityPolicies",
     "AsyncServiceAccounts",
     "ServiceAccounts",
+    "AsyncServiceAccountsAttributes",
+    "ServiceAccountsAttributes",
+    "AsyncServiceAccountsCrd",
+    "ServiceAccountsCrd",
     "AsyncServiceLinks",
     "ServiceLinks",
     "AsyncSharedModels",
@@ -833,6 +1358,8 @@ __all__ = [
     "SuperCatalogExposureHandlers",
     "AsyncSuperCatalogHandlers",
     "SuperCatalogHandlers",
+    "AsyncSuperDataAccessHandlers",
+    "SuperDataAccessHandlers",
     "AsyncSuperInternetExposureHandlers",
     "SuperInternetExposureHandlers",
     "AsyncSuperOrganizationsListUsers",
@@ -843,12 +1370,18 @@ __all__ = [
     "SuperSearchHandlers",
     "AsyncSupport",
     "Support",
+    "AsyncSupportTickets",
+    "SupportTickets",
+    "AsyncSupportTicketsMessages",
+    "SupportTicketsMessages",
     "AsyncTableClassifications",
     "TableClassifications",
     "AsyncTerraformRegistry",
     "TerraformRegistry",
     "AsyncTokenUsage",
     "TokenUsage",
+    "AsyncTokenUsageTimeseries",
+    "TokenUsageTimeseries",
     "AsyncTrinoConnectors",
     "TrinoConnectors",
     "AsyncUnifiedCatalog",
@@ -857,8 +1390,52 @@ __all__ = [
     "UserAttributes",
     "AsyncVerifySignupRequest",
     "VerifySignupRequest",
+    "AsyncVirtualMachineUsers",
+    "VirtualMachineUsers",
+    "AsyncVirtualMachines",
+    "VirtualMachines",
     "AsyncWorkloadSecurity",
     "WorkloadSecurity",
+    "AsyncWorkloadSecuritySettings",
+    "WorkloadSecuritySettings",
+    "AsyncWorkloadSecurityWorkloads",
+    "WorkloadSecurityWorkloads",
     "AsyncWorkstationTemplates",
     "WorkstationTemplates",
+    "AsyncAuditLogsGetAuditLogsHandlerPage",
+    "AuditLogsGetAuditLogsHandlerPage",
+    "AsyncAuditLogsGetAuditLogHandlerPage",
+    "AuditLogsGetAuditLogHandlerPage",
+    "AsyncAuditLogsSecurityDecisionsListPage",
+    "AuditLogsSecurityDecisionsListPage",
+    "AsyncContainerAppsGitSourceContainerAppsImageSourceListSyncsPage",
+    "ContainerAppsGitSourceContainerAppsImageSourceListSyncsPage",
+    "AsyncIcebergOptimizeListDataContainerOptimizeHistoryPage",
+    "IcebergOptimizeListDataContainerOptimizeHistoryPage",
+    "AsyncLlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage",
+    "LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage",
+    "AsyncManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage",
+    "ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsPage",
+    "AsyncManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage",
+    "ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage",
+    "AsyncModelCatalogRetrievePage",
+    "ModelCatalogRetrievePage",
+    "AsyncMonitoringBifrostListEventsPage",
+    "MonitoringBifrostListEventsPage",
+    "AsyncOntologyObjectTypesInstancesListPage",
+    "OntologyObjectTypesInstancesListPage",
+    "AsyncOntologyObjectTypesInstancesRetrieveLinkPage",
+    "OntologyObjectTypesInstancesRetrieveLinkPage",
+    "AsyncPetiteRequeteListHarborTinyQueryHistoryPage",
+    "PetiteRequeteListHarborTinyQueryHistoryPage",
+    "AsyncPetiteRequeteListHarborTinyQueryQueriesPage",
+    "PetiteRequeteListHarborTinyQueryQueriesPage",
+    "AsyncPipelinesListPage",
+    "PipelinesListPage",
+    "AsyncSecretsListPage",
+    "SecretsListPage",
+    "AsyncVirtualMachineUsersListOrganizationVirtualMachineUsersPage",
+    "VirtualMachineUsersListOrganizationVirtualMachineUsersPage",
+    "AsyncVirtualMachinesListPage",
+    "VirtualMachinesListPage",
 ]

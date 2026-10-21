@@ -14,7 +14,6 @@ class OrgFeature(StrEnum):
     counterpart here: they are unauthenticated-bootstrap state, not
     entitlements."""
 
-    DAGSTER_ENABLED = "dagster_enabled"
     AIRFLOW_ENABLED = "airflow_enabled"
     SAPIENCE_AGENT_ENABLED = "sapience_agent_enabled"
     SAPIENCE_RESOURCES_ENABLED = "sapience_resources_enabled"
@@ -27,10 +26,11 @@ class OrgFeature(StrEnum):
     COMPUTE_DOCKS_ENABLED = "compute_docks_enabled"
     MODEL_CATALOG_ENABLED = "model_catalog_enabled"
     NEXTFLOW_ENABLED = "nextflow_enabled"
+    VIRTUAL_MACHINES_ENABLED = "virtual_machines_enabled"
+    CONTAINER_COMMAND_OVERRIDE_ENABLED = "container_command_override_enabled"
 
 
 OrgFeatureLiteral: t.TypeAlias = t.Literal[
-    "dagster_enabled",
     "airflow_enabled",
     "sapience_agent_enabled",
     "sapience_resources_enabled",
@@ -43,5 +43,7 @@ OrgFeatureLiteral: t.TypeAlias = t.Literal[
     "compute_docks_enabled",
     "model_catalog_enabled",
     "nextflow_enabled",
+    "virtual_machines_enabled",
+    "container_command_override_enabled",
 ]
 """The values of :class:`OrgFeature`, which arguments take as plain strings too."""

@@ -5,7 +5,8 @@ from ..serialization import StrEnum
 
 
 class RescanScope(StrEnum):
-    """The values of `RescanScope`; others are kept as received."""
+    """What an organization-scoped rescan may target. Every scope is bounded by
+    the caller's organization."""
 
     DIGEST = "digest"
     WORKLOAD = "workload"

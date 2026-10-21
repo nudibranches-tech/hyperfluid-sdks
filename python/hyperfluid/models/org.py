@@ -21,9 +21,12 @@ class Org(BaseModel):
     slug: str
 
     external_s3_endpoint: str | None = None
-    """External HTTPS S3/RGW endpoint for this org's shared object storage,
-    set by the operator's OrgStorage reconciler once it is exposed
-    (`https://<slug>.s3.<domain>`). `None` until provisioned."""
+    """External HTTPS S3 endpoint for this org's shared object storage — s0's
+    own external endpoint (`https://<slug>.s3-gateway.<domain>`), set by
+    the operator's OrgStorage reconciler once it is published. `None`
+    until provisioned. Never RGW's (ADR-0048 Amendment 1 / decommission
+    PR 7, decision 7, 2026-09-30: RGW has no external endpoint at all any
+    more)."""
 
     logs_retention_days: int | None = None
     """Per-organization logs retention, in days (ADR-0020). A query-time
