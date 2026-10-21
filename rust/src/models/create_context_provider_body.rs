@@ -40,4 +40,18 @@ impl CreateContextProviderBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(enabled.into());
+        self
+    }
+
+    /// Sets `sync_interval_seconds`.
+    #[must_use]
+    pub fn sync_interval_seconds(mut self, sync_interval_seconds: impl Into<i32>) -> Self {
+        self.sync_interval_seconds = Some(sync_interval_seconds.into());
+        self
+    }
 }

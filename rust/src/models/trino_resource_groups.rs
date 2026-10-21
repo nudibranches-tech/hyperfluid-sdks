@@ -34,4 +34,18 @@ impl TrinoResourceGroups {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `groups`.
+    #[must_use]
+    pub fn groups(mut self, groups: impl Into<Vec<TrinoResourceGroup>>) -> Self {
+        self.groups = Some(groups.into());
+        self
+    }
+
+    /// Sets `selectors`.
+    #[must_use]
+    pub fn selectors(mut self, selectors: impl Into<Vec<TrinoResourceGroupSelector>>) -> Self {
+        self.selectors = Some(selectors.into());
+        self
+    }
 }

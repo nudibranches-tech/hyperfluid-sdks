@@ -47,4 +47,11 @@ impl PitrRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `archive_interval_seconds`.
+    #[must_use]
+    pub fn archive_interval_seconds(mut self, archive_interval_seconds: impl Into<i32>) -> Self {
+        self.archive_interval_seconds = Some(archive_interval_seconds.into());
+        self
+    }
 }

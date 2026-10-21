@@ -18,7 +18,7 @@ pub(crate) mod auth_schemes;
 pub use auth_schemes::{BasicAuth, TokenProvider};
 #[path = "../pagination.rs"]
 pub(crate) mod pagination;
-pub use pagination::{Page, Pages, Paginator};
+pub use pagination::{Page, PageCall, Pages, Paginator};
 #[path = "../request_options.rs"]
 mod request_options;
 pub use request_options::RequestOptions;
@@ -32,19 +32,29 @@ pub type ErrorBody = crate::models::ApiErrorBody;
 
 mod accept_invitation;
 mod ai_agents;
+mod ai_agents_sessions;
 mod airflow_connections;
 mod airflows;
+mod airflows_pods;
 mod alert_rules;
+mod alert_rules_rules;
 mod alerting_settings;
+mod alerting_settings_bindings;
+mod alerting_settings_channels;
+mod alerting_settings_thresholds;
 mod api_keys;
 mod app_instances;
 mod app_templates;
 mod atlas;
+mod atlas_entries;
 mod audit_logs;
+mod audit_logs_security_decisions;
 mod authorization;
 mod backup_targets;
 mod bifrost;
 mod buckets;
+mod buckets_archive_operations;
+mod buckets_objects;
 mod changelogs;
 mod check_name_availability;
 mod ci_runners;
@@ -52,17 +62,30 @@ mod cli;
 mod compute_docks;
 mod console_config;
 mod container_apps;
+mod container_apps_crd;
+mod container_apps_git_source;
+mod container_apps_git_source_container_apps;
+mod container_apps_git_source_container_apps_image_source;
+mod container_apps_git_source_harbors;
+mod container_apps_git_source_harbors_container_apps;
+mod container_apps_pods;
 mod converters;
 mod crate_hf_console_inbound_http_handlers_data_containers_iceberg_clone_table;
 mod crate_hf_console_inbound_http_handlers_data_docks_data_containers_handlers;
 mod create_invitation;
 mod create_signup_request;
-mod dagsters;
 mod dashboards;
+mod dashboards_versions;
 mod data_docks;
+mod data_docks_catalog;
 mod decline_invitation;
 mod dev_workstations;
 mod dev_workstations_agent_chat;
+mod dev_workstations_agent_chat_permission_policy;
+mod dev_workstations_agent_chat_questions;
+mod dev_workstations_agent_chat_sessions;
+mod dev_workstations_agent_chat_sessions_messages;
+mod dev_workstations_agent_chat_workspaces;
 mod dev_workstations_ai;
 mod dev_workstations_audit;
 mod dev_workstations_egress_allowlists;
@@ -76,6 +99,8 @@ mod dev_workstations_preview_proxy;
 mod dev_workstations_repositories;
 mod dev_workstations_scm;
 mod dev_workstations_skill_registries;
+mod dev_workstations_skill_registries_skills;
+mod dev_workstations_terminals;
 mod domain_verifications;
 mod faker_create_schema;
 mod faker_create_table;
@@ -96,6 +121,7 @@ mod get_signup_page_copy;
 mod git_hub_runners;
 mod handlers;
 mod harbors;
+mod harbors_crd;
 mod hf_key_value_caches;
 mod iceberg_create_iceberg_data_container;
 mod iceberg_create_schema;
@@ -107,84 +133,138 @@ mod iceberg_get_schemas;
 mod iceberg_get_table_columns;
 mod iceberg_get_tables;
 mod iceberg_health;
+mod iceberg_health_scan_api;
 mod iceberg_optimize;
+mod iceberg_optimize_runs;
 mod identity_providers;
 mod kafka_services;
 mod kafka_topics;
 mod list_identity_providers;
 mod list_invitations;
 mod llm_credits;
+mod llm_credits_budgets;
 mod managed_postgre_sq_ls;
+mod managed_postgre_sq_ls_harbors;
+mod managed_postgre_sq_ls_harbors_managed_postgresqls;
+mod managed_postgre_sq_ls_managed_postgresqls;
 mod managed_postgre_sql_users;
 mod managed_postgresql_backups;
 mod managed_postgresql_imports;
 mod model_catalog;
 mod model_serving;
 mod monitoring;
-mod newsletter;
+mod monitoring_bifrost;
+mod monitoring_compute_docks;
+mod monitoring_container_apps;
+mod monitoring_container_apps_custom_metrics;
+mod monitoring_data_docks;
+mod monitoring_dev_workstations;
+mod monitoring_harbors;
+mod monitoring_harbors_github_runners;
+mod monitoring_hf_key_value_caches;
+mod monitoring_kafka_services;
+mod monitoring_managed_postgresqls;
+mod monitoring_model_servings;
 mod nextflow;
+mod nextflow_runs;
+mod nextflow_runs_tasks;
 mod ontology;
+mod ontology_action_types;
+mod ontology_link_types;
+mod ontology_object_types;
+mod ontology_object_types_instances;
+mod ontology_properties;
 mod open_data;
 mod org_storage;
+mod org_storage_harbors;
+mod org_storage_harbors_zones;
+mod org_storage_zones;
 mod organization_features;
 mod organizations;
 mod orgs;
+mod orgs_data_docks;
 mod petite_requete;
 mod pipelines;
+mod pipelines_runs;
+mod pipelines_stats_api;
 mod postgresql_create_postgresql_data_container;
 mod postgresql_get_postgresql_data_container;
 mod quotas;
 mod redeem_invitation;
 mod register_invitation;
 mod registries;
-mod registry;
 mod registry_projects;
 mod registry_views;
+mod registry_views_projects;
+mod registry_views_projects_images;
 mod resend_invitation;
 mod revoke_invitation;
 mod s3_long_lived_keys;
+mod s3_long_lived_keys_s3_keys;
 mod s3_sessions;
 mod sapience_resources;
 mod secrets;
 mod security_api;
+mod security_policies;
+mod security_settings;
 mod service_accounts;
+mod service_accounts_attributes;
+mod service_accounts_crd;
 mod service_links;
 mod shared_models;
 mod super_catalog_exposure_handlers;
 mod super_catalog_handlers;
+mod super_data_access_handlers;
 mod super_internet_exposure_handlers;
 mod super_organizations_list_users;
 mod super_resource_groups_handlers;
 mod super_search_handlers;
 mod support;
+mod support_tickets;
+mod support_tickets_messages;
 mod table_classifications;
 mod terraform_registry;
 mod token_usage;
+mod token_usage_timeseries;
 mod trino_connectors;
 mod unified_catalog;
 mod user_attributes;
 mod verify_signup_request;
+mod virtual_machine_users;
+mod virtual_machines;
 mod workload_security;
+mod workload_security_settings;
+mod workload_security_workloads;
 mod workstation_templates;
 
 pub use self::{
     accept_invitation::AcceptInvitation,
     ai_agents::AiAgents,
+    ai_agents_sessions::AiAgentsSessions,
     airflow_connections::AirflowConnections,
-    airflows::{Airflows, AirflowsListLogsOptions, AirflowsListPodLogsOptions},
+    airflows::{Airflows, AirflowsListLogsOptions},
+    airflows_pods::{AirflowsPods, AirflowsPodsListLogsOptions},
     alert_rules::AlertRules,
+    alert_rules_rules::AlertRulesRules,
     alerting_settings::{AlertingSettings, AlertingSettingsListOrganizationAlertingEventsOptions},
+    alerting_settings_bindings::AlertingSettingsBindings,
+    alerting_settings_channels::AlertingSettingsChannels,
+    alerting_settings_thresholds::AlertingSettingsThresholds,
     api_keys::ApiKeys,
     app_instances::AppInstances,
     app_templates::AppTemplates,
     atlas::{
-        Atlas, AtlasDeleteOrganizationDocEntryOptions, AtlasListOrganizationDocEntryHistoryOptions,
-        AtlasRetrieveOrganizationDocArticleOptions, AtlasRetrieveOrganizationDocsManifestOptions,
+        Atlas, AtlasRetrieveOrganizationDocArticleOptions,
+        AtlasRetrieveOrganizationDocsManifestOptions,
     },
+    atlas_entries::{AtlasEntries, AtlasEntriesDeleteOptions, AtlasEntriesListHistoryOptions},
     audit_logs::{
         AuditLogs, AuditLogsGetAuditLogHandlerOptions, AuditLogsGetAuditLogsHandlerOptions,
-        AuditLogsListSecurityDecisionsOptions, AuditLogsRetrieveLiveOptions,
-        AuditLogsRetrieveSecurityDecisionsSummaryOptions,
+        AuditLogsRetrieveLiveOptions,
+    },
+    audit_logs_security_decisions::{
+        AuditLogsSecurityDecisions, AuditLogsSecurityDecisionsListOptions,
+        AuditLogsSecurityDecisionsRetrieveSummaryOptions,
     },
     authorization::{
         Authorization, AuthorizationDeleteOrganizationGroupRoleOptions,
@@ -195,10 +275,14 @@ pub use self::{
     },
     backup_targets::BackupTargets,
     bifrost::Bifrost,
-    buckets::{
-        Buckets, BucketsArchiveOperationsOptions, BucketsDeleteObjectsOptions,
-        BucketsDownloadArchiveOperationOptions, BucketsDownloadObjectOptions,
-        BucketsListObjectsOptions, BucketsListOptions, BucketsUploadObjectOptions,
+    buckets::{Buckets, BucketsListOptions},
+    buckets_archive_operations::{
+        BucketsArchiveOperations, BucketsArchiveOperationsDownloadOptions,
+        BucketsArchiveOperationsListOptions,
+    },
+    buckets_objects::{
+        BucketsObjects, BucketsObjectsDeleteOptions, BucketsObjectsDeletePrefixOptions,
+        BucketsObjectsDownloadOptions, BucketsObjectsListOptions, BucketsObjectsUploadOptions,
     },
     changelogs::Changelogs,
     check_name_availability::CheckNameAvailability,
@@ -209,8 +293,18 @@ pub use self::{
     console_config::ConsoleConfig,
     container_apps::{
         ContainerApps, ContainerAppsCheckCustomDomainAvailabilityOptions,
-        ContainerAppsListPodLogsOptions, ContainerAppsRetrievePlatformUrlOptions,
+        ContainerAppsRetrievePlatformUrlOptions,
     },
+    container_apps_crd::ContainerAppsCrd,
+    container_apps_git_source::ContainerAppsGitSource,
+    container_apps_git_source_container_apps::ContainerAppsGitSourceContainerApps,
+    container_apps_git_source_container_apps_image_source::{
+        ContainerAppsGitSourceContainerAppsImageSource,
+        ContainerAppsGitSourceContainerAppsImageSourceListSyncsOptions,
+    },
+    container_apps_git_source_harbors::ContainerAppsGitSourceHarbors,
+    container_apps_git_source_harbors_container_apps::ContainerAppsGitSourceHarborsContainerApps,
+    container_apps_pods::{ContainerAppsPods, ContainerAppsPodsListLogsOptions},
     converters::{Converters, ConvertersFilePreviewBody, ConvertersFileToTableBody},
     crate_hf_console_inbound_http_handlers_data_containers_iceberg_clone_table::CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable,
     crate_hf_console_inbound_http_handlers_data_docks_data_containers_handlers::{
@@ -219,14 +313,21 @@ pub use self::{
     },
     create_invitation::CreateInvitation,
     create_signup_request::CreateSignupRequest,
-    dagsters::Dagsters,
     dashboards::{Dashboards, DashboardsListOptions},
+    dashboards_versions::DashboardsVersions,
     data_docks::DataDocks,
+    data_docks_catalog::DataDocksCatalog,
     decline_invitation::DeclineInvitation,
     dev_workstations::DevWorkstations,
     dev_workstations_agent_chat::{
         DevWorkstationsAgentChat, DevWorkstationsAgentChatListDevWorkstationAgentFilesOptions,
-        DevWorkstationsAgentChatListDevWorkstationAgentWorkspacesOptions,
+    },
+    dev_workstations_agent_chat_permission_policy::DevWorkstationsAgentChatPermissionPolicy,
+    dev_workstations_agent_chat_questions::DevWorkstationsAgentChatQuestions,
+    dev_workstations_agent_chat_sessions::DevWorkstationsAgentChatSessions,
+    dev_workstations_agent_chat_sessions_messages::DevWorkstationsAgentChatSessionsMessages,
+    dev_workstations_agent_chat_workspaces::{
+        DevWorkstationsAgentChatWorkspaces, DevWorkstationsAgentChatWorkspacesListOptions,
     },
     dev_workstations_ai::DevWorkstationsAi,
     dev_workstations_audit::{
@@ -257,9 +358,12 @@ pub use self::{
     dev_workstations_repositories::DevWorkstationsRepositories,
     dev_workstations_scm::{
         DevWorkstationsScm, DevWorkstationsScmListDevScmBranchesOptions,
-        DevWorkstationsScmListDevScmRepositoriesOptions,
+        DevWorkstationsScmListDevScmRepositoriesOptions, DevWorkstationsScmListScmBranchesOptions,
+        DevWorkstationsScmListScmRepositoriesOptions,
     },
     dev_workstations_skill_registries::DevWorkstationsSkillRegistries,
+    dev_workstations_skill_registries_skills::DevWorkstationsSkillRegistriesSkills,
+    dev_workstations_terminals::DevWorkstationsTerminals,
     domain_verifications::DomainVerifications,
     faker_create_schema::FakerCreateSchema,
     faker_create_table::FakerCreateTable,
@@ -280,6 +384,7 @@ pub use self::{
     git_hub_runners::GitHubRunners,
     handlers::Handlers,
     harbors::{Harbors, HarborsListDataDocksOptions, HarborsListOptions},
+    harbors_crd::HarborsCrd,
     hf_key_value_caches::HfKeyValueCaches,
     iceberg_create_iceberg_data_container::IcebergCreateIcebergDataContainer,
     iceberg_create_schema::IcebergCreateSchema,
@@ -291,18 +396,21 @@ pub use self::{
     iceberg_get_table_columns::IcebergGetTableColumns,
     iceberg_get_tables::IcebergGetTables,
     iceberg_health::IcebergHealth,
-    iceberg_optimize::{
-        IcebergOptimize, IcebergOptimizeListDataContainerOptimizeHistoryOptions,
-        IcebergOptimizeListDataContainerOptimizeRunLogsOptions,
-    },
+    iceberg_health_scan_api::IcebergHealthScanApi,
+    iceberg_optimize::{IcebergOptimize, IcebergOptimizeListDataContainerOptimizeHistoryOptions},
+    iceberg_optimize_runs::{IcebergOptimizeRuns, IcebergOptimizeRunsListLogsOptions},
     identity_providers::IdentityProviders,
     kafka_services::{KafkaServices, KafkaServicesListOptions},
     kafka_topics::{KafkaTopics, KafkaTopicsListKafkaServiceTopicsOptions},
     list_identity_providers::ListIdentityProviders,
     list_invitations::ListInvitations,
     llm_credits::{LlmCredits, LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions},
-    managed_postgre_sq_ls::{
-        ManagedPostgreSqLs, ManagedPostgreSqLsListOrganizationManagedPostgresqlLogsOptions,
+    llm_credits_budgets::LlmCreditsBudgets,
+    managed_postgre_sq_ls::ManagedPostgreSqLs,
+    managed_postgre_sq_ls_harbors::ManagedPostgreSqLsHarbors,
+    managed_postgre_sq_ls_harbors_managed_postgresqls::ManagedPostgreSqLsHarborsManagedPostgresqls,
+    managed_postgre_sq_ls_managed_postgresqls::{
+        ManagedPostgreSqLsManagedPostgresqls, ManagedPostgreSqLsManagedPostgresqlsListLogsOptions,
     },
     managed_postgre_sql_users::ManagedPostgreSqlUsers,
     managed_postgresql_backups::{
@@ -318,64 +426,111 @@ pub use self::{
     model_serving::ModelServing,
     monitoring::{
         Monitoring, MonitoringListAiAgentMetricsOptions, MonitoringListAirflowLogsOptions,
-        MonitoringListBifrostEventsOptions, MonitoringListBifrostTimeseriesOptions,
-        MonitoringListComputeDockLogsOptions, MonitoringListComputeDockMetricsOptions,
-        MonitoringListContainerAppCustomMetricsNamesOptions, MonitoringListContainerAppLogsOptions,
-        MonitoringListContainerAppMetricsOptions, MonitoringListDataDockLogsOptions,
-        MonitoringListDataDockMetricsOptions, MonitoringListDevWorkstationLogsOptions,
-        MonitoringListDevWorkstationMetricsOptions,
-        MonitoringListHarborGithubRunnerEgressFlowsOptions,
-        MonitoringListHarborGithubRunnerLogsOptions,
-        MonitoringListHarborGithubRunnerMetricsOptions, MonitoringListHfKeyValueCachLogsOptions,
-        MonitoringListHfKeyValueCachMetricsOptions, MonitoringListKafkaServiceLogsOptions,
-        MonitoringListKafkaServiceMetricsOptions, MonitoringListLogsOptions,
-        MonitoringListManagedPostgresqlLogsOptions, MonitoringListManagedPostgresqlMetricsOptions,
-        MonitoringListModelServingLogsOptions, MonitoringListModelServingMetricsOptions,
-        MonitoringListNextflowRunLogsOptions, MonitoringRetrieveBifrostOverviewOptions,
-        MonitoringRetrieveBifrostTopOptions, MonitoringRetrieveOverviewOptions,
+        MonitoringListLogsOptions, MonitoringListNextflowRunLogsOptions,
+        MonitoringListScheduledQueryMetricsOptions, MonitoringRetrieveOverviewOptions,
     },
-    newsletter::Newsletter,
-    nextflow::{Nextflow, NextflowListRunLogsOptions, NextflowListRunTaskLogsOptions},
-    ontology::{
-        Ontology, OntologyListObjectTypeInstancesOptions,
-        OntologyRetrieveObjectTypeInstanceLinkOptions,
+    monitoring_bifrost::{
+        MonitoringBifrost, MonitoringBifrostListEventsOptions,
+        MonitoringBifrostListTimeseriesOptions, MonitoringBifrostRetrieveOverviewOptions,
+        MonitoringBifrostRetrieveTopOptions,
     },
+    monitoring_compute_docks::{
+        MonitoringComputeDocks, MonitoringComputeDocksListLogsOptions,
+        MonitoringComputeDocksListMetricsOptions,
+    },
+    monitoring_container_apps::{
+        MonitoringContainerApps, MonitoringContainerAppsListLogsOptions,
+        MonitoringContainerAppsListMetricsOptions,
+    },
+    monitoring_container_apps_custom_metrics::{
+        MonitoringContainerAppsCustomMetrics, MonitoringContainerAppsCustomMetricsListNamesOptions,
+    },
+    monitoring_data_docks::{
+        MonitoringDataDocks, MonitoringDataDocksListLogsOptions,
+        MonitoringDataDocksListMetricsOptions,
+    },
+    monitoring_dev_workstations::{
+        MonitoringDevWorkstations, MonitoringDevWorkstationsListLogsOptions,
+        MonitoringDevWorkstationsListMetricsOptions,
+    },
+    monitoring_harbors::{MonitoringHarbors, MonitoringHarborsRetrieveContainerAppsUsageOptions},
+    monitoring_harbors_github_runners::{
+        MonitoringHarborsGithubRunners, MonitoringHarborsGithubRunnersListEgressFlowsOptions,
+        MonitoringHarborsGithubRunnersListLogsOptions,
+        MonitoringHarborsGithubRunnersListMetricsOptions,
+    },
+    monitoring_hf_key_value_caches::{
+        MonitoringHfKeyValueCaches, MonitoringHfKeyValueCachesListLogsOptions,
+        MonitoringHfKeyValueCachesListMetricsOptions,
+    },
+    monitoring_kafka_services::{
+        MonitoringKafkaServices, MonitoringKafkaServicesListLogsOptions,
+        MonitoringKafkaServicesListMetricsOptions,
+    },
+    monitoring_managed_postgresqls::{
+        MonitoringManagedPostgresqls, MonitoringManagedPostgresqlsListLogsOptions,
+        MonitoringManagedPostgresqlsListMetricsOptions,
+    },
+    monitoring_model_servings::{
+        MonitoringModelServings, MonitoringModelServingsListLogsOptions,
+        MonitoringModelServingsListMetricsOptions,
+    },
+    nextflow::Nextflow,
+    nextflow_runs::{NextflowRuns, NextflowRunsListLogsOptions},
+    nextflow_runs_tasks::{NextflowRunsTasks, NextflowRunsTasksListLogsOptions},
+    ontology::Ontology,
+    ontology_action_types::OntologyActionTypes,
+    ontology_link_types::OntologyLinkTypes,
+    ontology_object_types::OntologyObjectTypes,
+    ontology_object_types_instances::{
+        OntologyObjectTypesInstances, OntologyObjectTypesInstancesListOptions,
+        OntologyObjectTypesInstancesRetrieveLinkOptions,
+    },
+    ontology_properties::OntologyProperties,
     open_data::OpenData,
     org_storage::OrgStorage,
+    org_storage_harbors::OrgStorageHarbors,
+    org_storage_harbors_zones::OrgStorageHarborsZones,
+    org_storage_zones::OrgStorageZones,
     organization_features::OrganizationFeatures,
     organizations::{
         Organizations, OrganizationsCheckNameAvailabilityOptions, OrganizationsListOptions,
     },
-    orgs::{Orgs, OrgsListDataDocksOptions},
+    orgs::Orgs,
+    orgs_data_docks::{OrgsDataDocks, OrgsDataDocksListOptions},
     petite_requete::{
-        PetiteRequete, PetiteRequeteCancelQueryHandlerOptions,
-        PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions,
+        PetiteRequete, PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions,
         PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions,
         PetiteRequeteListHarborTinyQueryHistoryOptions,
         PetiteRequeteListHarborTinyQueryQueriesOptions,
         PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions,
-        PetiteRequeteRetrieveTinyQueryResultOptions, PetiteRequeteRetrieveTinyQuerySchemaOptions,
+        PetiteRequeteRetrieveTinyQueryResultOptions, PetiteRequeteRetrieveTinyQueryRunOptions,
+        PetiteRequeteRetrieveTinyQuerySchemaOptions,
     },
     pipelines::{
-        Pipelines, PipelinesCountPipelineRefsOptions, PipelinesGetPipelinesStatsOptions,
-        PipelinesListOptions, PipelinesListRefsListOptions, PipelinesListRunLogsOptions,
+        Pipelines, PipelinesCountPipelineRefsOptions, PipelinesListOptions,
+        PipelinesListRefsListOptions,
     },
+    pipelines_runs::{PipelinesRuns, PipelinesRunsListLogsOptions},
+    pipelines_stats_api::{PipelinesStatsApi, PipelinesStatsApiGetPipelinesStatsOptions},
     postgresql_create_postgresql_data_container::PostgresqlCreatePostgresqlDataContainer,
     postgresql_get_postgresql_data_container::PostgresqlGetPostgresqlDataContainer,
     quotas::Quotas,
     redeem_invitation::RedeemInvitation,
     register_invitation::RegisterInvitation,
     registries::Registries,
-    registry::{Registry, RegistryRetrieveTokenOptions},
     registry_projects::RegistryProjects,
-    registry_views::{
-        RegistryViews, RegistryViewsRetrieveOrganizationHarborRegistryProjectImageScanOptions,
-        RegistryViewsScanOrganizationHarborRegistryProjectImageOptions,
+    registry_views::RegistryViews,
+    registry_views_projects::RegistryViewsProjects,
+    registry_views_projects_images::{
+        RegistryViewsProjectsImages, RegistryViewsProjectsImagesRetrieveScanOptions,
+        RegistryViewsProjectsImagesScanOptions,
     },
     resend_invitation::ResendInvitation,
     revoke_invitation::RevokeInvitation,
-    s3_long_lived_keys::{
-        S3LongLivedKeys, S3LongLivedKeysListHarborS3KeysOptions, S3LongLivedKeysRevokeS3KeyOptions,
+    s3_long_lived_keys::S3LongLivedKeys,
+    s3_long_lived_keys_s3_keys::{
+        S3LongLivedKeysS3Keys, S3LongLivedKeysS3KeysListOptions, S3LongLivedKeysS3KeysRevokeOptions,
     },
     s3_sessions::{S3Sessions, S3SessionsCreateOptions},
     sapience_resources::SapienceResources,
@@ -384,27 +539,246 @@ pub use self::{
         SecurityApi, SecurityApiCreateOrgContextualRestrictionOptions,
         SecurityApiListOrgContextualRestrictionsOptions,
     },
+    security_policies::SecurityPolicies,
+    security_settings::SecuritySettings,
     service_accounts::{ServiceAccounts, ServiceAccountsListOptions},
+    service_accounts_attributes::ServiceAccountsAttributes,
+    service_accounts_crd::ServiceAccountsCrd,
     service_links::ServiceLinks,
     shared_models::SharedModels,
     super_catalog_exposure_handlers::SuperCatalogExposureHandlers,
     super_catalog_handlers::SuperCatalogHandlers,
+    super_data_access_handlers::{
+        SuperDataAccessHandlers,
+        SuperDataAccessHandlersRetrieveOrgDataDockDataAccessEffectiveOptions,
+    },
     super_internet_exposure_handlers::SuperInternetExposureHandlers,
     super_organizations_list_users::SuperOrganizationsListUsers,
     super_resource_groups_handlers::SuperResourceGroupsHandlers,
     super_search_handlers::SuperSearchHandlers,
-    support::{Support, SupportListTicketsOptions},
+    support::Support,
+    support_tickets::{SupportTickets, SupportTicketsListOptions},
+    support_tickets_messages::SupportTicketsMessages,
     table_classifications::TableClassifications,
     terraform_registry::TerraformRegistry,
     token_usage::{
         TokenUsage, TokenUsageListByModelOptions, TokenUsageListByPrincipalOptions,
-        TokenUsageListTimeseriesByModelOptions, TokenUsageListTimeseriesByPrincipalOptions,
         TokenUsageRetrieveReportOptions, TokenUsageRetrieveSummaryOptions,
+    },
+    token_usage_timeseries::{
+        TokenUsageTimeseries, TokenUsageTimeseriesListByModelOptions,
+        TokenUsageTimeseriesListByPrincipalOptions,
     },
     trino_connectors::TrinoConnectors,
     unified_catalog::{UnifiedCatalog, UnifiedCatalogRetrieveOptions},
     user_attributes::UserAttributes,
     verify_signup_request::VerifySignupRequest,
+    virtual_machine_users::{
+        VirtualMachineUsers, VirtualMachineUsersListOrganizationVirtualMachineUsersOptions,
+    },
+    virtual_machines::{VirtualMachines, VirtualMachinesListOptions},
     workload_security::{WorkloadSecurity, WorkloadSecurityListRestartsOptions},
+    workload_security_settings::WorkloadSecuritySettings,
+    workload_security_workloads::WorkloadSecurityWorkloads,
     workstation_templates::WorkstationTemplates,
 };
+
+/// Typed accessors of the paging fields of each paginated operation's response.
+pub(crate) mod pages {
+    use super::pagination::Fields;
+    use crate::models;
+    pub(crate) static AUDIT_LOGS_GET_AUDIT_LOGS_HANDLER: Fields<
+        models::AuditLogPageListAuditLogItem,
+        models::AuditLogPageListAuditLogItemDataItem,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: Some(|page| page.next_cursor.as_deref()),
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static AUDIT_LOGS_GET_AUDIT_LOG_HANDLER: Fields<
+        models::AuditLogPageAuditEntry,
+        models::AuditLogPageAuditEntryDataItem,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: Some(|page| page.next_cursor.as_deref()),
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static AUDIT_LOGS_SECURITY_DECISIONS_LIST: Fields<
+        models::ListSecurityDecisionsResponse,
+        models::SecurityDecisionLogResponse,
+    > = Fields {
+        items: |page| Some(&page.logs),
+        items_mut: |page| Some(&mut page.logs),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static CONTAINER_APPS_GIT_SOURCE_CONTAINER_APPS_IMAGE_SOURCE_LIST_SYNCS: Fields<
+        models::ImageSourceSyncsPage,
+        models::SourceSyncEvent,
+    > = Fields {
+        items: |page| Some(&page.items),
+        items_mut: |page| Some(&mut page.items),
+        next_cursor: Some(|page| page.next_cursor.as_deref()),
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static ICEBERG_OPTIMIZE_LIST_DATA_CONTAINER_OPTIMIZE_HISTORY: Fields<
+        models::IcebergOptimizeRunsPage,
+        models::IcebergOptimizeRun,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static LLM_CREDITS_RETRIEVE_ORGANIZATION_SAPIENCE_CREDITS_LEDGER: Fields<
+        models::CreditLedgerResponse,
+        models::CreditLedgerLine,
+    > = Fields {
+        items: |page| Some(&page.lines),
+        items_mut: |page| Some(&mut page.lines),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: Some(|page| Some(page.total)),
+    };
+    pub(crate) static MANAGED_POSTGRESQL_BACKUPS_LIST_ORGANIZATION_MANAGED_POSTGRESQL_BACKUPS:
+        Fields<models::ManagedPostgresqlBackupsPage, models::ManagedPostgresqlBackupResponse> =
+        Fields {
+            items: |page| Some(&page.data),
+            items_mut: |page| Some(&mut page.data),
+            next_cursor: None,
+            item_cursor: None,
+            has_more: None,
+            total: None,
+        };
+    pub(crate) static MANAGED_POSTGRESQL_IMPORTS_LIST_ORGANIZATION_MANAGED_POSTGRESQL_IMPORTS:
+        Fields<models::ManagedPostgresqlImportsPage, models::ManagedPostgresqlImportResponse> =
+        Fields {
+            items: |page| Some(&page.data),
+            items_mut: |page| Some(&mut page.data),
+            next_cursor: None,
+            item_cursor: None,
+            has_more: None,
+            total: None,
+        };
+    pub(crate) static MODEL_CATALOG_RETRIEVE: Fields<
+        models::ModelCatalogResponse,
+        models::CatalogModel,
+    > = Fields {
+        items: |page| Some(&page.models),
+        items_mut: |page| Some(&mut page.models),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: Some(|page| Some(page.total)),
+    };
+    pub(crate) static MONITORING_BIFROST_LIST_EVENTS: Fields<
+        models::BifrostEventsResponse,
+        models::BifrostEventDto,
+    > = Fields {
+        items: |page| Some(&page.events),
+        items_mut: |page| Some(&mut page.events),
+        next_cursor: Some(|page| page.next_cursor.as_deref()),
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static ONTOLOGY_OBJECT_TYPES_INSTANCES_LIST: Fields<
+        models::InstancePage,
+        models::ObjectInstance,
+    > = Fields {
+        items: |page| Some(&page.instances),
+        items_mut: |page| Some(&mut page.instances),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: Some(|page| Some(page.has_more)),
+        total: None,
+    };
+    pub(crate) static ONTOLOGY_OBJECT_TYPES_INSTANCES_RETRIEVE_LINK: Fields<
+        models::InstancePage,
+        models::ObjectInstance,
+    > = Fields {
+        items: |page| Some(&page.instances),
+        items_mut: |page| Some(&mut page.instances),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: Some(|page| Some(page.has_more)),
+        total: None,
+    };
+    pub(crate) static PETITE_REQUETE_LIST_HARBOR_TINY_QUERY_HISTORY: Fields<
+        models::QueryHistoryPage,
+        models::QueryHistoryEntry,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static PETITE_REQUETE_LIST_HARBOR_TINY_QUERY_QUERIES: Fields<
+        models::SavedQueriesPage,
+        models::SavedQuery,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static PIPELINES_LIST: Fields<models::PipelinesPage, models::PipelineResponseData> =
+        Fields {
+            items: |page| Some(&page.data),
+            items_mut: |page| Some(&mut page.data),
+            next_cursor: None,
+            item_cursor: None,
+            has_more: None,
+            total: None,
+        };
+    pub(crate) static SECRETS_LIST: Fields<
+        models::ListSecretsResponse,
+        models::SecretMetadataResponse,
+    > = Fields {
+        items: |page| Some(&page.secrets),
+        items_mut: |page| Some(&mut page.secrets),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: Some(|page| Some(page.total)),
+    };
+    pub(crate) static VIRTUAL_MACHINE_USERS_LIST_ORGANIZATION_VIRTUAL_MACHINE_USERS: Fields<
+        models::VirtualMachineUsersPage,
+        models::VirtualMachineUserResponse,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+    pub(crate) static VIRTUAL_MACHINES_LIST: Fields<
+        models::VirtualMachinesPage,
+        models::VirtualMachineResponse,
+    > = Fields {
+        items: |page| Some(&page.data),
+        items_mut: |page| Some(&mut page.data),
+        next_cursor: None,
+        item_cursor: None,
+        has_more: None,
+        total: None,
+    };
+}

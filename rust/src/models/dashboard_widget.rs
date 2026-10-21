@@ -71,4 +71,32 @@ impl DashboardWidget {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `container_app_id`.
+    #[must_use]
+    pub fn container_app_id(mut self, container_app_id: impl Into<uuid::Uuid>) -> Self {
+        self.container_app_id = Some(container_app_id.into());
+        self
+    }
+
+    /// Sets `data_dock_id`.
+    #[must_use]
+    pub fn data_dock_id(mut self, data_dock_id: impl Into<uuid::Uuid>) -> Self {
+        self.data_dock_id = Some(data_dock_id.into());
+        self
+    }
+
+    /// Sets `promql`.
+    #[must_use]
+    pub fn promql(mut self, promql: impl Into<String>) -> Self {
+        self.promql = Some(promql.into());
+        self
+    }
+
+    /// Sets `sql`.
+    #[must_use]
+    pub fn sql(mut self, sql: impl Into<String>) -> Self {
+        self.sql = Some(sql.into());
+        self
+    }
 }

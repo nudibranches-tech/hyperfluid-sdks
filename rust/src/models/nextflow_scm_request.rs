@@ -36,4 +36,18 @@ impl NextflowScmRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `server`.
+    #[must_use]
+    pub fn server(mut self, server: impl Into<String>) -> Self {
+        self.server = Some(server.into());
+        self
+    }
+
+    /// Sets `user`.
+    #[must_use]
+    pub fn user(mut self, user: impl Into<String>) -> Self {
+        self.user = Some(user.into());
+        self
+    }
 }

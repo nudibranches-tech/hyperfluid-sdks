@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -24,6 +25,13 @@ impl DashboardsListOptions {
     #[must_use]
     pub fn container_app_id(mut self, container_app_id: impl Into<uuid::Uuid>) -> Self {
         self.container_app_id = Some(container_app_id.into());
+        self
+    }
+
+    /// Sets the `container_app_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_container_app_id(mut self, container_app_id: Option<uuid::Uuid>) -> Self {
+        self.container_app_id = container_app_id;
         self
     }
 }
@@ -58,6 +66,12 @@ impl Dashboards {
     pub fn with_options(mut self, options: crate::api::RequestOptions) -> Self {
         self.options = options;
         self
+    }
+
+    /// The versions API, with the options of this one.
+    #[must_use]
+    pub fn versions(&self) -> super::DashboardsVersions {
+        super::DashboardsVersions::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// `GET /api/v1/harbors/{harbor_id}/dashboards`.
@@ -276,48 +290,6 @@ impl Dashboards {
         .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
         .with_styled_path_param("dashboard_id", &dashboard_id, "simple", false)
         .with_body_param(transfer_dashboard_request)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn list_versions(
-        &self,
-        harbor_id: uuid::Uuid,
-        dashboard_id: uuid::Uuid,
-    ) -> crate::api::Call<Vec<crate::models::DashboardVersionSummary>> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions",
-        )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("dashboard_id", &dashboard_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn restore_version(
-        &self,
-        harbor_id: uuid::Uuid,
-        dashboard_id: uuid::Uuid,
-        version_no: i32,
-    ) -> crate::api::Call<crate::models::Dashboard> {
-        crate::request::Request::new(
-            http::Method::POST,
-            "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore",
-        )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("dashboard_id", &dashboard_id, "simple", false)
-        .with_styled_path_param("version_no", &version_no, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

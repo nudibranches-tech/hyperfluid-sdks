@@ -52,4 +52,39 @@ impl GenerateOntologyRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `catalog`.
+    #[must_use]
+    pub fn catalog(mut self, catalog: impl Into<String>) -> Self {
+        self.catalog = Some(catalog.into());
+        self
+    }
+
+    /// Sets `instructions`.
+    #[must_use]
+    pub fn instructions(mut self, instructions: impl Into<String>) -> Self {
+        self.instructions = Some(instructions.into());
+        self
+    }
+
+    /// Sets `model`.
+    #[must_use]
+    pub fn model(mut self, model: impl Into<String>) -> Self {
+        self.model = Some(model.into());
+        self
+    }
+
+    /// Sets `schema`.
+    #[must_use]
+    pub fn schema(mut self, schema: impl Into<String>) -> Self {
+        self.schema = Some(schema.into());
+        self
+    }
+
+    /// Sets `tables`.
+    #[must_use]
+    pub fn tables(mut self, tables: impl Into<Vec<String>>) -> Self {
+        self.tables = Some(tables.into());
+        self
+    }
 }

@@ -30,4 +30,18 @@ impl NextflowEgressRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `allowlists`.
+    #[must_use]
+    pub fn allowlists(mut self, allowlists: impl Into<Vec<String>>) -> Self {
+        self.allowlists = Some(allowlists.into());
+        self
+    }
+
+    /// Sets `fqdns`.
+    #[must_use]
+    pub fn fqdns(mut self, fqdns: impl Into<Vec<String>>) -> Self {
+        self.fqdns = Some(fqdns.into());
+        self
+    }
 }

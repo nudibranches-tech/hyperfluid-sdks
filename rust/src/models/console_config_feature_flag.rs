@@ -8,7 +8,6 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum ConsoleConfigFeatureFlag {
     ShowDemoBanner,
     VaubanPreview,
-    DagsterEnabled,
     AirflowEnabled,
     ShowMarketing,
     SapienceAgentEnabled,
@@ -22,6 +21,8 @@ pub enum ConsoleConfigFeatureFlag {
     ComputeDocksEnabled,
     NextflowEnabled,
     ModelCatalogEnabled,
+    VirtualMachinesEnabled,
+    ContainerCommandOverrideEnabled,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -33,7 +34,6 @@ impl ConsoleConfigFeatureFlag {
         match self {
             Self::ShowDemoBanner => "show_demo_banner",
             Self::VaubanPreview => "vauban_preview",
-            Self::DagsterEnabled => "dagster_enabled",
             Self::AirflowEnabled => "airflow_enabled",
             Self::ShowMarketing => "show_marketing",
             Self::SapienceAgentEnabled => "sapience_agent_enabled",
@@ -47,6 +47,8 @@ impl ConsoleConfigFeatureFlag {
             Self::ComputeDocksEnabled => "compute_docks_enabled",
             Self::NextflowEnabled => "nextflow_enabled",
             Self::ModelCatalogEnabled => "model_catalog_enabled",
+            Self::VirtualMachinesEnabled => "virtual_machines_enabled",
+            Self::ContainerCommandOverrideEnabled => "container_command_override_enabled",
             Self::Unknown(value) => value,
         }
     }
@@ -57,7 +59,6 @@ impl From<&str> for ConsoleConfigFeatureFlag {
         match value {
             "show_demo_banner" => Self::ShowDemoBanner,
             "vauban_preview" => Self::VaubanPreview,
-            "dagster_enabled" => Self::DagsterEnabled,
             "airflow_enabled" => Self::AirflowEnabled,
             "show_marketing" => Self::ShowMarketing,
             "sapience_agent_enabled" => Self::SapienceAgentEnabled,
@@ -71,6 +72,8 @@ impl From<&str> for ConsoleConfigFeatureFlag {
             "compute_docks_enabled" => Self::ComputeDocksEnabled,
             "nextflow_enabled" => Self::NextflowEnabled,
             "model_catalog_enabled" => Self::ModelCatalogEnabled,
+            "virtual_machines_enabled" => Self::VirtualMachinesEnabled,
+            "container_command_override_enabled" => Self::ContainerCommandOverrideEnabled,
             other => Self::Unknown(other.to_owned()),
         }
     }

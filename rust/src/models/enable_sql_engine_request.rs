@@ -71,4 +71,39 @@ impl EnableSqlEngineRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `bucket_name`.
+    #[must_use]
+    pub fn bucket_name(mut self, bucket_name: impl Into<String>) -> Self {
+        self.bucket_name = Some(bucket_name.into());
+        self
+    }
+
+    /// Sets `catalog_name`.
+    #[must_use]
+    pub fn catalog_name(mut self, catalog_name: impl Into<String>) -> Self {
+        self.catalog_name = Some(catalog_name.into());
+        self
+    }
+
+    /// Sets `expose_to_internet`.
+    #[must_use]
+    pub fn expose_to_internet(mut self, expose_to_internet: impl Into<bool>) -> Self {
+        self.expose_to_internet = Some(expose_to_internet.into());
+        self
+    }
+
+    /// Sets `seed_demo_catalog`.
+    #[must_use]
+    pub fn seed_demo_catalog(mut self, seed_demo_catalog: impl Into<bool>) -> Self {
+        self.seed_demo_catalog = Some(seed_demo_catalog.into());
+        self
+    }
+
+    /// Sets `worker_replicas`.
+    #[must_use]
+    pub fn worker_replicas(mut self, worker_replicas: impl Into<i32>) -> Self {
+        self.worker_replicas = Some(worker_replicas.into());
+        self
+    }
 }

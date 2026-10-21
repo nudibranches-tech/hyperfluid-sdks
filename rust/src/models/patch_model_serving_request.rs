@@ -39,4 +39,32 @@ impl PatchModelServingRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(Some(enabled.into()));
+        self
+    }
+
+    /// Sends `enabled` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_enabled(mut self) -> Self {
+        self.enabled = Some(None);
+        self
+    }
+
+    /// Sets `replicas`.
+    #[must_use]
+    pub fn replicas(mut self, replicas: impl Into<i32>) -> Self {
+        self.replicas = Some(Some(replicas.into()));
+        self
+    }
+
+    /// Sends `replicas` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_replicas(mut self) -> Self {
+        self.replicas = Some(None);
+        self
+    }
 }

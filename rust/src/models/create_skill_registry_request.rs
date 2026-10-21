@@ -49,4 +49,39 @@ impl CreateSkillRegistryRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `auto_attach`.
+    #[must_use]
+    pub fn auto_attach(mut self, auto_attach: impl Into<bool>) -> Self {
+        self.auto_attach = Some(auto_attach.into());
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `display_name`.
+    #[must_use]
+    pub fn display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = Some(display_name.into());
+        self
+    }
+
+    /// Sets `root_doc`.
+    #[must_use]
+    pub fn root_doc(mut self, root_doc: impl Into<String>) -> Self {
+        self.root_doc = Some(root_doc.into());
+        self
+    }
+
+    /// Sets `skills`.
+    #[must_use]
+    pub fn skills(mut self, skills: impl Into<Vec<CreateSkillRequest>>) -> Self {
+        self.skills = Some(skills.into());
+        self
+    }
 }

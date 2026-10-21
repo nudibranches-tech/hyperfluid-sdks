@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -18,7 +19,7 @@ pub struct AuditLogsGetAuditLogsHandlerOptions {
     pub data_dock_id: Option<uuid::Uuid>,
     /// Actor, as a console user id (not an OIDC subject)
     pub user_id: Option<uuid::Uuid>,
-    /// Start of the time window (ISO 8601)
+    /// Start of the time window (ISO 8601). Defaults to 7 days before `end_date` (or now); the response's `window_start` says what was applied
     pub start_date: Option<String>,
     /// End of the time window (ISO 8601)
     pub end_date: Option<String>,
@@ -26,8 +27,8 @@ pub struct AuditLogsGetAuditLogsHandlerOptions {
     pub resource_id: Option<String>,
     /// Drill through to one Trino query's raw decisions; reads bronze, so only within its retention window
     pub query_id: Option<String>,
-    /// Zero-based page index (default 0)
-    pub page: Option<i64>,
+    /// The `next_cursor` of the previous page, unchanged; omit for the newest page
+    pub cursor: Option<String>,
     /// Page size (default 50, clamped to 1..=200)
     pub limit: Option<i64>,
 }
@@ -46,7 +47,7 @@ impl AuditLogsGetAuditLogsHandlerOptions {
             end_date: None,
             resource_id: None,
             query_id: None,
-            page: None,
+            cursor: None,
             limit: None,
         }
     }
@@ -58,10 +59,24 @@ impl AuditLogsGetAuditLogsHandlerOptions {
         self
     }
 
+    /// Sets the `event_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_event_type(mut self, event_type: Option<AuditLogEventType>) -> Self {
+        self.event_type = event_type;
+        self
+    }
+
     /// Sets the `data_dock_type` query parameter.
     #[must_use]
     pub fn data_dock_type(mut self, data_dock_type: impl Into<DataDockType>) -> Self {
         self.data_dock_type = Some(data_dock_type.into());
+        self
+    }
+
+    /// Sets the `data_dock_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_data_dock_type(mut self, data_dock_type: Option<DataDockType>) -> Self {
+        self.data_dock_type = data_dock_type;
         self
     }
 
@@ -72,10 +87,24 @@ impl AuditLogsGetAuditLogsHandlerOptions {
         self
     }
 
+    /// Sets the `data_dock_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_data_dock_id(mut self, data_dock_id: Option<uuid::Uuid>) -> Self {
+        self.data_dock_id = data_dock_id;
+        self
+    }
+
     /// Sets the `user_id` query parameter.
     #[must_use]
     pub fn user_id(mut self, user_id: impl Into<uuid::Uuid>) -> Self {
         self.user_id = Some(user_id.into());
+        self
+    }
+
+    /// Sets the `user_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_user_id(mut self, user_id: Option<uuid::Uuid>) -> Self {
+        self.user_id = user_id;
         self
     }
 
@@ -86,10 +115,24 @@ impl AuditLogsGetAuditLogsHandlerOptions {
         self
     }
 
+    /// Sets the `start_date` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_start_date(mut self, start_date: Option<String>) -> Self {
+        self.start_date = start_date;
+        self
+    }
+
     /// Sets the `end_date` query parameter.
     #[must_use]
     pub fn end_date(mut self, end_date: impl Into<String>) -> Self {
         self.end_date = Some(end_date.into());
+        self
+    }
+
+    /// Sets the `end_date` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_end_date(mut self, end_date: Option<String>) -> Self {
+        self.end_date = end_date;
         self
     }
 
@@ -100,6 +143,13 @@ impl AuditLogsGetAuditLogsHandlerOptions {
         self
     }
 
+    /// Sets the `resource_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_resource_id(mut self, resource_id: Option<String>) -> Self {
+        self.resource_id = resource_id;
+        self
+    }
+
     /// Sets the `query_id` query parameter.
     #[must_use]
     pub fn query_id(mut self, query_id: impl Into<String>) -> Self {
@@ -107,10 +157,24 @@ impl AuditLogsGetAuditLogsHandlerOptions {
         self
     }
 
-    /// Sets the `page` query parameter.
+    /// Sets the `query_id` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn page(mut self, page: impl Into<i64>) -> Self {
-        self.page = Some(page.into());
+    pub fn maybe_query_id(mut self, query_id: Option<String>) -> Self {
+        self.query_id = query_id;
+        self
+    }
+
+    /// Sets the `cursor` query parameter.
+    #[must_use]
+    pub fn cursor(mut self, cursor: impl Into<String>) -> Self {
+        self.cursor = Some(cursor.into());
+        self
+    }
+
+    /// Sets the `cursor` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_cursor(mut self, cursor: Option<String>) -> Self {
+        self.cursor = cursor;
         self
     }
 
@@ -118,6 +182,13 @@ impl AuditLogsGetAuditLogsHandlerOptions {
     #[must_use]
     pub fn limit(mut self, limit: impl Into<i64>) -> Self {
         self.limit = Some(limit.into());
+        self
+    }
+
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
         self
     }
 }
@@ -136,12 +207,12 @@ pub struct AuditLogsGetAuditLogHandlerOptions {
     pub service_account_id: Option<uuid::Uuid>,
     /// Actor: all of the platform's own provisioned clients in this org; ignored if `user_id` or `service_account_id` is set
     pub platform: Option<bool>,
-    /// Start of the time window (ISO 8601)
+    /// Start of the time window (ISO 8601). Defaults to 7 days before `to` (or now); the response's `window_start` says what was applied
     pub from: Option<String>,
     /// End of the time window (ISO 8601)
     pub to: Option<String>,
-    /// Zero-based page index (default 0)
-    pub page: Option<i64>,
+    /// The `next_cursor` of the previous page, unchanged; omit for the newest page
+    pub cursor: Option<String>,
     /// Page size (default 50, clamped to 1..=200)
     pub limit: Option<i64>,
 }
@@ -158,7 +229,7 @@ impl AuditLogsGetAuditLogHandlerOptions {
             platform: None,
             from: None,
             to: None,
-            page: None,
+            cursor: None,
             limit: None,
         }
     }
@@ -170,10 +241,24 @@ impl AuditLogsGetAuditLogHandlerOptions {
         self
     }
 
+    /// Sets the `kind` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_kind(mut self, kind: Option<String>) -> Self {
+        self.kind = kind;
+        self
+    }
+
     /// Sets the `source` query parameter.
     #[must_use]
     pub fn source(mut self, source: impl Into<String>) -> Self {
         self.source = Some(source.into());
+        self
+    }
+
+    /// Sets the `source` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_source(mut self, source: Option<String>) -> Self {
+        self.source = source;
         self
     }
 
@@ -184,10 +269,24 @@ impl AuditLogsGetAuditLogHandlerOptions {
         self
     }
 
+    /// Sets the `user_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_user_id(mut self, user_id: Option<uuid::Uuid>) -> Self {
+        self.user_id = user_id;
+        self
+    }
+
     /// Sets the `service_account_id` query parameter.
     #[must_use]
     pub fn service_account_id(mut self, service_account_id: impl Into<uuid::Uuid>) -> Self {
         self.service_account_id = Some(service_account_id.into());
+        self
+    }
+
+    /// Sets the `service_account_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_service_account_id(mut self, service_account_id: Option<uuid::Uuid>) -> Self {
+        self.service_account_id = service_account_id;
         self
     }
 
@@ -198,10 +297,24 @@ impl AuditLogsGetAuditLogHandlerOptions {
         self
     }
 
+    /// Sets the `platform` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_platform(mut self, platform: Option<bool>) -> Self {
+        self.platform = platform;
+        self
+    }
+
     /// Sets the `from` query parameter.
     #[must_use]
     pub fn from(mut self, from: impl Into<String>) -> Self {
         self.from = Some(from.into());
+        self
+    }
+
+    /// Sets the `from` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_from(mut self, from: Option<String>) -> Self {
+        self.from = from;
         self
     }
 
@@ -212,10 +325,24 @@ impl AuditLogsGetAuditLogHandlerOptions {
         self
     }
 
-    /// Sets the `page` query parameter.
+    /// Sets the `to` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn page(mut self, page: impl Into<i64>) -> Self {
-        self.page = Some(page.into());
+    pub fn maybe_to(mut self, to: Option<String>) -> Self {
+        self.to = to;
+        self
+    }
+
+    /// Sets the `cursor` query parameter.
+    #[must_use]
+    pub fn cursor(mut self, cursor: impl Into<String>) -> Self {
+        self.cursor = Some(cursor.into());
+        self
+    }
+
+    /// Sets the `cursor` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_cursor(mut self, cursor: Option<String>) -> Self {
+        self.cursor = cursor;
         self
     }
 
@@ -223,6 +350,13 @@ impl AuditLogsGetAuditLogHandlerOptions {
     #[must_use]
     pub fn limit(mut self, limit: impl Into<i64>) -> Self {
         self.limit = Some(limit.into());
+        self
+    }
+
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
         self
     }
 }
@@ -263,10 +397,24 @@ impl AuditLogsRetrieveLiveOptions {
         self
     }
 
+    /// Sets the `source` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_source(mut self, source: Option<String>) -> Self {
+        self.source = source;
+        self
+    }
+
     /// Sets the `user_id` query parameter.
     #[must_use]
     pub fn user_id(mut self, user_id: impl Into<uuid::Uuid>) -> Self {
         self.user_id = Some(user_id.into());
+        self
+    }
+
+    /// Sets the `user_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_user_id(mut self, user_id: Option<uuid::Uuid>) -> Self {
+        self.user_id = user_id;
         self
     }
 
@@ -277,6 +425,13 @@ impl AuditLogsRetrieveLiveOptions {
         self
     }
 
+    /// Sets the `service_account_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_service_account_id(mut self, service_account_id: Option<uuid::Uuid>) -> Self {
+        self.service_account_id = service_account_id;
+        self
+    }
+
     /// Sets the `platform` query parameter.
     #[must_use]
     pub fn platform(mut self, platform: impl Into<bool>) -> Self {
@@ -284,91 +439,10 @@ impl AuditLogsRetrieveLiveOptions {
         self
     }
 
-    /// Sets the `limit` query parameter.
+    /// Sets the `platform` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn limit(mut self, limit: impl Into<i64>) -> Self {
-        self.limit = Some(limit.into());
-        self
-    }
-}
-
-/// Query and header parameters of [`AuditLogs::list_security_decisions`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct AuditLogsListSecurityDecisionsOptions {
-    /// Filter by user ID
-    pub user_id: Option<String>,
-    /// Filter by data dock ID
-    pub data_dock_id: Option<uuid::Uuid>,
-    /// Filter by resource path prefix
-    pub resource_path: Option<String>,
-    /// Filter by decision (allow/deny)
-    pub decision: Option<String>,
-    /// Start timestamp (ISO 8601)
-    pub from: Option<String>,
-    /// End timestamp (ISO 8601)
-    pub to: Option<String>,
-    /// Maximum results (default 100)
-    pub limit: Option<i64>,
-    /// Pagination offset
-    pub offset: Option<i64>,
-}
-
-impl AuditLogsListSecurityDecisionsOptions {
-    /// Options with no parameter set.
-    #[must_use]
-    pub fn new() -> Self {
-        Self {
-            user_id: None,
-            data_dock_id: None,
-            resource_path: None,
-            decision: None,
-            from: None,
-            to: None,
-            limit: None,
-            offset: None,
-        }
-    }
-
-    /// Sets the `user_id` query parameter.
-    #[must_use]
-    pub fn user_id(mut self, user_id: impl Into<String>) -> Self {
-        self.user_id = Some(user_id.into());
-        self
-    }
-
-    /// Sets the `data_dock_id` query parameter.
-    #[must_use]
-    pub fn data_dock_id(mut self, data_dock_id: impl Into<uuid::Uuid>) -> Self {
-        self.data_dock_id = Some(data_dock_id.into());
-        self
-    }
-
-    /// Sets the `resource_path` query parameter.
-    #[must_use]
-    pub fn resource_path(mut self, resource_path: impl Into<String>) -> Self {
-        self.resource_path = Some(resource_path.into());
-        self
-    }
-
-    /// Sets the `decision` query parameter.
-    #[must_use]
-    pub fn decision(mut self, decision: impl Into<String>) -> Self {
-        self.decision = Some(decision.into());
-        self
-    }
-
-    /// Sets the `from` query parameter.
-    #[must_use]
-    pub fn from(mut self, from: impl Into<String>) -> Self {
-        self.from = Some(from.into());
-        self
-    }
-
-    /// Sets the `to` query parameter.
-    #[must_use]
-    pub fn to(mut self, to: impl Into<String>) -> Self {
-        self.to = Some(to.into());
+    pub fn maybe_platform(mut self, platform: Option<bool>) -> Self {
+        self.platform = platform;
         self
     }
 
@@ -379,33 +453,11 @@ impl AuditLogsListSecurityDecisionsOptions {
         self
     }
 
-    /// Sets the `offset` query parameter.
+    /// Sets the `limit` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn offset(mut self, offset: impl Into<i64>) -> Self {
-        self.offset = Some(offset.into());
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
         self
-    }
-}
-
-/// Query and header parameters of [`AuditLogs::retrieve_security_decisions_summary`], built
-/// with the required ones by [`new`](Self::new).
-#[derive(Clone, Debug)]
-#[non_exhaustive]
-pub struct AuditLogsRetrieveSecurityDecisionsSummaryOptions {
-    /// Start timestamp (ISO 8601)
-    pub from: String,
-    /// End timestamp (ISO 8601)
-    pub to: String,
-}
-
-impl AuditLogsRetrieveSecurityDecisionsSummaryOptions {
-    /// Options with the required parameters set.
-    #[must_use]
-    pub fn new(from: impl Into<String>, to: impl Into<String>) -> Self {
-        Self {
-            from: from.into(),
-            to: to.into(),
-        }
     }
 }
 
@@ -441,17 +493,16 @@ impl AuditLogs {
         self
     }
 
-    /// List audit-log entries for an organization.
-    ///
-    /// `GET /api/v1/audit-logs`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn get_audit_logs_handler(
+    /// The security decisions API, with the options of this one.
+    #[must_use]
+    pub fn security_decisions(&self) -> super::AuditLogsSecurityDecisions {
+        super::AuditLogsSecurityDecisions::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
+    fn get_audit_logs_handler_request(
         &self,
         options: AuditLogsGetAuditLogsHandlerOptions,
-    ) -> crate::api::Call<crate::models::PaginatedResponseListAuditLogItem> {
+    ) -> crate::api::Call<crate::models::AuditLogPageListAuditLogItem> {
         let AuditLogsGetAuditLogsHandlerOptions {
             organization_id,
             event_type,
@@ -462,7 +513,7 @@ impl AuditLogs {
             end_date,
             resource_id,
             query_id,
-            page,
+            cursor,
             limit,
         } = options;
 
@@ -476,24 +527,52 @@ impl AuditLogs {
             .with_optional_query_param("end_date", end_date)
             .with_optional_query_param("resource_id", resource_id)
             .with_optional_query_param("query_id", query_id)
-            .with_optional_query_param("page", page)
+            .with_optional_query_param("cursor", cursor)
             .with_optional_query_param("limit", limit)
             .with_options(&self.options)
             .json(&self.cfg)
     }
 
-    /// List the unified audit log for an organization.
+    /// List audit-log entries for an organization.
     ///
-    /// `GET /api/v1/orgs/{organization_id}/audit-log`.
+    /// `GET /api/v1/audit-logs`, a page at a time: awaiting the call gives the first
+    /// [`Page`](crate::api::Page), [`items`](crate::api::PageCall::items) every
+    /// [`AuditLogPageListAuditLogItemDataItem`](crate::models::AuditLogPageListAuditLogItemDataItem) across pages
+    /// and [`pages`](crate::api::PageCall::pages) every page.
     ///
     /// # Errors
     ///
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403).
-    pub fn get_audit_log_handler(
+    pub fn get_audit_logs_handler(
+        &self,
+        options: AuditLogsGetAuditLogsHandlerOptions,
+    ) -> crate::api::PageCall<
+        crate::models::AuditLogPageListAuditLogItem,
+        crate::models::AuditLogPageListAuditLogItemDataItem,
+    > {
+        static WALK: crate::api::pagination::Walk<AuditLogsGetAuditLogsHandlerOptions> =
+            crate::api::pagination::Walk::Cursor {
+                get: |options| options.cursor.clone(),
+                set: |options, cursor| options.cursor = Some(cursor),
+                before: None,
+            };
+        let this = self.clone();
+        let call = move |options: AuditLogsGetAuditLogsHandlerOptions| {
+            this.get_audit_logs_handler_request(options)
+        };
+        crate::api::PageCall::new(
+            options,
+            WALK,
+            crate::api::pages::AUDIT_LOGS_GET_AUDIT_LOGS_HANDLER,
+            call,
+        )
+    }
+
+    fn get_audit_log_handler_request(
         &self,
         organization_id: uuid::Uuid,
         options: impl Into<Option<AuditLogsGetAuditLogHandlerOptions>>,
-    ) -> crate::api::Call<crate::models::PaginatedResponseAuditEntry> {
+    ) -> crate::api::Call<crate::models::AuditLogPageAuditEntry> {
         let AuditLogsGetAuditLogHandlerOptions {
             kind,
             source,
@@ -502,7 +581,7 @@ impl AuditLogs {
             platform,
             from,
             to,
-            page,
+            cursor,
             limit,
         } = options.into().unwrap_or_default();
 
@@ -518,10 +597,46 @@ impl AuditLogs {
         .with_optional_query_param("platform", platform)
         .with_optional_query_param("from", from)
         .with_optional_query_param("to", to)
-        .with_optional_query_param("page", page)
+        .with_optional_query_param("cursor", cursor)
         .with_optional_query_param("limit", limit)
         .with_options(&self.options)
         .json(&self.cfg)
+    }
+
+    /// List the unified audit log for an organization.
+    ///
+    /// `GET /api/v1/orgs/{organization_id}/audit-log`, a page at a time: awaiting the call gives the first
+    /// [`Page`](crate::api::Page), [`items`](crate::api::PageCall::items) every
+    /// [`AuditLogPageAuditEntryDataItem`](crate::models::AuditLogPageAuditEntryDataItem) across pages
+    /// and [`pages`](crate::api::PageCall::pages) every page.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403).
+    pub fn get_audit_log_handler(
+        &self,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<AuditLogsGetAuditLogHandlerOptions>>,
+    ) -> crate::api::PageCall<
+        crate::models::AuditLogPageAuditEntry,
+        crate::models::AuditLogPageAuditEntryDataItem,
+    > {
+        static WALK: crate::api::pagination::Walk<AuditLogsGetAuditLogHandlerOptions> =
+            crate::api::pagination::Walk::Cursor {
+                get: |options| options.cursor.clone(),
+                set: |options, cursor| options.cursor = Some(cursor),
+                before: None,
+            };
+        let this = self.clone();
+        let call = move |options: AuditLogsGetAuditLogHandlerOptions| {
+            this.get_audit_log_handler_request(organization_id.clone(), options)
+        };
+        crate::api::PageCall::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::AUDIT_LOGS_GET_AUDIT_LOG_HANDLER,
+            call,
+        )
     }
 
     /// How far the durable audit log has been rolled up.
@@ -574,71 +689,6 @@ impl AuditLogs {
         .with_optional_query_param("service_account_id", service_account_id)
         .with_optional_query_param("platform", platform)
         .with_optional_query_param("limit", limit)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// Query security decision audit logs.
-    ///
-    /// `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn list_security_decisions(
-        &self,
-        organization_id: uuid::Uuid,
-        options: impl Into<Option<AuditLogsListSecurityDecisionsOptions>>,
-    ) -> crate::api::Call<crate::models::ListSecurityDecisionsResponse> {
-        let AuditLogsListSecurityDecisionsOptions {
-            user_id,
-            data_dock_id,
-            resource_path,
-            decision,
-            from,
-            to,
-            limit,
-            offset,
-        } = options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/orgs/{organization_id}/audit-logs/security-decisions",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_optional_query_param("user_id", user_id)
-        .with_optional_query_param("data_dock_id", data_dock_id)
-        .with_optional_query_param("resource_path", resource_path)
-        .with_optional_query_param("decision", decision)
-        .with_optional_query_param("from", from)
-        .with_optional_query_param("to", to)
-        .with_optional_query_param("limit", limit)
-        .with_optional_query_param("offset", offset)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// Get security decision summary statistics.
-    ///
-    /// `GET /api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn retrieve_security_decisions_summary(
-        &self,
-        organization_id: uuid::Uuid,
-        options: AuditLogsRetrieveSecurityDecisionsSummaryOptions,
-    ) -> crate::api::Call<crate::models::SecuritySummaryResponse> {
-        let AuditLogsRetrieveSecurityDecisionsSummaryOptions { from, to } = options;
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_query_param("from", &from)
-        .with_query_param("to", &to)
         .with_options(&self.options)
         .json(&self.cfg)
     }

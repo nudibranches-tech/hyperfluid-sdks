@@ -33,4 +33,25 @@ impl AntivirusConfig {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(enabled.into());
+        self
+    }
+
+    /// Sets `endpoint`.
+    #[must_use]
+    pub fn endpoint(mut self, endpoint: impl Into<String>) -> Self {
+        self.endpoint = Some(endpoint.into());
+        self
+    }
+
+    /// Sets `quarantine_prefix`.
+    #[must_use]
+    pub fn quarantine_prefix(mut self, quarantine_prefix: impl Into<String>) -> Self {
+        self.quarantine_prefix = Some(quarantine_prefix.into());
+        self
+    }
 }

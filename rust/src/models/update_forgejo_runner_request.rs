@@ -76,4 +76,88 @@ impl UpdateForgejoRunnerRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `allowlists`.
+    #[must_use]
+    pub fn allowlists(mut self, allowlists: impl Into<Vec<String>>) -> Self {
+        self.allowlists = Some(Some(allowlists.into()));
+        self
+    }
+
+    /// Sends `allowlists` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_allowlists(mut self) -> Self {
+        self.allowlists = Some(None);
+        self
+    }
+
+    /// Sets `extra_egress_fqdns`.
+    #[must_use]
+    pub fn extra_egress_fqdns(mut self, extra_egress_fqdns: impl Into<Vec<String>>) -> Self {
+        self.extra_egress_fqdns = Some(Some(extra_egress_fqdns.into()));
+        self
+    }
+
+    /// Sends `extra_egress_fqdns` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_extra_egress_fqdns(mut self) -> Self {
+        self.extra_egress_fqdns = Some(None);
+        self
+    }
+
+    /// Sets `flavor`.
+    #[must_use]
+    pub fn flavor(mut self, flavor: impl Into<RunnerFlavorDto>) -> Self {
+        self.flavor = Some(Some(flavor.into()));
+        self
+    }
+
+    /// Sends `flavor` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_flavor(mut self) -> Self {
+        self.flavor = Some(None);
+        self
+    }
+
+    /// Sets `labels`.
+    #[must_use]
+    pub fn labels(mut self, labels: impl Into<Vec<String>>) -> Self {
+        self.labels = Some(Some(labels.into()));
+        self
+    }
+
+    /// Sends `labels` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_labels(mut self) -> Self {
+        self.labels = Some(None);
+        self
+    }
+
+    /// Sets `replicas`.
+    #[must_use]
+    pub fn replicas(mut self, replicas: impl Into<i32>) -> Self {
+        self.replicas = Some(Some(replicas.into()));
+        self
+    }
+
+    /// Sends `replicas` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_replicas(mut self) -> Self {
+        self.replicas = Some(None);
+        self
+    }
+
+    /// Sets `runner_image`.
+    #[must_use]
+    pub fn runner_image(mut self, runner_image: impl Into<String>) -> Self {
+        self.runner_image = Some(Some(runner_image.into()));
+        self
+    }
+
+    /// Sends `runner_image` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_runner_image(mut self) -> Self {
+        self.runner_image = Some(None);
+        self
+    }
 }

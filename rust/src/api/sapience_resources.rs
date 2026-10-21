@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -39,7 +40,7 @@ impl SapienceResources {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (401, 403, 500).
     pub fn list_organization_sapience_gpu_resources(
         &self,
         organization_id: uuid::Uuid,

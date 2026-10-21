@@ -51,4 +51,46 @@ impl InboundEmailSecurityConfig {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `allowed_content_types`.
+    #[must_use]
+    pub fn allowed_content_types(mut self, allowed_content_types: impl Into<Vec<String>>) -> Self {
+        self.allowed_content_types = Some(allowed_content_types.into());
+        self
+    }
+
+    /// Sets `antivirus`.
+    #[must_use]
+    pub fn antivirus(mut self, antivirus: impl Into<AntivirusConfig>) -> Self {
+        self.antivirus = Some(antivirus.into());
+        self
+    }
+
+    /// Sets `auth_policy`.
+    #[must_use]
+    pub fn auth_policy(mut self, auth_policy: impl Into<EmailAuthPolicy>) -> Self {
+        self.auth_policy = Some(auth_policy.into());
+        self
+    }
+
+    /// Sets `blocked_content_types`.
+    #[must_use]
+    pub fn blocked_content_types(mut self, blocked_content_types: impl Into<Vec<String>>) -> Self {
+        self.blocked_content_types = Some(blocked_content_types.into());
+        self
+    }
+
+    /// Sets `max_attachment_bytes`.
+    #[must_use]
+    pub fn max_attachment_bytes(mut self, max_attachment_bytes: impl Into<i64>) -> Self {
+        self.max_attachment_bytes = Some(max_attachment_bytes.into());
+        self
+    }
+
+    /// Sets `max_email_bytes`.
+    #[must_use]
+    pub fn max_email_bytes(mut self, max_email_bytes: impl Into<i64>) -> Self {
+        self.max_email_bytes = Some(max_email_bytes.into());
+        self
+    }
 }

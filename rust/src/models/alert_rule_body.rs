@@ -62,4 +62,32 @@ impl AlertRuleBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `critical_value`.
+    #[must_use]
+    pub fn critical_value(mut self, critical_value: impl Into<f64>) -> Self {
+        self.critical_value = Some(critical_value.into());
+        self
+    }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(enabled.into());
+        self
+    }
+
+    /// Sets `for_seconds`.
+    #[must_use]
+    pub fn for_seconds(mut self, for_seconds: impl Into<i32>) -> Self {
+        self.for_seconds = Some(for_seconds.into());
+        self
+    }
+
+    /// Sets `warning_value`.
+    #[must_use]
+    pub fn warning_value(mut self, warning_value: impl Into<f64>) -> Self {
+        self.warning_value = Some(warning_value.into());
+        self
+    }
 }

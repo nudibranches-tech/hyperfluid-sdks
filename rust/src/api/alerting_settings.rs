@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -22,6 +23,13 @@ impl AlertingSettingsListOrganizationAlertingEventsOptions {
     #[must_use]
     pub fn limit(mut self, limit: impl Into<i64>) -> Self {
         self.limit = Some(limit.into());
+        self
+    }
+
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
         self
     }
 }
@@ -58,144 +66,22 @@ impl AlertingSettings {
         self
     }
 
-    /// `GET /api/v1/organizations/{organization_id}/alerting/bindings`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn list_organization_alerting_bindings(
-        &self,
-        organization_id: uuid::Uuid,
-    ) -> crate::api::Call<Vec<crate::models::SignalBindingsDto>> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/alerting/bindings",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
+    /// The bindings API, with the options of this one.
+    #[must_use]
+    pub fn bindings(&self) -> super::AlertingSettingsBindings {
+        super::AlertingSettingsBindings::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
-    /// `PUT /api/v1/organizations/{organization_id}/alerting/bindings/{signal}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn update_organization_alerting_binding(
-        &self,
-        organization_id: uuid::Uuid,
-        signal: &str,
-        set_bindings_body: crate::models::SetBindingsBody,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::PUT,
-            "/api/v1/organizations/{organization_id}/alerting/bindings/{signal}",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_path_param("signal", signal)
-        .with_body_param(set_bindings_body)
-        .with_options(&self.options)
-        .empty(&self.cfg)
+    /// The channels API, with the options of this one.
+    #[must_use]
+    pub fn channels(&self) -> super::AlertingSettingsChannels {
+        super::AlertingSettingsChannels::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
-    /// `GET /api/v1/organizations/{organization_id}/alerting/channels`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn list_organization_alerting_channels(
-        &self,
-        organization_id: uuid::Uuid,
-    ) -> crate::api::Call<Vec<crate::models::NotificationChannelDto>> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/alerting/channels",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `POST /api/v1/organizations/{organization_id}/alerting/channels`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 409).
-    pub fn create_organization_alerting_channel(
-        &self,
-        organization_id: uuid::Uuid,
-        channel_body: crate::models::ChannelBody,
-    ) -> crate::api::Call<crate::models::NotificationChannelDto> {
-        crate::request::Request::new(
-            http::Method::POST,
-            "/api/v1/organizations/{organization_id}/alerting/channels",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_body_param(channel_body)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `PUT /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn update_organization_alerting_channel(
-        &self,
-        organization_id: uuid::Uuid,
-        channel_id: uuid::Uuid,
-        channel_body: crate::models::ChannelBody,
-    ) -> crate::api::Call<crate::models::NotificationChannelDto> {
-        crate::request::Request::new(
-            http::Method::PUT,
-            "/api/v1/organizations/{organization_id}/alerting/channels/{channel_id}",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("channel_id", &channel_id, "simple", false)
-        .with_body_param(channel_body)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `DELETE /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn delete_organization_alerting_channel(
-        &self,
-        organization_id: uuid::Uuid,
-        channel_id: uuid::Uuid,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/v1/organizations/{organization_id}/alerting/channels/{channel_id}",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("channel_id", &channel_id, "simple", false)
-        .with_options(&self.options)
-        .empty(&self.cfg)
-    }
-
-    /// `POST /api/v1/organizations/{organization_id}/alerting/channels/{channel_id}/test`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403).
-    pub fn test_organization_alerting_channel(
-        &self,
-        organization_id: uuid::Uuid,
-        channel_id: uuid::Uuid,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::POST,
-            "/api/v1/organizations/{organization_id}/alerting/channels/{channel_id}/test",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("channel_id", &channel_id, "simple", false)
-        .with_options(&self.options)
-        .empty(&self.cfg)
+    /// The thresholds API, with the options of this one.
+    #[must_use]
+    pub fn thresholds(&self) -> super::AlertingSettingsThresholds {
+        super::AlertingSettingsThresholds::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// `GET /api/v1/organizations/{organization_id}/alerting/events`.
@@ -217,66 +103,6 @@ impl AlertingSettings {
         )
         .with_styled_path_param("organization_id", &organization_id, "simple", false)
         .with_optional_query_param("limit", limit)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/organizations/{organization_id}/alerting/thresholds`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn list_organization_alerting_thresholds(
-        &self,
-        organization_id: uuid::Uuid,
-    ) -> crate::api::Call<Vec<crate::models::SignalThresholdsDto>> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/alerting/thresholds",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `PUT /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403).
-    pub fn update_organization_alerting_threshold(
-        &self,
-        organization_id: uuid::Uuid,
-        signal: &str,
-        set_thresholds_body: crate::models::SetThresholdsBody,
-    ) -> crate::api::Call<crate::models::SignalThresholdsDto> {
-        crate::request::Request::new(
-            http::Method::PUT,
-            "/api/v1/organizations/{organization_id}/alerting/thresholds/{signal}",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_path_param("signal", signal)
-        .with_body_param(set_thresholds_body)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `DELETE /api/v1/organizations/{organization_id}/alerting/thresholds/{signal}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn delete_organization_alerting_threshold(
-        &self,
-        organization_id: uuid::Uuid,
-        signal: &str,
-    ) -> crate::api::Call<crate::models::SignalThresholdsDto> {
-        crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/v1/organizations/{organization_id}/alerting/thresholds/{signal}",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_path_param("signal", signal)
         .with_options(&self.options)
         .json(&self.cfg)
     }

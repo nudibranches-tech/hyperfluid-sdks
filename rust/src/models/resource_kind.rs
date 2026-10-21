@@ -25,6 +25,7 @@ pub enum ResourceKind {
     HfKeyValueCache,
     DevWorkstation,
     GithubRunnerPool,
+    ScheduledQuery,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -42,6 +43,7 @@ impl ResourceKind {
             Self::HfKeyValueCache => "hf_key_value_cache",
             Self::DevWorkstation => "dev_workstation",
             Self::GithubRunnerPool => "github_runner_pool",
+            Self::ScheduledQuery => "scheduled_query",
             Self::Unknown(value) => value,
         }
     }
@@ -58,6 +60,7 @@ impl From<&str> for ResourceKind {
             "hf_key_value_cache" => Self::HfKeyValueCache,
             "dev_workstation" => Self::DevWorkstation,
             "github_runner_pool" => Self::GithubRunnerPool,
+            "scheduled_query" => Self::ScheduledQuery,
             other => Self::Unknown(other.to_owned()),
         }
     }

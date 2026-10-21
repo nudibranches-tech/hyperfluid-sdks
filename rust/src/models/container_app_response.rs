@@ -32,6 +32,14 @@ pub struct ContainerAppResponse {
 
     pub id: uuid::Uuid,
 
+    /// The image reference the app runs, from its CRD: `spec.image`, or the
+    /// image its Git source resolved. Populated on list only. Absent when the
+    /// CRD could not be read, when a Git source has resolved nothing yet, and
+    /// for a freshly created app until the operator has written its console id
+    /// back to the CRD status (that id is what the CRD is matched on).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image: Option<String>,
+
     pub name: String,
 
     pub organization_id: uuid::Uuid,
@@ -96,6 +104,7 @@ impl ContainerAppResponse {
             endpoints: None,
             harbor_id,
             id,
+            image: None,
             name: name.into(),
             organization_id,
             phase: None,

@@ -87,4 +87,102 @@ impl PatchComputeDockCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `auto_suspend`.
+    #[must_use]
+    pub fn auto_suspend(mut self, auto_suspend: impl Into<AutoSuspendInput>) -> Self {
+        self.auto_suspend = Some(Some(auto_suspend.into()));
+        self
+    }
+
+    /// Sends `auto_suspend` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_auto_suspend(mut self) -> Self {
+        self.auto_suspend = Some(None);
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(Some(enabled.into()));
+        self
+    }
+
+    /// Sends `enabled` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_enabled(mut self) -> Self {
+        self.enabled = Some(None);
+        self
+    }
+
+    /// Sets `home_size`.
+    #[must_use]
+    pub fn home_size(mut self, home_size: impl Into<String>) -> Self {
+        self.home_size = Some(Some(home_size.into()));
+        self
+    }
+
+    /// Sends `home_size` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_home_size(mut self) -> Self {
+        self.home_size = Some(None);
+        self
+    }
+
+    /// Sets `partitions`.
+    #[must_use]
+    pub fn partitions(mut self, partitions: impl Into<Vec<PartitionInput>>) -> Self {
+        self.partitions = Some(Some(partitions.into()));
+        self
+    }
+
+    /// Sends `partitions` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_partitions(mut self) -> Self {
+        self.partitions = Some(None);
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(Some(tags.into()));
+        self
+    }
+
+    /// Sends `tags` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_tags(mut self) -> Self {
+        self.tags = Some(None);
+        self
+    }
+
+    /// Sets `version`.
+    #[must_use]
+    pub fn version(mut self, version: impl Into<String>) -> Self {
+        self.version = Some(Some(version.into()));
+        self
+    }
+
+    /// Sends `version` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_version(mut self) -> Self {
+        self.version = Some(None);
+        self
+    }
 }

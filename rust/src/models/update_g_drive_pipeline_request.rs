@@ -11,7 +11,8 @@ use super::update_g_drive_source_config::UpdateGDriveSourceConfig;
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 #[non_exhaustive]
 pub struct UpdateGDrivePipelineRequest {
-    /// HFBucket CRD name (must be Ready), within the pipeline's existing Harbor
+    /// HFBucket CRD name (must be Ready). The destination is resolved in the
+    /// harbor that owns the bucket, which may differ from the pipeline's.
     pub bucket_name: String,
 
     /// Optional prefix path within the destination bucket

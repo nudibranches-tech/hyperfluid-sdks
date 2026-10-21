@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -43,6 +44,7 @@ impl DeclineInvitation {
     pub fn decline_invitation(&self, token: &str) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::POST, "/api/v1/invitations/{token}/decline")
             .with_path_param("token", token)
+            .with_security(&[])
             .with_options(&self.options)
             .empty(&self.cfg)
     }

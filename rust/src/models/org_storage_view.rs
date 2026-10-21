@@ -32,10 +32,15 @@ pub struct OrgStorageView {
 
     pub replication_size: i32,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub rgw_endpoint: Option<String>,
-
     pub rgw_instances: i32,
+
+    /// External HTTPS endpoint of the per-org s0 gateway — the org's only
+    /// path to object storage (ADR-0048 Amendment 1: s0 is mandatory). `None`
+    /// until the operator's first reconcile publishes it. Replaces the RGW
+    /// endpoint this field used to carry (`hfctl storage get`'s data source;
+    /// decommission PR 5e).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub s3_gateway_endpoint: Option<String>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
     pub storage_namespace: Option<String>,
@@ -72,8 +77,8 @@ impl OrgStorageView {
             organization_id: None,
             ready,
             replication_size,
-            rgw_endpoint: None,
             rgw_instances,
+            s3_gateway_endpoint: None,
             storage_namespace: None,
             storage_quota_gb,
             extra: serde_json::Map::new(),

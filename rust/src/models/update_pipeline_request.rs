@@ -37,4 +37,18 @@ impl UpdatePipelineRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `max_duration_minutes`.
+    #[must_use]
+    pub fn max_duration_minutes(mut self, max_duration_minutes: impl Into<i32>) -> Self {
+        self.max_duration_minutes = Some(Some(max_duration_minutes.into()));
+        self
+    }
+
+    /// Sends `max_duration_minutes` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_max_duration_minutes(mut self) -> Self {
+        self.max_duration_minutes = Some(None);
+        self
+    }
 }

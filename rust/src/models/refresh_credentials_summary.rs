@@ -2,8 +2,8 @@
 use serde::{Deserialize, Serialize};
 
 /// Summary returned by `PipelineCrdPublisher::refresh_pipeline_credentials`.
-/// Lists which backing source (`legacy` per-DataDock Vault, `shared_rgw` per-Org
-/// RGW) supplied creds for each S3 connection that was rewritten.
+/// Lists which backing source supplied creds for each S3 connection that was
+/// rewritten: always `s0`, the org's S3 gateway.
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 #[non_exhaustive]
 pub struct RefreshCredentialsSummary {
@@ -11,9 +11,8 @@ pub struct RefreshCredentialsSummary {
 
     pub refreshed_at: chrono::DateTime<chrono::Utc>,
 
-    /// Backing source per refreshed S3 connection. Values are `"legacy"` or
-    /// `"shared_rgw"`. Duplicates are kept so callers can see one entry per
-    /// connection that was patched.
+    /// Backing source per refreshed S3 connection: `"s0"`. Duplicates are kept
+    /// so callers can see one entry per connection that was patched.
     pub sources: Vec<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.

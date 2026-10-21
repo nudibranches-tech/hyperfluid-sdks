@@ -65,4 +65,46 @@ impl CreateForgejoRunnerRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `allowlists`.
+    #[must_use]
+    pub fn allowlists(mut self, allowlists: impl Into<Vec<String>>) -> Self {
+        self.allowlists = Some(allowlists.into());
+        self
+    }
+
+    /// Sets `extra_egress_fqdns`.
+    #[must_use]
+    pub fn extra_egress_fqdns(mut self, extra_egress_fqdns: impl Into<Vec<String>>) -> Self {
+        self.extra_egress_fqdns = Some(extra_egress_fqdns.into());
+        self
+    }
+
+    /// Sets `flavor`.
+    #[must_use]
+    pub fn flavor(mut self, flavor: impl Into<RunnerFlavorDto>) -> Self {
+        self.flavor = Some(flavor.into());
+        self
+    }
+
+    /// Sets `labels`.
+    #[must_use]
+    pub fn labels(mut self, labels: impl Into<Vec<String>>) -> Self {
+        self.labels = Some(labels.into());
+        self
+    }
+
+    /// Sets `replicas`.
+    #[must_use]
+    pub fn replicas(mut self, replicas: impl Into<i32>) -> Self {
+        self.replicas = Some(replicas.into());
+        self
+    }
+
+    /// Sets `runner_image`.
+    #[must_use]
+    pub fn runner_image(mut self, runner_image: impl Into<String>) -> Self {
+        self.runner_image = Some(runner_image.into());
+        self
+    }
 }

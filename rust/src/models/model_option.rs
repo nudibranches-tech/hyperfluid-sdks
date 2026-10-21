@@ -18,7 +18,7 @@ pub struct ModelOption {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub context: Option<i64>,
 
-    /// "providerID/modelID", e.g. "openrouter/anthropic/claude-3.5-sonnet".
+    /// "providerID/modelID", e.g. "openrouter/<provider>/<model>".
     pub id: String,
 
     /// True for the model opencode falls back to when a turn sends no explicit

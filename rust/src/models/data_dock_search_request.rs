@@ -64,4 +64,18 @@ impl DataDockSearchRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `limit`.
+    #[must_use]
+    pub fn limit(mut self, limit: impl Into<i32>) -> Self {
+        self.limit = Some(limit.into());
+        self
+    }
+
+    /// Sets `max_bytes`.
+    #[must_use]
+    pub fn max_bytes(mut self, max_bytes: impl Into<i64>) -> Self {
+        self.max_bytes = Some(max_bytes.into());
+        self
+    }
 }

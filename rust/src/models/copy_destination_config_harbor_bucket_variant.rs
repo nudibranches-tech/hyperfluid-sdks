@@ -33,4 +33,11 @@ impl CopyDestinationConfigHarborBucketVariant {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `destination_prefix`.
+    #[must_use]
+    pub fn destination_prefix(mut self, destination_prefix: impl Into<String>) -> Self {
+        self.destination_prefix = Some(destination_prefix.into());
+        self
+    }
 }

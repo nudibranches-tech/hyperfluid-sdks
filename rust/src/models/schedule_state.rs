@@ -12,6 +12,10 @@ use super::scheduled_run_status::ScheduledRunStatus;
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 #[non_exhaustive]
 pub struct ScheduleState {
+    /// Whether the query has its default "keeps failing" alert rule. The
+    /// rule itself lives on the Alerting page, where it can be tuned.
+    pub alert_on_failure: bool,
+
     /// Consecutive scheduled-run failures, reset to 0 on a successful run.
     /// Lets the UI distinguish a single blip from a schedule that's been
     /// failing repeatedly.
@@ -87,8 +91,14 @@ pub struct ScheduleState {
 impl ScheduleState {
     /// Creates a value from its required fields.
     #[must_use]
-    pub fn new(consecutive_failures: i32, cron: impl Into<String>, suspended: bool) -> Self {
+    pub fn new(
+        alert_on_failure: bool,
+        consecutive_failures: i32,
+        cron: impl Into<String>,
+        suspended: bool,
+    ) -> Self {
         Self {
+            alert_on_failure,
             consecutive_failures,
             cron: cron.into(),
             last_error: None,

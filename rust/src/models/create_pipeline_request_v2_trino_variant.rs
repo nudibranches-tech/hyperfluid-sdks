@@ -57,4 +57,25 @@ impl CreatePipelineRequestV2TrinoVariant {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `classification`.
+    #[must_use]
+    pub fn classification(mut self, classification: impl Into<ClassificationConfig>) -> Self {
+        self.classification = Some(classification.into());
+        self
+    }
+
+    /// Sets `ocr_provider`.
+    #[must_use]
+    pub fn ocr_provider(mut self, ocr_provider: impl Into<OcrProviderConfig>) -> Self {
+        self.ocr_provider = Some(ocr_provider.into());
+        self
+    }
+
+    /// Sets `split_by_page`.
+    #[must_use]
+    pub fn split_by_page(mut self, split_by_page: impl Into<bool>) -> Self {
+        self.split_by_page = Some(split_by_page.into());
+        self
+    }
 }

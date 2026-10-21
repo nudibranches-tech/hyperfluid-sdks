@@ -25,4 +25,18 @@ impl AutoSuspendInput {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(enabled.into());
+        self
+    }
+
+    /// Sets `idle_minutes`.
+    #[must_use]
+    pub fn idle_minutes(mut self, idle_minutes: impl Into<i32>) -> Self {
+        self.idle_minutes = Some(idle_minutes.into());
+        self
+    }
 }

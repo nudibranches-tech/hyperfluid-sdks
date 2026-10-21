@@ -48,4 +48,11 @@ impl ActionParameter {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `required`.
+    #[must_use]
+    pub fn required(mut self, required: impl Into<bool>) -> Self {
+        self.required = Some(required.into());
+        self
+    }
 }

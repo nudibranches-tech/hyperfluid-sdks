@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -36,10 +37,24 @@ impl PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions {
         self
     }
 
+    /// Sets the `time_range` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_time_range(mut self, time_range: Option<String>) -> Self {
+        self.time_range = time_range;
+        self
+    }
+
     /// Sets the `data_dock_id` query parameter.
     #[must_use]
     pub fn data_dock_id(mut self, data_dock_id: impl Into<uuid::Uuid>) -> Self {
         self.data_dock_id = Some(data_dock_id.into());
+        self
+    }
+
+    /// Sets the `data_dock_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_data_dock_id(mut self, data_dock_id: Option<uuid::Uuid>) -> Self {
+        self.data_dock_id = data_dock_id;
         self
     }
 
@@ -50,10 +65,24 @@ impl PetiteRequeteListHarborTinyQueryAnalyticsSlowQueriesOptions {
         self
     }
 
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
+        self
+    }
+
     /// Sets the `sort_by` query parameter.
     #[must_use]
     pub fn sort_by(mut self, sort_by: impl Into<String>) -> Self {
         self.sort_by = Some(sort_by.into());
+        self
+    }
+
+    /// Sets the `sort_by` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_sort_by(mut self, sort_by: Option<String>) -> Self {
+        self.sort_by = sort_by;
         self
     }
 }
@@ -85,10 +114,24 @@ impl PetiteRequeteRetrieveHarborTinyQueryAnalyticsSummaryOptions {
         self
     }
 
+    /// Sets the `time_range` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_time_range(mut self, time_range: Option<String>) -> Self {
+        self.time_range = time_range;
+        self
+    }
+
     /// Sets the `data_dock_id` query parameter.
     #[must_use]
     pub fn data_dock_id(mut self, data_dock_id: impl Into<uuid::Uuid>) -> Self {
         self.data_dock_id = Some(data_dock_id.into());
+        self
+    }
+
+    /// Sets the `data_dock_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_data_dock_id(mut self, data_dock_id: Option<uuid::Uuid>) -> Self {
+        self.data_dock_id = data_dock_id;
         self
     }
 }
@@ -120,10 +163,24 @@ impl PetiteRequeteListHarborTinyQueryAnalyticsTrendsOptions {
         self
     }
 
+    /// Sets the `time_range` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_time_range(mut self, time_range: Option<String>) -> Self {
+        self.time_range = time_range;
+        self
+    }
+
     /// Sets the `data_dock_id` query parameter.
     #[must_use]
     pub fn data_dock_id(mut self, data_dock_id: impl Into<uuid::Uuid>) -> Self {
         self.data_dock_id = Some(data_dock_id.into());
+        self
+    }
+
+    /// Sets the `data_dock_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_data_dock_id(mut self, data_dock_id: Option<uuid::Uuid>) -> Self {
+        self.data_dock_id = data_dock_id;
         self
     }
 }
@@ -170,10 +227,24 @@ impl PetiteRequeteListHarborTinyQueryHistoryOptions {
         self
     }
 
+    /// Sets the `data_dock_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_data_dock_id(mut self, data_dock_id: Option<uuid::Uuid>) -> Self {
+        self.data_dock_id = data_dock_id;
+        self
+    }
+
     /// Sets the `status` query parameter.
     #[must_use]
     pub fn status(mut self, status: impl Into<String>) -> Self {
         self.status = Some(status.into());
+        self
+    }
+
+    /// Sets the `status` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_status(mut self, status: Option<String>) -> Self {
+        self.status = status;
         self
     }
 
@@ -184,10 +255,24 @@ impl PetiteRequeteListHarborTinyQueryHistoryOptions {
         self
     }
 
+    /// Sets the `statement_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_statement_type(mut self, statement_type: Option<String>) -> Self {
+        self.statement_type = statement_type;
+        self
+    }
+
     /// Sets the `search` query parameter.
     #[must_use]
     pub fn search(mut self, search: impl Into<String>) -> Self {
         self.search = Some(search.into());
+        self
+    }
+
+    /// Sets the `search` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_search(mut self, search: Option<String>) -> Self {
+        self.search = search;
         self
     }
 
@@ -198,6 +283,13 @@ impl PetiteRequeteListHarborTinyQueryHistoryOptions {
         self
     }
 
+    /// Sets the `scheduled_query_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_scheduled_query_id(mut self, scheduled_query_id: Option<uuid::Uuid>) -> Self {
+        self.scheduled_query_id = scheduled_query_id;
+        self
+    }
+
     /// Sets the `page` query parameter.
     #[must_use]
     pub fn page(mut self, page: impl Into<i64>) -> Self {
@@ -205,10 +297,24 @@ impl PetiteRequeteListHarborTinyQueryHistoryOptions {
         self
     }
 
+    /// Sets the `page` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_page(mut self, page: Option<i64>) -> Self {
+        self.page = page;
+        self
+    }
+
     /// Sets the `per_page` query parameter.
     #[must_use]
     pub fn per_page(mut self, per_page: impl Into<i64>) -> Self {
         self.per_page = Some(per_page.into());
+        self
+    }
+
+    /// Sets the `per_page` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_per_page(mut self, per_page: Option<i64>) -> Self {
+        self.per_page = per_page;
         self
     }
 }
@@ -270,10 +376,24 @@ impl PetiteRequeteListHarborTinyQueryQueriesOptions {
         self
     }
 
+    /// Sets the `data_dock_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_data_dock_id(mut self, data_dock_id: Option<uuid::Uuid>) -> Self {
+        self.data_dock_id = data_dock_id;
+        self
+    }
+
     /// Sets the `visibility` query parameter.
     #[must_use]
     pub fn visibility(mut self, visibility: impl Into<String>) -> Self {
         self.visibility = Some(visibility.into());
+        self
+    }
+
+    /// Sets the `visibility` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_visibility(mut self, visibility: Option<String>) -> Self {
+        self.visibility = visibility;
         self
     }
 
@@ -284,10 +404,24 @@ impl PetiteRequeteListHarborTinyQueryQueriesOptions {
         self
     }
 
+    /// Sets the `search` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_search(mut self, search: Option<String>) -> Self {
+        self.search = search;
+        self
+    }
+
     /// Sets the `mine` query parameter.
     #[must_use]
     pub fn mine(mut self, mine: impl Into<bool>) -> Self {
         self.mine = Some(mine.into());
+        self
+    }
+
+    /// Sets the `mine` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_mine(mut self, mine: Option<bool>) -> Self {
+        self.mine = mine;
         self
     }
 
@@ -298,10 +432,24 @@ impl PetiteRequeteListHarborTinyQueryQueriesOptions {
         self
     }
 
+    /// Sets the `scheduled` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_scheduled(mut self, scheduled: Option<bool>) -> Self {
+        self.scheduled = scheduled;
+        self
+    }
+
     /// Sets the `failing` query parameter.
     #[must_use]
     pub fn failing(mut self, failing: impl Into<bool>) -> Self {
         self.failing = Some(failing.into());
+        self
+    }
+
+    /// Sets the `failing` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_failing(mut self, failing: Option<bool>) -> Self {
+        self.failing = failing;
         self
     }
 
@@ -312,10 +460,24 @@ impl PetiteRequeteListHarborTinyQueryQueriesOptions {
         self
     }
 
+    /// Sets the `suspended` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_suspended(mut self, suspended: Option<bool>) -> Self {
+        self.suspended = suspended;
+        self
+    }
+
     /// Sets the `never_run` query parameter.
     #[must_use]
     pub fn never_run(mut self, never_run: impl Into<bool>) -> Self {
         self.never_run = Some(never_run.into());
+        self
+    }
+
+    /// Sets the `never_run` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_never_run(mut self, never_run: Option<bool>) -> Self {
+        self.never_run = never_run;
         self
     }
 
@@ -326,10 +488,24 @@ impl PetiteRequeteListHarborTinyQueryQueriesOptions {
         self
     }
 
+    /// Sets the `sort` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_sort(mut self, sort: Option<SavedQuerySort>) -> Self {
+        self.sort = sort;
+        self
+    }
+
     /// Sets the `dir` query parameter.
     #[must_use]
     pub fn dir(mut self, dir: impl Into<SortDir>) -> Self {
         self.dir = Some(dir.into());
+        self
+    }
+
+    /// Sets the `dir` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_dir(mut self, dir: Option<SortDir>) -> Self {
+        self.dir = dir;
         self
     }
 
@@ -340,30 +516,25 @@ impl PetiteRequeteListHarborTinyQueryQueriesOptions {
         self
     }
 
+    /// Sets the `page` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_page(mut self, page: Option<i64>) -> Self {
+        self.page = page;
+        self
+    }
+
     /// Sets the `limit` query parameter.
     #[must_use]
     pub fn limit(mut self, limit: impl Into<i64>) -> Self {
         self.limit = Some(limit.into());
         self
     }
-}
 
-/// Query and header parameters of [`PetiteRequete::cancel_query_handler`], built
-/// with the required ones by [`new`](Self::new).
-#[derive(Clone, Debug)]
-#[non_exhaustive]
-pub struct PetiteRequeteCancelQueryHandlerOptions {
-    /// Data Dock ID
-    pub data_dock_id: uuid::Uuid,
-}
-
-impl PetiteRequeteCancelQueryHandlerOptions {
-    /// Options with the required parameters set.
+    /// Sets the `limit` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn new(data_dock_id: impl Into<uuid::Uuid>) -> Self {
-        Self {
-            data_dock_id: data_dock_id.into(),
-        }
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
+        self
     }
 }
 
@@ -394,10 +565,55 @@ impl PetiteRequeteRetrieveTinyQueryResultOptions {
         self
     }
 
+    /// Sets the `offset` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_offset(mut self, offset: Option<i64>) -> Self {
+        self.offset = offset;
+        self
+    }
+
     /// Sets the `limit` query parameter.
     #[must_use]
     pub fn limit(mut self, limit: impl Into<i64>) -> Self {
         self.limit = Some(limit.into());
+        self
+    }
+
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
+        self
+    }
+}
+
+/// Query and header parameters of [`PetiteRequete::retrieve_tiny_query_run`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct PetiteRequeteRetrieveTinyQueryRunOptions {
+    /// Seconds to wait for the run to finish before answering `running`
+    /// (0 to 30, default 0).
+    pub wait_seconds: Option<i64>,
+}
+
+impl PetiteRequeteRetrieveTinyQueryRunOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self { wait_seconds: None }
+    }
+
+    /// Sets the `wait_seconds` query parameter.
+    #[must_use]
+    pub fn wait_seconds(mut self, wait_seconds: impl Into<i64>) -> Self {
+        self.wait_seconds = Some(wait_seconds.into());
+        self
+    }
+
+    /// Sets the `wait_seconds` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_wait_seconds(mut self, wait_seconds: Option<i64>) -> Self {
+        self.wait_seconds = wait_seconds;
         self
     }
 }
@@ -424,6 +640,13 @@ impl PetiteRequeteRetrieveTinyQuerySchemaOptions {
     #[must_use]
     pub fn refresh(mut self, refresh: impl Into<bool>) -> Self {
         self.refresh = Some(refresh.into());
+        self
+    }
+
+    /// Sets the `refresh` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_refresh(mut self, refresh: Option<bool>) -> Self {
+        self.refresh = refresh;
         self
     }
 }
@@ -542,12 +765,7 @@ impl PetiteRequete {
         .json(&self.cfg)
     }
 
-    /// `GET /api/v1/harbors/{harbor_id}/tiny-query/history`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn list_harbor_tiny_query_history(
+    fn list_harbor_tiny_query_history_request(
         &self,
         harbor_id: uuid::Uuid,
         options: impl Into<Option<PetiteRequeteListHarborTinyQueryHistoryOptions>>,
@@ -578,12 +796,57 @@ impl PetiteRequete {
         .json(&self.cfg)
     }
 
-    /// `GET /api/v1/harbors/{harbor_id}/tiny-query/queries`.
+    /// `GET /api/v1/harbors/{harbor_id}/tiny-query/history`, a page at a time: awaiting the call gives the first
+    /// [`Page`](crate::api::Page), [`items`](crate::api::PageCall::items) every
+    /// [`QueryHistoryEntry`](crate::models::QueryHistoryEntry) across pages
+    /// and [`pages`](crate::api::PageCall::pages) every page.
     ///
     /// # Errors
     ///
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn list_harbor_tiny_query_queries(
+    pub fn list_harbor_tiny_query_history(
+        &self,
+        harbor_id: uuid::Uuid,
+        options: impl Into<Option<PetiteRequeteListHarborTinyQueryHistoryOptions>>,
+    ) -> crate::api::PageCall<crate::models::QueryHistoryPage, crate::models::QueryHistoryEntry>
+    {
+        static WALK: crate::api::pagination::Walk<PetiteRequeteListHarborTinyQueryHistoryOptions> =
+            crate::api::pagination::Walk::Page {
+                first: 0,
+                get: |options| options.page,
+                set: |options, position| options.page = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: PetiteRequeteListHarborTinyQueryHistoryOptions| {
+            this.list_harbor_tiny_query_history_request(harbor_id.clone(), options)
+        };
+        crate::api::PageCall::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::PETITE_REQUETE_LIST_HARBOR_TINY_QUERY_HISTORY,
+            call,
+        )
+    }
+
+    /// `GET /api/v1/harbors/{harbor_id}/tiny-query/limits`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
+    pub fn list_harbor_tiny_query_limits(
+        &self,
+        harbor_id: uuid::Uuid,
+    ) -> crate::api::Call<crate::models::TinyQueryLimitsResponse> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/harbors/{harbor_id}/tiny-query/limits",
+        )
+        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    fn list_harbor_tiny_query_queries_request(
         &self,
         harbor_id: uuid::Uuid,
         options: impl Into<Option<PetiteRequeteListHarborTinyQueryQueriesOptions>>,
@@ -624,26 +887,35 @@ impl PetiteRequete {
         .json(&self.cfg)
     }
 
-    /// `POST /api/v1/tiny-query/cancel/{trino_query_id}`.
+    /// `GET /api/v1/harbors/{harbor_id}/tiny-query/queries`, a page at a time: awaiting the call gives the first
+    /// [`Page`](crate::api::Page), [`items`](crate::api::PageCall::items) every
+    /// [`SavedQuery`](crate::models::SavedQuery) across pages
+    /// and [`pages`](crate::api::PageCall::pages) every page.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn cancel_query_handler(
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
+    pub fn list_harbor_tiny_query_queries(
         &self,
-        trino_query_id: &str,
-        options: PetiteRequeteCancelQueryHandlerOptions,
-    ) -> crate::api::Call<()> {
-        let PetiteRequeteCancelQueryHandlerOptions { data_dock_id } = options;
-
-        crate::request::Request::new(
-            http::Method::POST,
-            "/api/v1/tiny-query/cancel/{trino_query_id}",
+        harbor_id: uuid::Uuid,
+        options: impl Into<Option<PetiteRequeteListHarborTinyQueryQueriesOptions>>,
+    ) -> crate::api::PageCall<crate::models::SavedQueriesPage, crate::models::SavedQuery> {
+        static WALK: crate::api::pagination::Walk<PetiteRequeteListHarborTinyQueryQueriesOptions> =
+            crate::api::pagination::Walk::Page {
+                first: 0,
+                get: |options| options.page,
+                set: |options, position| options.page = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: PetiteRequeteListHarborTinyQueryQueriesOptions| {
+            this.list_harbor_tiny_query_queries_request(harbor_id.clone(), options)
+        };
+        crate::api::PageCall::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::PETITE_REQUETE_LIST_HARBOR_TINY_QUERY_QUERIES,
+            call,
         )
-        .with_path_param("trino_query_id", trino_query_id)
-        .with_query_param("data_dock_id", &data_dock_id)
-        .with_options(&self.options)
-        .empty(&self.cfg)
     }
 
     /// NL → SQL. The schema grounding is fetched with the *caller's* JWT (same
@@ -671,11 +943,17 @@ impl PetiteRequete {
             .json(&self.cfg)
     }
 
+    /// Run a query and wait for its result
+    ///
+    /// The request stays silent for the whole run, so a gateway idle timeout
+    /// (300 s on Cilium) cuts off a longer one: start those with
+    /// `POST /api/v1/tiny-query/runs` and poll instead.
+    ///
     /// `POST /api/v1/tiny-query/execute`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 409, 500).
     pub fn tiny_query_execute(
         &self,
         execute_request: crate::models::ExecuteRequest,
@@ -706,6 +984,24 @@ impl PetiteRequete {
             .with_styled_path_param("history_id", &history_id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
+    }
+
+    /// Cancel a running query by its history id — the `query_id` the caller sent
+    /// to `/execute`, so it is known while the query runs.
+    ///
+    /// `POST /api/v1/tiny-query/history/{history_id}/cancel`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409).
+    pub fn cancel_tiny_query_history(&self, history_id: uuid::Uuid) -> crate::api::Call<()> {
+        crate::request::Request::new(
+            http::Method::POST,
+            "/api/v1/tiny-query/history/{history_id}/cancel",
+        )
+        .with_styled_path_param("history_id", &history_id, "simple", false)
+        .with_options(&self.options)
+        .empty(&self.cfg)
     }
 
     /// `POST /api/v1/tiny-query/queries`.
@@ -812,6 +1108,52 @@ impl PetiteRequete {
             .with_styled_path_param("query_id", &query_id, "simple", false)
             .with_optional_query_param("offset", offset)
             .with_optional_query_param("limit", limit)
+            .with_options(&self.options)
+            .json(&self.cfg)
+    }
+
+    /// Start a query run
+    ///
+    /// Answers at once with the run's id; poll `GET /api/v1/tiny-query/runs/{query_id}`
+    /// for its outcome. Takes the same body as `POST /api/v1/tiny-query/execute`.
+    ///
+    /// `POST /api/v1/tiny-query/runs`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 409).
+    pub fn create_tiny_query_run(
+        &self,
+        execute_request: crate::models::ExecuteRequest,
+    ) -> crate::api::Call<crate::models::QueryRun> {
+        crate::request::Request::new(http::Method::POST, "/api/v1/tiny-query/runs")
+            .with_body_param(execute_request)
+            .with_options(&self.options)
+            .json(&self.cfg)
+    }
+
+    /// Poll a query run
+    ///
+    /// Waits up to `wait_seconds` for the run to end, then answers where it stands:
+    /// `running`, `completed` with the first page of rows, or `failed` with the
+    /// status and message `POST /api/v1/tiny-query/execute` would have returned.
+    ///
+    /// `GET /api/v1/tiny-query/runs/{query_id}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    pub fn retrieve_tiny_query_run(
+        &self,
+        query_id: uuid::Uuid,
+        options: impl Into<Option<PetiteRequeteRetrieveTinyQueryRunOptions>>,
+    ) -> crate::api::Call<crate::models::QueryRun> {
+        let PetiteRequeteRetrieveTinyQueryRunOptions { wait_seconds } =
+            options.into().unwrap_or_default();
+
+        crate::request::Request::new(http::Method::GET, "/api/v1/tiny-query/runs/{query_id}")
+            .with_styled_path_param("query_id", &query_id, "simple", false)
+            .with_optional_query_param("wait_seconds", wait_seconds)
             .with_options(&self.options)
             .json(&self.cfg)
     }

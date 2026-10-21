@@ -39,4 +39,25 @@ impl AiAgentInferenceDto {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `api_key_secret_id`.
+    #[must_use]
+    pub fn api_key_secret_id(mut self, api_key_secret_id: impl Into<uuid::Uuid>) -> Self {
+        self.api_key_secret_id = Some(api_key_secret_id.into());
+        self
+    }
+
+    /// Sets `endpoint_url`.
+    #[must_use]
+    pub fn endpoint_url(mut self, endpoint_url: impl Into<String>) -> Self {
+        self.endpoint_url = Some(endpoint_url.into());
+        self
+    }
+
+    /// Sets `model`.
+    #[must_use]
+    pub fn model(mut self, model: impl Into<String>) -> Self {
+        self.model = Some(model.into());
+        self
+    }
 }

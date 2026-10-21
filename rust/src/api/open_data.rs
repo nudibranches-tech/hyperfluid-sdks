@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -46,6 +47,7 @@ impl OpenData {
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
     pub fn retrieve_catalog(&self) -> crate::api::Call<crate::models::OpenDataCatalogResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/open-data/catalog")
+            .with_security(&[])
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -60,6 +62,7 @@ impl OpenData {
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
     pub fn list_connectors(&self) -> crate::api::Call<crate::models::ListConnectorsResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/opendata/connectors")
+            .with_security(&[])
             .with_options(&self.options)
             .json(&self.cfg)
     }

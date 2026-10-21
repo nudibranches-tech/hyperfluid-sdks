@@ -100,4 +100,130 @@ impl PatchManagedPostgresqlCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `backup_policy`.
+    #[must_use]
+    pub fn backup_policy(mut self, backup_policy: impl Into<BackupPolicy>) -> Self {
+        self.backup_policy = Some(Some(backup_policy.into()));
+        self
+    }
+
+    /// Sends `backup_policy` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_backup_policy(mut self) -> Self {
+        self.backup_policy = Some(None);
+        self
+    }
+
+    /// Sets `backup_target_id`.
+    #[must_use]
+    pub fn backup_target_id(mut self, backup_target_id: impl Into<uuid::Uuid>) -> Self {
+        self.backup_target_id = Some(Some(backup_target_id.into()));
+        self
+    }
+
+    /// Sends `backup_target_id` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_backup_target_id(mut self) -> Self {
+        self.backup_target_id = Some(None);
+        self
+    }
+
+    /// Sets `configuration`.
+    #[must_use]
+    pub fn configuration(mut self, configuration: impl Into<ConfigurationModel>) -> Self {
+        self.configuration = Some(Some(configuration.into()));
+        self
+    }
+
+    /// Sends `configuration` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_configuration(mut self) -> Self {
+        self.configuration = Some(None);
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `expose_to_internet`.
+    #[must_use]
+    pub fn expose_to_internet(mut self, expose_to_internet: impl Into<bool>) -> Self {
+        self.expose_to_internet = Some(Some(expose_to_internet.into()));
+        self
+    }
+
+    /// Sends `expose_to_internet` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_expose_to_internet(mut self) -> Self {
+        self.expose_to_internet = Some(None);
+        self
+    }
+
+    /// Sets `node_tier`.
+    #[must_use]
+    pub fn node_tier(mut self, node_tier: impl Into<NodeTier>) -> Self {
+        self.node_tier = Some(Some(node_tier.into()));
+        self
+    }
+
+    /// Sends `node_tier` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_node_tier(mut self) -> Self {
+        self.node_tier = Some(None);
+        self
+    }
+
+    /// Sets `pitr`.
+    #[must_use]
+    pub fn pitr(mut self, pitr: impl Into<PitrRequest>) -> Self {
+        self.pitr = Some(Some(pitr.into()));
+        self
+    }
+
+    /// Sends `pitr` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_pitr(mut self) -> Self {
+        self.pitr = Some(None);
+        self
+    }
+
+    /// Sets `storage_capacity`.
+    #[must_use]
+    pub fn storage_capacity(mut self, storage_capacity: impl Into<i32>) -> Self {
+        self.storage_capacity = Some(Some(storage_capacity.into()));
+        self
+    }
+
+    /// Sends `storage_capacity` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_storage_capacity(mut self) -> Self {
+        self.storage_capacity = Some(None);
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(Some(tags.into()));
+        self
+    }
+
+    /// Sends `tags` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_tags(mut self) -> Self {
+        self.tags = Some(None);
+        self
+    }
 }

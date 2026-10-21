@@ -32,4 +32,18 @@ impl FakerTableFields {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `generator`.
+    #[must_use]
+    pub fn generator(mut self, generator: impl Into<String>) -> Self {
+        self.generator = Some(generator.into());
+        self
+    }
+
+    /// Sets `options`.
+    #[must_use]
+    pub fn options(mut self, options: impl Into<FakerTableFieldOptions>) -> Self {
+        self.options = Some(options.into());
+        self
+    }
 }

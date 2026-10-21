@@ -29,4 +29,11 @@ impl FileSorterSourceConfigDataContainerVariant {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `folder_prefix`.
+    #[must_use]
+    pub fn folder_prefix(mut self, folder_prefix: impl Into<String>) -> Self {
+        self.folder_prefix = Some(folder_prefix.into());
+        self
+    }
 }

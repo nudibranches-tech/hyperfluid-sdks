@@ -39,4 +39,11 @@ impl UpdateGithubConnectionRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `base_url`.
+    #[must_use]
+    pub fn base_url(mut self, base_url: impl Into<String>) -> Self {
+        self.base_url = Some(base_url.into());
+        self
+    }
 }

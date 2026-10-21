@@ -68,4 +68,88 @@ impl UpdatePropertyDefinitionRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `data_type`.
+    #[must_use]
+    pub fn data_type(mut self, data_type: impl Into<String>) -> Self {
+        self.data_type = Some(Some(data_type.into()));
+        self
+    }
+
+    /// Sends `data_type` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_data_type(mut self) -> Self {
+        self.data_type = Some(None);
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `display_name`.
+    #[must_use]
+    pub fn display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = Some(Some(display_name.into()));
+        self
+    }
+
+    /// Sends `display_name` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_display_name(mut self) -> Self {
+        self.display_name = Some(None);
+        self
+    }
+
+    /// Sets `is_primary_key`.
+    #[must_use]
+    pub fn is_primary_key(mut self, is_primary_key: impl Into<bool>) -> Self {
+        self.is_primary_key = Some(Some(is_primary_key.into()));
+        self
+    }
+
+    /// Sends `is_primary_key` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_is_primary_key(mut self) -> Self {
+        self.is_primary_key = Some(None);
+        self
+    }
+
+    /// Sets `is_title`.
+    #[must_use]
+    pub fn is_title(mut self, is_title: impl Into<bool>) -> Self {
+        self.is_title = Some(Some(is_title.into()));
+        self
+    }
+
+    /// Sends `is_title` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_is_title(mut self) -> Self {
+        self.is_title = Some(None);
+        self
+    }
+
+    /// Sets `source_column`.
+    #[must_use]
+    pub fn source_column(mut self, source_column: impl Into<String>) -> Self {
+        self.source_column = Some(Some(source_column.into()));
+        self
+    }
+
+    /// Sends `source_column` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_source_column(mut self) -> Self {
+        self.source_column = Some(None);
+        self
+    }
 }

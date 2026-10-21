@@ -32,4 +32,18 @@ impl OntologyProposal {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `link_types`.
+    #[must_use]
+    pub fn link_types(mut self, link_types: impl Into<Vec<ProposedLinkType>>) -> Self {
+        self.link_types = Some(link_types.into());
+        self
+    }
+
+    /// Sets `notes`.
+    #[must_use]
+    pub fn notes(mut self, notes: impl Into<String>) -> Self {
+        self.notes = Some(notes.into());
+        self
+    }
 }

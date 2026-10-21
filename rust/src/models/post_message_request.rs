@@ -20,7 +20,7 @@ pub struct PostMessageRequest {
     pub content: String,
 
     /// Model to run this turn on, as "providerID/modelID" (e.g.
-    /// "openrouter/anthropic/claude-3.5-sonnet"). Split on the FIRST slash.
+    /// "openrouter/<provider>/<model>"). Split on the FIRST slash.
     /// Omitted → opencode uses the workstation default model.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
@@ -41,5 +41,26 @@ impl PostMessageRequest {
             model: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `agent`.
+    #[must_use]
+    pub fn agent(mut self, agent: impl Into<String>) -> Self {
+        self.agent = Some(agent.into());
+        self
+    }
+
+    /// Sets `attachments`.
+    #[must_use]
+    pub fn attachments(mut self, attachments: impl Into<Vec<MessageAttachment>>) -> Self {
+        self.attachments = Some(attachments.into());
+        self
+    }
+
+    /// Sets `model`.
+    #[must_use]
+    pub fn model(mut self, model: impl Into<String>) -> Self {
+        self.model = Some(model.into());
+        self
     }
 }

@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -49,6 +50,7 @@ impl ListIdentityProviders {
             "/api/v1/invitations/{token}/identity-providers",
         )
         .with_path_param("token", token)
+        .with_security(&[])
         .with_options(&self.options)
         .json(&self.cfg)
     }

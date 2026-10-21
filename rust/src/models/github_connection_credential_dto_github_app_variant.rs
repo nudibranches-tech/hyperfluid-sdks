@@ -41,4 +41,11 @@ impl GithubConnectionCredentialDtoGithubAppVariant {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `installation_id`.
+    #[must_use]
+    pub fn installation_id(mut self, installation_id: impl Into<String>) -> Self {
+        self.installation_id = Some(installation_id.into());
+        self
+    }
 }

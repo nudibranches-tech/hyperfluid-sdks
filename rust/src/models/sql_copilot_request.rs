@@ -38,4 +38,25 @@ impl SqlCopilotRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `model`.
+    #[must_use]
+    pub fn model(mut self, model: impl Into<String>) -> Self {
+        self.model = Some(model.into());
+        self
+    }
+
+    /// Sets `prompt`.
+    #[must_use]
+    pub fn prompt(mut self, prompt: impl Into<String>) -> Self {
+        self.prompt = Some(prompt.into());
+        self
+    }
+
+    /// Sets `repair`.
+    #[must_use]
+    pub fn repair(mut self, repair: impl Into<SqlCopilotRepairContext>) -> Self {
+        self.repair = Some(repair.into());
+        self
+    }
 }

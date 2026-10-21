@@ -1,6 +1,8 @@
 // this file is @generated
 use serde::{Deserialize, Serialize};
 
+use super::data_access_baseline::DataAccessBaseline;
+
 /// Response for effective security settings.
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 #[non_exhaustive]
@@ -8,6 +10,8 @@ pub struct EffectiveSecuritySettingsResponse {
     pub column_label_matching: bool,
 
     pub contextual_restrictions_enabled: bool,
+
+    pub data_access_baseline: DataAccessBaseline,
 
     pub office_hours_enabled: bool,
 
@@ -44,6 +48,7 @@ impl EffectiveSecuritySettingsResponse {
     pub fn new(
         column_label_matching: bool,
         contextual_restrictions_enabled: bool,
+        data_access_baseline: DataAccessBaseline,
         office_hours_enabled: bool,
         read_only_mode: bool,
         rls_enabled_catalogs: Vec<String>,
@@ -57,6 +62,7 @@ impl EffectiveSecuritySettingsResponse {
         Self {
             column_label_matching,
             contextual_restrictions_enabled,
+            data_access_baseline,
             office_hours_enabled,
             office_hours_end_utc: None,
             office_hours_start_utc: None,

@@ -32,4 +32,11 @@ impl AssistantRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `model`.
+    #[must_use]
+    pub fn model(mut self, model: impl Into<String>) -> Self {
+        self.model = Some(model.into());
+        self
+    }
 }

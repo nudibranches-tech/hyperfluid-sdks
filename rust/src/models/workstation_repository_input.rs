@@ -35,4 +35,18 @@ impl WorkstationRepositoryInput {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `provider`.
+    #[must_use]
+    pub fn provider(mut self, provider: impl Into<String>) -> Self {
+        self.provider = Some(provider.into());
+        self
+    }
+
+    /// Sets `repo_ref`.
+    #[must_use]
+    pub fn repo_ref(mut self, repo_ref: impl Into<String>) -> Self {
+        self.repo_ref = Some(repo_ref.into());
+        self
+    }
 }

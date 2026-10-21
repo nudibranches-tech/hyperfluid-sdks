@@ -7,7 +7,8 @@ use serde::{Deserialize, Serialize};
 /// To explicitly clear `description`, pass `"description": null`.
 #[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
 pub struct PatchContainerAppRequestBody {
-    /// Optional free-text description. Pass `null` to clear an existing description.
+    /// Optional free-text description, at most 1000 characters. Pass `null` (or a
+    /// blank value) to clear an existing description.
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -15,7 +16,7 @@ pub struct PatchContainerAppRequestBody {
     )]
     pub description: Option<Option<String>>,
 
-    /// Human-readable display name. Must not be empty when provided.
+    /// Human-readable display name. Must not be empty when provided; at most 255 characters.
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -23,7 +24,8 @@ pub struct PatchContainerAppRequestBody {
     )]
     pub name: Option<Option<String>>,
 
-    /// Replacement tag list. Pass an empty array to clear all tags.
+    /// Replacement tag list: at most 20, none blank, each at most 64 characters.
+    /// Pass an empty array to clear all tags.
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -46,5 +48,47 @@ impl PatchContainerAppRequestBody {
             tags: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `name`.
+    #[must_use]
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(Some(name.into()));
+        self
+    }
+
+    /// Sends `name` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_name(mut self) -> Self {
+        self.name = Some(None);
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(Some(tags.into()));
+        self
+    }
+
+    /// Sends `tags` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_tags(mut self) -> Self {
+        self.tags = Some(None);
+        self
     }
 }

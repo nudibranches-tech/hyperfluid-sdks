@@ -33,4 +33,32 @@ impl UpdateContextProviderBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `config`.
+    #[must_use]
+    pub fn config(mut self, config: impl Into<serde_json::Value>) -> Self {
+        self.config = Some(config.into());
+        self
+    }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(enabled.into());
+        self
+    }
+
+    /// Sets `name`.
+    #[must_use]
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+
+    /// Sets `sync_interval_seconds`.
+    #[must_use]
+    pub fn sync_interval_seconds(mut self, sync_interval_seconds: impl Into<i32>) -> Self {
+        self.sync_interval_seconds = Some(sync_interval_seconds.into());
+        self
+    }
 }

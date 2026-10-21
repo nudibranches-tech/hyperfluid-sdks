@@ -37,4 +37,11 @@ impl CreateTableClassificationBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `compliance_tags`.
+    #[must_use]
+    pub fn compliance_tags(mut self, compliance_tags: impl Into<Vec<String>>) -> Self {
+        self.compliance_tags = Some(compliance_tags.into());
+        self
+    }
 }

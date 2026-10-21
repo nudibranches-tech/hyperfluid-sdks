@@ -33,6 +33,12 @@ pub struct WorkloadRow {
 
     pub ingress_policy: bool,
 
+    /// Every container of this workload is platform machinery (the per-org
+    /// OPA, the DataDock's Trino, Strimzi's entity operator…). Only ever
+    /// `true` in a cockpit ([`Audience::Platform`]) response — an
+    /// organization never sees such a workload at all.
+    pub internal: bool,
+
     pub kind: WorkloadKind,
 
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -71,6 +77,7 @@ impl WorkloadRow {
         fixable: FixableCounts,
         images: Vec<ImageRef>,
         ingress_policy: bool,
+        internal: bool,
         kind: WorkloadKind,
         name: impl Into<String>,
         namespace: impl Into<String>,
@@ -89,6 +96,7 @@ impl WorkloadRow {
             harbor_slug: None,
             images,
             ingress_policy,
+            internal,
             kind,
             last_termination_reason: None,
             name: name.into(),

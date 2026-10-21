@@ -26,4 +26,11 @@ impl CreateOrganizationRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `quota_profile_slug`.
+    #[must_use]
+    pub fn quota_profile_slug(mut self, quota_profile_slug: impl Into<String>) -> Self {
+        self.quota_profile_slug = Some(quota_profile_slug.into());
+        self
+    }
 }

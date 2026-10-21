@@ -53,4 +53,63 @@ impl PatchOrgStorageRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `default_per_bucket_quota_gb`.
+    #[must_use]
+    pub fn default_per_bucket_quota_gb(
+        mut self,
+        default_per_bucket_quota_gb: impl Into<i32>,
+    ) -> Self {
+        self.default_per_bucket_quota_gb = Some(Some(default_per_bucket_quota_gb.into()));
+        self
+    }
+
+    /// Sends `default_per_bucket_quota_gb` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_default_per_bucket_quota_gb(mut self) -> Self {
+        self.default_per_bucket_quota_gb = Some(None);
+        self
+    }
+
+    /// Sets `freeze_writes`.
+    #[must_use]
+    pub fn freeze_writes(mut self, freeze_writes: impl Into<bool>) -> Self {
+        self.freeze_writes = Some(Some(freeze_writes.into()));
+        self
+    }
+
+    /// Sends `freeze_writes` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_freeze_writes(mut self) -> Self {
+        self.freeze_writes = Some(None);
+        self
+    }
+
+    /// Sets `rgw_instances`.
+    #[must_use]
+    pub fn rgw_instances(mut self, rgw_instances: impl Into<i32>) -> Self {
+        self.rgw_instances = Some(Some(rgw_instances.into()));
+        self
+    }
+
+    /// Sends `rgw_instances` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_rgw_instances(mut self) -> Self {
+        self.rgw_instances = Some(None);
+        self
+    }
+
+    /// Sets `storage_quota_gb`.
+    #[must_use]
+    pub fn storage_quota_gb(mut self, storage_quota_gb: impl Into<i32>) -> Self {
+        self.storage_quota_gb = Some(Some(storage_quota_gb.into()));
+        self
+    }
+
+    /// Sends `storage_quota_gb` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_storage_quota_gb(mut self) -> Self {
+        self.storage_quota_gb = Some(None);
+        self
+    }
 }

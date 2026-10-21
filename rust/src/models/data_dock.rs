@@ -44,6 +44,10 @@ pub struct DataDock {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub opa_uri: Option<String>,
 
+    /// JWT `sub` of the dock's `<dock>-trino-oauth-sa`, written by the operator.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub operator_identity_subject: Option<String>,
+
     /// This is i16 to match the sqlx type for port but this should never be negative (constraints are already in place in the db)
     pub port: i32,
 
@@ -99,6 +103,7 @@ impl DataDock {
             maintenance_identity_subject: None,
             name: name.into(),
             opa_uri: None,
+            operator_identity_subject: None,
             port,
             refresh_interval,
             refreshed_at: None,

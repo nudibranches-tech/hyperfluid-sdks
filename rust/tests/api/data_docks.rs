@@ -34,38 +34,6 @@ async fn update() {
 }
 
 #[tokio::test]
-async fn retrieve_catalog() {
-    let (client, requests) = mock(
-        200,
-        Some("application/json"),
-        r#"{"catalogs":[{"catalog_name":"sample","schemas":[{"schema_name":"sample","tables":[{"catalog_name":"sample","columns":[{"data_type":"Timestamp","name":"sample"}],"schema_name":"sample","table_name":"sample"}]}]}]}"#,
-    );
-    client
-        .data_docks()
-        .retrieve_catalog("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
-        .await
-        .unwrap();
-    assert_eq!(
-        *requests.lock().unwrap(),
-        ["GET /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalog"]
-    );
-}
-
-#[tokio::test]
-async fn refresh_catalog() {
-    let (client, requests) = mock(204, None, r#""#);
-    client
-        .data_docks()
-        .refresh_catalog("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
-        .await
-        .unwrap();
-    assert_eq!(
-        *requests.lock().unwrap(),
-        ["POST /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalog/refresh"]
-    );
-}
-
-#[tokio::test]
 async fn delete_crd() {
     let (client, requests) = mock(204, None, r#""#);
     client

@@ -55,4 +55,60 @@ impl UpdateDevWorkstationNetworkRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `allowlists`.
+    #[must_use]
+    pub fn allowlists(mut self, allowlists: impl Into<Vec<String>>) -> Self {
+        self.allowlists = Some(Some(allowlists.into()));
+        self
+    }
+
+    /// Sends `allowlists` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_allowlists(mut self) -> Self {
+        self.allowlists = Some(None);
+        self
+    }
+
+    /// Sets `egress_profile`.
+    #[must_use]
+    pub fn egress_profile(mut self, egress_profile: impl Into<String>) -> Self {
+        self.egress_profile = Some(Some(egress_profile.into()));
+        self
+    }
+
+    /// Sends `egress_profile` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress_profile(mut self) -> Self {
+        self.egress_profile = Some(None);
+        self
+    }
+
+    /// Sets `extra_fqdns`.
+    #[must_use]
+    pub fn extra_fqdns(mut self, extra_fqdns: impl Into<Vec<String>>) -> Self {
+        self.extra_fqdns = Some(Some(extra_fqdns.into()));
+        self
+    }
+
+    /// Sends `extra_fqdns` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_extra_fqdns(mut self) -> Self {
+        self.extra_fqdns = Some(None);
+        self
+    }
+
+    /// Sets `llm_providers`.
+    #[must_use]
+    pub fn llm_providers(mut self, llm_providers: impl Into<Vec<String>>) -> Self {
+        self.llm_providers = Some(Some(llm_providers.into()));
+        self
+    }
+
+    /// Sends `llm_providers` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_llm_providers(mut self) -> Self {
+        self.llm_providers = Some(None);
+        self
+    }
 }

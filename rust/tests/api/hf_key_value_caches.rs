@@ -20,7 +20,7 @@ async fn list() {
 }
 
 #[tokio::test]
-async fn create_hf_key_value_cache_crd() {
+async fn create_crd() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
@@ -28,7 +28,7 @@ async fn create_hf_key_value_cache_crd() {
     );
     client
         .hf_key_value_caches()
-        .create_hf_key_value_cache_crd(
+        .create_crd(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             decode::<hyperfluid::models::CreateHfKeyValueCacheCrdRequestBody>(

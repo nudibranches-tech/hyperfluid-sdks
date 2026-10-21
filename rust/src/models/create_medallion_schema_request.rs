@@ -31,4 +31,25 @@ impl CreateMedallionSchemaRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `cdc_enabled`.
+    #[must_use]
+    pub fn cdc_enabled(mut self, cdc_enabled: impl Into<bool>) -> Self {
+        self.cdc_enabled = Some(cdc_enabled.into());
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `tier`.
+    #[must_use]
+    pub fn tier(mut self, tier: impl Into<String>) -> Self {
+        self.tier = Some(tier.into());
+        self
+    }
 }

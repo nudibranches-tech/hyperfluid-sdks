@@ -10,6 +10,10 @@ pub struct HfTable {
 
     pub columns: Vec<HfCollumn>,
 
+    /// The relation is a view, not a base table.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub is_view: Option<bool>,
+
     pub schema_name: String,
 
     pub table_name: String,
@@ -31,6 +35,7 @@ impl HfTable {
         Self {
             catalog_name: catalog_name.into(),
             columns,
+            is_view: None,
             schema_name: schema_name.into(),
             table_name: table_name.into(),
             extra: serde_json::Map::new(),

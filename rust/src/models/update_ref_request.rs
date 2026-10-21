@@ -60,4 +60,32 @@ impl UpdateRefRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `error_message`.
+    #[must_use]
+    pub fn error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = Some(error_message.into());
+        self
+    }
+
+    /// Sets `labels`.
+    #[must_use]
+    pub fn labels(mut self, labels: impl Into<Vec<String>>) -> Self {
+        self.labels = Some(labels.into());
+        self
+    }
+
+    /// Sets `locked_at`.
+    #[must_use]
+    pub fn locked_at(mut self, locked_at: impl Into<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.locked_at = Some(locked_at.into());
+        self
+    }
+
+    /// Sets `locked_by`.
+    #[must_use]
+    pub fn locked_by(mut self, locked_by: impl Into<uuid::Uuid>) -> Self {
+        self.locked_by = Some(locked_by.into());
+        self
+    }
 }

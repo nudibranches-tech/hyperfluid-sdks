@@ -43,4 +43,25 @@ impl DashboardVariable {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `default`.
+    #[must_use]
+    pub fn default(mut self, default: impl Into<String>) -> Self {
+        self.default = Some(default.into());
+        self
+    }
+
+    /// Sets `label`.
+    #[must_use]
+    pub fn label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+
+    /// Sets `options_sql`.
+    #[must_use]
+    pub fn options_sql(mut self, options_sql: impl Into<String>) -> Self {
+        self.options_sql = Some(options_sql.into());
+        self
+    }
 }

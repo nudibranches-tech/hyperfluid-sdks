@@ -32,7 +32,7 @@ pub struct CreateDevWorkstationRequest {
     pub harbor_id: uuid::Uuid,
 
     /// Provider-qualified opencode model id the agent defaults to, e.g.
-    /// `deepseek/deepseek-chat` or `anthropic/claude-3.5-sonnet`. When omitted,
+    /// `<provider>/<model>`. When omitted,
     /// the workstation entrypoint's curated default for the provider applies.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub inference_model: Option<String>,
@@ -160,5 +160,133 @@ impl CreateDevWorkstationRequest {
             template_version: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `additional_repositories`.
+    #[must_use]
+    pub fn additional_repositories(
+        mut self,
+        additional_repositories: impl Into<Vec<WorkstationRepositoryInput>>,
+    ) -> Self {
+        self.additional_repositories = Some(additional_repositories.into());
+        self
+    }
+
+    /// Sets `allowlists`.
+    #[must_use]
+    pub fn allowlists(mut self, allowlists: impl Into<Vec<String>>) -> Self {
+        self.allowlists = Some(allowlists.into());
+        self
+    }
+
+    /// Sets `egress_profile`.
+    #[must_use]
+    pub fn egress_profile(mut self, egress_profile: impl Into<String>) -> Self {
+        self.egress_profile = Some(egress_profile.into());
+        self
+    }
+
+    /// Sets `extra_fqdns`.
+    #[must_use]
+    pub fn extra_fqdns(mut self, extra_fqdns: impl Into<Vec<String>>) -> Self {
+        self.extra_fqdns = Some(extra_fqdns.into());
+        self
+    }
+
+    /// Sets `inference_model`.
+    #[must_use]
+    pub fn inference_model(mut self, inference_model: impl Into<String>) -> Self {
+        self.inference_model = Some(inference_model.into());
+        self
+    }
+
+    /// Sets `inference_provider`.
+    #[must_use]
+    pub fn inference_provider(mut self, inference_provider: impl Into<String>) -> Self {
+        self.inference_provider = Some(inference_provider.into());
+        self
+    }
+
+    /// Sets `llm_providers`.
+    #[must_use]
+    pub fn llm_providers(mut self, llm_providers: impl Into<Vec<String>>) -> Self {
+        self.llm_providers = Some(llm_providers.into());
+        self
+    }
+
+    /// Sets `oci_enabled`.
+    #[must_use]
+    pub fn oci_enabled(mut self, oci_enabled: impl Into<bool>) -> Self {
+        self.oci_enabled = Some(oci_enabled.into());
+        self
+    }
+
+    /// Sets `oci_store_size`.
+    #[must_use]
+    pub fn oci_store_size(mut self, oci_store_size: impl Into<String>) -> Self {
+        self.oci_store_size = Some(oci_store_size.into());
+        self
+    }
+
+    /// Sets `openrouter_key_secret_id`.
+    #[must_use]
+    pub fn openrouter_key_secret_id(
+        mut self,
+        openrouter_key_secret_id: impl Into<uuid::Uuid>,
+    ) -> Self {
+        self.openrouter_key_secret_id = Some(openrouter_key_secret_id.into());
+        self
+    }
+
+    /// Sets `repo_provider`.
+    #[must_use]
+    pub fn repo_provider(mut self, repo_provider: impl Into<String>) -> Self {
+        self.repo_provider = Some(repo_provider.into());
+        self
+    }
+
+    /// Sets `repo_ref`.
+    #[must_use]
+    pub fn repo_ref(mut self, repo_ref: impl Into<String>) -> Self {
+        self.repo_ref = Some(repo_ref.into());
+        self
+    }
+
+    /// Sets `scm_secret_id`.
+    #[must_use]
+    pub fn scm_secret_id(mut self, scm_secret_id: impl Into<uuid::Uuid>) -> Self {
+        self.scm_secret_id = Some(scm_secret_id.into());
+        self
+    }
+
+    /// Sets `service_account_id`.
+    #[must_use]
+    pub fn service_account_id(mut self, service_account_id: impl Into<uuid::Uuid>) -> Self {
+        self.service_account_id = Some(service_account_id.into());
+        self
+    }
+
+    /// Sets `skill_registries`.
+    #[must_use]
+    pub fn skill_registries(
+        mut self,
+        skill_registries: impl Into<Vec<SkillRegistryRefDto>>,
+    ) -> Self {
+        self.skill_registries = Some(skill_registries.into());
+        self
+    }
+
+    /// Sets `template_ref`.
+    #[must_use]
+    pub fn template_ref(mut self, template_ref: impl Into<String>) -> Self {
+        self.template_ref = Some(template_ref.into());
+        self
+    }
+
+    /// Sets `template_version`.
+    #[must_use]
+    pub fn template_version(mut self, template_version: impl Into<String>) -> Self {
+        self.template_version = Some(template_version.into());
+        self
     }
 }

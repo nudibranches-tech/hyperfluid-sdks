@@ -42,4 +42,46 @@ impl UpdateDataDockRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `kind`.
+    #[must_use]
+    pub fn kind(mut self, kind: impl Into<UpdateDataDockRequestKind>) -> Self {
+        self.kind = Some(Some(kind.into()));
+        self
+    }
+
+    /// Sends `kind` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_kind(mut self) -> Self {
+        self.kind = Some(None);
+        self
+    }
+
+    /// Sets `refresh_interval`.
+    #[must_use]
+    pub fn refresh_interval(mut self, refresh_interval: impl Into<i32>) -> Self {
+        self.refresh_interval = Some(Some(refresh_interval.into()));
+        self
+    }
+
+    /// Sends `refresh_interval` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_refresh_interval(mut self) -> Self {
+        self.refresh_interval = Some(None);
+        self
+    }
 }

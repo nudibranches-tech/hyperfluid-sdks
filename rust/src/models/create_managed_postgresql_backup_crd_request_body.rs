@@ -22,4 +22,11 @@ impl CreateManagedPostgresqlBackupCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `target`.
+    #[must_use]
+    pub fn target(mut self, target: impl Into<BackupTargetInstance>) -> Self {
+        self.target = Some(target.into());
+        self
+    }
 }

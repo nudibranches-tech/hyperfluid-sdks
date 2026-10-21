@@ -123,4 +123,109 @@ impl CreateAiAgentRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `budgets`.
+    #[must_use]
+    pub fn budgets(mut self, budgets: impl Into<AiAgentBudgetsDto>) -> Self {
+        self.budgets = Some(budgets.into());
+        self
+    }
+
+    /// Sets `context`.
+    #[must_use]
+    pub fn context(mut self, context: impl Into<String>) -> Self {
+        self.context = Some(context.into());
+        self
+    }
+
+    /// Sets `data_sources`.
+    #[must_use]
+    pub fn data_sources(mut self, data_sources: impl Into<Vec<AiAgentDataSourceDto>>) -> Self {
+        self.data_sources = Some(data_sources.into());
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `desired_state`.
+    #[must_use]
+    pub fn desired_state(mut self, desired_state: impl Into<AiAgentDesiredStateDto>) -> Self {
+        self.desired_state = Some(desired_state.into());
+        self
+    }
+
+    /// Sets `interfaces`.
+    #[must_use]
+    pub fn interfaces(mut self, interfaces: impl Into<Vec<String>>) -> Self {
+        self.interfaces = Some(interfaces.into());
+        self
+    }
+
+    /// Sets `mail`.
+    #[must_use]
+    pub fn mail(mut self, mail: impl Into<AiAgentMailDto>) -> Self {
+        self.mail = Some(mail.into());
+        self
+    }
+
+    /// Sets `mission`.
+    #[must_use]
+    pub fn mission(mut self, mission: impl Into<String>) -> Self {
+        self.mission = Some(mission.into());
+        self
+    }
+
+    /// Sets `name`.
+    #[must_use]
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+
+    /// Sets `question_set`.
+    #[must_use]
+    pub fn question_set(mut self, question_set: impl Into<Vec<String>>) -> Self {
+        self.question_set = Some(question_set.into());
+        self
+    }
+
+    /// Sets `service_account_id`.
+    #[must_use]
+    pub fn service_account_id(mut self, service_account_id: impl Into<uuid::Uuid>) -> Self {
+        self.service_account_id = Some(service_account_id.into());
+        self
+    }
+
+    /// Sets `speciality`.
+    #[must_use]
+    pub fn speciality(mut self, speciality: impl Into<String>) -> Self {
+        self.speciality = Some(speciality.into());
+        self
+    }
+
+    /// Sets `subagent_of`.
+    #[must_use]
+    pub fn subagent_of(mut self, subagent_of: impl Into<String>) -> Self {
+        self.subagent_of = Some(subagent_of.into());
+        self
+    }
+
+    /// Sets `system_prompt`.
+    #[must_use]
+    pub fn system_prompt(mut self, system_prompt: impl Into<String>) -> Self {
+        self.system_prompt = Some(system_prompt.into());
+        self
+    }
+
+    /// Sets `tools`.
+    #[must_use]
+    pub fn tools(mut self, tools: impl Into<Vec<String>>) -> Self {
+        self.tools = Some(tools.into());
+        self
+    }
 }

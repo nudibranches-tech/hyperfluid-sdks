@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -22,6 +23,13 @@ impl UnifiedCatalogRetrieveOptions {
     #[must_use]
     pub fn harbor_id(mut self, harbor_id: impl Into<uuid::Uuid>) -> Self {
         self.harbor_id = Some(harbor_id.into());
+        self
+    }
+
+    /// Sets the `harbor_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_harbor_id(mut self, harbor_id: Option<uuid::Uuid>) -> Self {
+        self.harbor_id = harbor_id;
         self
     }
 }
@@ -72,7 +80,6 @@ impl UnifiedCatalog {
         let UnifiedCatalogRetrieveOptions { harbor_id } = options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/unified-catalog")
-            .with_security(&[&["api_key"]])
             .with_optional_query_param("harbor_id", harbor_id)
             .with_options(&self.options)
             .json(&self.cfg)

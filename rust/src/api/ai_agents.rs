@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -33,6 +34,12 @@ impl AiAgents {
     pub fn with_options(mut self, options: crate::api::RequestOptions) -> Self {
         self.options = options;
         self
+    }
+
+    /// The sessions API, with the options of this one.
+    #[must_use]
+    pub fn sessions(&self) -> super::AiAgentsSessions {
+        super::AiAgentsSessions::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// `GET /api/v1/organizations/{organization_id}/ai-agents`.
@@ -85,7 +92,7 @@ impl AiAgents {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
     pub fn list_capabilities(
         &self,
         organization_id: uuid::Uuid,
@@ -217,69 +224,5 @@ impl AiAgents {
         .with_styled_path_param("id", &id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 503).
-    pub fn list_sessions(
-        &self,
-        organization_id: uuid::Uuid,
-        id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::AiAgentSessionsResponse> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409).
-    pub fn retrieve_session(
-        &self,
-        organization_id: uuid::Uuid,
-        id: uuid::Uuid,
-        session_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::AiAgentSessionTurnsResponse> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
-        .with_styled_path_param("session_id", &session_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409).
-    pub fn delete_session(
-        &self,
-        organization_id: uuid::Uuid,
-        id: uuid::Uuid,
-        session_id: uuid::Uuid,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
-        .with_styled_path_param("session_id", &session_id, "simple", false)
-        .with_options(&self.options)
-        .empty(&self.cfg)
     }
 }

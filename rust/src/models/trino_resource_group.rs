@@ -48,4 +48,18 @@ impl TrinoResourceGroup {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `scheduling_policy`.
+    #[must_use]
+    pub fn scheduling_policy(mut self, scheduling_policy: impl Into<String>) -> Self {
+        self.scheduling_policy = Some(scheduling_policy.into());
+        self
+    }
+
+    /// Sets `soft_memory_limit`.
+    #[must_use]
+    pub fn soft_memory_limit(mut self, soft_memory_limit: impl Into<String>) -> Self {
+        self.soft_memory_limit = Some(soft_memory_limit.into());
+        self
+    }
 }

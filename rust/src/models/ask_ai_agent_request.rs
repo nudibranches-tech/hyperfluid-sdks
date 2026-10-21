@@ -35,4 +35,11 @@ impl AskAiAgentRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `session_id`.
+    #[must_use]
+    pub fn session_id(mut self, session_id: impl Into<uuid::Uuid>) -> Self {
+        self.session_id = Some(session_id.into());
+        self
+    }
 }

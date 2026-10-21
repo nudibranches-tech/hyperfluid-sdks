@@ -26,4 +26,11 @@ impl PermissionReplyRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `message`.
+    #[must_use]
+    pub fn message(mut self, message: impl Into<String>) -> Self {
+        self.message = Some(message.into());
+        self
+    }
 }

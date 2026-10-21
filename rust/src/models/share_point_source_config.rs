@@ -77,4 +77,32 @@ impl SharePointSourceConfig {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `client_secret`.
+    #[must_use]
+    pub fn client_secret(mut self, client_secret: impl Into<String>) -> Self {
+        self.client_secret = Some(client_secret.into());
+        self
+    }
+
+    /// Sets `client_secret_secret`.
+    #[must_use]
+    pub fn client_secret_secret(mut self, client_secret_secret: impl Into<SecretRef>) -> Self {
+        self.client_secret_secret = Some(client_secret_secret.into());
+        self
+    }
+
+    /// Sets `drive_name`.
+    #[must_use]
+    pub fn drive_name(mut self, drive_name: impl Into<String>) -> Self {
+        self.drive_name = Some(drive_name.into());
+        self
+    }
+
+    /// Sets `prefix`.
+    #[must_use]
+    pub fn prefix(mut self, prefix: impl Into<String>) -> Self {
+        self.prefix = Some(prefix.into());
+        self
+    }
 }

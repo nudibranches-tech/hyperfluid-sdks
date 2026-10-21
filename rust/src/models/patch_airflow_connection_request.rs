@@ -74,4 +74,88 @@ impl PatchAirflowConnectionRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `bucket_ref`.
+    #[must_use]
+    pub fn bucket_ref(mut self, bucket_ref: impl Into<String>) -> Self {
+        self.bucket_ref = Some(Some(bucket_ref.into()));
+        self
+    }
+
+    /// Sends `bucket_ref` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_bucket_ref(mut self) -> Self {
+        self.bucket_ref = Some(None);
+        self
+    }
+
+    /// Sets `catalog`.
+    #[must_use]
+    pub fn catalog(mut self, catalog: impl Into<String>) -> Self {
+        self.catalog = Some(Some(catalog.into()));
+        self
+    }
+
+    /// Sends `catalog` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_catalog(mut self) -> Self {
+        self.catalog = Some(None);
+        self
+    }
+
+    /// Sets `managed_postgresql_ref`.
+    #[must_use]
+    pub fn managed_postgresql_ref(mut self, managed_postgresql_ref: impl Into<String>) -> Self {
+        self.managed_postgresql_ref = Some(Some(managed_postgresql_ref.into()));
+        self
+    }
+
+    /// Sends `managed_postgresql_ref` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_managed_postgresql_ref(mut self) -> Self {
+        self.managed_postgresql_ref = Some(None);
+        self
+    }
+
+    /// Sets `permission_level`.
+    #[must_use]
+    pub fn permission_level(mut self, permission_level: impl Into<PermissionLevel>) -> Self {
+        self.permission_level = Some(Some(permission_level.into()));
+        self
+    }
+
+    /// Sends `permission_level` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_permission_level(mut self) -> Self {
+        self.permission_level = Some(None);
+        self
+    }
+
+    /// Sets `takeover_challenge`.
+    #[must_use]
+    pub fn takeover_challenge(mut self, takeover_challenge: impl Into<uuid::Uuid>) -> Self {
+        self.takeover_challenge = Some(Some(takeover_challenge.into()));
+        self
+    }
+
+    /// Sends `takeover_challenge` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_takeover_challenge(mut self) -> Self {
+        self.takeover_challenge = Some(None);
+        self
+    }
+
+    /// Sets `trino_ref`.
+    #[must_use]
+    pub fn trino_ref(mut self, trino_ref: impl Into<String>) -> Self {
+        self.trino_ref = Some(Some(trino_ref.into()));
+        self
+    }
+
+    /// Sends `trino_ref` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_trino_ref(mut self) -> Self {
+        self.trino_ref = Some(None);
+        self
+    }
 }

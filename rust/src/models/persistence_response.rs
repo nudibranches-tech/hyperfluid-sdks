@@ -1,10 +1,14 @@
 // this file is @generated
 use serde::{Deserialize, Serialize};
 
+use super::persistence_access::PersistenceAccess;
+
 /// One persistent volume attached to the container, as returned to the UI.
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 #[non_exhaustive]
 pub struct PersistenceResponse {
+    pub access: PersistenceAccess,
+
     pub mount_path: String,
 
     pub name: String,
@@ -23,11 +27,13 @@ impl PersistenceResponse {
     /// Creates a value from its required fields.
     #[must_use]
     pub fn new(
+        access: PersistenceAccess,
         mount_path: impl Into<String>,
         name: impl Into<String>,
         size: impl Into<String>,
     ) -> Self {
         Self {
+            access,
             mount_path: mount_path.into(),
             name: name.into(),
             size: size.into(),

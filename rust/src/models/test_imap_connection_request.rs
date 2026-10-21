@@ -66,4 +66,32 @@ impl TestImapConnectionRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `ca_cert`.
+    #[must_use]
+    pub fn ca_cert(mut self, ca_cert: impl Into<String>) -> Self {
+        self.ca_cert = Some(ca_cert.into());
+        self
+    }
+
+    /// Sets `password`.
+    #[must_use]
+    pub fn password(mut self, password: impl Into<String>) -> Self {
+        self.password = Some(password.into());
+        self
+    }
+
+    /// Sets `password_secret_id`.
+    #[must_use]
+    pub fn password_secret_id(mut self, password_secret_id: impl Into<uuid::Uuid>) -> Self {
+        self.password_secret_id = Some(password_secret_id.into());
+        self
+    }
+
+    /// Sets `use_tls`.
+    #[must_use]
+    pub fn use_tls(mut self, use_tls: impl Into<bool>) -> Self {
+        self.use_tls = Some(use_tls.into());
+        self
+    }
 }

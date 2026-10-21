@@ -5,8 +5,11 @@ use super::{
     audit_log_event_authz_break_glass_used_variant::AuditLogEventAuthzBreakGlassUsedVariant,
     audit_log_event_authz_organization_policy_revoked_variant::AuditLogEventAuthzOrganizationPolicyRevokedVariant,
     audit_log_event_console_authz_decision_variant::AuditLogEventConsoleAuthzDecisionVariant,
+    audit_log_event_container_app_image_synced_variant::AuditLogEventContainerAppImageSyncedVariant,
     audit_log_event_data_dock_opa_evaluation_variant::AuditLogEventDataDockOpaEvaluationVariant,
     audit_log_event_managed_postgresql_import_created_variant::AuditLogEventManagedPostgresqlImportCreatedVariant,
+    audit_log_event_object_storage_owner_key_revealed_variant::AuditLogEventObjectStorageOwnerKeyRevealedVariant,
+    audit_log_event_object_storage_usage_collected_variant::AuditLogEventObjectStorageUsageCollectedVariant,
     audit_log_event_platform_admin_action_variant::AuditLogEventPlatformAdminActionVariant,
     audit_log_event_runtime_security_alert_variant::AuditLogEventRuntimeSecurityAlertVariant,
     audit_log_event_s3_gateway_decision_variant::AuditLogEventS3GatewayDecisionVariant,
@@ -14,6 +17,7 @@ use super::{
     audit_log_event_s3_gateway_session_issued_variant::AuditLogEventS3GatewaySessionIssuedVariant,
     audit_log_event_security_decision_variant::AuditLogEventSecurityDecisionVariant,
     audit_log_event_trino_query_completed_variant::AuditLogEventTrinoQueryCompletedVariant,
+    audit_log_event_virtual_machine_console_session_variant::AuditLogEventVirtualMachineConsoleSessionVariant,
     audit_log_event_workstation_agent_request_variant::AuditLogEventWorkstationAgentRequestVariant,
     audit_log_event_workstation_preview_session_variant::AuditLogEventWorkstationPreviewSessionVariant,
     audit_log_event_workstation_terminal_command_variant::AuditLogEventWorkstationTerminalCommandVariant,
@@ -39,6 +43,10 @@ pub enum AuditLogEvent {
     WorkstationTerminalCommand(AuditLogEventWorkstationTerminalCommandVariant),
     WorkstationPreviewSession(AuditLogEventWorkstationPreviewSessionVariant),
     ManagedPostgresqlImportCreated(AuditLogEventManagedPostgresqlImportCreatedVariant),
+    VirtualMachineConsoleSession(AuditLogEventVirtualMachineConsoleSessionVariant),
+    ContainerAppImageSynced(AuditLogEventContainerAppImageSyncedVariant),
+    ObjectStorageOwnerKeyRevealed(AuditLogEventObjectStorageOwnerKeyRevealedVariant),
+    ObjectStorageUsageCollected(AuditLogEventObjectStorageUsageCollectedVariant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -63,6 +71,10 @@ impl AuditLogEvent {
             Self::WorkstationTerminalCommand(_) => Some("workstation_terminal_command"),
             Self::WorkstationPreviewSession(_) => Some("workstation_preview_session"),
             Self::ManagedPostgresqlImportCreated(_) => Some("managed_postgresql_import_created"),
+            Self::VirtualMachineConsoleSession(_) => Some("virtual_machine_console_session"),
+            Self::ContainerAppImageSynced(_) => Some("container_app_image_synced"),
+            Self::ObjectStorageOwnerKeyRevealed(_) => Some("object_storage_owner_key_revealed"),
+            Self::ObjectStorageUsageCollected(_) => Some("object_storage_usage_collected"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
     }
@@ -122,6 +134,27 @@ impl Serialize for AuditLogEvent {
                 "managed_postgresql_import_created",
                 value,
             ),
+            Self::VirtualMachineConsoleSession(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "virtual_machine_console_session",
+                value,
+            ),
+            Self::ContainerAppImageSynced(value) => {
+                codec::internally_tagged(serializer, "type", "container_app_image_synced", value)
+            }
+            Self::ObjectStorageOwnerKeyRevealed(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "object_storage_owner_key_revealed",
+                value,
+            ),
+            Self::ObjectStorageUsageCollected(value) => codec::internally_tagged(
+                serializer,
+                "type",
+                "object_storage_usage_collected",
+                value,
+            ),
             Self::Unknown(value) => value.serialize(serializer),
         }
     }
@@ -153,6 +186,18 @@ impl<'de> Deserialize<'de> for AuditLogEvent {
             }
             "managed_postgresql_import_created" => {
                 Self::ManagedPostgresqlImportCreated(codec::from_value(value)?)
+            }
+            "virtual_machine_console_session" => {
+                Self::VirtualMachineConsoleSession(codec::from_value(value)?)
+            }
+            "container_app_image_synced" => {
+                Self::ContainerAppImageSynced(codec::from_value(value)?)
+            }
+            "object_storage_owner_key_revealed" => {
+                Self::ObjectStorageOwnerKeyRevealed(codec::from_value(value)?)
+            }
+            "object_storage_usage_collected" => {
+                Self::ObjectStorageUsageCollected(codec::from_value(value)?)
             }
             _ => Self::Unknown(value),
         })

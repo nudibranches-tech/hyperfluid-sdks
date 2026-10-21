@@ -71,4 +71,88 @@ impl PatchHfKeyValueCacheCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `image`.
+    #[must_use]
+    pub fn image(mut self, image: impl Into<String>) -> Self {
+        self.image = Some(Some(image.into()));
+        self
+    }
+
+    /// Sends `image` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_image(mut self) -> Self {
+        self.image = Some(None);
+        self
+    }
+
+    /// Sets `maxmemory`.
+    #[must_use]
+    pub fn maxmemory(mut self, maxmemory: impl Into<String>) -> Self {
+        self.maxmemory = Some(Some(maxmemory.into()));
+        self
+    }
+
+    /// Sends `maxmemory` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_maxmemory(mut self) -> Self {
+        self.maxmemory = Some(None);
+        self
+    }
+
+    /// Sets `maxmemory_policy`.
+    #[must_use]
+    pub fn maxmemory_policy(mut self, maxmemory_policy: impl Into<String>) -> Self {
+        self.maxmemory_policy = Some(Some(maxmemory_policy.into()));
+        self
+    }
+
+    /// Sends `maxmemory_policy` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_maxmemory_policy(mut self) -> Self {
+        self.maxmemory_policy = Some(None);
+        self
+    }
+
+    /// Sets `resources`.
+    #[must_use]
+    pub fn resources(mut self, resources: impl Into<ResourceRequirementsSpec>) -> Self {
+        self.resources = Some(Some(resources.into()));
+        self
+    }
+
+    /// Sends `resources` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_resources(mut self) -> Self {
+        self.resources = Some(None);
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(Some(tags.into()));
+        self
+    }
+
+    /// Sends `tags` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_tags(mut self) -> Self {
+        self.tags = Some(None);
+        self
+    }
 }

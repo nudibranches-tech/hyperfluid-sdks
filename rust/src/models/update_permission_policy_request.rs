@@ -30,4 +30,18 @@ impl UpdatePermissionPolicyRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `preset`.
+    #[must_use]
+    pub fn preset(mut self, preset: impl Into<PolicyPreset>) -> Self {
+        self.preset = Some(preset.into());
+        self
+    }
+
+    /// Sets `tools`.
+    #[must_use]
+    pub fn tools(mut self, tools: impl Into<Vec<ToolPermission>>) -> Self {
+        self.tools = Some(tools.into());
+        self
+    }
 }

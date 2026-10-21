@@ -43,4 +43,11 @@ impl CreatePipelineRequestV2FileRouterVariant {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `default_route`.
+    #[must_use]
+    pub fn default_route(mut self, default_route: impl Into<DestinationConfig>) -> Self {
+        self.default_route = Some(default_route.into());
+        self
+    }
 }

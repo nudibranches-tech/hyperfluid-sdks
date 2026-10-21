@@ -2,59 +2,6 @@
 use crate::{decode, mock};
 
 #[tokio::test]
-async fn create_run() {
-    let (client, requests) = mock(
-        200,
-        Some("application/json"),
-        r#"{"previous_snapshots":{"alpha":"sample"},"run_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}"#,
-    );
-    client
-        .iceberg_optimize()
-        .create_run(
-            "optimize_name",
-            decode::<hyperfluid::models::RegisterOptimizeRunRequest>(r#"{}"#),
-        )
-        .await
-        .unwrap();
-    assert_eq!(
-        *requests.lock().unwrap(),
-        ["POST /api/internal/iceberg-optimize/optimize_name/runs"]
-    );
-}
-
-#[tokio::test]
-async fn update_run_status() {
-    let (client, requests) = mock(200, Some("application/json"), r#"{"updated":false}"#);
-    client
-        .iceberg_optimize()
-        .update_run_status(
-            "optimize_name",
-            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
-            decode::<hyperfluid::models::UpdateOptimizeRunStatusRequest>(r#"{"status":"sample"}"#),
-        )
-        .await
-        .unwrap();
-    assert_eq!(*requests.lock().unwrap(), ["PATCH /api/internal/iceberg-optimize/optimize_name/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6/status"]);
-}
-
-#[tokio::test]
-async fn update_status() {
-    let (client, requests) = mock(200, Some("application/json"), r#"{"updated":false}"#);
-    client
-        .iceberg_optimize()
-        .update_status(
-            "optimize_name",
-            decode::<hyperfluid::models::UpdateOptimizeRunStatusRequest>(r#"{"status":"sample"}"#),
-        )
-        .await
-        .unwrap();
-    assert_eq!(
-        *requests.lock().unwrap(),
-        ["PATCH /api/internal/iceberg-optimize/optimize_name/status"]
-    );
-}
-
-#[tokio::test]
 async fn retrieve_data_container_optimize() {
     let (client, requests) = mock(
         200,
@@ -112,7 +59,7 @@ async fn list_data_container_optimize_history() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","optimize_config_id":"00000000-0000-0000-0000-000000000000","started_at":"2023-12-31T23:59:59.999-05:30","status":"sample","trigger_source":"sample"}]"#,
+        r#"{"data":[{"created_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","optimize_config_id":"00000000-0000-0000-0000-000000000000","started_at":"2023-12-31T23:59:59.999-05:30","status":"sample","trigger_source":"sample"}],"limit":9007199254740993,"page":-9007199254740993,"total":9007199254740993}"#,
     );
     client
         .iceberg_optimize()
@@ -126,43 +73,6 @@ async fn list_data_container_optimize_history() {
         *requests.lock().unwrap(),
         ["GET /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/optimize/history"]
     );
-}
-
-#[tokio::test]
-async fn retrieve_data_container_optimize_run() {
-    let (client, requests) = mock(
-        200,
-        Some("application/json"),
-        r#"{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","optimize_config_id":"00000000-0000-0000-0000-000000000000","started_at":"2023-12-31T23:59:59.999-05:30","status":"sample","trigger_source":"sample"}"#,
-    );
-    client
-        .iceberg_optimize()
-        .retrieve_data_container_optimize_run(
-            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
-            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
-        )
-        .await
-        .unwrap();
-    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/optimize/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6"]);
-}
-
-#[tokio::test]
-async fn list_data_container_optimize_run_logs() {
-    let (client, requests) = mock(
-        200,
-        Some("application/json"),
-        r#"{"end":-9007199254740993,"entries":[{"message":"sample","ts":"sample"}],"histogram":[{"count":9007199254740993,"ts":-9007199254740993}],"limit":123456789,"range":"1h","resource_id":"sample","resource_type":"sample","sources":[{"hits":9007199254740993}],"start":-9007199254740993,"truncated":true}"#,
-    );
-    client
-        .iceberg_optimize()
-        .list_data_container_optimize_run_logs(
-            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
-            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
-            None,
-        )
-        .await
-        .unwrap();
-    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/optimize/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6/logs"]);
 }
 
 #[tokio::test]

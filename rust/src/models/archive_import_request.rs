@@ -35,4 +35,18 @@ impl ArchiveImportRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `deduping_strategy`.
+    #[must_use]
+    pub fn deduping_strategy(mut self, deduping_strategy: impl Into<DedupingStrategy>) -> Self {
+        self.deduping_strategy = Some(deduping_strategy.into());
+        self
+    }
+
+    /// Sets `prefix`.
+    #[must_use]
+    pub fn prefix(mut self, prefix: impl Into<String>) -> Self {
+        self.prefix = Some(prefix.into());
+        self
+    }
 }

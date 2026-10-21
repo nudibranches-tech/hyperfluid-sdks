@@ -43,4 +43,32 @@ impl OcrProviderConfigLocalVariant {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `api_key`.
+    #[must_use]
+    pub fn api_key(mut self, api_key: impl Into<String>) -> Self {
+        self.api_key = Some(api_key.into());
+        self
+    }
+
+    /// Sets `api_key_secret`.
+    #[must_use]
+    pub fn api_key_secret(mut self, api_key_secret: impl Into<SecretRef>) -> Self {
+        self.api_key_secret = Some(api_key_secret.into());
+        self
+    }
+
+    /// Sets `model`.
+    #[must_use]
+    pub fn model(mut self, model: impl Into<String>) -> Self {
+        self.model = Some(model.into());
+        self
+    }
+
+    /// Sets `text_layer_fastpath`.
+    #[must_use]
+    pub fn text_layer_fastpath(mut self, text_layer_fastpath: impl Into<bool>) -> Self {
+        self.text_layer_fastpath = Some(text_layer_fastpath.into());
+        self
+    }
 }

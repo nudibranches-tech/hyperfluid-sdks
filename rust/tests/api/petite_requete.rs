@@ -83,6 +83,24 @@ async fn list_harbor_tiny_query_history() {
 }
 
 #[tokio::test]
+async fn list_harbor_tiny_query_limits() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"default_timeout_seconds":-9007199254740993,"max_timeout_seconds":9007199254740993,"min_timeout_seconds":-9007199254740993}"#,
+    );
+    client
+        .petite_requete()
+        .list_harbor_tiny_query_limits("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
+        .await
+        .unwrap();
+    assert_eq!(
+        *requests.lock().unwrap(),
+        ["GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/tiny-query/limits"]
+    );
+}
+
+#[tokio::test]
 async fn list_harbor_tiny_query_queries() {
     let (client, requests) = mock(
         200,
@@ -162,13 +180,27 @@ async fn retrieve_tiny_query_history() {
 }
 
 #[tokio::test]
+async fn cancel_tiny_query_history() {
+    let (client, requests) = mock(204, None, r#""#);
+    client
+        .petite_requete()
+        .cancel_tiny_query_history("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
+        .await
+        .unwrap();
+    assert_eq!(
+        *requests.lock().unwrap(),
+        ["POST /api/v1/tiny-query/history/3fa85f64-5717-4562-b3fc-2c963f66afa6/cancel"]
+    );
+}
+
+#[tokio::test]
 async fn create_tiny_query_query() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
         r#"{"created_at":"2023-12-31T23:59:59.999-05:30","created_by":"3fa85f64-5717-4562-b3fc-2c963f66afa6","data_dock_id":"00000000-0000-0000-0000-000000000000","id":"00000000-0000-0000-0000-000000000000","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","sql_text":"sample","tags":["sample"],"title":"sample","updated_at":"2023-12-31T23:59:59.999-05:30","visibility":"sample"}"#,
     );
-    client.petite_requete().create_tiny_query_query(decode::<hyperfluid::models::CreateSavedQueryRequest>(r#"{"data_dock_id":"00000000-0000-0000-0000-000000000000","sql_text":"sample","title":"sample"}"#)).await.unwrap();
+    client.petite_requete().create_tiny_query_query(decode::<hyperfluid::models::CreateSavedQueryRequest>(r#"{"data_dock_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","sql_text":"sample","title":"sample"}"#)).await.unwrap();
     assert_eq!(
         *requests.lock().unwrap(),
         ["POST /api/v1/tiny-query/queries"]
@@ -264,6 +296,44 @@ async fn retrieve_tiny_query_result() {
     assert_eq!(
         *requests.lock().unwrap(),
         ["GET /api/v1/tiny-query/results/3fa85f64-5717-4562-b3fc-2c963f66afa6"]
+    );
+}
+
+#[tokio::test]
+async fn create_tiny_query_run() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"query_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","status":"completed"}"#,
+    );
+    client
+        .petite_requete()
+        .create_tiny_query_run(decode::<hyperfluid::models::ExecuteRequest>(
+            r#"{"data_dock_id":"00000000-0000-0000-0000-000000000000","sql":"sample"}"#,
+        ))
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["POST /api/v1/tiny-query/runs"]);
+}
+
+#[tokio::test]
+async fn retrieve_tiny_query_run() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"query_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","status":"completed"}"#,
+    );
+    client
+        .petite_requete()
+        .retrieve_tiny_query_run(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    assert_eq!(
+        *requests.lock().unwrap(),
+        ["GET /api/v1/tiny-query/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6"]
     );
 }
 

@@ -3,6 +3,10 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
 pub struct UpdateSavedQueryRequest {
+    /// Omitted leaves the alert choice unchanged.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alert_on_failure: Option<bool>,
+
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
 
@@ -53,6 +57,7 @@ impl UpdateSavedQueryRequest {
     #[must_use]
     pub fn new() -> Self {
         Self {
+            alert_on_failure: None,
             description: None,
             schedule: None,
             service_account_id: None,
@@ -63,5 +68,68 @@ impl UpdateSavedQueryRequest {
             visibility: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `alert_on_failure`.
+    #[must_use]
+    pub fn alert_on_failure(mut self, alert_on_failure: impl Into<bool>) -> Self {
+        self.alert_on_failure = Some(alert_on_failure.into());
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `schedule`.
+    #[must_use]
+    pub fn schedule(mut self, schedule: impl Into<String>) -> Self {
+        self.schedule = Some(schedule.into());
+        self
+    }
+
+    /// Sets `service_account_id`.
+    #[must_use]
+    pub fn service_account_id(mut self, service_account_id: impl Into<uuid::Uuid>) -> Self {
+        self.service_account_id = Some(service_account_id.into());
+        self
+    }
+
+    /// Sets `sql_text`.
+    #[must_use]
+    pub fn sql_text(mut self, sql_text: impl Into<String>) -> Self {
+        self.sql_text = Some(sql_text.into());
+        self
+    }
+
+    /// Sets `suspended`.
+    #[must_use]
+    pub fn suspended(mut self, suspended: impl Into<bool>) -> Self {
+        self.suspended = Some(suspended.into());
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
+
+    /// Sets `title`.
+    #[must_use]
+    pub fn title(mut self, title: impl Into<String>) -> Self {
+        self.title = Some(title.into());
+        self
+    }
+
+    /// Sets `visibility`.
+    #[must_use]
+    pub fn visibility(mut self, visibility: impl Into<String>) -> Self {
+        self.visibility = Some(visibility.into());
+        self
     }
 }

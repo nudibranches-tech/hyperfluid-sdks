@@ -20,44 +20,6 @@ async fn check_health() {
 }
 
 #[tokio::test]
-async fn health_scan_data_container() {
-    let (client, requests) = mock(
-        200,
-        Some("application/json"),
-        r#"{"scan":{"data_container_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","started_at":"2023-12-31T23:59:59.999-05:30","status":"sample","tables_failed":2147483647,"tables_scanned":-123456789}}"#,
-    );
-    client
-        .iceberg_health()
-        .health_scan_data_container("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
-        .await
-        .unwrap();
-    assert_eq!(
-        *requests.lock().unwrap(),
-        ["POST /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/health/scan"]
-    );
-}
-
-#[tokio::test]
-async fn retrieve_data_container_health_scan_latest() {
-    let (client, requests) = mock(
-        200,
-        Some("application/json"),
-        r#"{"data_container_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","started_at":"2023-12-31T23:59:59.999-05:30","status":"sample","tables_failed":-123456789,"tables_scanned":123456789}"#,
-    );
-    client
-        .iceberg_health()
-        .retrieve_data_container_health_scan_latest(
-            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
-        )
-        .await
-        .unwrap();
-    assert_eq!(
-        *requests.lock().unwrap(),
-        ["GET /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/health/scan/latest"]
-    );
-}
-
-#[tokio::test]
 async fn retrieve_data_container_health_table() {
     let (client, requests) = mock(
         200,

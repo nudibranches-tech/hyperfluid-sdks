@@ -2,15 +2,51 @@
 use serde::{Deserialize, Serialize};
 
 use super::{
-    container_app_metrics::ContainerAppMetrics, container_app_port_input::ContainerAppPortInput,
-    custom_domain_input::CustomDomainInput, custom_resource_input::CustomResourceInput,
-    env_var_input::EnvVarInput, file_mount_input::FileMountInput,
-    persistence_input::PersistenceInput, resource_mode::ResourceMode, resource_tier::ResourceTier,
-    secret_ref_input::SecretRefInput,
+    autoscaling_spec::AutoscalingSpec, container_app_metrics::ContainerAppMetrics,
+    container_app_port_input::ContainerAppPortInput, custom_domain_input::CustomDomainInput,
+    custom_resource_input::CustomResourceInput, env_var_input::EnvVarInput,
+    file_mount_input::FileMountInput, image_source::ImageSource,
+    init_container_input::InitContainerInput, persistence_input::PersistenceInput,
+    resource_mode::ResourceMode, resource_tier::ResourceTier, secret_ref_input::SecretRefInput,
 };
 
 #[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
 pub struct PatchContainerAppCrdRequestBody {
+    /// Enable or disable the default "Git sync failed" alert rule of an app
+    /// with a Git source. Omit to leave it unchanged.
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::models::codec::nullable"
+    )]
+    pub alert_on_sync_failure: Option<Option<bool>>,
+
+    /// Main container arguments. PATCH semantics: `null` (omit) leaves the
+    /// current value alone; an empty array clears it back to the image's CMD;
+    /// a non-empty array replaces it.
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::models::codec::nullable"
+    )]
+    pub args: Option<Option<Vec<String>>>,
+
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::models::codec::nullable"
+    )]
+    pub autoscaling: Option<Option<AutoscalingSpec>>,
+
+    /// When `true`, removes the autoscaling: the app runs `replicas` again.
+    /// Mutually exclusive with `autoscaling`.
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::models::codec::nullable"
+    )]
+    pub clear_autoscaling: Option<Option<bool>>,
+
     /// When `true`, removes any existing health check from the spec. Mutually
     /// exclusive with `health_check_path` / `health_check_port`: sending both
     /// returns a 400 Bad Request.
@@ -29,6 +65,29 @@ pub struct PatchContainerAppCrdRequestBody {
         deserialize_with = "crate::models::codec::nullable"
     )]
     pub clear_metrics: Option<Option<bool>>,
+
+    /// Main container entrypoint. PATCH semantics: `null` (omit) leaves the
+    /// current value alone; an empty array clears it back to the image's
+    /// ENTRYPOINT; a non-empty array replaces it.
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::models::codec::nullable"
+    )]
+    pub command: Option<Option<Vec<String>>>,
+
+    /// Must be `true` to lower the replica reservation (`replicas`, or
+    /// `autoscaling.maxReplicas` for an autoscaled app) of an app with a
+    /// `perReplica` volume: the volumes of the replicas above the new
+    /// reservation are deleted once those replicas are gone, with their data.
+    /// Without it such a patch is refused with 400. Stopping the app
+    /// (`enabled: false`) keeps every volume and needs no confirmation.
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::models::codec::nullable"
+    )]
+    pub confirm_volume_deletion: Option<Option<bool>>,
 
     /// Custom domains to expose the app on. PATCH semantics: `null` (omit)
     /// leaves existing entries alone; an empty array clears them; a non-empty
@@ -109,6 +168,7 @@ pub struct PatchContainerAppCrdRequestBody {
     )]
     pub image_pull_secrets: Option<Option<Vec<String>>>,
 
+    /// Refused with 409 while a Git source is attached: Git owns the image.
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
@@ -121,7 +181,26 @@ pub struct PatchContainerAppCrdRequestBody {
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::models::codec::nullable"
     )]
+    pub image_source: Option<Option<ImageSource>>,
+
+    /// Refused with 409 while a Git source is attached: Git owns the image.
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::models::codec::nullable"
+    )]
     pub image_tag: Option<Option<String>>,
+
+    /// Init containers. PATCH semantics: `null` (omit) leaves existing entries
+    /// alone, which is what protects a template-provisioned init container
+    /// (e.g. Forgejo's `bootstrap-oidc`) from an unrelated edit; an empty
+    /// array clears every entry; a non-empty array replaces the full list.
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "crate::models::codec::nullable"
+    )]
+    pub init_containers: Option<Option<Vec<InitContainerInput>>>,
 
     #[serde(
         default,
@@ -219,8 +298,14 @@ impl PatchContainerAppCrdRequestBody {
     #[must_use]
     pub fn new() -> Self {
         Self {
+            alert_on_sync_failure: None,
+            args: None,
+            autoscaling: None,
+            clear_autoscaling: None,
             clear_health_check: None,
             clear_metrics: None,
+            command: None,
+            confirm_volume_deletion: None,
             custom_domains: None,
             custom_resources: None,
             enabled: None,
@@ -231,7 +316,9 @@ impl PatchContainerAppCrdRequestBody {
             health_check_port: None,
             image_pull_secrets: None,
             image_repository: None,
+            image_source: None,
             image_tag: None,
+            init_containers: None,
             metrics: None,
             persistence: None,
             port: None,
@@ -243,5 +330,411 @@ impl PatchContainerAppCrdRequestBody {
             secret_refs: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `alert_on_sync_failure`.
+    #[must_use]
+    pub fn alert_on_sync_failure(mut self, alert_on_sync_failure: impl Into<bool>) -> Self {
+        self.alert_on_sync_failure = Some(Some(alert_on_sync_failure.into()));
+        self
+    }
+
+    /// Sends `alert_on_sync_failure` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_alert_on_sync_failure(mut self) -> Self {
+        self.alert_on_sync_failure = Some(None);
+        self
+    }
+
+    /// Sets `args`.
+    #[must_use]
+    pub fn args(mut self, args: impl Into<Vec<String>>) -> Self {
+        self.args = Some(Some(args.into()));
+        self
+    }
+
+    /// Sends `args` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_args(mut self) -> Self {
+        self.args = Some(None);
+        self
+    }
+
+    /// Sets `autoscaling`.
+    #[must_use]
+    pub fn autoscaling(mut self, autoscaling: impl Into<AutoscalingSpec>) -> Self {
+        self.autoscaling = Some(Some(autoscaling.into()));
+        self
+    }
+
+    /// Sets `clear_autoscaling`.
+    #[must_use]
+    pub fn clear_autoscaling(mut self, clear_autoscaling: impl Into<bool>) -> Self {
+        self.clear_autoscaling = Some(Some(clear_autoscaling.into()));
+        self
+    }
+
+    /// Sends `clear_autoscaling` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_clear_autoscaling(mut self) -> Self {
+        self.clear_autoscaling = Some(None);
+        self
+    }
+
+    /// Sets `clear_health_check`.
+    #[must_use]
+    pub fn clear_health_check(mut self, clear_health_check: impl Into<bool>) -> Self {
+        self.clear_health_check = Some(Some(clear_health_check.into()));
+        self
+    }
+
+    /// Sends `clear_health_check` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_clear_health_check(mut self) -> Self {
+        self.clear_health_check = Some(None);
+        self
+    }
+
+    /// Sets `clear_metrics`.
+    #[must_use]
+    pub fn clear_metrics(mut self, clear_metrics: impl Into<bool>) -> Self {
+        self.clear_metrics = Some(Some(clear_metrics.into()));
+        self
+    }
+
+    /// Sends `clear_metrics` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_clear_metrics(mut self) -> Self {
+        self.clear_metrics = Some(None);
+        self
+    }
+
+    /// Sets `command`.
+    #[must_use]
+    pub fn command(mut self, command: impl Into<Vec<String>>) -> Self {
+        self.command = Some(Some(command.into()));
+        self
+    }
+
+    /// Sends `command` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_command(mut self) -> Self {
+        self.command = Some(None);
+        self
+    }
+
+    /// Sets `confirm_volume_deletion`.
+    #[must_use]
+    pub fn confirm_volume_deletion(mut self, confirm_volume_deletion: impl Into<bool>) -> Self {
+        self.confirm_volume_deletion = Some(Some(confirm_volume_deletion.into()));
+        self
+    }
+
+    /// Sends `confirm_volume_deletion` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_confirm_volume_deletion(mut self) -> Self {
+        self.confirm_volume_deletion = Some(None);
+        self
+    }
+
+    /// Sets `custom_domains`.
+    #[must_use]
+    pub fn custom_domains(mut self, custom_domains: impl Into<Vec<CustomDomainInput>>) -> Self {
+        self.custom_domains = Some(Some(custom_domains.into()));
+        self
+    }
+
+    /// Sends `custom_domains` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_custom_domains(mut self) -> Self {
+        self.custom_domains = Some(None);
+        self
+    }
+
+    /// Sets `custom_resources`.
+    #[must_use]
+    pub fn custom_resources(mut self, custom_resources: impl Into<CustomResourceInput>) -> Self {
+        self.custom_resources = Some(Some(custom_resources.into()));
+        self
+    }
+
+    /// Sends `custom_resources` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_custom_resources(mut self) -> Self {
+        self.custom_resources = Some(None);
+        self
+    }
+
+    /// Sets `enabled`.
+    #[must_use]
+    pub fn enabled(mut self, enabled: impl Into<bool>) -> Self {
+        self.enabled = Some(Some(enabled.into()));
+        self
+    }
+
+    /// Sends `enabled` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_enabled(mut self) -> Self {
+        self.enabled = Some(None);
+        self
+    }
+
+    /// Sets `env`.
+    #[must_use]
+    pub fn env(mut self, env: impl Into<Vec<EnvVarInput>>) -> Self {
+        self.env = Some(Some(env.into()));
+        self
+    }
+
+    /// Sends `env` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_env(mut self) -> Self {
+        self.env = Some(None);
+        self
+    }
+
+    /// Sets `expose_to_internet`.
+    #[must_use]
+    pub fn expose_to_internet(mut self, expose_to_internet: impl Into<bool>) -> Self {
+        self.expose_to_internet = Some(Some(expose_to_internet.into()));
+        self
+    }
+
+    /// Sends `expose_to_internet` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_expose_to_internet(mut self) -> Self {
+        self.expose_to_internet = Some(None);
+        self
+    }
+
+    /// Sets `file_mounts`.
+    #[must_use]
+    pub fn file_mounts(mut self, file_mounts: impl Into<Vec<FileMountInput>>) -> Self {
+        self.file_mounts = Some(Some(file_mounts.into()));
+        self
+    }
+
+    /// Sends `file_mounts` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_file_mounts(mut self) -> Self {
+        self.file_mounts = Some(None);
+        self
+    }
+
+    /// Sets `health_check_path`.
+    #[must_use]
+    pub fn health_check_path(mut self, health_check_path: impl Into<String>) -> Self {
+        self.health_check_path = Some(Some(health_check_path.into()));
+        self
+    }
+
+    /// Sends `health_check_path` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_health_check_path(mut self) -> Self {
+        self.health_check_path = Some(None);
+        self
+    }
+
+    /// Sets `health_check_port`.
+    #[must_use]
+    pub fn health_check_port(mut self, health_check_port: impl Into<i32>) -> Self {
+        self.health_check_port = Some(Some(health_check_port.into()));
+        self
+    }
+
+    /// Sends `health_check_port` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_health_check_port(mut self) -> Self {
+        self.health_check_port = Some(None);
+        self
+    }
+
+    /// Sets `image_pull_secrets`.
+    #[must_use]
+    pub fn image_pull_secrets(mut self, image_pull_secrets: impl Into<Vec<String>>) -> Self {
+        self.image_pull_secrets = Some(Some(image_pull_secrets.into()));
+        self
+    }
+
+    /// Sends `image_pull_secrets` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_image_pull_secrets(mut self) -> Self {
+        self.image_pull_secrets = Some(None);
+        self
+    }
+
+    /// Sets `image_repository`.
+    #[must_use]
+    pub fn image_repository(mut self, image_repository: impl Into<String>) -> Self {
+        self.image_repository = Some(Some(image_repository.into()));
+        self
+    }
+
+    /// Sends `image_repository` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_image_repository(mut self) -> Self {
+        self.image_repository = Some(None);
+        self
+    }
+
+    /// Sets `image_source`.
+    #[must_use]
+    pub fn image_source(mut self, image_source: impl Into<ImageSource>) -> Self {
+        self.image_source = Some(Some(image_source.into()));
+        self
+    }
+
+    /// Sends `image_source` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_image_source(mut self) -> Self {
+        self.image_source = Some(None);
+        self
+    }
+
+    /// Sets `image_tag`.
+    #[must_use]
+    pub fn image_tag(mut self, image_tag: impl Into<String>) -> Self {
+        self.image_tag = Some(Some(image_tag.into()));
+        self
+    }
+
+    /// Sends `image_tag` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_image_tag(mut self) -> Self {
+        self.image_tag = Some(None);
+        self
+    }
+
+    /// Sets `init_containers`.
+    #[must_use]
+    pub fn init_containers(mut self, init_containers: impl Into<Vec<InitContainerInput>>) -> Self {
+        self.init_containers = Some(Some(init_containers.into()));
+        self
+    }
+
+    /// Sends `init_containers` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_init_containers(mut self) -> Self {
+        self.init_containers = Some(None);
+        self
+    }
+
+    /// Sets `metrics`.
+    #[must_use]
+    pub fn metrics(mut self, metrics: impl Into<ContainerAppMetrics>) -> Self {
+        self.metrics = Some(Some(metrics.into()));
+        self
+    }
+
+    /// Sets `persistence`.
+    #[must_use]
+    pub fn persistence(mut self, persistence: impl Into<Vec<PersistenceInput>>) -> Self {
+        self.persistence = Some(Some(persistence.into()));
+        self
+    }
+
+    /// Sends `persistence` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_persistence(mut self) -> Self {
+        self.persistence = Some(None);
+        self
+    }
+
+    /// Sets `port`.
+    #[must_use]
+    pub fn port(mut self, port: impl Into<i32>) -> Self {
+        self.port = Some(Some(port.into()));
+        self
+    }
+
+    /// Sends `port` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_port(mut self) -> Self {
+        self.port = Some(None);
+        self
+    }
+
+    /// Sets `ports`.
+    #[must_use]
+    pub fn ports(mut self, ports: impl Into<Vec<ContainerAppPortInput>>) -> Self {
+        self.ports = Some(Some(ports.into()));
+        self
+    }
+
+    /// Sends `ports` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_ports(mut self) -> Self {
+        self.ports = Some(None);
+        self
+    }
+
+    /// Sets `replicas`.
+    #[must_use]
+    pub fn replicas(mut self, replicas: impl Into<i32>) -> Self {
+        self.replicas = Some(Some(replicas.into()));
+        self
+    }
+
+    /// Sends `replicas` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_replicas(mut self) -> Self {
+        self.replicas = Some(None);
+        self
+    }
+
+    /// Sets `resource_mode`.
+    #[must_use]
+    pub fn resource_mode(mut self, resource_mode: impl Into<ResourceMode>) -> Self {
+        self.resource_mode = Some(Some(resource_mode.into()));
+        self
+    }
+
+    /// Sends `resource_mode` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_resource_mode(mut self) -> Self {
+        self.resource_mode = Some(None);
+        self
+    }
+
+    /// Sets `resource_tier`.
+    #[must_use]
+    pub fn resource_tier(mut self, resource_tier: impl Into<ResourceTier>) -> Self {
+        self.resource_tier = Some(Some(resource_tier.into()));
+        self
+    }
+
+    /// Sends `resource_tier` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_resource_tier(mut self) -> Self {
+        self.resource_tier = Some(None);
+        self
+    }
+
+    /// Sets `resource_version`.
+    #[must_use]
+    pub fn resource_version(mut self, resource_version: impl Into<String>) -> Self {
+        self.resource_version = Some(Some(resource_version.into()));
+        self
+    }
+
+    /// Sends `resource_version` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_resource_version(mut self) -> Self {
+        self.resource_version = Some(None);
+        self
+    }
+
+    /// Sets `secret_refs`.
+    #[must_use]
+    pub fn secret_refs(mut self, secret_refs: impl Into<Vec<SecretRefInput>>) -> Self {
+        self.secret_refs = Some(Some(secret_refs.into()));
+        self
+    }
+
+    /// Sends `secret_refs` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_secret_refs(mut self) -> Self {
+        self.secret_refs = Some(None);
+        self
     }
 }

@@ -1,53 +1,8 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
-
-/// Query and header parameters of [`S3LongLivedKeys::list_harbor_s3_keys`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct S3LongLivedKeysListHarborS3KeysOptions {
-    /// The `zone_id` query parameter.
-    pub zone_id: Option<String>,
-}
-
-impl S3LongLivedKeysListHarborS3KeysOptions {
-    /// Options with no parameter set.
-    #[must_use]
-    pub fn new() -> Self {
-        Self { zone_id: None }
-    }
-
-    /// Sets the `zone_id` query parameter.
-    #[must_use]
-    pub fn zone_id(mut self, zone_id: impl Into<String>) -> Self {
-        self.zone_id = Some(zone_id.into());
-        self
-    }
-}
-
-/// Query and header parameters of [`S3LongLivedKeys::revoke_s3_key`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct S3LongLivedKeysRevokeS3KeyOptions {
-    /// The `zone_id` query parameter.
-    pub zone_id: Option<String>,
-}
-
-impl S3LongLivedKeysRevokeS3KeyOptions {
-    /// Options with no parameter set.
-    #[must_use]
-    pub fn new() -> Self {
-        Self { zone_id: None }
-    }
-
-    /// Sets the `zone_id` query parameter.
-    #[must_use]
-    pub fn zone_id(mut self, zone_id: impl Into<String>) -> Self {
-        self.zone_id = Some(zone_id.into());
-        self
-    }
-}
 
 /// The s3 long lived keys API, from the client's
 /// [`s3_long_lived_keys`](crate::api::Hyperfluid::s3_long_lived_keys).
@@ -81,64 +36,10 @@ impl S3LongLivedKeys {
         self
     }
 
-    /// `GET /api/v1/harbors/{harbor_id}/s3-keys`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn list_harbor_s3_keys(
-        &self,
-        harbor_id: uuid::Uuid,
-        options: impl Into<Option<S3LongLivedKeysListHarborS3KeysOptions>>,
-    ) -> crate::api::Call<Vec<crate::models::S3KeyListEntry>> {
-        let S3LongLivedKeysListHarborS3KeysOptions { zone_id } = options.into().unwrap_or_default();
-
-        crate::request::Request::new(http::Method::GET, "/api/v1/harbors/{harbor_id}/s3-keys")
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-            .with_optional_query_param("zone_id", zone_id)
-            .with_options(&self.options)
-            .json(&self.cfg)
-    }
-
-    /// `POST /api/v1/harbors/{harbor_id}/s3-keys`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409).
-    pub fn create_harbor_s3_key(
-        &self,
-        harbor_id: uuid::Uuid,
-        issue_s3_key_request: crate::models::IssueS3KeyRequest,
-    ) -> crate::api::Call<crate::models::IssuedS3Key> {
-        crate::request::Request::new(http::Method::POST, "/api/v1/harbors/{harbor_id}/s3-keys")
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-            .with_body_param(issue_s3_key_request)
-            .with_options(&self.options)
-            .json(&self.cfg)
-    }
-
-    /// `DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn revoke_s3_key(
-        &self,
-        harbor_id: uuid::Uuid,
-        key_id: uuid::Uuid,
-        options: impl Into<Option<S3LongLivedKeysRevokeS3KeyOptions>>,
-    ) -> crate::api::Call<crate::models::RevokedS3Key> {
-        let S3LongLivedKeysRevokeS3KeyOptions { zone_id } = options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/v1/harbors/{harbor_id}/s3-keys/{key_id}",
-        )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("key_id", &key_id, "simple", false)
-        .with_optional_query_param("zone_id", zone_id)
-        .with_options(&self.options)
-        .json(&self.cfg)
+    /// The s3 keys API, with the options of this one.
+    #[must_use]
+    pub fn s3_keys(&self) -> super::S3LongLivedKeysS3Keys {
+        super::S3LongLivedKeysS3Keys::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// Issue a long-lived S3 key confined to one or more buckets (optionally to

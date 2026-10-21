@@ -44,7 +44,7 @@ pub struct Hyperfluid {
 }
 
 impl Hyperfluid {
-    /// A client sending `token`, configured otherwise like [`from_env`](Self::from_env).
+    /// A client sending `token`, with the default settings.
     ///
     /// # Errors
     ///
@@ -60,11 +60,11 @@ impl Hyperfluid {
     ///
     /// See [`HyperfluidBuilder::build`].
     pub fn from_env() -> Result<Self, Error> {
-        Self::builder().build()
+        HyperfluidBuilder::from_env().build()
     }
 
     /// A builder of a client, to set its token, base URL, timeout, retries, headers or HTTP
-    /// client.
+    /// client. It reads no environment variable, unlike [`HyperfluidBuilder::from_env`].
     pub fn builder() -> HyperfluidBuilder {
         HyperfluidBuilder::default()
     }
@@ -219,6 +219,12 @@ impl Hyperfluid {
         super::ContainerApps::new(self.cfg.clone())
     }
 
+    /// The container apps git source API.
+    #[must_use]
+    pub fn container_apps_git_source(&self) -> super::ContainerAppsGitSource {
+        super::ContainerAppsGitSource::new(self.cfg.clone())
+    }
+
     /// The converters API.
     #[must_use]
     pub fn converters(&self) -> super::Converters {
@@ -255,12 +261,6 @@ impl Hyperfluid {
     #[must_use]
     pub fn create_signup_request(&self) -> super::CreateSignupRequest {
         super::CreateSignupRequest::new(self.cfg.clone())
-    }
-
-    /// The dagsters API.
-    #[must_use]
-    pub fn dagsters(&self) -> super::Dagsters {
-        super::Dagsters::new(self.cfg.clone())
     }
 
     /// The dashboards API.
@@ -643,12 +643,6 @@ impl Hyperfluid {
         super::Monitoring::new(self.cfg.clone())
     }
 
-    /// The newsletter API.
-    #[must_use]
-    pub fn newsletter(&self) -> super::Newsletter {
-        super::Newsletter::new(self.cfg.clone())
-    }
-
     /// The nextflow API.
     #[must_use]
     pub fn nextflow(&self) -> super::Nextflow {
@@ -743,12 +737,6 @@ impl Hyperfluid {
         super::Registries::new(self.cfg.clone())
     }
 
-    /// The registry API.
-    #[must_use]
-    pub fn registry(&self) -> super::Registry {
-        super::Registry::new(self.cfg.clone())
-    }
-
     /// The registry projects API.
     #[must_use]
     pub fn registry_projects(&self) -> super::RegistryProjects {
@@ -803,6 +791,12 @@ impl Hyperfluid {
         super::SecurityApi::new(self.cfg.clone())
     }
 
+    /// The security policies API.
+    #[must_use]
+    pub fn security_policies(&self) -> super::SecurityPolicies {
+        super::SecurityPolicies::new(self.cfg.clone())
+    }
+
     /// The service accounts API.
     #[must_use]
     pub fn service_accounts(&self) -> super::ServiceAccounts {
@@ -831,6 +825,12 @@ impl Hyperfluid {
     #[must_use]
     pub fn super_catalog_handlers(&self) -> super::SuperCatalogHandlers {
         super::SuperCatalogHandlers::new(self.cfg.clone())
+    }
+
+    /// The super data access handlers API.
+    #[must_use]
+    pub fn super_data_access_handlers(&self) -> super::SuperDataAccessHandlers {
+        super::SuperDataAccessHandlers::new(self.cfg.clone())
     }
 
     /// The super internet exposure handlers API.
@@ -905,6 +905,18 @@ impl Hyperfluid {
         super::VerifySignupRequest::new(self.cfg.clone())
     }
 
+    /// The virtual machine users API.
+    #[must_use]
+    pub fn virtual_machine_users(&self) -> super::VirtualMachineUsers {
+        super::VirtualMachineUsers::new(self.cfg.clone())
+    }
+
+    /// The virtual machines API.
+    #[must_use]
+    pub fn virtual_machines(&self) -> super::VirtualMachines {
+        super::VirtualMachines::new(self.cfg.clone())
+    }
+
     /// The workload security API.
     #[must_use]
     pub fn workload_security(&self) -> super::WorkloadSecurity {
@@ -943,14 +955,28 @@ pub struct HyperfluidBuilder {
 }
 
 impl HyperfluidBuilder {
-    /// The token sent to the API. Defaults to `HYPERFLUID_API_KEY`.
+    /// A builder with the settings the environment holds: the token from `HYPERFLUID_API_KEY`,
+    /// the base URL from `HYPERFLUID_BASE_URL`. Empty variables are ignored.
+    pub fn from_env() -> Self {
+        let env = |name| {
+            std::env::var(name)
+                .ok()
+                .filter(|value: &String| !value.is_empty())
+        };
+        Self {
+            token: env(API_KEY_ENV),
+            base_url: env(BASE_URL_ENV),
+            ..Self::default()
+        }
+    }
+
+    /// The token sent to the API.
     pub fn token(mut self, token: impl Into<String>) -> Self {
         self.token = Some(token.into());
         self
     }
 
-    /// The URL the API is served at. Defaults to `HYPERFLUID_BASE_URL`; the API has no
-    /// default, so one of them is required.
+    /// The URL the API is served at. The API has no default, so it is required.
     pub fn base_url(mut self, base_url: impl Into<String>) -> Self {
         self.base_url = Some(base_url.into());
         self
@@ -966,9 +992,9 @@ impl HyperfluidBuilder {
     }
 
     /// How many times a failed request is retried: on connection errors, timeouts, and
-    /// 408, 429 and 5xx responses. Only idempotent requests are retried; POST requests are
-    /// made idempotent with an automatic `Idempotency-Key`. `Retry-After` is honored up to
-    /// a minute, otherwise delays grow from 500ms to 8s with jitter.
+    /// 408, 429 and 5xx responses. Only idempotent requests are retried, or those
+    /// with an `Idempotency-Key`.
+    /// `Retry-After` is honored up to a minute, otherwise delays grow from 500ms to 8s with jitter.
     ///
     /// Default: 2.
     pub fn max_retries(mut self, max_retries: u32) -> Self {
@@ -1016,21 +1042,14 @@ impl HyperfluidBuilder {
     ///
     /// # Errors
     ///
-    /// Fails with [`Error::Request`] when the base URL is missing (neither
-    /// [`base_url`](Self::base_url) nor `HYPERFLUID_BASE_URL` is set) or not an absolute URL.
+    /// Fails with [`Error::Request`] when the base URL is missing or not an absolute URL.
     pub fn build(self) -> Result<Hyperfluid, Error> {
-        let env = |name| {
-            std::env::var(name)
-                .ok()
-                .filter(|value: &String| !value.is_empty())
-        };
         let base_path = self
             .base_url
-            .or_else(|| env(BASE_URL_ENV))
             .or_else(|| DEFAULT_BASE_URL.map(str::to_owned))
             .ok_or_else(|| {
                 invalid(format!(
-                    "no base URL: call `base_url()` on the builder or set `{BASE_URL_ENV}`"
+                    "no base URL: call `base_url()` on the builder, or set `{BASE_URL_ENV}` for `from_env()`"
                 ))
             })?;
         let absolute = base_path.parse::<http::Uri>().ok().is_some_and(|uri| {
@@ -1048,7 +1067,7 @@ impl HyperfluidBuilder {
                 .unwrap_or_else(|| super::http_client(crate::make_connector())),
             timeout: self.timeout,
             base_path,
-            bearer_access_token: self.token.or_else(|| env(API_KEY_ENV)),
+            bearer_access_token: self.token,
             max_retries: self.max_retries.unwrap_or(2),
             middleware: self.middleware.0,
             headers: self.headers,

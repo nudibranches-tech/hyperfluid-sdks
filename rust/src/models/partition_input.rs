@@ -56,4 +56,53 @@ impl PartitionInput {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `cpu`.
+    #[must_use]
+    pub fn cpu(mut self, cpu: impl Into<String>) -> Self {
+        self.cpu = Some(cpu.into());
+        self
+    }
+
+    /// Sets `default`.
+    #[must_use]
+    pub fn default(mut self, default: impl Into<bool>) -> Self {
+        self.default = Some(default.into());
+        self
+    }
+
+    /// Sets `gpu`.
+    #[must_use]
+    pub fn gpu(mut self, gpu: impl Into<i32>) -> Self {
+        self.gpu = Some(gpu.into());
+        self
+    }
+
+    /// Sets `memory`.
+    #[must_use]
+    pub fn memory(mut self, memory: impl Into<String>) -> Self {
+        self.memory = Some(memory.into());
+        self
+    }
+
+    /// Sets `node_max`.
+    #[must_use]
+    pub fn node_max(mut self, node_max: impl Into<i32>) -> Self {
+        self.node_max = Some(node_max.into());
+        self
+    }
+
+    /// Sets `node_min`.
+    #[must_use]
+    pub fn node_min(mut self, node_min: impl Into<i32>) -> Self {
+        self.node_min = Some(node_min.into());
+        self
+    }
+
+    /// Sets `walltime_max`.
+    #[must_use]
+    pub fn walltime_max(mut self, walltime_max: impl Into<String>) -> Self {
+        self.walltime_max = Some(walltime_max.into());
+        self
+    }
 }

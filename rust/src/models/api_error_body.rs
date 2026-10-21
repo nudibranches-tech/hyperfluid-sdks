@@ -4,6 +4,10 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
 #[non_exhaustive]
 pub struct ApiErrorBody {
+    /// Validation detail of a 422: a string or a map of field errors
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub errors: Option<serde_json::Value>,
+
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
 
@@ -26,6 +30,7 @@ impl ApiErrorBody {
     #[must_use]
     pub fn new() -> Self {
         Self {
+            errors: None,
             message: None,
             organization_id: None,
             required_permission: None,

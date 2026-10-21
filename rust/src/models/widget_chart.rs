@@ -29,4 +29,18 @@ impl WidgetChart {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `encodings`.
+    #[must_use]
+    pub fn encodings(mut self, encodings: impl Into<ChartEncodings>) -> Self {
+        self.encodings = Some(encodings.into());
+        self
+    }
+
+    /// Sets `options`.
+    #[must_use]
+    pub fn options(mut self, options: impl Into<ChartOptions>) -> Self {
+        self.options = Some(options.into());
+        self
+    }
 }

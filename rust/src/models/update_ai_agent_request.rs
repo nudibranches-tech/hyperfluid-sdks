@@ -158,4 +158,228 @@ impl UpdateAiAgentRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `budgets`.
+    #[must_use]
+    pub fn budgets(mut self, budgets: impl Into<AiAgentBudgetsDto>) -> Self {
+        self.budgets = Some(Some(budgets.into()));
+        self
+    }
+
+    /// Sends `budgets` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_budgets(mut self) -> Self {
+        self.budgets = Some(None);
+        self
+    }
+
+    /// Sets `context`.
+    #[must_use]
+    pub fn context(mut self, context: impl Into<String>) -> Self {
+        self.context = Some(Some(context.into()));
+        self
+    }
+
+    /// Sends `context` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_context(mut self) -> Self {
+        self.context = Some(None);
+        self
+    }
+
+    /// Sets `data_sources`.
+    #[must_use]
+    pub fn data_sources(mut self, data_sources: impl Into<Vec<AiAgentDataSourceDto>>) -> Self {
+        self.data_sources = Some(Some(data_sources.into()));
+        self
+    }
+
+    /// Sends `data_sources` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_data_sources(mut self) -> Self {
+        self.data_sources = Some(None);
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `desired_state`.
+    #[must_use]
+    pub fn desired_state(mut self, desired_state: impl Into<AiAgentDesiredStateDto>) -> Self {
+        self.desired_state = Some(Some(desired_state.into()));
+        self
+    }
+
+    /// Sends `desired_state` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_desired_state(mut self) -> Self {
+        self.desired_state = Some(None);
+        self
+    }
+
+    /// Sets `detach_service_account`.
+    #[must_use]
+    pub fn detach_service_account(mut self, detach_service_account: impl Into<bool>) -> Self {
+        self.detach_service_account = Some(Some(detach_service_account.into()));
+        self
+    }
+
+    /// Sends `detach_service_account` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_detach_service_account(mut self) -> Self {
+        self.detach_service_account = Some(None);
+        self
+    }
+
+    /// Sets `inference`.
+    #[must_use]
+    pub fn inference(mut self, inference: impl Into<AiAgentInferenceDto>) -> Self {
+        self.inference = Some(Some(inference.into()));
+        self
+    }
+
+    /// Sends `inference` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_inference(mut self) -> Self {
+        self.inference = Some(None);
+        self
+    }
+
+    /// Sets `interfaces`.
+    #[must_use]
+    pub fn interfaces(mut self, interfaces: impl Into<Vec<String>>) -> Self {
+        self.interfaces = Some(Some(interfaces.into()));
+        self
+    }
+
+    /// Sends `interfaces` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_interfaces(mut self) -> Self {
+        self.interfaces = Some(None);
+        self
+    }
+
+    /// Sets `mail`.
+    #[must_use]
+    pub fn mail(mut self, mail: impl Into<AiAgentMailDto>) -> Self {
+        self.mail = Some(Some(mail.into()));
+        self
+    }
+
+    /// Sends `mail` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_mail(mut self) -> Self {
+        self.mail = Some(None);
+        self
+    }
+
+    /// Sets `mission`.
+    #[must_use]
+    pub fn mission(mut self, mission: impl Into<String>) -> Self {
+        self.mission = Some(Some(mission.into()));
+        self
+    }
+
+    /// Sends `mission` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_mission(mut self) -> Self {
+        self.mission = Some(None);
+        self
+    }
+
+    /// Sets `question_set`.
+    #[must_use]
+    pub fn question_set(mut self, question_set: impl Into<Vec<String>>) -> Self {
+        self.question_set = Some(Some(question_set.into()));
+        self
+    }
+
+    /// Sends `question_set` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_question_set(mut self) -> Self {
+        self.question_set = Some(None);
+        self
+    }
+
+    /// Sets `service_account_id`.
+    #[must_use]
+    pub fn service_account_id(mut self, service_account_id: impl Into<uuid::Uuid>) -> Self {
+        self.service_account_id = Some(Some(service_account_id.into()));
+        self
+    }
+
+    /// Sends `service_account_id` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_service_account_id(mut self) -> Self {
+        self.service_account_id = Some(None);
+        self
+    }
+
+    /// Sets `speciality`.
+    #[must_use]
+    pub fn speciality(mut self, speciality: impl Into<String>) -> Self {
+        self.speciality = Some(Some(speciality.into()));
+        self
+    }
+
+    /// Sends `speciality` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_speciality(mut self) -> Self {
+        self.speciality = Some(None);
+        self
+    }
+
+    /// Sets `subagent_of`.
+    #[must_use]
+    pub fn subagent_of(mut self, subagent_of: impl Into<String>) -> Self {
+        self.subagent_of = Some(Some(subagent_of.into()));
+        self
+    }
+
+    /// Sends `subagent_of` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_subagent_of(mut self) -> Self {
+        self.subagent_of = Some(None);
+        self
+    }
+
+    /// Sets `system_prompt`.
+    #[must_use]
+    pub fn system_prompt(mut self, system_prompt: impl Into<String>) -> Self {
+        self.system_prompt = Some(Some(system_prompt.into()));
+        self
+    }
+
+    /// Sends `system_prompt` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_system_prompt(mut self) -> Self {
+        self.system_prompt = Some(None);
+        self
+    }
+
+    /// Sets `tools`.
+    #[must_use]
+    pub fn tools(mut self, tools: impl Into<Vec<String>>) -> Self {
+        self.tools = Some(Some(tools.into()));
+        self
+    }
+
+    /// Sends `tools` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_tools(mut self) -> Self {
+        self.tools = Some(None);
+        self
+    }
 }

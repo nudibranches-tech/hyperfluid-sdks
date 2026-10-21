@@ -35,4 +35,32 @@ impl UpdateTableClassificationBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `compliance_tags`.
+    #[must_use]
+    pub fn compliance_tags(mut self, compliance_tags: impl Into<Vec<String>>) -> Self {
+        self.compliance_tags = Some(Some(compliance_tags.into()));
+        self
+    }
+
+    /// Sends `compliance_tags` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_compliance_tags(mut self) -> Self {
+        self.compliance_tags = Some(None);
+        self
+    }
+
+    /// Sets `sensitivity`.
+    #[must_use]
+    pub fn sensitivity(mut self, sensitivity: impl Into<SensitivityLevel>) -> Self {
+        self.sensitivity = Some(Some(sensitivity.into()));
+        self
+    }
+
+    /// Sends `sensitivity` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_sensitivity(mut self) -> Self {
+        self.sensitivity = Some(None);
+        self
+    }
 }

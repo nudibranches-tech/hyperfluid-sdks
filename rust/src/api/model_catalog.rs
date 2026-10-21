@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -36,10 +37,24 @@ impl ModelCatalogRetrieveOptions {
         self
     }
 
+    /// Sets the `search` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_search(mut self, search: Option<String>) -> Self {
+        self.search = search;
+        self
+    }
+
     /// Sets the `vendor` query parameter.
     #[must_use]
     pub fn vendor(mut self, vendor: impl Into<String>) -> Self {
         self.vendor = Some(vendor.into());
+        self
+    }
+
+    /// Sets the `vendor` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_vendor(mut self, vendor: Option<String>) -> Self {
+        self.vendor = vendor;
         self
     }
 
@@ -50,10 +65,24 @@ impl ModelCatalogRetrieveOptions {
         self
     }
 
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
+        self
+    }
+
     /// Sets the `offset` query parameter.
     #[must_use]
     pub fn offset(mut self, offset: impl Into<i64>) -> Self {
         self.offset = Some(offset.into());
+        self
+    }
+
+    /// Sets the `offset` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_offset(mut self, offset: Option<i64>) -> Self {
+        self.offset = offset;
         self
     }
 }
@@ -90,14 +119,7 @@ impl ModelCatalog {
         self
     }
 
-    /// The models this organization may add, cheapest first.
-    ///
-    /// `GET /api/v1/organizations/{organization_id}/sapience/model-catalog`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn retrieve(
+    fn retrieve_request(
         &self,
         organization_id: uuid::Uuid,
         options: impl Into<Option<ModelCatalogRetrieveOptions>>,
@@ -120,5 +142,38 @@ impl ModelCatalog {
         .with_optional_query_param("offset", offset)
         .with_options(&self.options)
         .json(&self.cfg)
+    }
+
+    /// The models this organization may add, cheapest first.
+    ///
+    /// `GET /api/v1/organizations/{organization_id}/sapience/model-catalog`, a page at a time: awaiting the call gives the first
+    /// [`Page`](crate::api::Page), [`items`](crate::api::PageCall::items) every
+    /// [`CatalogModel`](crate::models::CatalogModel) across pages
+    /// and [`pages`](crate::api::PageCall::pages) every page.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
+    pub fn retrieve(
+        &self,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<ModelCatalogRetrieveOptions>>,
+    ) -> crate::api::PageCall<crate::models::ModelCatalogResponse, crate::models::CatalogModel>
+    {
+        static WALK: crate::api::pagination::Walk<ModelCatalogRetrieveOptions> =
+            crate::api::pagination::Walk::Offset {
+                get: |options| options.offset,
+                set: |options, position| options.offset = Some(position),
+            };
+        let this = self.clone();
+        let call = move |options: ModelCatalogRetrieveOptions| {
+            this.retrieve_request(organization_id.clone(), options)
+        };
+        crate::api::PageCall::new(
+            options.into().unwrap_or_default(),
+            WALK,
+            crate::api::pages::MODEL_CATALOG_RETRIEVE,
+            call,
+        )
     }
 }

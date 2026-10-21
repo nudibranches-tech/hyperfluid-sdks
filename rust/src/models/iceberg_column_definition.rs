@@ -30,4 +30,11 @@ impl IcebergColumnDefinition {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `comment`.
+    #[must_use]
+    pub fn comment(mut self, comment: impl Into<String>) -> Self {
+        self.comment = Some(comment.into());
+        self
+    }
 }

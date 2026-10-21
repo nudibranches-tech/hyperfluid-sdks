@@ -53,4 +53,60 @@ impl UpdateSkillRegistryRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `auto_attach`.
+    #[must_use]
+    pub fn auto_attach(mut self, auto_attach: impl Into<bool>) -> Self {
+        self.auto_attach = Some(Some(auto_attach.into()));
+        self
+    }
+
+    /// Sends `auto_attach` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_auto_attach(mut self) -> Self {
+        self.auto_attach = Some(None);
+        self
+    }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
+        self
+    }
+
+    /// Sets `display_name`.
+    #[must_use]
+    pub fn display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = Some(Some(display_name.into()));
+        self
+    }
+
+    /// Sends `display_name` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_display_name(mut self) -> Self {
+        self.display_name = Some(None);
+        self
+    }
+
+    /// Sets `root_doc`.
+    #[must_use]
+    pub fn root_doc(mut self, root_doc: impl Into<String>) -> Self {
+        self.root_doc = Some(Some(root_doc.into()));
+        self
+    }
+
+    /// Sends `root_doc` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_root_doc(mut self) -> Self {
+        self.root_doc = Some(None);
+        self
+    }
 }

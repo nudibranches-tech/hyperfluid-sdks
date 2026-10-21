@@ -35,4 +35,11 @@ impl CreateRefRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `status`.
+    #[must_use]
+    pub fn status(mut self, status: impl Into<RefStatus>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
 }

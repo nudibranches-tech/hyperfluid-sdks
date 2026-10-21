@@ -28,4 +28,18 @@ impl SetApiKeyRateLimitsRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `max_llm_rpm`.
+    #[must_use]
+    pub fn max_llm_rpm(mut self, max_llm_rpm: impl Into<i32>) -> Self {
+        self.max_llm_rpm = Some(max_llm_rpm.into());
+        self
+    }
+
+    /// Sets `max_llm_tpm`.
+    #[must_use]
+    pub fn max_llm_tpm(mut self, max_llm_tpm: impl Into<i64>) -> Self {
+        self.max_llm_tpm = Some(max_llm_tpm.into());
+        self
+    }
 }

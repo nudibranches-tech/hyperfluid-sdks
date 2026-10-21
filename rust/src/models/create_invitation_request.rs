@@ -23,4 +23,11 @@ impl CreateInvitationRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `role_id`.
+    #[must_use]
+    pub fn role_id(mut self, role_id: impl Into<uuid::Uuid>) -> Self {
+        self.role_id = Some(role_id.into());
+        self
+    }
 }

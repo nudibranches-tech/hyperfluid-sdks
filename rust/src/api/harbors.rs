@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -22,6 +23,13 @@ impl HarborsListDataDocksOptions {
     #[must_use]
     pub fn slug(mut self, slug: impl Into<String>) -> Self {
         self.slug = Some(slug.into());
+        self
+    }
+
+    /// Sets the `slug` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_slug(mut self, slug: Option<String>) -> Self {
+        self.slug = slug;
         self
     }
 }
@@ -59,10 +67,24 @@ impl HarborsListOptions {
         self
     }
 
+    /// Sets the `name` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_name(mut self, name: Option<String>) -> Self {
+        self.name = name;
+        self
+    }
+
     /// Sets the `slug` query parameter.
     #[must_use]
     pub fn slug(mut self, slug: impl Into<String>) -> Self {
         self.slug = Some(slug.into());
+        self
+    }
+
+    /// Sets the `slug` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_slug(mut self, slug: Option<String>) -> Self {
+        self.slug = slug;
         self
     }
 
@@ -73,10 +95,24 @@ impl HarborsListOptions {
         self
     }
 
+    /// Sets the `limit` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_limit(mut self, limit: Option<i64>) -> Self {
+        self.limit = limit;
+        self
+    }
+
     /// Sets the `offset` query parameter.
     #[must_use]
     pub fn offset(mut self, offset: impl Into<i64>) -> Self {
         self.offset = Some(offset.into());
+        self
+    }
+
+    /// Sets the `offset` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_offset(mut self, offset: Option<i64>) -> Self {
+        self.offset = offset;
         self
     }
 }
@@ -111,6 +147,12 @@ impl Harbors {
     pub fn with_options(mut self, options: crate::api::RequestOptions) -> Self {
         self.options = options;
         self
+    }
+
+    /// The crd API, with the options of this one.
+    #[must_use]
+    pub fn crd(&self) -> super::HarborsCrd {
+        super::HarborsCrd::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// `GET /api/v1/harbors/{harbor_id}/data-docks`.
@@ -152,6 +194,9 @@ impl Harbors {
         .json(&self.cfg)
     }
 
+    /// Lists the harbors the caller may read: all of them with an org-wide
+    /// `harbor:read`, otherwise only those a harbor-scoped grant reaches.
+    ///
     /// `GET /api/v1/organizations/{organization_id}/harbors`.
     ///
     /// # Errors
@@ -174,53 +219,12 @@ impl Harbors {
             "/api/v1/organizations/{organization_id}/harbors",
         )
         .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_security(&[&["shared_secret"]])
         .with_optional_query_param("name", name)
         .with_optional_query_param("slug", slug)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("offset", offset)
         .with_options(&self.options)
         .json(&self.cfg)
-    }
-
-    /// `POST /api/v1/organizations/{organization_id}/harbors/crd`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 409, 500).
-    pub fn create_crd(
-        &self,
-        organization_id: uuid::Uuid,
-        create_harbor_crd_request_body: crate::models::CreateHarborCrdRequestBody,
-    ) -> crate::api::Call<crate::models::Harbor> {
-        crate::request::Request::new(
-            http::Method::POST,
-            "/api/v1/organizations/{organization_id}/harbors/crd",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_body_param(create_harbor_crd_request_body)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
-    pub fn delete_crd(
-        &self,
-        organization_id: uuid::Uuid,
-        harbor_slug: &str,
-    ) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_path_param("harbor_slug", harbor_slug)
-        .with_options(&self.options)
-        .empty(&self.cfg)
     }
 
     /// `GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation`.

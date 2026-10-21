@@ -89,4 +89,81 @@ impl AiAgentMailDto {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `allowed_senders`.
+    #[must_use]
+    pub fn allowed_senders(mut self, allowed_senders: impl Into<Vec<String>>) -> Self {
+        self.allowed_senders = Some(allowed_senders.into());
+        self
+    }
+
+    /// Sets `display_name`.
+    #[must_use]
+    pub fn display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = Some(display_name.into());
+        self
+    }
+
+    /// Sets `from_address`.
+    #[must_use]
+    pub fn from_address(mut self, from_address: impl Into<String>) -> Self {
+        self.from_address = Some(from_address.into());
+        self
+    }
+
+    /// Sets `imap_host`.
+    #[must_use]
+    pub fn imap_host(mut self, imap_host: impl Into<String>) -> Self {
+        self.imap_host = Some(imap_host.into());
+        self
+    }
+
+    /// Sets `imap_port`.
+    #[must_use]
+    pub fn imap_port(mut self, imap_port: impl Into<i32>) -> Self {
+        self.imap_port = Some(imap_port.into());
+        self
+    }
+
+    /// Sets `mode`.
+    #[must_use]
+    pub fn mode(mut self, mode: impl Into<AiAgentMailModeDto>) -> Self {
+        self.mode = Some(mode.into());
+        self
+    }
+
+    /// Sets `password_secret_id`.
+    #[must_use]
+    pub fn password_secret_id(mut self, password_secret_id: impl Into<uuid::Uuid>) -> Self {
+        self.password_secret_id = Some(password_secret_id.into());
+        self
+    }
+
+    /// Sets `smtp_host`.
+    #[must_use]
+    pub fn smtp_host(mut self, smtp_host: impl Into<String>) -> Self {
+        self.smtp_host = Some(smtp_host.into());
+        self
+    }
+
+    /// Sets `smtp_port`.
+    #[must_use]
+    pub fn smtp_port(mut self, smtp_port: impl Into<i32>) -> Self {
+        self.smtp_port = Some(smtp_port.into());
+        self
+    }
+
+    /// Sets `use_tls`.
+    #[must_use]
+    pub fn use_tls(mut self, use_tls: impl Into<bool>) -> Self {
+        self.use_tls = Some(use_tls.into());
+        self
+    }
+
+    /// Sets `username`.
+    #[must_use]
+    pub fn username(mut self, username: impl Into<String>) -> Self {
+        self.username = Some(username.into());
+        self
+    }
 }

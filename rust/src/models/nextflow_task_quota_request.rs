@@ -30,4 +30,25 @@ impl NextflowTaskQuotaRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `cpu`.
+    #[must_use]
+    pub fn cpu(mut self, cpu: impl Into<String>) -> Self {
+        self.cpu = Some(cpu.into());
+        self
+    }
+
+    /// Sets `max_pods`.
+    #[must_use]
+    pub fn max_pods(mut self, max_pods: impl Into<i32>) -> Self {
+        self.max_pods = Some(max_pods.into());
+        self
+    }
+
+    /// Sets `memory`.
+    #[must_use]
+    pub fn memory(mut self, memory: impl Into<String>) -> Self {
+        self.memory = Some(memory.into());
+        self
+    }
 }

@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -60,7 +61,7 @@ impl HfKeyValueCaches {
     /// # Errors
     ///
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
-    pub fn create_hf_key_value_cache_crd(
+    pub fn create_crd(
         &self,
         organization_id: uuid::Uuid,
         harbor_id: uuid::Uuid,

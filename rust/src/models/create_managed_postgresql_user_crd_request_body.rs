@@ -39,4 +39,25 @@ impl CreateManagedPostgresqlUserCrdRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `permission_level`.
+    #[must_use]
+    pub fn permission_level(mut self, permission_level: impl Into<PermissionLevel>) -> Self {
+        self.permission_level = Some(permission_level.into());
+        self
+    }
+
+    /// Sets `tags`.
+    #[must_use]
+    pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
+        self.tags = Some(tags.into());
+        self
+    }
 }

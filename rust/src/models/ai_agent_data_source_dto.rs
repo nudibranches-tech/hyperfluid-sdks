@@ -30,4 +30,11 @@ impl AiAgentDataSourceDto {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `tables`.
+    #[must_use]
+    pub fn tables(mut self, tables: impl Into<Vec<String>>) -> Self {
+        self.tables = Some(tables.into());
+        self
+    }
 }

@@ -33,4 +33,18 @@ impl InboundEmailExtractionConfig {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `ocr_api_key`.
+    #[must_use]
+    pub fn ocr_api_key(mut self, ocr_api_key: impl Into<String>) -> Self {
+        self.ocr_api_key = Some(ocr_api_key.into());
+        self
+    }
+
+    /// Sets `ocr_provider`.
+    #[must_use]
+    pub fn ocr_provider(mut self, ocr_provider: impl Into<OcrProviderConfig>) -> Self {
+        self.ocr_provider = Some(ocr_provider.into());
+        self
+    }
 }

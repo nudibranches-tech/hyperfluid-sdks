@@ -14,7 +14,6 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum OrgFeature {
-    DagsterEnabled,
     AirflowEnabled,
     SapienceAgentEnabled,
     SapienceResourcesEnabled,
@@ -27,6 +26,8 @@ pub enum OrgFeature {
     ComputeDocksEnabled,
     ModelCatalogEnabled,
     NextflowEnabled,
+    VirtualMachinesEnabled,
+    ContainerCommandOverrideEnabled,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -36,7 +37,6 @@ impl OrgFeature {
     #[must_use]
     pub fn as_str(&self) -> &str {
         match self {
-            Self::DagsterEnabled => "dagster_enabled",
             Self::AirflowEnabled => "airflow_enabled",
             Self::SapienceAgentEnabled => "sapience_agent_enabled",
             Self::SapienceResourcesEnabled => "sapience_resources_enabled",
@@ -49,6 +49,8 @@ impl OrgFeature {
             Self::ComputeDocksEnabled => "compute_docks_enabled",
             Self::ModelCatalogEnabled => "model_catalog_enabled",
             Self::NextflowEnabled => "nextflow_enabled",
+            Self::VirtualMachinesEnabled => "virtual_machines_enabled",
+            Self::ContainerCommandOverrideEnabled => "container_command_override_enabled",
             Self::Unknown(value) => value,
         }
     }
@@ -57,7 +59,6 @@ impl OrgFeature {
 impl From<&str> for OrgFeature {
     fn from(value: &str) -> Self {
         match value {
-            "dagster_enabled" => Self::DagsterEnabled,
             "airflow_enabled" => Self::AirflowEnabled,
             "sapience_agent_enabled" => Self::SapienceAgentEnabled,
             "sapience_resources_enabled" => Self::SapienceResourcesEnabled,
@@ -70,6 +71,8 @@ impl From<&str> for OrgFeature {
             "compute_docks_enabled" => Self::ComputeDocksEnabled,
             "model_catalog_enabled" => Self::ModelCatalogEnabled,
             "nextflow_enabled" => Self::NextflowEnabled,
+            "virtual_machines_enabled" => Self::VirtualMachinesEnabled,
+            "container_command_override_enabled" => Self::ContainerCommandOverrideEnabled,
             other => Self::Unknown(other.to_owned()),
         }
     }

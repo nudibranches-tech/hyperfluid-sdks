@@ -2,18 +2,32 @@
 use serde::{Deserialize, Serialize};
 
 use super::{
-    bucket_ref_spec_response::BucketRefSpecResponse, container_app_metrics::ContainerAppMetrics,
+    autoscaling_spec::AutoscalingSpec, bucket_ref_spec_response::BucketRefSpecResponse,
+    container_app_metrics::ContainerAppMetrics,
     container_app_port_response::ContainerAppPortResponse,
     custom_domain_response::CustomDomainResponse, env_var_spec_response::EnvVarSpecResponse,
-    file_mount_response::FileMountResponse, persistence_response::PersistenceResponse,
-    resource_mode::ResourceMode, resource_tier::ResourceTier,
-    rightsizing_suggestion_response::RightsizingSuggestionResponse,
+    file_mount_response::FileMountResponse, image_source::ImageSource,
+    image_source_status::ImageSourceStatus, init_container_response::InitContainerResponse,
+    persistence_response::PersistenceResponse, resource_mode::ResourceMode,
+    resource_tier::ResourceTier, rightsizing_suggestion_response::RightsizingSuggestionResponse,
     secret_ref_spec_response::SecretRefSpecResponse,
 };
 
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 #[non_exhaustive]
 pub struct ContainerAppCrdSpecResponse {
+    /// With `image_source`: whether the default "Git sync failed" alert rule
+    /// is wanted.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub alert_on_sync_failure: Option<bool>,
+
+    /// Main container arguments override. Empty = the image's CMD.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub args: Option<Vec<String>>,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub autoscaling: Option<AutoscalingSpec>,
+
     /// The free burst above the sold envelope, in millicores
     /// (`cpu_limit millis - entitlement_cpu_millis`), read directly off the live
     /// `cpu_limit`/entitlement — not re-derived from `CaasTierConfig` ratios, which
@@ -24,6 +38,10 @@ pub struct ContainerAppCrdSpecResponse {
     pub bonus_cpu_millis: Option<i64>,
 
     pub bucket_refs: Vec<BucketRefSpecResponse>,
+
+    /// Main container entrypoint override. Empty = the image's ENTRYPOINT.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command: Option<Vec<String>>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cpu_limit: Option<String>,
@@ -59,11 +77,28 @@ pub struct ContainerAppCrdSpecResponse {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub health_check_port: Option<i32>,
 
+    /// Digest the main image is pinned to, when there is one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_digest: Option<String>,
+
     pub image_pull_secrets: Vec<String>,
 
     pub image_repository: String,
 
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_source: Option<ImageSource>,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_source_status: Option<ImageSourceStatus>,
+
     pub image_tag: String,
+
+    /// Init containers, run to completion (in order) before the main
+    /// container starts. Defaults to empty so a newer hfctl (or any other
+    /// generated client) talking to a server that predates this field does
+    /// not fail to deserialize the response.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub init_containers: Option<Vec<InitContainerResponse>>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
     pub memory_limit: Option<String>,
@@ -169,8 +204,12 @@ impl ContainerAppCrdSpecResponse {
         tag_is_floating: bool,
     ) -> Self {
         Self {
+            alert_on_sync_failure: None,
+            args: None,
+            autoscaling: None,
             bonus_cpu_millis: None,
             bucket_refs,
+            command: None,
             cpu_limit: None,
             cpu_request: None,
             custom_domains,
@@ -181,9 +220,13 @@ impl ContainerAppCrdSpecResponse {
             file_mounts,
             health_check_path: None,
             health_check_port: None,
+            image_digest: None,
             image_pull_secrets,
             image_repository: image_repository.into(),
+            image_source: None,
+            image_source_status: None,
             image_tag: image_tag.into(),
+            init_containers: None,
             memory_limit: None,
             memory_limit_bytes: None,
             memory_request: None,

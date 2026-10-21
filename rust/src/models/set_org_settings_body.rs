@@ -20,4 +20,11 @@ impl SetOrgSettingsBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `scan_interval_hours`.
+    #[must_use]
+    pub fn scan_interval_hours(mut self, scan_interval_hours: impl Into<i32>) -> Self {
+        self.scan_interval_hours = Some(scan_interval_hours.into());
+        self
+    }
 }

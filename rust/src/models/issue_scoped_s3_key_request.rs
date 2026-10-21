@@ -40,4 +40,18 @@ impl IssueScopedS3KeyRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `label`.
+    #[must_use]
+    pub fn label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+
+    /// Sets `zone_id`.
+    #[must_use]
+    pub fn zone_id(mut self, zone_id: impl Into<String>) -> Self {
+        self.zone_id = Some(zone_id.into());
+        self
+    }
 }

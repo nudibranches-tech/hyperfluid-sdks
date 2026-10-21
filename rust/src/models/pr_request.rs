@@ -23,4 +23,11 @@ impl PrRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `body`.
+    #[must_use]
+    pub fn body(mut self, body: impl Into<String>) -> Self {
+        self.body = Some(body.into());
+        self
+    }
 }

@@ -47,4 +47,32 @@ impl TrinoResourceGroupSelector {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `client_tags`.
+    #[must_use]
+    pub fn client_tags(mut self, client_tags: impl Into<Vec<String>>) -> Self {
+        self.client_tags = Some(client_tags.into());
+        self
+    }
+
+    /// Sets `query_type`.
+    #[must_use]
+    pub fn query_type(mut self, query_type: impl Into<String>) -> Self {
+        self.query_type = Some(query_type.into());
+        self
+    }
+
+    /// Sets `source`.
+    #[must_use]
+    pub fn source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
+
+    /// Sets `user`.
+    #[must_use]
+    pub fn user(mut self, user: impl Into<String>) -> Self {
+        self.user = Some(user.into());
+        self
+    }
 }

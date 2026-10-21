@@ -1,6 +1,8 @@
 // this file is @generated
 use serde::{Deserialize, Serialize};
 
+use super::data_access_baseline::DataAccessBaseline;
+
 /// Response for datadock security settings.
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 #[non_exhaustive]
@@ -10,6 +12,9 @@ pub struct DataDockSecuritySettingsResponse {
     pub contextual_restrictions_enabled: bool,
 
     pub created_at: chrono::DateTime<chrono::Utc>,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub data_access_baseline: Option<DataAccessBaseline>,
 
     pub data_dock_id: uuid::Uuid,
 
@@ -58,6 +63,7 @@ impl DataDockSecuritySettingsResponse {
             column_label_matching,
             contextual_restrictions_enabled,
             created_at,
+            data_access_baseline: None,
             data_dock_id,
             office_hours_enabled: None,
             read_only_mode,

@@ -30,4 +30,18 @@ impl NextflowStorageRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `size`.
+    #[must_use]
+    pub fn size(mut self, size: impl Into<String>) -> Self {
+        self.size = Some(size.into());
+        self
+    }
+
+    /// Sets `storage_class_name`.
+    #[must_use]
+    pub fn storage_class_name(mut self, storage_class_name: impl Into<String>) -> Self {
+        self.storage_class_name = Some(storage_class_name.into());
+        self
+    }
 }

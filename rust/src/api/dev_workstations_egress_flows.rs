@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -31,10 +32,24 @@ impl DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions {
         self
     }
 
+    /// Sets the `since_secs` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_since_secs(mut self, since_secs: Option<i64>) -> Self {
+        self.since_secs = since_secs;
+        self
+    }
+
     /// Sets the `verdict` query parameter.
     #[must_use]
     pub fn verdict(mut self, verdict: impl Into<String>) -> Self {
         self.verdict = Some(verdict.into());
+        self
+    }
+
+    /// Sets the `verdict` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_verdict(mut self, verdict: Option<String>) -> Self {
+        self.verdict = verdict;
         self
     }
 }

@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -35,11 +36,17 @@ impl DataDocks {
         self
     }
 
+    /// The catalog API, with the options of this one.
+    #[must_use]
+    pub fn catalog(&self) -> super::DataDocksCatalog {
+        super::DataDocksCatalog::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// `POST /api/v1/data-docks/crd`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 422, 500).
     pub fn create_crd(
         &self,
         create_data_dock_request_body: crate::models::CreateDataDockRequestBody,
@@ -65,39 +72,6 @@ impl DataDocks {
             .with_body_param(update_data_dock_request)
             .with_options(&self.options)
             .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/data-docks/{data_dock_id}/catalog`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
-    pub fn retrieve_catalog(
-        &self,
-        data_dock_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::TrinoMetadata> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/data-docks/{data_dock_id}/catalog",
-        )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `POST /api/v1/data-docks/{data_dock_id}/catalog/refresh`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
-    pub fn refresh_catalog(&self, data_dock_id: uuid::Uuid) -> crate::api::Call<()> {
-        crate::request::Request::new(
-            http::Method::POST,
-            "/api/v1/data-docks/{data_dock_id}/catalog/refresh",
-        )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
-        .with_options(&self.options)
-        .empty(&self.cfg)
     }
 
     /// `DELETE /api/v1/data-docks/{data_dock_id}/crd`.

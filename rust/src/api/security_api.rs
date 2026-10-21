@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -24,6 +25,13 @@ impl SecurityApiListOrgContextualRestrictionsOptions {
         self.data_dock_id = Some(data_dock_id.into());
         self
     }
+
+    /// Sets the `data_dock_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_data_dock_id(mut self, data_dock_id: Option<uuid::Uuid>) -> Self {
+        self.data_dock_id = data_dock_id;
+        self
+    }
 }
 
 /// Query and header parameters of [`SecurityApi::create_org_contextual_restriction`].
@@ -45,6 +53,13 @@ impl SecurityApiCreateOrgContextualRestrictionOptions {
     #[must_use]
     pub fn data_dock_id(mut self, data_dock_id: impl Into<uuid::Uuid>) -> Self {
         self.data_dock_id = Some(data_dock_id.into());
+        self
+    }
+
+    /// Sets the `data_dock_id` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_data_dock_id(mut self, data_dock_id: Option<uuid::Uuid>) -> Self {
+        self.data_dock_id = data_dock_id;
         self
     }
 }
@@ -79,6 +94,12 @@ impl SecurityApi {
     pub fn with_options(mut self, options: crate::api::RequestOptions) -> Self {
         self.options = options;
         self
+    }
+
+    /// The settings API, with the options of this one.
+    #[must_use]
+    pub fn settings(&self) -> super::SecuritySettings {
+        super::SecuritySettings::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
     /// Get a context provider by ID.
@@ -213,48 +234,6 @@ impl SecurityApi {
         .empty(&self.cfg)
     }
 
-    /// Get datadock security settings.
-    ///
-    /// `GET /api/v1/data-docks/{data_dock_id}/security/settings`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn get_data_dock_security_settings_handler(
-        &self,
-        data_dock_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::DataDockSecuritySettingsResponse> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/data-docks/{data_dock_id}/security/settings",
-        )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// Update datadock security settings.
-    ///
-    /// `PUT /api/v1/data-docks/{data_dock_id}/security/settings`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403).
-    pub fn update_data_dock_security_settings_handler(
-        &self,
-        data_dock_id: uuid::Uuid,
-        update_data_dock_security_settings_body: crate::models::UpdateDataDockSecuritySettingsBody,
-    ) -> crate::api::Call<crate::models::DataDockSecuritySettingsResponse> {
-        crate::request::Request::new(
-            http::Method::PUT,
-            "/api/v1/data-docks/{data_dock_id}/security/settings",
-        )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
-        .with_body_param(update_data_dock_security_settings_body)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
     /// List context providers for an organization.
     ///
     /// `GET /api/v1/orgs/{organization_id}/context-providers`.
@@ -367,48 +346,6 @@ impl SecurityApi {
         )
         .with_styled_path_param("organization_id", &organization_id, "simple", false)
         .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// Get organization security settings.
-    ///
-    /// `GET /api/v1/orgs/{organization_id}/security/settings`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn get_org_security_settings_handler(
-        &self,
-        organization_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::OrgSecuritySettingsResponse> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/orgs/{organization_id}/security/settings",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// Update organization security settings.
-    ///
-    /// `PUT /api/v1/orgs/{organization_id}/security/settings`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403).
-    pub fn update_org_security_settings_handler(
-        &self,
-        organization_id: uuid::Uuid,
-        update_org_security_settings_body: crate::models::UpdateOrgSecuritySettingsBody,
-    ) -> crate::api::Call<crate::models::OrgSecuritySettingsResponse> {
-        crate::request::Request::new(
-            http::Method::PUT,
-            "/api/v1/orgs/{organization_id}/security/settings",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_body_param(update_org_security_settings_body)
         .with_options(&self.options)
         .json(&self.cfg)
     }

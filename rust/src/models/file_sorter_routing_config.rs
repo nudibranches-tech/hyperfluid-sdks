@@ -27,4 +27,18 @@ impl FileSorterRoutingConfig {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `default_category`.
+    #[must_use]
+    pub fn default_category(mut self, default_category: impl Into<String>) -> Self {
+        self.default_category = Some(default_category.into());
+        self
+    }
+
+    /// Sets `source_prefix_regex`.
+    #[must_use]
+    pub fn source_prefix_regex(mut self, source_prefix_regex: impl Into<String>) -> Self {
+        self.source_prefix_regex = Some(source_prefix_regex.into());
+        self
+    }
 }

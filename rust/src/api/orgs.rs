@@ -1,30 +1,8 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
-
-/// Query and header parameters of [`Orgs::list_data_docks`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct OrgsListDataDocksOptions {
-    /// Filter by exact data dock slug (slugs are unique within a harbor).
-    pub slug: Option<String>,
-}
-
-impl OrgsListDataDocksOptions {
-    /// Options with no parameter set.
-    #[must_use]
-    pub fn new() -> Self {
-        Self { slug: None }
-    }
-
-    /// Sets the `slug` query parameter.
-    #[must_use]
-    pub fn slug(mut self, slug: impl Into<String>) -> Self {
-        self.slug = Some(slug.into());
-        self
-    }
-}
 
 /// The orgs API, from the client's
 /// [`orgs`](crate::api::Hyperfluid::orgs).
@@ -58,44 +36,9 @@ impl Orgs {
         self
     }
 
-    /// `GET /api/v1/orgs/{organization_id}/data-docks`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403).
-    pub fn list_data_docks(
-        &self,
-        organization_id: uuid::Uuid,
-        options: impl Into<Option<OrgsListDataDocksOptions>>,
-    ) -> crate::api::Call<Vec<crate::models::DataDock>> {
-        let OrgsListDataDocksOptions { slug } = options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/orgs/{organization_id}/data-docks",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_optional_query_param("slug", slug)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `POST /api/v1/orgs/{organization_id}/data-docks/refresh`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn refresh_data_docks(
-        &self,
-        organization_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::RefreshDataDocksResponse> {
-        crate::request::Request::new(
-            http::Method::POST,
-            "/api/v1/orgs/{organization_id}/data-docks/refresh",
-        )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_security(&[&["api_key"]])
-        .with_options(&self.options)
-        .json(&self.cfg)
+    /// The data docks API, with the options of this one.
+    #[must_use]
+    pub fn data_docks(&self) -> super::OrgsDataDocks {
+        super::OrgsDataDocks::new(self.cfg.clone()).with_options(self.options.clone())
     }
 }

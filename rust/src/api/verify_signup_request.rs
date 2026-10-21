@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -52,6 +53,7 @@ impl VerifySignupRequest {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::POST, "/api/v1/signup-requests/{id}/verify")
             .with_styled_path_param("id", &id, "simple", false)
+            .with_security(&[])
             .with_body_param(verify_signup_request_body)
             .with_options(&self.options)
             .empty(&self.cfg)

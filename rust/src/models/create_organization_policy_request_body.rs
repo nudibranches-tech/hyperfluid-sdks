@@ -38,4 +38,18 @@ impl CreateOrganizationPolicyRequestBody {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `description`.
+    #[must_use]
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// Sets `requirements`.
+    #[must_use]
+    pub fn requirements(mut self, requirements: impl Into<Vec<Condition>>) -> Self {
+        self.requirements = Some(requirements.into());
+        self
+    }
 }

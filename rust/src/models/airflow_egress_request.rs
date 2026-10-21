@@ -40,4 +40,25 @@ impl AirflowEgressRequest {
             extra: serde_json::Map::new(),
         }
     }
+
+    /// Sets `allowlists`.
+    #[must_use]
+    pub fn allowlists(mut self, allowlists: impl Into<Vec<String>>) -> Self {
+        self.allowlists = Some(allowlists.into());
+        self
+    }
+
+    /// Sets `fqdns`.
+    #[must_use]
+    pub fn fqdns(mut self, fqdns: impl Into<Vec<String>>) -> Self {
+        self.fqdns = Some(fqdns.into());
+        self
+    }
+
+    /// Sets `in_cluster`.
+    #[must_use]
+    pub fn in_cluster(mut self, in_cluster: impl Into<Vec<AirflowInClusterLinkRequest>>) -> Self {
+        self.in_cluster = Some(in_cluster.into());
+        self
+    }
 }

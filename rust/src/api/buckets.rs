@@ -1,5 +1,6 @@
 // this file is @generated
 #![allow(clippy::doc_markdown, clippy::default_trait_access)]
+
 #[allow(unused_imports, clippy::wildcard_imports)]
 use crate::{error::Result, models::*, Configuration};
 
@@ -24,159 +25,12 @@ impl BucketsListOptions {
         self.name = Some(name.into());
         self
     }
-}
 
-/// Query and header parameters of [`Buckets::archive_operations`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct BucketsArchiveOperationsOptions {
-    /// The `limit` query parameter.
-    pub limit: Option<i64>,
-    /// The `offset` query parameter.
-    pub offset: Option<i64>,
-}
-
-impl BucketsArchiveOperationsOptions {
-    /// Options with no parameter set.
+    /// Sets the `name` query parameter, or unsets it with `None`.
     #[must_use]
-    pub fn new() -> Self {
-        Self {
-            limit: None,
-            offset: None,
-        }
-    }
-
-    /// Sets the `limit` query parameter.
-    #[must_use]
-    pub fn limit(mut self, limit: impl Into<i64>) -> Self {
-        self.limit = Some(limit.into());
+    pub fn maybe_name(mut self, name: Option<String>) -> Self {
+        self.name = name;
         self
-    }
-
-    /// Sets the `offset` query parameter.
-    #[must_use]
-    pub fn offset(mut self, offset: impl Into<i64>) -> Self {
-        self.offset = Some(offset.into());
-        self
-    }
-}
-
-/// Query and header parameters of [`Buckets::download_archive_operation`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct BucketsDownloadArchiveOperationOptions {
-    /// URL expiration in seconds (default 3600, max 86400).
-    pub expires_in: Option<i64>,
-}
-
-impl BucketsDownloadArchiveOperationOptions {
-    /// Options with no parameter set.
-    #[must_use]
-    pub fn new() -> Self {
-        Self { expires_in: None }
-    }
-
-    /// Sets the `expires_in` query parameter.
-    #[must_use]
-    pub fn expires_in(mut self, expires_in: impl Into<i64>) -> Self {
-        self.expires_in = Some(expires_in.into());
-        self
-    }
-}
-
-/// Query and header parameters of [`Buckets::list_objects`].
-#[derive(Clone, Debug, Default)]
-#[non_exhaustive]
-pub struct BucketsListObjectsOptions {
-    /// The `prefix` query parameter.
-    pub prefix: Option<String>,
-    /// The `delimiter` query parameter.
-    pub delimiter: Option<String>,
-    /// The `continuation_token` query parameter.
-    pub continuation_token: Option<String>,
-}
-
-impl BucketsListObjectsOptions {
-    /// Options with no parameter set.
-    #[must_use]
-    pub fn new() -> Self {
-        Self {
-            prefix: None,
-            delimiter: None,
-            continuation_token: None,
-        }
-    }
-
-    /// Sets the `prefix` query parameter.
-    #[must_use]
-    pub fn prefix(mut self, prefix: impl Into<String>) -> Self {
-        self.prefix = Some(prefix.into());
-        self
-    }
-
-    /// Sets the `delimiter` query parameter.
-    #[must_use]
-    pub fn delimiter(mut self, delimiter: impl Into<String>) -> Self {
-        self.delimiter = Some(delimiter.into());
-        self
-    }
-
-    /// Sets the `continuation_token` query parameter.
-    #[must_use]
-    pub fn continuation_token(mut self, continuation_token: impl Into<String>) -> Self {
-        self.continuation_token = Some(continuation_token.into());
-        self
-    }
-}
-
-/// Query and header parameters of [`Buckets::delete_objects`], built
-/// with the required ones by [`new`](Self::new).
-#[derive(Clone, Debug)]
-#[non_exhaustive]
-pub struct BucketsDeleteObjectsOptions {
-    /// The `key` query parameter.
-    pub key: String,
-}
-
-impl BucketsDeleteObjectsOptions {
-    /// Options with the required parameters set.
-    #[must_use]
-    pub fn new(key: impl Into<String>) -> Self {
-        Self { key: key.into() }
-    }
-}
-
-/// Query and header parameters of [`Buckets::download_object`], built
-/// with the required ones by [`new`](Self::new).
-#[derive(Clone, Debug)]
-#[non_exhaustive]
-pub struct BucketsDownloadObjectOptions {
-    /// The `key` query parameter.
-    pub key: String,
-}
-
-impl BucketsDownloadObjectOptions {
-    /// Options with the required parameters set.
-    #[must_use]
-    pub fn new(key: impl Into<String>) -> Self {
-        Self { key: key.into() }
-    }
-}
-
-/// Query and header parameters of [`Buckets::upload_object`], built
-/// with the required ones by [`new`](Self::new).
-#[derive(Clone, Debug)]
-#[non_exhaustive]
-pub struct BucketsUploadObjectOptions {
-    /// The `key` query parameter.
-    pub key: String,
-}
-
-impl BucketsUploadObjectOptions {
-    /// Options with the required parameters set.
-    #[must_use]
-    pub fn new(key: impl Into<String>) -> Self {
-        Self { key: key.into() }
     }
 }
 
@@ -212,6 +66,18 @@ impl Buckets {
         self
     }
 
+    /// The archive operations API, with the options of this one.
+    #[must_use]
+    pub fn archive_operations(&self) -> super::BucketsArchiveOperations {
+        super::BucketsArchiveOperations::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
+    /// The objects API, with the options of this one.
+    #[must_use]
+    pub fn objects(&self) -> super::BucketsObjects {
+        super::BucketsObjects::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// `GET /api/v1/harbors/{harbor_id}/buckets`.
     ///
     /// # Errors
@@ -235,7 +101,7 @@ impl Buckets {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 503).
     pub fn create(
         &self,
         harbor_id: uuid::Uuid,
@@ -416,88 +282,22 @@ impl Buckets {
         .json(&self.cfg)
     }
 
-    /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations`.
+    /// Returns a bucket-scoped s0 gateway key: a stable, platform-provisioned
+    /// identity (`PlatformS3Consumer::BucketCredentialsReveal`) holding the full
+    /// data-plane verb set on this ONE bucket, in place of the harbor-wide RGW
+    /// tenant-owner key this replaced. Requires `bucket:credentials_read` (Owner
+    /// tier) — deliberately stricter than `bucket:read`, which only gates
+    /// metadata.
     ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn archive_operations(
-        &self,
-        harbor_id: uuid::Uuid,
-        bucket_name: &str,
-        options: impl Into<Option<BucketsArchiveOperationsOptions>>,
-    ) -> crate::api::Call<Vec<crate::models::BucketArchiveOperation>> {
-        let BucketsArchiveOperationsOptions { limit, offset } = options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations",
-        )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_path_param("bucket_name", bucket_name)
-        .with_optional_query_param("limit", limit)
-        .with_optional_query_param("offset", offset)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn retrieve_archive_operation(
-        &self,
-        harbor_id: uuid::Uuid,
-        bucket_name: &str,
-        operation_id: uuid::Uuid,
-    ) -> crate::api::Call<crate::models::BucketArchiveOperation> {
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}",
-        )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_path_param("bucket_name", bucket_name)
-        .with_styled_path_param("operation_id", &operation_id, "simple", false)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404).
-    pub fn download_archive_operation(
-        &self,
-        harbor_id: uuid::Uuid,
-        bucket_name: &str,
-        operation_id: uuid::Uuid,
-        options: impl Into<Option<BucketsDownloadArchiveOperationOptions>>,
-    ) -> crate::api::Call<crate::models::ArchiveDownloadResponse> {
-        let BucketsDownloadArchiveOperationOptions { expires_in } =
-            options.into().unwrap_or_default();
-
-        crate::request::Request::new(http::Method::GET, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download")
-
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-            .with_path_param("bucket_name", bucket_name)
-            .with_styled_path_param("operation_id", &operation_id, "simple", false)
-            .with_optional_query_param("expires_in", expires_in)
-            .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// Returns the harbor RGW **tenant-owner** access/secret key
-    /// (`s3:*` on every bucket in the tenant, not just this one). Requires
-    /// `bucket:credentials_read` (Owner tier) — deliberately stricter than
-    /// `bucket:read`, which only gates metadata.
+    /// Idempotent, like the static secret it replaces: the identity and its key
+    /// are ensured, not recreated, so a repeat call returns the SAME credential
+    /// until it is rotated or revoked.
     ///
     /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials`.
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409).
     pub fn list_credentials(
         &self,
         harbor_id: uuid::Uuid,
@@ -511,107 +311,5 @@ impl Buckets {
         .with_path_param("bucket_name", bucket_name)
         .with_options(&self.options)
         .json(&self.cfg)
-    }
-
-    /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn list_objects(
-        &self,
-        harbor_id: uuid::Uuid,
-        bucket_name: &str,
-        options: impl Into<Option<BucketsListObjectsOptions>>,
-    ) -> crate::api::Call<crate::models::BucketObjectListing> {
-        let BucketsListObjectsOptions {
-            prefix,
-            delimiter,
-            continuation_token,
-        } = options.into().unwrap_or_default();
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects",
-        )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_path_param("bucket_name", bucket_name)
-        .with_optional_query_param("prefix", prefix)
-        .with_optional_query_param("delimiter", delimiter)
-        .with_optional_query_param("continuation_token", continuation_token)
-        .with_options(&self.options)
-        .json(&self.cfg)
-    }
-
-    /// `DELETE /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn delete_objects(
-        &self,
-        harbor_id: uuid::Uuid,
-        bucket_name: &str,
-        options: BucketsDeleteObjectsOptions,
-    ) -> crate::api::Call<()> {
-        let BucketsDeleteObjectsOptions { key } = options;
-
-        crate::request::Request::new(
-            http::Method::DELETE,
-            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects",
-        )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_path_param("bucket_name", bucket_name)
-        .with_query_param("key", &key)
-        .with_options(&self.options)
-        .empty(&self.cfg)
-    }
-
-    /// `GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
-    pub fn download_object(
-        &self,
-        harbor_id: uuid::Uuid,
-        bucket_name: &str,
-        options: BucketsDownloadObjectOptions,
-    ) -> crate::api::Call<bytes::Bytes> {
-        let BucketsDownloadObjectOptions { key } = options;
-
-        crate::request::Request::new(
-            http::Method::GET,
-            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download",
-        )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_path_param("bucket_name", bucket_name)
-        .with_query_param("key", &key)
-        .with_options(&self.options)
-        .binary(&self.cfg)
-    }
-
-    /// `POST /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload`.
-    ///
-    /// # Errors
-    ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 413).
-    pub fn upload_object(
-        &self,
-        harbor_id: uuid::Uuid,
-        bucket_name: &str,
-        options: BucketsUploadObjectOptions,
-    ) -> crate::api::Call<()> {
-        let BucketsUploadObjectOptions { key } = options;
-
-        crate::request::Request::new(
-            http::Method::POST,
-            "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload",
-        )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_path_param("bucket_name", bucket_name)
-        .with_query_param("key", &key)
-        .with_options(&self.options)
-        .empty(&self.cfg)
     }
 }
