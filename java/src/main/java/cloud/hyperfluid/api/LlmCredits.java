@@ -6,14 +6,13 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreditBalance;
-import cloud.hyperfluid.models.CreditBudgetsResponse;
+import cloud.hyperfluid.models.CreditLedgerLine;
 import cloud.hyperfluid.models.CreditLedgerResponse;
 import cloud.hyperfluid.models.CreditSpendByModelResponse;
-import cloud.hyperfluid.models.SetKeyBudgetBody;
-import cloud.hyperfluid.models.SpendBudget;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -25,6 +24,8 @@ public final class LlmCredits {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final LlmCreditsBudgets budgets;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -33,6 +34,8 @@ public final class LlmCredits {
     public LlmCredits(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.budgets = new LlmCreditsBudgets(client);
     }
 
     /**
@@ -42,6 +45,15 @@ public final class LlmCredits {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code budgets} operations.
+     *
+     * @return the operations
+     */
+    public LlmCreditsBudgets budgets() {
+        return budgets;
     }
 
     /**
@@ -95,172 +107,6 @@ public final class LlmCredits {
     }
 
     /**
-     * Every ceiling in force for this organization: its own, and its keys'.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @return the response body
-     */
-    public CreditBudgetsResponse listOrganizationSapienceCreditsBudgets(final UUID organizationId) {
-        return listOrganizationSapienceCreditsBudgets(organizationId, RequestOptions.none());
-    }
-
-    /**
-     * Every ceiling in force for this organization: its own, and its keys'.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public CreditBudgetsResponse listOrganizationSapienceCreditsBudgets(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        return exchangeListOrganizationSapienceCreditsBudgets(organizationId, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<CreditBudgetsResponse>
-            exchangeListOrganizationSapienceCreditsBudgets(
-                    final UUID organizationId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("sapience/credits/budgets")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
-                .options(requestOptions)
-                .returning(CreditBudgetsResponse.class);
-    }
-
-    /**
-     * Set a ceiling on one API key.
-     *
-     * <p>Refused when it exceeds the organization's own ceiling for the same window: a key that
-     * could out-spend its organization would make the platform's ceiling a suggestion.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param setKeyBudgetBody the request body
-     * @return the response body
-     */
-    public SpendBudget updateOrganizationSapienceCreditsBudgets(
-            final UUID organizationId, final SetKeyBudgetBody setKeyBudgetBody) {
-        return updateOrganizationSapienceCreditsBudgets(
-                organizationId, setKeyBudgetBody, RequestOptions.none());
-    }
-
-    /**
-     * Set a ceiling on one API key.
-     *
-     * <p>Refused when it exceeds the organization's own ceiling for the same window: a key that
-     * could out-spend its organization would make the platform's ceiling a suggestion.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param setKeyBudgetBody the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public SpendBudget updateOrganizationSapienceCreditsBudgets(
-            final UUID organizationId,
-            final SetKeyBudgetBody setKeyBudgetBody,
-            final RequestOptions requestOptions) {
-        return exchangeUpdateOrganizationSapienceCreditsBudgets(
-                        organizationId, setKeyBudgetBody, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<SpendBudget> exchangeUpdateOrganizationSapienceCreditsBudgets(
-            final UUID organizationId,
-            final SetKeyBudgetBody setKeyBudgetBody,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(setKeyBudgetBody, "body");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("sapience/credits/budgets")
-                        .build();
-        return client.call("PUT", url)
-                .json(setKeyBudgetBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403")
-                .options(requestOptions)
-                .returning(SpendBudget.class);
-    }
-
-    /**
-     * Remove a ceiling.
-     *
-     * <p>Only the organization's own rows: a platform-set ceiling bounds our exposure and is not
-     * the tenant's to delete.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param budgetId the {@code budget_id} path parameter
-     */
-    public void deleteOrganizationSapienceCreditBudget(
-            final UUID organizationId, final UUID budgetId) {
-        deleteOrganizationSapienceCreditBudget(organizationId, budgetId, RequestOptions.none());
-    }
-
-    /**
-     * Remove a ceiling.
-     *
-     * <p>Only the organization's own rows: a platform-set ceiling bounds our exposure and is not
-     * the tenant's to delete.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param budgetId the {@code budget_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void deleteOrganizationSapienceCreditBudget(
-            final UUID organizationId, final UUID budgetId, final RequestOptions requestOptions) {
-        exchangeDeleteOrganizationSapienceCreditBudget(organizationId, budgetId, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeDeleteOrganizationSapienceCreditBudget(
-            final UUID organizationId, final UUID budgetId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(budgetId, "budget_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("sapience/credits/budgets")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "budget_id",
-                                        Utils.encodePathParam(
-                                                "budget_id", budgetId, "simple", false)))
-                        .build();
-        return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
-                .options(requestOptions)
-                .returningNothing();
-    }
-
-    /**
      * Where the credits went, by model.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -311,10 +157,10 @@ public final class LlmCredits {
      * The statement, newest first.
      *
      * @param organizationId the {@code organization_id} path parameter
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public CreditLedgerResponse retrieveOrganizationSapienceCreditsLedger(
-            final UUID organizationId) {
+    public LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage
+            retrieveOrganizationSapienceCreditsLedger(final UUID organizationId) {
         return retrieveOrganizationSapienceCreditsLedger(
                 organizationId,
                 LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions.none(),
@@ -326,11 +172,12 @@ public final class LlmCredits {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public CreditLedgerResponse retrieveOrganizationSapienceCreditsLedger(
-            final UUID organizationId,
-            final LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions options) {
+    public LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage
+            retrieveOrganizationSapienceCreditsLedger(
+                    final UUID organizationId,
+                    final LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions options) {
         return retrieveOrganizationSapienceCreditsLedger(
                 organizationId, options, RequestOptions.none());
     }
@@ -340,10 +187,11 @@ public final class LlmCredits {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public CreditLedgerResponse retrieveOrganizationSapienceCreditsLedger(
-            final UUID organizationId, final RequestOptions requestOptions) {
+    public LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage
+            retrieveOrganizationSapienceCreditsLedger(
+                    final UUID organizationId, final RequestOptions requestOptions) {
         return retrieveOrganizationSapienceCreditsLedger(
                 organizationId,
                 LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions.none(),
@@ -356,15 +204,20 @@ public final class LlmCredits {
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public CreditLedgerResponse retrieveOrganizationSapienceCreditsLedger(
-            final UUID organizationId,
-            final LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeRetrieveOrganizationSapienceCreditsLedger(
-                        organizationId, options, requestOptions)
-                .send();
+    public LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage
+            retrieveOrganizationSapienceCreditsLedger(
+                    final UUID organizationId,
+                    final LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions options,
+                    final RequestOptions requestOptions) {
+        return pageOfRetrieveOrganizationSapienceCreditsLedger(
+                exchangeRetrieveOrganizationSapienceCreditsLedger(
+                                organizationId, options, requestOptions)
+                        .send(),
+                organizationId,
+                options,
+                requestOptions);
     }
 
     HyperfluidHttpClient.Exchange<CreditLedgerResponse>
@@ -400,9 +253,59 @@ public final class LlmCredits {
                 .returning(CreditLedgerResponse.class);
     }
 
+    private LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage
+            pageOfRetrieveOrganizationSapienceCreditsLedger(
+                    CreditLedgerResponse response,
+                    final UUID organizationId,
+                    final LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions options,
+                    final RequestOptions requestOptions) {
+        List<CreditLedgerLine> items = itemsOfRetrieveOrganizationSapienceCreditsLedger(response);
+        Long next =
+                nextOfRetrieveOrganizationSapienceCreditsLedger(
+                        response, items, options.offset().orElse(0L));
+        return new LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                retrieveOrganizationSapienceCreditsLedger(
+                                        organizationId,
+                                        options.toBuilder().offset(next).build(),
+                                        requestOptions));
+    }
+
+    static List<CreditLedgerLine> itemsOfRetrieveOrganizationSapienceCreditsLedger(
+            CreditLedgerResponse response) {
+        return Utils.optional(response.lines()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfRetrieveOrganizationSapienceCreditsLedger(
+            CreditLedgerResponse response, List<CreditLedgerLine> items, Long current) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        Long next = current + items.size();
+        long total = Utils.optional(response.total()).map(Number::longValue).orElse(Long.MAX_VALUE);
+        if (next >= total) {
+            return null;
+        }
+        return next;
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code budgets} operations.
+         *
+         * @return the operations
+         */
+        public LlmCreditsBudgets.WithRawResponse budgets() {
+            return LlmCredits.this.budgets.withRawResponse();
+        }
 
         /**
          * What the organization holds.
@@ -432,105 +335,6 @@ public final class LlmCredits {
                 final UUID organizationId, final RequestOptions requestOptions) {
             return LlmCredits.this
                     .exchangeListOrganizationSapienceCredits(organizationId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * Every ceiling in force for this organization: its own, and its keys'.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<CreditBudgetsResponse> listOrganizationSapienceCreditsBudgets(
-                final UUID organizationId) {
-            return listOrganizationSapienceCreditsBudgets(organizationId, RequestOptions.none());
-        }
-
-        /**
-         * Every ceiling in force for this organization: its own, and its keys'.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<CreditBudgetsResponse> listOrganizationSapienceCreditsBudgets(
-                final UUID organizationId, final RequestOptions requestOptions) {
-            return LlmCredits.this
-                    .exchangeListOrganizationSapienceCreditsBudgets(organizationId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * Set a ceiling on one API key.
-         *
-         * <p>Refused when it exceeds the organization's own ceiling for the same window: a key that
-         * could out-spend its organization would make the platform's ceiling a suggestion.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param setKeyBudgetBody the request body
-         * @return the status, headers and body
-         */
-        public ApiResponse<SpendBudget> updateOrganizationSapienceCreditsBudgets(
-                final UUID organizationId, final SetKeyBudgetBody setKeyBudgetBody) {
-            return updateOrganizationSapienceCreditsBudgets(
-                    organizationId, setKeyBudgetBody, RequestOptions.none());
-        }
-
-        /**
-         * Set a ceiling on one API key.
-         *
-         * <p>Refused when it exceeds the organization's own ceiling for the same window: a key that
-         * could out-spend its organization would make the platform's ceiling a suggestion.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param setKeyBudgetBody the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<SpendBudget> updateOrganizationSapienceCreditsBudgets(
-                final UUID organizationId,
-                final SetKeyBudgetBody setKeyBudgetBody,
-                final RequestOptions requestOptions) {
-            return LlmCredits.this
-                    .exchangeUpdateOrganizationSapienceCreditsBudgets(
-                            organizationId, setKeyBudgetBody, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * Remove a ceiling.
-         *
-         * <p>Only the organization's own rows: a platform-set ceiling bounds our exposure and is
-         * not the tenant's to delete.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param budgetId the {@code budget_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteOrganizationSapienceCreditBudget(
-                final UUID organizationId, final UUID budgetId) {
-            return deleteOrganizationSapienceCreditBudget(
-                    organizationId, budgetId, RequestOptions.none());
-        }
-
-        /**
-         * Remove a ceiling.
-         *
-         * <p>Only the organization's own rows: a platform-set ceiling bounds our exposure and is
-         * not the tenant's to delete.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param budgetId the {@code budget_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteOrganizationSapienceCreditBudget(
-                final UUID organizationId,
-                final UUID budgetId,
-                final RequestOptions requestOptions) {
-            return LlmCredits.this
-                    .exchangeDeleteOrganizationSapienceCreditBudget(
-                            organizationId, budgetId, requestOptions)
                     .sendRaw();
         }
 
@@ -565,10 +369,10 @@ public final class LlmCredits {
          * The statement, newest first.
          *
          * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<CreditLedgerResponse> retrieveOrganizationSapienceCreditsLedger(
-                final UUID organizationId) {
+        public ApiResponse<LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage>
+                retrieveOrganizationSapienceCreditsLedger(final UUID organizationId) {
             return retrieveOrganizationSapienceCreditsLedger(
                     organizationId,
                     LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions.none(),
@@ -580,11 +384,12 @@ public final class LlmCredits {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<CreditLedgerResponse> retrieveOrganizationSapienceCreditsLedger(
-                final UUID organizationId,
-                final LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions options) {
+        public ApiResponse<LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage>
+                retrieveOrganizationSapienceCreditsLedger(
+                        final UUID organizationId,
+                        final LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions options) {
             return retrieveOrganizationSapienceCreditsLedger(
                     organizationId, options, RequestOptions.none());
         }
@@ -594,10 +399,11 @@ public final class LlmCredits {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<CreditLedgerResponse> retrieveOrganizationSapienceCreditsLedger(
-                final UUID organizationId, final RequestOptions requestOptions) {
+        public ApiResponse<LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage>
+                retrieveOrganizationSapienceCreditsLedger(
+                        final UUID organizationId, final RequestOptions requestOptions) {
             return retrieveOrganizationSapienceCreditsLedger(
                     organizationId,
                     LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions.none(),
@@ -610,16 +416,22 @@ public final class LlmCredits {
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<CreditLedgerResponse> retrieveOrganizationSapienceCreditsLedger(
-                final UUID organizationId,
-                final LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions options,
-                final RequestOptions requestOptions) {
-            return LlmCredits.this
-                    .exchangeRetrieveOrganizationSapienceCreditsLedger(
-                            organizationId, options, requestOptions)
-                    .sendRaw();
+        public ApiResponse<LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage>
+                retrieveOrganizationSapienceCreditsLedger(
+                        final UUID organizationId,
+                        final LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions options,
+                        final RequestOptions requestOptions) {
+            ApiResponse<CreditLedgerResponse> response =
+                    exchangeRetrieveOrganizationSapienceCreditsLedger(
+                                    organizationId, options, requestOptions)
+                            .sendRaw();
+            return new ApiResponse<>(
+                    response.statusCode(),
+                    response.headers(),
+                    pageOfRetrieveOrganizationSapienceCreditsLedger(
+                            response.body(), organizationId, options, requestOptions));
         }
     }
 }

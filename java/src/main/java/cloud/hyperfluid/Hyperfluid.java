@@ -23,12 +23,12 @@ import cloud.hyperfluid.api.Cli;
 import cloud.hyperfluid.api.ComputeDocks;
 import cloud.hyperfluid.api.ConsoleConfig;
 import cloud.hyperfluid.api.ContainerApps;
+import cloud.hyperfluid.api.ContainerAppsGitSource;
 import cloud.hyperfluid.api.Converters;
 import cloud.hyperfluid.api.CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable;
 import cloud.hyperfluid.api.CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers;
 import cloud.hyperfluid.api.CreateInvitation;
 import cloud.hyperfluid.api.CreateSignupRequest;
-import cloud.hyperfluid.api.Dagsters;
 import cloud.hyperfluid.api.Dashboards;
 import cloud.hyperfluid.api.DataDocks;
 import cloud.hyperfluid.api.DeclineInvitation;
@@ -92,7 +92,6 @@ import cloud.hyperfluid.api.ManagedPostgresqlImports;
 import cloud.hyperfluid.api.ModelCatalog;
 import cloud.hyperfluid.api.ModelServing;
 import cloud.hyperfluid.api.Monitoring;
-import cloud.hyperfluid.api.Newsletter;
 import cloud.hyperfluid.api.Nextflow;
 import cloud.hyperfluid.api.Ontology;
 import cloud.hyperfluid.api.OpenData;
@@ -108,7 +107,6 @@ import cloud.hyperfluid.api.Quotas;
 import cloud.hyperfluid.api.RedeemInvitation;
 import cloud.hyperfluid.api.RegisterInvitation;
 import cloud.hyperfluid.api.Registries;
-import cloud.hyperfluid.api.Registry;
 import cloud.hyperfluid.api.RegistryProjects;
 import cloud.hyperfluid.api.RegistryViews;
 import cloud.hyperfluid.api.ResendInvitation;
@@ -118,11 +116,13 @@ import cloud.hyperfluid.api.S3Sessions;
 import cloud.hyperfluid.api.SapienceResources;
 import cloud.hyperfluid.api.Secrets;
 import cloud.hyperfluid.api.Security;
+import cloud.hyperfluid.api.SecurityPolicies;
 import cloud.hyperfluid.api.ServiceAccounts;
 import cloud.hyperfluid.api.ServiceLinks;
 import cloud.hyperfluid.api.SharedModels;
 import cloud.hyperfluid.api.SuperCatalogExposureHandlers;
 import cloud.hyperfluid.api.SuperCatalogHandlers;
+import cloud.hyperfluid.api.SuperDataAccessHandlers;
 import cloud.hyperfluid.api.SuperInternetExposureHandlers;
 import cloud.hyperfluid.api.SuperOrganizationsListUsers;
 import cloud.hyperfluid.api.SuperResourceGroupsHandlers;
@@ -135,6 +135,8 @@ import cloud.hyperfluid.api.TrinoConnectors;
 import cloud.hyperfluid.api.UnifiedCatalog;
 import cloud.hyperfluid.api.UserAttributes;
 import cloud.hyperfluid.api.VerifySignupRequest;
+import cloud.hyperfluid.api.VirtualMachineUsers;
+import cloud.hyperfluid.api.VirtualMachines;
 import cloud.hyperfluid.api.WorkloadSecurity;
 import cloud.hyperfluid.api.WorkstationTemplates;
 import cloud.hyperfluid.internal.HyperfluidAuth;
@@ -191,6 +193,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final ComputeDocks computeDocks;
     private final ConsoleConfig consoleConfig;
     private final ContainerApps containerApps;
+    private final ContainerAppsGitSource containerAppsGitSource;
     private final Converters converters;
     private final CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable
             crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable;
@@ -198,7 +201,6 @@ public final class Hyperfluid implements AutoCloseable {
             crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers;
     private final CreateInvitation createInvitation;
     private final CreateSignupRequest createSignupRequest;
-    private final Dagsters dagsters;
     private final Dashboards dashboards;
     private final DataDocks dataDocks;
     private final DeclineInvitation declineInvitation;
@@ -262,7 +264,6 @@ public final class Hyperfluid implements AutoCloseable {
     private final ModelCatalog modelCatalog;
     private final ModelServing modelServing;
     private final Monitoring monitoring;
-    private final Newsletter newsletter;
     private final Nextflow nextflow;
     private final Ontology ontology;
     private final OpenData openData;
@@ -278,7 +279,6 @@ public final class Hyperfluid implements AutoCloseable {
     private final RedeemInvitation redeemInvitation;
     private final RegisterInvitation registerInvitation;
     private final Registries registries;
-    private final Registry registry;
     private final RegistryProjects registryProjects;
     private final RegistryViews registryViews;
     private final ResendInvitation resendInvitation;
@@ -288,11 +288,13 @@ public final class Hyperfluid implements AutoCloseable {
     private final SapienceResources sapienceResources;
     private final Secrets secrets;
     private final Security security;
+    private final SecurityPolicies securityPolicies;
     private final ServiceAccounts serviceAccounts;
     private final ServiceLinks serviceLinks;
     private final SharedModels sharedModels;
     private final SuperCatalogExposureHandlers superCatalogExposureHandlers;
     private final SuperCatalogHandlers superCatalogHandlers;
+    private final SuperDataAccessHandlers superDataAccessHandlers;
     private final SuperInternetExposureHandlers superInternetExposureHandlers;
     private final SuperOrganizationsListUsers superOrganizationsListUsers;
     private final SuperResourceGroupsHandlers superResourceGroupsHandlers;
@@ -305,6 +307,8 @@ public final class Hyperfluid implements AutoCloseable {
     private final UnifiedCatalog unifiedCatalog;
     private final UserAttributes userAttributes;
     private final VerifySignupRequest verifySignupRequest;
+    private final VirtualMachineUsers virtualMachineUsers;
+    private final VirtualMachines virtualMachines;
     private final WorkloadSecurity workloadSecurity;
     private final WorkstationTemplates workstationTemplates;
 
@@ -386,6 +390,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.computeDocks = new ComputeDocks(httpClient);
         this.consoleConfig = new ConsoleConfig(httpClient);
         this.containerApps = new ContainerApps(httpClient);
+        this.containerAppsGitSource = new ContainerAppsGitSource(httpClient);
         this.converters = new Converters(httpClient);
         this.crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable =
                 new CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable(httpClient);
@@ -393,7 +398,6 @@ public final class Hyperfluid implements AutoCloseable {
                 new CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers(httpClient);
         this.createInvitation = new CreateInvitation(httpClient);
         this.createSignupRequest = new CreateSignupRequest(httpClient);
-        this.dagsters = new Dagsters(httpClient);
         this.dashboards = new Dashboards(httpClient);
         this.dataDocks = new DataDocks(httpClient);
         this.declineInvitation = new DeclineInvitation(httpClient);
@@ -457,7 +461,6 @@ public final class Hyperfluid implements AutoCloseable {
         this.modelCatalog = new ModelCatalog(httpClient);
         this.modelServing = new ModelServing(httpClient);
         this.monitoring = new Monitoring(httpClient);
-        this.newsletter = new Newsletter(httpClient);
         this.nextflow = new Nextflow(httpClient);
         this.ontology = new Ontology(httpClient);
         this.openData = new OpenData(httpClient);
@@ -475,7 +478,6 @@ public final class Hyperfluid implements AutoCloseable {
         this.redeemInvitation = new RedeemInvitation(httpClient);
         this.registerInvitation = new RegisterInvitation(httpClient);
         this.registries = new Registries(httpClient);
-        this.registry = new Registry(httpClient);
         this.registryProjects = new RegistryProjects(httpClient);
         this.registryViews = new RegistryViews(httpClient);
         this.resendInvitation = new ResendInvitation(httpClient);
@@ -485,11 +487,13 @@ public final class Hyperfluid implements AutoCloseable {
         this.sapienceResources = new SapienceResources(httpClient);
         this.secrets = new Secrets(httpClient);
         this.security = new Security(httpClient);
+        this.securityPolicies = new SecurityPolicies(httpClient);
         this.serviceAccounts = new ServiceAccounts(httpClient);
         this.serviceLinks = new ServiceLinks(httpClient);
         this.sharedModels = new SharedModels(httpClient);
         this.superCatalogExposureHandlers = new SuperCatalogExposureHandlers(httpClient);
         this.superCatalogHandlers = new SuperCatalogHandlers(httpClient);
+        this.superDataAccessHandlers = new SuperDataAccessHandlers(httpClient);
         this.superInternetExposureHandlers = new SuperInternetExposureHandlers(httpClient);
         this.superOrganizationsListUsers = new SuperOrganizationsListUsers(httpClient);
         this.superResourceGroupsHandlers = new SuperResourceGroupsHandlers(httpClient);
@@ -502,6 +506,8 @@ public final class Hyperfluid implements AutoCloseable {
         this.unifiedCatalog = new UnifiedCatalog(httpClient);
         this.userAttributes = new UserAttributes(httpClient);
         this.verifySignupRequest = new VerifySignupRequest(httpClient);
+        this.virtualMachineUsers = new VirtualMachineUsers(httpClient);
+        this.virtualMachines = new VirtualMachines(httpClient);
         this.workloadSecurity = new WorkloadSecurity(httpClient);
         this.workstationTemplates = new WorkstationTemplates(httpClient);
         this.withRawResponse = new WithRawResponse();
@@ -748,6 +754,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code container_apps_git_source} operations.
+     *
+     * @return the operations
+     */
+    public ContainerAppsGitSource containerAppsGitSource() {
+        return containerAppsGitSource;
+    }
+
+    /**
      * The {@code converters} operations.
      *
      * @return the operations
@@ -794,15 +809,6 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public CreateSignupRequest createSignupRequest() {
         return createSignupRequest;
-    }
-
-    /**
-     * The {@code dagsters} operations.
-     *
-     * @return the operations
-     */
-    public Dagsters dagsters() {
-        return dagsters;
     }
 
     /**
@@ -1373,15 +1379,6 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
-     * The {@code newsletter} operations.
-     *
-     * @return the operations
-     */
-    public Newsletter newsletter() {
-        return newsletter;
-    }
-
-    /**
      * The {@code nextflow} operations.
      *
      * @return the operations
@@ -1517,15 +1514,6 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
-     * The {@code registry} operations.
-     *
-     * @return the operations
-     */
-    public Registry registry() {
-        return registry;
-    }
-
-    /**
      * The {@code registry_projects} operations.
      *
      * @return the operations
@@ -1607,6 +1595,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code security_policies} operations.
+     *
+     * @return the operations
+     */
+    public SecurityPolicies securityPolicies() {
+        return securityPolicies;
+    }
+
+    /**
      * The {@code service_accounts} operations.
      *
      * @return the operations
@@ -1649,6 +1646,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public SuperCatalogHandlers superCatalogHandlers() {
         return superCatalogHandlers;
+    }
+
+    /**
+     * The {@code super_data_access_handlers} operations.
+     *
+     * @return the operations
+     */
+    public SuperDataAccessHandlers superDataAccessHandlers() {
+        return superDataAccessHandlers;
     }
 
     /**
@@ -1757,6 +1763,24 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public VerifySignupRequest verifySignupRequest() {
         return verifySignupRequest;
+    }
+
+    /**
+     * The {@code virtual_machine_users} operations.
+     *
+     * @return the operations
+     */
+    public VirtualMachineUsers virtualMachineUsers() {
+        return virtualMachineUsers;
+    }
+
+    /**
+     * The {@code virtual_machines} operations.
+     *
+     * @return the operations
+     */
+    public VirtualMachines virtualMachines() {
+        return virtualMachines;
     }
 
     /**
@@ -1980,6 +2004,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code container_apps_git_source} operations.
+         *
+         * @return the operations
+         */
+        public ContainerAppsGitSource.WithRawResponse containerAppsGitSource() {
+            return containerAppsGitSource.withRawResponse();
+        }
+
+        /**
          * The {@code converters} operations.
          *
          * @return the operations
@@ -2028,15 +2061,6 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public CreateSignupRequest.WithRawResponse createSignupRequest() {
             return createSignupRequest.withRawResponse();
-        }
-
-        /**
-         * The {@code dagsters} operations.
-         *
-         * @return the operations
-         */
-        public Dagsters.WithRawResponse dagsters() {
-            return dagsters.withRawResponse();
         }
 
         /**
@@ -2608,15 +2632,6 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
-         * The {@code newsletter} operations.
-         *
-         * @return the operations
-         */
-        public Newsletter.WithRawResponse newsletter() {
-            return newsletter.withRawResponse();
-        }
-
-        /**
          * The {@code nextflow} operations.
          *
          * @return the operations
@@ -2754,15 +2769,6 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
-         * The {@code registry} operations.
-         *
-         * @return the operations
-         */
-        public Registry.WithRawResponse registry() {
-            return registry.withRawResponse();
-        }
-
-        /**
          * The {@code registry_projects} operations.
          *
          * @return the operations
@@ -2844,6 +2850,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code security_policies} operations.
+         *
+         * @return the operations
+         */
+        public SecurityPolicies.WithRawResponse securityPolicies() {
+            return securityPolicies.withRawResponse();
+        }
+
+        /**
          * The {@code service_accounts} operations.
          *
          * @return the operations
@@ -2886,6 +2901,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public SuperCatalogHandlers.WithRawResponse superCatalogHandlers() {
             return superCatalogHandlers.withRawResponse();
+        }
+
+        /**
+         * The {@code super_data_access_handlers} operations.
+         *
+         * @return the operations
+         */
+        public SuperDataAccessHandlers.WithRawResponse superDataAccessHandlers() {
+            return superDataAccessHandlers.withRawResponse();
         }
 
         /**
@@ -2994,6 +3018,24 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public VerifySignupRequest.WithRawResponse verifySignupRequest() {
             return verifySignupRequest.withRawResponse();
+        }
+
+        /**
+         * The {@code virtual_machine_users} operations.
+         *
+         * @return the operations
+         */
+        public VirtualMachineUsers.WithRawResponse virtualMachineUsers() {
+            return virtualMachineUsers.withRawResponse();
+        }
+
+        /**
+         * The {@code virtual_machines} operations.
+         *
+         * @return the operations
+         */
+        public VirtualMachines.WithRawResponse virtualMachines() {
+            return virtualMachines.withRawResponse();
         }
 
         /**

@@ -27,6 +27,9 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class ApiErrorBody {
+    @JsonProperty("errors")
+    private Object errors;
+
     @JsonProperty("message")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> message = JsonField.missing();
@@ -48,6 +51,7 @@ public final class ApiErrorBody {
     private ApiErrorBody() {}
 
     private ApiErrorBody(Builder builder) {
+        this.errors = builder.errors;
         this.message = builder.message;
         this.organizationId = builder.organizationId;
         this.requiredPermission = builder.requiredPermission;
@@ -71,12 +75,22 @@ public final class ApiErrorBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.errors = errors;
         builder.message = message;
         builder.organizationId = organizationId;
         builder.requiredPermission = requiredPermission;
         builder.resource = resource;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Validation detail of a 422: a string or a map of field errors
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Object> errors() {
+        return Optional.ofNullable(errors);
     }
 
     /**
@@ -143,7 +157,8 @@ public final class ApiErrorBody {
             return false;
         }
         ApiErrorBody that = (ApiErrorBody) o;
-        return Objects.equals(message, that.message)
+        return Objects.equals(errors, that.errors)
+                && Objects.equals(message, that.message)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(requiredPermission, that.requiredPermission)
                 && Objects.equals(resource, that.resource)
@@ -153,13 +168,20 @@ public final class ApiErrorBody {
     @Override
     public int hashCode() {
         return Objects.hash(
-                message, organizationId, requiredPermission, resource, additionalProperties);
+                errors,
+                message,
+                organizationId,
+                requiredPermission,
+                resource,
+                additionalProperties);
     }
 
     @Override
     public String toString() {
         return "ApiErrorBody{"
-                + "message="
+                + "errors="
+                + errors
+                + ", message="
                 + message
                 + ", organizationId="
                 + organizationId
@@ -174,6 +196,7 @@ public final class ApiErrorBody {
 
     /** Builds {@link ApiErrorBody}. */
     public static final class Builder {
+        private Object errors;
         private JsonField<String> message = JsonField.missing();
         private JsonField<String> organizationId = JsonField.missing();
         private JsonField<String> requiredPermission = JsonField.missing();
@@ -181,6 +204,17 @@ public final class ApiErrorBody {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Validation detail of a 422: a string or a map of field errors
+         *
+         * @param errors the value
+         * @return this builder
+         */
+        public Builder errors(Object errors) {
+            this.errors = errors;
+            return this;
+        }
 
         /**
          * The {@code message} property.

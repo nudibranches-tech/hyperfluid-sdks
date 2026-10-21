@@ -46,6 +46,10 @@ public final class CreateServiceAccountCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("display_name")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> displayName = JsonField.missing();
+
     @JsonProperty("enabled")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> enabled = JsonField.missing();
@@ -69,6 +73,7 @@ public final class CreateServiceAccountCrdRequestBody {
     private CreateServiceAccountCrdRequestBody(Builder builder) {
         this.clientId = builder.clientId;
         this.description = builder.description;
+        this.displayName = builder.displayName;
         this.enabled = builder.enabled;
         this.publicClient = builder.publicClient;
         this.redirectUris = builder.redirectUris.map(Utils::copyList);
@@ -94,6 +99,7 @@ public final class CreateServiceAccountCrdRequestBody {
         Builder builder = new Builder();
         builder.clientId = clientId;
         builder.description = description;
+        builder.displayName = displayName;
         builder.enabled = enabled;
         builder.publicClient = publicClient;
         builder.redirectUris = redirectUris.map(Utils::mutableList);
@@ -103,7 +109,9 @@ public final class CreateServiceAccountCrdRequestBody {
     }
 
     /**
-     * The {@code client_id} property.
+     * The Keycloak client id, also the name of the <code>ServiceAccount</code> resource: lowercase
+     * letters, digits and hyphens. Clients usually derive it from <code>display_name</code> as a
+     * slug.
      *
      * @return the value, never null
      */
@@ -118,6 +126,15 @@ public final class CreateServiceAccountCrdRequestBody {
      */
     public Optional<String> description() {
         return description.asOptional();
+    }
+
+    /**
+     * Human-readable name shown in the console; any characters. Defaults to <code>client_id</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> displayName() {
+        return displayName.asOptional();
     }
 
     /**
@@ -186,6 +203,7 @@ public final class CreateServiceAccountCrdRequestBody {
         CreateServiceAccountCrdRequestBody that = (CreateServiceAccountCrdRequestBody) o;
         return Objects.equals(clientId, that.clientId)
                 && Objects.equals(description, that.description)
+                && Objects.equals(displayName, that.displayName)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(publicClient, that.publicClient)
                 && Objects.equals(redirectUris, that.redirectUris)
@@ -198,6 +216,7 @@ public final class CreateServiceAccountCrdRequestBody {
         return Objects.hash(
                 clientId,
                 description,
+                displayName,
                 enabled,
                 publicClient,
                 redirectUris,
@@ -212,6 +231,8 @@ public final class CreateServiceAccountCrdRequestBody {
                 + clientId
                 + ", description="
                 + description
+                + ", displayName="
+                + displayName
                 + ", enabled="
                 + enabled
                 + ", publicClient="
@@ -229,6 +250,7 @@ public final class CreateServiceAccountCrdRequestBody {
     public static final class Builder {
         private String clientId;
         private JsonField<String> description = JsonField.missing();
+        private JsonField<String> displayName = JsonField.missing();
         private JsonField<Boolean> enabled = JsonField.missing();
         private JsonField<Boolean> publicClient = JsonField.missing();
         private JsonField<List<String>> redirectUris = JsonField.missing();
@@ -238,7 +260,9 @@ public final class CreateServiceAccountCrdRequestBody {
         private Builder() {}
 
         /**
-         * The {@code client_id} property.
+         * The Keycloak client id, also the name of the <code>ServiceAccount</code> resource:
+         * lowercase letters, digits and hyphens. Clients usually derive it from <code>display_name
+         * </code> as a slug.
          *
          * @param clientId the value
          * @return this builder
@@ -256,6 +280,18 @@ public final class CreateServiceAccountCrdRequestBody {
          */
         public Builder description(String description) {
             this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * Human-readable name shown in the console; any characters. Defaults to <code>client_id
+         * </code>.
+         *
+         * @param displayName the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder displayName(String displayName) {
+            this.displayName = JsonField.ofNullable(displayName);
             return this;
         }
 

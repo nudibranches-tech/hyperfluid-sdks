@@ -67,6 +67,10 @@ public final class DataDock {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> opaUri = JsonField.missing();
 
+    @JsonProperty("operator_identity_subject")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> operatorIdentitySubject = JsonField.missing();
+
     @JsonProperty("port")
     private Integer port;
 
@@ -108,6 +112,7 @@ public final class DataDock {
         this.maintenanceIdentitySubject = builder.maintenanceIdentitySubject;
         this.name = builder.name;
         this.opaUri = builder.opaUri;
+        this.operatorIdentitySubject = builder.operatorIdentitySubject;
         this.port = builder.port;
         this.refreshInterval = builder.refreshInterval;
         this.refreshedAt = builder.refreshedAt;
@@ -146,6 +151,7 @@ public final class DataDock {
         builder.maintenanceIdentitySubject = maintenanceIdentitySubject;
         builder.name = name;
         builder.opaUri = opaUri;
+        builder.operatorIdentitySubject = operatorIdentitySubject;
         builder.port = port;
         builder.refreshInterval = refreshInterval;
         builder.refreshedAt = refreshedAt;
@@ -265,6 +271,16 @@ public final class DataDock {
     }
 
     /**
+     * JWT <code>sub</code> of the dock's <code>&lt;dock&gt;-trino-oauth-sa</code>, written by the
+     * operator.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> operatorIdentitySubject() {
+        return operatorIdentitySubject.asOptional();
+    }
+
+    /**
      * This is i16 to match the sqlx type for port but this should never be negative (constraints
      * are already in place in the db)
      *
@@ -376,6 +392,7 @@ public final class DataDock {
                 && Objects.equals(maintenanceIdentitySubject, that.maintenanceIdentitySubject)
                 && Objects.equals(name, that.name)
                 && Objects.equals(opaUri, that.opaUri)
+                && Objects.equals(operatorIdentitySubject, that.operatorIdentitySubject)
                 && Objects.equals(port, that.port)
                 && Objects.equals(refreshInterval, that.refreshInterval)
                 && Objects.equals(refreshedAt, that.refreshedAt)
@@ -401,6 +418,7 @@ public final class DataDock {
                 maintenanceIdentitySubject,
                 name,
                 opaUri,
+                operatorIdentitySubject,
                 port,
                 refreshInterval,
                 refreshedAt,
@@ -437,6 +455,8 @@ public final class DataDock {
                 + name
                 + ", opaUri="
                 + opaUri
+                + ", operatorIdentitySubject="
+                + operatorIdentitySubject
                 + ", port="
                 + port
                 + ", refreshInterval="
@@ -471,6 +491,7 @@ public final class DataDock {
         private JsonField<String> maintenanceIdentitySubject = JsonField.missing();
         private String name;
         private JsonField<String> opaUri = JsonField.missing();
+        private JsonField<String> operatorIdentitySubject = JsonField.missing();
         private Integer port;
         private Integer refreshInterval;
         private JsonField<OffsetDateTime> refreshedAt = JsonField.missing();
@@ -608,6 +629,18 @@ public final class DataDock {
          */
         public Builder opaUri(String opaUri) {
             this.opaUri = JsonField.ofNullable(opaUri);
+            return this;
+        }
+
+        /**
+         * JWT <code>sub</code> of the dock's <code>&lt;dock&gt;-trino-oauth-sa</code>, written by
+         * the operator.
+         *
+         * @param operatorIdentitySubject the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder operatorIdentitySubject(String operatorIdentitySubject) {
+            this.operatorIdentitySubject = JsonField.ofNullable(operatorIdentitySubject);
             return this;
         }
 

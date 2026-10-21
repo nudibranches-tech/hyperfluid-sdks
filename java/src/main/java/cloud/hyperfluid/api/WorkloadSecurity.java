@@ -9,14 +9,9 @@ import cloud.hyperfluid.models.ImageScanDetail;
 import cloud.hyperfluid.models.MapBadge;
 import cloud.hyperfluid.models.ObservedFlows;
 import cloud.hyperfluid.models.OrgRescanRequestBody;
-import cloud.hyperfluid.models.OrgWorkloadScanSettingsResponse;
 import cloud.hyperfluid.models.OrganizationWorkloadView;
 import cloud.hyperfluid.models.RescanResponse;
 import cloud.hyperfluid.models.RestartRow;
-import cloud.hyperfluid.models.SetOrgSettingsBody;
-import cloud.hyperfluid.models.WorkloadDetail;
-import cloud.hyperfluid.models.WorkloadKind;
-import cloud.hyperfluid.models.WorkloadRow;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -34,6 +29,10 @@ public final class WorkloadSecurity {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final WorkloadSecuritySettings settings;
+
+    private final WorkloadSecurityWorkloads workloads;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -42,6 +41,10 @@ public final class WorkloadSecurity {
     public WorkloadSecurity(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.settings = new WorkloadSecuritySettings(client);
+
+        this.workloads = new WorkloadSecurityWorkloads(client);
     }
 
     /**
@@ -51,6 +54,24 @@ public final class WorkloadSecurity {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code settings} operations.
+     *
+     * @return the operations
+     */
+    public WorkloadSecuritySettings settings() {
+        return settings;
+    }
+
+    /**
+     * The {@code workloads} operations.
+     *
+     * @return the operations
+     */
+    public WorkloadSecurityWorkloads workloads() {
+        return workloads;
     }
 
     /**
@@ -316,149 +337,6 @@ public final class WorkloadSecurity {
     }
 
     /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
-     * @return the response body
-     */
-    public List<WorkloadRow> listWorkloads(final UUID organizationId, final UUID harborId) {
-        return listWorkloads(organizationId, harborId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<WorkloadRow> listWorkloads(
-            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
-        return exchangeListWorkloads(organizationId, harborId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<List<WorkloadRow>> exchangeListWorkloads(
-            final UUID organizationId, final UUID harborId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(harborId, "harbor_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("workload-security/workloads")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returning(new TypeReference<List<WorkloadRow>>() {});
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
-     * @param namespace the {@code namespace} path parameter
-     * @param kind the {@code kind} path parameter
-     * @param name the {@code name} path parameter
-     * @return the response body
-     */
-    public WorkloadDetail retrieveWorkload(
-            final UUID organizationId,
-            final UUID harborId,
-            final String namespace,
-            final WorkloadKind kind,
-            final String name) {
-        return retrieveWorkload(
-                organizationId, harborId, namespace, kind, name, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
-     * @param namespace the {@code namespace} path parameter
-     * @param kind the {@code kind} path parameter
-     * @param name the {@code name} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public WorkloadDetail retrieveWorkload(
-            final UUID organizationId,
-            final UUID harborId,
-            final String namespace,
-            final WorkloadKind kind,
-            final String name,
-            final RequestOptions requestOptions) {
-        return exchangeRetrieveWorkload(
-                        organizationId, harborId, namespace, kind, name, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<WorkloadDetail> exchangeRetrieveWorkload(
-            final UUID organizationId,
-            final UUID harborId,
-            final String namespace,
-            final WorkloadKind kind,
-            final String name,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(namespace, "namespace");
-        Objects.requireNonNull(kind, "kind");
-        Objects.requireNonNull(name, "name");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("workload-security/workloads")
-                        .addPathSegment(Utils.pathSegment("namespace", namespace))
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "kind",
-                                        Utils.encodePathParam("kind", kind, "simple", false)))
-                        .addPathSegment(Utils.pathSegment("name", name))
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returning(WorkloadDetail.class);
-    }
-
-    /**
      * {@code GET /api/v1/organizations/{organization_id}/workload-security/images/{digest}}.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -603,106 +481,27 @@ public final class WorkloadSecurity {
                 .returning(RescanResponse.class);
     }
 
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/workload-security/settings}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @return the response body
-     */
-    public OrgWorkloadScanSettingsResponse listSettings(final UUID organizationId) {
-        return listSettings(organizationId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/workload-security/settings}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public OrgWorkloadScanSettingsResponse listSettings(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        return exchangeListSettings(organizationId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<OrgWorkloadScanSettingsResponse> exchangeListSettings(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("workload-security/settings")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
-                .options(requestOptions)
-                .returning(OrgWorkloadScanSettingsResponse.class);
-    }
-
-    /**
-     * {@code PUT /api/v1/organizations/{organization_id}/workload-security/settings}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param setOrgSettingsBody the request body
-     * @return the response body
-     */
-    public OrgWorkloadScanSettingsResponse updateSettings(
-            final UUID organizationId, final SetOrgSettingsBody setOrgSettingsBody) {
-        return updateSettings(organizationId, setOrgSettingsBody, RequestOptions.none());
-    }
-
-    /**
-     * {@code PUT /api/v1/organizations/{organization_id}/workload-security/settings}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param setOrgSettingsBody the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public OrgWorkloadScanSettingsResponse updateSettings(
-            final UUID organizationId,
-            final SetOrgSettingsBody setOrgSettingsBody,
-            final RequestOptions requestOptions) {
-        return exchangeUpdateSettings(organizationId, setOrgSettingsBody, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<OrgWorkloadScanSettingsResponse> exchangeUpdateSettings(
-            final UUID organizationId,
-            final SetOrgSettingsBody setOrgSettingsBody,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(setOrgSettingsBody, "body");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("workload-security/settings")
-                        .build();
-        return client.call("PUT", url)
-                .json(setOrgSettingsBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "500")
-                .options(requestOptions)
-                .returning(OrgWorkloadScanSettingsResponse.class);
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code settings} operations.
+         *
+         * @return the operations
+         */
+        public WorkloadSecuritySettings.WithRawResponse settings() {
+            return WorkloadSecurity.this.settings.withRawResponse();
+        }
+
+        /**
+         * The {@code workloads} operations.
+         *
+         * @return the operations
+         */
+        public WorkloadSecurityWorkloads.WithRawResponse workloads() {
+            return WorkloadSecurity.this.workloads.withRawResponse();
+        }
 
         /**
          * The harbor-aggregate form of the per-workload observed-flow read (<code>
@@ -888,83 +687,6 @@ public final class WorkloadSecurity {
         }
 
         /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param harborId the {@code harbor_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<WorkloadRow>> listWorkloads(
-                final UUID organizationId, final UUID harborId) {
-            return listWorkloads(organizationId, harborId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param harborId the {@code harbor_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<WorkloadRow>> listWorkloads(
-                final UUID organizationId,
-                final UUID harborId,
-                final RequestOptions requestOptions) {
-            return WorkloadSecurity.this
-                    .exchangeListWorkloads(organizationId, harborId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param harborId the {@code harbor_id} path parameter
-         * @param namespace the {@code namespace} path parameter
-         * @param kind the {@code kind} path parameter
-         * @param name the {@code name} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<WorkloadDetail> retrieveWorkload(
-                final UUID organizationId,
-                final UUID harborId,
-                final String namespace,
-                final WorkloadKind kind,
-                final String name) {
-            return retrieveWorkload(
-                    organizationId, harborId, namespace, kind, name, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param harborId the {@code harbor_id} path parameter
-         * @param namespace the {@code namespace} path parameter
-         * @param kind the {@code kind} path parameter
-         * @param name the {@code name} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<WorkloadDetail> retrieveWorkload(
-                final UUID organizationId,
-                final UUID harborId,
-                final String namespace,
-                final WorkloadKind kind,
-                final String name,
-                final RequestOptions requestOptions) {
-            return WorkloadSecurity.this
-                    .exchangeRetrieveWorkload(
-                            organizationId, harborId, namespace, kind, name, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
          * {@code GET /api/v1/organizations/{organization_id}/workload-security/images/{digest}}.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -1043,60 +765,6 @@ public final class WorkloadSecurity {
                 final RequestOptions requestOptions) {
             return WorkloadSecurity.this
                     .exchangeRescan(organizationId, orgRescanRequestBody, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/workload-security/settings}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<OrgWorkloadScanSettingsResponse> listSettings(
-                final UUID organizationId) {
-            return listSettings(organizationId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/workload-security/settings}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<OrgWorkloadScanSettingsResponse> listSettings(
-                final UUID organizationId, final RequestOptions requestOptions) {
-            return WorkloadSecurity.this
-                    .exchangeListSettings(organizationId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code PUT /api/v1/organizations/{organization_id}/workload-security/settings}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param setOrgSettingsBody the request body
-         * @return the status, headers and body
-         */
-        public ApiResponse<OrgWorkloadScanSettingsResponse> updateSettings(
-                final UUID organizationId, final SetOrgSettingsBody setOrgSettingsBody) {
-            return updateSettings(organizationId, setOrgSettingsBody, RequestOptions.none());
-        }
-
-        /**
-         * {@code PUT /api/v1/organizations/{organization_id}/workload-security/settings}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param setOrgSettingsBody the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<OrgWorkloadScanSettingsResponse> updateSettings(
-                final UUID organizationId,
-                final SetOrgSettingsBody setOrgSettingsBody,
-                final RequestOptions requestOptions) {
-            return WorkloadSecurity.this
-                    .exchangeUpdateSettings(organizationId, setOrgSettingsBody, requestOptions)
                     .sendRaw();
         }
     }

@@ -9,6 +9,7 @@ import cloud.hyperfluid.models.PublicSignupPageCopy;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -80,7 +81,8 @@ public final class GetSignupPageCopy {
                         .addPathSegments("api/v1/signup-page-copy")
                         .addPathSegment(Utils.pathSegment("locale", locale))
                         .build();
-        return client.call("GET", url)
+        return client.withSecurity(List.of())
+                .call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403")
                 .options(requestOptions)
                 .returning(PublicSignupPageCopy.class);

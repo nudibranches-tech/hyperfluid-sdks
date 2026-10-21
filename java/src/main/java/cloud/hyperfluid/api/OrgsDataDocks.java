@@ -1,0 +1,242 @@
+// this file is @generated
+package cloud.hyperfluid.api;
+
+import cloud.hyperfluid.ApiResponse;
+import cloud.hyperfluid.RequestOptions;
+import cloud.hyperfluid.internal.HyperfluidHttpClient;
+import cloud.hyperfluid.internal.Utils;
+import cloud.hyperfluid.models.DataDock;
+import cloud.hyperfluid.models.RefreshDataDocksResponse;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+
+import okhttp3.HttpUrl;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * The {@code orgs.data_docks} operations, blocking. {@link #withRawResponse()} has the same methods
+ * returning the status and headers along with the body.
+ */
+public final class OrgsDataDocks {
+    private final HyperfluidHttpClient client;
+    private final WithRawResponse withRawResponse;
+
+    /**
+     * The operations, sending through {@code client}.
+     *
+     * @param client the HTTP client of the SDK
+     */
+    public OrgsDataDocks(HyperfluidHttpClient client) {
+        this.client = client;
+        this.withRawResponse = new WithRawResponse();
+    }
+
+    /**
+     * The same operations, returning the status and headers along with the body.
+     *
+     * @return the operations
+     */
+    public WithRawResponse withRawResponse() {
+        return withRawResponse;
+    }
+
+    /**
+     * {@code GET /api/v1/orgs/{organization_id}/data-docks}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body
+     */
+    public List<DataDock> list(final UUID organizationId) {
+        return list(organizationId, OrgsDataDocksListOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/orgs/{organization_id}/data-docks}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public List<DataDock> list(final UUID organizationId, final OrgsDataDocksListOptions options) {
+        return list(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/orgs/{organization_id}/data-docks}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<DataDock> list(final UUID organizationId, final RequestOptions requestOptions) {
+        return list(organizationId, OrgsDataDocksListOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/orgs/{organization_id}/data-docks}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<DataDock> list(
+            final UUID organizationId,
+            final OrgsDataDocksListOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeList(organizationId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<List<DataDock>> exchangeList(
+            final UUID organizationId,
+            final OrgsDataDocksListOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/orgs")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("data-docks");
+        String value1 = options.slug().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("slug", value1);
+        }
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
+                .options(requestOptions)
+                .returning(new TypeReference<List<DataDock>>() {});
+    }
+
+    /**
+     * {@code POST /api/v1/orgs/{organization_id}/data-docks/refresh}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body
+     */
+    public RefreshDataDocksResponse refresh(final UUID organizationId) {
+        return refresh(organizationId, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/orgs/{organization_id}/data-docks/refresh}.
+     *
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public RefreshDataDocksResponse refresh(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return exchangeRefresh(organizationId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<RefreshDataDocksResponse> exchangeRefresh(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/orgs")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("data-docks/refresh")
+                        .build();
+        return client.call("POST", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .options(requestOptions)
+                .returning(RefreshDataDocksResponse.class);
+    }
+
+    /** The operations, returning the status and headers along with the body. */
+    public final class WithRawResponse {
+        private WithRawResponse() {}
+
+        /**
+         * {@code GET /api/v1/orgs/{organization_id}/data-docks}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<DataDock>> list(final UUID organizationId) {
+            return list(organizationId, OrgsDataDocksListOptions.none(), RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/orgs/{organization_id}/data-docks}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<DataDock>> list(
+                final UUID organizationId, final OrgsDataDocksListOptions options) {
+            return list(organizationId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/orgs/{organization_id}/data-docks}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<DataDock>> list(
+                final UUID organizationId, final RequestOptions requestOptions) {
+            return list(organizationId, OrgsDataDocksListOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/orgs/{organization_id}/data-docks}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<DataDock>> list(
+                final UUID organizationId,
+                final OrgsDataDocksListOptions options,
+                final RequestOptions requestOptions) {
+            return OrgsDataDocks.this
+                    .exchangeList(organizationId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code POST /api/v1/orgs/{organization_id}/data-docks/refresh}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<RefreshDataDocksResponse> refresh(final UUID organizationId) {
+            return refresh(organizationId, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/orgs/{organization_id}/data-docks/refresh}.
+         *
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<RefreshDataDocksResponse> refresh(
+                final UUID organizationId, final RequestOptions requestOptions) {
+            return OrgsDataDocks.this.exchangeRefresh(organizationId, requestOptions).sendRaw();
+        }
+    }
+}

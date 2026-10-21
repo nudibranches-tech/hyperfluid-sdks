@@ -8,7 +8,6 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreateDevWorkstationRequest;
 import cloud.hyperfluid.models.DevWorkstationEgressResponse;
 import cloud.hyperfluid.models.DevWorkstationResponse;
-import cloud.hyperfluid.models.RenameTerminalRequest;
 import cloud.hyperfluid.models.UpdateDevWorkstationNetworkRequest;
 import cloud.hyperfluid.models.UpdateDevWorkstationRequest;
 import cloud.hyperfluid.models.UpdateWorkstationSkillRegistriesRequest;
@@ -30,6 +29,8 @@ public final class DevWorkstations {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final DevWorkstationsTerminals terminals;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -38,6 +39,8 @@ public final class DevWorkstations {
     public DevWorkstations(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.terminals = new DevWorkstationsTerminals(client);
     }
 
     /**
@@ -47,6 +50,15 @@ public final class DevWorkstations {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code terminals} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsTerminals terminals() {
+        return terminals;
     }
 
     /**
@@ -435,144 +447,18 @@ public final class DevWorkstations {
                 .returning(WorkstationSkillRegistriesResponse.class);
     }
 
-    /**
-     * {@code GET /api/dev/workstations/{id}/terminals}.
-     *
-     * @param id the {@code id} path parameter
-     * @return the response body
-     */
-    public List<String> listDevWorkstationTerminals(final UUID id) {
-        return listDevWorkstationTerminals(id, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/terminals}.
-     *
-     * @param id the {@code id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<String> listDevWorkstationTerminals(
-            final UUID id, final RequestOptions requestOptions) {
-        return exchangeListDevWorkstationTerminals(id, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<List<String>> exchangeListDevWorkstationTerminals(
-            final UUID id, final RequestOptions requestOptions) {
-        Objects.requireNonNull(id, "id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/dev/workstations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "id", Utils.encodePathParam("id", id, "simple", false)))
-                        .addPathSegments("terminals")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
-                .options(requestOptions)
-                .returning(new TypeReference<List<String>>() {});
-    }
-
-    /**
-     * {@code DELETE /api/dev/workstations/{id}/terminals/{name}}.
-     *
-     * @param id the {@code id} path parameter
-     * @param name the {@code name} path parameter
-     */
-    public void deleteDevWorkstationTerminal(final UUID id, final String name) {
-        deleteDevWorkstationTerminal(id, name, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/dev/workstations/{id}/terminals/{name}}.
-     *
-     * @param id the {@code id} path parameter
-     * @param name the {@code name} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void deleteDevWorkstationTerminal(
-            final UUID id, final String name, final RequestOptions requestOptions) {
-        exchangeDeleteDevWorkstationTerminal(id, name, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeDeleteDevWorkstationTerminal(
-            final UUID id, final String name, final RequestOptions requestOptions) {
-        Objects.requireNonNull(id, "id");
-        Objects.requireNonNull(name, "name");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/dev/workstations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "id", Utils.encodePathParam("id", id, "simple", false)))
-                        .addPathSegments("terminals")
-                        .addPathSegment(Utils.pathSegment("name", name))
-                        .build();
-        return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404")
-                .options(requestOptions)
-                .returningNothing();
-    }
-
-    /**
-     * {@code PATCH /api/dev/workstations/{id}/terminals/{name}}.
-     *
-     * @param id the {@code id} path parameter
-     * @param name the {@code name} path parameter
-     * @param renameTerminalRequest the request body
-     * @return the response body
-     */
-    public List<String> updateDevWorkstationTerminal(
-            final UUID id, final String name, final RenameTerminalRequest renameTerminalRequest) {
-        return updateDevWorkstationTerminal(id, name, renameTerminalRequest, RequestOptions.none());
-    }
-
-    /**
-     * {@code PATCH /api/dev/workstations/{id}/terminals/{name}}.
-     *
-     * @param id the {@code id} path parameter
-     * @param name the {@code name} path parameter
-     * @param renameTerminalRequest the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<String> updateDevWorkstationTerminal(
-            final UUID id,
-            final String name,
-            final RenameTerminalRequest renameTerminalRequest,
-            final RequestOptions requestOptions) {
-        return exchangeUpdateDevWorkstationTerminal(id, name, renameTerminalRequest, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<List<String>> exchangeUpdateDevWorkstationTerminal(
-            final UUID id,
-            final String name,
-            final RenameTerminalRequest renameTerminalRequest,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(id, "id");
-        Objects.requireNonNull(name, "name");
-        Objects.requireNonNull(renameTerminalRequest, "body");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/dev/workstations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "id", Utils.encodePathParam("id", id, "simple", false)))
-                        .addPathSegments("terminals")
-                        .addPathSegment(Utils.pathSegment("name", name))
-                        .build();
-        return client.call("PATCH", url)
-                .json(renameTerminalRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "409")
-                .options(requestOptions)
-                .returning(new TypeReference<List<String>>() {});
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code terminals} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsTerminals.WithRawResponse terminals() {
+            return DevWorkstations.this.terminals.withRawResponse();
+        }
 
         /**
          * {@code GET /api/dev/workstations}.
@@ -824,92 +710,6 @@ public final class DevWorkstations {
             return DevWorkstations.this
                     .exchangeUpdateDevWorkstationSkillRegistries(
                             id, updateWorkstationSkillRegistriesRequest, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/terminals}.
-         *
-         * @param id the {@code id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<String>> listDevWorkstationTerminals(final UUID id) {
-            return listDevWorkstationTerminals(id, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/terminals}.
-         *
-         * @param id the {@code id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<String>> listDevWorkstationTerminals(
-                final UUID id, final RequestOptions requestOptions) {
-            return DevWorkstations.this
-                    .exchangeListDevWorkstationTerminals(id, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code DELETE /api/dev/workstations/{id}/terminals/{name}}.
-         *
-         * @param id the {@code id} path parameter
-         * @param name the {@code name} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteDevWorkstationTerminal(final UUID id, final String name) {
-            return deleteDevWorkstationTerminal(id, name, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/dev/workstations/{id}/terminals/{name}}.
-         *
-         * @param id the {@code id} path parameter
-         * @param name the {@code name} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteDevWorkstationTerminal(
-                final UUID id, final String name, final RequestOptions requestOptions) {
-            return DevWorkstations.this
-                    .exchangeDeleteDevWorkstationTerminal(id, name, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code PATCH /api/dev/workstations/{id}/terminals/{name}}.
-         *
-         * @param id the {@code id} path parameter
-         * @param name the {@code name} path parameter
-         * @param renameTerminalRequest the request body
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<String>> updateDevWorkstationTerminal(
-                final UUID id,
-                final String name,
-                final RenameTerminalRequest renameTerminalRequest) {
-            return updateDevWorkstationTerminal(
-                    id, name, renameTerminalRequest, RequestOptions.none());
-        }
-
-        /**
-         * {@code PATCH /api/dev/workstations/{id}/terminals/{name}}.
-         *
-         * @param id the {@code id} path parameter
-         * @param name the {@code name} path parameter
-         * @param renameTerminalRequest the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<String>> updateDevWorkstationTerminal(
-                final UUID id,
-                final String name,
-                final RenameTerminalRequest renameTerminalRequest,
-                final RequestOptions requestOptions) {
-            return DevWorkstations.this
-                    .exchangeUpdateDevWorkstationTerminal(
-                            id, name, renameTerminalRequest, requestOptions)
                     .sendRaw();
         }
     }

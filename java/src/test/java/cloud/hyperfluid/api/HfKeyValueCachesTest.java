@@ -28,7 +28,7 @@ class HfKeyValueCachesTest {
     }
 
     @Test
-    void createHfKeyValueCacheCrd() throws Exception {
+    void createCrd() throws Exception {
         PerseidMock mock =
                 new PerseidMock(
                         200,
@@ -36,7 +36,7 @@ class HfKeyValueCachesTest {
                         "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"image\":\"sample\",\"name\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"slug\":\"sample\",\"tags\":[\"sample\"],\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}");
         mock.client
                 .hfKeyValueCaches()
-                .createHfKeyValueCacheCrd(
+                .createCrd(
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(

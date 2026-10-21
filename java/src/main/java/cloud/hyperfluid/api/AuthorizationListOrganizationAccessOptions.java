@@ -10,9 +10,11 @@ import java.util.Optional;
  */
 public final class AuthorizationListOrganizationAccessOptions {
     private final Boolean includeInherited;
+    private final Boolean includeDescendants;
 
     private AuthorizationListOrganizationAccessOptions(Builder builder) {
         this.includeInherited = builder.includeInherited;
+        this.includeDescendants = builder.includeDescendants;
     }
 
     /**
@@ -41,6 +43,7 @@ public final class AuthorizationListOrganizationAccessOptions {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.includeInherited = includeInherited;
+        builder.includeDescendants = includeDescendants;
         return builder;
     }
 
@@ -56,6 +59,16 @@ public final class AuthorizationListOrganizationAccessOptions {
         return Optional.ofNullable(includeInherited);
     }
 
+    /**
+     * When <code>true</code>, also return the bindings attached beneath this path (<code>
+     * scope_path/...</code>, wildcard patterns included). Defaults to <code>false</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> includeDescendants() {
+        return Optional.ofNullable(includeDescendants);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -66,12 +79,13 @@ public final class AuthorizationListOrganizationAccessOptions {
         }
         AuthorizationListOrganizationAccessOptions that =
                 (AuthorizationListOrganizationAccessOptions) o;
-        return Objects.equals(includeInherited, that.includeInherited);
+        return Objects.equals(includeInherited, that.includeInherited)
+                && Objects.equals(includeDescendants, that.includeDescendants);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(includeInherited);
+        return Objects.hash(includeInherited, includeDescendants);
     }
 
     @Override
@@ -79,12 +93,15 @@ public final class AuthorizationListOrganizationAccessOptions {
         return "AuthorizationListOrganizationAccessOptions{"
                 + "includeInherited="
                 + includeInherited
+                + ", includeDescendants="
+                + includeDescendants
                 + "}";
     }
 
     /** Builds {@link AuthorizationListOrganizationAccessOptions}. */
     public static final class Builder {
         private Boolean includeInherited;
+        private Boolean includeDescendants;
 
         private Builder() {}
 
@@ -99,6 +116,18 @@ public final class AuthorizationListOrganizationAccessOptions {
          */
         public Builder includeInherited(Boolean includeInherited) {
             this.includeInherited = includeInherited;
+            return this;
+        }
+
+        /**
+         * When <code>true</code>, also return the bindings attached beneath this path (<code>
+         * scope_path/...</code>, wildcard patterns included). Defaults to <code>false</code>.
+         *
+         * @param includeDescendants the value, null to leave it out
+         * @return this builder
+         */
+        public Builder includeDescendants(Boolean includeDescendants) {
+            this.includeDescendants = includeDescendants;
             return this;
         }
 

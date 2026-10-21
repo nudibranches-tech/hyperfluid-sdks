@@ -30,6 +30,10 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class UpdateSavedQueryRequest {
+    @JsonProperty("alert_on_failure")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> alertOnFailure = JsonField.missing();
+
     @JsonProperty("description")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
@@ -67,6 +71,7 @@ public final class UpdateSavedQueryRequest {
     private UpdateSavedQueryRequest() {}
 
     private UpdateSavedQueryRequest(Builder builder) {
+        this.alertOnFailure = builder.alertOnFailure;
         this.description = builder.description;
         this.schedule = builder.schedule;
         this.serviceAccountId = builder.serviceAccountId;
@@ -94,6 +99,7 @@ public final class UpdateSavedQueryRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.alertOnFailure = alertOnFailure;
         builder.description = description;
         builder.schedule = schedule;
         builder.serviceAccountId = serviceAccountId;
@@ -104,6 +110,15 @@ public final class UpdateSavedQueryRequest {
         builder.visibility = visibility;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Omitted leaves the alert choice unchanged.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> alertOnFailure() {
+        return alertOnFailure.asOptional();
     }
 
     /**
@@ -217,7 +232,8 @@ public final class UpdateSavedQueryRequest {
             return false;
         }
         UpdateSavedQueryRequest that = (UpdateSavedQueryRequest) o;
-        return Objects.equals(description, that.description)
+        return Objects.equals(alertOnFailure, that.alertOnFailure)
+                && Objects.equals(description, that.description)
                 && Objects.equals(schedule, that.schedule)
                 && Objects.equals(serviceAccountId, that.serviceAccountId)
                 && Objects.equals(sqlText, that.sqlText)
@@ -231,6 +247,7 @@ public final class UpdateSavedQueryRequest {
     @Override
     public int hashCode() {
         return Objects.hash(
+                alertOnFailure,
                 description,
                 schedule,
                 serviceAccountId,
@@ -245,7 +262,9 @@ public final class UpdateSavedQueryRequest {
     @Override
     public String toString() {
         return "UpdateSavedQueryRequest{"
-                + "description="
+                + "alertOnFailure="
+                + alertOnFailure
+                + ", description="
                 + description
                 + ", schedule="
                 + schedule
@@ -268,6 +287,7 @@ public final class UpdateSavedQueryRequest {
 
     /** Builds {@link UpdateSavedQueryRequest}. */
     public static final class Builder {
+        private JsonField<Boolean> alertOnFailure = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
         private JsonField<String> schedule = JsonField.missing();
         private JsonField<UUID> serviceAccountId = JsonField.missing();
@@ -279,6 +299,17 @@ public final class UpdateSavedQueryRequest {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Omitted leaves the alert choice unchanged.
+         *
+         * @param alertOnFailure the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder alertOnFailure(Boolean alertOnFailure) {
+            this.alertOnFailure = JsonField.ofNullable(alertOnFailure);
+            return this;
+        }
 
         /**
          * The {@code description} property.

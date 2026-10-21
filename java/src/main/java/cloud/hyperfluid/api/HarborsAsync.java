@@ -3,7 +3,6 @@ package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
-import cloud.hyperfluid.models.CreateHarborCrdRequestBody;
 import cloud.hyperfluid.models.DataDockExternalResponseData;
 import cloud.hyperfluid.models.EnableSqlEngineRequest;
 import cloud.hyperfluid.models.EnableSqlEngineResponse;
@@ -22,6 +21,8 @@ public final class HarborsAsync {
     private final Harbors sync;
     private final WithRawResponse withRawResponse;
 
+    private final HarborsCrdAsync crd;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -30,6 +31,8 @@ public final class HarborsAsync {
     public HarborsAsync(Harbors sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.crd = new HarborsCrdAsync(sync.crd());
     }
 
     /**
@@ -39,6 +42,15 @@ public final class HarborsAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code crd} operations.
+     *
+     * @return the operations
+     */
+    public HarborsCrdAsync crd() {
+        return crd;
     }
 
     /**
@@ -120,7 +132,8 @@ public final class HarborsAsync {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+     * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read</code>,
+     * otherwise only those a harbor-scoped grant reaches.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @return the response body, once received
@@ -130,7 +143,8 @@ public final class HarborsAsync {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+     * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read</code>,
+     * otherwise only those a harbor-scoped grant reaches.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -142,7 +156,8 @@ public final class HarborsAsync {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+     * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read</code>,
+     * otherwise only those a harbor-scoped grant reaches.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
@@ -154,7 +169,8 @@ public final class HarborsAsync {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+     * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read</code>,
+     * otherwise only those a harbor-scoped grant reaches.
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
@@ -166,61 +182,6 @@ public final class HarborsAsync {
             final HarborsListOptions options,
             final RequestOptions requestOptions) {
         return sync.exchangeList(organizationId, options, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code POST /api/v1/organizations/{organization_id}/harbors/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param createHarborCrdRequestBody the request body
-     * @return the response body, once received
-     */
-    public CompletableFuture<Harbor> createCrd(
-            final UUID organizationId,
-            final CreateHarborCrdRequestBody createHarborCrdRequestBody) {
-        return createCrd(organizationId, createHarborCrdRequestBody, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST /api/v1/organizations/{organization_id}/harbors/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param createHarborCrdRequestBody the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<Harbor> createCrd(
-            final UUID organizationId,
-            final CreateHarborCrdRequestBody createHarborCrdRequestBody,
-            final RequestOptions requestOptions) {
-        return sync.exchangeCreateCrd(organizationId, createHarborCrdRequestBody, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborSlug the {@code harbor_slug} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> deleteCrd(final UUID organizationId, final String harborSlug) {
-        return deleteCrd(organizationId, harborSlug, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborSlug the {@code harbor_slug} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> deleteCrd(
-            final UUID organizationId,
-            final String harborSlug,
-            final RequestOptions requestOptions) {
-        return sync.exchangeDeleteCrd(organizationId, harborSlug, requestOptions).sendAsync();
     }
 
     /**
@@ -252,6 +213,15 @@ public final class HarborsAsync {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code crd} operations.
+         *
+         * @return the operations
+         */
+        public HarborsCrdAsync.WithRawResponse crd() {
+            return HarborsAsync.this.crd.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/harbors/{harbor_id}/data-docks}.
@@ -333,7 +303,8 @@ public final class HarborsAsync {
         }
 
         /**
-         * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+         * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read
+         * </code>, otherwise only those a harbor-scoped grant reaches.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and body, once received
@@ -343,7 +314,8 @@ public final class HarborsAsync {
         }
 
         /**
-         * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+         * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read
+         * </code>, otherwise only those a harbor-scoped grant reaches.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -355,7 +327,8 @@ public final class HarborsAsync {
         }
 
         /**
-         * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+         * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read
+         * </code>, otherwise only those a harbor-scoped grant reaches.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
@@ -367,7 +340,8 @@ public final class HarborsAsync {
         }
 
         /**
-         * {@code GET /api/v1/organizations/{organization_id}/harbors}.
+         * Lists the harbors the caller may read: all of them with an org-wide <code>harbor:read
+         * </code>, otherwise only those a harbor-scoped grant reaches.
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
@@ -379,64 +353,6 @@ public final class HarborsAsync {
                 final HarborsListOptions options,
                 final RequestOptions requestOptions) {
             return sync.exchangeList(organizationId, options, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code POST /api/v1/organizations/{organization_id}/harbors/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param createHarborCrdRequestBody the request body
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Harbor>> createCrd(
-                final UUID organizationId,
-                final CreateHarborCrdRequestBody createHarborCrdRequestBody) {
-            return createCrd(organizationId, createHarborCrdRequestBody, RequestOptions.none());
-        }
-
-        /**
-         * {@code POST /api/v1/organizations/{organization_id}/harbors/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param createHarborCrdRequestBody the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Harbor>> createCrd(
-                final UUID organizationId,
-                final CreateHarborCrdRequestBody createHarborCrdRequestBody,
-                final RequestOptions requestOptions) {
-            return sync.exchangeCreateCrd(
-                            organizationId, createHarborCrdRequestBody, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * {@code DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param harborSlug the {@code harbor_slug} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> deleteCrd(
-                final UUID organizationId, final String harborSlug) {
-            return deleteCrd(organizationId, harborSlug, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param harborSlug the {@code harbor_slug} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> deleteCrd(
-                final UUID organizationId,
-                final String harborSlug,
-                final RequestOptions requestOptions) {
-            return sync.exchangeDeleteCrd(organizationId, harborSlug, requestOptions)
-                    .sendRawAsync();
         }
 
         /**

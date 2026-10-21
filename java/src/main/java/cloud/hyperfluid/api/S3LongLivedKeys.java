@@ -5,18 +5,11 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
-import cloud.hyperfluid.models.IssueS3KeyRequest;
 import cloud.hyperfluid.models.IssueScopedS3KeyRequest;
-import cloud.hyperfluid.models.IssuedS3Key;
 import cloud.hyperfluid.models.IssuedScopedS3Key;
-import cloud.hyperfluid.models.RevokedS3Key;
-import cloud.hyperfluid.models.S3KeyListEntry;
-
-import com.fasterxml.jackson.core.type.TypeReference;
 
 import okhttp3.HttpUrl;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -28,6 +21,8 @@ public final class S3LongLivedKeys {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final S3LongLivedKeysS3Keys s3Keys;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -36,6 +31,8 @@ public final class S3LongLivedKeys {
     public S3LongLivedKeys(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.s3Keys = new S3LongLivedKeysS3Keys(client);
     }
 
     /**
@@ -48,218 +45,12 @@ public final class S3LongLivedKeys {
     }
 
     /**
-     * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
+     * The {@code s3_keys} operations.
      *
-     * @param harborId the {@code harbor_id} path parameter
-     * @return the response body
+     * @return the operations
      */
-    public List<S3KeyListEntry> listHarborS3Keys(final UUID harborId) {
-        return listHarborS3Keys(
-                harborId, S3LongLivedKeysListHarborS3KeysOptions.none(), RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public List<S3KeyListEntry> listHarborS3Keys(
-            final UUID harborId, final S3LongLivedKeysListHarborS3KeysOptions options) {
-        return listHarborS3Keys(harborId, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<S3KeyListEntry> listHarborS3Keys(
-            final UUID harborId, final RequestOptions requestOptions) {
-        return listHarborS3Keys(
-                harborId, S3LongLivedKeysListHarborS3KeysOptions.none(), requestOptions);
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<S3KeyListEntry> listHarborS3Keys(
-            final UUID harborId,
-            final S3LongLivedKeysListHarborS3KeysOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeListHarborS3Keys(harborId, options, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<List<S3KeyListEntry>> exchangeListHarborS3Keys(
-            final UUID harborId,
-            final S3LongLivedKeysListHarborS3KeysOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("s3-keys");
-        String value1 = options.zoneId().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("zone_id", value1);
-        }
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
-                .options(requestOptions)
-                .returning(new TypeReference<List<S3KeyListEntry>>() {});
-    }
-
-    /**
-     * {@code POST /api/v1/harbors/{harbor_id}/s3-keys}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param issueS3KeyRequest the request body
-     * @return the response body
-     */
-    public IssuedS3Key createHarborS3Key(
-            final UUID harborId, final IssueS3KeyRequest issueS3KeyRequest) {
-        return createHarborS3Key(harborId, issueS3KeyRequest, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST /api/v1/harbors/{harbor_id}/s3-keys}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param issueS3KeyRequest the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public IssuedS3Key createHarborS3Key(
-            final UUID harborId,
-            final IssueS3KeyRequest issueS3KeyRequest,
-            final RequestOptions requestOptions) {
-        return exchangeCreateHarborS3Key(harborId, issueS3KeyRequest, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<IssuedS3Key> exchangeCreateHarborS3Key(
-            final UUID harborId,
-            final IssueS3KeyRequest issueS3KeyRequest,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(issueS3KeyRequest, "body");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("s3-keys")
-                        .build();
-        return client.call("POST", url)
-                .json(issueS3KeyRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409")
-                .options(requestOptions)
-                .returning(IssuedS3Key.class);
-    }
-
-    /**
-     * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param keyId the {@code key_id} path parameter
-     * @return the response body
-     */
-    public RevokedS3Key revokeS3Key(final UUID harborId, final UUID keyId) {
-        return revokeS3Key(
-                harborId, keyId, S3LongLivedKeysRevokeS3KeyOptions.none(), RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param keyId the {@code key_id} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public RevokedS3Key revokeS3Key(
-            final UUID harborId,
-            final UUID keyId,
-            final S3LongLivedKeysRevokeS3KeyOptions options) {
-        return revokeS3Key(harborId, keyId, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param keyId the {@code key_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public RevokedS3Key revokeS3Key(
-            final UUID harborId, final UUID keyId, final RequestOptions requestOptions) {
-        return revokeS3Key(
-                harborId, keyId, S3LongLivedKeysRevokeS3KeyOptions.none(), requestOptions);
-    }
-
-    /**
-     * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param keyId the {@code key_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public RevokedS3Key revokeS3Key(
-            final UUID harborId,
-            final UUID keyId,
-            final S3LongLivedKeysRevokeS3KeyOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeRevokeS3Key(harborId, keyId, options, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<RevokedS3Key> exchangeRevokeS3Key(
-            final UUID harborId,
-            final UUID keyId,
-            final S3LongLivedKeysRevokeS3KeyOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(keyId, "key_id");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("s3-keys")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "key_id",
-                                        Utils.encodePathParam("key_id", keyId, "simple", false)));
-        String value1 = options.zoneId().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("zone_id", value1);
-        }
-        return client.call("DELETE", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
-                .options(requestOptions)
-                .returning(RevokedS3Key.class);
+    public S3LongLivedKeysS3Keys s3Keys() {
+        return s3Keys;
     }
 
     /**
@@ -352,148 +143,12 @@ public final class S3LongLivedKeys {
         private WithRawResponse() {}
 
         /**
-         * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
+         * The {@code s3_keys} operations.
          *
-         * @param harborId the {@code harbor_id} path parameter
-         * @return the status, headers and body
+         * @return the operations
          */
-        public ApiResponse<List<S3KeyListEntry>> listHarborS3Keys(final UUID harborId) {
-            return listHarborS3Keys(
-                    harborId, S3LongLivedKeysListHarborS3KeysOptions.none(), RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<S3KeyListEntry>> listHarborS3Keys(
-                final UUID harborId, final S3LongLivedKeysListHarborS3KeysOptions options) {
-            return listHarborS3Keys(harborId, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<S3KeyListEntry>> listHarborS3Keys(
-                final UUID harborId, final RequestOptions requestOptions) {
-            return listHarborS3Keys(
-                    harborId, S3LongLivedKeysListHarborS3KeysOptions.none(), requestOptions);
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<S3KeyListEntry>> listHarborS3Keys(
-                final UUID harborId,
-                final S3LongLivedKeysListHarborS3KeysOptions options,
-                final RequestOptions requestOptions) {
-            return S3LongLivedKeys.this
-                    .exchangeListHarborS3Keys(harborId, options, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code POST /api/v1/harbors/{harbor_id}/s3-keys}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param issueS3KeyRequest the request body
-         * @return the status, headers and body
-         */
-        public ApiResponse<IssuedS3Key> createHarborS3Key(
-                final UUID harborId, final IssueS3KeyRequest issueS3KeyRequest) {
-            return createHarborS3Key(harborId, issueS3KeyRequest, RequestOptions.none());
-        }
-
-        /**
-         * {@code POST /api/v1/harbors/{harbor_id}/s3-keys}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param issueS3KeyRequest the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<IssuedS3Key> createHarborS3Key(
-                final UUID harborId,
-                final IssueS3KeyRequest issueS3KeyRequest,
-                final RequestOptions requestOptions) {
-            return S3LongLivedKeys.this
-                    .exchangeCreateHarborS3Key(harborId, issueS3KeyRequest, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param keyId the {@code key_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<RevokedS3Key> revokeS3Key(final UUID harborId, final UUID keyId) {
-            return revokeS3Key(
-                    harborId,
-                    keyId,
-                    S3LongLivedKeysRevokeS3KeyOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param keyId the {@code key_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<RevokedS3Key> revokeS3Key(
-                final UUID harborId,
-                final UUID keyId,
-                final S3LongLivedKeysRevokeS3KeyOptions options) {
-            return revokeS3Key(harborId, keyId, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param keyId the {@code key_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<RevokedS3Key> revokeS3Key(
-                final UUID harborId, final UUID keyId, final RequestOptions requestOptions) {
-            return revokeS3Key(
-                    harborId, keyId, S3LongLivedKeysRevokeS3KeyOptions.none(), requestOptions);
-        }
-
-        /**
-         * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param keyId the {@code key_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<RevokedS3Key> revokeS3Key(
-                final UUID harborId,
-                final UUID keyId,
-                final S3LongLivedKeysRevokeS3KeyOptions options,
-                final RequestOptions requestOptions) {
-            return S3LongLivedKeys.this
-                    .exchangeRevokeS3Key(harborId, keyId, options, requestOptions)
-                    .sendRaw();
+        public S3LongLivedKeysS3Keys.WithRawResponse s3Keys() {
+            return S3LongLivedKeys.this.s3Keys.withRawResponse();
         }
 
         /**

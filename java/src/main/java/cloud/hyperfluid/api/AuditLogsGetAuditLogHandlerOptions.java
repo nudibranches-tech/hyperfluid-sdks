@@ -16,7 +16,7 @@ public final class AuditLogsGetAuditLogHandlerOptions {
     private final Boolean platform;
     private final String from;
     private final String to;
-    private final Long page;
+    private final String cursor;
     private final Long limit;
 
     private AuditLogsGetAuditLogHandlerOptions(Builder builder) {
@@ -27,7 +27,7 @@ public final class AuditLogsGetAuditLogHandlerOptions {
         this.platform = builder.platform;
         this.from = builder.from;
         this.to = builder.to;
-        this.page = builder.page;
+        this.cursor = builder.cursor;
         this.limit = builder.limit;
     }
 
@@ -63,7 +63,7 @@ public final class AuditLogsGetAuditLogHandlerOptions {
         builder.platform = platform;
         builder.from = from;
         builder.to = to;
-        builder.page = page;
+        builder.cursor = cursor;
         builder.limit = limit;
         return builder;
     }
@@ -116,7 +116,8 @@ public final class AuditLogsGetAuditLogHandlerOptions {
     }
 
     /**
-     * Start of the time window (ISO 8601)
+     * Start of the time window (ISO 8601). Defaults to 7 days before <code>to</code> (or now); the
+     * response's <code>window_start</code> says what was applied
      *
      * @return the value, empty when unset
      */
@@ -134,12 +135,12 @@ public final class AuditLogsGetAuditLogHandlerOptions {
     }
 
     /**
-     * Zero-based page index (default 0)
+     * The <code>next_cursor</code> of the previous page, unchanged; omit for the newest page
      *
      * @return the value, empty when unset
      */
-    public Optional<Long> page() {
-        return Optional.ofNullable(page);
+    public Optional<String> cursor() {
+        return Optional.ofNullable(cursor);
     }
 
     /**
@@ -167,14 +168,14 @@ public final class AuditLogsGetAuditLogHandlerOptions {
                 && Objects.equals(platform, that.platform)
                 && Objects.equals(from, that.from)
                 && Objects.equals(to, that.to)
-                && Objects.equals(page, that.page)
+                && Objects.equals(cursor, that.cursor)
                 && Objects.equals(limit, that.limit);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                kind, source, userId, serviceAccountId, platform, from, to, page, limit);
+                kind, source, userId, serviceAccountId, platform, from, to, cursor, limit);
     }
 
     @Override
@@ -194,8 +195,8 @@ public final class AuditLogsGetAuditLogHandlerOptions {
                 + from
                 + ", to="
                 + to
-                + ", page="
-                + page
+                + ", cursor="
+                + cursor
                 + ", limit="
                 + limit
                 + "}";
@@ -210,7 +211,7 @@ public final class AuditLogsGetAuditLogHandlerOptions {
         private Boolean platform;
         private String from;
         private String to;
-        private Long page;
+        private String cursor;
         private Long limit;
 
         private Builder() {}
@@ -273,7 +274,8 @@ public final class AuditLogsGetAuditLogHandlerOptions {
         }
 
         /**
-         * Start of the time window (ISO 8601)
+         * Start of the time window (ISO 8601). Defaults to 7 days before <code>to</code> (or now);
+         * the response's <code>window_start</code> says what was applied
          *
          * @param from the value, null to leave it out
          * @return this builder
@@ -295,13 +297,13 @@ public final class AuditLogsGetAuditLogHandlerOptions {
         }
 
         /**
-         * Zero-based page index (default 0)
+         * The <code>next_cursor</code> of the previous page, unchanged; omit for the newest page
          *
-         * @param page the value, null to leave it out
+         * @param cursor the value, null to leave it out
          * @return this builder
          */
-        public Builder page(Long page) {
-            this.page = page;
+        public Builder cursor(String cursor) {
+            this.cursor = cursor;
             return this;
         }
 

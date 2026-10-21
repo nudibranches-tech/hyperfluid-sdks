@@ -8,7 +8,6 @@ import cloud.hyperfluid.models.CopilotGenerateResponse;
 import cloud.hyperfluid.models.CreateDashboardRequest;
 import cloud.hyperfluid.models.Dashboard;
 import cloud.hyperfluid.models.DashboardSummary;
-import cloud.hyperfluid.models.DashboardVersionSummary;
 import cloud.hyperfluid.models.DuplicateDashboardRequest;
 import cloud.hyperfluid.models.TransferDashboardRequest;
 import cloud.hyperfluid.models.UpdateDashboardRequest;
@@ -26,6 +25,8 @@ public final class DashboardsAsync {
     private final Dashboards sync;
     private final WithRawResponse withRawResponse;
 
+    private final DashboardsVersionsAsync versions;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -34,6 +35,8 @@ public final class DashboardsAsync {
     public DashboardsAsync(Dashboards sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.versions = new DashboardsVersionsAsync(sync.versions());
     }
 
     /**
@@ -43,6 +46,15 @@ public final class DashboardsAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code versions} operations.
+     *
+     * @return the operations
+     */
+    public DashboardsVersionsAsync versions() {
+        return versions;
     }
 
     /**
@@ -372,67 +384,18 @@ public final class DashboardsAsync {
                 .sendAsync();
     }
 
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param dashboardId the {@code dashboard_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<DashboardVersionSummary>> listVersions(
-            final UUID harborId, final UUID dashboardId) {
-        return listVersions(harborId, dashboardId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param dashboardId the {@code dashboard_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<DashboardVersionSummary>> listVersions(
-            final UUID harborId, final UUID dashboardId, final RequestOptions requestOptions) {
-        return sync.exchangeListVersions(harborId, dashboardId, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code POST
-     * /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param dashboardId the {@code dashboard_id} path parameter
-     * @param versionNo the {@code version_no} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<Dashboard> restoreVersion(
-            final UUID harborId, final UUID dashboardId, final Integer versionNo) {
-        return restoreVersion(harborId, dashboardId, versionNo, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST
-     * /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param dashboardId the {@code dashboard_id} path parameter
-     * @param versionNo the {@code version_no} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<Dashboard> restoreVersion(
-            final UUID harborId,
-            final UUID dashboardId,
-            final Integer versionNo,
-            final RequestOptions requestOptions) {
-        return sync.exchangeRestoreVersion(harborId, dashboardId, versionNo, requestOptions)
-                .sendAsync();
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code versions} operations.
+         *
+         * @return the operations
+         */
+        public DashboardsVersionsAsync.WithRawResponse versions() {
+            return DashboardsAsync.this.versions.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/harbors/{harbor_id}/dashboards}.
@@ -766,64 +729,6 @@ public final class DashboardsAsync {
                 final RequestOptions requestOptions) {
             return sync.exchangeTransfer(
                             harborId, dashboardId, transferDashboardRequest, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param dashboardId the {@code dashboard_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<DashboardVersionSummary>>> listVersions(
-                final UUID harborId, final UUID dashboardId) {
-            return listVersions(harborId, dashboardId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param dashboardId the {@code dashboard_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<DashboardVersionSummary>>> listVersions(
-                final UUID harborId, final UUID dashboardId, final RequestOptions requestOptions) {
-            return sync.exchangeListVersions(harborId, dashboardId, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code POST
-         * /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param dashboardId the {@code dashboard_id} path parameter
-         * @param versionNo the {@code version_no} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Dashboard>> restoreVersion(
-                final UUID harborId, final UUID dashboardId, final Integer versionNo) {
-            return restoreVersion(harborId, dashboardId, versionNo, RequestOptions.none());
-        }
-
-        /**
-         * {@code POST
-         * /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param dashboardId the {@code dashboard_id} path parameter
-         * @param versionNo the {@code version_no} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Dashboard>> restoreVersion(
-                final UUID harborId,
-                final UUID dashboardId,
-                final Integer versionNo,
-                final RequestOptions requestOptions) {
-            return sync.exchangeRestoreVersion(harborId, dashboardId, versionNo, requestOptions)
                     .sendRawAsync();
         }
     }

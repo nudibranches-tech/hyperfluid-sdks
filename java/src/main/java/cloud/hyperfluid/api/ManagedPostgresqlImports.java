@@ -18,6 +18,7 @@ import cloud.hyperfluid.streaming.Upload;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -216,10 +217,11 @@ public final class ManagedPostgresqlImports {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ManagedPostgresqlImportsPage listOrganizationManagedPostgresqlImports(
-            final UUID organizationId, final UUID managedPostgresqlId) {
+    public ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage
+            listOrganizationManagedPostgresqlImports(
+                    final UUID organizationId, final UUID managedPostgresqlId) {
         return listOrganizationManagedPostgresqlImports(
                 organizationId,
                 managedPostgresqlId,
@@ -234,12 +236,14 @@ public final class ManagedPostgresqlImports {
      * @param organizationId the {@code organization_id} path parameter
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
      * @param options the optional parameters
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ManagedPostgresqlImportsPage listOrganizationManagedPostgresqlImports(
-            final UUID organizationId,
-            final UUID managedPostgresqlId,
-            final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions options) {
+    public ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage
+            listOrganizationManagedPostgresqlImports(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
+                            options) {
         return listOrganizationManagedPostgresqlImports(
                 organizationId, managedPostgresqlId, options, RequestOptions.none());
     }
@@ -251,12 +255,13 @@ public final class ManagedPostgresqlImports {
      * @param organizationId the {@code organization_id} path parameter
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ManagedPostgresqlImportsPage listOrganizationManagedPostgresqlImports(
-            final UUID organizationId,
-            final UUID managedPostgresqlId,
-            final RequestOptions requestOptions) {
+    public ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage
+            listOrganizationManagedPostgresqlImports(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final RequestOptions requestOptions) {
         return listOrganizationManagedPostgresqlImports(
                 organizationId,
                 managedPostgresqlId,
@@ -272,16 +277,23 @@ public final class ManagedPostgresqlImports {
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ManagedPostgresqlImportsPage listOrganizationManagedPostgresqlImports(
-            final UUID organizationId,
-            final UUID managedPostgresqlId,
-            final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeListOrganizationManagedPostgresqlImports(
-                        organizationId, managedPostgresqlId, options, requestOptions)
-                .send();
+    public ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage
+            listOrganizationManagedPostgresqlImports(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
+                            options,
+                    final RequestOptions requestOptions) {
+        return pageOfListOrganizationManagedPostgresqlImports(
+                exchangeListOrganizationManagedPostgresqlImports(
+                                organizationId, managedPostgresqlId, options, requestOptions)
+                        .send(),
+                organizationId,
+                managedPostgresqlId,
+                options,
+                requestOptions);
     }
 
     HyperfluidHttpClient.Exchange<ManagedPostgresqlImportsPage>
@@ -327,6 +339,48 @@ public final class ManagedPostgresqlImports {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
                 .returning(ManagedPostgresqlImportsPage.class);
+    }
+
+    private ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage
+            pageOfListOrganizationManagedPostgresqlImports(
+                    ManagedPostgresqlImportsPage response,
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
+                            options,
+                    final RequestOptions requestOptions) {
+        List<ManagedPostgresqlImportResponse> items =
+                itemsOfListOrganizationManagedPostgresqlImports(response);
+        Long next =
+                nextOfListOrganizationManagedPostgresqlImports(
+                        response, items, options.page().orElse(0L));
+        return new ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                listOrganizationManagedPostgresqlImports(
+                                        organizationId,
+                                        managedPostgresqlId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
+    }
+
+    static List<ManagedPostgresqlImportResponse> itemsOfListOrganizationManagedPostgresqlImports(
+            ManagedPostgresqlImportsPage response) {
+        return Utils.optional(response.data()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfListOrganizationManagedPostgresqlImports(
+            ManagedPostgresqlImportsPage response,
+            List<ManagedPostgresqlImportResponse> items,
+            Long current) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        return current + 1;
     }
 
     /**
@@ -874,10 +928,11 @@ public final class ManagedPostgresqlImports {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ManagedPostgresqlImportsPage> listOrganizationManagedPostgresqlImports(
-                final UUID organizationId, final UUID managedPostgresqlId) {
+        public ApiResponse<ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage>
+                listOrganizationManagedPostgresqlImports(
+                        final UUID organizationId, final UUID managedPostgresqlId) {
             return listOrganizationManagedPostgresqlImports(
                     organizationId,
                     managedPostgresqlId,
@@ -892,13 +947,15 @@ public final class ManagedPostgresqlImports {
          * @param organizationId the {@code organization_id} path parameter
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ManagedPostgresqlImportsPage> listOrganizationManagedPostgresqlImports(
-                final UUID organizationId,
-                final UUID managedPostgresqlId,
-                final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
-                        options) {
+        public ApiResponse<ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage>
+                listOrganizationManagedPostgresqlImports(
+                        final UUID organizationId,
+                        final UUID managedPostgresqlId,
+                        final
+                        ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
+                                options) {
             return listOrganizationManagedPostgresqlImports(
                     organizationId, managedPostgresqlId, options, RequestOptions.none());
         }
@@ -910,12 +967,13 @@ public final class ManagedPostgresqlImports {
          * @param organizationId the {@code organization_id} path parameter
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ManagedPostgresqlImportsPage> listOrganizationManagedPostgresqlImports(
-                final UUID organizationId,
-                final UUID managedPostgresqlId,
-                final RequestOptions requestOptions) {
+        public ApiResponse<ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage>
+                listOrganizationManagedPostgresqlImports(
+                        final UUID organizationId,
+                        final UUID managedPostgresqlId,
+                        final RequestOptions requestOptions) {
             return listOrganizationManagedPostgresqlImports(
                     organizationId,
                     managedPostgresqlId,
@@ -931,18 +989,29 @@ public final class ManagedPostgresqlImports {
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ManagedPostgresqlImportsPage> listOrganizationManagedPostgresqlImports(
-                final UUID organizationId,
-                final UUID managedPostgresqlId,
-                final ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
-                        options,
-                final RequestOptions requestOptions) {
-            return ManagedPostgresqlImports.this
-                    .exchangeListOrganizationManagedPostgresqlImports(
-                            organizationId, managedPostgresqlId, options, requestOptions)
-                    .sendRaw();
+        public ApiResponse<ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsPage>
+                listOrganizationManagedPostgresqlImports(
+                        final UUID organizationId,
+                        final UUID managedPostgresqlId,
+                        final
+                        ManagedPostgresqlImportsListOrganizationManagedPostgresqlImportsOptions
+                                options,
+                        final RequestOptions requestOptions) {
+            ApiResponse<ManagedPostgresqlImportsPage> response =
+                    exchangeListOrganizationManagedPostgresqlImports(
+                                    organizationId, managedPostgresqlId, options, requestOptions)
+                            .sendRaw();
+            return new ApiResponse<>(
+                    response.statusCode(),
+                    response.headers(),
+                    pageOfListOrganizationManagedPostgresqlImports(
+                            response.body(),
+                            organizationId,
+                            managedPostgresqlId,
+                            options,
+                            requestOptions));
         }
 
         /**

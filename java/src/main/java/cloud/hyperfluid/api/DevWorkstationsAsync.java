@@ -6,7 +6,6 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreateDevWorkstationRequest;
 import cloud.hyperfluid.models.DevWorkstationEgressResponse;
 import cloud.hyperfluid.models.DevWorkstationResponse;
-import cloud.hyperfluid.models.RenameTerminalRequest;
 import cloud.hyperfluid.models.UpdateDevWorkstationNetworkRequest;
 import cloud.hyperfluid.models.UpdateDevWorkstationRequest;
 import cloud.hyperfluid.models.UpdateWorkstationSkillRegistriesRequest;
@@ -24,6 +23,8 @@ public final class DevWorkstationsAsync {
     private final DevWorkstations sync;
     private final WithRawResponse withRawResponse;
 
+    private final DevWorkstationsTerminalsAsync terminals;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -32,6 +33,8 @@ public final class DevWorkstationsAsync {
     public DevWorkstationsAsync(DevWorkstations sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.terminals = new DevWorkstationsTerminalsAsync(sync.terminals());
     }
 
     /**
@@ -41,6 +44,15 @@ public final class DevWorkstationsAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code terminals} operations.
+     *
+     * @return the operations
+     */
+    public DevWorkstationsTerminalsAsync terminals() {
+        return terminals;
     }
 
     /**
@@ -288,87 +300,18 @@ public final class DevWorkstationsAsync {
                 .sendAsync();
     }
 
-    /**
-     * {@code GET /api/dev/workstations/{id}/terminals}.
-     *
-     * @param id the {@code id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<String>> listDevWorkstationTerminals(final UUID id) {
-        return listDevWorkstationTerminals(id, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/dev/workstations/{id}/terminals}.
-     *
-     * @param id the {@code id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<String>> listDevWorkstationTerminals(
-            final UUID id, final RequestOptions requestOptions) {
-        return sync.exchangeListDevWorkstationTerminals(id, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code DELETE /api/dev/workstations/{id}/terminals/{name}}.
-     *
-     * @param id the {@code id} path parameter
-     * @param name the {@code name} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> deleteDevWorkstationTerminal(final UUID id, final String name) {
-        return deleteDevWorkstationTerminal(id, name, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/dev/workstations/{id}/terminals/{name}}.
-     *
-     * @param id the {@code id} path parameter
-     * @param name the {@code name} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> deleteDevWorkstationTerminal(
-            final UUID id, final String name, final RequestOptions requestOptions) {
-        return sync.exchangeDeleteDevWorkstationTerminal(id, name, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code PATCH /api/dev/workstations/{id}/terminals/{name}}.
-     *
-     * @param id the {@code id} path parameter
-     * @param name the {@code name} path parameter
-     * @param renameTerminalRequest the request body
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<String>> updateDevWorkstationTerminal(
-            final UUID id, final String name, final RenameTerminalRequest renameTerminalRequest) {
-        return updateDevWorkstationTerminal(id, name, renameTerminalRequest, RequestOptions.none());
-    }
-
-    /**
-     * {@code PATCH /api/dev/workstations/{id}/terminals/{name}}.
-     *
-     * @param id the {@code id} path parameter
-     * @param name the {@code name} path parameter
-     * @param renameTerminalRequest the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<String>> updateDevWorkstationTerminal(
-            final UUID id,
-            final String name,
-            final RenameTerminalRequest renameTerminalRequest,
-            final RequestOptions requestOptions) {
-        return sync.exchangeUpdateDevWorkstationTerminal(
-                        id, name, renameTerminalRequest, requestOptions)
-                .sendAsync();
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code terminals} operations.
+         *
+         * @return the operations
+         */
+        public DevWorkstationsTerminalsAsync.WithRawResponse terminals() {
+            return DevWorkstationsAsync.this.terminals.withRawResponse();
+        }
 
         /**
          * {@code GET /api/dev/workstations}.
@@ -619,90 +562,6 @@ public final class DevWorkstationsAsync {
                         final RequestOptions requestOptions) {
             return sync.exchangeUpdateDevWorkstationSkillRegistries(
                             id, updateWorkstationSkillRegistriesRequest, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/terminals}.
-         *
-         * @param id the {@code id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<String>>> listDevWorkstationTerminals(
-                final UUID id) {
-            return listDevWorkstationTerminals(id, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/dev/workstations/{id}/terminals}.
-         *
-         * @param id the {@code id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<String>>> listDevWorkstationTerminals(
-                final UUID id, final RequestOptions requestOptions) {
-            return sync.exchangeListDevWorkstationTerminals(id, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code DELETE /api/dev/workstations/{id}/terminals/{name}}.
-         *
-         * @param id the {@code id} path parameter
-         * @param name the {@code name} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> deleteDevWorkstationTerminal(
-                final UUID id, final String name) {
-            return deleteDevWorkstationTerminal(id, name, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/dev/workstations/{id}/terminals/{name}}.
-         *
-         * @param id the {@code id} path parameter
-         * @param name the {@code name} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> deleteDevWorkstationTerminal(
-                final UUID id, final String name, final RequestOptions requestOptions) {
-            return sync.exchangeDeleteDevWorkstationTerminal(id, name, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * {@code PATCH /api/dev/workstations/{id}/terminals/{name}}.
-         *
-         * @param id the {@code id} path parameter
-         * @param name the {@code name} path parameter
-         * @param renameTerminalRequest the request body
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<String>>> updateDevWorkstationTerminal(
-                final UUID id,
-                final String name,
-                final RenameTerminalRequest renameTerminalRequest) {
-            return updateDevWorkstationTerminal(
-                    id, name, renameTerminalRequest, RequestOptions.none());
-        }
-
-        /**
-         * {@code PATCH /api/dev/workstations/{id}/terminals/{name}}.
-         *
-         * @param id the {@code id} path parameter
-         * @param name the {@code name} path parameter
-         * @param renameTerminalRequest the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<String>>> updateDevWorkstationTerminal(
-                final UUID id,
-                final String name,
-                final RenameTerminalRequest renameTerminalRequest,
-                final RequestOptions requestOptions) {
-            return sync.exchangeUpdateDevWorkstationTerminal(
-                            id, name, renameTerminalRequest, requestOptions)
                     .sendRawAsync();
         }
     }

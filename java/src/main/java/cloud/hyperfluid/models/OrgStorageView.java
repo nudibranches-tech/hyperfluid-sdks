@@ -62,12 +62,12 @@ public final class OrgStorageView {
     @JsonProperty("replication_size")
     private Integer replicationSize;
 
-    @JsonProperty("rgw_endpoint")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<String> rgwEndpoint = JsonField.missing();
-
     @JsonProperty("rgw_instances")
     private Integer rgwInstances;
+
+    @JsonProperty("s3_gateway_endpoint")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> s3GatewayEndpoint = JsonField.missing();
 
     @JsonProperty("storage_namespace")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -91,8 +91,8 @@ public final class OrgStorageView {
         this.organizationId = builder.organizationId;
         this.ready = builder.ready;
         this.replicationSize = builder.replicationSize;
-        this.rgwEndpoint = builder.rgwEndpoint;
         this.rgwInstances = builder.rgwInstances;
+        this.s3GatewayEndpoint = builder.s3GatewayEndpoint;
         this.storageNamespace = builder.storageNamespace;
         this.storageQuotaGb = builder.storageQuotaGb;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -124,8 +124,8 @@ public final class OrgStorageView {
         builder.organizationId = organizationId;
         builder.ready = ready;
         builder.replicationSize = replicationSize;
-        builder.rgwEndpoint = rgwEndpoint;
         builder.rgwInstances = rgwInstances;
+        builder.s3GatewayEndpoint = s3GatewayEndpoint;
         builder.storageNamespace = storageNamespace;
         builder.storageQuotaGb = storageQuotaGb;
         builder.additionalProperties.putAll(additionalProperties);
@@ -224,21 +224,24 @@ public final class OrgStorageView {
     }
 
     /**
-     * The {@code rgw_endpoint} property.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<String> rgwEndpoint() {
-        return rgwEndpoint.asOptional();
-    }
-
-    /**
      * The {@code rgw_instances} property.
      *
      * @return the value, never null
      */
     public Integer rgwInstances() {
         return Utils.required(rgwInstances, "rgw_instances");
+    }
+
+    /**
+     * External HTTPS endpoint of the per-org s0 gateway — the org's only path to object storage
+     * (ADR-0048 Amendment 1: s0 is mandatory). <code>None</code> until the operator's first
+     * reconcile publishes it. Replaces the RGW endpoint this field used to carry (<code>
+     * hfctl storage get</code>'s data source; decommission PR 5e).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> s3GatewayEndpoint() {
+        return s3GatewayEndpoint.asOptional();
     }
 
     /**
@@ -297,8 +300,8 @@ public final class OrgStorageView {
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(ready, that.ready)
                 && Objects.equals(replicationSize, that.replicationSize)
-                && Objects.equals(rgwEndpoint, that.rgwEndpoint)
                 && Objects.equals(rgwInstances, that.rgwInstances)
+                && Objects.equals(s3GatewayEndpoint, that.s3GatewayEndpoint)
                 && Objects.equals(storageNamespace, that.storageNamespace)
                 && Objects.equals(storageQuotaGb, that.storageQuotaGb)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -317,8 +320,8 @@ public final class OrgStorageView {
                 organizationId,
                 ready,
                 replicationSize,
-                rgwEndpoint,
                 rgwInstances,
+                s3GatewayEndpoint,
                 storageNamespace,
                 storageQuotaGb,
                 additionalProperties);
@@ -347,10 +350,10 @@ public final class OrgStorageView {
                 + ready
                 + ", replicationSize="
                 + replicationSize
-                + ", rgwEndpoint="
-                + rgwEndpoint
                 + ", rgwInstances="
                 + rgwInstances
+                + ", s3GatewayEndpoint="
+                + s3GatewayEndpoint
                 + ", storageNamespace="
                 + storageNamespace
                 + ", storageQuotaGb="
@@ -372,8 +375,8 @@ public final class OrgStorageView {
         private JsonField<UUID> organizationId = JsonField.missing();
         private Boolean ready;
         private Integer replicationSize;
-        private JsonField<String> rgwEndpoint = JsonField.missing();
         private Integer rgwInstances;
+        private JsonField<String> s3GatewayEndpoint = JsonField.missing();
         private JsonField<String> storageNamespace = JsonField.missing();
         private Integer storageQuotaGb;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -506,17 +509,6 @@ public final class OrgStorageView {
         }
 
         /**
-         * The {@code rgw_endpoint} property.
-         *
-         * @param rgwEndpoint the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder rgwEndpoint(String rgwEndpoint) {
-            this.rgwEndpoint = JsonField.ofNullable(rgwEndpoint);
-            return this;
-        }
-
-        /**
          * The {@code rgw_instances} property.
          *
          * @param rgwInstances the value
@@ -524,6 +516,20 @@ public final class OrgStorageView {
          */
         public Builder rgwInstances(Integer rgwInstances) {
             this.rgwInstances = rgwInstances;
+            return this;
+        }
+
+        /**
+         * External HTTPS endpoint of the per-org s0 gateway — the org's only path to object storage
+         * (ADR-0048 Amendment 1: s0 is mandatory). <code>None</code> until the operator's first
+         * reconcile publishes it. Replaces the RGW endpoint this field used to carry (<code>
+         * hfctl storage get</code>'s data source; decommission PR 5e).
+         *
+         * @param s3GatewayEndpoint the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder s3GatewayEndpoint(String s3GatewayEndpoint) {
+            this.s3GatewayEndpoint = JsonField.ofNullable(s3GatewayEndpoint);
             return this;
         }
 

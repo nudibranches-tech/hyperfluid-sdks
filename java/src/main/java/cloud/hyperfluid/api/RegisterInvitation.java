@@ -9,6 +9,7 @@ import cloud.hyperfluid.models.RegisterInvitationRequest;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -75,7 +76,8 @@ public final class RegisterInvitation {
                         .addPathSegment(Utils.pathSegment("token", token))
                         .addPathSegments("register")
                         .build();
-        return client.call("POST", url)
+        return client.withSecurity(List.of())
+                .call("POST", url)
                 .json(registerInvitationRequest)
                 .errors(
                         cloud.hyperfluid.models.ApiErrorBody.class,

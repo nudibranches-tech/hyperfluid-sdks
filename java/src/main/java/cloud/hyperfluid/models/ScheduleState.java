@@ -37,6 +37,9 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class ScheduleState {
+    @JsonProperty("alert_on_failure")
+    private Boolean alertOnFailure;
+
     @JsonProperty("consecutive_failures")
     private Integer consecutiveFailures;
 
@@ -75,6 +78,7 @@ public final class ScheduleState {
     private ScheduleState() {}
 
     private ScheduleState(Builder builder) {
+        this.alertOnFailure = builder.alertOnFailure;
         this.consecutiveFailures = builder.consecutiveFailures;
         this.cron = builder.cron;
         this.lastError = builder.lastError;
@@ -103,6 +107,7 @@ public final class ScheduleState {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.alertOnFailure = alertOnFailure;
         builder.consecutiveFailures = consecutiveFailures;
         builder.cron = cron;
         builder.lastError = lastError;
@@ -114,6 +119,16 @@ public final class ScheduleState {
         builder.suspended = suspended;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Whether the query has its default "keeps failing" alert rule. The rule itself lives on the
+     * Alerting page, where it can be tuned.
+     *
+     * @return the value, never null
+     */
+    public Boolean alertOnFailure() {
+        return Utils.required(alertOnFailure, "alert_on_failure");
     }
 
     /**
@@ -254,7 +269,8 @@ public final class ScheduleState {
             return false;
         }
         ScheduleState that = (ScheduleState) o;
-        return Objects.equals(consecutiveFailures, that.consecutiveFailures)
+        return Objects.equals(alertOnFailure, that.alertOnFailure)
+                && Objects.equals(consecutiveFailures, that.consecutiveFailures)
                 && Objects.equals(cron, that.cron)
                 && Objects.equals(lastError, that.lastError)
                 && Objects.equals(lastRunAt, that.lastRunAt)
@@ -269,6 +285,7 @@ public final class ScheduleState {
     @Override
     public int hashCode() {
         return Objects.hash(
+                alertOnFailure,
                 consecutiveFailures,
                 cron,
                 lastError,
@@ -284,7 +301,9 @@ public final class ScheduleState {
     @Override
     public String toString() {
         return "ScheduleState{"
-                + "consecutiveFailures="
+                + "alertOnFailure="
+                + alertOnFailure
+                + ", consecutiveFailures="
                 + consecutiveFailures
                 + ", cron="
                 + cron
@@ -309,6 +328,7 @@ public final class ScheduleState {
 
     /** Builds {@link ScheduleState}. */
     public static final class Builder {
+        private Boolean alertOnFailure;
         private Integer consecutiveFailures;
         private String cron;
         private JsonField<String> lastError = JsonField.missing();
@@ -321,6 +341,18 @@ public final class ScheduleState {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Whether the query has its default "keeps failing" alert rule. The rule itself lives on
+         * the Alerting page, where it can be tuned.
+         *
+         * @param alertOnFailure the value
+         * @return this builder
+         */
+        public Builder alertOnFailure(Boolean alertOnFailure) {
+            this.alertOnFailure = alertOnFailure;
+            return this;
+        }
 
         /**
          * Consecutive scheduled-run failures, reset to 0 on a successful run. Lets the UI
@@ -492,6 +524,7 @@ public final class ScheduleState {
          * @throws IllegalStateException when a required property is not set
          */
         public ScheduleState build() {
+            Utils.checkRequired(alertOnFailure, "alert_on_failure");
             Utils.checkRequired(consecutiveFailures, "consecutive_failures");
             Utils.checkRequired(cron, "cron");
             Utils.checkRequired(suspended, "suspended");

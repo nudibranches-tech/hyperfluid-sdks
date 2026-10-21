@@ -222,9 +222,9 @@ public final class CreateDevWorkstationRequest {
     }
 
     /**
-     * Provider-qualified opencode model id the agent defaults to, e.g. <code>deepseek/deepseek-chat
-     * </code> or <code>anthropic/claude-3.5-sonnet</code>. When omitted, the workstation
-     * entrypoint's curated default for the provider applies.
+     * Provider-qualified opencode model id the agent defaults to, e.g. <code>
+     * &lt;provider&gt;/&lt;model&gt;</code>. When omitted, the workstation entrypoint's curated
+     * default for the provider applies.
      *
      * @return the value, empty when unset or null
      */
@@ -647,8 +647,8 @@ public final class CreateDevWorkstationRequest {
 
         /**
          * Provider-qualified opencode model id the agent defaults to, e.g. <code>
-         * deepseek/deepseek-chat</code> or <code>anthropic/claude-3.5-sonnet</code>. When omitted,
-         * the workstation entrypoint's curated default for the provider applies.
+         * &lt;provider&gt;/&lt;model&gt;</code>. When omitted, the workstation entrypoint's curated
+         * default for the provider applies.
          *
          * @param inferenceModel the value, null to send an explicit {@code null}
          * @return this builder

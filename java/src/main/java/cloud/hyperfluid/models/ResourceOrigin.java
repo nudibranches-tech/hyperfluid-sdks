@@ -78,7 +78,7 @@ public final class ResourceOrigin {
     }
 
     /**
-     * Extensible controller type: app_template, system, airflow, dagster, etc.
+     * Extensible controller type: app_template, system, airflow, etc.
      *
      * @return the value, never null
      */
@@ -169,7 +169,7 @@ public final class ResourceOrigin {
         }
 
         /**
-         * Extensible controller type: app_template, system, airflow, dagster, etc.
+         * Extensible controller type: app_template, system, airflow, etc.
          *
          * @param sourceType the value
          * @return this builder

@@ -5,10 +5,12 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
+import cloud.hyperfluid.models.CatalogModel;
 import cloud.hyperfluid.models.ModelCatalogResponse;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -43,9 +45,9 @@ public final class ModelCatalog {
      * The models this organization may add, cheapest first.
      *
      * @param organizationId the {@code organization_id} path parameter
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ModelCatalogResponse retrieve(final UUID organizationId) {
+    public ModelCatalogRetrievePage retrieve(final UUID organizationId) {
         return retrieve(organizationId, ModelCatalogRetrieveOptions.none(), RequestOptions.none());
     }
 
@@ -54,9 +56,9 @@ public final class ModelCatalog {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ModelCatalogResponse retrieve(
+    public ModelCatalogRetrievePage retrieve(
             final UUID organizationId, final ModelCatalogRetrieveOptions options) {
         return retrieve(organizationId, options, RequestOptions.none());
     }
@@ -66,9 +68,9 @@ public final class ModelCatalog {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ModelCatalogResponse retrieve(
+    public ModelCatalogRetrievePage retrieve(
             final UUID organizationId, final RequestOptions requestOptions) {
         return retrieve(organizationId, ModelCatalogRetrieveOptions.none(), requestOptions);
     }
@@ -79,13 +81,17 @@ public final class ModelCatalog {
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ModelCatalogResponse retrieve(
+    public ModelCatalogRetrievePage retrieve(
             final UUID organizationId,
             final ModelCatalogRetrieveOptions options,
             final RequestOptions requestOptions) {
-        return exchangeRetrieve(organizationId, options, requestOptions).send();
+        return pageOfRetrieve(
+                exchangeRetrieve(organizationId, options, requestOptions).send(),
+                organizationId,
+                options,
+                requestOptions);
     }
 
     HyperfluidHttpClient.Exchange<ModelCatalogResponse> exchangeRetrieve(
@@ -123,9 +129,46 @@ public final class ModelCatalog {
             url.addQueryParameter("offset", Utils.serializeQueryParam(value4));
         }
         return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)
                 .returning(ModelCatalogResponse.class);
+    }
+
+    private ModelCatalogRetrievePage pageOfRetrieve(
+            ModelCatalogResponse response,
+            final UUID organizationId,
+            final ModelCatalogRetrieveOptions options,
+            final RequestOptions requestOptions) {
+        List<CatalogModel> items = itemsOfRetrieve(response);
+        Long next = nextOfRetrieve(response, items, options.offset().orElse(0L));
+        return new ModelCatalogRetrievePage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                retrieve(
+                                        organizationId,
+                                        options.toBuilder().offset(next).build(),
+                                        requestOptions));
+    }
+
+    static List<CatalogModel> itemsOfRetrieve(ModelCatalogResponse response) {
+        return Utils.optional(response.models()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfRetrieve(
+            ModelCatalogResponse response, List<CatalogModel> items, Long current) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        Long next = current + items.size();
+        long total = Utils.optional(response.total()).map(Number::longValue).orElse(Long.MAX_VALUE);
+        if (next >= total) {
+            return null;
+        }
+        return next;
     }
 
     /** The operations, returning the status and headers along with the body. */
@@ -136,9 +179,9 @@ public final class ModelCatalog {
          * The models this organization may add, cheapest first.
          *
          * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ModelCatalogResponse> retrieve(final UUID organizationId) {
+        public ApiResponse<ModelCatalogRetrievePage> retrieve(final UUID organizationId) {
             return retrieve(
                     organizationId, ModelCatalogRetrieveOptions.none(), RequestOptions.none());
         }
@@ -148,9 +191,9 @@ public final class ModelCatalog {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ModelCatalogResponse> retrieve(
+        public ApiResponse<ModelCatalogRetrievePage> retrieve(
                 final UUID organizationId, final ModelCatalogRetrieveOptions options) {
             return retrieve(organizationId, options, RequestOptions.none());
         }
@@ -160,9 +203,9 @@ public final class ModelCatalog {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ModelCatalogResponse> retrieve(
+        public ApiResponse<ModelCatalogRetrievePage> retrieve(
                 final UUID organizationId, final RequestOptions requestOptions) {
             return retrieve(organizationId, ModelCatalogRetrieveOptions.none(), requestOptions);
         }
@@ -173,15 +216,18 @@ public final class ModelCatalog {
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ModelCatalogResponse> retrieve(
+        public ApiResponse<ModelCatalogRetrievePage> retrieve(
                 final UUID organizationId,
                 final ModelCatalogRetrieveOptions options,
                 final RequestOptions requestOptions) {
-            return ModelCatalog.this
-                    .exchangeRetrieve(organizationId, options, requestOptions)
-                    .sendRaw();
+            ApiResponse<ModelCatalogResponse> response =
+                    exchangeRetrieve(organizationId, options, requestOptions).sendRaw();
+            return new ApiResponse<>(
+                    response.statusCode(),
+                    response.headers(),
+                    pageOfRetrieve(response.body(), organizationId, options, requestOptions));
         }
     }
 }

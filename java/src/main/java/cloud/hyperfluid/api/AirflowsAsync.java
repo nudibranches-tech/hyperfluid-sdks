@@ -4,7 +4,6 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.AirflowCrdSpecResponse;
-import cloud.hyperfluid.models.AirflowPodResponse;
 import cloud.hyperfluid.models.AirflowResponse;
 import cloud.hyperfluid.models.CreateAirflowCrdRequestBody;
 import cloud.hyperfluid.models.PatchAirflowCrdRequestBody;
@@ -23,6 +22,8 @@ public final class AirflowsAsync {
     private final Airflows sync;
     private final WithRawResponse withRawResponse;
 
+    private final AirflowsPodsAsync pods;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -31,6 +32,8 @@ public final class AirflowsAsync {
     public AirflowsAsync(Airflows sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.pods = new AirflowsPodsAsync(sync.pods());
     }
 
     /**
@@ -40,6 +43,15 @@ public final class AirflowsAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code pods} operations.
+     *
+     * @return the operations
+     */
+    public AirflowsPodsAsync pods() {
+        return pods;
     }
 
     /**
@@ -211,113 +223,6 @@ public final class AirflowsAsync {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<AirflowPodResponse>> listPods(
-            final UUID organizationId, final UUID instanceId) {
-        return listPods(organizationId, instanceId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<AirflowPodResponse>> listPods(
-            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
-        return sync.exchangeListPods(organizationId, instanceId, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<EventStream<SseEvent>> listPodLogs(
-            final UUID organizationId, final UUID instanceId, final String podName) {
-        return listPodLogs(
-                organizationId,
-                instanceId,
-                podName,
-                AirflowsListPodLogsOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @param options the optional parameters
-     * @return the response body, once received
-     */
-    public CompletableFuture<EventStream<SseEvent>> listPodLogs(
-            final UUID organizationId,
-            final UUID instanceId,
-            final String podName,
-            final AirflowsListPodLogsOptions options) {
-        return listPodLogs(organizationId, instanceId, podName, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<EventStream<SseEvent>> listPodLogs(
-            final UUID organizationId,
-            final UUID instanceId,
-            final String podName,
-            final RequestOptions requestOptions) {
-        return listPodLogs(
-                organizationId,
-                instanceId,
-                podName,
-                AirflowsListPodLogsOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<EventStream<SseEvent>> listPodLogs(
-            final UUID organizationId,
-            final UUID instanceId,
-            final String podName,
-            final AirflowsListPodLogsOptions options,
-            final RequestOptions requestOptions) {
-        return sync.exchangeListPodLogs(
-                        organizationId, instanceId, podName, options, requestOptions)
-                .sendAsync();
-    }
-
-    /**
      * {@code POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/restart}.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -404,6 +309,15 @@ public final class AirflowsAsync {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code pods} operations.
+         *
+         * @return the operations
+         */
+        public AirflowsPodsAsync.WithRawResponse pods() {
+            return AirflowsAsync.this.pods.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/organizations/{organization_id}/airflows/{instance_id}}.
@@ -585,115 +499,6 @@ public final class AirflowsAsync {
                 final AirflowsListLogsOptions options,
                 final RequestOptions requestOptions) {
             return sync.exchangeListLogs(organizationId, instanceId, options, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<AirflowPodResponse>>> listPods(
-                final UUID organizationId, final UUID instanceId) {
-            return listPods(organizationId, instanceId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<AirflowPodResponse>>> listPods(
-                final UUID organizationId,
-                final UUID instanceId,
-                final RequestOptions requestOptions) {
-            return sync.exchangeListPods(organizationId, instanceId, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<EventStream<SseEvent>>> listPodLogs(
-                final UUID organizationId, final UUID instanceId, final String podName) {
-            return listPodLogs(
-                    organizationId,
-                    instanceId,
-                    podName,
-                    AirflowsListPodLogsOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<EventStream<SseEvent>>> listPodLogs(
-                final UUID organizationId,
-                final UUID instanceId,
-                final String podName,
-                final AirflowsListPodLogsOptions options) {
-            return listPodLogs(organizationId, instanceId, podName, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<EventStream<SseEvent>>> listPodLogs(
-                final UUID organizationId,
-                final UUID instanceId,
-                final String podName,
-                final RequestOptions requestOptions) {
-            return listPodLogs(
-                    organizationId,
-                    instanceId,
-                    podName,
-                    AirflowsListPodLogsOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<EventStream<SseEvent>>> listPodLogs(
-                final UUID organizationId,
-                final UUID instanceId,
-                final String podName,
-                final AirflowsListPodLogsOptions options,
-                final RequestOptions requestOptions) {
-            return sync.exchangeListPodLogs(
-                            organizationId, instanceId, podName, options, requestOptions)
                     .sendRawAsync();
         }
 

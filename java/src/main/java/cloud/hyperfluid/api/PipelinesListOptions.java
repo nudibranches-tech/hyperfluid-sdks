@@ -94,7 +94,9 @@ public final class PipelinesListOptions {
 
     /**
      * Restrict to one harbor of this organization (exact match). Absent matches every pipeline in
-     * the org.
+     * the org. The request is authorized against this harbor when it is given and against the whole
+     * organization when it is not, so a grant scoped to one harbor admits only a request that names
+     * that harbor.
      *
      * @return the value, empty when unset
      */
@@ -195,7 +197,9 @@ public final class PipelinesListOptions {
 
         /**
          * Restrict to one harbor of this organization (exact match). Absent matches every pipeline
-         * in the org.
+         * in the org. The request is authorized against this harbor when it is given and against
+         * the whole organization when it is not, so a grant scoped to one harbor admits only a
+         * request that names that harbor.
          *
          * @param harborId the value, null to leave it out
          * @return this builder

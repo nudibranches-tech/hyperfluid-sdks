@@ -107,11 +107,11 @@ public final class HfKeyValueCaches {
      * @param createHfKeyValueCacheCrdRequestBody the request body
      * @return the response body
      */
-    public HfKeyValueCacheResponse createHfKeyValueCacheCrd(
+    public HfKeyValueCacheResponse createCrd(
             final UUID organizationId,
             final UUID harborId,
             final CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody) {
-        return createHfKeyValueCacheCrd(
+        return createCrd(
                 organizationId,
                 harborId,
                 createHfKeyValueCacheCrdRequestBody,
@@ -128,12 +128,12 @@ public final class HfKeyValueCaches {
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body
      */
-    public HfKeyValueCacheResponse createHfKeyValueCacheCrd(
+    public HfKeyValueCacheResponse createCrd(
             final UUID organizationId,
             final UUID harborId,
             final CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody,
             final RequestOptions requestOptions) {
-        return exchangeCreateHfKeyValueCacheCrd(
+        return exchangeCreateCrd(
                         organizationId,
                         harborId,
                         createHfKeyValueCacheCrdRequestBody,
@@ -141,7 +141,7 @@ public final class HfKeyValueCaches {
                 .send();
     }
 
-    HyperfluidHttpClient.Exchange<HfKeyValueCacheResponse> exchangeCreateHfKeyValueCacheCrd(
+    HyperfluidHttpClient.Exchange<HfKeyValueCacheResponse> exchangeCreateCrd(
             final UUID organizationId,
             final UUID harborId,
             final CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody,
@@ -449,11 +449,11 @@ public final class HfKeyValueCaches {
          * @param createHfKeyValueCacheCrdRequestBody the request body
          * @return the status, headers and body
          */
-        public ApiResponse<HfKeyValueCacheResponse> createHfKeyValueCacheCrd(
+        public ApiResponse<HfKeyValueCacheResponse> createCrd(
                 final UUID organizationId,
                 final UUID harborId,
                 final CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody) {
-            return createHfKeyValueCacheCrd(
+            return createCrd(
                     organizationId,
                     harborId,
                     createHfKeyValueCacheCrdRequestBody,
@@ -470,13 +470,13 @@ public final class HfKeyValueCaches {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<HfKeyValueCacheResponse> createHfKeyValueCacheCrd(
+        public ApiResponse<HfKeyValueCacheResponse> createCrd(
                 final UUID organizationId,
                 final UUID harborId,
                 final CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody,
                 final RequestOptions requestOptions) {
             return HfKeyValueCaches.this
-                    .exchangeCreateHfKeyValueCacheCrd(
+                    .exchangeCreateCrd(
                             organizationId,
                             harborId,
                             createHfKeyValueCacheCrdRequestBody,

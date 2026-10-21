@@ -47,6 +47,10 @@ public final class QuotaResourceType implements ToQueryParam {
     public static final QuotaResourceType NEXTFLOW_ENVIRONMENT =
             new QuotaResourceType("nextflow_environment", Value.NEXTFLOW_ENVIRONMENT);
 
+    /** The value {@code "virtual_machine"}. */
+    public static final QuotaResourceType VIRTUAL_MACHINE =
+            new QuotaResourceType("virtual_machine", Value.VIRTUAL_MACHINE);
+
     private static final Map<String, QuotaResourceType> constants =
             Map.ofEntries(
                     Map.entry("harbor", HARBOR),
@@ -57,7 +61,8 @@ public final class QuotaResourceType implements ToQueryParam {
                     Map.entry("api_key", API_KEY),
                     Map.entry("service_account", SERVICE_ACCOUNT),
                     Map.entry("kafka_service", KAFKA_SERVICE),
-                    Map.entry("nextflow_environment", NEXTFLOW_ENVIRONMENT));
+                    Map.entry("nextflow_environment", NEXTFLOW_ENVIRONMENT),
+                    Map.entry("virtual_machine", VIRTUAL_MACHINE));
 
     private final String value;
     private final Value variant;
@@ -162,7 +167,9 @@ public final class QuotaResourceType implements ToQueryParam {
         /** The {@code KAFKA_SERVICE} constant. */
         KAFKA_SERVICE,
         /** The {@code NEXTFLOW_ENVIRONMENT} constant. */
-        NEXTFLOW_ENVIRONMENT
+        NEXTFLOW_ENVIRONMENT,
+        /** The {@code VIRTUAL_MACHINE} constant. */
+        VIRTUAL_MACHINE
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -185,6 +192,8 @@ public final class QuotaResourceType implements ToQueryParam {
         KAFKA_SERVICE,
         /** The {@code NEXTFLOW_ENVIRONMENT} constant. */
         NEXTFLOW_ENVIRONMENT,
+        /** The {@code VIRTUAL_MACHINE} constant. */
+        VIRTUAL_MACHINE,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

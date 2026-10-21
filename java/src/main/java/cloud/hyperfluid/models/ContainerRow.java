@@ -44,6 +44,9 @@ public final class ContainerRow {
     @JsonProperty("init_container")
     private Boolean initContainer;
 
+    @JsonProperty("internal")
+    private Boolean internal;
+
     @JsonProperty("last_termination_exit_code")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> lastTerminationExitCode = JsonField.missing();
@@ -89,6 +92,7 @@ public final class ContainerRow {
         this.imageDigest = builder.imageDigest;
         this.imageRef = builder.imageRef;
         this.initContainer = builder.initContainer;
+        this.internal = builder.internal;
         this.lastTerminationExitCode = builder.lastTerminationExitCode;
         this.lastTerminationReason = builder.lastTerminationReason;
         this.node = builder.node;
@@ -122,6 +126,7 @@ public final class ContainerRow {
         builder.imageDigest = imageDigest;
         builder.imageRef = imageRef;
         builder.initContainer = initContainer;
+        builder.internal = internal;
         builder.lastTerminationExitCode = lastTerminationExitCode;
         builder.lastTerminationReason = lastTerminationReason;
         builder.node = node;
@@ -170,6 +175,17 @@ public final class ContainerRow {
      */
     public Boolean initContainer() {
         return Utils.required(initContainer, "init_container");
+    }
+
+    /**
+     * Platform machinery rather than the organization's own container. Always <code>false</code> in
+     * an organization-facing response (those rows are filtered out, see [<code>Audience</code>]);
+     * the cockpit renders it as a badge.
+     *
+     * @return the value, never null
+     */
+    public Boolean internal() {
+        return Utils.required(internal, "internal");
     }
 
     /**
@@ -294,6 +310,7 @@ public final class ContainerRow {
                 && Objects.equals(imageDigest, that.imageDigest)
                 && Objects.equals(imageRef, that.imageRef)
                 && Objects.equals(initContainer, that.initContainer)
+                && Objects.equals(internal, that.internal)
                 && Objects.equals(lastTerminationExitCode, that.lastTerminationExitCode)
                 && Objects.equals(lastTerminationReason, that.lastTerminationReason)
                 && Objects.equals(node, that.node)
@@ -314,6 +331,7 @@ public final class ContainerRow {
                 imageDigest,
                 imageRef,
                 initContainer,
+                internal,
                 lastTerminationExitCode,
                 lastTerminationReason,
                 node,
@@ -338,6 +356,8 @@ public final class ContainerRow {
                 + imageRef
                 + ", initContainer="
                 + initContainer
+                + ", internal="
+                + internal
                 + ", lastTerminationExitCode="
                 + lastTerminationExitCode
                 + ", lastTerminationReason="
@@ -369,6 +389,7 @@ public final class ContainerRow {
         private JsonField<String> imageDigest = JsonField.missing();
         private String imageRef;
         private Boolean initContainer;
+        private Boolean internal;
         private JsonField<Integer> lastTerminationExitCode = JsonField.missing();
         private JsonField<String> lastTerminationReason = JsonField.missing();
         private JsonField<String> node = JsonField.missing();
@@ -424,6 +445,19 @@ public final class ContainerRow {
          */
         public Builder initContainer(Boolean initContainer) {
             this.initContainer = initContainer;
+            return this;
+        }
+
+        /**
+         * Platform machinery rather than the organization's own container. Always <code>false
+         * </code> in an organization-facing response (those rows are filtered out, see [<code>
+         * Audience</code>]); the cockpit renders it as a badge.
+         *
+         * @param internal the value
+         * @return this builder
+         */
+        public Builder internal(Boolean internal) {
+            this.internal = internal;
             return this;
         }
 
@@ -581,6 +615,7 @@ public final class ContainerRow {
             Utils.checkRequired(container, "container");
             Utils.checkRequired(imageRef, "image_ref");
             Utils.checkRequired(initContainer, "init_container");
+            Utils.checkRequired(internal, "internal");
             Utils.checkRequired(pod, "pod");
             Utils.checkRequired(podPhase, "pod_phase");
             Utils.checkRequired(ready, "ready");

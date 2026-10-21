@@ -31,6 +31,9 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class PersistenceResponse {
+    @JsonProperty("access")
+    private PersistenceAccess access;
+
     @JsonProperty("mount_path")
     private String mountPath;
 
@@ -49,6 +52,7 @@ public final class PersistenceResponse {
     private PersistenceResponse() {}
 
     private PersistenceResponse(Builder builder) {
+        this.access = builder.access;
         this.mountPath = builder.mountPath;
         this.name = builder.name;
         this.size = builder.size;
@@ -72,12 +76,22 @@ public final class PersistenceResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.access = access;
         builder.mountPath = mountPath;
         builder.name = name;
         builder.size = size;
         builder.storageClass = storageClass;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code access} property.
+     *
+     * @return the value, never null
+     */
+    public PersistenceAccess access() {
+        return Utils.required(access, "access");
     }
 
     /**
@@ -144,7 +158,8 @@ public final class PersistenceResponse {
             return false;
         }
         PersistenceResponse that = (PersistenceResponse) o;
-        return Objects.equals(mountPath, that.mountPath)
+        return Objects.equals(access, that.access)
+                && Objects.equals(mountPath, that.mountPath)
                 && Objects.equals(name, that.name)
                 && Objects.equals(size, that.size)
                 && Objects.equals(storageClass, that.storageClass)
@@ -153,13 +168,15 @@ public final class PersistenceResponse {
 
     @Override
     public int hashCode() {
-        return Objects.hash(mountPath, name, size, storageClass, additionalProperties);
+        return Objects.hash(access, mountPath, name, size, storageClass, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "PersistenceResponse{"
-                + "mountPath="
+                + "access="
+                + access
+                + ", mountPath="
                 + mountPath
                 + ", name="
                 + name
@@ -174,6 +191,7 @@ public final class PersistenceResponse {
 
     /** Builds {@link PersistenceResponse}. */
     public static final class Builder {
+        private PersistenceAccess access;
         private String mountPath;
         private String name;
         private String size;
@@ -181,6 +199,17 @@ public final class PersistenceResponse {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code access} property.
+         *
+         * @param access the value
+         * @return this builder
+         */
+        public Builder access(PersistenceAccess access) {
+            this.access = access;
+            return this;
+        }
 
         /**
          * The {@code mount_path} property.
@@ -267,6 +296,7 @@ public final class PersistenceResponse {
          * @throws IllegalStateException when a required property is not set
          */
         public PersistenceResponse build() {
+            Utils.checkRequired(access, "access");
             Utils.checkRequired(mountPath, "mount_path");
             Utils.checkRequired(name, "name");
             Utils.checkRequired(size, "size");

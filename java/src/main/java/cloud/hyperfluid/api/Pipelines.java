@@ -5,24 +5,16 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
+import cloud.hyperfluid.models.CountRefRequest;
 import cloud.hyperfluid.models.CreatePipelineRequestV2;
 import cloud.hyperfluid.models.CreateRefRequest;
-import cloud.hyperfluid.models.GetRunResponse;
-import cloud.hyperfluid.models.ListRunsResponse;
-import cloud.hyperfluid.models.LogLevel;
-import cloud.hyperfluid.models.LogStream;
-import cloud.hyperfluid.models.MetricsRange;
 import cloud.hyperfluid.models.PipelineDetailResponse;
 import cloud.hyperfluid.models.PipelineResponseData;
-import cloud.hyperfluid.models.PipelineStats;
 import cloud.hyperfluid.models.PipelineStatusFilter;
 import cloud.hyperfluid.models.PipelinesPage;
-import cloud.hyperfluid.models.PipelinesStats;
 import cloud.hyperfluid.models.Ref;
 import cloud.hyperfluid.models.RefStatus;
 import cloud.hyperfluid.models.RefreshCredentialsSummary;
-import cloud.hyperfluid.models.ResourceLogsResponse;
-import cloud.hyperfluid.models.SearchMode;
 import cloud.hyperfluid.models.TestImapConnectionRequest;
 import cloud.hyperfluid.models.TestImapConnectionResponse;
 import cloud.hyperfluid.models.UpdatePipelineConfigRequest;
@@ -46,6 +38,10 @@ public final class Pipelines {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final PipelinesRuns runs;
+
+    private final PipelinesStatsApi stats;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -54,6 +50,10 @@ public final class Pipelines {
     public Pipelines(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.runs = new PipelinesRuns(client);
+
+        this.stats = new PipelinesStatsApi(client);
     }
 
     /**
@@ -66,12 +66,30 @@ public final class Pipelines {
     }
 
     /**
+     * The {@code runs} operations.
+     *
+     * @return the operations
+     */
+    public PipelinesRuns runs() {
+        return runs;
+    }
+
+    /**
+     * The {@code stats} operations.
+     *
+     * @return the operations
+     */
+    public PipelinesStatsApi stats() {
+        return stats;
+    }
+
+    /**
      * {@code GET /api/v1/organizations/{organization_id}/pipelines}.
      *
      * @param organizationId the {@code organization_id} path parameter
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public PipelinesPage list(final UUID organizationId) {
+    public PipelinesListPage list(final UUID organizationId) {
         return list(organizationId, PipelinesListOptions.none(), RequestOptions.none());
     }
 
@@ -80,9 +98,9 @@ public final class Pipelines {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public PipelinesPage list(final UUID organizationId, final PipelinesListOptions options) {
+    public PipelinesListPage list(final UUID organizationId, final PipelinesListOptions options) {
         return list(organizationId, options, RequestOptions.none());
     }
 
@@ -91,9 +109,9 @@ public final class Pipelines {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public PipelinesPage list(final UUID organizationId, final RequestOptions requestOptions) {
+    public PipelinesListPage list(final UUID organizationId, final RequestOptions requestOptions) {
         return list(organizationId, PipelinesListOptions.none(), requestOptions);
     }
 
@@ -103,13 +121,17 @@ public final class Pipelines {
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public PipelinesPage list(
+    public PipelinesListPage list(
             final UUID organizationId,
             final PipelinesListOptions options,
             final RequestOptions requestOptions) {
-        return exchangeList(organizationId, options, requestOptions).send();
+        return pageOfList(
+                exchangeList(organizationId, options, requestOptions).send(),
+                organizationId,
+                options,
+                requestOptions);
     }
 
     HyperfluidHttpClient.Exchange<PipelinesPage> exchangeList(
@@ -156,83 +178,35 @@ public final class Pipelines {
                 .returning(PipelinesPage.class);
     }
 
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @return the response body
-     */
-    public PipelinesStats getPipelinesStats(final UUID organizationId) {
-        return getPipelinesStats(
-                organizationId, PipelinesGetPipelinesStatsOptions.none(), RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public PipelinesStats getPipelinesStats(
-            final UUID organizationId, final PipelinesGetPipelinesStatsOptions options) {
-        return getPipelinesStats(organizationId, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public PipelinesStats getPipelinesStats(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        return getPipelinesStats(
-                organizationId, PipelinesGetPipelinesStatsOptions.none(), requestOptions);
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public PipelinesStats getPipelinesStats(
+    private PipelinesListPage pageOfList(
+            PipelinesPage response,
             final UUID organizationId,
-            final PipelinesGetPipelinesStatsOptions options,
+            final PipelinesListOptions options,
             final RequestOptions requestOptions) {
-        return exchangeGetPipelinesStats(organizationId, options, requestOptions).send();
+        List<PipelineResponseData> items = itemsOfList(response);
+        Long next = nextOfList(response, items, options.page().orElse(0L));
+        return new PipelinesListPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                list(
+                                        organizationId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
     }
 
-    HyperfluidHttpClient.Exchange<PipelinesStats> exchangeGetPipelinesStats(
-            final UUID organizationId,
-            final PipelinesGetPipelinesStatsOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("pipelines/stats");
-        UUID value1 = options.harborId().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("harbor_id", Utils.serializeQueryParam(value1));
+    static List<PipelineResponseData> itemsOfList(PipelinesPage response) {
+        return Utils.optional(response.data()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfList(PipelinesPage response, List<PipelineResponseData> items, Long current) {
+        if (items.isEmpty()) {
+            return null;
         }
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returning(PipelinesStats.class);
+        return current + 1;
     }
 
     /**
@@ -386,7 +360,7 @@ public final class Pipelines {
                                                 "pipeline_id", pipelineId, "simple", false)))
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -449,7 +423,7 @@ public final class Pipelines {
                         .build();
         return client.call("PATCH", url)
                 .json(updatePipelineRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -542,7 +516,9 @@ public final class Pipelines {
      * <p>Returns: - <code>200</code> with the per-connection backing sources on success - <code>404
      * </code> if neither the DB row nor the CRD for the pipeline exists - <code>409</code> if the
      * pipeline currently has a run in <code>Running</code> status — swapping creds out from under a
-     * running task would corrupt the in-flight transfer
+     * running task would corrupt the in-flight transfer - <code>409</code> if the pipeline's CR
+     * runs outside its environment's namespace, where no refresh can reach it; deleting the
+     * pipeline and creating it again can
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param pipelineId the {@code pipeline_id} path parameter
@@ -562,7 +538,9 @@ public final class Pipelines {
      * <p>Returns: - <code>200</code> with the per-connection backing sources on success - <code>404
      * </code> if neither the DB row nor the CRD for the pipeline exists - <code>409</code> if the
      * pipeline currently has a run in <code>Running</code> status — swapping creds out from under a
-     * running task would corrupt the in-flight transfer
+     * running task would corrupt the in-flight transfer - <code>409</code> if the pipeline's CR
+     * runs outside its environment's namespace, where no refresh can reach it; deleting the
+     * pipeline and creating it again can
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param pipelineId the {@code pipeline_id} path parameter
@@ -766,366 +744,9 @@ public final class Pipelines {
                         .addPathSegments("resume")
                         .build();
         return client.call("POST", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
                 .options(requestOptions)
                 .returningNothing();
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @return the response body
-     */
-    public ListRunsResponse listRuns(final UUID organizationId, final UUID pipelineId) {
-        return listRuns(organizationId, pipelineId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public ListRunsResponse listRuns(
-            final UUID organizationId, final UUID pipelineId, final RequestOptions requestOptions) {
-        return exchangeListRuns(organizationId, pipelineId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<ListRunsResponse> exchangeListRuns(
-            final UUID organizationId, final UUID pipelineId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(pipelineId, "pipeline_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("pipelines")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "pipeline_id",
-                                        Utils.encodePathParam(
-                                                "pipeline_id", pipelineId, "simple", false)))
-                        .addPathSegments("runs")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
-                .options(requestOptions)
-                .returning(ListRunsResponse.class);
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @return the response body
-     */
-    public GetRunResponse retrieveRun(
-            final UUID organizationId, final UUID pipelineId, final UUID runId) {
-        return retrieveRun(organizationId, pipelineId, runId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public GetRunResponse retrieveRun(
-            final UUID organizationId,
-            final UUID pipelineId,
-            final UUID runId,
-            final RequestOptions requestOptions) {
-        return exchangeRetrieveRun(organizationId, pipelineId, runId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<GetRunResponse> exchangeRetrieveRun(
-            final UUID organizationId,
-            final UUID pipelineId,
-            final UUID runId,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(pipelineId, "pipeline_id");
-        Objects.requireNonNull(runId, "run_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("pipelines")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "pipeline_id",
-                                        Utils.encodePathParam(
-                                                "pipeline_id", pipelineId, "simple", false)))
-                        .addPathSegments("runs")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "run_id",
-                                        Utils.encodePathParam("run_id", runId, "simple", false)))
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returning(GetRunResponse.class);
-    }
-
-    /**
-     * List the logs of one pipeline run, newest first.
-     *
-     * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly one
-     * pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream</code> and
-     * <code>limit</code> all apply. The query window defaults to the run's own span, so no <code>
-     * range</code> or <code>start</code>/<code>end</code> is needed to read an old run; supplying
-     * both <code>start</code> and <code>end</code> overrides it.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @return the response body
-     */
-    public ResourceLogsResponse listRunLogs(
-            final UUID organizationId, final UUID pipelineId, final UUID runId) {
-        return listRunLogs(
-                organizationId,
-                pipelineId,
-                runId,
-                PipelinesListRunLogsOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * List the logs of one pipeline run, newest first.
-     *
-     * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly one
-     * pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream</code> and
-     * <code>limit</code> all apply. The query window defaults to the run's own span, so no <code>
-     * range</code> or <code>start</code>/<code>end</code> is needed to read an old run; supplying
-     * both <code>start</code> and <code>end</code> overrides it.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public ResourceLogsResponse listRunLogs(
-            final UUID organizationId,
-            final UUID pipelineId,
-            final UUID runId,
-            final PipelinesListRunLogsOptions options) {
-        return listRunLogs(organizationId, pipelineId, runId, options, RequestOptions.none());
-    }
-
-    /**
-     * List the logs of one pipeline run, newest first.
-     *
-     * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly one
-     * pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream</code> and
-     * <code>limit</code> all apply. The query window defaults to the run's own span, so no <code>
-     * range</code> or <code>start</code>/<code>end</code> is needed to read an old run; supplying
-     * both <code>start</code> and <code>end</code> overrides it.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public ResourceLogsResponse listRunLogs(
-            final UUID organizationId,
-            final UUID pipelineId,
-            final UUID runId,
-            final RequestOptions requestOptions) {
-        return listRunLogs(
-                organizationId,
-                pipelineId,
-                runId,
-                PipelinesListRunLogsOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * List the logs of one pipeline run, newest first.
-     *
-     * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-     * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly one
-     * pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream</code> and
-     * <code>limit</code> all apply. The query window defaults to the run's own span, so no <code>
-     * range</code> or <code>start</code>/<code>end</code> is needed to read an old run; supplying
-     * both <code>start</code> and <code>end</code> overrides it.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param runId the {@code run_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public ResourceLogsResponse listRunLogs(
-            final UUID organizationId,
-            final UUID pipelineId,
-            final UUID runId,
-            final PipelinesListRunLogsOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeListRunLogs(organizationId, pipelineId, runId, options, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<ResourceLogsResponse> exchangeListRunLogs(
-            final UUID organizationId,
-            final UUID pipelineId,
-            final UUID runId,
-            final PipelinesListRunLogsOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(pipelineId, "pipeline_id");
-        Objects.requireNonNull(runId, "run_id");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("pipelines")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "pipeline_id",
-                                        Utils.encodePathParam(
-                                                "pipeline_id", pipelineId, "simple", false)))
-                        .addPathSegments("runs")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "run_id",
-                                        Utils.encodePathParam("run_id", runId, "simple", false)))
-                        .addPathSegments("logs");
-        MetricsRange value1 = options.range().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("range", Utils.serializeQueryParam(value1));
-        }
-        String value2 = options.search().orElse(null);
-        if (value2 != null) {
-            url.addQueryParameter("search", value2);
-        }
-        SearchMode value3 = options.searchMode().orElse(null);
-        if (value3 != null) {
-            url.addQueryParameter("search_mode", Utils.serializeQueryParam(value3));
-        }
-        String value4 = options.pod().orElse(null);
-        if (value4 != null) {
-            url.addQueryParameter("pod", value4);
-        }
-        String value5 = options.container().orElse(null);
-        if (value5 != null) {
-            url.addQueryParameter("container", value5);
-        }
-        LogStream value6 = options.stream().orElse(null);
-        if (value6 != null) {
-            url.addQueryParameter("stream", Utils.serializeQueryParam(value6));
-        }
-        LogLevel value7 = options.level().orElse(null);
-        if (value7 != null) {
-            url.addQueryParameter("level", Utils.serializeQueryParam(value7));
-        }
-        Long value8 = options.start().orElse(null);
-        if (value8 != null) {
-            url.addQueryParameter("start", Utils.serializeQueryParam(value8));
-        }
-        Long value9 = options.end().orElse(null);
-        if (value9 != null) {
-            url.addQueryParameter("end", Utils.serializeQueryParam(value9));
-        }
-        Integer value10 = options.limit().orElse(null);
-        if (value10 != null) {
-            url.addQueryParameter("limit", Utils.serializeQueryParam(value10));
-        }
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
-                .options(requestOptions)
-                .returning(ResourceLogsResponse.class);
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @return the response body
-     */
-    public PipelineStats getPipelineStats(final UUID organizationId, final UUID pipelineId) {
-        return getPipelineStats(organizationId, pipelineId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param pipelineId the {@code pipeline_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public PipelineStats getPipelineStats(
-            final UUID organizationId, final UUID pipelineId, final RequestOptions requestOptions) {
-        return exchangeGetPipelineStats(organizationId, pipelineId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<PipelineStats> exchangeGetPipelineStats(
-            final UUID organizationId, final UUID pipelineId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(pipelineId, "pipeline_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("pipelines")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "pipeline_id",
-                                        Utils.encodePathParam(
-                                                "pipeline_id", pipelineId, "simple", false)))
-                        .addPathSegments("stats")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
-                .options(requestOptions)
-                .returning(PipelineStats.class);
     }
 
     /**
@@ -1174,7 +795,7 @@ public final class Pipelines {
                         .addPathSegments("suspend")
                         .build();
         return client.call("POST", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -1225,9 +846,42 @@ public final class Pipelines {
                         .addPathSegments("trigger")
                         .build();
         return client.call("POST", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "409", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
                 .options(requestOptions)
                 .returningNothing();
+    }
+
+    /**
+     * {@code POST /api/v1/refs/count}.
+     *
+     * @param countRefRequest the request body
+     * @return the response body
+     */
+    public String countRefs(final CountRefRequest countRefRequest) {
+        return countRefs(countRefRequest, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/refs/count}.
+     *
+     * @param countRefRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public String countRefs(
+            final CountRefRequest countRefRequest, final RequestOptions requestOptions) {
+        return exchangeCountRefs(countRefRequest, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<String> exchangeCountRefs(
+            final CountRefRequest countRefRequest, final RequestOptions requestOptions) {
+        Objects.requireNonNull(countRefRequest, "body");
+        HttpUrl url = client.newUrlBuilder().addPathSegments("api/v1/refs/count").build();
+        return client.call("POST", url)
+                .json(countRefRequest)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
+                .options(requestOptions)
+                .returningText();
     }
 
     /**
@@ -1465,12 +1119,30 @@ public final class Pipelines {
         private WithRawResponse() {}
 
         /**
+         * The {@code runs} operations.
+         *
+         * @return the operations
+         */
+        public PipelinesRuns.WithRawResponse runs() {
+            return Pipelines.this.runs.withRawResponse();
+        }
+
+        /**
+         * The {@code stats} operations.
+         *
+         * @return the operations
+         */
+        public PipelinesStatsApi.WithRawResponse stats() {
+            return Pipelines.this.stats.withRawResponse();
+        }
+
+        /**
          * {@code GET /api/v1/organizations/{organization_id}/pipelines}.
          *
          * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<PipelinesPage> list(final UUID organizationId) {
+        public ApiResponse<PipelinesListPage> list(final UUID organizationId) {
             return list(organizationId, PipelinesListOptions.none(), RequestOptions.none());
         }
 
@@ -1479,9 +1151,9 @@ public final class Pipelines {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<PipelinesPage> list(
+        public ApiResponse<PipelinesListPage> list(
                 final UUID organizationId, final PipelinesListOptions options) {
             return list(organizationId, options, RequestOptions.none());
         }
@@ -1491,9 +1163,9 @@ public final class Pipelines {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<PipelinesPage> list(
+        public ApiResponse<PipelinesListPage> list(
                 final UUID organizationId, final RequestOptions requestOptions) {
             return list(organizationId, PipelinesListOptions.none(), requestOptions);
         }
@@ -1504,68 +1176,18 @@ public final class Pipelines {
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<PipelinesPage> list(
+        public ApiResponse<PipelinesListPage> list(
                 final UUID organizationId,
                 final PipelinesListOptions options,
                 final RequestOptions requestOptions) {
-            return Pipelines.this.exchangeList(organizationId, options, requestOptions).sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<PipelinesStats> getPipelinesStats(final UUID organizationId) {
-            return getPipelinesStats(
-                    organizationId,
-                    PipelinesGetPipelinesStatsOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<PipelinesStats> getPipelinesStats(
-                final UUID organizationId, final PipelinesGetPipelinesStatsOptions options) {
-            return getPipelinesStats(organizationId, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<PipelinesStats> getPipelinesStats(
-                final UUID organizationId, final RequestOptions requestOptions) {
-            return getPipelinesStats(
-                    organizationId, PipelinesGetPipelinesStatsOptions.none(), requestOptions);
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/stats}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<PipelinesStats> getPipelinesStats(
-                final UUID organizationId,
-                final PipelinesGetPipelinesStatsOptions options,
-                final RequestOptions requestOptions) {
-            return Pipelines.this
-                    .exchangeGetPipelinesStats(organizationId, options, requestOptions)
-                    .sendRaw();
+            ApiResponse<PipelinesPage> response =
+                    exchangeList(organizationId, options, requestOptions).sendRaw();
+            return new ApiResponse<>(
+                    response.statusCode(),
+                    response.headers(),
+                    pageOfList(response.body(), organizationId, options, requestOptions));
         }
 
         /**
@@ -1743,7 +1365,9 @@ public final class Pipelines {
          * <p>Returns: - <code>200</code> with the per-connection backing sources on success -
          * <code>404</code> if neither the DB row nor the CRD for the pipeline exists - <code>409
          * </code> if the pipeline currently has a run in <code>Running</code> status — swapping
-         * creds out from under a running task would corrupt the in-flight transfer
+         * creds out from under a running task would corrupt the in-flight transfer - <code>409
+         * </code> if the pipeline's CR runs outside its environment's namespace, where no refresh
+         * can reach it; deleting the pipeline and creating it again can
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param pipelineId the {@code pipeline_id} path parameter
@@ -1763,7 +1387,9 @@ public final class Pipelines {
          * <p>Returns: - <code>200</code> with the per-connection backing sources on success -
          * <code>404</code> if neither the DB row nor the CRD for the pipeline exists - <code>409
          * </code> if the pipeline currently has a run in <code>Running</code> status — swapping
-         * creds out from under a running task would corrupt the in-flight transfer
+         * creds out from under a running task would corrupt the in-flight transfer - <code>409
+         * </code> if the pipeline's CR runs outside its environment's namespace, where no refresh
+         * can reach it; deleting the pipeline and creating it again can
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param pipelineId the {@code pipeline_id} path parameter
@@ -1877,204 +1503,6 @@ public final class Pipelines {
         }
 
         /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<ListRunsResponse> listRuns(
-                final UUID organizationId, final UUID pipelineId) {
-            return listRuns(organizationId, pipelineId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<ListRunsResponse> listRuns(
-                final UUID organizationId,
-                final UUID pipelineId,
-                final RequestOptions requestOptions) {
-            return Pipelines.this
-                    .exchangeListRuns(organizationId, pipelineId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<GetRunResponse> retrieveRun(
-                final UUID organizationId, final UUID pipelineId, final UUID runId) {
-            return retrieveRun(organizationId, pipelineId, runId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<GetRunResponse> retrieveRun(
-                final UUID organizationId,
-                final UUID pipelineId,
-                final UUID runId,
-                final RequestOptions requestOptions) {
-            return Pipelines.this
-                    .exchangeRetrieveRun(organizationId, pipelineId, runId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * List the logs of one pipeline run, newest first.
-         *
-         * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-         * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly
-         * one pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream
-         * </code> and <code>limit</code> all apply. The query window defaults to the run's own
-         * span, so no <code>range</code> or <code>start</code>/<code>end</code> is needed to read
-         * an old run; supplying both <code>start</code> and <code>end</code> overrides it.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<ResourceLogsResponse> listRunLogs(
-                final UUID organizationId, final UUID pipelineId, final UUID runId) {
-            return listRunLogs(
-                    organizationId,
-                    pipelineId,
-                    runId,
-                    PipelinesListRunLogsOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * List the logs of one pipeline run, newest first.
-         *
-         * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-         * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly
-         * one pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream
-         * </code> and <code>limit</code> all apply. The query window defaults to the run's own
-         * span, so no <code>range</code> or <code>start</code>/<code>end</code> is needed to read
-         * an old run; supplying both <code>start</code> and <code>end</code> overrides it.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<ResourceLogsResponse> listRunLogs(
-                final UUID organizationId,
-                final UUID pipelineId,
-                final UUID runId,
-                final PipelinesListRunLogsOptions options) {
-            return listRunLogs(organizationId, pipelineId, runId, options, RequestOptions.none());
-        }
-
-        /**
-         * List the logs of one pipeline run, newest first.
-         *
-         * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-         * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly
-         * one pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream
-         * </code> and <code>limit</code> all apply. The query window defaults to the run's own
-         * span, so no <code>range</code> or <code>start</code>/<code>end</code> is needed to read
-         * an old run; supplying both <code>start</code> and <code>end</code> overrides it.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<ResourceLogsResponse> listRunLogs(
-                final UUID organizationId,
-                final UUID pipelineId,
-                final UUID runId,
-                final RequestOptions requestOptions) {
-            return listRunLogs(
-                    organizationId,
-                    pipelineId,
-                    runId,
-                    PipelinesListRunLogsOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * List the logs of one pipeline run, newest first.
-         *
-         * <p>Scoped to the pod that executed the run, so the <code>pod</code> query parameter is
-         * accepted (the shared logs parameter set) but **ignored** — the run already pins exactly
-         * one pod. <code>search</code>, <code>level</code>, <code>container</code>, <code>stream
-         * </code> and <code>limit</code> all apply. The query window defaults to the run's own
-         * span, so no <code>range</code> or <code>start</code>/<code>end</code> is needed to read
-         * an old run; supplying both <code>start</code> and <code>end</code> overrides it.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param runId the {@code run_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<ResourceLogsResponse> listRunLogs(
-                final UUID organizationId,
-                final UUID pipelineId,
-                final UUID runId,
-                final PipelinesListRunLogsOptions options,
-                final RequestOptions requestOptions) {
-            return Pipelines.this
-                    .exchangeListRunLogs(organizationId, pipelineId, runId, options, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<PipelineStats> getPipelineStats(
-                final UUID organizationId, final UUID pipelineId) {
-            return getPipelineStats(organizationId, pipelineId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param pipelineId the {@code pipeline_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<PipelineStats> getPipelineStats(
-                final UUID organizationId,
-                final UUID pipelineId,
-                final RequestOptions requestOptions) {
-            return Pipelines.this
-                    .exchangeGetPipelineStats(organizationId, pipelineId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
          * {@code POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/suspend}.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -2128,6 +1556,28 @@ public final class Pipelines {
             return Pipelines.this
                     .exchangeTrigger(organizationId, pipelineId, requestOptions)
                     .sendRaw();
+        }
+
+        /**
+         * {@code POST /api/v1/refs/count}.
+         *
+         * @param countRefRequest the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<String> countRefs(final CountRefRequest countRefRequest) {
+            return countRefs(countRefRequest, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/refs/count}.
+         *
+         * @param countRefRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<String> countRefs(
+                final CountRefRequest countRefRequest, final RequestOptions requestOptions) {
+            return Pipelines.this.exchangeCountRefs(countRefRequest, requestOptions).sendRaw();
         }
 
         /**

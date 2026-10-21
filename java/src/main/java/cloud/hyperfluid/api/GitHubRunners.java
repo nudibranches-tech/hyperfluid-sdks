@@ -89,7 +89,7 @@ public final class GitHubRunners {
                         .addPathSegments("github-connections")
                         .build();
         return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
                 .returning(new TypeReference<List<GithubConnectionResponse>>() {});
     }
@@ -173,7 +173,6 @@ public final class GitHubRunners {
                         cloud.hyperfluid.models.ApiErrorBody.class,
                         "400",
                         "403",
-                        "404",
                         "409",
                         "500",
                         "502")
@@ -332,13 +331,7 @@ public final class GitHubRunners {
                         .addPathSegment(Utils.pathSegment("name", name))
                         .build();
         return client.call("DELETE", url)
-                .errors(
-                        cloud.hyperfluid.models.ApiErrorBody.class,
-                        "400",
-                        "403",
-                        "404",
-                        "409",
-                        "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "409", "500")
                 .options(requestOptions)
                 .returningNothing();
     }

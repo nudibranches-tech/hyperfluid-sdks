@@ -16,6 +16,7 @@ import cloud.hyperfluid.models.UpdateSecretRequestBody;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -50,9 +51,9 @@ public final class Secrets {
      * {@code GET /api/v1/organizations/{organization_id}/secrets}.
      *
      * @param organizationId the {@code organization_id} path parameter
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ListSecretsResponse list(final UUID organizationId) {
+    public SecretsListPage list(final UUID organizationId) {
         return list(organizationId, SecretsListOptions.none(), RequestOptions.none());
     }
 
@@ -61,9 +62,9 @@ public final class Secrets {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ListSecretsResponse list(final UUID organizationId, final SecretsListOptions options) {
+    public SecretsListPage list(final UUID organizationId, final SecretsListOptions options) {
         return list(organizationId, options, RequestOptions.none());
     }
 
@@ -72,10 +73,9 @@ public final class Secrets {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ListSecretsResponse list(
-            final UUID organizationId, final RequestOptions requestOptions) {
+    public SecretsListPage list(final UUID organizationId, final RequestOptions requestOptions) {
         return list(organizationId, SecretsListOptions.none(), requestOptions);
     }
 
@@ -85,13 +85,17 @@ public final class Secrets {
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the page: the response body, its items and the way to the next pages
      */
-    public ListSecretsResponse list(
+    public SecretsListPage list(
             final UUID organizationId,
             final SecretsListOptions options,
             final RequestOptions requestOptions) {
-        return exchangeList(organizationId, options, requestOptions).send();
+        return pageOfList(
+                exchangeList(organizationId, options, requestOptions).send(),
+                organizationId,
+                options,
+                requestOptions);
     }
 
     HyperfluidHttpClient.Exchange<ListSecretsResponse> exchangeList(
@@ -140,6 +144,43 @@ public final class Secrets {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
                 .options(requestOptions)
                 .returning(ListSecretsResponse.class);
+    }
+
+    private SecretsListPage pageOfList(
+            ListSecretsResponse response,
+            final UUID organizationId,
+            final SecretsListOptions options,
+            final RequestOptions requestOptions) {
+        List<SecretMetadataResponse> items = itemsOfList(response);
+        Long next = nextOfList(response, items, options.offset().orElse(0L));
+        return new SecretsListPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                list(
+                                        organizationId,
+                                        options.toBuilder().offset(next).build(),
+                                        requestOptions));
+    }
+
+    static List<SecretMetadataResponse> itemsOfList(ListSecretsResponse response) {
+        return Utils.optional(response.secrets()).orElse(List.of());
+    }
+
+    /** The parameter of the page after {@code response}, null after the last one. */
+    static Long nextOfList(
+            ListSecretsResponse response, List<SecretMetadataResponse> items, Long current) {
+        if (items.isEmpty()) {
+            return null;
+        }
+        Long next = current + items.size();
+        long total = Utils.optional(response.total()).map(Number::longValue).orElse(Long.MAX_VALUE);
+        if (next >= total) {
+            return null;
+        }
+        return next;
     }
 
     /**
@@ -562,9 +603,9 @@ public final class Secrets {
          * {@code GET /api/v1/organizations/{organization_id}/secrets}.
          *
          * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ListSecretsResponse> list(final UUID organizationId) {
+        public ApiResponse<SecretsListPage> list(final UUID organizationId) {
             return list(organizationId, SecretsListOptions.none(), RequestOptions.none());
         }
 
@@ -573,9 +614,9 @@ public final class Secrets {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ListSecretsResponse> list(
+        public ApiResponse<SecretsListPage> list(
                 final UUID organizationId, final SecretsListOptions options) {
             return list(organizationId, options, RequestOptions.none());
         }
@@ -585,9 +626,9 @@ public final class Secrets {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ListSecretsResponse> list(
+        public ApiResponse<SecretsListPage> list(
                 final UUID organizationId, final RequestOptions requestOptions) {
             return list(organizationId, SecretsListOptions.none(), requestOptions);
         }
@@ -598,13 +639,18 @@ public final class Secrets {
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
+         * @return the status, headers and page
          */
-        public ApiResponse<ListSecretsResponse> list(
+        public ApiResponse<SecretsListPage> list(
                 final UUID organizationId,
                 final SecretsListOptions options,
                 final RequestOptions requestOptions) {
-            return Secrets.this.exchangeList(organizationId, options, requestOptions).sendRaw();
+            ApiResponse<ListSecretsResponse> response =
+                    exchangeList(organizationId, options, requestOptions).sendRaw();
+            return new ApiResponse<>(
+                    response.statusCode(),
+                    response.headers(),
+                    pageOfList(response.body(), organizationId, options, requestOptions));
         }
 
         /**

@@ -1,0 +1,500 @@
+// This file is @generated
+package cloud.hyperfluid.models;
+
+import cloud.hyperfluid.internal.JsonField;
+import cloud.hyperfluid.internal.Utils;
+
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.JsonNode;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+
+/** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonAutoDetect(
+        getterVisibility = Visibility.NONE,
+        isGetterVisibility = Visibility.NONE,
+        setterVisibility = Visibility.NONE)
+public final class CreateVirtualMachineCrdRequestBody {
+    @JsonProperty("cpu")
+    private String cpu;
+
+    @JsonProperty("description")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> description = JsonField.missing();
+
+    @JsonProperty("disk")
+    private String disk;
+
+    @JsonProperty("image_key")
+    private String imageKey;
+
+    @JsonProperty("image_source_ref")
+    private String imageSourceRef;
+
+    @JsonProperty("memory")
+    private String memory;
+
+    @JsonProperty("name")
+    private String name;
+
+    @JsonProperty("running")
+    private Boolean running;
+
+    @JsonProperty("tags")
+    private List<String> tags;
+
+    @JsonProperty("user_data_secret_name")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> userDataSecretName = JsonField.missing();
+
+    private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+    private CreateVirtualMachineCrdRequestBody() {}
+
+    private CreateVirtualMachineCrdRequestBody(Builder builder) {
+        this.cpu = builder.cpu;
+        this.description = builder.description;
+        this.disk = builder.disk;
+        this.imageKey = builder.imageKey;
+        this.imageSourceRef = builder.imageSourceRef;
+        this.memory = builder.memory;
+        this.name = builder.name;
+        this.running = builder.running;
+        this.tags = Utils.copyList(builder.tags);
+        this.userDataSecretName = builder.userDataSecretName;
+        this.additionalProperties.putAll(builder.additionalProperties);
+    }
+
+    /**
+     * A builder of {@code CreateVirtualMachineCrdRequestBody}.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * A builder starting from this value.
+     *
+     * @return a new builder
+     */
+    public Builder toBuilder() {
+        Builder builder = new Builder();
+        builder.cpu = cpu;
+        builder.description = description;
+        builder.disk = disk;
+        builder.imageKey = imageKey;
+        builder.imageSourceRef = imageSourceRef;
+        builder.memory = memory;
+        builder.name = name;
+        builder.running = running;
+        builder.tags = Utils.mutableList(tags);
+        builder.userDataSecretName = userDataSecretName;
+        builder.additionalProperties.putAll(additionalProperties);
+        return builder;
+    }
+
+    /**
+     * Number of vCPUs, e.g. "2".
+     *
+     * @return the value, never null
+     */
+    public String cpu() {
+        return Utils.required(cpu, "cpu");
+    }
+
+    /**
+     * Optional description (DB-only).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> description() {
+        return description.asOptional();
+    }
+
+    /**
+     * Root disk size, e.g. "40Gi".
+     *
+     * @return the value, never null
+     */
+    public String disk() {
+        return Utils.required(disk, "disk");
+    }
+
+    /**
+     * Object key of an enabled image of that source, from the image catalog.
+     *
+     * @return the value, never null
+     */
+    public String imageKey() {
+        return Utils.required(imageKey, "image_key");
+    }
+
+    /**
+     * Name of the platform image source, from the image catalog.
+     *
+     * @return the value, never null
+     */
+    public String imageSourceRef() {
+        return Utils.required(imageSourceRef, "image_source_ref");
+    }
+
+    /**
+     * Guest memory, e.g. "4Gi".
+     *
+     * @return the value, never null
+     */
+    public String memory() {
+        return Utils.required(memory, "memory");
+    }
+
+    /**
+     * VM name, used as the CRD metadata.name. Must be a valid DNS label.
+     *
+     * @return the value, never null
+     */
+    public String name() {
+        return Utils.required(name, "name");
+    }
+
+    /**
+     * Whether the VM should be running after creation.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> running() {
+        return Optional.ofNullable(running);
+    }
+
+    /**
+     * User-defined tags (DB-only).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> tags() {
+        return Optional.ofNullable(tags);
+    }
+
+    /**
+     * Name of a secret-manager entry holding cloud-init user-data. Consumed once at first boot, so
+     * it cannot be changed afterwards.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> userDataSecretName() {
+        return userDataSecretName.asOptional();
+    }
+
+    /**
+     * Properties this version of the SDK does not know, kept as received and sent back.
+     *
+     * @return the properties by name, unmodifiable
+     */
+    public Map<String, JsonNode> additionalProperties() {
+        return Collections.unmodifiableMap(additionalProperties);
+    }
+
+    @JsonAnyGetter
+    private Map<String, JsonNode> anyProperties() {
+        return additionalProperties;
+    }
+
+    @JsonAnySetter
+    private void putAnyProperty(String name, JsonNode value) {
+        additionalProperties.put(name, value);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        CreateVirtualMachineCrdRequestBody that = (CreateVirtualMachineCrdRequestBody) o;
+        return Objects.equals(cpu, that.cpu)
+                && Objects.equals(description, that.description)
+                && Objects.equals(disk, that.disk)
+                && Objects.equals(imageKey, that.imageKey)
+                && Objects.equals(imageSourceRef, that.imageSourceRef)
+                && Objects.equals(memory, that.memory)
+                && Objects.equals(name, that.name)
+                && Objects.equals(running, that.running)
+                && Objects.equals(tags, that.tags)
+                && Objects.equals(userDataSecretName, that.userDataSecretName)
+                && Objects.equals(additionalProperties, that.additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                cpu,
+                description,
+                disk,
+                imageKey,
+                imageSourceRef,
+                memory,
+                name,
+                running,
+                tags,
+                userDataSecretName,
+                additionalProperties);
+    }
+
+    @Override
+    public String toString() {
+        return "CreateVirtualMachineCrdRequestBody{"
+                + "cpu="
+                + cpu
+                + ", description="
+                + description
+                + ", disk="
+                + disk
+                + ", imageKey="
+                + imageKey
+                + ", imageSourceRef="
+                + imageSourceRef
+                + ", memory="
+                + memory
+                + ", name="
+                + name
+                + ", running="
+                + running
+                + ", tags="
+                + tags
+                + ", userDataSecretName="
+                + userDataSecretName
+                + ", additionalProperties="
+                + additionalProperties
+                + "}";
+    }
+
+    /** Builds {@link CreateVirtualMachineCrdRequestBody}. */
+    public static final class Builder {
+        private String cpu;
+        private JsonField<String> description = JsonField.missing();
+        private String disk;
+        private String imageKey;
+        private String imageSourceRef;
+        private String memory;
+        private String name;
+        private Boolean running;
+        private List<String> tags;
+        private JsonField<String> userDataSecretName = JsonField.missing();
+        private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
+
+        private Builder() {}
+
+        /**
+         * Number of vCPUs, e.g. "2".
+         *
+         * @param cpu the value
+         * @return this builder
+         */
+        public Builder cpu(String cpu) {
+            this.cpu = cpu;
+            return this;
+        }
+
+        /**
+         * Optional description (DB-only).
+         *
+         * @param description the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder description(String description) {
+            this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * Root disk size, e.g. "40Gi".
+         *
+         * @param disk the value
+         * @return this builder
+         */
+        public Builder disk(String disk) {
+            this.disk = disk;
+            return this;
+        }
+
+        /**
+         * Object key of an enabled image of that source, from the image catalog.
+         *
+         * @param imageKey the value
+         * @return this builder
+         */
+        public Builder imageKey(String imageKey) {
+            this.imageKey = imageKey;
+            return this;
+        }
+
+        /**
+         * Name of the platform image source, from the image catalog.
+         *
+         * @param imageSourceRef the value
+         * @return this builder
+         */
+        public Builder imageSourceRef(String imageSourceRef) {
+            this.imageSourceRef = imageSourceRef;
+            return this;
+        }
+
+        /**
+         * Guest memory, e.g. "4Gi".
+         *
+         * @param memory the value
+         * @return this builder
+         */
+        public Builder memory(String memory) {
+            this.memory = memory;
+            return this;
+        }
+
+        /**
+         * VM name, used as the CRD metadata.name. Must be a valid DNS label.
+         *
+         * @param name the value
+         * @return this builder
+         */
+        public Builder name(String name) {
+            this.name = name;
+            return this;
+        }
+
+        /**
+         * Whether the VM should be running after creation.
+         *
+         * @param running the value
+         * @return this builder
+         */
+        public Builder running(Boolean running) {
+            this.running = running;
+            return this;
+        }
+
+        /**
+         * User-defined tags (DB-only).
+         *
+         * @param tags the value
+         * @return this builder
+         */
+        public Builder tags(List<String> tags) {
+            this.tags = Utils.mutableList(tags);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code tags}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addTagsItem(String item) {
+            if (this.tags == null) {
+                this.tags = new ArrayList<>();
+            }
+            this.tags.add(item);
+            return this;
+        }
+
+        /**
+         * Name of a secret-manager entry holding cloud-init user-data. Consumed once at first boot,
+         * so it cannot be changed afterwards.
+         *
+         * @param userDataSecretName the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder userDataSecretName(String userDataSecretName) {
+            this.userDataSecretName = JsonField.ofNullable(userDataSecretName);
+            return this;
+        }
+
+        /**
+         * A property the SDK does not know, sent along.
+         *
+         * @param name the property name
+         * @param value the JSON value
+         * @return this builder
+         */
+        public Builder putAdditionalProperty(String name, JsonNode value) {
+            additionalProperties.put(name, value);
+            return this;
+        }
+
+        /**
+         * Properties the SDK does not know, sent along.
+         *
+         * @param additionalProperties the properties by name
+         * @return this builder
+         */
+        public Builder putAllAdditionalProperties(Map<String, JsonNode> additionalProperties) {
+            this.additionalProperties.putAll(additionalProperties);
+            return this;
+        }
+
+        /**
+         * Leaves out a property the SDK does not know.
+         *
+         * @param name the property name
+         * @return this builder
+         */
+        public Builder removeAdditionalProperty(String name) {
+            additionalProperties.remove(name);
+            return this;
+        }
+
+        /**
+         * The {@code CreateVirtualMachineCrdRequestBody}.
+         *
+         * @return the immutable value
+         * @throws IllegalStateException when a required property is not set
+         */
+        public CreateVirtualMachineCrdRequestBody build() {
+            Utils.checkRequired(cpu, "cpu");
+            Utils.checkRequired(disk, "disk");
+            Utils.checkRequired(imageKey, "image_key");
+            Utils.checkRequired(imageSourceRef, "image_source_ref");
+            Utils.checkRequired(memory, "memory");
+            Utils.checkRequired(name, "name");
+            return new CreateVirtualMachineCrdRequestBody(this);
+        }
+    }
+
+    /**
+     * Parse {@code json} as {@code CreateVirtualMachineCrdRequestBody}.
+     *
+     * @param json the JSON text
+     * @return the value
+     * @throws cloud.hyperfluid.exceptions.InvalidDataException if it is not valid JSON of this
+     *     shape
+     */
+    public static CreateVirtualMachineCrdRequestBody fromJson(String json) {
+        return Utils.parse(json, CreateVirtualMachineCrdRequestBody.class);
+    }
+
+    /**
+     * This value as JSON.
+     *
+     * @return the JSON text
+     */
+    public String toJson() {
+        return Utils.json(this);
+    }
+}

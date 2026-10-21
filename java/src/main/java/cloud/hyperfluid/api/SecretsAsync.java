@@ -11,6 +11,7 @@ import cloud.hyperfluid.models.SecretMetadataResponse;
 import cloud.hyperfluid.models.SecretValueResponse;
 import cloud.hyperfluid.models.UpdateSecretRequestBody;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -45,9 +46,9 @@ public final class SecretsAsync {
      * {@code GET /api/v1/organizations/{organization_id}/secrets}.
      *
      * @param organizationId the {@code organization_id} path parameter
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ListSecretsResponse> list(final UUID organizationId) {
+    public CompletableFuture<SecretsListAsyncPage> list(final UUID organizationId) {
         return list(organizationId, SecretsListOptions.none(), RequestOptions.none());
     }
 
@@ -56,9 +57,9 @@ public final class SecretsAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ListSecretsResponse> list(
+    public CompletableFuture<SecretsListAsyncPage> list(
             final UUID organizationId, final SecretsListOptions options) {
         return list(organizationId, options, RequestOptions.none());
     }
@@ -68,9 +69,9 @@ public final class SecretsAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ListSecretsResponse> list(
+    public CompletableFuture<SecretsListAsyncPage> list(
             final UUID organizationId, final RequestOptions requestOptions) {
         return list(organizationId, SecretsListOptions.none(), requestOptions);
     }
@@ -81,13 +82,35 @@ public final class SecretsAsync {
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ListSecretsResponse> list(
+    public CompletableFuture<SecretsListAsyncPage> list(
             final UUID organizationId,
             final SecretsListOptions options,
             final RequestOptions requestOptions) {
-        return sync.exchangeList(organizationId, options, requestOptions).sendAsync();
+        return sync.exchangeList(organizationId, options, requestOptions)
+                .sendAsync()
+                .thenApply(
+                        response -> pageOfList(response, organizationId, options, requestOptions));
+    }
+
+    private SecretsListAsyncPage pageOfList(
+            ListSecretsResponse response,
+            final UUID organizationId,
+            final SecretsListOptions options,
+            final RequestOptions requestOptions) {
+        List<SecretMetadataResponse> items = Secrets.itemsOfList(response);
+        Long next = Secrets.nextOfList(response, items, options.offset().orElse(0L));
+        return new SecretsListAsyncPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                list(
+                                        organizationId,
+                                        options.toBuilder().offset(next).build(),
+                                        requestOptions));
     }
 
     /**
@@ -308,9 +331,10 @@ public final class SecretsAsync {
          * {@code GET /api/v1/organizations/{organization_id}/secrets}.
          *
          * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ListSecretsResponse>> list(final UUID organizationId) {
+        public CompletableFuture<ApiResponse<SecretsListAsyncPage>> list(
+                final UUID organizationId) {
             return list(organizationId, SecretsListOptions.none(), RequestOptions.none());
         }
 
@@ -319,9 +343,9 @@ public final class SecretsAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ListSecretsResponse>> list(
+        public CompletableFuture<ApiResponse<SecretsListAsyncPage>> list(
                 final UUID organizationId, final SecretsListOptions options) {
             return list(organizationId, options, RequestOptions.none());
         }
@@ -331,9 +355,9 @@ public final class SecretsAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ListSecretsResponse>> list(
+        public CompletableFuture<ApiResponse<SecretsListAsyncPage>> list(
                 final UUID organizationId, final RequestOptions requestOptions) {
             return list(organizationId, SecretsListOptions.none(), requestOptions);
         }
@@ -344,13 +368,24 @@ public final class SecretsAsync {
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ListSecretsResponse>> list(
+        public CompletableFuture<ApiResponse<SecretsListAsyncPage>> list(
                 final UUID organizationId,
                 final SecretsListOptions options,
                 final RequestOptions requestOptions) {
-            return sync.exchangeList(organizationId, options, requestOptions).sendRawAsync();
+            return sync.exchangeList(organizationId, options, requestOptions)
+                    .sendRawAsync()
+                    .thenApply(
+                            response ->
+                                    new ApiResponse<>(
+                                            response.statusCode(),
+                                            response.headers(),
+                                            pageOfList(
+                                                    response.body(),
+                                                    organizationId,
+                                                    options,
+                                                    requestOptions)));
         }
 
         /**

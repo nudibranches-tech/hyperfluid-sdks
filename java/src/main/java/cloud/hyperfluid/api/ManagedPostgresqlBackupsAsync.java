@@ -8,6 +8,7 @@ import cloud.hyperfluid.models.ManagedPostgresqlBackupCrdResponse;
 import cloud.hyperfluid.models.ManagedPostgresqlBackupResponse;
 import cloud.hyperfluid.models.ManagedPostgresqlBackupsPage;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -122,10 +123,12 @@ public final class ManagedPostgresqlBackupsAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ManagedPostgresqlBackupsPage> listOrganizationManagedPostgresqlBackups(
-            final UUID organizationId, final UUID managedPostgresqlId) {
+    public CompletableFuture<
+                    ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsAsyncPage>
+            listOrganizationManagedPostgresqlBackups(
+                    final UUID organizationId, final UUID managedPostgresqlId) {
         return listOrganizationManagedPostgresqlBackups(
                 organizationId,
                 managedPostgresqlId,
@@ -140,12 +143,15 @@ public final class ManagedPostgresqlBackupsAsync {
      * @param organizationId the {@code organization_id} path parameter
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
      * @param options the optional parameters
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ManagedPostgresqlBackupsPage> listOrganizationManagedPostgresqlBackups(
-            final UUID organizationId,
-            final UUID managedPostgresqlId,
-            final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions options) {
+    public CompletableFuture<
+                    ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsAsyncPage>
+            listOrganizationManagedPostgresqlBackups(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
+                            options) {
         return listOrganizationManagedPostgresqlBackups(
                 organizationId, managedPostgresqlId, options, RequestOptions.none());
     }
@@ -157,12 +163,14 @@ public final class ManagedPostgresqlBackupsAsync {
      * @param organizationId the {@code organization_id} path parameter
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ManagedPostgresqlBackupsPage> listOrganizationManagedPostgresqlBackups(
-            final UUID organizationId,
-            final UUID managedPostgresqlId,
-            final RequestOptions requestOptions) {
+    public CompletableFuture<
+                    ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsAsyncPage>
+            listOrganizationManagedPostgresqlBackups(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final RequestOptions requestOptions) {
         return listOrganizationManagedPostgresqlBackups(
                 organizationId,
                 managedPostgresqlId,
@@ -178,16 +186,53 @@ public final class ManagedPostgresqlBackupsAsync {
      * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<ManagedPostgresqlBackupsPage> listOrganizationManagedPostgresqlBackups(
-            final UUID organizationId,
-            final UUID managedPostgresqlId,
-            final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions options,
-            final RequestOptions requestOptions) {
+    public CompletableFuture<
+                    ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsAsyncPage>
+            listOrganizationManagedPostgresqlBackups(
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
+                            options,
+                    final RequestOptions requestOptions) {
         return sync.exchangeListOrganizationManagedPostgresqlBackups(
                         organizationId, managedPostgresqlId, options, requestOptions)
-                .sendAsync();
+                .sendAsync()
+                .thenApply(
+                        response ->
+                                pageOfListOrganizationManagedPostgresqlBackups(
+                                        response,
+                                        organizationId,
+                                        managedPostgresqlId,
+                                        options,
+                                        requestOptions));
+    }
+
+    private ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsAsyncPage
+            pageOfListOrganizationManagedPostgresqlBackups(
+                    ManagedPostgresqlBackupsPage response,
+                    final UUID organizationId,
+                    final UUID managedPostgresqlId,
+                    final ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsOptions
+                            options,
+                    final RequestOptions requestOptions) {
+        List<ManagedPostgresqlBackupResponse> items =
+                ManagedPostgresqlBackups.itemsOfListOrganizationManagedPostgresqlBackups(response);
+        Long next =
+                ManagedPostgresqlBackups.nextOfListOrganizationManagedPostgresqlBackups(
+                        response, items, options.page().orElse(0L));
+        return new ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsAsyncPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                listOrganizationManagedPostgresqlBackups(
+                                        organizationId,
+                                        managedPostgresqlId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
     }
 
     /**
@@ -333,9 +378,11 @@ public final class ManagedPostgresqlBackupsAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ManagedPostgresqlBackupsPage>>
+        public CompletableFuture<
+                        ApiResponse<
+                                ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsAsyncPage>>
                 listOrganizationManagedPostgresqlBackups(
                         final UUID organizationId, final UUID managedPostgresqlId) {
             return listOrganizationManagedPostgresqlBackups(
@@ -352,9 +399,11 @@ public final class ManagedPostgresqlBackupsAsync {
          * @param organizationId the {@code organization_id} path parameter
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ManagedPostgresqlBackupsPage>>
+        public CompletableFuture<
+                        ApiResponse<
+                                ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsAsyncPage>>
                 listOrganizationManagedPostgresqlBackups(
                         final UUID organizationId,
                         final UUID managedPostgresqlId,
@@ -372,9 +421,11 @@ public final class ManagedPostgresqlBackupsAsync {
          * @param organizationId the {@code organization_id} path parameter
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ManagedPostgresqlBackupsPage>>
+        public CompletableFuture<
+                        ApiResponse<
+                                ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsAsyncPage>>
                 listOrganizationManagedPostgresqlBackups(
                         final UUID organizationId,
                         final UUID managedPostgresqlId,
@@ -394,9 +445,11 @@ public final class ManagedPostgresqlBackupsAsync {
          * @param managedPostgresqlId the {@code managed_postgresql_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<ManagedPostgresqlBackupsPage>>
+        public CompletableFuture<
+                        ApiResponse<
+                                ManagedPostgresqlBackupsListOrganizationManagedPostgresqlBackupsAsyncPage>>
                 listOrganizationManagedPostgresqlBackups(
                         final UUID organizationId,
                         final UUID managedPostgresqlId,
@@ -406,7 +459,18 @@ public final class ManagedPostgresqlBackupsAsync {
                         final RequestOptions requestOptions) {
             return sync.exchangeListOrganizationManagedPostgresqlBackups(
                             organizationId, managedPostgresqlId, options, requestOptions)
-                    .sendRawAsync();
+                    .sendRawAsync()
+                    .thenApply(
+                            response ->
+                                    new ApiResponse<>(
+                                            response.statusCode(),
+                                            response.headers(),
+                                            pageOfListOrganizationManagedPostgresqlBackups(
+                                                    response.body(),
+                                                    organizationId,
+                                                    managedPostgresqlId,
+                                                    options,
+                                                    requestOptions)));
         }
 
         /**

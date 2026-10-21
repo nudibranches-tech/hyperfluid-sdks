@@ -177,6 +177,140 @@ public final class DevWorkstationsScm {
                 .returning(new TypeReference<List<ScmRepository>>() {});
     }
 
+    /**
+     * {@code GET /api/v1/scm/{secret_id}/branches}.
+     *
+     * @param secretId the {@code secret_id} path parameter
+     * @param repo the {@code repo} required parameter
+     * @return the response body
+     */
+    public List<ScmBranch> listScmBranches(final UUID secretId, final String repo) {
+        return listScmBranches(secretId, repo, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/scm/{secret_id}/branches}.
+     *
+     * @param secretId the {@code secret_id} path parameter
+     * @param repo the {@code repo} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<ScmBranch> listScmBranches(
+            final UUID secretId, final String repo, final RequestOptions requestOptions) {
+        return exchangeListScmBranches(secretId, repo, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<List<ScmBranch>> exchangeListScmBranches(
+            final UUID secretId, final String repo, final RequestOptions requestOptions) {
+        Objects.requireNonNull(secretId, "secret_id");
+        Objects.requireNonNull(repo, "repo");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/scm")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "secret_id",
+                                        Utils.encodePathParam(
+                                                "secret_id", secretId, "simple", false)))
+                        .addPathSegments("branches");
+        url.addQueryParameter("repo", repo);
+        return client.call("GET", url.build())
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "401",
+                        "403",
+                        "404",
+                        "500")
+                .options(requestOptions)
+                .returning(new TypeReference<List<ScmBranch>>() {});
+    }
+
+    /**
+     * {@code GET /api/v1/scm/{secret_id}/repositories}.
+     *
+     * @param secretId the {@code secret_id} path parameter
+     * @return the response body
+     */
+    public List<ScmRepository> listScmRepositories(final UUID secretId) {
+        return listScmRepositories(
+                secretId,
+                DevWorkstationsScmListScmRepositoriesOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/scm/{secret_id}/repositories}.
+     *
+     * @param secretId the {@code secret_id} path parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public List<ScmRepository> listScmRepositories(
+            final UUID secretId, final DevWorkstationsScmListScmRepositoriesOptions options) {
+        return listScmRepositories(secretId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/scm/{secret_id}/repositories}.
+     *
+     * @param secretId the {@code secret_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<ScmRepository> listScmRepositories(
+            final UUID secretId, final RequestOptions requestOptions) {
+        return listScmRepositories(
+                secretId, DevWorkstationsScmListScmRepositoriesOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/scm/{secret_id}/repositories}.
+     *
+     * @param secretId the {@code secret_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<ScmRepository> listScmRepositories(
+            final UUID secretId,
+            final DevWorkstationsScmListScmRepositoriesOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeListScmRepositories(secretId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<List<ScmRepository>> exchangeListScmRepositories(
+            final UUID secretId,
+            final DevWorkstationsScmListScmRepositoriesOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(secretId, "secret_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/scm")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "secret_id",
+                                        Utils.encodePathParam(
+                                                "secret_id", secretId, "simple", false)))
+                        .addPathSegments("repositories");
+        String value1 = options.q().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("q", value1);
+        }
+        return client.call("GET", url.build())
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "401",
+                        "403",
+                        "404",
+                        "500")
+                .options(requestOptions)
+                .returning(new TypeReference<List<ScmRepository>>() {});
+    }
+
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
@@ -263,6 +397,88 @@ public final class DevWorkstationsScm {
                 final RequestOptions requestOptions) {
             return DevWorkstationsScm.this
                     .exchangeListDevScmRepositories(secretId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/scm/{secret_id}/branches}.
+         *
+         * @param secretId the {@code secret_id} path parameter
+         * @param repo the {@code repo} required parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<ScmBranch>> listScmBranches(
+                final UUID secretId, final String repo) {
+            return listScmBranches(secretId, repo, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/scm/{secret_id}/branches}.
+         *
+         * @param secretId the {@code secret_id} path parameter
+         * @param repo the {@code repo} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<ScmBranch>> listScmBranches(
+                final UUID secretId, final String repo, final RequestOptions requestOptions) {
+            return DevWorkstationsScm.this
+                    .exchangeListScmBranches(secretId, repo, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/scm/{secret_id}/repositories}.
+         *
+         * @param secretId the {@code secret_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<ScmRepository>> listScmRepositories(final UUID secretId) {
+            return listScmRepositories(
+                    secretId,
+                    DevWorkstationsScmListScmRepositoriesOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/scm/{secret_id}/repositories}.
+         *
+         * @param secretId the {@code secret_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<ScmRepository>> listScmRepositories(
+                final UUID secretId, final DevWorkstationsScmListScmRepositoriesOptions options) {
+            return listScmRepositories(secretId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/scm/{secret_id}/repositories}.
+         *
+         * @param secretId the {@code secret_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<ScmRepository>> listScmRepositories(
+                final UUID secretId, final RequestOptions requestOptions) {
+            return listScmRepositories(
+                    secretId, DevWorkstationsScmListScmRepositoriesOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/scm/{secret_id}/repositories}.
+         *
+         * @param secretId the {@code secret_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<ScmRepository>> listScmRepositories(
+                final UUID secretId,
+                final DevWorkstationsScmListScmRepositoriesOptions options,
+                final RequestOptions requestOptions) {
+            return DevWorkstationsScm.this
+                    .exchangeListScmRepositories(secretId, options, requestOptions)
                     .sendRaw();
         }
     }

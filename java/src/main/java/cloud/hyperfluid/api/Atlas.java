@@ -8,19 +8,13 @@ import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.AtlasArticle;
 import cloud.hyperfluid.models.AtlasAssistantRequest;
 import cloud.hyperfluid.models.AtlasAssistantResponse;
-import cloud.hyperfluid.models.AtlasEntry;
 import cloud.hyperfluid.models.AtlasManifest;
-import cloud.hyperfluid.models.AtlasProcedureRevision;
-import cloud.hyperfluid.models.AtlasSaveEntry;
 import cloud.hyperfluid.models.AtlasSearchRequest;
 import cloud.hyperfluid.models.AtlasSearchResponse;
 import cloud.hyperfluid.models.AtlasWorkspace;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-
 import okhttp3.HttpUrl;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -32,6 +26,8 @@ public final class Atlas {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final AtlasEntries entries;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -40,6 +36,8 @@ public final class Atlas {
     public Atlas(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.entries = new AtlasEntries(client);
     }
 
     /**
@@ -49,6 +47,15 @@ public final class Atlas {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code entries} operations.
+     *
+     * @return the operations
+     */
+    public AtlasEntries entries() {
+        return entries;
     }
 
     /**
@@ -255,238 +262,6 @@ public final class Atlas {
     }
 
     /**
-     * {@code PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param entryId the {@code entry_id} path parameter
-     * @param atlasSaveEntry the request body
-     * @return the response body
-     */
-    public AtlasEntry updateOrganizationDocEntry(
-            final UUID organizationId, final UUID entryId, final AtlasSaveEntry atlasSaveEntry) {
-        return updateOrganizationDocEntry(
-                organizationId, entryId, atlasSaveEntry, RequestOptions.none());
-    }
-
-    /**
-     * {@code PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param entryId the {@code entry_id} path parameter
-     * @param atlasSaveEntry the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public AtlasEntry updateOrganizationDocEntry(
-            final UUID organizationId,
-            final UUID entryId,
-            final AtlasSaveEntry atlasSaveEntry,
-            final RequestOptions requestOptions) {
-        return exchangeUpdateOrganizationDocEntry(
-                        organizationId, entryId, atlasSaveEntry, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<AtlasEntry> exchangeUpdateOrganizationDocEntry(
-            final UUID organizationId,
-            final UUID entryId,
-            final AtlasSaveEntry atlasSaveEntry,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(entryId, "entry_id");
-        Objects.requireNonNull(atlasSaveEntry, "body");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("docs/entries")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "entry_id",
-                                        Utils.encodePathParam(
-                                                "entry_id", entryId, "simple", false)))
-                        .build();
-        return client.call("PUT", url)
-                .json(atlasSaveEntry)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "409")
-                .options(requestOptions)
-                .returning(AtlasEntry.class);
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param entryId the {@code entry_id} path parameter
-     * @param revision the {@code revision} required parameter
-     */
-    public void deleteOrganizationDocEntry(
-            final UUID organizationId, final UUID entryId, final Long revision) {
-        deleteOrganizationDocEntry(organizationId, entryId, revision, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param entryId the {@code entry_id} path parameter
-     * @param revision the {@code revision} required parameter
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void deleteOrganizationDocEntry(
-            final UUID organizationId,
-            final UUID entryId,
-            final Long revision,
-            final RequestOptions requestOptions) {
-        exchangeDeleteOrganizationDocEntry(organizationId, entryId, revision, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeDeleteOrganizationDocEntry(
-            final UUID organizationId,
-            final UUID entryId,
-            final Long revision,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(entryId, "entry_id");
-        Objects.requireNonNull(revision, "revision");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("docs/entries")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "entry_id",
-                                        Utils.encodePathParam(
-                                                "entry_id", entryId, "simple", false)));
-        url.addQueryParameter("revision", Utils.serializeQueryParam(revision));
-        return client.call("DELETE", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "409")
-                .options(requestOptions)
-                .returningNothing();
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param entryId the {@code entry_id} path parameter
-     * @return the response body
-     */
-    public List<AtlasProcedureRevision> listOrganizationDocEntryHistory(
-            final UUID organizationId, final UUID entryId) {
-        return listOrganizationDocEntryHistory(
-                organizationId,
-                entryId,
-                AtlasListOrganizationDocEntryHistoryOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param entryId the {@code entry_id} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public List<AtlasProcedureRevision> listOrganizationDocEntryHistory(
-            final UUID organizationId,
-            final UUID entryId,
-            final AtlasListOrganizationDocEntryHistoryOptions options) {
-        return listOrganizationDocEntryHistory(
-                organizationId, entryId, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param entryId the {@code entry_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<AtlasProcedureRevision> listOrganizationDocEntryHistory(
-            final UUID organizationId, final UUID entryId, final RequestOptions requestOptions) {
-        return listOrganizationDocEntryHistory(
-                organizationId,
-                entryId,
-                AtlasListOrganizationDocEntryHistoryOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param entryId the {@code entry_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<AtlasProcedureRevision> listOrganizationDocEntryHistory(
-            final UUID organizationId,
-            final UUID entryId,
-            final AtlasListOrganizationDocEntryHistoryOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeListOrganizationDocEntryHistory(
-                        organizationId, entryId, options, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<List<AtlasProcedureRevision>>
-            exchangeListOrganizationDocEntryHistory(
-                    final UUID organizationId,
-                    final UUID entryId,
-                    final AtlasListOrganizationDocEntryHistoryOptions options,
-                    final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(entryId, "entry_id");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("docs/entries")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "entry_id",
-                                        Utils.encodePathParam(
-                                                "entry_id", entryId, "simple", false)))
-                        .addPathSegments("history");
-        Long value1 = options.before().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("before", Utils.serializeQueryParam(value1));
-        }
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
-                .options(requestOptions)
-                .returning(new TypeReference<List<AtlasProcedureRevision>>() {});
-    }
-
-    /**
      * {@code GET /api/v1/organizations/{organization_id}/docs/manifest}.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -673,6 +448,15 @@ public final class Atlas {
         private WithRawResponse() {}
 
         /**
+         * The {@code entries} operations.
+         *
+         * @return the operations
+         */
+        public AtlasEntries.WithRawResponse entries() {
+            return Atlas.this.entries.withRawResponse();
+        }
+
+        /**
          * {@code GET /api/v1/organizations/{organization_id}/docs/articles/{doc_id}}.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -800,147 +584,6 @@ public final class Atlas {
             return Atlas.this
                     .exchangeDocsAssistantOrganization(
                             organizationId, atlasAssistantRequest, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param entryId the {@code entry_id} path parameter
-         * @param atlasSaveEntry the request body
-         * @return the status, headers and body
-         */
-        public ApiResponse<AtlasEntry> updateOrganizationDocEntry(
-                final UUID organizationId,
-                final UUID entryId,
-                final AtlasSaveEntry atlasSaveEntry) {
-            return updateOrganizationDocEntry(
-                    organizationId, entryId, atlasSaveEntry, RequestOptions.none());
-        }
-
-        /**
-         * {@code PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param entryId the {@code entry_id} path parameter
-         * @param atlasSaveEntry the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<AtlasEntry> updateOrganizationDocEntry(
-                final UUID organizationId,
-                final UUID entryId,
-                final AtlasSaveEntry atlasSaveEntry,
-                final RequestOptions requestOptions) {
-            return Atlas.this
-                    .exchangeUpdateOrganizationDocEntry(
-                            organizationId, entryId, atlasSaveEntry, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param entryId the {@code entry_id} path parameter
-         * @param revision the {@code revision} required parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteOrganizationDocEntry(
-                final UUID organizationId, final UUID entryId, final Long revision) {
-            return deleteOrganizationDocEntry(
-                    organizationId, entryId, revision, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param entryId the {@code entry_id} path parameter
-         * @param revision the {@code revision} required parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteOrganizationDocEntry(
-                final UUID organizationId,
-                final UUID entryId,
-                final Long revision,
-                final RequestOptions requestOptions) {
-            return Atlas.this
-                    .exchangeDeleteOrganizationDocEntry(
-                            organizationId, entryId, revision, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param entryId the {@code entry_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<AtlasProcedureRevision>> listOrganizationDocEntryHistory(
-                final UUID organizationId, final UUID entryId) {
-            return listOrganizationDocEntryHistory(
-                    organizationId,
-                    entryId,
-                    AtlasListOrganizationDocEntryHistoryOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param entryId the {@code entry_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<AtlasProcedureRevision>> listOrganizationDocEntryHistory(
-                final UUID organizationId,
-                final UUID entryId,
-                final AtlasListOrganizationDocEntryHistoryOptions options) {
-            return listOrganizationDocEntryHistory(
-                    organizationId, entryId, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param entryId the {@code entry_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<AtlasProcedureRevision>> listOrganizationDocEntryHistory(
-                final UUID organizationId,
-                final UUID entryId,
-                final RequestOptions requestOptions) {
-            return listOrganizationDocEntryHistory(
-                    organizationId,
-                    entryId,
-                    AtlasListOrganizationDocEntryHistoryOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param entryId the {@code entry_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<AtlasProcedureRevision>> listOrganizationDocEntryHistory(
-                final UUID organizationId,
-                final UUID entryId,
-                final AtlasListOrganizationDocEntryHistoryOptions options,
-                final RequestOptions requestOptions) {
-            return Atlas.this
-                    .exchangeListOrganizationDocEntryHistory(
-                            organizationId, entryId, options, requestOptions)
                     .sendRaw();
         }
 

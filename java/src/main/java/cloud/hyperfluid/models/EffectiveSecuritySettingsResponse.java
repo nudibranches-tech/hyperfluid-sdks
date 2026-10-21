@@ -39,6 +39,9 @@ public final class EffectiveSecuritySettingsResponse {
     @JsonProperty("contextual_restrictions_enabled")
     private Boolean contextualRestrictionsEnabled;
 
+    @JsonProperty("data_access_baseline")
+    private DataAccessBaseline dataAccessBaseline;
+
     @JsonProperty("office_hours_enabled")
     private Boolean officeHoursEnabled;
 
@@ -81,6 +84,7 @@ public final class EffectiveSecuritySettingsResponse {
     private EffectiveSecuritySettingsResponse(Builder builder) {
         this.columnLabelMatching = builder.columnLabelMatching;
         this.contextualRestrictionsEnabled = builder.contextualRestrictionsEnabled;
+        this.dataAccessBaseline = builder.dataAccessBaseline;
         this.officeHoursEnabled = builder.officeHoursEnabled;
         this.officeHoursEndUtc = builder.officeHoursEndUtc;
         this.officeHoursStartUtc = builder.officeHoursStartUtc;
@@ -113,6 +117,7 @@ public final class EffectiveSecuritySettingsResponse {
         Builder builder = new Builder();
         builder.columnLabelMatching = columnLabelMatching;
         builder.contextualRestrictionsEnabled = contextualRestrictionsEnabled;
+        builder.dataAccessBaseline = dataAccessBaseline;
         builder.officeHoursEnabled = officeHoursEnabled;
         builder.officeHoursEndUtc = officeHoursEndUtc;
         builder.officeHoursStartUtc = officeHoursStartUtc;
@@ -144,6 +149,15 @@ public final class EffectiveSecuritySettingsResponse {
      */
     public Boolean contextualRestrictionsEnabled() {
         return Utils.required(contextualRestrictionsEnabled, "contextual_restrictions_enabled");
+    }
+
+    /**
+     * The {@code data_access_baseline} property.
+     *
+     * @return the value, never null
+     */
+    public DataAccessBaseline dataAccessBaseline() {
+        return Utils.required(dataAccessBaseline, "data_access_baseline");
     }
 
     /**
@@ -275,6 +289,7 @@ public final class EffectiveSecuritySettingsResponse {
         EffectiveSecuritySettingsResponse that = (EffectiveSecuritySettingsResponse) o;
         return Objects.equals(columnLabelMatching, that.columnLabelMatching)
                 && Objects.equals(contextualRestrictionsEnabled, that.contextualRestrictionsEnabled)
+                && Objects.equals(dataAccessBaseline, that.dataAccessBaseline)
                 && Objects.equals(officeHoursEnabled, that.officeHoursEnabled)
                 && Objects.equals(officeHoursEndUtc, that.officeHoursEndUtc)
                 && Objects.equals(officeHoursStartUtc, that.officeHoursStartUtc)
@@ -294,6 +309,7 @@ public final class EffectiveSecuritySettingsResponse {
         return Objects.hash(
                 columnLabelMatching,
                 contextualRestrictionsEnabled,
+                dataAccessBaseline,
                 officeHoursEnabled,
                 officeHoursEndUtc,
                 officeHoursStartUtc,
@@ -315,6 +331,8 @@ public final class EffectiveSecuritySettingsResponse {
                 + columnLabelMatching
                 + ", contextualRestrictionsEnabled="
                 + contextualRestrictionsEnabled
+                + ", dataAccessBaseline="
+                + dataAccessBaseline
                 + ", officeHoursEnabled="
                 + officeHoursEnabled
                 + ", officeHoursEndUtc="
@@ -346,6 +364,7 @@ public final class EffectiveSecuritySettingsResponse {
     public static final class Builder {
         private Boolean columnLabelMatching;
         private Boolean contextualRestrictionsEnabled;
+        private DataAccessBaseline dataAccessBaseline;
         private Boolean officeHoursEnabled;
         private JsonField<String> officeHoursEndUtc = JsonField.missing();
         private JsonField<String> officeHoursStartUtc = JsonField.missing();
@@ -380,6 +399,17 @@ public final class EffectiveSecuritySettingsResponse {
          */
         public Builder contextualRestrictionsEnabled(Boolean contextualRestrictionsEnabled) {
             this.contextualRestrictionsEnabled = contextualRestrictionsEnabled;
+            return this;
+        }
+
+        /**
+         * The {@code data_access_baseline} property.
+         *
+         * @param dataAccessBaseline the value
+         * @return this builder
+         */
+        public Builder dataAccessBaseline(DataAccessBaseline dataAccessBaseline) {
+            this.dataAccessBaseline = dataAccessBaseline;
             return this;
         }
 
@@ -589,6 +619,7 @@ public final class EffectiveSecuritySettingsResponse {
         public EffectiveSecuritySettingsResponse build() {
             Utils.checkRequired(columnLabelMatching, "column_label_matching");
             Utils.checkRequired(contextualRestrictionsEnabled, "contextual_restrictions_enabled");
+            Utils.checkRequired(dataAccessBaseline, "data_access_baseline");
             Utils.checkRequired(officeHoursEnabled, "office_hours_enabled");
             Utils.checkRequired(readOnlyMode, "read_only_mode");
             Utils.checkRequired(rlsEnabledCatalogs, "rls_enabled_catalogs");

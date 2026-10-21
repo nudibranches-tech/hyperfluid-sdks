@@ -5,13 +5,9 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
-import cloud.hyperfluid.models.ContainerAppCrdSpecResponse;
 import cloud.hyperfluid.models.ContainerAppPlatformUrlResponse;
-import cloud.hyperfluid.models.ContainerAppPodInfo;
 import cloud.hyperfluid.models.ContainerAppResponse;
-import cloud.hyperfluid.models.CreateContainerAppCrdRequestBody;
 import cloud.hyperfluid.models.CustomDomainAvailabilityResponse;
-import cloud.hyperfluid.models.PatchContainerAppCrdRequestBody;
 import cloud.hyperfluid.models.PatchContainerAppRequestBody;
 import cloud.hyperfluid.models.ResourceTierCatalogResponse;
 import cloud.hyperfluid.models.TestImagePullRequestBody;
@@ -37,6 +33,10 @@ public final class ContainerApps {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final ContainerAppsCrd crd;
+
+    private final ContainerAppsPods pods;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -45,6 +45,10 @@ public final class ContainerApps {
     public ContainerApps(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.crd = new ContainerAppsCrd(client);
+
+        this.pods = new ContainerAppsPods(client);
     }
 
     /**
@@ -54,6 +58,24 @@ public final class ContainerApps {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code crd} operations.
+     *
+     * @return the operations
+     */
+    public ContainerAppsCrd crd() {
+        return crd;
+    }
+
+    /**
+     * The {@code pods} operations.
+     *
+     * @return the operations
+     */
+    public ContainerAppsPods pods() {
+        return pods;
     }
 
     /**
@@ -254,228 +276,6 @@ public final class ContainerApps {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @return the response body
-     */
-    public ContainerAppCrdSpecResponse retrieveCrd(final UUID organizationId, final UUID appId) {
-        return retrieveCrd(organizationId, appId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public ContainerAppCrdSpecResponse retrieveCrd(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        return exchangeRetrieveCrd(organizationId, appId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<ContainerAppCrdSpecResponse> exchangeRetrieveCrd(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(appId, "app_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("container-apps")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "app_id",
-                                        Utils.encodePathParam("app_id", appId, "simple", false)))
-                        .addPathSegments("crd")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returning(ContainerAppCrdSpecResponse.class);
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     */
-    public void deleteCrd(final UUID organizationId, final UUID appId) {
-        deleteCrd(organizationId, appId, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void deleteCrd(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        exchangeDeleteCrd(organizationId, appId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeDeleteCrd(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(appId, "app_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("container-apps")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "app_id",
-                                        Utils.encodePathParam("app_id", appId, "simple", false)))
-                        .addPathSegments("crd")
-                        .build();
-        return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returningNothing();
-    }
-
-    /**
-     * {@code PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param patchContainerAppCrdRequestBody the request body
-     */
-    public void updateCrd(
-            final UUID organizationId,
-            final UUID appId,
-            final PatchContainerAppCrdRequestBody patchContainerAppCrdRequestBody) {
-        updateCrd(organizationId, appId, patchContainerAppCrdRequestBody, RequestOptions.none());
-    }
-
-    /**
-     * {@code PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param patchContainerAppCrdRequestBody the request body
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void updateCrd(
-            final UUID organizationId,
-            final UUID appId,
-            final PatchContainerAppCrdRequestBody patchContainerAppCrdRequestBody,
-            final RequestOptions requestOptions) {
-        exchangeUpdateCrd(organizationId, appId, patchContainerAppCrdRequestBody, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeUpdateCrd(
-            final UUID organizationId,
-            final UUID appId,
-            final PatchContainerAppCrdRequestBody patchContainerAppCrdRequestBody,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(appId, "app_id");
-        Objects.requireNonNull(patchContainerAppCrdRequestBody, "body");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("container-apps")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "app_id",
-                                        Utils.encodePathParam("app_id", appId, "simple", false)))
-                        .addPathSegments("crd")
-                        .build();
-        return client.call("PATCH", url)
-                .json(patchContainerAppCrdRequestBody)
-                .errors(
-                        cloud.hyperfluid.models.ApiErrorBody.class,
-                        "400",
-                        "403",
-                        "404",
-                        "409",
-                        "500")
-                .options(requestOptions)
-                .returningNothing();
-    }
-
-    /**
-     * {@code POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     */
-    public void crdRestart(final UUID organizationId, final UUID appId) {
-        crdRestart(organizationId, appId, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void crdRestart(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        exchangeCrdRestart(organizationId, appId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeCrdRestart(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(appId, "app_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("container-apps")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "app_id",
-                                        Utils.encodePathParam("app_id", appId, "simple", false)))
-                        .addPathSegments("crd/restart")
-                        .build();
-        return client.call("POST", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returningNothing();
-    }
-
-    /**
      * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs}.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -522,181 +322,6 @@ public final class ContainerApps {
                         .addPathSegments("logs")
                         .build();
         return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returningEvents();
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @return the response body
-     */
-    public List<ContainerAppPodInfo> listPods(final UUID organizationId, final UUID appId) {
-        return listPods(organizationId, appId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<ContainerAppPodInfo> listPods(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        return exchangeListPods(organizationId, appId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<List<ContainerAppPodInfo>> exchangeListPods(
-            final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(appId, "app_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("container-apps")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "app_id",
-                                        Utils.encodePathParam("app_id", appId, "simple", false)))
-                        .addPathSegments("pods")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returning(new TypeReference<List<ContainerAppPodInfo>>() {});
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @return the response body
-     */
-    public EventStream<SseEvent> listPodLogs(
-            final UUID organizationId, final UUID appId, final String podName) {
-        return listPodLogs(
-                organizationId,
-                appId,
-                podName,
-                ContainerAppsListPodLogsOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public EventStream<SseEvent> listPodLogs(
-            final UUID organizationId,
-            final UUID appId,
-            final String podName,
-            final ContainerAppsListPodLogsOptions options) {
-        return listPodLogs(organizationId, appId, podName, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public EventStream<SseEvent> listPodLogs(
-            final UUID organizationId,
-            final UUID appId,
-            final String podName,
-            final RequestOptions requestOptions) {
-        return listPodLogs(
-                organizationId,
-                appId,
-                podName,
-                ContainerAppsListPodLogsOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param appId the {@code app_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public EventStream<SseEvent> listPodLogs(
-            final UUID organizationId,
-            final UUID appId,
-            final String podName,
-            final ContainerAppsListPodLogsOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeListPodLogs(organizationId, appId, podName, options, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<EventStream<SseEvent>> exchangeListPodLogs(
-            final UUID organizationId,
-            final UUID appId,
-            final String podName,
-            final ContainerAppsListPodLogsOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(appId, "app_id");
-        Objects.requireNonNull(podName, "pod_name");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("container-apps")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "app_id",
-                                        Utils.encodePathParam("app_id", appId, "simple", false)))
-                        .addPathSegments("pods")
-                        .addPathSegment(Utils.pathSegment("pod_name", podName))
-                        .addPathSegments("logs");
-        Long value1 = options.tailLines().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("tail_lines", Utils.serializeQueryParam(value1));
-        }
-        Boolean value2 = options.previous().orElse(null);
-        if (value2 != null) {
-            url.addQueryParameter("previous", Utils.serializeQueryParam(value2));
-        }
-        return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
                 .returningEvents();
@@ -854,79 +479,6 @@ public final class ContainerApps {
     }
 
     /**
-     * {@code POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
-     * @param createContainerAppCrdRequestBody the request body
-     */
-    public void createCrd(
-            final UUID organizationId,
-            final UUID harborId,
-            final CreateContainerAppCrdRequestBody createContainerAppCrdRequestBody) {
-        createCrd(
-                organizationId, harborId, createContainerAppCrdRequestBody, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param harborId the {@code harbor_id} path parameter
-     * @param createContainerAppCrdRequestBody the request body
-     * @param requestOptions headers, timeout and retries of this call
-     */
-    public void createCrd(
-            final UUID organizationId,
-            final UUID harborId,
-            final CreateContainerAppCrdRequestBody createContainerAppCrdRequestBody,
-            final RequestOptions requestOptions) {
-        exchangeCreateCrd(
-                        organizationId, harborId, createContainerAppCrdRequestBody, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<Void> exchangeCreateCrd(
-            final UUID organizationId,
-            final UUID harborId,
-            final CreateContainerAppCrdRequestBody createContainerAppCrdRequestBody,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(harborId, "harbor_id");
-        Objects.requireNonNull(createContainerAppCrdRequestBody, "body");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("harbors")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "harbor_id",
-                                        Utils.encodePathParam(
-                                                "harbor_id", harborId, "simple", false)))
-                        .addPathSegments("container-apps/crd")
-                        .build();
-        return client.call("POST", url)
-                .json(createContainerAppCrdRequestBody)
-                .errors(
-                        cloud.hyperfluid.models.ApiErrorBody.class,
-                        "400",
-                        "403",
-                        "404",
-                        "409",
-                        "500")
-                .options(requestOptions)
-                .returningNothing();
-    }
-
-    /**
      * {@code GET
      * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url}.
      *
@@ -1067,6 +619,24 @@ public final class ContainerApps {
         private WithRawResponse() {}
 
         /**
+         * The {@code crd} operations.
+         *
+         * @return the operations
+         */
+        public ContainerAppsCrd.WithRawResponse crd() {
+            return ContainerApps.this.crd.withRawResponse();
+        }
+
+        /**
+         * The {@code pods} operations.
+         *
+         * @return the operations
+         */
+        public ContainerAppsPods.WithRawResponse pods() {
+            return ContainerApps.this.pods.withRawResponse();
+        }
+
+        /**
          * {@code GET /api/v1/caas/resource-tiers}.
          *
          * @return the status, headers and body
@@ -1179,121 +749,6 @@ public final class ContainerApps {
         }
 
         /**
-         * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<ContainerAppCrdSpecResponse> retrieveCrd(
-                final UUID organizationId, final UUID appId) {
-            return retrieveCrd(organizationId, appId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<ContainerAppCrdSpecResponse> retrieveCrd(
-                final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-            return ContainerApps.this
-                    .exchangeRetrieveCrd(organizationId, appId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteCrd(final UUID organizationId, final UUID appId) {
-            return deleteCrd(organizationId, appId, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> deleteCrd(
-                final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-            return ContainerApps.this
-                    .exchangeDeleteCrd(organizationId, appId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param patchContainerAppCrdRequestBody the request body
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> updateCrd(
-                final UUID organizationId,
-                final UUID appId,
-                final PatchContainerAppCrdRequestBody patchContainerAppCrdRequestBody) {
-            return updateCrd(
-                    organizationId, appId, patchContainerAppCrdRequestBody, RequestOptions.none());
-        }
-
-        /**
-         * {@code PATCH /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param patchContainerAppCrdRequestBody the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> updateCrd(
-                final UUID organizationId,
-                final UUID appId,
-                final PatchContainerAppCrdRequestBody patchContainerAppCrdRequestBody,
-                final RequestOptions requestOptions) {
-            return ContainerApps.this
-                    .exchangeUpdateCrd(
-                            organizationId, appId, patchContainerAppCrdRequestBody, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> crdRestart(final UUID organizationId, final UUID appId) {
-            return crdRestart(organizationId, appId, RequestOptions.none());
-        }
-
-        /**
-         * {@code POST /api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> crdRestart(
-                final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-            return ContainerApps.this
-                    .exchangeCrdRestart(organizationId, appId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
          * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/logs}.
          *
          * @param organizationId the {@code organization_id} path parameter
@@ -1317,115 +772,6 @@ public final class ContainerApps {
                 final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
             return ContainerApps.this
                     .exchangeListLogs(organizationId, appId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<ContainerAppPodInfo>> listPods(
-                final UUID organizationId, final UUID appId) {
-            return listPods(organizationId, appId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<ContainerAppPodInfo>> listPods(
-                final UUID organizationId, final UUID appId, final RequestOptions requestOptions) {
-            return ContainerApps.this
-                    .exchangeListPods(organizationId, appId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<EventStream<SseEvent>> listPodLogs(
-                final UUID organizationId, final UUID appId, final String podName) {
-            return listPodLogs(
-                    organizationId,
-                    appId,
-                    podName,
-                    ContainerAppsListPodLogsOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<EventStream<SseEvent>> listPodLogs(
-                final UUID organizationId,
-                final UUID appId,
-                final String podName,
-                final ContainerAppsListPodLogsOptions options) {
-            return listPodLogs(organizationId, appId, podName, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<EventStream<SseEvent>> listPodLogs(
-                final UUID organizationId,
-                final UUID appId,
-                final String podName,
-                final RequestOptions requestOptions) {
-            return listPodLogs(
-                    organizationId,
-                    appId,
-                    podName,
-                    ContainerAppsListPodLogsOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/container-apps/{app_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param appId the {@code app_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<EventStream<SseEvent>> listPodLogs(
-                final UUID organizationId,
-                final UUID appId,
-                final String podName,
-                final ContainerAppsListPodLogsOptions options,
-                final RequestOptions requestOptions) {
-            return ContainerApps.this
-                    .exchangeListPodLogs(organizationId, appId, podName, options, requestOptions)
                     .sendRaw();
         }
 
@@ -1524,50 +870,6 @@ public final class ContainerApps {
                 final RequestOptions requestOptions) {
             return ContainerApps.this
                     .exchangeList(organizationId, harborId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code POST
-         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param harborId the {@code harbor_id} path parameter
-         * @param createContainerAppCrdRequestBody the request body
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> createCrd(
-                final UUID organizationId,
-                final UUID harborId,
-                final CreateContainerAppCrdRequestBody createContainerAppCrdRequestBody) {
-            return createCrd(
-                    organizationId,
-                    harborId,
-                    createContainerAppCrdRequestBody,
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code POST
-         * /api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param harborId the {@code harbor_id} path parameter
-         * @param createContainerAppCrdRequestBody the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<Void> createCrd(
-                final UUID organizationId,
-                final UUID harborId,
-                final CreateContainerAppCrdRequestBody createContainerAppCrdRequestBody,
-                final RequestOptions requestOptions) {
-            return ContainerApps.this
-                    .exchangeCreateCrd(
-                            organizationId,
-                            harborId,
-                            createContainerAppCrdRequestBody,
-                            requestOptions)
                     .sendRaw();
         }
 

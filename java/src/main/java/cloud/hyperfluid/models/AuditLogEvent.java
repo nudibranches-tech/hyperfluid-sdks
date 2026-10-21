@@ -72,7 +72,19 @@ import java.util.Objects;
             name = "workstation_preview_session"),
     @JsonSubTypes.Type(
             value = AuditLogEvent.ManagedPostgresqlImportCreated.class,
-            name = "managed_postgresql_import_created")
+            name = "managed_postgresql_import_created"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.VirtualMachineConsoleSession.class,
+            name = "virtual_machine_console_session"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ContainerAppImageSynced.class,
+            name = "container_app_image_synced"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ObjectStorageOwnerKeyRevealed.class,
+            name = "object_storage_owner_key_revealed"),
+    @JsonSubTypes.Type(
+            value = AuditLogEvent.ObjectStorageUsageCollected.class,
+            name = "object_storage_usage_collected")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -425,6 +437,97 @@ public abstract class AuditLogEvent {
     }
 
     /**
+     * Whether this is the {@code virtual_machine_console_session} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isVirtualMachineConsoleSession() {
+        return this instanceof VirtualMachineConsoleSession;
+    }
+
+    /**
+     * This value as the {@code virtual_machine_console_session} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final VirtualMachineConsoleSession asVirtualMachineConsoleSession() {
+        if (this instanceof VirtualMachineConsoleSession) {
+            return (VirtualMachineConsoleSession) this;
+        }
+        throw new IllegalStateException(
+                "not the virtual_machine_console_session variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code container_app_image_synced} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isContainerAppImageSynced() {
+        return this instanceof ContainerAppImageSynced;
+    }
+
+    /**
+     * This value as the {@code container_app_image_synced} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ContainerAppImageSynced asContainerAppImageSynced() {
+        if (this instanceof ContainerAppImageSynced) {
+            return (ContainerAppImageSynced) this;
+        }
+        throw new IllegalStateException("not the container_app_image_synced variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code object_storage_owner_key_revealed} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isObjectStorageOwnerKeyRevealed() {
+        return this instanceof ObjectStorageOwnerKeyRevealed;
+    }
+
+    /**
+     * This value as the {@code object_storage_owner_key_revealed} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ObjectStorageOwnerKeyRevealed asObjectStorageOwnerKeyRevealed() {
+        if (this instanceof ObjectStorageOwnerKeyRevealed) {
+            return (ObjectStorageOwnerKeyRevealed) this;
+        }
+        throw new IllegalStateException(
+                "not the object_storage_owner_key_revealed variant: " + type());
+    }
+
+    /**
+     * Whether this is the {@code object_storage_usage_collected} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isObjectStorageUsageCollected() {
+        return this instanceof ObjectStorageUsageCollected;
+    }
+
+    /**
+     * This value as the {@code object_storage_usage_collected} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final ObjectStorageUsageCollected asObjectStorageUsageCollected() {
+        if (this instanceof ObjectStorageUsageCollected) {
+            return (ObjectStorageUsageCollected) this;
+        }
+        throw new IllegalStateException(
+                "not the object_storage_usage_collected variant: " + type());
+    }
+
+    /**
      * Whether this is a variant this version of the SDK does not know.
      *
      * @return whether it is
@@ -582,6 +685,39 @@ public abstract class AuditLogEvent {
          */
         R visitManagedPostgresqlImportCreated(
                 AuditLogEventManagedPostgresqlImportCreatedVariant value);
+
+        /**
+         * Visits the {@code virtual_machine_console_session} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitVirtualMachineConsoleSession(AuditLogEventVirtualMachineConsoleSessionVariant value);
+
+        /**
+         * Visits the {@code container_app_image_synced} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitContainerAppImageSynced(AuditLogEventContainerAppImageSyncedVariant value);
+
+        /**
+         * Visits the {@code object_storage_owner_key_revealed} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitObjectStorageOwnerKeyRevealed(
+                AuditLogEventObjectStorageOwnerKeyRevealedVariant value);
+
+        /**
+         * Visits the {@code object_storage_usage_collected} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitObjectStorageUsageCollected(AuditLogEventObjectStorageUsageCollectedVariant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -1685,6 +1821,294 @@ public abstract class AuditLogEvent {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitManagedPostgresqlImportCreated(data);
+        }
+    }
+
+    /** The {@code virtual_machine_console_session} variant. */
+    @JsonTypeName("virtual_machine_console_session")
+    public static final class VirtualMachineConsoleSession extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventVirtualMachineConsoleSessionVariant data;
+
+        private VirtualMachineConsoleSession() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public VirtualMachineConsoleSession(AuditLogEventVirtualMachineConsoleSessionVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static VirtualMachineConsoleSession of(
+                AuditLogEventVirtualMachineConsoleSessionVariant data) {
+            return new VirtualMachineConsoleSession(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "virtual_machine_console_session";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventVirtualMachineConsoleSessionVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            VirtualMachineConsoleSession that = (VirtualMachineConsoleSession) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "VirtualMachineConsoleSession{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitVirtualMachineConsoleSession(data);
+        }
+    }
+
+    /** The {@code container_app_image_synced} variant. */
+    @JsonTypeName("container_app_image_synced")
+    public static final class ContainerAppImageSynced extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventContainerAppImageSyncedVariant data;
+
+        private ContainerAppImageSynced() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ContainerAppImageSynced(AuditLogEventContainerAppImageSyncedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ContainerAppImageSynced of(AuditLogEventContainerAppImageSyncedVariant data) {
+            return new ContainerAppImageSynced(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "container_app_image_synced";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventContainerAppImageSyncedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ContainerAppImageSynced that = (ContainerAppImageSynced) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ContainerAppImageSynced{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitContainerAppImageSynced(data);
+        }
+    }
+
+    /** The {@code object_storage_owner_key_revealed} variant. */
+    @JsonTypeName("object_storage_owner_key_revealed")
+    public static final class ObjectStorageOwnerKeyRevealed extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventObjectStorageOwnerKeyRevealedVariant data;
+
+        private ObjectStorageOwnerKeyRevealed() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ObjectStorageOwnerKeyRevealed(
+                AuditLogEventObjectStorageOwnerKeyRevealedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ObjectStorageOwnerKeyRevealed of(
+                AuditLogEventObjectStorageOwnerKeyRevealedVariant data) {
+            return new ObjectStorageOwnerKeyRevealed(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "object_storage_owner_key_revealed";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventObjectStorageOwnerKeyRevealedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ObjectStorageOwnerKeyRevealed that = (ObjectStorageOwnerKeyRevealed) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ObjectStorageOwnerKeyRevealed{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitObjectStorageOwnerKeyRevealed(data);
+        }
+    }
+
+    /** The {@code object_storage_usage_collected} variant. */
+    @JsonTypeName("object_storage_usage_collected")
+    public static final class ObjectStorageUsageCollected extends AuditLogEvent {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private AuditLogEventObjectStorageUsageCollectedVariant data;
+
+        private ObjectStorageUsageCollected() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public ObjectStorageUsageCollected(AuditLogEventObjectStorageUsageCollectedVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static ObjectStorageUsageCollected of(
+                AuditLogEventObjectStorageUsageCollectedVariant data) {
+            return new ObjectStorageUsageCollected(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "object_storage_usage_collected";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public AuditLogEventObjectStorageUsageCollectedVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            ObjectStorageUsageCollected that = (ObjectStorageUsageCollected) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "ObjectStorageUsageCollected{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitObjectStorageUsageCollected(data);
         }
     }
 

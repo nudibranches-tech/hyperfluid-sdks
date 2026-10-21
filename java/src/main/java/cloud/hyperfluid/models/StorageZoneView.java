@@ -35,12 +35,25 @@ public final class StorageZoneView {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("driver")
+    private BackendDriver driver;
+
     @JsonProperty("enabled")
     private Boolean enabled;
+
+    @JsonProperty("endpoint")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> endpoint = JsonField.missing();
 
     @JsonProperty("external_endpoint")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> externalEndpoint = JsonField.missing();
+
+    @JsonProperty("grant_primary")
+    private Boolean grantPrimary;
+
+    @JsonProperty("granted")
+    private Boolean granted;
 
     @JsonProperty("name")
     private String name;
@@ -54,6 +67,14 @@ public final class StorageZoneView {
     @JsonProperty("s3_gateway_enabled")
     private Boolean s3GatewayEnabled;
 
+    @JsonProperty("s3_name_prefix")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> s3NamePrefix = JsonField.missing();
+
+    @JsonProperty("tier")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> tier = JsonField.missing();
+
     @JsonProperty("zone_id")
     private String zoneId;
 
@@ -63,12 +84,18 @@ public final class StorageZoneView {
 
     private StorageZoneView(Builder builder) {
         this.description = builder.description;
+        this.driver = builder.driver;
         this.enabled = builder.enabled;
+        this.endpoint = builder.endpoint;
         this.externalEndpoint = builder.externalEndpoint;
+        this.grantPrimary = builder.grantPrimary;
+        this.granted = builder.granted;
         this.name = builder.name;
         this.primary = builder.primary;
         this.ready = builder.ready;
         this.s3GatewayEnabled = builder.s3GatewayEnabled;
+        this.s3NamePrefix = builder.s3NamePrefix;
+        this.tier = builder.tier;
         this.zoneId = builder.zoneId;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -90,12 +117,18 @@ public final class StorageZoneView {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.description = description;
+        builder.driver = driver;
         builder.enabled = enabled;
+        builder.endpoint = endpoint;
         builder.externalEndpoint = externalEndpoint;
+        builder.grantPrimary = grantPrimary;
+        builder.granted = granted;
         builder.name = name;
         builder.primary = primary;
         builder.ready = ready;
         builder.s3GatewayEnabled = s3GatewayEnabled;
+        builder.s3NamePrefix = s3NamePrefix;
+        builder.tier = tier;
         builder.zoneId = zoneId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -111,6 +144,15 @@ public final class StorageZoneView {
     }
 
     /**
+     * The {@code driver} property.
+     *
+     * @return the value, never null
+     */
+    public BackendDriver driver() {
+        return Utils.required(driver, "driver");
+    }
+
+    /**
      * Whether an OrgStorage exists for this org in this zone.
      *
      * @return the value, never null
@@ -120,12 +162,49 @@ public final class StorageZoneView {
     }
 
     /**
-     * External S3 endpoint of the zone's OrgStorage, once provisioned.
+     * The backend's own declared endpoint, present only for an <code>s3</code>-driver backend (its
+     * <code>spec.s3.endpoint</code>) — known even before the organization enables it. A <code>
+     * cephRgw</code> backend has no endpoint of its own; once enabled its per-organization endpoint
+     * is <code>external_endpoint</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> endpoint() {
+        return endpoint.asOptional();
+    }
+
+    /**
+     * External S3 endpoint of the zone's OrgStorage, once provisioned. s0's own external endpoint
+     * (ADR-0048 Amendment 1 / decommission PR 7, decision 7, 2026-09-30: RGW no longer has one at
+     * all).
      *
      * @return the value, empty when unset or null
      */
     public Optional<String> externalEndpoint() {
         return externalEndpoint.asOptional();
+    }
+
+    /**
+     * The organization's <code>ObjectStorageGrant</code> on this zone marks it <code>spec.primary
+     * </code> (ADR-0048, plan item 3.4a): the bucket-creation picker defaults to it. Distinct from
+     * [<code>StorageZoneView::primary</code>], which marks the platform's <code>default</code>
+     * zone, not an organization's choice.
+     *
+     * @return the value, never null
+     */
+    public Boolean grantPrimary() {
+        return Utils.required(grantPrimary, "grant_primary");
+    }
+
+    /**
+     * Always <code>true</code>: this listing already excludes every zone the organization's grant
+     * does not cover (ADR-0048 D4). Kept explicit so a client never has to infer "granted" from
+     * list membership alone.
+     *
+     * @return the value, never null
+     */
+    public Boolean granted() {
+        return Utils.required(granted, "granted");
     }
 
     /**
@@ -167,6 +246,29 @@ public final class StorageZoneView {
     }
 
     /**
+     * The fixed prefix every bucket's S3 name gets on this zone, present only when its driver is
+     * <code>s3</code> (ADR-0048 D6): the console always prepends it, so the create form shows it as
+     * a non-editable part of the name instead of letting the tenant type a name the backend would
+     * refuse.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> s3NamePrefix() {
+        return s3NamePrefix.asOptional();
+    }
+
+    /**
+     * The backend's free-form tier label (<code>standard</code>, <code>archive</code>, <code>
+     * nvme-hot</code>, ...), presentation only (ADR-0048 decision 43). Absent when the backend
+     * declares none: no default is resolved, and no tier is shown.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> tier() {
+        return tier.asOptional();
+    }
+
+    /**
      * The {@code zone_id} property.
      *
      * @return the value, never null
@@ -204,12 +306,18 @@ public final class StorageZoneView {
         }
         StorageZoneView that = (StorageZoneView) o;
         return Objects.equals(description, that.description)
+                && Objects.equals(driver, that.driver)
                 && Objects.equals(enabled, that.enabled)
+                && Objects.equals(endpoint, that.endpoint)
                 && Objects.equals(externalEndpoint, that.externalEndpoint)
+                && Objects.equals(grantPrimary, that.grantPrimary)
+                && Objects.equals(granted, that.granted)
                 && Objects.equals(name, that.name)
                 && Objects.equals(primary, that.primary)
                 && Objects.equals(ready, that.ready)
                 && Objects.equals(s3GatewayEnabled, that.s3GatewayEnabled)
+                && Objects.equals(s3NamePrefix, that.s3NamePrefix)
+                && Objects.equals(tier, that.tier)
                 && Objects.equals(zoneId, that.zoneId)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -218,12 +326,18 @@ public final class StorageZoneView {
     public int hashCode() {
         return Objects.hash(
                 description,
+                driver,
                 enabled,
+                endpoint,
                 externalEndpoint,
+                grantPrimary,
+                granted,
                 name,
                 primary,
                 ready,
                 s3GatewayEnabled,
+                s3NamePrefix,
+                tier,
                 zoneId,
                 additionalProperties);
     }
@@ -233,10 +347,18 @@ public final class StorageZoneView {
         return "StorageZoneView{"
                 + "description="
                 + description
+                + ", driver="
+                + driver
                 + ", enabled="
                 + enabled
+                + ", endpoint="
+                + endpoint
                 + ", externalEndpoint="
                 + externalEndpoint
+                + ", grantPrimary="
+                + grantPrimary
+                + ", granted="
+                + granted
                 + ", name="
                 + name
                 + ", primary="
@@ -245,6 +367,10 @@ public final class StorageZoneView {
                 + ready
                 + ", s3GatewayEnabled="
                 + s3GatewayEnabled
+                + ", s3NamePrefix="
+                + s3NamePrefix
+                + ", tier="
+                + tier
                 + ", zoneId="
                 + zoneId
                 + ", additionalProperties="
@@ -255,12 +381,18 @@ public final class StorageZoneView {
     /** Builds {@link StorageZoneView}. */
     public static final class Builder {
         private JsonField<String> description = JsonField.missing();
+        private BackendDriver driver;
         private Boolean enabled;
+        private JsonField<String> endpoint = JsonField.missing();
         private JsonField<String> externalEndpoint = JsonField.missing();
+        private Boolean grantPrimary;
+        private Boolean granted;
         private String name;
         private Boolean primary;
         private Boolean ready;
         private Boolean s3GatewayEnabled;
+        private JsonField<String> s3NamePrefix = JsonField.missing();
+        private JsonField<String> tier = JsonField.missing();
         private String zoneId;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -278,6 +410,17 @@ public final class StorageZoneView {
         }
 
         /**
+         * The {@code driver} property.
+         *
+         * @param driver the value
+         * @return this builder
+         */
+        public Builder driver(BackendDriver driver) {
+            this.driver = driver;
+            return this;
+        }
+
+        /**
          * Whether an OrgStorage exists for this org in this zone.
          *
          * @param enabled the value
@@ -289,13 +432,56 @@ public final class StorageZoneView {
         }
 
         /**
-         * External S3 endpoint of the zone's OrgStorage, once provisioned.
+         * The backend's own declared endpoint, present only for an <code>s3</code>-driver backend
+         * (its <code>spec.s3.endpoint</code>) — known even before the organization enables it. A
+         * <code>cephRgw</code> backend has no endpoint of its own; once enabled its
+         * per-organization endpoint is <code>external_endpoint</code>.
+         *
+         * @param endpoint the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder endpoint(String endpoint) {
+            this.endpoint = JsonField.ofNullable(endpoint);
+            return this;
+        }
+
+        /**
+         * External S3 endpoint of the zone's OrgStorage, once provisioned. s0's own external
+         * endpoint (ADR-0048 Amendment 1 / decommission PR 7, decision 7, 2026-09-30: RGW no longer
+         * has one at all).
          *
          * @param externalEndpoint the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder externalEndpoint(String externalEndpoint) {
             this.externalEndpoint = JsonField.ofNullable(externalEndpoint);
+            return this;
+        }
+
+        /**
+         * The organization's <code>ObjectStorageGrant</code> on this zone marks it <code>
+         * spec.primary</code> (ADR-0048, plan item 3.4a): the bucket-creation picker defaults to
+         * it. Distinct from [<code>StorageZoneView::primary</code>], which marks the platform's
+         * <code>default</code> zone, not an organization's choice.
+         *
+         * @param grantPrimary the value
+         * @return this builder
+         */
+        public Builder grantPrimary(Boolean grantPrimary) {
+            this.grantPrimary = grantPrimary;
+            return this;
+        }
+
+        /**
+         * Always <code>true</code>: this listing already excludes every zone the organization's
+         * grant does not cover (ADR-0048 D4). Kept explicit so a client never has to infer
+         * "granted" from list membership alone.
+         *
+         * @param granted the value
+         * @return this builder
+         */
+        public Builder granted(Boolean granted) {
+            this.granted = granted;
             return this;
         }
 
@@ -342,6 +528,33 @@ public final class StorageZoneView {
          */
         public Builder s3GatewayEnabled(Boolean s3GatewayEnabled) {
             this.s3GatewayEnabled = s3GatewayEnabled;
+            return this;
+        }
+
+        /**
+         * The fixed prefix every bucket's S3 name gets on this zone, present only when its driver
+         * is <code>s3</code> (ADR-0048 D6): the console always prepends it, so the create form
+         * shows it as a non-editable part of the name instead of letting the tenant type a name the
+         * backend would refuse.
+         *
+         * @param s3NamePrefix the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder s3NamePrefix(String s3NamePrefix) {
+            this.s3NamePrefix = JsonField.ofNullable(s3NamePrefix);
+            return this;
+        }
+
+        /**
+         * The backend's free-form tier label (<code>standard</code>, <code>archive</code>, <code>
+         * nvme-hot</code>, ...), presentation only (ADR-0048 decision 43). Absent when the backend
+         * declares none: no default is resolved, and no tier is shown.
+         *
+         * @param tier the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder tier(String tier) {
+            this.tier = JsonField.ofNullable(tier);
             return this;
         }
 
@@ -397,7 +610,10 @@ public final class StorageZoneView {
          * @throws IllegalStateException when a required property is not set
          */
         public StorageZoneView build() {
+            Utils.checkRequired(driver, "driver");
             Utils.checkRequired(enabled, "enabled");
+            Utils.checkRequired(grantPrimary, "grant_primary");
+            Utils.checkRequired(granted, "granted");
             Utils.checkRequired(name, "name");
             Utils.checkRequired(primary, "primary");
             Utils.checkRequired(ready, "ready");

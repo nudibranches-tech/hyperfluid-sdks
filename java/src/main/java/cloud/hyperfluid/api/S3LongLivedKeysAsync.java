@@ -3,14 +3,9 @@ package cloud.hyperfluid.api;
 
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
-import cloud.hyperfluid.models.IssueS3KeyRequest;
 import cloud.hyperfluid.models.IssueScopedS3KeyRequest;
-import cloud.hyperfluid.models.IssuedS3Key;
 import cloud.hyperfluid.models.IssuedScopedS3Key;
-import cloud.hyperfluid.models.RevokedS3Key;
-import cloud.hyperfluid.models.S3KeyListEntry;
 
-import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -22,6 +17,8 @@ public final class S3LongLivedKeysAsync {
     private final S3LongLivedKeys sync;
     private final WithRawResponse withRawResponse;
 
+    private final S3LongLivedKeysS3KeysAsync s3Keys;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -30,6 +27,8 @@ public final class S3LongLivedKeysAsync {
     public S3LongLivedKeysAsync(S3LongLivedKeys sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.s3Keys = new S3LongLivedKeysS3KeysAsync(sync.s3Keys());
     }
 
     /**
@@ -42,140 +41,12 @@ public final class S3LongLivedKeysAsync {
     }
 
     /**
-     * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
+     * The {@code s3_keys} operations.
      *
-     * @param harborId the {@code harbor_id} path parameter
-     * @return the response body, once received
+     * @return the operations
      */
-    public CompletableFuture<List<S3KeyListEntry>> listHarborS3Keys(final UUID harborId) {
-        return listHarborS3Keys(
-                harborId, S3LongLivedKeysListHarborS3KeysOptions.none(), RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param options the optional parameters
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<S3KeyListEntry>> listHarborS3Keys(
-            final UUID harborId, final S3LongLivedKeysListHarborS3KeysOptions options) {
-        return listHarborS3Keys(harborId, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<S3KeyListEntry>> listHarborS3Keys(
-            final UUID harborId, final RequestOptions requestOptions) {
-        return listHarborS3Keys(
-                harborId, S3LongLivedKeysListHarborS3KeysOptions.none(), requestOptions);
-    }
-
-    /**
-     * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<List<S3KeyListEntry>> listHarborS3Keys(
-            final UUID harborId,
-            final S3LongLivedKeysListHarborS3KeysOptions options,
-            final RequestOptions requestOptions) {
-        return sync.exchangeListHarborS3Keys(harborId, options, requestOptions).sendAsync();
-    }
-
-    /**
-     * {@code POST /api/v1/harbors/{harbor_id}/s3-keys}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param issueS3KeyRequest the request body
-     * @return the response body, once received
-     */
-    public CompletableFuture<IssuedS3Key> createHarborS3Key(
-            final UUID harborId, final IssueS3KeyRequest issueS3KeyRequest) {
-        return createHarborS3Key(harborId, issueS3KeyRequest, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST /api/v1/harbors/{harbor_id}/s3-keys}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param issueS3KeyRequest the request body
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<IssuedS3Key> createHarborS3Key(
-            final UUID harborId,
-            final IssueS3KeyRequest issueS3KeyRequest,
-            final RequestOptions requestOptions) {
-        return sync.exchangeCreateHarborS3Key(harborId, issueS3KeyRequest, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param keyId the {@code key_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<RevokedS3Key> revokeS3Key(final UUID harborId, final UUID keyId) {
-        return revokeS3Key(
-                harborId, keyId, S3LongLivedKeysRevokeS3KeyOptions.none(), RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param keyId the {@code key_id} path parameter
-     * @param options the optional parameters
-     * @return the response body, once received
-     */
-    public CompletableFuture<RevokedS3Key> revokeS3Key(
-            final UUID harborId,
-            final UUID keyId,
-            final S3LongLivedKeysRevokeS3KeyOptions options) {
-        return revokeS3Key(harborId, keyId, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param keyId the {@code key_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<RevokedS3Key> revokeS3Key(
-            final UUID harborId, final UUID keyId, final RequestOptions requestOptions) {
-        return revokeS3Key(
-                harborId, keyId, S3LongLivedKeysRevokeS3KeyOptions.none(), requestOptions);
-    }
-
-    /**
-     * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-     *
-     * @param harborId the {@code harbor_id} path parameter
-     * @param keyId the {@code key_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<RevokedS3Key> revokeS3Key(
-            final UUID harborId,
-            final UUID keyId,
-            final S3LongLivedKeysRevokeS3KeyOptions options,
-            final RequestOptions requestOptions) {
-        return sync.exchangeRevokeS3Key(harborId, keyId, options, requestOptions).sendAsync();
+    public S3LongLivedKeysS3KeysAsync s3Keys() {
+        return s3Keys;
     }
 
     /**
@@ -246,146 +117,12 @@ public final class S3LongLivedKeysAsync {
         private WithRawResponse() {}
 
         /**
-         * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
+         * The {@code s3_keys} operations.
          *
-         * @param harborId the {@code harbor_id} path parameter
-         * @return the status, headers and body, once received
+         * @return the operations
          */
-        public CompletableFuture<ApiResponse<List<S3KeyListEntry>>> listHarborS3Keys(
-                final UUID harborId) {
-            return listHarborS3Keys(
-                    harborId, S3LongLivedKeysListHarborS3KeysOptions.none(), RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<S3KeyListEntry>>> listHarborS3Keys(
-                final UUID harborId, final S3LongLivedKeysListHarborS3KeysOptions options) {
-            return listHarborS3Keys(harborId, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<S3KeyListEntry>>> listHarborS3Keys(
-                final UUID harborId, final RequestOptions requestOptions) {
-            return listHarborS3Keys(
-                    harborId, S3LongLivedKeysListHarborS3KeysOptions.none(), requestOptions);
-        }
-
-        /**
-         * {@code GET /api/v1/harbors/{harbor_id}/s3-keys}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<List<S3KeyListEntry>>> listHarborS3Keys(
-                final UUID harborId,
-                final S3LongLivedKeysListHarborS3KeysOptions options,
-                final RequestOptions requestOptions) {
-            return sync.exchangeListHarborS3Keys(harborId, options, requestOptions).sendRawAsync();
-        }
-
-        /**
-         * {@code POST /api/v1/harbors/{harbor_id}/s3-keys}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param issueS3KeyRequest the request body
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<IssuedS3Key>> createHarborS3Key(
-                final UUID harborId, final IssueS3KeyRequest issueS3KeyRequest) {
-            return createHarborS3Key(harborId, issueS3KeyRequest, RequestOptions.none());
-        }
-
-        /**
-         * {@code POST /api/v1/harbors/{harbor_id}/s3-keys}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param issueS3KeyRequest the request body
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<IssuedS3Key>> createHarborS3Key(
-                final UUID harborId,
-                final IssueS3KeyRequest issueS3KeyRequest,
-                final RequestOptions requestOptions) {
-            return sync.exchangeCreateHarborS3Key(harborId, issueS3KeyRequest, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param keyId the {@code key_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<RevokedS3Key>> revokeS3Key(
-                final UUID harborId, final UUID keyId) {
-            return revokeS3Key(
-                    harborId,
-                    keyId,
-                    S3LongLivedKeysRevokeS3KeyOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param keyId the {@code key_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<RevokedS3Key>> revokeS3Key(
-                final UUID harborId,
-                final UUID keyId,
-                final S3LongLivedKeysRevokeS3KeyOptions options) {
-            return revokeS3Key(harborId, keyId, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param keyId the {@code key_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<RevokedS3Key>> revokeS3Key(
-                final UUID harborId, final UUID keyId, final RequestOptions requestOptions) {
-            return revokeS3Key(
-                    harborId, keyId, S3LongLivedKeysRevokeS3KeyOptions.none(), requestOptions);
-        }
-
-        /**
-         * {@code DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}}.
-         *
-         * @param harborId the {@code harbor_id} path parameter
-         * @param keyId the {@code key_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<RevokedS3Key>> revokeS3Key(
-                final UUID harborId,
-                final UUID keyId,
-                final S3LongLivedKeysRevokeS3KeyOptions options,
-                final RequestOptions requestOptions) {
-            return sync.exchangeRevokeS3Key(harborId, keyId, options, requestOptions)
-                    .sendRawAsync();
+        public S3LongLivedKeysS3KeysAsync.WithRawResponse s3Keys() {
+            return S3LongLivedKeysAsync.this.s3Keys.withRawResponse();
         }
 
         /**

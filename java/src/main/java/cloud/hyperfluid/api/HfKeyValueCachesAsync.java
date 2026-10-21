@@ -73,11 +73,11 @@ public final class HfKeyValueCachesAsync {
      * @param createHfKeyValueCacheCrdRequestBody the request body
      * @return the response body, once received
      */
-    public CompletableFuture<HfKeyValueCacheResponse> createHfKeyValueCacheCrd(
+    public CompletableFuture<HfKeyValueCacheResponse> createCrd(
             final UUID organizationId,
             final UUID harborId,
             final CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody) {
-        return createHfKeyValueCacheCrd(
+        return createCrd(
                 organizationId,
                 harborId,
                 createHfKeyValueCacheCrdRequestBody,
@@ -94,12 +94,12 @@ public final class HfKeyValueCachesAsync {
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body, once received
      */
-    public CompletableFuture<HfKeyValueCacheResponse> createHfKeyValueCacheCrd(
+    public CompletableFuture<HfKeyValueCacheResponse> createCrd(
             final UUID organizationId,
             final UUID harborId,
             final CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody,
             final RequestOptions requestOptions) {
-        return sync.exchangeCreateHfKeyValueCacheCrd(
+        return sync.exchangeCreateCrd(
                         organizationId,
                         harborId,
                         createHfKeyValueCacheCrdRequestBody,
@@ -258,11 +258,11 @@ public final class HfKeyValueCachesAsync {
          * @param createHfKeyValueCacheCrdRequestBody the request body
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<HfKeyValueCacheResponse>> createHfKeyValueCacheCrd(
+        public CompletableFuture<ApiResponse<HfKeyValueCacheResponse>> createCrd(
                 final UUID organizationId,
                 final UUID harborId,
                 final CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody) {
-            return createHfKeyValueCacheCrd(
+            return createCrd(
                     organizationId,
                     harborId,
                     createHfKeyValueCacheCrdRequestBody,
@@ -279,12 +279,12 @@ public final class HfKeyValueCachesAsync {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<HfKeyValueCacheResponse>> createHfKeyValueCacheCrd(
+        public CompletableFuture<ApiResponse<HfKeyValueCacheResponse>> createCrd(
                 final UUID organizationId,
                 final UUID harborId,
                 final CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody,
                 final RequestOptions requestOptions) {
-            return sync.exchangeCreateHfKeyValueCacheCrd(
+            return sync.exchangeCreateCrd(
                             organizationId,
                             harborId,
                             createHfKeyValueCacheCrdRequestBody,

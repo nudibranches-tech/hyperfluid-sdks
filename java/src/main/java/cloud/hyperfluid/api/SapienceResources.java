@@ -79,7 +79,7 @@ public final class SapienceResources {
                         .addPathSegments("sapience/gpu-resources")
                         .build();
         return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "404", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403", "500")
                 .options(requestOptions)
                 .returning(GpuResourcesResponse.class);
     }

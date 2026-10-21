@@ -6,7 +6,6 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.AirflowCrdSpecResponse;
-import cloud.hyperfluid.models.AirflowPodResponse;
 import cloud.hyperfluid.models.AirflowResponse;
 import cloud.hyperfluid.models.CreateAirflowCrdRequestBody;
 import cloud.hyperfluid.models.PatchAirflowCrdRequestBody;
@@ -29,6 +28,8 @@ public final class Airflows {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final AirflowsPods pods;
+
     /**
      * The operations, sending through {@code client}.
      *
@@ -37,6 +38,8 @@ public final class Airflows {
     public Airflows(HyperfluidHttpClient client) {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
+
+        this.pods = new AirflowsPods(client);
     }
 
     /**
@@ -46,6 +49,15 @@ public final class Airflows {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code pods} operations.
+     *
+     * @return the operations
+     */
+    public AirflowsPods pods() {
+        return pods;
     }
 
     /**
@@ -363,188 +375,6 @@ public final class Airflows {
     }
 
     /**
-     * {@code GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @return the response body
-     */
-    public List<AirflowPodResponse> listPods(final UUID organizationId, final UUID instanceId) {
-        return listPods(organizationId, instanceId, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public List<AirflowPodResponse> listPods(
-            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
-        return exchangeListPods(organizationId, instanceId, requestOptions).send();
-    }
-
-    HyperfluidHttpClient.Exchange<List<AirflowPodResponse>> exchangeListPods(
-            final UUID organizationId, final UUID instanceId, final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(instanceId, "instance_id");
-        HttpUrl url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("airflows")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "instance_id",
-                                        Utils.encodePathParam(
-                                                "instance_id", instanceId, "simple", false)))
-                        .addPathSegments("pods")
-                        .build();
-        return client.call("GET", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returning(new TypeReference<List<AirflowPodResponse>>() {});
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @return the response body
-     */
-    public EventStream<SseEvent> listPodLogs(
-            final UUID organizationId, final UUID instanceId, final String podName) {
-        return listPodLogs(
-                organizationId,
-                instanceId,
-                podName,
-                AirflowsListPodLogsOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @param options the optional parameters
-     * @return the response body
-     */
-    public EventStream<SseEvent> listPodLogs(
-            final UUID organizationId,
-            final UUID instanceId,
-            final String podName,
-            final AirflowsListPodLogsOptions options) {
-        return listPodLogs(organizationId, instanceId, podName, options, RequestOptions.none());
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public EventStream<SseEvent> listPodLogs(
-            final UUID organizationId,
-            final UUID instanceId,
-            final String podName,
-            final RequestOptions requestOptions) {
-        return listPodLogs(
-                organizationId,
-                instanceId,
-                podName,
-                AirflowsListPodLogsOptions.none(),
-                requestOptions);
-    }
-
-    /**
-     * {@code GET
-     * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param instanceId the {@code instance_id} path parameter
-     * @param podName the {@code pod_name} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
-     */
-    public EventStream<SseEvent> listPodLogs(
-            final UUID organizationId,
-            final UUID instanceId,
-            final String podName,
-            final AirflowsListPodLogsOptions options,
-            final RequestOptions requestOptions) {
-        return exchangeListPodLogs(organizationId, instanceId, podName, options, requestOptions)
-                .send();
-    }
-
-    HyperfluidHttpClient.Exchange<EventStream<SseEvent>> exchangeListPodLogs(
-            final UUID organizationId,
-            final UUID instanceId,
-            final String podName,
-            final AirflowsListPodLogsOptions options,
-            final RequestOptions requestOptions) {
-        Objects.requireNonNull(organizationId, "organization_id");
-        Objects.requireNonNull(instanceId, "instance_id");
-        Objects.requireNonNull(podName, "pod_name");
-        Objects.requireNonNull(options, "options");
-        HttpUrl.Builder url =
-                client.newUrlBuilder()
-                        .addPathSegments("api/v1/organizations")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "organization_id",
-                                        Utils.encodePathParam(
-                                                "organization_id",
-                                                organizationId,
-                                                "simple",
-                                                false)))
-                        .addPathSegments("airflows")
-                        .addEncodedPathSegment(
-                                Utils.encodedPathSegment(
-                                        "instance_id",
-                                        Utils.encodePathParam(
-                                                "instance_id", instanceId, "simple", false)))
-                        .addPathSegments("pods")
-                        .addPathSegment(Utils.pathSegment("pod_name", podName))
-                        .addPathSegments("logs");
-        Long value1 = options.tailLines().orElse(null);
-        if (value1 != null) {
-            url.addQueryParameter("tail_lines", Utils.serializeQueryParam(value1));
-        }
-        Boolean value2 = options.previous().orElse(null);
-        if (value2 != null) {
-            url.addQueryParameter("previous", Utils.serializeQueryParam(value2));
-        }
-        String value3 = options.container().orElse(null);
-        if (value3 != null) {
-            url.addQueryParameter("container", value3);
-        }
-        return client.call("GET", url.build())
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
-                .options(requestOptions)
-                .returningEvents();
-    }
-
-    /**
      * {@code POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/restart}.
      *
      * @param organizationId the {@code organization_id} path parameter
@@ -726,6 +556,15 @@ public final class Airflows {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code pods} operations.
+         *
+         * @return the operations
+         */
+        public AirflowsPods.WithRawResponse pods() {
+            return Airflows.this.pods.withRawResponse();
+        }
 
         /**
          * {@code GET /api/v1/organizations/{organization_id}/airflows/{instance_id}}.
@@ -912,118 +751,6 @@ public final class Airflows {
                 final RequestOptions requestOptions) {
             return Airflows.this
                     .exchangeListLogs(organizationId, instanceId, options, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<AirflowPodResponse>> listPods(
-                final UUID organizationId, final UUID instanceId) {
-            return listPods(organizationId, instanceId, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<List<AirflowPodResponse>> listPods(
-                final UUID organizationId,
-                final UUID instanceId,
-                final RequestOptions requestOptions) {
-            return Airflows.this
-                    .exchangeListPods(organizationId, instanceId, requestOptions)
-                    .sendRaw();
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @return the status, headers and body
-         */
-        public ApiResponse<EventStream<SseEvent>> listPodLogs(
-                final UUID organizationId, final UUID instanceId, final String podName) {
-            return listPodLogs(
-                    organizationId,
-                    instanceId,
-                    podName,
-                    AirflowsListPodLogsOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body
-         */
-        public ApiResponse<EventStream<SseEvent>> listPodLogs(
-                final UUID organizationId,
-                final UUID instanceId,
-                final String podName,
-                final AirflowsListPodLogsOptions options) {
-            return listPodLogs(organizationId, instanceId, podName, options, RequestOptions.none());
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<EventStream<SseEvent>> listPodLogs(
-                final UUID organizationId,
-                final UUID instanceId,
-                final String podName,
-                final RequestOptions requestOptions) {
-            return listPodLogs(
-                    organizationId,
-                    instanceId,
-                    podName,
-                    AirflowsListPodLogsOptions.none(),
-                    requestOptions);
-        }
-
-        /**
-         * {@code GET
-         * /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs}.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param instanceId the {@code instance_id} path parameter
-         * @param podName the {@code pod_name} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body
-         */
-        public ApiResponse<EventStream<SseEvent>> listPodLogs(
-                final UUID organizationId,
-                final UUID instanceId,
-                final String podName,
-                final AirflowsListPodLogsOptions options,
-                final RequestOptions requestOptions) {
-            return Airflows.this
-                    .exchangeListPodLogs(
-                            organizationId, instanceId, podName, options, requestOptions)
                     .sendRaw();
         }
 

@@ -29,6 +29,22 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class PatchContainerAppCrdRequestBody {
+    @JsonProperty("alert_on_sync_failure")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> alertOnSyncFailure = JsonField.missing();
+
+    @JsonProperty("args")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<String>> args = JsonField.missing();
+
+    @JsonProperty("autoscaling")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<AutoscalingSpec> autoscaling = JsonField.missing();
+
+    @JsonProperty("clear_autoscaling")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> clearAutoscaling = JsonField.missing();
+
     @JsonProperty("clear_health_check")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> clearHealthCheck = JsonField.missing();
@@ -36,6 +52,14 @@ public final class PatchContainerAppCrdRequestBody {
     @JsonProperty("clear_metrics")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> clearMetrics = JsonField.missing();
+
+    @JsonProperty("command")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<String>> command = JsonField.missing();
+
+    @JsonProperty("confirm_volume_deletion")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Boolean> confirmVolumeDeletion = JsonField.missing();
 
     @JsonProperty("custom_domains")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -77,9 +101,17 @@ public final class PatchContainerAppCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> imageRepository = JsonField.missing();
 
+    @JsonProperty("image_source")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<ImageSource> imageSource = JsonField.missing();
+
     @JsonProperty("image_tag")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> imageTag = JsonField.missing();
+
+    @JsonProperty("init_containers")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<InitContainerInput>> initContainers = JsonField.missing();
 
     @JsonProperty("metrics")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -122,8 +154,14 @@ public final class PatchContainerAppCrdRequestBody {
     private PatchContainerAppCrdRequestBody() {}
 
     private PatchContainerAppCrdRequestBody(Builder builder) {
+        this.alertOnSyncFailure = builder.alertOnSyncFailure;
+        this.args = builder.args.map(Utils::copyList);
+        this.autoscaling = builder.autoscaling;
+        this.clearAutoscaling = builder.clearAutoscaling;
         this.clearHealthCheck = builder.clearHealthCheck;
         this.clearMetrics = builder.clearMetrics;
+        this.command = builder.command.map(Utils::copyList);
+        this.confirmVolumeDeletion = builder.confirmVolumeDeletion;
         this.customDomains = builder.customDomains.map(Utils::copyList);
         this.customResources = builder.customResources;
         this.enabled = builder.enabled;
@@ -134,7 +172,9 @@ public final class PatchContainerAppCrdRequestBody {
         this.healthCheckPort = builder.healthCheckPort;
         this.imagePullSecrets = builder.imagePullSecrets.map(Utils::copyList);
         this.imageRepository = builder.imageRepository;
+        this.imageSource = builder.imageSource;
         this.imageTag = builder.imageTag;
+        this.initContainers = builder.initContainers.map(Utils::copyList);
         this.metrics = builder.metrics;
         this.persistence = builder.persistence.map(Utils::copyList);
         this.port = builder.port;
@@ -163,8 +203,14 @@ public final class PatchContainerAppCrdRequestBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.alertOnSyncFailure = alertOnSyncFailure;
+        builder.args = args.map(Utils::mutableList);
+        builder.autoscaling = autoscaling;
+        builder.clearAutoscaling = clearAutoscaling;
         builder.clearHealthCheck = clearHealthCheck;
         builder.clearMetrics = clearMetrics;
+        builder.command = command.map(Utils::mutableList);
+        builder.confirmVolumeDeletion = confirmVolumeDeletion;
         builder.customDomains = customDomains.map(Utils::mutableList);
         builder.customResources = customResources;
         builder.enabled = enabled;
@@ -175,7 +221,9 @@ public final class PatchContainerAppCrdRequestBody {
         builder.healthCheckPort = healthCheckPort;
         builder.imagePullSecrets = imagePullSecrets.map(Utils::mutableList);
         builder.imageRepository = imageRepository;
+        builder.imageSource = imageSource;
         builder.imageTag = imageTag;
+        builder.initContainers = initContainers.map(Utils::mutableList);
         builder.metrics = metrics;
         builder.persistence = persistence.map(Utils::mutableList);
         builder.port = port;
@@ -187,6 +235,45 @@ public final class PatchContainerAppCrdRequestBody {
         builder.secretRefs = secretRefs.map(Utils::mutableList);
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Enable or disable the default "Git sync failed" alert rule of an app with a Git source. Omit
+     * to leave it unchanged.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> alertOnSyncFailure() {
+        return alertOnSyncFailure.asOptional();
+    }
+
+    /**
+     * Main container arguments. PATCH semantics: <code>null</code> (omit) leaves the current value
+     * alone; an empty array clears it back to the image's CMD; a non-empty array replaces it.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<String>> args() {
+        return args.asOptional();
+    }
+
+    /**
+     * The {@code autoscaling} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<AutoscalingSpec> autoscaling() {
+        return autoscaling.asOptional();
+    }
+
+    /**
+     * When <code>true</code>, removes the autoscaling: the app runs <code>replicas</code> again.
+     * Mutually exclusive with <code>autoscaling</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> clearAutoscaling() {
+        return clearAutoscaling.asOptional();
     }
 
     /**
@@ -208,6 +295,30 @@ public final class PatchContainerAppCrdRequestBody {
      */
     public Optional<Boolean> clearMetrics() {
         return clearMetrics.asOptional();
+    }
+
+    /**
+     * Main container entrypoint. PATCH semantics: <code>null</code> (omit) leaves the current value
+     * alone; an empty array clears it back to the image's ENTRYPOINT; a non-empty array replaces
+     * it.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<String>> command() {
+        return command.asOptional();
+    }
+
+    /**
+     * Must be <code>true</code> to lower the replica reservation (<code>replicas</code>, or <code>
+     * autoscaling.maxReplicas</code> for an autoscaled app) of an app with a <code>perReplica
+     * </code> volume: the volumes of the replicas above the new reservation are deleted once those
+     * replicas are gone, with their data. Without it such a patch is refused with 400. Stopping the
+     * app (<code>enabled: false</code>) keeps every volume and needs no confirmation.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Boolean> confirmVolumeDeletion() {
+        return confirmVolumeDeletion.asOptional();
     }
 
     /**
@@ -302,7 +413,7 @@ public final class PatchContainerAppCrdRequestBody {
     }
 
     /**
-     * The {@code image_repository} property.
+     * Refused with 409 while a Git source is attached: Git owns the image.
      *
      * @return the value, empty when unset or null
      */
@@ -311,12 +422,33 @@ public final class PatchContainerAppCrdRequestBody {
     }
 
     /**
-     * The {@code image_tag} property.
+     * The {@code image_source} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<ImageSource> imageSource() {
+        return imageSource.asOptional();
+    }
+
+    /**
+     * Refused with 409 while a Git source is attached: Git owns the image.
      *
      * @return the value, empty when unset or null
      */
     public Optional<String> imageTag() {
         return imageTag.asOptional();
+    }
+
+    /**
+     * Init containers. PATCH semantics: <code>null</code> (omit) leaves existing entries alone,
+     * which is what protects a template-provisioned init container (e.g. Forgejo's <code>
+     * bootstrap-oidc</code>) from an unrelated edit; an empty array clears every entry; a non-empty
+     * array replaces the full list.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<InitContainerInput>> initContainers() {
+        return initContainers.asOptional();
     }
 
     /**
@@ -445,8 +577,14 @@ public final class PatchContainerAppCrdRequestBody {
             return false;
         }
         PatchContainerAppCrdRequestBody that = (PatchContainerAppCrdRequestBody) o;
-        return Objects.equals(clearHealthCheck, that.clearHealthCheck)
+        return Objects.equals(alertOnSyncFailure, that.alertOnSyncFailure)
+                && Objects.equals(args, that.args)
+                && Objects.equals(autoscaling, that.autoscaling)
+                && Objects.equals(clearAutoscaling, that.clearAutoscaling)
+                && Objects.equals(clearHealthCheck, that.clearHealthCheck)
                 && Objects.equals(clearMetrics, that.clearMetrics)
+                && Objects.equals(command, that.command)
+                && Objects.equals(confirmVolumeDeletion, that.confirmVolumeDeletion)
                 && Objects.equals(customDomains, that.customDomains)
                 && Objects.equals(customResources, that.customResources)
                 && Objects.equals(enabled, that.enabled)
@@ -457,7 +595,9 @@ public final class PatchContainerAppCrdRequestBody {
                 && Objects.equals(healthCheckPort, that.healthCheckPort)
                 && Objects.equals(imagePullSecrets, that.imagePullSecrets)
                 && Objects.equals(imageRepository, that.imageRepository)
+                && Objects.equals(imageSource, that.imageSource)
                 && Objects.equals(imageTag, that.imageTag)
+                && Objects.equals(initContainers, that.initContainers)
                 && Objects.equals(metrics, that.metrics)
                 && Objects.equals(persistence, that.persistence)
                 && Objects.equals(port, that.port)
@@ -473,8 +613,14 @@ public final class PatchContainerAppCrdRequestBody {
     @Override
     public int hashCode() {
         return Objects.hash(
+                alertOnSyncFailure,
+                args,
+                autoscaling,
+                clearAutoscaling,
                 clearHealthCheck,
                 clearMetrics,
+                command,
+                confirmVolumeDeletion,
                 customDomains,
                 customResources,
                 enabled,
@@ -485,7 +631,9 @@ public final class PatchContainerAppCrdRequestBody {
                 healthCheckPort,
                 imagePullSecrets,
                 imageRepository,
+                imageSource,
                 imageTag,
+                initContainers,
                 metrics,
                 persistence,
                 port,
@@ -501,10 +649,22 @@ public final class PatchContainerAppCrdRequestBody {
     @Override
     public String toString() {
         return "PatchContainerAppCrdRequestBody{"
-                + "clearHealthCheck="
+                + "alertOnSyncFailure="
+                + alertOnSyncFailure
+                + ", args="
+                + args
+                + ", autoscaling="
+                + autoscaling
+                + ", clearAutoscaling="
+                + clearAutoscaling
+                + ", clearHealthCheck="
                 + clearHealthCheck
                 + ", clearMetrics="
                 + clearMetrics
+                + ", command="
+                + command
+                + ", confirmVolumeDeletion="
+                + confirmVolumeDeletion
                 + ", customDomains="
                 + customDomains
                 + ", customResources="
@@ -525,8 +685,12 @@ public final class PatchContainerAppCrdRequestBody {
                 + imagePullSecrets
                 + ", imageRepository="
                 + imageRepository
+                + ", imageSource="
+                + imageSource
                 + ", imageTag="
                 + imageTag
+                + ", initContainers="
+                + initContainers
                 + ", metrics="
                 + metrics
                 + ", persistence="
@@ -552,8 +716,14 @@ public final class PatchContainerAppCrdRequestBody {
 
     /** Builds {@link PatchContainerAppCrdRequestBody}. */
     public static final class Builder {
+        private JsonField<Boolean> alertOnSyncFailure = JsonField.missing();
+        private JsonField<List<String>> args = JsonField.missing();
+        private JsonField<AutoscalingSpec> autoscaling = JsonField.missing();
+        private JsonField<Boolean> clearAutoscaling = JsonField.missing();
         private JsonField<Boolean> clearHealthCheck = JsonField.missing();
         private JsonField<Boolean> clearMetrics = JsonField.missing();
+        private JsonField<List<String>> command = JsonField.missing();
+        private JsonField<Boolean> confirmVolumeDeletion = JsonField.missing();
         private JsonField<List<CustomDomainInput>> customDomains = JsonField.missing();
         private JsonField<CustomResourceInput> customResources = JsonField.missing();
         private JsonField<Boolean> enabled = JsonField.missing();
@@ -564,7 +734,9 @@ public final class PatchContainerAppCrdRequestBody {
         private JsonField<Integer> healthCheckPort = JsonField.missing();
         private JsonField<List<String>> imagePullSecrets = JsonField.missing();
         private JsonField<String> imageRepository = JsonField.missing();
+        private JsonField<ImageSource> imageSource = JsonField.missing();
         private JsonField<String> imageTag = JsonField.missing();
+        private JsonField<List<InitContainerInput>> initContainers = JsonField.missing();
         private JsonField<ContainerAppMetrics> metrics = JsonField.missing();
         private JsonField<List<PersistenceInput>> persistence = JsonField.missing();
         private JsonField<Integer> port = JsonField.missing();
@@ -577,6 +749,70 @@ public final class PatchContainerAppCrdRequestBody {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Enable or disable the default "Git sync failed" alert rule of an app with a Git source.
+         * Omit to leave it unchanged.
+         *
+         * @param alertOnSyncFailure the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder alertOnSyncFailure(Boolean alertOnSyncFailure) {
+            this.alertOnSyncFailure = JsonField.ofNullable(alertOnSyncFailure);
+            return this;
+        }
+
+        /**
+         * Main container arguments. PATCH semantics: <code>null</code> (omit) leaves the current
+         * value alone; an empty array clears it back to the image's CMD; a non-empty array replaces
+         * it.
+         *
+         * @param args the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder args(List<String> args) {
+            this.args = JsonField.ofNullable(Utils.mutableList(args));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code args}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addArgsItem(String item) {
+            List<String> items = this.args.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.args = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code autoscaling} property.
+         *
+         * @param autoscaling the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder autoscaling(AutoscalingSpec autoscaling) {
+            this.autoscaling = JsonField.ofNullable(autoscaling);
+            return this;
+        }
+
+        /**
+         * When <code>true</code>, removes the autoscaling: the app runs <code>replicas</code>
+         * again. Mutually exclusive with <code>autoscaling</code>.
+         *
+         * @param clearAutoscaling the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder clearAutoscaling(Boolean clearAutoscaling) {
+            this.clearAutoscaling = JsonField.ofNullable(clearAutoscaling);
+            return this;
+        }
 
         /**
          * When <code>true</code>, removes any existing health check from the spec. Mutually
@@ -600,6 +836,51 @@ public final class PatchContainerAppCrdRequestBody {
          */
         public Builder clearMetrics(Boolean clearMetrics) {
             this.clearMetrics = JsonField.ofNullable(clearMetrics);
+            return this;
+        }
+
+        /**
+         * Main container entrypoint. PATCH semantics: <code>null</code> (omit) leaves the current
+         * value alone; an empty array clears it back to the image's ENTRYPOINT; a non-empty array
+         * replaces it.
+         *
+         * @param command the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder command(List<String> command) {
+            this.command = JsonField.ofNullable(Utils.mutableList(command));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code command}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addCommandItem(String item) {
+            List<String> items = this.command.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.command = JsonField.ofNullable(items);
+            }
+            items.add(item);
+            return this;
+        }
+
+        /**
+         * Must be <code>true</code> to lower the replica reservation (<code>replicas</code>, or
+         * <code>autoscaling.maxReplicas</code> for an autoscaled app) of an app with a <code>
+         * perReplica</code> volume: the volumes of the replicas above the new reservation are
+         * deleted once those replicas are gone, with their data. Without it such a patch is refused
+         * with 400. Stopping the app (<code>enabled: false</code>) keeps every volume and needs no
+         * confirmation.
+         *
+         * @param confirmVolumeDeletion the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder confirmVolumeDeletion(Boolean confirmVolumeDeletion) {
+            this.confirmVolumeDeletion = JsonField.ofNullable(confirmVolumeDeletion);
             return this;
         }
 
@@ -778,7 +1059,7 @@ public final class PatchContainerAppCrdRequestBody {
         }
 
         /**
-         * The {@code image_repository} property.
+         * Refused with 409 while a Git source is attached: Git owns the image.
          *
          * @param imageRepository the value, null to send an explicit {@code null}
          * @return this builder
@@ -789,13 +1070,54 @@ public final class PatchContainerAppCrdRequestBody {
         }
 
         /**
-         * The {@code image_tag} property.
+         * The {@code image_source} property.
+         *
+         * @param imageSource the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder imageSource(ImageSource imageSource) {
+            this.imageSource = JsonField.ofNullable(imageSource);
+            return this;
+        }
+
+        /**
+         * Refused with 409 while a Git source is attached: Git owns the image.
          *
          * @param imageTag the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder imageTag(String imageTag) {
             this.imageTag = JsonField.ofNullable(imageTag);
+            return this;
+        }
+
+        /**
+         * Init containers. PATCH semantics: <code>null</code> (omit) leaves existing entries alone,
+         * which is what protects a template-provisioned init container (e.g. Forgejo's <code>
+         * bootstrap-oidc</code>) from an unrelated edit; an empty array clears every entry; a
+         * non-empty array replaces the full list.
+         *
+         * @param initContainers the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder initContainers(List<InitContainerInput> initContainers) {
+            this.initContainers = JsonField.ofNullable(Utils.mutableList(initContainers));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code init_containers}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addInitContainersItem(InitContainerInput item) {
+            List<InitContainerInput> items = this.initContainers.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.initContainers = JsonField.ofNullable(items);
+            }
+            items.add(item);
             return this;
         }
 

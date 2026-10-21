@@ -4,12 +4,13 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.AuditLogFreshness;
-import cloud.hyperfluid.models.ListSecurityDecisionsResponse;
+import cloud.hyperfluid.models.AuditLogPageAuditEntry;
+import cloud.hyperfluid.models.AuditLogPageAuditEntryDataItem;
+import cloud.hyperfluid.models.AuditLogPageListAuditLogItem;
+import cloud.hyperfluid.models.AuditLogPageListAuditLogItemDataItem;
 import cloud.hyperfluid.models.LiveAuditLog;
-import cloud.hyperfluid.models.PaginatedResponseAuditEntry;
-import cloud.hyperfluid.models.PaginatedResponseListAuditLogItem;
-import cloud.hyperfluid.models.SecuritySummaryResponse;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -21,6 +22,8 @@ public final class AuditLogsAsync {
     private final AuditLogs sync;
     private final WithRawResponse withRawResponse;
 
+    private final AuditLogsSecurityDecisionsAsync securityDecisions;
+
     /**
      * The operations, sending through {@code sync}.
      *
@@ -29,6 +32,8 @@ public final class AuditLogsAsync {
     public AuditLogsAsync(AuditLogs sync) {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
+
+        this.securityDecisions = new AuditLogsSecurityDecisionsAsync(sync.securityDecisions());
     }
 
     /**
@@ -41,12 +46,21 @@ public final class AuditLogsAsync {
     }
 
     /**
+     * The {@code security_decisions} operations.
+     *
+     * @return the operations
+     */
+    public AuditLogsSecurityDecisionsAsync securityDecisions() {
+        return securityDecisions;
+    }
+
+    /**
      * List audit-log entries for an organization.
      *
      * @param organizationId the {@code organization_id} required parameter
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<PaginatedResponseListAuditLogItem> getAuditLogsHandler(
+    public CompletableFuture<AuditLogsGetAuditLogsHandlerAsyncPage> getAuditLogsHandler(
             final UUID organizationId) {
         return getAuditLogsHandler(
                 organizationId, AuditLogsGetAuditLogsHandlerOptions.none(), RequestOptions.none());
@@ -57,9 +71,9 @@ public final class AuditLogsAsync {
      *
      * @param organizationId the {@code organization_id} required parameter
      * @param options the optional parameters
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<PaginatedResponseListAuditLogItem> getAuditLogsHandler(
+    public CompletableFuture<AuditLogsGetAuditLogsHandlerAsyncPage> getAuditLogsHandler(
             final UUID organizationId, final AuditLogsGetAuditLogsHandlerOptions options) {
         return getAuditLogsHandler(organizationId, options, RequestOptions.none());
     }
@@ -69,9 +83,9 @@ public final class AuditLogsAsync {
      *
      * @param organizationId the {@code organization_id} required parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<PaginatedResponseListAuditLogItem> getAuditLogsHandler(
+    public CompletableFuture<AuditLogsGetAuditLogsHandlerAsyncPage> getAuditLogsHandler(
             final UUID organizationId, final RequestOptions requestOptions) {
         return getAuditLogsHandler(
                 organizationId, AuditLogsGetAuditLogsHandlerOptions.none(), requestOptions);
@@ -83,23 +97,48 @@ public final class AuditLogsAsync {
      * @param organizationId the {@code organization_id} required parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<PaginatedResponseListAuditLogItem> getAuditLogsHandler(
+    public CompletableFuture<AuditLogsGetAuditLogsHandlerAsyncPage> getAuditLogsHandler(
             final UUID organizationId,
             final AuditLogsGetAuditLogsHandlerOptions options,
             final RequestOptions requestOptions) {
         return sync.exchangeGetAuditLogsHandler(organizationId, options, requestOptions)
-                .sendAsync();
+                .sendAsync()
+                .thenApply(
+                        response ->
+                                pageOfGetAuditLogsHandler(
+                                        response, organizationId, options, requestOptions));
+    }
+
+    private AuditLogsGetAuditLogsHandlerAsyncPage pageOfGetAuditLogsHandler(
+            AuditLogPageListAuditLogItem response,
+            final UUID organizationId,
+            final AuditLogsGetAuditLogsHandlerOptions options,
+            final RequestOptions requestOptions) {
+        List<AuditLogPageListAuditLogItemDataItem> items =
+                AuditLogs.itemsOfGetAuditLogsHandler(response);
+        String next =
+                AuditLogs.nextOfGetAuditLogsHandler(response, items, options.cursor().orElse(null));
+        return new AuditLogsGetAuditLogsHandlerAsyncPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                getAuditLogsHandler(
+                                        organizationId,
+                                        options.toBuilder().cursor(next).build(),
+                                        requestOptions));
     }
 
     /**
      * List the unified audit log for an organization.
      *
      * @param organizationId the {@code organization_id} path parameter
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<PaginatedResponseAuditEntry> getAuditLogHandler(
+    public CompletableFuture<AuditLogsGetAuditLogHandlerAsyncPage> getAuditLogHandler(
             final UUID organizationId) {
         return getAuditLogHandler(
                 organizationId, AuditLogsGetAuditLogHandlerOptions.none(), RequestOptions.none());
@@ -110,9 +149,9 @@ public final class AuditLogsAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<PaginatedResponseAuditEntry> getAuditLogHandler(
+    public CompletableFuture<AuditLogsGetAuditLogHandlerAsyncPage> getAuditLogHandler(
             final UUID organizationId, final AuditLogsGetAuditLogHandlerOptions options) {
         return getAuditLogHandler(organizationId, options, RequestOptions.none());
     }
@@ -122,9 +161,9 @@ public final class AuditLogsAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<PaginatedResponseAuditEntry> getAuditLogHandler(
+    public CompletableFuture<AuditLogsGetAuditLogHandlerAsyncPage> getAuditLogHandler(
             final UUID organizationId, final RequestOptions requestOptions) {
         return getAuditLogHandler(
                 organizationId, AuditLogsGetAuditLogHandlerOptions.none(), requestOptions);
@@ -136,13 +175,38 @@ public final class AuditLogsAsync {
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<PaginatedResponseAuditEntry> getAuditLogHandler(
+    public CompletableFuture<AuditLogsGetAuditLogHandlerAsyncPage> getAuditLogHandler(
             final UUID organizationId,
             final AuditLogsGetAuditLogHandlerOptions options,
             final RequestOptions requestOptions) {
-        return sync.exchangeGetAuditLogHandler(organizationId, options, requestOptions).sendAsync();
+        return sync.exchangeGetAuditLogHandler(organizationId, options, requestOptions)
+                .sendAsync()
+                .thenApply(
+                        response ->
+                                pageOfGetAuditLogHandler(
+                                        response, organizationId, options, requestOptions));
+    }
+
+    private AuditLogsGetAuditLogHandlerAsyncPage pageOfGetAuditLogHandler(
+            AuditLogPageAuditEntry response,
+            final UUID organizationId,
+            final AuditLogsGetAuditLogHandlerOptions options,
+            final RequestOptions requestOptions) {
+        List<AuditLogPageAuditEntryDataItem> items = AuditLogs.itemsOfGetAuditLogHandler(response);
+        String next =
+                AuditLogs.nextOfGetAuditLogHandler(response, items, options.cursor().orElse(null));
+        return new AuditLogsGetAuditLogHandlerAsyncPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                getAuditLogHandler(
+                                        organizationId,
+                                        options.toBuilder().cursor(next).build(),
+                                        requestOptions));
     }
 
     /**
@@ -217,104 +281,26 @@ public final class AuditLogsAsync {
         return sync.exchangeRetrieveLive(organizationId, options, requestOptions).sendAsync();
     }
 
-    /**
-     * Query security decision audit logs.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<ListSecurityDecisionsResponse> listSecurityDecisions(
-            final UUID organizationId) {
-        return listSecurityDecisions(
-                organizationId,
-                AuditLogsListSecurityDecisionsOptions.none(),
-                RequestOptions.none());
-    }
-
-    /**
-     * Query security decision audit logs.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @return the response body, once received
-     */
-    public CompletableFuture<ListSecurityDecisionsResponse> listSecurityDecisions(
-            final UUID organizationId, final AuditLogsListSecurityDecisionsOptions options) {
-        return listSecurityDecisions(organizationId, options, RequestOptions.none());
-    }
-
-    /**
-     * Query security decision audit logs.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<ListSecurityDecisionsResponse> listSecurityDecisions(
-            final UUID organizationId, final RequestOptions requestOptions) {
-        return listSecurityDecisions(
-                organizationId, AuditLogsListSecurityDecisionsOptions.none(), requestOptions);
-    }
-
-    /**
-     * Query security decision audit logs.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param options the optional parameters
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<ListSecurityDecisionsResponse> listSecurityDecisions(
-            final UUID organizationId,
-            final AuditLogsListSecurityDecisionsOptions options,
-            final RequestOptions requestOptions) {
-        return sync.exchangeListSecurityDecisions(organizationId, options, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * Get security decision summary statistics.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param from the {@code from} required parameter
-     * @param to the {@code to} required parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<SecuritySummaryResponse> retrieveSecurityDecisionsSummary(
-            final UUID organizationId, final String from, final String to) {
-        return retrieveSecurityDecisionsSummary(organizationId, from, to, RequestOptions.none());
-    }
-
-    /**
-     * Get security decision summary statistics.
-     *
-     * @param organizationId the {@code organization_id} path parameter
-     * @param from the {@code from} required parameter
-     * @param to the {@code to} required parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<SecuritySummaryResponse> retrieveSecurityDecisionsSummary(
-            final UUID organizationId,
-            final String from,
-            final String to,
-            final RequestOptions requestOptions) {
-        return sync.exchangeRetrieveSecurityDecisionsSummary(
-                        organizationId, from, to, requestOptions)
-                .sendAsync();
-    }
-
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
 
         /**
+         * The {@code security_decisions} operations.
+         *
+         * @return the operations
+         */
+        public AuditLogsSecurityDecisionsAsync.WithRawResponse securityDecisions() {
+            return AuditLogsAsync.this.securityDecisions.withRawResponse();
+        }
+
+        /**
          * List audit-log entries for an organization.
          *
          * @param organizationId the {@code organization_id} required parameter
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<PaginatedResponseListAuditLogItem>>
+        public CompletableFuture<ApiResponse<AuditLogsGetAuditLogsHandlerAsyncPage>>
                 getAuditLogsHandler(final UUID organizationId) {
             return getAuditLogsHandler(
                     organizationId,
@@ -327,9 +313,9 @@ public final class AuditLogsAsync {
          *
          * @param organizationId the {@code organization_id} required parameter
          * @param options the optional parameters
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<PaginatedResponseListAuditLogItem>>
+        public CompletableFuture<ApiResponse<AuditLogsGetAuditLogsHandlerAsyncPage>>
                 getAuditLogsHandler(
                         final UUID organizationId,
                         final AuditLogsGetAuditLogsHandlerOptions options) {
@@ -341,9 +327,9 @@ public final class AuditLogsAsync {
          *
          * @param organizationId the {@code organization_id} required parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<PaginatedResponseListAuditLogItem>>
+        public CompletableFuture<ApiResponse<AuditLogsGetAuditLogsHandlerAsyncPage>>
                 getAuditLogsHandler(
                         final UUID organizationId, final RequestOptions requestOptions) {
             return getAuditLogsHandler(
@@ -356,25 +342,35 @@ public final class AuditLogsAsync {
          * @param organizationId the {@code organization_id} required parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<PaginatedResponseListAuditLogItem>>
+        public CompletableFuture<ApiResponse<AuditLogsGetAuditLogsHandlerAsyncPage>>
                 getAuditLogsHandler(
                         final UUID organizationId,
                         final AuditLogsGetAuditLogsHandlerOptions options,
                         final RequestOptions requestOptions) {
             return sync.exchangeGetAuditLogsHandler(organizationId, options, requestOptions)
-                    .sendRawAsync();
+                    .sendRawAsync()
+                    .thenApply(
+                            response ->
+                                    new ApiResponse<>(
+                                            response.statusCode(),
+                                            response.headers(),
+                                            pageOfGetAuditLogsHandler(
+                                                    response.body(),
+                                                    organizationId,
+                                                    options,
+                                                    requestOptions)));
         }
 
         /**
          * List the unified audit log for an organization.
          *
          * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<PaginatedResponseAuditEntry>> getAuditLogHandler(
-                final UUID organizationId) {
+        public CompletableFuture<ApiResponse<AuditLogsGetAuditLogHandlerAsyncPage>>
+                getAuditLogHandler(final UUID organizationId) {
             return getAuditLogHandler(
                     organizationId,
                     AuditLogsGetAuditLogHandlerOptions.none(),
@@ -386,10 +382,12 @@ public final class AuditLogsAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<PaginatedResponseAuditEntry>> getAuditLogHandler(
-                final UUID organizationId, final AuditLogsGetAuditLogHandlerOptions options) {
+        public CompletableFuture<ApiResponse<AuditLogsGetAuditLogHandlerAsyncPage>>
+                getAuditLogHandler(
+                        final UUID organizationId,
+                        final AuditLogsGetAuditLogHandlerOptions options) {
             return getAuditLogHandler(organizationId, options, RequestOptions.none());
         }
 
@@ -398,10 +396,10 @@ public final class AuditLogsAsync {
          *
          * @param organizationId the {@code organization_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<PaginatedResponseAuditEntry>> getAuditLogHandler(
-                final UUID organizationId, final RequestOptions requestOptions) {
+        public CompletableFuture<ApiResponse<AuditLogsGetAuditLogHandlerAsyncPage>>
+                getAuditLogHandler(final UUID organizationId, final RequestOptions requestOptions) {
             return getAuditLogHandler(
                     organizationId, AuditLogsGetAuditLogHandlerOptions.none(), requestOptions);
         }
@@ -412,14 +410,25 @@ public final class AuditLogsAsync {
          * @param organizationId the {@code organization_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<PaginatedResponseAuditEntry>> getAuditLogHandler(
-                final UUID organizationId,
-                final AuditLogsGetAuditLogHandlerOptions options,
-                final RequestOptions requestOptions) {
+        public CompletableFuture<ApiResponse<AuditLogsGetAuditLogHandlerAsyncPage>>
+                getAuditLogHandler(
+                        final UUID organizationId,
+                        final AuditLogsGetAuditLogHandlerOptions options,
+                        final RequestOptions requestOptions) {
             return sync.exchangeGetAuditLogHandler(organizationId, options, requestOptions)
-                    .sendRawAsync();
+                    .sendRawAsync()
+                    .thenApply(
+                            response ->
+                                    new ApiResponse<>(
+                                            response.statusCode(),
+                                            response.headers(),
+                                            pageOfGetAuditLogHandler(
+                                                    response.body(),
+                                                    organizationId,
+                                                    options,
+                                                    requestOptions)));
         }
 
         /**
@@ -495,96 +504,6 @@ public final class AuditLogsAsync {
                 final AuditLogsRetrieveLiveOptions options,
                 final RequestOptions requestOptions) {
             return sync.exchangeRetrieveLive(organizationId, options, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * Query security decision audit logs.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ListSecurityDecisionsResponse>> listSecurityDecisions(
-                final UUID organizationId) {
-            return listSecurityDecisions(
-                    organizationId,
-                    AuditLogsListSecurityDecisionsOptions.none(),
-                    RequestOptions.none());
-        }
-
-        /**
-         * Query security decision audit logs.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ListSecurityDecisionsResponse>> listSecurityDecisions(
-                final UUID organizationId, final AuditLogsListSecurityDecisionsOptions options) {
-            return listSecurityDecisions(organizationId, options, RequestOptions.none());
-        }
-
-        /**
-         * Query security decision audit logs.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ListSecurityDecisionsResponse>> listSecurityDecisions(
-                final UUID organizationId, final RequestOptions requestOptions) {
-            return listSecurityDecisions(
-                    organizationId, AuditLogsListSecurityDecisionsOptions.none(), requestOptions);
-        }
-
-        /**
-         * Query security decision audit logs.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param options the optional parameters
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<ListSecurityDecisionsResponse>> listSecurityDecisions(
-                final UUID organizationId,
-                final AuditLogsListSecurityDecisionsOptions options,
-                final RequestOptions requestOptions) {
-            return sync.exchangeListSecurityDecisions(organizationId, options, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * Get security decision summary statistics.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param from the {@code from} required parameter
-         * @param to the {@code to} required parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<SecuritySummaryResponse>>
-                retrieveSecurityDecisionsSummary(
-                        final UUID organizationId, final String from, final String to) {
-            return retrieveSecurityDecisionsSummary(
-                    organizationId, from, to, RequestOptions.none());
-        }
-
-        /**
-         * Get security decision summary statistics.
-         *
-         * @param organizationId the {@code organization_id} path parameter
-         * @param from the {@code from} required parameter
-         * @param to the {@code to} required parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<SecuritySummaryResponse>>
-                retrieveSecurityDecisionsSummary(
-                        final UUID organizationId,
-                        final String from,
-                        final String to,
-                        final RequestOptions requestOptions) {
-            return sync.exchangeRetrieveSecurityDecisionsSummary(
-                            organizationId, from, to, requestOptions)
                     .sendRawAsync();
         }
     }

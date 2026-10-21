@@ -41,6 +41,10 @@ public final class UpdateDataDockSecuritySettingsBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Boolean> contextualRestrictionsEnabled = JsonField.missing();
 
+    @JsonProperty("data_access_baseline")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<DataAccessBaseline> dataAccessBaseline = JsonField.missing();
+
     @JsonProperty("office_hours_override")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> officeHoursOverride = JsonField.missing();
@@ -80,6 +84,7 @@ public final class UpdateDataDockSecuritySettingsBody {
     private UpdateDataDockSecuritySettingsBody(Builder builder) {
         this.columnLabelMatching = builder.columnLabelMatching;
         this.contextualRestrictionsEnabled = builder.contextualRestrictionsEnabled;
+        this.dataAccessBaseline = builder.dataAccessBaseline;
         this.officeHoursOverride = builder.officeHoursOverride;
         this.readOnlyMode = builder.readOnlyMode;
         this.rlsEnabledCatalogs = builder.rlsEnabledCatalogs.map(Utils::copyList);
@@ -109,6 +114,7 @@ public final class UpdateDataDockSecuritySettingsBody {
         Builder builder = new Builder();
         builder.columnLabelMatching = columnLabelMatching;
         builder.contextualRestrictionsEnabled = contextualRestrictionsEnabled;
+        builder.dataAccessBaseline = dataAccessBaseline;
         builder.officeHoursOverride = officeHoursOverride;
         builder.readOnlyMode = readOnlyMode;
         builder.rlsEnabledCatalogs = rlsEnabledCatalogs.map(Utils::mutableList);
@@ -137,6 +143,15 @@ public final class UpdateDataDockSecuritySettingsBody {
      */
     public Optional<Boolean> contextualRestrictionsEnabled() {
         return contextualRestrictionsEnabled.asOptional();
+    }
+
+    /**
+     * The {@code data_access_baseline} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<DataAccessBaseline> dataAccessBaseline() {
+        return dataAccessBaseline.asOptional();
     }
 
     /**
@@ -241,6 +256,7 @@ public final class UpdateDataDockSecuritySettingsBody {
         UpdateDataDockSecuritySettingsBody that = (UpdateDataDockSecuritySettingsBody) o;
         return Objects.equals(columnLabelMatching, that.columnLabelMatching)
                 && Objects.equals(contextualRestrictionsEnabled, that.contextualRestrictionsEnabled)
+                && Objects.equals(dataAccessBaseline, that.dataAccessBaseline)
                 && Objects.equals(officeHoursOverride, that.officeHoursOverride)
                 && Objects.equals(readOnlyMode, that.readOnlyMode)
                 && Objects.equals(rlsEnabledCatalogs, that.rlsEnabledCatalogs)
@@ -257,6 +273,7 @@ public final class UpdateDataDockSecuritySettingsBody {
         return Objects.hash(
                 columnLabelMatching,
                 contextualRestrictionsEnabled,
+                dataAccessBaseline,
                 officeHoursOverride,
                 readOnlyMode,
                 rlsEnabledCatalogs,
@@ -275,6 +292,8 @@ public final class UpdateDataDockSecuritySettingsBody {
                 + columnLabelMatching
                 + ", contextualRestrictionsEnabled="
                 + contextualRestrictionsEnabled
+                + ", dataAccessBaseline="
+                + dataAccessBaseline
                 + ", officeHoursOverride="
                 + officeHoursOverride
                 + ", readOnlyMode="
@@ -300,6 +319,7 @@ public final class UpdateDataDockSecuritySettingsBody {
     public static final class Builder {
         private JsonField<Boolean> columnLabelMatching = JsonField.missing();
         private JsonField<Boolean> contextualRestrictionsEnabled = JsonField.missing();
+        private JsonField<DataAccessBaseline> dataAccessBaseline = JsonField.missing();
         private JsonField<String> officeHoursOverride = JsonField.missing();
         private JsonField<Boolean> readOnlyMode = JsonField.missing();
         private JsonField<List<String>> rlsEnabledCatalogs = JsonField.missing();
@@ -332,6 +352,17 @@ public final class UpdateDataDockSecuritySettingsBody {
         public Builder contextualRestrictionsEnabled(Boolean contextualRestrictionsEnabled) {
             this.contextualRestrictionsEnabled =
                     JsonField.ofNullable(contextualRestrictionsEnabled);
+            return this;
+        }
+
+        /**
+         * The {@code data_access_baseline} property.
+         *
+         * @param dataAccessBaseline the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder dataAccessBaseline(DataAccessBaseline dataAccessBaseline) {
+            this.dataAccessBaseline = JsonField.ofNullable(dataAccessBaseline);
             return this;
         }
 

@@ -9,6 +9,8 @@ import cloud.hyperfluid.models.BifrostInfoResponse;
 
 import okhttp3.HttpUrl;
 
+import java.util.List;
+
 /**
  * The {@code bifrost} operations, blocking. {@link #withRawResponse()} has the same methods
  * returning the status and headers along with the body.
@@ -58,7 +60,8 @@ public final class Bifrost {
     HyperfluidHttpClient.Exchange<BifrostFeatureStatusResponse> exchangeListFeatures(
             final RequestOptions requestOptions) {
         HttpUrl url = client.newUrlBuilder().addPathSegments("api/v1/bifrost/features").build();
-        return client.call("GET", url)
+        return client.withSecurity(List.of())
+                .call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)
                 .returning(BifrostFeatureStatusResponse.class);
@@ -86,7 +89,8 @@ public final class Bifrost {
     HyperfluidHttpClient.Exchange<BifrostInfoResponse> exchangeRetrieveInfo(
             final RequestOptions requestOptions) {
         HttpUrl url = client.newUrlBuilder().addPathSegments("api/v1/bifrost/info").build();
-        return client.call("GET", url)
+        return client.withSecurity(List.of())
+                .call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)
                 .returning(BifrostInfoResponse.class);

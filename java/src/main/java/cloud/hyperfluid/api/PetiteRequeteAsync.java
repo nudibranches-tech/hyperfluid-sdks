@@ -10,11 +10,13 @@ import cloud.hyperfluid.models.ExecuteRequest;
 import cloud.hyperfluid.models.QueryHistoryEntry;
 import cloud.hyperfluid.models.QueryHistoryPage;
 import cloud.hyperfluid.models.QueryResult;
+import cloud.hyperfluid.models.QueryRun;
 import cloud.hyperfluid.models.ResultsPage;
 import cloud.hyperfluid.models.SavedQueriesPage;
 import cloud.hyperfluid.models.SavedQuery;
 import cloud.hyperfluid.models.SqlCopilotRequest;
 import cloud.hyperfluid.models.SqlCopilotResponse;
+import cloud.hyperfluid.models.TinyQueryLimitsResponse;
 import cloud.hyperfluid.models.TrinoMetadata;
 import cloud.hyperfluid.models.UpdateSavedQueryRequest;
 
@@ -229,9 +231,10 @@ public final class PetiteRequeteAsync {
      * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/history}.
      *
      * @param harborId the {@code harbor_id} path parameter
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<QueryHistoryPage> listHarborTinyQueryHistory(final UUID harborId) {
+    public CompletableFuture<PetiteRequeteListHarborTinyQueryHistoryAsyncPage>
+            listHarborTinyQueryHistory(final UUID harborId) {
         return listHarborTinyQueryHistory(
                 harborId,
                 PetiteRequeteListHarborTinyQueryHistoryOptions.none(),
@@ -243,10 +246,12 @@ public final class PetiteRequeteAsync {
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param options the optional parameters
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<QueryHistoryPage> listHarborTinyQueryHistory(
-            final UUID harborId, final PetiteRequeteListHarborTinyQueryHistoryOptions options) {
+    public CompletableFuture<PetiteRequeteListHarborTinyQueryHistoryAsyncPage>
+            listHarborTinyQueryHistory(
+                    final UUID harborId,
+                    final PetiteRequeteListHarborTinyQueryHistoryOptions options) {
         return listHarborTinyQueryHistory(harborId, options, RequestOptions.none());
     }
 
@@ -255,10 +260,10 @@ public final class PetiteRequeteAsync {
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<QueryHistoryPage> listHarborTinyQueryHistory(
-            final UUID harborId, final RequestOptions requestOptions) {
+    public CompletableFuture<PetiteRequeteListHarborTinyQueryHistoryAsyncPage>
+            listHarborTinyQueryHistory(final UUID harborId, final RequestOptions requestOptions) {
         return listHarborTinyQueryHistory(
                 harborId, PetiteRequeteListHarborTinyQueryHistoryOptions.none(), requestOptions);
     }
@@ -269,23 +274,73 @@ public final class PetiteRequeteAsync {
      * @param harborId the {@code harbor_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<QueryHistoryPage> listHarborTinyQueryHistory(
+    public CompletableFuture<PetiteRequeteListHarborTinyQueryHistoryAsyncPage>
+            listHarborTinyQueryHistory(
+                    final UUID harborId,
+                    final PetiteRequeteListHarborTinyQueryHistoryOptions options,
+                    final RequestOptions requestOptions) {
+        return sync.exchangeListHarborTinyQueryHistory(harborId, options, requestOptions)
+                .sendAsync()
+                .thenApply(
+                        response ->
+                                pageOfListHarborTinyQueryHistory(
+                                        response, harborId, options, requestOptions));
+    }
+
+    private PetiteRequeteListHarborTinyQueryHistoryAsyncPage pageOfListHarborTinyQueryHistory(
+            QueryHistoryPage response,
             final UUID harborId,
             final PetiteRequeteListHarborTinyQueryHistoryOptions options,
             final RequestOptions requestOptions) {
-        return sync.exchangeListHarborTinyQueryHistory(harborId, options, requestOptions)
-                .sendAsync();
+        List<QueryHistoryEntry> items = PetiteRequete.itemsOfListHarborTinyQueryHistory(response);
+        Long next =
+                PetiteRequete.nextOfListHarborTinyQueryHistory(
+                        response, items, options.page().orElse(0L));
+        return new PetiteRequeteListHarborTinyQueryHistoryAsyncPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                listHarborTinyQueryHistory(
+                                        harborId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/limits}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<TinyQueryLimitsResponse> listHarborTinyQueryLimits(
+            final UUID harborId) {
+        return listHarborTinyQueryLimits(harborId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/limits}.
+     *
+     * @param harborId the {@code harbor_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<TinyQueryLimitsResponse> listHarborTinyQueryLimits(
+            final UUID harborId, final RequestOptions requestOptions) {
+        return sync.exchangeListHarborTinyQueryLimits(harborId, requestOptions).sendAsync();
     }
 
     /**
      * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries}.
      *
      * @param harborId the {@code harbor_id} path parameter
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<SavedQueriesPage> listHarborTinyQueryQueries(final UUID harborId) {
+    public CompletableFuture<PetiteRequeteListHarborTinyQueryQueriesAsyncPage>
+            listHarborTinyQueryQueries(final UUID harborId) {
         return listHarborTinyQueryQueries(
                 harborId,
                 PetiteRequeteListHarborTinyQueryQueriesOptions.none(),
@@ -297,10 +352,12 @@ public final class PetiteRequeteAsync {
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param options the optional parameters
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<SavedQueriesPage> listHarborTinyQueryQueries(
-            final UUID harborId, final PetiteRequeteListHarborTinyQueryQueriesOptions options) {
+    public CompletableFuture<PetiteRequeteListHarborTinyQueryQueriesAsyncPage>
+            listHarborTinyQueryQueries(
+                    final UUID harborId,
+                    final PetiteRequeteListHarborTinyQueryQueriesOptions options) {
         return listHarborTinyQueryQueries(harborId, options, RequestOptions.none());
     }
 
@@ -309,10 +366,10 @@ public final class PetiteRequeteAsync {
      *
      * @param harborId the {@code harbor_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<SavedQueriesPage> listHarborTinyQueryQueries(
-            final UUID harborId, final RequestOptions requestOptions) {
+    public CompletableFuture<PetiteRequeteListHarborTinyQueryQueriesAsyncPage>
+            listHarborTinyQueryQueries(final UUID harborId, final RequestOptions requestOptions) {
         return listHarborTinyQueryQueries(
                 harborId, PetiteRequeteListHarborTinyQueryQueriesOptions.none(), requestOptions);
     }
@@ -323,40 +380,40 @@ public final class PetiteRequeteAsync {
      * @param harborId the {@code harbor_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the page, once received
      */
-    public CompletableFuture<SavedQueriesPage> listHarborTinyQueryQueries(
+    public CompletableFuture<PetiteRequeteListHarborTinyQueryQueriesAsyncPage>
+            listHarborTinyQueryQueries(
+                    final UUID harborId,
+                    final PetiteRequeteListHarborTinyQueryQueriesOptions options,
+                    final RequestOptions requestOptions) {
+        return sync.exchangeListHarborTinyQueryQueries(harborId, options, requestOptions)
+                .sendAsync()
+                .thenApply(
+                        response ->
+                                pageOfListHarborTinyQueryQueries(
+                                        response, harborId, options, requestOptions));
+    }
+
+    private PetiteRequeteListHarborTinyQueryQueriesAsyncPage pageOfListHarborTinyQueryQueries(
+            SavedQueriesPage response,
             final UUID harborId,
             final PetiteRequeteListHarborTinyQueryQueriesOptions options,
             final RequestOptions requestOptions) {
-        return sync.exchangeListHarborTinyQueryQueries(harborId, options, requestOptions)
-                .sendAsync();
-    }
-
-    /**
-     * {@code POST /api/v1/tiny-query/cancel/{trino_query_id}}.
-     *
-     * @param trinoQueryId the {@code trino_query_id} path parameter
-     * @param dataDockId the {@code data_dock_id} required parameter
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> cancelQueryHandler(
-            final String trinoQueryId, final UUID dataDockId) {
-        return cancelQueryHandler(trinoQueryId, dataDockId, RequestOptions.none());
-    }
-
-    /**
-     * {@code POST /api/v1/tiny-query/cancel/{trino_query_id}}.
-     *
-     * @param trinoQueryId the {@code trino_query_id} path parameter
-     * @param dataDockId the {@code data_dock_id} required parameter
-     * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
-     */
-    public CompletableFuture<Void> cancelQueryHandler(
-            final String trinoQueryId, final UUID dataDockId, final RequestOptions requestOptions) {
-        return sync.exchangeCancelQueryHandler(trinoQueryId, dataDockId, requestOptions)
-                .sendAsync();
+        List<SavedQuery> items = PetiteRequete.itemsOfListHarborTinyQueryQueries(response);
+        Long next =
+                PetiteRequete.nextOfListHarborTinyQueryQueries(
+                        response, items, options.page().orElse(0L));
+        return new PetiteRequeteListHarborTinyQueryQueriesAsyncPage(
+                response,
+                items,
+                next == null
+                        ? null
+                        : () ->
+                                listHarborTinyQueryQueries(
+                                        harborId,
+                                        options.toBuilder().page(next).build(),
+                                        requestOptions));
     }
 
     /**
@@ -395,7 +452,11 @@ public final class PetiteRequeteAsync {
     }
 
     /**
-     * {@code POST /api/v1/tiny-query/execute}.
+     * Run a query and wait for its result
+     *
+     * <p>The request stays silent for the whole run, so a gateway idle timeout (300 s on Cilium)
+     * cuts off a longer one: start those with <code>POST /api/v1/tiny-query/runs</code> and poll
+     * instead.
      *
      * @param executeRequest the request body
      * @return the response body, once received
@@ -405,7 +466,11 @@ public final class PetiteRequeteAsync {
     }
 
     /**
-     * {@code POST /api/v1/tiny-query/execute}.
+     * Run a query and wait for its result
+     *
+     * <p>The request stays silent for the whole run, so a gateway idle timeout (300 s on Cilium)
+     * cuts off a longer one: start those with <code>POST /api/v1/tiny-query/runs</code> and poll
+     * instead.
      *
      * @param executeRequest the request body
      * @param requestOptions headers, timeout and retries of this call
@@ -444,6 +509,30 @@ public final class PetiteRequeteAsync {
     public CompletableFuture<QueryHistoryEntry> retrieveTinyQueryHistory(
             final UUID historyId, final RequestOptions requestOptions) {
         return sync.exchangeRetrieveTinyQueryHistory(historyId, requestOptions).sendAsync();
+    }
+
+    /**
+     * Cancel a running query by its history id — the <code>query_id</code> the caller sent to
+     * <code>/execute</code>, so it is known while the query runs.
+     *
+     * @param historyId the {@code history_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> cancelTinyQueryHistory(final UUID historyId) {
+        return cancelTinyQueryHistory(historyId, RequestOptions.none());
+    }
+
+    /**
+     * Cancel a running query by its history id — the <code>query_id</code> the caller sent to
+     * <code>/execute</code>, so it is known while the query runs.
+     *
+     * @param historyId the {@code history_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> cancelTinyQueryHistory(
+            final UUID historyId, final RequestOptions requestOptions) {
+        return sync.exchangeCancelTinyQueryHistory(historyId, requestOptions).sendAsync();
     }
 
     /**
@@ -622,6 +711,105 @@ public final class PetiteRequeteAsync {
             final PetiteRequeteRetrieveTinyQueryResultOptions options,
             final RequestOptions requestOptions) {
         return sync.exchangeRetrieveTinyQueryResult(queryId, options, requestOptions).sendAsync();
+    }
+
+    /**
+     * Start a query run
+     *
+     * <p>Answers at once with the run's id; poll <code>GET /api/v1/tiny-query/runs/{query_id}
+     * </code> for its outcome. Takes the same body as <code>POST /api/v1/tiny-query/execute</code>.
+     *
+     * @param executeRequest the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<QueryRun> createTinyQueryRun(final ExecuteRequest executeRequest) {
+        return createTinyQueryRun(executeRequest, RequestOptions.none());
+    }
+
+    /**
+     * Start a query run
+     *
+     * <p>Answers at once with the run's id; poll <code>GET /api/v1/tiny-query/runs/{query_id}
+     * </code> for its outcome. Takes the same body as <code>POST /api/v1/tiny-query/execute</code>.
+     *
+     * @param executeRequest the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<QueryRun> createTinyQueryRun(
+            final ExecuteRequest executeRequest, final RequestOptions requestOptions) {
+        return sync.exchangeCreateTinyQueryRun(executeRequest, requestOptions).sendAsync();
+    }
+
+    /**
+     * Poll a query run
+     *
+     * <p>Waits up to <code>wait_seconds</code> for the run to end, then answers where it stands:
+     * <code>running</code>, <code>completed</code> with the first page of rows, or <code>failed
+     * </code> with the status and message <code>POST /api/v1/tiny-query/execute</code> would have
+     * returned.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<QueryRun> retrieveTinyQueryRun(final UUID queryId) {
+        return retrieveTinyQueryRun(
+                queryId, PetiteRequeteRetrieveTinyQueryRunOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * Poll a query run
+     *
+     * <p>Waits up to <code>wait_seconds</code> for the run to end, then answers where it stands:
+     * <code>running</code>, <code>completed</code> with the first page of rows, or <code>failed
+     * </code> with the status and message <code>POST /api/v1/tiny-query/execute</code> would have
+     * returned.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<QueryRun> retrieveTinyQueryRun(
+            final UUID queryId, final PetiteRequeteRetrieveTinyQueryRunOptions options) {
+        return retrieveTinyQueryRun(queryId, options, RequestOptions.none());
+    }
+
+    /**
+     * Poll a query run
+     *
+     * <p>Waits up to <code>wait_seconds</code> for the run to end, then answers where it stands:
+     * <code>running</code>, <code>completed</code> with the first page of rows, or <code>failed
+     * </code> with the status and message <code>POST /api/v1/tiny-query/execute</code> would have
+     * returned.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<QueryRun> retrieveTinyQueryRun(
+            final UUID queryId, final RequestOptions requestOptions) {
+        return retrieveTinyQueryRun(
+                queryId, PetiteRequeteRetrieveTinyQueryRunOptions.none(), requestOptions);
+    }
+
+    /**
+     * Poll a query run
+     *
+     * <p>Waits up to <code>wait_seconds</code> for the run to end, then answers where it stands:
+     * <code>running</code>, <code>completed</code> with the first page of rows, or <code>failed
+     * </code> with the status and message <code>POST /api/v1/tiny-query/execute</code> would have
+     * returned.
+     *
+     * @param queryId the {@code query_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<QueryRun> retrieveTinyQueryRun(
+            final UUID queryId,
+            final PetiteRequeteRetrieveTinyQueryRunOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveTinyQueryRun(queryId, options, requestOptions).sendAsync();
     }
 
     /**
@@ -871,10 +1059,10 @@ public final class PetiteRequeteAsync {
          * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/history}.
          *
          * @param harborId the {@code harbor_id} path parameter
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<QueryHistoryPage>> listHarborTinyQueryHistory(
-                final UUID harborId) {
+        public CompletableFuture<ApiResponse<PetiteRequeteListHarborTinyQueryHistoryAsyncPage>>
+                listHarborTinyQueryHistory(final UUID harborId) {
             return listHarborTinyQueryHistory(
                     harborId,
                     PetiteRequeteListHarborTinyQueryHistoryOptions.none(),
@@ -886,10 +1074,12 @@ public final class PetiteRequeteAsync {
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<QueryHistoryPage>> listHarborTinyQueryHistory(
-                final UUID harborId, final PetiteRequeteListHarborTinyQueryHistoryOptions options) {
+        public CompletableFuture<ApiResponse<PetiteRequeteListHarborTinyQueryHistoryAsyncPage>>
+                listHarborTinyQueryHistory(
+                        final UUID harborId,
+                        final PetiteRequeteListHarborTinyQueryHistoryOptions options) {
             return listHarborTinyQueryHistory(harborId, options, RequestOptions.none());
         }
 
@@ -898,10 +1088,11 @@ public final class PetiteRequeteAsync {
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<QueryHistoryPage>> listHarborTinyQueryHistory(
-                final UUID harborId, final RequestOptions requestOptions) {
+        public CompletableFuture<ApiResponse<PetiteRequeteListHarborTinyQueryHistoryAsyncPage>>
+                listHarborTinyQueryHistory(
+                        final UUID harborId, final RequestOptions requestOptions) {
             return listHarborTinyQueryHistory(
                     harborId,
                     PetiteRequeteListHarborTinyQueryHistoryOptions.none(),
@@ -914,24 +1105,58 @@ public final class PetiteRequeteAsync {
          * @param harborId the {@code harbor_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and page, once received
+         */
+        public CompletableFuture<ApiResponse<PetiteRequeteListHarborTinyQueryHistoryAsyncPage>>
+                listHarborTinyQueryHistory(
+                        final UUID harborId,
+                        final PetiteRequeteListHarborTinyQueryHistoryOptions options,
+                        final RequestOptions requestOptions) {
+            return sync.exchangeListHarborTinyQueryHistory(harborId, options, requestOptions)
+                    .sendRawAsync()
+                    .thenApply(
+                            response ->
+                                    new ApiResponse<>(
+                                            response.statusCode(),
+                                            response.headers(),
+                                            pageOfListHarborTinyQueryHistory(
+                                                    response.body(),
+                                                    harborId,
+                                                    options,
+                                                    requestOptions)));
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/limits}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<QueryHistoryPage>> listHarborTinyQueryHistory(
-                final UUID harborId,
-                final PetiteRequeteListHarborTinyQueryHistoryOptions options,
-                final RequestOptions requestOptions) {
-            return sync.exchangeListHarborTinyQueryHistory(harborId, options, requestOptions)
-                    .sendRawAsync();
+        public CompletableFuture<ApiResponse<TinyQueryLimitsResponse>> listHarborTinyQueryLimits(
+                final UUID harborId) {
+            return listHarborTinyQueryLimits(harborId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/limits}.
+         *
+         * @param harborId the {@code harbor_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<TinyQueryLimitsResponse>> listHarborTinyQueryLimits(
+                final UUID harborId, final RequestOptions requestOptions) {
+            return sync.exchangeListHarborTinyQueryLimits(harborId, requestOptions).sendRawAsync();
         }
 
         /**
          * {@code GET /api/v1/harbors/{harbor_id}/tiny-query/queries}.
          *
          * @param harborId the {@code harbor_id} path parameter
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<SavedQueriesPage>> listHarborTinyQueryQueries(
-                final UUID harborId) {
+        public CompletableFuture<ApiResponse<PetiteRequeteListHarborTinyQueryQueriesAsyncPage>>
+                listHarborTinyQueryQueries(final UUID harborId) {
             return listHarborTinyQueryQueries(
                     harborId,
                     PetiteRequeteListHarborTinyQueryQueriesOptions.none(),
@@ -943,10 +1168,12 @@ public final class PetiteRequeteAsync {
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param options the optional parameters
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<SavedQueriesPage>> listHarborTinyQueryQueries(
-                final UUID harborId, final PetiteRequeteListHarborTinyQueryQueriesOptions options) {
+        public CompletableFuture<ApiResponse<PetiteRequeteListHarborTinyQueryQueriesAsyncPage>>
+                listHarborTinyQueryQueries(
+                        final UUID harborId,
+                        final PetiteRequeteListHarborTinyQueryQueriesOptions options) {
             return listHarborTinyQueryQueries(harborId, options, RequestOptions.none());
         }
 
@@ -955,10 +1182,11 @@ public final class PetiteRequeteAsync {
          *
          * @param harborId the {@code harbor_id} path parameter
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<SavedQueriesPage>> listHarborTinyQueryQueries(
-                final UUID harborId, final RequestOptions requestOptions) {
+        public CompletableFuture<ApiResponse<PetiteRequeteListHarborTinyQueryQueriesAsyncPage>>
+                listHarborTinyQueryQueries(
+                        final UUID harborId, final RequestOptions requestOptions) {
             return listHarborTinyQueryQueries(
                     harborId,
                     PetiteRequeteListHarborTinyQueryQueriesOptions.none(),
@@ -971,42 +1199,25 @@ public final class PetiteRequeteAsync {
          * @param harborId the {@code harbor_id} path parameter
          * @param options the optional parameters
          * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
+         * @return the status, headers and page, once received
          */
-        public CompletableFuture<ApiResponse<SavedQueriesPage>> listHarborTinyQueryQueries(
-                final UUID harborId,
-                final PetiteRequeteListHarborTinyQueryQueriesOptions options,
-                final RequestOptions requestOptions) {
+        public CompletableFuture<ApiResponse<PetiteRequeteListHarborTinyQueryQueriesAsyncPage>>
+                listHarborTinyQueryQueries(
+                        final UUID harborId,
+                        final PetiteRequeteListHarborTinyQueryQueriesOptions options,
+                        final RequestOptions requestOptions) {
             return sync.exchangeListHarborTinyQueryQueries(harborId, options, requestOptions)
-                    .sendRawAsync();
-        }
-
-        /**
-         * {@code POST /api/v1/tiny-query/cancel/{trino_query_id}}.
-         *
-         * @param trinoQueryId the {@code trino_query_id} path parameter
-         * @param dataDockId the {@code data_dock_id} required parameter
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> cancelQueryHandler(
-                final String trinoQueryId, final UUID dataDockId) {
-            return cancelQueryHandler(trinoQueryId, dataDockId, RequestOptions.none());
-        }
-
-        /**
-         * {@code POST /api/v1/tiny-query/cancel/{trino_query_id}}.
-         *
-         * @param trinoQueryId the {@code trino_query_id} path parameter
-         * @param dataDockId the {@code data_dock_id} required parameter
-         * @param requestOptions headers, timeout and retries of this call
-         * @return the status, headers and body, once received
-         */
-        public CompletableFuture<ApiResponse<Void>> cancelQueryHandler(
-                final String trinoQueryId,
-                final UUID dataDockId,
-                final RequestOptions requestOptions) {
-            return sync.exchangeCancelQueryHandler(trinoQueryId, dataDockId, requestOptions)
-                    .sendRawAsync();
+                    .sendRawAsync()
+                    .thenApply(
+                            response ->
+                                    new ApiResponse<>(
+                                            response.statusCode(),
+                                            response.headers(),
+                                            pageOfListHarborTinyQueryQueries(
+                                                    response.body(),
+                                                    harborId,
+                                                    options,
+                                                    requestOptions)));
         }
 
         /**
@@ -1048,7 +1259,11 @@ public final class PetiteRequeteAsync {
         }
 
         /**
-         * {@code POST /api/v1/tiny-query/execute}.
+         * Run a query and wait for its result
+         *
+         * <p>The request stays silent for the whole run, so a gateway idle timeout (300 s on
+         * Cilium) cuts off a longer one: start those with <code>POST /api/v1/tiny-query/runs</code>
+         * and poll instead.
          *
          * @param executeRequest the request body
          * @return the status, headers and body, once received
@@ -1059,7 +1274,11 @@ public final class PetiteRequeteAsync {
         }
 
         /**
-         * {@code POST /api/v1/tiny-query/execute}.
+         * Run a query and wait for its result
+         *
+         * <p>The request stays silent for the whole run, so a gateway idle timeout (300 s on
+         * Cilium) cuts off a longer one: start those with <code>POST /api/v1/tiny-query/runs</code>
+         * and poll instead.
          *
          * @param executeRequest the request body
          * @param requestOptions headers, timeout and retries of this call
@@ -1099,6 +1318,30 @@ public final class PetiteRequeteAsync {
         public CompletableFuture<ApiResponse<QueryHistoryEntry>> retrieveTinyQueryHistory(
                 final UUID historyId, final RequestOptions requestOptions) {
             return sync.exchangeRetrieveTinyQueryHistory(historyId, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * Cancel a running query by its history id — the <code>query_id</code> the caller sent to
+         * <code>/execute</code>, so it is known while the query runs.
+         *
+         * @param historyId the {@code history_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> cancelTinyQueryHistory(final UUID historyId) {
+            return cancelTinyQueryHistory(historyId, RequestOptions.none());
+        }
+
+        /**
+         * Cancel a running query by its history id — the <code>query_id</code> the caller sent to
+         * <code>/execute</code>, so it is known while the query runs.
+         *
+         * @param historyId the {@code history_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> cancelTinyQueryHistory(
+                final UUID historyId, final RequestOptions requestOptions) {
+            return sync.exchangeCancelTinyQueryHistory(historyId, requestOptions).sendRawAsync();
         }
 
         /**
@@ -1282,6 +1525,111 @@ public final class PetiteRequeteAsync {
                 final PetiteRequeteRetrieveTinyQueryResultOptions options,
                 final RequestOptions requestOptions) {
             return sync.exchangeRetrieveTinyQueryResult(queryId, options, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * Start a query run
+         *
+         * <p>Answers at once with the run's id; poll <code>GET /api/v1/tiny-query/runs/{query_id}
+         * </code> for its outcome. Takes the same body as <code>POST /api/v1/tiny-query/execute
+         * </code>.
+         *
+         * @param executeRequest the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<QueryRun>> createTinyQueryRun(
+                final ExecuteRequest executeRequest) {
+            return createTinyQueryRun(executeRequest, RequestOptions.none());
+        }
+
+        /**
+         * Start a query run
+         *
+         * <p>Answers at once with the run's id; poll <code>GET /api/v1/tiny-query/runs/{query_id}
+         * </code> for its outcome. Takes the same body as <code>POST /api/v1/tiny-query/execute
+         * </code>.
+         *
+         * @param executeRequest the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<QueryRun>> createTinyQueryRun(
+                final ExecuteRequest executeRequest, final RequestOptions requestOptions) {
+            return sync.exchangeCreateTinyQueryRun(executeRequest, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * Poll a query run
+         *
+         * <p>Waits up to <code>wait_seconds</code> for the run to end, then answers where it
+         * stands: <code>running</code>, <code>completed</code> with the first page of rows, or
+         * <code>failed</code> with the status and message <code>POST /api/v1/tiny-query/execute
+         * </code> would have returned.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<QueryRun>> retrieveTinyQueryRun(final UUID queryId) {
+            return retrieveTinyQueryRun(
+                    queryId,
+                    PetiteRequeteRetrieveTinyQueryRunOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * Poll a query run
+         *
+         * <p>Waits up to <code>wait_seconds</code> for the run to end, then answers where it
+         * stands: <code>running</code>, <code>completed</code> with the first page of rows, or
+         * <code>failed</code> with the status and message <code>POST /api/v1/tiny-query/execute
+         * </code> would have returned.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<QueryRun>> retrieveTinyQueryRun(
+                final UUID queryId, final PetiteRequeteRetrieveTinyQueryRunOptions options) {
+            return retrieveTinyQueryRun(queryId, options, RequestOptions.none());
+        }
+
+        /**
+         * Poll a query run
+         *
+         * <p>Waits up to <code>wait_seconds</code> for the run to end, then answers where it
+         * stands: <code>running</code>, <code>completed</code> with the first page of rows, or
+         * <code>failed</code> with the status and message <code>POST /api/v1/tiny-query/execute
+         * </code> would have returned.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<QueryRun>> retrieveTinyQueryRun(
+                final UUID queryId, final RequestOptions requestOptions) {
+            return retrieveTinyQueryRun(
+                    queryId, PetiteRequeteRetrieveTinyQueryRunOptions.none(), requestOptions);
+        }
+
+        /**
+         * Poll a query run
+         *
+         * <p>Waits up to <code>wait_seconds</code> for the run to end, then answers where it
+         * stands: <code>running</code>, <code>completed</code> with the first page of rows, or
+         * <code>failed</code> with the status and message <code>POST /api/v1/tiny-query/execute
+         * </code> would have returned.
+         *
+         * @param queryId the {@code query_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<QueryRun>> retrieveTinyQueryRun(
+                final UUID queryId,
+                final PetiteRequeteRetrieveTinyQueryRunOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveTinyQueryRun(queryId, options, requestOptions)
                     .sendRawAsync();
         }
 

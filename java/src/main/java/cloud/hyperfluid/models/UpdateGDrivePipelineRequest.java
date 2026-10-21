@@ -86,7 +86,8 @@ public final class UpdateGDrivePipelineRequest {
     }
 
     /**
-     * HFBucket CRD name (must be Ready), within the pipeline's existing Harbor
+     * HFBucket CRD name (must be Ready). The destination is resolved in the harbor that owns the
+     * bucket, which may differ from the pipeline's.
      *
      * @return the value, never null
      */
@@ -190,7 +191,8 @@ public final class UpdateGDrivePipelineRequest {
         private Builder() {}
 
         /**
-         * HFBucket CRD name (must be Ready), within the pipeline's existing Harbor
+         * HFBucket CRD name (must be Ready). The destination is resolved in the harbor that owns
+         * the bucket, which may differ from the pipeline's.
          *
          * @param bucketName the value
          * @return this builder

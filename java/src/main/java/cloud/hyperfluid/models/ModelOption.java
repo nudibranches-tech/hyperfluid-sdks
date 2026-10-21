@@ -129,7 +129,7 @@ public final class ModelOption {
     }
 
     /**
-     * "providerID/modelID", e.g. "openrouter/anthropic/claude-3.5-sonnet".
+     * "providerID/modelID", e.g. "openrouter/&lt;provider&gt;/&lt;model&gt;".
      *
      * @return the value, never null
      */
@@ -316,7 +316,7 @@ public final class ModelOption {
         }
 
         /**
-         * "providerID/modelID", e.g. "openrouter/anthropic/claude-3.5-sonnet".
+         * "providerID/modelID", e.g. "openrouter/&lt;provider&gt;/&lt;model&gt;".
          *
          * @param id the value
          * @return this builder

@@ -46,9 +46,6 @@ public final class OrganizationOverviewResponse {
     @JsonProperty("container_apps")
     private ResourceOverviewResponse containerApps;
 
-    @JsonProperty("dagster")
-    private ResourceOverviewResponse dagster;
-
     @JsonProperty("dashboards")
     private ResourceOverviewResponse dashboards;
 
@@ -88,7 +85,6 @@ public final class OrganizationOverviewResponse {
         this.appInstances = builder.appInstances;
         this.catalogs = builder.catalogs;
         this.containerApps = builder.containerApps;
-        this.dagster = builder.dagster;
         this.dashboards = builder.dashboards;
         this.databases = builder.databases;
         this.devWorkstations = builder.devWorkstations;
@@ -122,7 +118,6 @@ public final class OrganizationOverviewResponse {
         builder.appInstances = appInstances;
         builder.catalogs = catalogs;
         builder.containerApps = containerApps;
-        builder.dagster = dagster;
         builder.dashboards = dashboards;
         builder.databases = databases;
         builder.devWorkstations = devWorkstations;
@@ -171,15 +166,6 @@ public final class OrganizationOverviewResponse {
      */
     public ResourceOverviewResponse containerApps() {
         return Utils.required(containerApps, "container_apps");
-    }
-
-    /**
-     * The {@code dagster} property.
-     *
-     * @return the value, never null
-     */
-    public ResourceOverviewResponse dagster() {
-        return Utils.required(dagster, "dagster");
     }
 
     /**
@@ -304,7 +290,6 @@ public final class OrganizationOverviewResponse {
                 && Objects.equals(appInstances, that.appInstances)
                 && Objects.equals(catalogs, that.catalogs)
                 && Objects.equals(containerApps, that.containerApps)
-                && Objects.equals(dagster, that.dagster)
                 && Objects.equals(dashboards, that.dashboards)
                 && Objects.equals(databases, that.databases)
                 && Objects.equals(devWorkstations, that.devWorkstations)
@@ -325,7 +310,6 @@ public final class OrganizationOverviewResponse {
                 appInstances,
                 catalogs,
                 containerApps,
-                dagster,
                 dashboards,
                 databases,
                 devWorkstations,
@@ -350,8 +334,6 @@ public final class OrganizationOverviewResponse {
                 + catalogs
                 + ", containerApps="
                 + containerApps
-                + ", dagster="
-                + dagster
                 + ", dashboards="
                 + dashboards
                 + ", databases="
@@ -383,7 +365,6 @@ public final class OrganizationOverviewResponse {
         private ResourceOverviewResponse appInstances;
         private ResourceOverviewResponse catalogs;
         private ResourceOverviewResponse containerApps;
-        private ResourceOverviewResponse dagster;
         private ResourceOverviewResponse dashboards;
         private ResourceOverviewResponse databases;
         private ResourceOverviewResponse devWorkstations;
@@ -439,17 +420,6 @@ public final class OrganizationOverviewResponse {
          */
         public Builder containerApps(ResourceOverviewResponse containerApps) {
             this.containerApps = containerApps;
-            return this;
-        }
-
-        /**
-         * The {@code dagster} property.
-         *
-         * @param dagster the value
-         * @return this builder
-         */
-        public Builder dagster(ResourceOverviewResponse dagster) {
-            this.dagster = dagster;
             return this;
         }
 
@@ -608,7 +578,6 @@ public final class OrganizationOverviewResponse {
             Utils.checkRequired(appInstances, "app_instances");
             Utils.checkRequired(catalogs, "catalogs");
             Utils.checkRequired(containerApps, "container_apps");
-            Utils.checkRequired(dagster, "dagster");
             Utils.checkRequired(dashboards, "dashboards");
             Utils.checkRequired(databases, "databases");
             Utils.checkRequired(devWorkstations, "dev_workstations");

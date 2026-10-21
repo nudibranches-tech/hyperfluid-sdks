@@ -23,9 +23,9 @@ import java.util.Optional;
  * One persistent volume attached to the container.
  *
  * <p>Lifecycle is coupled to the <code>ContainerApp</code> — deleting the app deletes the PVC,
- * which in turn releases the PV per its StorageClass <code>reclaimPolicy</code>. PVCs are always
- * <code>ReadWriteOnce</code>; <code>size</code> and <code>storageClass</code> are immutable after
- * creation (volume expansion is out of scope for v1).
+ * which in turn releases the PV per its StorageClass <code>reclaimPolicy</code>. <code>size</code>,
+ * <code>storageClass</code> and <code>access</code> are immutable after creation (volume expansion
+ * is out of scope for v1).
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -36,6 +36,10 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class PersistenceInput {
+    @JsonProperty("access")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<PersistenceAccess> access = JsonField.missing();
+
     @JsonProperty("mount_path")
     private String mountPath;
 
@@ -54,6 +58,7 @@ public final class PersistenceInput {
     private PersistenceInput() {}
 
     private PersistenceInput(Builder builder) {
+        this.access = builder.access;
         this.mountPath = builder.mountPath;
         this.name = builder.name;
         this.size = builder.size;
@@ -77,12 +82,22 @@ public final class PersistenceInput {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.access = access;
         builder.mountPath = mountPath;
         builder.name = name;
         builder.size = size;
         builder.storageClass = storageClass;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code access} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<PersistenceAccess> access() {
+        return access.asOptional();
     }
 
     /**
@@ -150,7 +165,8 @@ public final class PersistenceInput {
             return false;
         }
         PersistenceInput that = (PersistenceInput) o;
-        return Objects.equals(mountPath, that.mountPath)
+        return Objects.equals(access, that.access)
+                && Objects.equals(mountPath, that.mountPath)
                 && Objects.equals(name, that.name)
                 && Objects.equals(size, that.size)
                 && Objects.equals(storageClass, that.storageClass)
@@ -159,13 +175,15 @@ public final class PersistenceInput {
 
     @Override
     public int hashCode() {
-        return Objects.hash(mountPath, name, size, storageClass, additionalProperties);
+        return Objects.hash(access, mountPath, name, size, storageClass, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "PersistenceInput{"
-                + "mountPath="
+                + "access="
+                + access
+                + ", mountPath="
                 + mountPath
                 + ", name="
                 + name
@@ -180,6 +198,7 @@ public final class PersistenceInput {
 
     /** Builds {@link PersistenceInput}. */
     public static final class Builder {
+        private JsonField<PersistenceAccess> access = JsonField.missing();
         private String mountPath;
         private String name;
         private String size;
@@ -187,6 +206,17 @@ public final class PersistenceInput {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code access} property.
+         *
+         * @param access the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder access(PersistenceAccess access) {
+            this.access = JsonField.ofNullable(access);
+            return this;
+        }
 
         /**
          * Absolute filesystem path inside the container, e.g. <code>/data</code>.

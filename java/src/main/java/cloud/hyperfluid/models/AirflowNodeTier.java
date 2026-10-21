@@ -11,25 +11,22 @@ import java.util.Objects;
 
 /**
  * Predefined resource tiers for the Airflow api-server/scheduler/dag-processor/ triggerer pods.
- * Memory request and limit are always equal. Near-clone of the Dagster webserver/daemon <code>
- * NodeTier</code> (<code>handlers::dagsters::create_crd</code>) — kept as its own type rather than
- * shared because it is independently user-facing API surface for a different resource family (same
- * precedent as <code>handlers::managed_postgresqls::tier::NodeTier</code> coexisting with
- * Dagster's).
+ * Memory request and limit are always equal. Kept as its own type rather than shared with <code>
+ * handlers::managed_postgresqls::tier::NodeTier</code> because it is independently user-facing API
+ * surface for a different resource family.
  *
- * <p>The catalogue starts at <code>Micro</code>, one tier above Dagster's: there is no <code>Nano
- * </code>. 512Mi cannot hold an Airflow 3 triggerer, which pairs an asyncio loop with its own
- * uvicorn log server and settles at ~620Mi *idle, with zero DAGs loaded* (measured against a 1Gi
- * limit; under a 512Mi one it was simply OOMKilled on the way there, at ~490Mi). Every environment
- * created at Nano with <code>triggerer_enabled</code> (the default) therefore crash-looped from
- * birth — the tier could never schedule, so it was removed rather than documented as a trap. Keep
- * the smallest tier clear of the triggerer's idle floor when revising these numbers.
+ * <p>The catalogue starts at <code>Micro</code>: there is no <code>Nano</code>. 512Mi cannot hold
+ * an Airflow 3 triggerer, which pairs an asyncio loop with its own uvicorn log server and settles
+ * at ~620Mi *idle, with zero DAGs loaded* (measured against a 1Gi limit; under a 512Mi one it was
+ * simply OOMKilled on the way there, at ~490Mi). Every environment created at Nano with <code>
+ * triggerer_enabled</code> (the default) therefore crash-looped from birth — the tier could never
+ * schedule, so it was removed rather than documented as a trap. Keep the smallest tier clear of the
+ * triggerer's idle floor when revising these numbers.
  *
- * <p>Published as <code>AirflowNodeTier</code>, not <code>NodeTier</code>: Dagster (<code>
- * handlers::dagsters::create_crd</code>) and ManagedPostgreSQL (<code>
- * handlers::managed_postgresqls::tier</code>) each declare an enum of that same name, and utoipa
- * keys <code>components.schemas</code> by the type's short name — so the three silently collapsed
- * into one schema and Dagster's won. That was invisible while all three listed the same variants;
+ * <p>Published as <code>AirflowNodeTier</code>, not <code>NodeTier</code>: ManagedPostgreSQL (
+ * <code>handlers::managed_postgresqls::tier</code>) declares an enum of that same name, and utoipa
+ * keys <code>components.schemas</code> by the type's short name — so the two silently collapsed
+ * into one schema and the other's won. That was invisible while both listed the same variants;
  * dropping <code>Nano</code> here makes it load-bearing, because the shared schema would otherwise
  * keep advertising a tier this endpoint now rejects with a 422.
  *
