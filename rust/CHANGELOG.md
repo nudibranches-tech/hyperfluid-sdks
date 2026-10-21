@@ -1,0 +1,35 @@
+# Changelog
+
+## 0.1.0 (2026-10-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update the rust SDK to Hyperfluid Console API 0.1.0 ([#5](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/5))
+* **api:** `DELETE /api/v1/organizations/{organization_id}/dagsters/{instance_id}/crd`: api path removed without deprecation
+* **api:** `GET /.well-known/terraform.json`: api path removed without deprecation
+* **api:** `GET /api/v1/audit-logs`: added `subschema #16` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/audit-logs`: added `subschema #17` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/audit-logs`: added `subschema #18, subschema #19` to the `data/items/event` response property `oneOf` list for the response status `200`
+* **api:** `GET /api/v1/audit-logs`: removed the required property `data/items/user/created_at` from the response with the `200` status
+* **api:** `GET /api/v1/audit-logs`: removed the required property `meta` from the response with the `200` status
+* **api:** `GET /api/v1/data-containers/{data_container_id}/optimize/history`: the response's body `type` changed from `array<object>` to `object` for status `200`
+* **api:** `GET /api/v1/newsletter/unsubscribe/{token}`: api path removed without deprecation
+* **api:** `GET /api/v1/organizations`: the endpoint scheme security `shared_secret` was removed from the API
+* **api:** 49 more breaking changes
+
+### Features
+
+* **api:** `DELETE /api/v1/organizations/{organization_id}/dagsters/{instance_id}/crd`: api path removed without deprecation ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
+* **api:** `GET /.well-known/terraform.json`: api path removed without deprecation ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#16](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/16)` to the `data/items/event` response property `oneOf` list for the response status `200` ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#17](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/17)` to the `data/items/event` response property `oneOf` list for the response status `200` ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
+* **api:** `GET /api/v1/audit-logs`: added `subschema [#18](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/18), subschema [#19](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/19)` to the `data/items/event` response property `oneOf` list for the response status `200` ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
+* **api:** `GET /api/v1/audit-logs`: removed the required property `data/items/user/created_at` from the response with the `200` status ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
+* **api:** `GET /api/v1/audit-logs`: removed the required property `meta` from the response with the `200` status ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
+* **api:** `GET /api/v1/data-containers/{data_container_id}/optimize/history`: the response's body `type` changed from `array<object>` to `object` for status `200` ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
+* **api:** `GET /api/v1/newsletter/unsubscribe/{token}`: api path removed without deprecation ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
+* **api:** `GET /api/v1/organizations`: the endpoint scheme security `shared_secret` was removed from the API ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
+* **api:** 49 more breaking changes ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
+* **api:** update `DELETE /api/dev/harbors/{harbor_id}/egress-allowlists/{name}`, `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}`, `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}`, `DELETE /api/dev/workstations/{id}`, `DELETE /api/dev/workstations/{id}/agent/sessions/{sid}` and 2086 more ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
+* **api:** update the rust SDK to Hyperfluid Console API 0.1.0 ([#5](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/5)) ([562075e](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/562075e42a85a792e48037a3f72118d2961222ea))
