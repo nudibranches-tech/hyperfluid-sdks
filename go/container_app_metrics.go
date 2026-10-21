@@ -30,7 +30,11 @@ func (v *ContainerAppMetrics) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "path", "port")
+	fields, err := objectFields(data, "ContainerAppMetrics", "port")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "path", "port")
 	return nil
 }
 

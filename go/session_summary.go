@@ -40,7 +40,11 @@ func (v *SessionSummary) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "directory", "id", "parent_id", "title", "workspace")
+	fields, err := objectFields(data, "SessionSummary", "created_at", "id", "title")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "directory", "id", "parent_id", "title", "workspace")
 	return nil
 }
 

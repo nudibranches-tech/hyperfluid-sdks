@@ -45,7 +45,11 @@ func (v *Harbor) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "id", "name", "namespace", "organization_id", "owner_id", "slug")
+	fields, err := objectFields(data, "Harbor", "id", "name", "namespace", "organization_id", "slug")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "id", "name", "namespace", "organization_id", "owner_id", "slug")
 	return nil
 }
 

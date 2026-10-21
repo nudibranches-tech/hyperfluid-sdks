@@ -39,25 +39,14 @@ type TokenUsageRetrieveSummaryOptions struct {
 	Source *UsageSource
 }
 
-// TokenUsageListTimeseriesByModelOptions carries the optional query and header parameters of
-// [TokenUsage.ListTimeseriesByModel]. Leave a field nil to omit it.
-type TokenUsageListTimeseriesByModelOptions struct {
-	Range *MetricsRange
-
-	Source *UsageSource
-}
-
-// TokenUsageListTimeseriesByPrincipalOptions carries the optional query and header parameters of
-// [TokenUsage.ListTimeseriesByPrincipal]. Leave a field nil to omit it.
-type TokenUsageListTimeseriesByPrincipalOptions struct {
-	Range *MetricsRange
-
-	Source *UsageSource
-}
-
 // TokenUsage groups the token usage operations of the Hyperfluid API.
 type TokenUsage struct {
 	client *Client
+}
+
+// Timeseries returns the timeseries API.
+func (a *TokenUsage) Timeseries() *TokenUsageTimeseries {
+	return &TokenUsageTimeseries{client: a.client}
 }
 
 // ListByModel sends GET /api/v1/organizations/{organization_id}/sapience/token-usage/by-model.
@@ -144,52 +133,4 @@ func (a *TokenUsage) RetrieveSummary(ctx context.Context, organizationID uuid.UU
 		return nil, err
 	}
 	return &out, nil
-}
-
-// ListTimeseriesByModel sends GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model.
-//
-// Token consumption over the range, one point per (bucket, model) — the trend
-// chart draws a series per model.
-func (a *TokenUsage) ListTimeseriesByModel(ctx context.Context, organizationID uuid.UUID, options *TokenUsageListTimeseriesByModelOptions, opts ...RequestOption) ([]ModelUsageTimePoint, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"401": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.Range != nil {
-		req.SetQueryParam("range", formatValue(*options.Range))
-	}
-	if options != nil && options.Source != nil {
-		req.SetQueryParam("source", formatValue(*options.Source))
-	}
-	var out []ModelUsageTimePoint
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// ListTimeseriesByPrincipal sends GET /api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal.
-//
-// Token consumption over the range, one point per (bucket, principal) — the
-// trend chart draws a series per api key / service account / user.
-func (a *TokenUsage) ListTimeseriesByPrincipal(ctx context.Context, organizationID uuid.UUID, options *TokenUsageListTimeseriesByPrincipalOptions, opts ...RequestOption) ([]PrincipalUsageTimePoint, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"401": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.Range != nil {
-		req.SetQueryParam("range", formatValue(*options.Range))
-	}
-	if options != nil && options.Source != nil {
-		req.SetQueryParam("source", formatValue(*options.Source))
-	}
-	var out []PrincipalUsageTimePoint
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
 }

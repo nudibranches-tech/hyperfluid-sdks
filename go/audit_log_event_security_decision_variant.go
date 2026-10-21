@@ -22,7 +22,11 @@ func (v *AuditLogEventSecurityDecisionVariant) UnmarshalJSON(data []byte) error 
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data", "type")
+	fields, err := objectFields(data, "AuditLogEventSecurityDecisionVariant", "data")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data", "type")
 	return nil
 }
 

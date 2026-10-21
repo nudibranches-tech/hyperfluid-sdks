@@ -79,7 +79,11 @@ func (v *ManagedPostgresqlImportResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "compression", "conditions", "created_at", "db_username", "error", "error_code", "etag", "file_name", "format", "harbor_id", "id", "managed_postgresql_id", "managed_postgresql_user_id", "name", "object_key", "organization_id", "phase", "size_bytes", "slug", "source_deleted_at", "started_at", "stopped_at", "updated_at")
+	fields, err := objectFields(data, "ManagedPostgresqlImportResponse", "bucket_name", "compression", "created_at", "db_username", "file_name", "format", "harbor_id", "id", "managed_postgresql_id", "name", "object_key", "organization_id", "phase", "size_bytes", "slug", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "compression", "conditions", "created_at", "db_username", "error", "error_code", "etag", "file_name", "format", "harbor_id", "id", "managed_postgresql_id", "managed_postgresql_user_id", "name", "object_key", "organization_id", "phase", "size_bytes", "slug", "source_deleted_at", "started_at", "stopped_at", "updated_at")
 	return nil
 }
 

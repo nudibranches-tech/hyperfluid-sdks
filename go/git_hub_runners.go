@@ -22,7 +22,6 @@ func (a *GitHubRunners) ListOrganizationGithubConnections(ctx context.Context, o
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	var out []GithubConnectionResponse
@@ -54,7 +53,6 @@ func (a *GitHubRunners) CreateOrganizationGithubConnection(ctx context.Context, 
 	req.errors = errorSchemas{
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 		"502": errorSchema[APIErrorBody],
@@ -122,7 +120,6 @@ func (a *GitHubRunners) DeleteOrganizationGithubConnection(ctx context.Context, 
 	req.errors = errorSchemas{
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}

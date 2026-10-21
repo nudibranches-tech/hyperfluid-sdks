@@ -11,8 +11,8 @@ type CreateBackupTargetCrdRequestBody struct {
 
 	// Skip TLS certificate verification when probing the S3 endpoint.
 	// Intended for development (self-signed certs). Defaults to false.
-	// Ignored for `internal` source — credentials resolved from OrgStorage
-	// go to a cluster-local plaintext RGW endpoint.
+	// Ignored for `internal` source, which is reached through the bucket's
+	// own in-cluster storage gateway.
 	Insecure *bool `json:"insecure,omitempty"`
 
 	// Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
@@ -38,7 +38,11 @@ func (v *CreateBackupTargetCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "insecure", "name", "retention_days", "source", "tags")
+	fields, err := objectFields(data, "CreateBackupTargetCrdRequestBody", "name", "source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "description", "insecure", "name", "retention_days", "source", "tags")
 	return nil
 }
 

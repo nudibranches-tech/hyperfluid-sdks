@@ -56,7 +56,11 @@ func (v *Dashboard) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "container_app_id", "created_at", "created_by", "description", "harbor_id", "id", "name", "organization_id", "refresh_interval_seconds", "spec_version", "status", "updated_at", "variables", "widgets")
+	fields, err := objectFields(data, "Dashboard", "created_at", "created_by", "id", "name", "organization_id", "spec_version", "status", "updated_at", "widgets")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "container_app_id", "created_at", "created_by", "description", "harbor_id", "id", "name", "organization_id", "refresh_interval_seconds", "spec_version", "status", "updated_at", "variables", "widgets")
 	return nil
 }
 

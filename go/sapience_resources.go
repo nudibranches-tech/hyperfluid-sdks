@@ -21,7 +21,6 @@ func (a *SapienceResources) ListOrganizationSapienceGpuResources(ctx context.Con
 	req.errors = errorSchemas{
 		"401": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	var out GpuResourcesResponse

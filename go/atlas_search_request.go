@@ -30,7 +30,11 @@ func (v *AtlasSearchRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "kind", "limit", "locale", "persona", "query", "service")
+	fields, err := objectFields(data, "AtlasSearchRequest", "query")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "kind", "limit", "locale", "persona", "query", "service")
 	return nil
 }
 

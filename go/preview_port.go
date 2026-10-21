@@ -31,7 +31,11 @@ func (v *PreviewPort) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "declared", "detected", "port")
+	fields, err := objectFields(data, "PreviewPort", "declared", "detected", "port")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "declared", "detected", "port")
 	return nil
 }
 

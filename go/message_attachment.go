@@ -33,7 +33,11 @@ func (v *MessageAttachment) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data", "filename", "mime")
+	fields, err := objectFields(data, "MessageAttachment", "data", "mime")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data", "filename", "mime")
 	return nil
 }
 

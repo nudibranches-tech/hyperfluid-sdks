@@ -23,7 +23,11 @@ func (v *AgentWorkspaces) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "branches", "current_branch", "worktrees")
+	fields, err := objectFields(data, "AgentWorkspaces", "branches", "current_branch", "worktrees")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "branches", "current_branch", "worktrees")
 	return nil
 }
 

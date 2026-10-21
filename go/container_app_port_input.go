@@ -34,7 +34,11 @@ func (v *ContainerAppPortInput) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "app_protocol", "container_port", "name", "primary", "protocol")
+	fields, err := objectFields(data, "ContainerAppPortInput", "container_port", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "app_protocol", "container_port", "name", "primary", "protocol")
 	return nil
 }
 

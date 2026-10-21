@@ -21,7 +21,11 @@ func (v *StartHealthScanResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "scan")
+	fields, err := objectFields(data, "StartHealthScanResponse", "scan")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "scan")
 	return nil
 }
 

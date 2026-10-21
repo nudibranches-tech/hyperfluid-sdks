@@ -33,7 +33,11 @@ func (v *ComputeDockCrdPartition) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cpu", "default", "gpu", "memory", "name", "node_max", "node_min", "walltime_max")
+	fields, err := objectFields(data, "ComputeDockCrdPartition", "cpu", "default", "memory", "name", "node_max", "node_min")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cpu", "default", "gpu", "memory", "name", "node_max", "node_min", "walltime_max")
 	return nil
 }
 

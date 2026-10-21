@@ -30,7 +30,11 @@ func (v *PublicSignupPageCopy) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bundles", "locale")
+	fields, err := objectFields(data, "PublicSignupPageCopy", "bundles", "locale")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bundles", "locale")
 	return nil
 }
 

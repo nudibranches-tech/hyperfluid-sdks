@@ -27,18 +27,6 @@ func TestHarbors_List(t *testing.T) {
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors")
 }
 
-func TestHarbors_CreateCrd(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"id":"00000000-0000-0000-0000-000000000000","name":"sample","namespace":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","slug":"sample"}`)
-	call(t, client.Harbors().CreateCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateHarborCrdRequestBody](t, `{"name":"sample","slug":"sample"}`))
-	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/crd")
-}
-
-func TestHarbors_DeleteCrd(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.Harbors().DeleteCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "harbor_slug")
-	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/crd/harbor_slug")
-}
-
 func TestHarbors_RetrieveNetworkIsolation(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"network_isolation":"strict"}`)
 	call(t, client.Harbors().RetrieveNetworkIsolation, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))

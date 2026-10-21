@@ -25,7 +25,11 @@ func (v *CreateCopyPipelineRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "destination", "pipeline", "source")
+	fields, err := objectFields(data, "CreateCopyPipelineRequest", "destination", "pipeline", "source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "destination", "pipeline", "source")
 	return nil
 }
 

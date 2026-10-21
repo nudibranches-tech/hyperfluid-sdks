@@ -30,7 +30,11 @@ func (v *AddWorkstationRepositoryResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cloned", "message", "repository")
+	fields, err := objectFields(data, "AddWorkstationRepositoryResponse", "cloned", "repository")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cloned", "message", "repository")
 	return nil
 }
 

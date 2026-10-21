@@ -43,7 +43,11 @@ func (v *NotificationChannelDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "enabled", "id", "kind", "name", "recipients", "updated_at", "url_masked")
+	fields, err := objectFields(data, "NotificationChannelDto", "created_at", "enabled", "id", "kind", "name", "recipients", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "enabled", "id", "kind", "name", "recipients", "updated_at", "url_masked")
 	return nil
 }
 

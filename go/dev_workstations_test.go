@@ -62,21 +62,3 @@ func TestDevWorkstations_UpdateDevWorkstationSkillRegistries(t *testing.T) {
 	call(t, client.DevWorkstations().UpdateDevWorkstationSkillRegistries, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateWorkstationSkillRegistriesRequest](t, `{"skill_registries":[{"name":"sample"}]}`))
 	expect(t, requests, "PATCH /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/skill-registries")
 }
-
-func TestDevWorkstations_ListDevWorkstationTerminals(t *testing.T) {
-	client, requests := mock(200, "application/json", `["sample"]`)
-	call(t, client.DevWorkstations().ListDevWorkstationTerminals, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/terminals")
-}
-
-func TestDevWorkstations_DeleteDevWorkstationTerminal(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.DevWorkstations().DeleteDevWorkstationTerminal, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "name")
-	expect(t, requests, "DELETE /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/terminals/name")
-}
-
-func TestDevWorkstations_UpdateDevWorkstationTerminal(t *testing.T) {
-	client, requests := mock(200, "application/json", `["sample"]`)
-	call(t, client.DevWorkstations().UpdateDevWorkstationTerminal, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "name", decode[hyperfluid.RenameTerminalRequest](t, `{"name":"sample"}`))
-	expect(t, requests, "PATCH /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/terminals/name")
-}

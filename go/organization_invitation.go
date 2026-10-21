@@ -51,7 +51,11 @@ func (v *OrganizationInvitation) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "email", "expires_at", "id", "invited_by", "organization_id", "responded_at", "role_id", "status")
+	fields, err := objectFields(data, "OrganizationInvitation", "created_at", "email", "expires_at", "id", "organization_id", "status")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "email", "expires_at", "id", "invited_by", "organization_id", "responded_at", "role_id", "status")
 	return nil
 }
 

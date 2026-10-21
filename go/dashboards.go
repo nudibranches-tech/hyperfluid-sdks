@@ -21,6 +21,11 @@ type Dashboards struct {
 	client *Client
 }
 
+// Versions returns the versions API.
+func (a *Dashboards) Versions() *DashboardsVersions {
+	return &DashboardsVersions{client: a.client}
+}
+
 // List sends GET /api/v1/harbors/{harbor_id}/dashboards.
 func (a *Dashboards) List(ctx context.Context, harborID uuid.UUID, options *DashboardsListOptions, opts ...RequestOption) ([]DashboardSummary, error) {
 	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/dashboards", opts)
@@ -194,38 +199,6 @@ func (a *Dashboards) Transfer(ctx context.Context, harborID uuid.UUID, dashboard
 		"404": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(transferDashboardRequest)
-	var out Dashboard
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListVersions sends GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions.
-func (a *Dashboards) ListVersions(ctx context.Context, harborID uuid.UUID, dashboardID uuid.UUID, opts ...RequestOption) ([]DashboardVersionSummary, error) {
-	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetStyledPathParam("dashboard_id", dashboardID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	var out []DashboardVersionSummary
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// RestoreVersion sends POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore.
-func (a *Dashboards) RestoreVersion(ctx context.Context, harborID uuid.UUID, dashboardID uuid.UUID, versionNo int32, opts ...RequestOption) (*Dashboard, error) {
-	req := newRequest(http.MethodPost, "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetStyledPathParam("dashboard_id", dashboardID, "simple", false)
-	req.SetStyledPathParam("version_no", versionNo, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
 	var out Dashboard
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err

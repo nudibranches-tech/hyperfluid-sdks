@@ -19,7 +19,11 @@ func (v *DedupingStrategy) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "Suffix")
+	fields, err := objectFields(data, "DedupingStrategy", "Suffix")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "Suffix")
 	return nil
 }
 

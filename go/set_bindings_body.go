@@ -24,7 +24,11 @@ func (v *SetBindingsBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "channel_ids")
+	fields, err := objectFields(data, "SetBindingsBody", "channel_ids")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "channel_ids")
 	return nil
 }
 

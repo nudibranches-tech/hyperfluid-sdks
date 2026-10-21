@@ -48,7 +48,11 @@ func (v *SecretMetadataResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "created_by", "description", "id", "name", "owner_user_id", "scope", "secret_path", "secret_type", "tags", "updated_at")
+	fields, err := objectFields(data, "SecretMetadataResponse", "created_at", "created_by", "id", "name", "scope", "secret_path", "secret_type", "tags", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "created_by", "description", "id", "name", "owner_user_id", "scope", "secret_path", "secret_type", "tags", "updated_at")
 	return nil
 }
 

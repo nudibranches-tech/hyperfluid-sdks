@@ -25,7 +25,11 @@ func (v *FileMountSourceResponseSecretManagerVariant) UnmarshalJSON(data []byte)
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "secret_name", "type")
+	fields, err := objectFields(data, "FileMountSourceResponseSecretManagerVariant", "secret_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "secret_name", "type")
 	return nil
 }
 

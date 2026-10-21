@@ -44,7 +44,11 @@ func (v *ChangelogEntryResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "announce", "body_markdown", "id", "published_at", "title", "version")
+	fields, err := objectFields(data, "ChangelogEntryResponse", "announce", "body_markdown", "id", "published_at", "title", "version")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "announce", "body_markdown", "id", "published_at", "title", "version")
 	return nil
 }
 

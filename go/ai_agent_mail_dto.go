@@ -71,7 +71,11 @@ func (v *AiAgentMailDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "allowed_senders", "display_name", "from_address", "imap_host", "imap_port", "mode", "password_secret_id", "smtp_host", "smtp_port", "use_tls", "username")
+	fields, err := objectFields(data, "AiAgentMailDto")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "allowed_senders", "display_name", "from_address", "imap_host", "imap_port", "mode", "password_secret_id", "smtp_host", "smtp_port", "use_tls", "username")
 	return nil
 }
 

@@ -74,7 +74,11 @@ func (v *IcebergOptimizeRun) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "completed_at", "created_at", "duration_ms", "error_details", "finished_reason", "id", "job_name", "log_output", "metrics", "namespace", "optimize_config_id", "pod_name", "started_at", "status", "table_results", "tables_failed", "tables_processed", "tables_succeeded", "trigger_source")
+	fields, err := objectFields(data, "IcebergOptimizeRun", "created_at", "id", "optimize_config_id", "started_at", "status", "trigger_source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "completed_at", "created_at", "duration_ms", "error_details", "finished_reason", "id", "job_name", "log_output", "metrics", "namespace", "optimize_config_id", "pod_name", "started_at", "status", "table_results", "tables_failed", "tables_processed", "tables_succeeded", "trigger_source")
 	return nil
 }
 

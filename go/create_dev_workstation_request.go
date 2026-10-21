@@ -30,7 +30,7 @@ type CreateDevWorkstationRequest struct {
 	HarborID uuid.UUID `json:"harbor_id"`
 
 	// Provider-qualified opencode model id the agent defaults to, e.g.
-	// `deepseek/deepseek-chat` or `anthropic/claude-3.5-sonnet`. When omitted,
+	// `<provider>/<model>`. When omitted,
 	// the workstation entrypoint's curated default for the provider applies.
 	InferenceModel *string `json:"inference_model,omitempty"`
 
@@ -120,7 +120,11 @@ func (v *CreateDevWorkstationRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "additional_repositories", "allowlists", "egress_profile", "extra_fqdns", "harbor_id", "inference_model", "inference_provider", "llm_providers", "name", "oci_enabled", "oci_store_size", "openrouter_key_secret_id", "repo_provider", "repo_ref", "repo_url", "scm_secret_id", "service_account_id", "skill_registries", "template_ref", "template_version")
+	fields, err := objectFields(data, "CreateDevWorkstationRequest", "harbor_id", "name", "repo_url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "additional_repositories", "allowlists", "egress_profile", "extra_fqdns", "harbor_id", "inference_model", "inference_provider", "llm_providers", "name", "oci_enabled", "oci_store_size", "openrouter_key_secret_id", "repo_provider", "repo_ref", "repo_url", "scm_secret_id", "service_account_id", "skill_registries", "template_ref", "template_version")
 	return nil
 }
 

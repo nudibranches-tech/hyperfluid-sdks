@@ -16,9 +16,16 @@ import "encoding/json"
 // switching a confidential client to public later destroys its stored secret
 // and there is no way to recover the old one.
 type CreateServiceAccountCrdRequestBody struct {
+	// The Keycloak client id, also the name of the `ServiceAccount` resource:
+	// lowercase letters, digits and hyphens. Clients usually derive it from
+	// `display_name` as a slug.
 	ClientID string `json:"client_id"`
 
 	Description *string `json:"description,omitempty"`
+
+	// Human-readable name shown in the console; any characters. Defaults to
+	// `client_id`.
+	DisplayName *string `json:"display_name,omitempty"`
 
 	Enabled *bool `json:"enabled,omitempty"`
 
@@ -39,7 +46,11 @@ func (v *CreateServiceAccountCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "client_id", "description", "enabled", "public_client", "redirect_uris", "web_origins")
+	fields, err := objectFields(data, "CreateServiceAccountCrdRequestBody", "client_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "client_id", "description", "display_name", "enabled", "public_client", "redirect_uris", "web_origins")
 	return nil
 }
 

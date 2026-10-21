@@ -13,18 +13,6 @@ func TestIcebergHealth_CheckHealth(t *testing.T) {
 	expect(t, requests, "GET /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/health")
 }
 
-func TestIcebergHealth_HealthScanDataContainer(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"scan":{"data_container_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","started_at":"2023-12-31T23:59:59.999-05:30","status":"sample","tables_failed":2147483647,"tables_scanned":-123456789}}`)
-	call(t, client.IcebergHealth().HealthScanDataContainer, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "POST /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/health/scan")
-}
-
-func TestIcebergHealth_RetrieveDataContainerHealthScanLatest(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"data_container_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","started_at":"2023-12-31T23:59:59.999-05:30","status":"sample","tables_failed":-123456789,"tables_scanned":123456789}`)
-	call(t, client.IcebergHealth().RetrieveDataContainerHealthScanLatest, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/data-containers/3fa85f64-5717-4562-b3fc-2c963f66afa6/health/scan/latest")
-}
-
 func TestIcebergHealth_RetrieveDataContainerHealthTable(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"findings":[{"kind":"history_bloat","observed":12345.6789012345,"remedy":"sample","severity":"critical","threshold":0.1}],"in_maintenance_scope":false,"measured_at":"2024-03-15T10:30:45.123+02:00","measured_by":"sample","partial_measurement":false,"schema_name":"sample","severity":"unknown","short_name":"sample","table_name":"sample"}`)
 	call(t, client.IcebergHealth().RetrieveDataContainerHealthTable, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "schema_name", "table_name")

@@ -28,7 +28,11 @@ func (v *BucketObjectListing) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "common_prefixes", "continuation_token", "is_truncated", "objects", "prefix")
+	fields, err := objectFields(data, "BucketObjectListing", "common_prefixes", "is_truncated", "objects", "prefix")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "common_prefixes", "continuation_token", "is_truncated", "objects", "prefix")
 	return nil
 }
 

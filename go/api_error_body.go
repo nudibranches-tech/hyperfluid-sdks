@@ -6,6 +6,9 @@ import "encoding/json"
 
 // APIErrorBody is the ApiErrorBody object of the Hyperfluid API.
 type APIErrorBody struct {
+	// Validation detail of a 422: a string or a map of field errors
+	Errors json.RawMessage `json:"errors,omitempty"`
+
 	Message *string `json:"message,omitempty"`
 
 	OrganizationID *string `json:"organization_id,omitempty"`
@@ -25,7 +28,11 @@ func (v *APIErrorBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "message", "organization_id", "required_permission", "resource")
+	fields, err := objectFields(data, "APIErrorBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "errors", "message", "organization_id", "required_permission", "resource")
 	return nil
 }
 

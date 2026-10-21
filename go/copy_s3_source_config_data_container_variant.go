@@ -32,7 +32,11 @@ func (v *CopyS3SourceConfigDataContainerVariant) UnmarshalJSON(data []byte) erro
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_container_id", "source_prefix", "type")
+	fields, err := objectFields(data, "CopyS3SourceConfigDataContainerVariant", "data_container_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_container_id", "source_prefix", "type")
 	return nil
 }
 

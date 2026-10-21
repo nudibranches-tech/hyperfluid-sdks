@@ -28,7 +28,11 @@ func (v *DataDockResourceGroupsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "catch_all_group", "resource_groups")
+	fields, err := objectFields(data, "DataDockResourceGroupsResponse", "catch_all_group")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "catch_all_group", "resource_groups")
 	return nil
 }
 

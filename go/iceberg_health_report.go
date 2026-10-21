@@ -26,7 +26,11 @@ func (v *IcebergHealthReport) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "summary", "tables", "thresholds")
+	fields, err := objectFields(data, "IcebergHealthReport", "summary", "tables", "thresholds")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "summary", "tables", "thresholds")
 	return nil
 }
 

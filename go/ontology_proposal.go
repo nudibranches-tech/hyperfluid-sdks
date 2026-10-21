@@ -27,7 +27,11 @@ func (v *OntologyProposal) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "link_types", "notes", "object_types")
+	fields, err := objectFields(data, "OntologyProposal", "object_types")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "link_types", "notes", "object_types")
 	return nil
 }
 

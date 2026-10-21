@@ -23,6 +23,7 @@ type VerifySignupRequest struct {
 func (a *VerifySignupRequest) VerifySignupRequest(ctx context.Context, id uuid.UUID, verifySignupRequestBody VerifySignupRequestBody, opts ...RequestOption) error {
 	req := newRequest(http.MethodPost, "/api/v1/signup-requests/{id}/verify", opts)
 	req.SetStyledPathParam("id", id, "simple", false)
+	req.SetSecurity([][]string{})
 	req.errors = errorSchemas{
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],

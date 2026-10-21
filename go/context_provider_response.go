@@ -51,7 +51,11 @@ func (v *ContextProviderResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "enabled", "id", "last_sync_at", "last_sync_error", "last_sync_status", "last_sync_user_count", "name", "organization_id", "provider_type", "sync_interval_seconds", "updated_at")
+	fields, err := objectFields(data, "ContextProviderResponse", "created_at", "enabled", "id", "name", "organization_id", "provider_type", "sync_interval_seconds", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "enabled", "id", "last_sync_at", "last_sync_error", "last_sync_status", "last_sync_user_count", "name", "organization_id", "provider_type", "sync_interval_seconds", "updated_at")
 	return nil
 }
 

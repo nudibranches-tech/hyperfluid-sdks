@@ -22,7 +22,11 @@ func (v *CreateSupportMessageRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "body_markdown")
+	fields, err := objectFields(data, "CreateSupportMessageRequest", "body_markdown")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "body_markdown")
 	return nil
 }
 

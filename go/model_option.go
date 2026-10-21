@@ -19,7 +19,7 @@ type ModelOption struct {
 	// Context window length, when the provider reports it.
 	Context *int64 `json:"context,omitempty"`
 
-	// "providerID/modelID", e.g. "openrouter/anthropic/claude-3.5-sonnet".
+	// "providerID/modelID", e.g. "openrouter/<provider>/<model>".
 	ID string `json:"id"`
 
 	// True for the model opencode falls back to when a turn sends no explicit
@@ -58,7 +58,11 @@ func (v *ModelOption) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "attachment", "context", "id", "is_default", "label", "provider", "provider_name", "reasoning", "tool_call")
+	fields, err := objectFields(data, "ModelOption", "id", "label", "provider")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "attachment", "context", "id", "is_default", "label", "provider", "provider_name", "reasoning", "tool_call")
 	return nil
 }
 

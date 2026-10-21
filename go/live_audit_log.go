@@ -31,7 +31,11 @@ func (v *LiveAuditLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "complete_as_of", "data")
+	fields, err := objectFields(data, "LiveAuditLog", "data")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "complete_as_of", "data")
 	return nil
 }
 

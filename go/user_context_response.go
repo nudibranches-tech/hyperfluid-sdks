@@ -26,7 +26,11 @@ func (v *UserContextResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "attribute_sources", "attributes", "user_id")
+	fields, err := objectFields(data, "UserContextResponse", "attribute_sources", "user_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "attribute_sources", "attributes", "user_id")
 	return nil
 }
 

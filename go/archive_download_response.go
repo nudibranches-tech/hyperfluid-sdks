@@ -21,7 +21,11 @@ func (v *ArchiveDownloadResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "expires_in_seconds", "url")
+	fields, err := objectFields(data, "ArchiveDownloadResponse", "expires_in_seconds", "url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "expires_in_seconds", "url")
 	return nil
 }
 

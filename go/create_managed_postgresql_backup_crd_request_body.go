@@ -19,7 +19,11 @@ func (v *CreateManagedPostgresqlBackupCrdRequestBody) UnmarshalJSON(data []byte)
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "target")
+	fields, err := objectFields(data, "CreateManagedPostgresqlBackupCrdRequestBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "target")
 	return nil
 }
 

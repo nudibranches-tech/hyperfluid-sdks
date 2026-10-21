@@ -36,7 +36,11 @@ func (v *ServiceLinkResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "consumer", "harbor", "name", "ports", "ready", "target")
+	fields, err := objectFields(data, "ServiceLinkResponse", "consumer", "harbor", "name", "ports", "ready", "target")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "consumer", "harbor", "name", "ports", "ready", "target")
 	return nil
 }
 

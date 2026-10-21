@@ -36,7 +36,11 @@ func (v *CreateSecretRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "name", "scope", "secret_type", "tags", "value")
+	fields, err := objectFields(data, "CreateSecretRequestBody", "name", "secret_type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "description", "name", "scope", "secret_type", "tags", "value")
 	return nil
 }
 

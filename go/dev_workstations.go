@@ -14,6 +14,11 @@ type DevWorkstations struct {
 	client *Client
 }
 
+// Terminals returns the terminals API.
+func (a *DevWorkstations) Terminals() *DevWorkstationsTerminals {
+	return &DevWorkstationsTerminals{client: a.client}
+}
+
 // ListDevWorkstations sends GET /api/dev/workstations.
 func (a *DevWorkstations) ListDevWorkstations(ctx context.Context, opts ...RequestOption) ([]DevWorkstationResponse, error) {
 	req := newRequest(http.MethodGet, "/api/dev/workstations", opts)
@@ -164,51 +169,4 @@ func (a *DevWorkstations) UpdateDevWorkstationSkillRegistries(ctx context.Contex
 		return nil, err
 	}
 	return &out, nil
-}
-
-// ListDevWorkstationTerminals sends GET /api/dev/workstations/{id}/terminals.
-func (a *DevWorkstations) ListDevWorkstationTerminals(ctx context.Context, id uuid.UUID, opts ...RequestOption) ([]string, error) {
-	req := newRequest(http.MethodGet, "/api/dev/workstations/{id}/terminals", opts)
-	req.SetStyledPathParam("id", id, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	var out []string
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return out, err
-	}
-	return out, nil
-}
-
-// DeleteDevWorkstationTerminal sends DELETE /api/dev/workstations/{id}/terminals/{name}.
-func (a *DevWorkstations) DeleteDevWorkstationTerminal(ctx context.Context, id uuid.UUID, name string, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/dev/workstations/{id}/terminals/{name}", opts)
-	req.SetStyledPathParam("id", id, "simple", false)
-	req.SetPathParam("name", name)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
-}
-
-// UpdateDevWorkstationTerminal sends PATCH /api/dev/workstations/{id}/terminals/{name}.
-func (a *DevWorkstations) UpdateDevWorkstationTerminal(ctx context.Context, id uuid.UUID, name string, renameTerminalRequest RenameTerminalRequest, opts ...RequestOption) ([]string, error) {
-	req := newRequest(http.MethodPatch, "/api/dev/workstations/{id}/terminals/{name}", opts)
-	req.SetStyledPathParam("id", id, "simple", false)
-	req.SetPathParam("name", name)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(renameTerminalRequest)
-	var out []string
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return out, err
-	}
-	return out, nil
 }

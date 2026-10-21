@@ -31,7 +31,11 @@ func (v *CrdOwnerGitopsVariant) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "kind", "reference", "tool")
+	fields, err := objectFields(data, "CrdOwnerGitopsVariant", "tool")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "kind", "reference", "tool")
 	return nil
 }
 

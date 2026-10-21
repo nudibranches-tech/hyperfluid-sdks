@@ -81,7 +81,11 @@ func (v *CatalogModel) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "available", "cache_read_micro_credits_per_mtok", "cache_write_micro_credits_per_mtok", "completion_micro_credits_per_mtok", "context_length", "description", "display_name", "first_seen_at", "has_price_tiers", "image_micro_credits_per_unit", "input_modalities", "internal_reasoning_micro_credits_per_mtok", "last_seen_at", "max_completion_tokens", "model_id", "output_modalities", "pricing", "prompt_micro_credits_per_mtok", "request_micro_credits_per_unit", "supported_parameters", "tokenizer", "updated_at", "vendor", "web_search_micro_credits_per_unit")
+	fields, err := objectFields(data, "CatalogModel", "available", "completion_micro_credits_per_mtok", "description", "display_name", "first_seen_at", "has_price_tiers", "input_modalities", "last_seen_at", "model_id", "output_modalities", "pricing", "prompt_micro_credits_per_mtok", "supported_parameters", "updated_at", "vendor")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "available", "cache_read_micro_credits_per_mtok", "cache_write_micro_credits_per_mtok", "completion_micro_credits_per_mtok", "context_length", "description", "display_name", "first_seen_at", "has_price_tiers", "image_micro_credits_per_unit", "input_modalities", "internal_reasoning_micro_credits_per_mtok", "last_seen_at", "max_completion_tokens", "model_id", "output_modalities", "pricing", "prompt_micro_credits_per_mtok", "request_micro_credits_per_unit", "supported_parameters", "tokenizer", "updated_at", "vendor", "web_search_micro_credits_per_unit")
 	return nil
 }
 

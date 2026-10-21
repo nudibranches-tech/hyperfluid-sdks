@@ -26,7 +26,11 @@ func (v *ResourceFamily) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "family", "parent")
+	fields, err := objectFields(data, "ResourceFamily", "family")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "family", "parent")
 	return nil
 }
 

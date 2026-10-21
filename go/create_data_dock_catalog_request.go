@@ -70,7 +70,11 @@ func (v *CreateDataDockCatalogRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_name", "connection_secret_name", "kind", "managed_postgresql_user_id", "name")
+	fields, err := objectFields(data, "CreateDataDockCatalogRequest", "kind", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_name", "connection_secret_name", "kind", "managed_postgresql_user_id", "name")
 	return nil
 }
 

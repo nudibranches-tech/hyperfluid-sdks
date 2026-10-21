@@ -21,7 +21,11 @@ func (v *PatchHarborStorageBindingRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "quota_gb")
+	fields, err := objectFields(data, "PatchHarborStorageBindingRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "quota_gb")
 	return nil
 }
 

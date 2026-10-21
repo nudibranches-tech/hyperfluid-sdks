@@ -4,6 +4,7 @@ package hyperfluid
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"time"
 
@@ -27,15 +28,10 @@ type PipelinesListOptions struct {
 	Status *PipelineStatusFilter
 
 	// Restrict to one harbor of this organization (exact match). Absent
-	// matches every pipeline in the org.
-	HarborID *uuid.UUID
-}
-
-// PipelinesGetPipelinesStatsOptions carries the optional query and header parameters of
-// [Pipelines.GetPipelinesStats]. Leave a field nil to omit it.
-type PipelinesGetPipelinesStatsOptions struct {
-	// Restrict the counts and `recent` rows to one harbor of this organization
-	// (exact match). Absent covers the whole org.
+	// matches every pipeline in the org. The request is authorized against
+	// this harbor when it is given and against the whole organization when it
+	// is not, so a grant scoped to one harbor admits only a request that names
+	// that harbor.
 	HarborID *uuid.UUID
 }
 
@@ -51,54 +47,6 @@ type PipelinesCountPipelineRefsOptions struct {
 	UpdatedAtBefore *time.Time
 
 	UpdatedAtAfter *time.Time
-}
-
-// PipelinesListRunLogsOptions carries the optional query and header parameters of
-// [Pipelines.ListRunLogs]. Leave a field nil to omit it.
-type PipelinesListRunLogsOptions struct {
-	Range *MetricsRange
-
-	// Optional free-text search term, matched against the log message.
-	// Embedded as an escaped, case-insensitive LogsQL regex filter — never
-	// raw query syntax. Interpreted according to `search_mode`.
-	Search *string
-
-	// How to interpret `search`: `text` (default, case-insensitive substring)
-	// or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
-	SearchMode *SearchMode
-
-	// Optional exact `kubernetes.pod_name` source filter (one entry from the
-	// `sources` facet). Validated as a plausible k8s name and embedded as an
-	// exact `:=` filter.
-	Pod *string
-
-	// Optional exact `kubernetes.container_name` source filter (one entry from
-	// the `sources` facet). Validated as a plausible k8s name and embedded as
-	// an exact `:=` filter.
-	Container *string
-
-	// Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact
-	// `stream:="…"` LogsQL filter.
-	Stream *LogStream
-
-	// Optional severity filter. Maps to a static case-insensitive
-	// prefix-token LogsQL clause over the unstructured message text
-	// (heuristic — see ADR-0020; false positives accepted).
-	Level *LogLevel
-
-	// Optional custom window start (unix epoch SECONDS). When BOTH `start`
-	// and `end` are provided they define the query window and `range` is
-	// ignored; otherwise `range` applies. The effective (possibly
-	// org-retention-clamped) window is echoed back in the response
-	// `start`/`end` fields.
-	Start *int64
-
-	// Optional custom window end (unix epoch SECONDS). See `start`. May be
-	// slightly in the future (client clock slack); it is clamped to "now".
-	End *int64
-
-	// Maximum number of entries to return (clamped to 1..=1000, default 500).
-	Limit *int32
 }
 
 // PipelinesListRefsListOptions carries the optional query and header parameters of
@@ -131,8 +79,18 @@ type Pipelines struct {
 	client *Client
 }
 
-// List sends GET /api/v1/organizations/{organization_id}/pipelines.
-func (a *Pipelines) List(ctx context.Context, organizationID uuid.UUID, options *PipelinesListOptions, opts ...RequestOption) (*PipelinesPage, error) {
+// Runs returns the runs API.
+func (a *Pipelines) Runs() *PipelinesRuns {
+	return &PipelinesRuns{client: a.client}
+}
+
+// Stats returns the stats API.
+func (a *Pipelines) Stats() *PipelinesStatsAPI {
+	return &PipelinesStatsAPI{client: a.client}
+}
+
+// fetchList sends GET /api/v1/organizations/{organization_id}/pipelines and decodes the response, for [Pipelines.List].
+func (a *Pipelines) fetchList(ctx context.Context, organizationID uuid.UUID, options *PipelinesListOptions, opts ...RequestOption) (*PipelinesPage, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/pipelines", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
@@ -162,23 +120,73 @@ func (a *Pipelines) List(ctx context.Context, organizationID uuid.UUID, options 
 	return &out, nil
 }
 
-// GetPipelinesStats sends GET /api/v1/organizations/{organization_id}/pipelines/stats.
-func (a *Pipelines) GetPipelinesStats(ctx context.Context, organizationID uuid.UUID, options *PipelinesGetPipelinesStatsOptions, opts ...RequestOption) (*PipelinesStats, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/pipelines/stats", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
+// PipelinesListPage is a page of [Pipelines.List]. It embeds the
+// decoded [PipelinesPage], promoting its fields, with the Items of the page; a field
+// named like a page member stays reachable through the embedded PipelinesPage.
+type PipelinesListPage struct {
+	PipelinesPage
+
+	// Items holds the items of this page.
+	Items []PipelineResponseData
+
+	next func(ctx context.Context) (*PipelinesListPage, error)
+}
+
+// HasNextPage reports whether another page follows this one.
+func (p *PipelinesListPage) HasNextPage() bool {
+	return p != nil && p.next != nil
+}
+
+// NextPage fetches the page after this one. It returns nil and no error after
+// the last page.
+func (p *PipelinesListPage) NextPage(ctx context.Context) (*PipelinesListPage, error) {
+	if !p.HasNextPage() {
+		return nil, nil
 	}
-	if options != nil && options.HarborID != nil {
-		req.SetQueryParam("harbor_id", (*options.HarborID).String())
+	return p.next(ctx)
+}
+
+// MarshalJSON encodes the PipelinesPage of the page, as received.
+func (p PipelinesListPage) MarshalJSON() ([]byte, error) {
+	return json.Marshal(&p.PipelinesPage)
+}
+
+func (p *PipelinesListPage) pageItems() []PipelineResponseData { return p.Items }
+
+// List sends GET /api/v1/organizations/{organization_id}/pipelines and returns the first page of results.
+//
+// [Pipelines.ListAutoPaging] iterates over every item instead.
+func (a *Pipelines) List(ctx context.Context, organizationID uuid.UUID, options *PipelinesListOptions, opts ...RequestOption) (*PipelinesListPage, error) {
+	var params PipelinesListOptions
+	if options != nil {
+		params = *options
 	}
-	var out PipelinesStats
-	if err := a.client.execute(ctx, req, &out); err != nil {
+	resp, err := a.fetchList(ctx, organizationID, &params, opts...)
+	if err != nil {
 		return nil, err
 	}
-	return &out, nil
+	page := &PipelinesListPage{PipelinesPage: *resp, Items: resp.Data}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	current := int64(0)
+	if params.Page != nil {
+		current = *params.Page
+	}
+	next := current + 1
+	params.Page = &next
+	page.next = func(ctx context.Context) (*PipelinesListPage, error) {
+		return a.List(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListAutoPaging iterates over every item of [Pipelines.List], fetching
+// further pages on demand.
+func (a *Pipelines) ListAutoPaging(ctx context.Context, organizationID uuid.UUID, options *PipelinesListOptions, opts ...RequestOption) *AutoPager[PipelineResponseData] {
+	return newAutoPager[PipelineResponseData](ctx, func(ctx context.Context) (*PipelinesListPage, error) {
+		return a.List(ctx, organizationID, options, opts...)
+	})
 }
 
 // TestImapConnection sends POST /api/v1/organizations/{organization_id}/pipelines/test-imap-connection.
@@ -221,6 +229,7 @@ func (a *Pipelines) Delete(ctx context.Context, organizationID uuid.UUID, pipeli
 	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
@@ -233,6 +242,8 @@ func (a *Pipelines) Update(ctx context.Context, organizationID uuid.UUID, pipeli
 	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(updatePipelineRequest)
@@ -273,6 +284,8 @@ func (a *Pipelines) UpdateConfig(ctx context.Context, organizationID uuid.UUID, 
 //   - `404` if neither the DB row nor the CRD for the pipeline exists
 //   - `409` if the pipeline currently has a run in `Running` status — swapping
 //     creds out from under a running task would corrupt the in-flight transfer
+//   - `409` if the pipeline's CR runs outside its environment's namespace, where
+//     no refresh can reach it; deleting the pipeline and creating it again can
 func (a *Pipelines) RefreshCredentials(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, opts ...RequestOption) (*RefreshCredentialsSummary, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
@@ -324,117 +337,11 @@ func (a *Pipelines) Resume(ctx context.Context, organizationID uuid.UUID, pipeli
 	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
-}
-
-// ListRuns sends GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs.
-func (a *Pipelines) ListRuns(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, opts ...RequestOption) (*ListRunsResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out ListRunsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RetrieveRun sends GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}.
-func (a *Pipelines) RetrieveRun(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, runID uuid.UUID, opts ...RequestOption) (*GetRunResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
-	req.SetStyledPathParam("run_id", runID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out GetRunResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListRunLogs sends GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs.
-//
-// List the logs of one pipeline run, newest first.
-//
-// Scoped to the pod that executed the run, so the `pod` query parameter is
-// accepted (the shared logs parameter set) but ignored — the run already
-// pins exactly one pod. `search`, `level`, `container`, `stream` and `limit`
-// all apply. The query window defaults to the run's own span, so no `range`
-// or `start`/`end` is needed to read an old run; supplying both `start` and
-// `end` overrides it.
-func (a *Pipelines) ListRunLogs(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, runID uuid.UUID, options *PipelinesListRunLogsOptions, opts ...RequestOption) (*ResourceLogsResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}/logs", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
-	req.SetStyledPathParam("run_id", runID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.Range != nil {
-		req.SetQueryParam("range", formatValue(*options.Range))
-	}
-	if options != nil && options.Search != nil {
-		req.SetQueryParam("search", *options.Search)
-	}
-	if options != nil && options.SearchMode != nil {
-		req.SetQueryParam("search_mode", formatValue(*options.SearchMode))
-	}
-	if options != nil && options.Pod != nil {
-		req.SetQueryParam("pod", *options.Pod)
-	}
-	if options != nil && options.Container != nil {
-		req.SetQueryParam("container", *options.Container)
-	}
-	if options != nil && options.Stream != nil {
-		req.SetQueryParam("stream", formatValue(*options.Stream))
-	}
-	if options != nil && options.Level != nil {
-		req.SetQueryParam("level", formatValue(*options.Level))
-	}
-	if options != nil && options.Start != nil {
-		req.SetQueryParam("start", formatInt(*options.Start))
-	}
-	if options != nil && options.End != nil {
-		req.SetQueryParam("end", formatInt(*options.End))
-	}
-	if options != nil && options.Limit != nil {
-		req.SetQueryParam("limit", formatInt(int64(*options.Limit)))
-	}
-	var out ResourceLogsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetPipelineStats sends GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats.
-func (a *Pipelines) GetPipelineStats(ctx context.Context, organizationID uuid.UUID, pipelineID uuid.UUID, opts ...RequestOption) (*PipelineStats, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out PipelineStats
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
 }
 
 // Suspend sends POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/suspend.
@@ -444,6 +351,8 @@ func (a *Pipelines) Suspend(ctx context.Context, organizationID uuid.UUID, pipel
 	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
@@ -456,15 +365,16 @@ func (a *Pipelines) Trigger(ctx context.Context, organizationID uuid.UUID, pipel
 	req.SetStyledPathParam("pipeline_id", pipelineID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
 }
 
-// CountRefs sends GET /api/v1/refs/count.
+// CountRefs sends POST /api/v1/refs/count.
 func (a *Pipelines) CountRefs(ctx context.Context, countRefRequest CountRefRequest, opts ...RequestOption) (string, error) {
-	req := newRequest(http.MethodGet, "/api/v1/refs/count", opts)
+	req := newRequest(http.MethodPost, "/api/v1/refs/count", opts)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],

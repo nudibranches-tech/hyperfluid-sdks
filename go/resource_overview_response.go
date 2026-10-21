@@ -32,7 +32,11 @@ func (v *ResourceOverviewResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "count", "harbors", "is_org_wide")
+	fields, err := objectFields(data, "ResourceOverviewResponse", "count", "harbors", "is_org_wide")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "count", "harbors", "is_org_wide")
 	return nil
 }
 

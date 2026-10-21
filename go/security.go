@@ -28,6 +28,11 @@ type Security struct {
 	client *Client
 }
 
+// Settings returns the settings API.
+func (a *Security) Settings() *SecuritySettings {
+	return &SecuritySettings{client: a.client}
+}
+
 // RetrieveContextProvider sends GET /api/v1/context-providers/{provider_id}.
 //
 // Get a context provider by ID.
@@ -139,41 +144,6 @@ func (a *Security) DeleteContextualRestriction(ctx context.Context, restrictionI
 	return a.client.execute(ctx, req, nil)
 }
 
-// GetDataDockSecuritySettingsHandler sends GET /api/v1/data-docks/{data_dock_id}/security/settings.
-//
-// Get datadock security settings.
-func (a *Security) GetDataDockSecuritySettingsHandler(ctx context.Context, dataDockID uuid.UUID, opts ...RequestOption) (*DataDockSecuritySettingsResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/data-docks/{data_dock_id}/security/settings", opts)
-	req.SetStyledPathParam("data_dock_id", dataDockID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	var out DataDockSecuritySettingsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// UpdateDataDockSecuritySettingsHandler sends PUT /api/v1/data-docks/{data_dock_id}/security/settings.
-//
-// Update datadock security settings.
-func (a *Security) UpdateDataDockSecuritySettingsHandler(ctx context.Context, dataDockID uuid.UUID, updateDataDockSecuritySettingsBody UpdateDataDockSecuritySettingsBody, opts ...RequestOption) (*DataDockSecuritySettingsResponse, error) {
-	req := newRequest(http.MethodPut, "/api/v1/data-docks/{data_dock_id}/security/settings", opts)
-	req.SetStyledPathParam("data_dock_id", dataDockID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(updateDataDockSecuritySettingsBody)
-	var out DataDockSecuritySettingsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // ListOrgContextProviders sends GET /api/v1/orgs/{organization_id}/context-providers.
 //
 // List context providers for an organization.
@@ -260,41 +230,6 @@ func (a *Security) RetrieveEffective(ctx context.Context, organizationID uuid.UU
 		"404": errorSchema[APIErrorBody],
 	}
 	var out EffectiveSecuritySettingsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetOrgSecuritySettingsHandler sends GET /api/v1/orgs/{organization_id}/security/settings.
-//
-// Get organization security settings.
-func (a *Security) GetOrgSecuritySettingsHandler(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*OrgSecuritySettingsResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/orgs/{organization_id}/security/settings", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	var out OrgSecuritySettingsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// UpdateOrgSecuritySettingsHandler sends PUT /api/v1/orgs/{organization_id}/security/settings.
-//
-// Update organization security settings.
-func (a *Security) UpdateOrgSecuritySettingsHandler(ctx context.Context, organizationID uuid.UUID, updateOrgSecuritySettingsBody UpdateOrgSecuritySettingsBody, opts ...RequestOption) (*OrgSecuritySettingsResponse, error) {
-	req := newRequest(http.MethodPut, "/api/v1/orgs/{organization_id}/security/settings", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(updateOrgSecuritySettingsBody)
-	var out OrgSecuritySettingsResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

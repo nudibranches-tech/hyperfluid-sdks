@@ -52,7 +52,11 @@ func (v *CreateForgejoRunnerRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "allowlists", "extra_egress_fqdns", "flavor", "labels", "name", "replicas", "runner_image")
+	fields, err := objectFields(data, "CreateForgejoRunnerRequest", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "allowlists", "extra_egress_fqdns", "flavor", "labels", "name", "replicas", "runner_image")
 	return nil
 }
 

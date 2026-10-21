@@ -30,8 +30,8 @@ func (a *HfKeyValueCaches) List(ctx context.Context, organizationID uuid.UUID, h
 	return out, nil
 }
 
-// CreateHfKeyValueCacheCrd sends POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd.
-func (a *HfKeyValueCaches) CreateHfKeyValueCacheCrd(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, createHfKeyValueCacheCrdRequestBody CreateHfKeyValueCacheCrdRequestBody, opts ...RequestOption) (*HfKeyValueCacheResponse, error) {
+// CreateCrd sends POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd.
+func (a *HfKeyValueCaches) CreateCrd(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, createHfKeyValueCacheCrdRequestBody CreateHfKeyValueCacheCrdRequestBody, opts ...RequestOption) (*HfKeyValueCacheResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)

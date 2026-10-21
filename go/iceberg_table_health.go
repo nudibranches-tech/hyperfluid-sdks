@@ -99,7 +99,11 @@ func (v *IcebergTableHealth) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "avg_data_file_bytes", "compacted_file_estimate", "data_bytes", "data_file_count", "delete_bytes", "delete_file_count", "file_count", "findings", "in_maintenance_scope", "last_commit_at", "max_data_file_bytes", "measured_at", "measured_by", "min_data_file_bytes", "oldest_snapshot_at", "partial_measurement", "record_count", "schema_name", "severity", "short_name", "small_data_file_count", "small_file_ratio", "small_file_threshold_bytes", "snapshot_count", "table_name", "total_bytes")
+	fields, err := objectFields(data, "IcebergTableHealth", "findings", "in_maintenance_scope", "measured_at", "measured_by", "partial_measurement", "schema_name", "severity", "short_name", "table_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "avg_data_file_bytes", "compacted_file_estimate", "data_bytes", "data_file_count", "delete_bytes", "delete_file_count", "file_count", "findings", "in_maintenance_scope", "last_commit_at", "max_data_file_bytes", "measured_at", "measured_by", "min_data_file_bytes", "oldest_snapshot_at", "partial_measurement", "record_count", "schema_name", "severity", "short_name", "small_data_file_count", "small_file_ratio", "small_file_threshold_bytes", "snapshot_count", "table_name", "total_bytes")
 	return nil
 }
 

@@ -21,7 +21,11 @@ func (v *OrgFeatureState) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "enabled", "feature")
+	fields, err := objectFields(data, "OrgFeatureState", "enabled", "feature")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "enabled", "feature")
 	return nil
 }
 

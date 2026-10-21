@@ -30,7 +30,11 @@ func (v *PlatformAdminActionLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "action", "actor", "details")
+	fields, err := objectFields(data, "PlatformAdminActionLog", "action", "actor", "details")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "action", "actor", "details")
 	return nil
 }
 

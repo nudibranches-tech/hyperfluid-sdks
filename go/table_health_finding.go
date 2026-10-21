@@ -35,7 +35,11 @@ func (v *TableHealthFinding) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "kind", "observed", "remedy", "severity", "threshold")
+	fields, err := objectFields(data, "TableHealthFinding", "kind", "observed", "remedy", "severity", "threshold")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "kind", "observed", "remedy", "severity", "threshold")
 	return nil
 }
 

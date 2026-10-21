@@ -23,7 +23,11 @@ func (v *ScmBranch) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "name", "protected")
+	fields, err := objectFields(data, "ScmBranch", "name", "protected")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "name", "protected")
 	return nil
 }
 

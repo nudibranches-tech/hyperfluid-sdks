@@ -38,7 +38,11 @@ func (v *OrganizationWorkloadView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "harbors", "pipeline", "posture", "scanned_within_schedule_pct", "stale", "workloads")
+	fields, err := objectFields(data, "OrganizationWorkloadView", "harbors", "pipeline", "posture", "scanned_within_schedule_pct", "stale", "workloads")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "harbors", "pipeline", "posture", "scanned_within_schedule_pct", "stale", "workloads")
 	return nil
 }
 

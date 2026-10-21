@@ -62,21 +62,3 @@ func TestAiAgents_RetrieveMemory(t *testing.T) {
 	call(t, client.AiAgents().RetrieveMemory, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/ai-agents/3fa85f64-5717-4562-b3fc-2c963f66afa6/memory")
 }
-
-func TestAiAgents_ListSessions(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"sessions":[{"created_at":"2023-12-31T23:59:59.999-05:30","id":"00000000-0000-0000-0000-000000000000","interface":"sample","last_activity_at":"2024-03-15T10:30:45.123+02:00","turns":9007199254740993}]}`)
-	call(t, client.AiAgents().ListSessions, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/ai-agents/3fa85f64-5717-4562-b3fc-2c963f66afa6/sessions")
-}
-
-func TestAiAgents_RetrieveSession(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"turns":[{"content":"sample","created_at":"2023-12-31T23:59:59.999-05:30","role":"sample"}]}`)
-	call(t, client.AiAgents().RetrieveSession, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/ai-agents/3fa85f64-5717-4562-b3fc-2c963f66afa6/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6")
-}
-
-func TestAiAgents_DeleteSession(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.AiAgents().DeleteSession, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/ai-agents/3fa85f64-5717-4562-b3fc-2c963f66afa6/sessions/3fa85f64-5717-4562-b3fc-2c963f66afa6")
-}

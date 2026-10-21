@@ -60,7 +60,11 @@ func (v *CreateWorkstationTemplateRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "baseImage", "description", "displayName", "icon", "language", "name", "organizationId", "scope", "script", "tooling", "version")
+	fields, err := objectFields(data, "CreateWorkstationTemplateRequest", "baseImage", "displayName", "organizationId", "scope", "version")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "baseImage", "description", "displayName", "icon", "language", "name", "organizationId", "scope", "script", "tooling", "version")
 	return nil
 }
 

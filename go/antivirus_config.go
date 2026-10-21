@@ -29,7 +29,11 @@ func (v *AntivirusConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "enabled", "endpoint", "quarantine_prefix")
+	fields, err := objectFields(data, "AntivirusConfig")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "enabled", "endpoint", "quarantine_prefix")
 	return nil
 }
 

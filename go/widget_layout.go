@@ -27,7 +27,11 @@ func (v *WidgetLayout) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "h", "w", "x", "y")
+	fields, err := objectFields(data, "WidgetLayout", "h", "w", "x", "y")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "h", "w", "x", "y")
 	return nil
 }
 

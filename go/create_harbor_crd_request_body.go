@@ -21,7 +21,11 @@ func (v *CreateHarborCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "name", "slug")
+	fields, err := objectFields(data, "CreateHarborCrdRequestBody", "name", "slug")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "name", "slug")
 	return nil
 }
 

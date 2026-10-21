@@ -14,8 +14,15 @@ type ExecuteRequest struct {
 
 	Limit *int64 `json:"limit,omitempty"`
 
+	// Id for the run's history entry, chosen by the caller so it can cancel
+	// the run while it executes. Generated server-side when absent.
+	QueryID *uuid.UUID `json:"query_id,omitempty"`
+
 	SQL string `json:"sql"`
 
+	// Seconds before the statement is cancelled. Must sit inside the range
+	// `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted,
+	// the server default applies.
 	TimeoutSeconds *int64 `json:"timeout_seconds,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -29,7 +36,11 @@ func (v *ExecuteRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_dock_id", "limit", "sql", "timeout_seconds")
+	fields, err := objectFields(data, "ExecuteRequest", "data_dock_id", "sql")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_dock_id", "limit", "query_id", "sql", "timeout_seconds")
 	return nil
 }
 

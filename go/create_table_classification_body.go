@@ -32,7 +32,11 @@ func (v *CreateTableClassificationBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "compliance_tags", "data_dock_id", "sensitivity", "table_fqdn")
+	fields, err := objectFields(data, "CreateTableClassificationBody", "data_dock_id", "sensitivity", "table_fqdn")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "compliance_tags", "data_dock_id", "sensitivity", "table_fqdn")
 	return nil
 }
 

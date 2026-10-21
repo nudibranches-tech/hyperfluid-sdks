@@ -51,7 +51,11 @@ func (v *ClassificationConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "api_key", "api_key_secret", "labels", "max_content_chars", "model_base_url", "model_name", "ocr_provider")
+	fields, err := objectFields(data, "ClassificationConfig", "labels", "model_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "api_key", "api_key_secret", "labels", "max_content_chars", "model_base_url", "model_name", "ocr_provider")
 	return nil
 }
 

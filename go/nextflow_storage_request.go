@@ -28,7 +28,11 @@ func (v *NextflowStorageRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "size", "storage_class_name")
+	fields, err := objectFields(data, "NextflowStorageRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "size", "storage_class_name")
 	return nil
 }
 

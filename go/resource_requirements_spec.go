@@ -28,7 +28,11 @@ func (v *ResourceRequirementsSpec) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "limits", "requests")
+	fields, err := objectFields(data, "ResourceRequirementsSpec")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "limits", "requests")
 	return nil
 }
 

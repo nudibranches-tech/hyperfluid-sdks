@@ -23,7 +23,11 @@ func (v *ExposedTableRef) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "schema_name", "table_name")
+	fields, err := objectFields(data, "ExposedTableRef", "schema_name", "table_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "schema_name", "table_name")
 	return nil
 }
 

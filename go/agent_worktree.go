@@ -23,7 +23,11 @@ func (v *AgentWorktree) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "branch", "is_main", "path")
+	fields, err := objectFields(data, "AgentWorktree", "branch", "is_main", "path")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "branch", "is_main", "path")
 	return nil
 }
 

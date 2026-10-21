@@ -34,7 +34,11 @@ func (v *SetKeyBudgetBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "api_key_id", "credits", "window")
+	fields, err := objectFields(data, "SetKeyBudgetBody", "api_key_id", "credits", "window")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "api_key_id", "credits", "window")
 	return nil
 }
 

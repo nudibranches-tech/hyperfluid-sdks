@@ -35,7 +35,11 @@ func (v *UpdateLinkTypeRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cardinality", "description", "display_name", "source_property", "target_property")
+	fields, err := objectFields(data, "UpdateLinkTypeRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cardinality", "description", "display_name", "source_property", "target_property")
 	return nil
 }
 

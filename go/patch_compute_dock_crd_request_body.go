@@ -44,7 +44,11 @@ func (v *PatchComputeDockCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "auto_suspend", "description", "enabled", "home_size", "partitions", "tags", "version")
+	fields, err := objectFields(data, "PatchComputeDockCrdRequestBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "auto_suspend", "description", "enabled", "home_size", "partitions", "tags", "version")
 	return nil
 }
 

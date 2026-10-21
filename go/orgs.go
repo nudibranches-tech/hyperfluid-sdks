@@ -2,54 +2,12 @@
 
 package hyperfluid
 
-import (
-	"context"
-	"net/http"
-
-	"github.com/google/uuid"
-)
-
-// OrgsListDataDocksOptions carries the optional query and header parameters of
-// [Orgs.ListDataDocks]. Leave a field nil to omit it.
-type OrgsListDataDocksOptions struct {
-	// Filter by exact data dock slug (slugs are unique within a harbor).
-	Slug *string
-}
-
 // Orgs groups the orgs operations of the Hyperfluid API.
 type Orgs struct {
 	client *Client
 }
 
-// ListDataDocks sends GET /api/v1/orgs/{organization_id}/data-docks.
-func (a *Orgs) ListDataDocks(ctx context.Context, organizationID uuid.UUID, options *OrgsListDataDocksOptions, opts ...RequestOption) ([]DataDock, error) {
-	req := newRequest(http.MethodGet, "/api/v1/orgs/{organization_id}/data-docks", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.Slug != nil {
-		req.SetQueryParam("slug", *options.Slug)
-	}
-	var out []DataDock
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// RefreshDataDocks sends POST /api/v1/orgs/{organization_id}/data-docks/refresh.
-func (a *Orgs) RefreshDataDocks(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*RefreshDataDocksResponse, error) {
-	req := newRequest(http.MethodPost, "/api/v1/orgs/{organization_id}/data-docks/refresh", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetSecurity([][]string{{"api_key"}})
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	var out RefreshDataDocksResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
+// DataDocks returns the data docks API.
+func (a *Orgs) DataDocks() *OrgsDataDocks {
+	return &OrgsDataDocks{client: a.client}
 }

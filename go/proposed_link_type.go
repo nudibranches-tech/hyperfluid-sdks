@@ -40,7 +40,11 @@ func (v *ProposedLinkType) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "api_name", "cardinality", "description", "display_name", "source_object_type", "source_property", "target_object_type", "target_property")
+	fields, err := objectFields(data, "ProposedLinkType", "api_name", "cardinality", "display_name", "source_object_type", "target_object_type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "api_name", "cardinality", "description", "display_name", "source_object_type", "source_property", "target_object_type", "target_property")
 	return nil
 }
 

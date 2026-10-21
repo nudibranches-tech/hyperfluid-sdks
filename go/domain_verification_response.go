@@ -57,7 +57,11 @@ func (v *DomainVerificationResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "apex", "appsUsing", "createdAt", "expectedTxtRecord", "expectedTxtValue", "id", "lastCheckError", "lastCheckedAt", "organizationId", "state", "verifiedAt")
+	fields, err := objectFields(data, "DomainVerificationResponse", "apex", "createdAt", "expectedTxtRecord", "expectedTxtValue", "id", "organizationId", "state")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "apex", "appsUsing", "createdAt", "expectedTxtRecord", "expectedTxtValue", "id", "lastCheckError", "lastCheckedAt", "organizationId", "state", "verifiedAt")
 	return nil
 }
 

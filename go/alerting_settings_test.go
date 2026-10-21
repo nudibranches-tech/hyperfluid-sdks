@@ -4,73 +4,11 @@ package hyperfluid_test
 
 import (
 	"testing"
-
-	"github.com/nudibranches-tech/sdks/go"
 )
 import "github.com/google/uuid"
-
-func TestAlertingSettings_ListOrganizationAlertingBindings(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"channel_ids":["00000000-0000-0000-0000-000000000000"],"signal":"sample"}]`)
-	call(t, client.AlertingSettings().ListOrganizationAlertingBindings, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/bindings")
-}
-
-func TestAlertingSettings_UpdateOrganizationAlertingBinding(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.AlertingSettings().UpdateOrganizationAlertingBinding, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "signal", decode[hyperfluid.SetBindingsBody](t, `{"channel_ids":["00000000-0000-0000-0000-000000000000"]}`))
-	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/bindings/signal")
-}
-
-func TestAlertingSettings_ListOrganizationAlertingChannels(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"slack_webhook","name":"sample","recipients":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}]`)
-	call(t, client.AlertingSettings().ListOrganizationAlertingChannels, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/channels")
-}
-
-func TestAlertingSettings_CreateOrganizationAlertingChannel(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"slack_webhook","name":"sample","recipients":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
-	call(t, client.AlertingSettings().CreateOrganizationAlertingChannel, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.ChannelBody](t, `{"kind":"email","name":"sample"}`))
-	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/channels")
-}
-
-func TestAlertingSettings_UpdateOrganizationAlertingChannel(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"id":"00000000-0000-0000-0000-000000000000","kind":"slack_webhook","name":"sample","recipients":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
-	call(t, client.AlertingSettings().UpdateOrganizationAlertingChannel, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.ChannelBody](t, `{"kind":"email","name":"sample"}`))
-	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/channels/3fa85f64-5717-4562-b3fc-2c963f66afa6")
-}
-
-func TestAlertingSettings_DeleteOrganizationAlertingChannel(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.AlertingSettings().DeleteOrganizationAlertingChannel, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/channels/3fa85f64-5717-4562-b3fc-2c963f66afa6")
-}
-
-func TestAlertingSettings_TestOrganizationAlertingChannel(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.AlertingSettings().TestOrganizationAlertingChannel, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/channels/3fa85f64-5717-4562-b3fc-2c963f66afa6/test")
-}
 
 func TestAlertingSettings_ListOrganizationAlertingEvents(t *testing.T) {
 	client, requests := mock(200, "application/json", `[{"fired_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","resource_id":"sample","resource_name":"sample","severity":"sample","signal":"sample","status":"sample","value_pct":0.1}]`)
 	call(t, client.AlertingSettings().ListOrganizationAlertingEvents, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/events")
-}
-
-func TestAlertingSettings_ListOrganizationAlertingThresholds(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"critical_is_override":false,"critical_pct":123456789,"signal":"sample","warning_is_override":true,"warning_pct":-2147483648}]`)
-	call(t, client.AlertingSettings().ListOrganizationAlertingThresholds, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/thresholds")
-}
-
-func TestAlertingSettings_UpdateOrganizationAlertingThreshold(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"critical_is_override":false,"critical_pct":123456789,"signal":"sample","warning_is_override":true,"warning_pct":-2147483648}`)
-	call(t, client.AlertingSettings().UpdateOrganizationAlertingThreshold, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "signal", decode[hyperfluid.SetThresholdsBody](t, `{"critical_pct":-2147483648,"warning_pct":123456789}`))
-	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/thresholds/signal")
-}
-
-func TestAlertingSettings_DeleteOrganizationAlertingThreshold(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"critical_is_override":false,"critical_pct":123456789,"signal":"sample","warning_is_override":true,"warning_pct":-2147483648}`)
-	call(t, client.AlertingSettings().DeleteOrganizationAlertingThreshold, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "signal")
-	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/thresholds/signal")
 }

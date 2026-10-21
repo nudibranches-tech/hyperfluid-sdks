@@ -31,7 +31,11 @@ func (v *CreateAppInstanceCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "parameters", "slug", "template_name", "template_version")
+	fields, err := objectFields(data, "CreateAppInstanceCrdRequestBody", "slug", "template_name", "template_version")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "parameters", "slug", "template_name", "template_version")
 	return nil
 }
 

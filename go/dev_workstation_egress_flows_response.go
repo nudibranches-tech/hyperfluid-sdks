@@ -25,7 +25,11 @@ func (v *DevWorkstationEgressFlowsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "flows", "window_secs")
+	fields, err := objectFields(data, "DevWorkstationEgressFlowsResponse", "flows", "window_secs")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "flows", "window_secs")
 	return nil
 }
 

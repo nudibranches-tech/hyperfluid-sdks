@@ -28,7 +28,11 @@ func (v *UpdateKafkaHfTopicRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "config", "partitions", "replicas")
+	fields, err := objectFields(data, "UpdateKafkaHfTopicRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "config", "partitions", "replicas")
 	return nil
 }
 

@@ -53,7 +53,11 @@ func (v *TableClassificationResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "ai_confidence", "ai_generated", "ai_reasoning", "classified_at", "classified_by", "compliance_tags", "created_at", "data_dock_id", "id", "organization_id", "sensitivity", "table_fqdn", "updated_at")
+	fields, err := objectFields(data, "TableClassificationResponse", "ai_generated", "classified_at", "compliance_tags", "created_at", "data_dock_id", "id", "organization_id", "sensitivity", "table_fqdn", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "ai_confidence", "ai_generated", "ai_reasoning", "classified_at", "classified_by", "compliance_tags", "created_at", "data_dock_id", "id", "organization_id", "sensitivity", "table_fqdn", "updated_at")
 	return nil
 }
 

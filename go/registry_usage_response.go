@@ -51,7 +51,11 @@ func (v *RegistryUsageResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "approximate_size_bytes", "byte_usage_pending", "projects", "quota_limit_gb", "repository_count", "tag_count")
+	fields, err := objectFields(data, "RegistryUsageResponse", "approximate_size_bytes", "byte_usage_pending", "projects", "repository_count", "tag_count")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "approximate_size_bytes", "byte_usage_pending", "projects", "quota_limit_gb", "repository_count", "tag_count")
 	return nil
 }
 

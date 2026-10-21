@@ -34,7 +34,11 @@ func (v *PatchHfKeyValueCacheCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "image", "maxmemory", "maxmemory_policy", "resources", "tags")
+	fields, err := objectFields(data, "PatchHfKeyValueCacheCrdRequestBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "description", "image", "maxmemory", "maxmemory_policy", "resources", "tags")
 	return nil
 }
 

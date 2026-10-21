@@ -28,7 +28,11 @@ func (v *QuotaUsageItemResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "current", "limit", "percentage", "resource_type", "status")
+	fields, err := objectFields(data, "QuotaUsageItemResponse", "current", "limit", "percentage", "resource_type", "status")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "current", "limit", "percentage", "resource_type", "status")
 	return nil
 }
 

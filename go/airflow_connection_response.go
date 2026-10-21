@@ -148,7 +148,11 @@ func (v *AirflowConnectionResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "airflow_name", "bucket_ref", "catalog", "collision", "collision_existing_connection_type", "conditions", "conn_id", "connection_type", "connectivity_testable", "created_at", "id", "last_connection_test", "last_connection_test_at", "last_drift_check_at", "managed_postgresql_ref", "name", "permission_level", "permission_level_applies", "phase", "resolved_permission_level", "source_applied", "spec_observed", "takeover_challenge", "trino_ref", "updated_at")
+	fields, err := objectFields(data, "AirflowConnectionResponse", "airflow_name", "collision", "conditions", "conn_id", "connection_type", "connectivity_testable", "name", "permission_level_applies", "phase", "resolved_permission_level", "spec_observed")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "airflow_name", "bucket_ref", "catalog", "collision", "collision_existing_connection_type", "conditions", "conn_id", "connection_type", "connectivity_testable", "created_at", "id", "last_connection_test", "last_connection_test_at", "last_drift_check_at", "managed_postgresql_ref", "name", "permission_level", "permission_level_applies", "phase", "resolved_permission_level", "source_applied", "spec_observed", "takeover_challenge", "trino_ref", "updated_at")
 	return nil
 }
 

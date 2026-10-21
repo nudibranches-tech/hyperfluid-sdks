@@ -25,7 +25,11 @@ func (v *RunnerFlavorCatalogResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "custom_bounds", "default_flavor", "flavors")
+	fields, err := objectFields(data, "RunnerFlavorCatalogResponse", "custom_bounds", "default_flavor", "flavors")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "custom_bounds", "default_flavor", "flavors")
 	return nil
 }
 

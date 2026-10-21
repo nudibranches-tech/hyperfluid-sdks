@@ -22,7 +22,11 @@ func (v *PermissionReplyRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "message", "reply")
+	fields, err := objectFields(data, "PermissionReplyRequest", "reply")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "message", "reply")
 	return nil
 }
 

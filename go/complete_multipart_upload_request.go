@@ -26,7 +26,11 @@ func (v *CompleteMultipartUploadRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket", "key", "parts", "upload_id")
+	fields, err := objectFields(data, "CompleteMultipartUploadRequest", "bucket", "key", "parts", "upload_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket", "key", "parts", "upload_id")
 	return nil
 }
 

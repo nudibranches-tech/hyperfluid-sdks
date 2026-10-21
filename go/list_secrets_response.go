@@ -28,7 +28,11 @@ func (v *ListSecretsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "common_prefixes", "current_path", "secrets", "total")
+	fields, err := objectFields(data, "ListSecretsResponse", "current_path", "secrets", "total")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "common_prefixes", "current_path", "secrets", "total")
 	return nil
 }
 

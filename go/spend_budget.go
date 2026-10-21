@@ -43,7 +43,11 @@ func (v *SpendBudget) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "api_key_id", "created_at", "id", "limit_micro_credits", "organization_id", "set_by", "updated_at", "window")
+	fields, err := objectFields(data, "SpendBudget", "created_at", "id", "limit_micro_credits", "organization_id", "set_by", "updated_at", "window")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "api_key_id", "created_at", "id", "limit_micro_credits", "organization_id", "set_by", "updated_at", "window")
 	return nil
 }
 

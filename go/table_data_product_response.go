@@ -47,7 +47,11 @@ func (v *TableDataProductResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "catalog_name", "column_count", "columns", "data_dock_host", "data_dock_id", "data_dock_name", "data_dock_port", "data_dock_type", "id", "last_refreshed", "schema_name", "status", "table_name")
+	fields, err := objectFields(data, "TableDataProductResponse", "catalog_name", "column_count", "columns", "data_dock_host", "data_dock_id", "data_dock_name", "data_dock_port", "data_dock_type", "id", "schema_name", "status", "table_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "catalog_name", "column_count", "columns", "data_dock_host", "data_dock_id", "data_dock_name", "data_dock_port", "data_dock_type", "id", "last_refreshed", "schema_name", "status", "table_name")
 	return nil
 }
 

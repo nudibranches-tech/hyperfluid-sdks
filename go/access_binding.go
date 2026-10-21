@@ -67,7 +67,11 @@ func (v *AccessBinding) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "effect", "grant_id", "inherited", "permission_id", "permission_key", "principal_id", "principal_name", "principal_type", "resource_uuid", "role_id", "role_name", "scope_path")
+	fields, err := objectFields(data, "AccessBinding", "effect", "grant_id", "principal_id", "principal_name", "principal_type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "effect", "grant_id", "inherited", "permission_id", "permission_key", "principal_id", "principal_name", "principal_type", "resource_uuid", "role_id", "role_name", "scope_path")
 	return nil
 }
 

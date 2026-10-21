@@ -25,7 +25,11 @@ func (v *ManagedPostgresqlBackupsPage) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data", "limit", "page", "total")
+	fields, err := objectFields(data, "ManagedPostgresqlBackupsPage", "data", "limit", "page", "total")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data", "limit", "page", "total")
 	return nil
 }
 

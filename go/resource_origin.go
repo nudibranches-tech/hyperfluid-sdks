@@ -8,7 +8,7 @@ import "encoding/json"
 type ResourceOrigin struct {
 	DeletionProtected bool `json:"deletion_protected"`
 
-	// Extensible controller type: app_template, system, airflow, dagster, etc.
+	// Extensible controller type: app_template, system, airflow, etc.
 	SourceType string `json:"source_type"`
 
 	// Installation name or system component identifier, not a display name.
@@ -25,7 +25,11 @@ func (v *ResourceOrigin) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "deletion_protected", "source_type", "value")
+	fields, err := objectFields(data, "ResourceOrigin", "deletion_protected", "source_type", "value")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "deletion_protected", "source_type", "value")
 	return nil
 }
 

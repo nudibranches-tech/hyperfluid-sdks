@@ -10,9 +10,11 @@ import "encoding/json"
 //
 // Lifecycle is coupled to the `ContainerApp` — deleting the app deletes the
 // PVC, which in turn releases the PV per its StorageClass `reclaimPolicy`.
-// PVCs are always `ReadWriteOnce`; `size` and `storageClass` are immutable
-// after creation (volume expansion is out of scope for v1).
+// `size`, `storageClass` and `access` are immutable after creation (volume
+// expansion is out of scope for v1).
 type PersistenceInput struct {
+	Access *PersistenceAccess `json:"access,omitempty"`
+
 	// Absolute filesystem path inside the container, e.g. `/data`.
 	MountPath string `json:"mount_path"`
 
@@ -38,7 +40,11 @@ func (v *PersistenceInput) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "mount_path", "name", "size", "storage_class")
+	fields, err := objectFields(data, "PersistenceInput", "mount_path", "name", "size")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "access", "mount_path", "name", "size", "storage_class")
 	return nil
 }
 

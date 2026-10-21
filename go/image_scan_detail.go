@@ -57,7 +57,11 @@ func (v *ImageScanDetail) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "counts", "digest", "error", "findings", "findings_truncated", "fixable", "image_ref", "running_in", "scan_state", "scanned_at", "scanner_version", "severity_max", "shared_from_registry_scan", "status", "trigger", "vuln_db_updated_at")
+	fields, err := objectFields(data, "ImageScanDetail", "counts", "digest", "findings_truncated", "fixable", "image_ref", "running_in", "scan_state", "status", "trigger")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "counts", "digest", "error", "findings", "findings_truncated", "fixable", "image_ref", "running_in", "scan_state", "scanned_at", "scanner_version", "severity_max", "shared_from_registry_scan", "status", "trigger", "vuln_db_updated_at")
 	return nil
 }
 

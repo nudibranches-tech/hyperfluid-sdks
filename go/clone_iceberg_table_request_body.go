@@ -25,7 +25,11 @@ func (v *CloneIcebergTableRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "source_schema_name", "source_table_name", "target_schema_name", "target_table_name")
+	fields, err := objectFields(data, "CloneIcebergTableRequestBody", "source_schema_name", "source_table_name", "target_schema_name", "target_table_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "source_schema_name", "source_table_name", "target_schema_name", "target_table_name")
 	return nil
 }
 

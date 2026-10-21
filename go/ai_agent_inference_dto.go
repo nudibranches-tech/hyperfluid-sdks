@@ -38,7 +38,11 @@ func (v *AiAgentInferenceDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "api_key_secret_id", "endpoint_url", "model", "provider")
+	fields, err := objectFields(data, "AiAgentInferenceDto", "provider")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "api_key_secret_id", "endpoint_url", "model", "provider")
 	return nil
 }
 

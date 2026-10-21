@@ -33,7 +33,11 @@ func (v *OrgRescanRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "digest", "kind", "name", "namespace", "organization_id", "scope")
+	fields, err := objectFields(data, "OrgRescanRequestBody", "scope")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "digest", "kind", "name", "namespace", "organization_id", "scope")
 	return nil
 }
 

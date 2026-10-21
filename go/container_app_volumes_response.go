@@ -25,7 +25,11 @@ func (v *ContainerAppVolumesResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "resource_id", "volumes")
+	fields, err := objectFields(data, "ContainerAppVolumesResponse", "resource_id", "volumes")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "resource_id", "volumes")
 	return nil
 }
 

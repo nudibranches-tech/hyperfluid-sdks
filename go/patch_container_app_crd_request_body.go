@@ -6,6 +6,21 @@ import "encoding/json"
 
 // PatchContainerAppCrdRequestBody is the PatchContainerAppCrdRequestBody object of the Hyperfluid API.
 type PatchContainerAppCrdRequestBody struct {
+	// Enable or disable the default "Git sync failed" alert rule of an app
+	// with a Git source. Omit to leave it unchanged.
+	AlertOnSyncFailure *Nullable[bool] `json:"alert_on_sync_failure,omitempty"`
+
+	// Main container arguments. PATCH semantics: `null` (omit) leaves the
+	// current value alone; an empty array clears it back to the image's CMD;
+	// a non-empty array replaces it.
+	Args *Nullable[[]string] `json:"args,omitempty"`
+
+	Autoscaling *Nullable[AutoscalingSpec] `json:"autoscaling,omitempty"`
+
+	// When `true`, removes the autoscaling: the app runs `replicas` again.
+	// Mutually exclusive with `autoscaling`.
+	ClearAutoscaling *Nullable[bool] `json:"clear_autoscaling,omitempty"`
+
 	// When `true`, removes any existing health check from the spec. Mutually
 	// exclusive with `health_check_path` / `health_check_port`: sending both
 	// returns a 400 Bad Request.
@@ -14,6 +29,19 @@ type PatchContainerAppCrdRequestBody struct {
 	// When `true`, removes the metrics declaration. Mutually exclusive with
 	// `metrics`.
 	ClearMetrics *Nullable[bool] `json:"clear_metrics,omitempty"`
+
+	// Main container entrypoint. PATCH semantics: `null` (omit) leaves the
+	// current value alone; an empty array clears it back to the image's
+	// ENTRYPOINT; a non-empty array replaces it.
+	Command *Nullable[[]string] `json:"command,omitempty"`
+
+	// Must be `true` to lower the replica reservation (`replicas`, or
+	// `autoscaling.maxReplicas` for an autoscaled app) of an app with a
+	// `perReplica` volume: the volumes of the replicas above the new
+	// reservation are deleted once those replicas are gone, with their data.
+	// Without it such a patch is refused with 400. Stopping the app
+	// (`enabled: false`) keeps every volume and needs no confirmation.
+	ConfirmVolumeDeletion *Nullable[bool] `json:"confirm_volume_deletion,omitempty"`
 
 	// Custom domains to expose the app on. PATCH semantics: `null` (omit)
 	// leaves existing entries alone; an empty array clears them; a non-empty
@@ -49,9 +77,19 @@ type PatchContainerAppCrdRequestBody struct {
 	// Names of secrets from the secret store to use as image pull secrets. Replaces existing pull secrets when set.
 	ImagePullSecrets *Nullable[[]string] `json:"image_pull_secrets,omitempty"`
 
+	// Refused with 409 while a Git source is attached: Git owns the image.
 	ImageRepository *Nullable[string] `json:"image_repository,omitempty"`
 
+	ImageSource *Nullable[ImageSource] `json:"image_source,omitempty"`
+
+	// Refused with 409 while a Git source is attached: Git owns the image.
 	ImageTag *Nullable[string] `json:"image_tag,omitempty"`
+
+	// Init containers. PATCH semantics: `null` (omit) leaves existing entries
+	// alone, which is what protects a template-provisioned init container
+	// (e.g. Forgejo's `bootstrap-oidc`) from an unrelated edit; an empty
+	// array clears every entry; a non-empty array replaces the full list.
+	InitContainers *Nullable[[]InitContainerInput] `json:"init_containers,omitempty"`
 
 	Metrics *Nullable[ContainerAppMetrics] `json:"metrics,omitempty"`
 
@@ -105,7 +143,11 @@ func (v *PatchContainerAppCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "clear_health_check", "clear_metrics", "custom_domains", "custom_resources", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_tag", "metrics", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "secret_refs")
+	fields, err := objectFields(data, "PatchContainerAppCrdRequestBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "clear_autoscaling", "clear_health_check", "clear_metrics", "command", "confirm_volume_deletion", "custom_domains", "custom_resources", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "secret_refs")
 	return nil
 }
 

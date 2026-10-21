@@ -34,7 +34,11 @@ func (v *AirflowEgressRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "allowlists", "fqdns", "in_cluster")
+	fields, err := objectFields(data, "AirflowEgressRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "allowlists", "fqdns", "in_cluster")
 	return nil
 }
 

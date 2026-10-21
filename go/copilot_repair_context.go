@@ -22,7 +22,11 @@ func (v *CopilotRepairContext) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "error", "widget")
+	fields, err := objectFields(data, "CopilotRepairContext", "error", "widget")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "error", "widget")
 	return nil
 }
 

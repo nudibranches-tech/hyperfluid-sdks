@@ -58,7 +58,11 @@ func (v *WorkstationAgentRequestLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "agent", "attachment_count", "content", "content_truncated", "kind", "model", "resource_id", "session_id", "workstation_id", "workstation_name")
+	fields, err := objectFields(data, "WorkstationAgentRequestLog", "attachment_count", "content", "content_truncated", "kind", "resource_id", "workstation_id", "workstation_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "agent", "attachment_count", "content", "content_truncated", "kind", "model", "resource_id", "session_id", "workstation_id", "workstation_name")
 	return nil
 }
 

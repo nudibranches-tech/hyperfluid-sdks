@@ -72,7 +72,11 @@ func (v *GetConsoleConfigResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "app_version", "apps_base_domain", "bifrost_api_url", "bifrost_sql_endpoint", "ceph_zones", "console_base_domain", "console_public_url", "console_service_account_client_id", "custom_domain_target", "feature_flags", "llm_gateway_public_url", "managed_mail", "oidc_base_url", "oidc_expected_audiences", "preview_host_suffix", "sapience_api_url")
+	fields, err := objectFields(data, "GetConsoleConfigResponse", "app_version", "bifrost_api_url", "bifrost_sql_endpoint", "ceph_zones", "console_base_domain", "console_public_url", "console_service_account_client_id", "feature_flags", "llm_gateway_public_url", "managed_mail", "oidc_base_url", "oidc_expected_audiences", "sapience_api_url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "app_version", "apps_base_domain", "bifrost_api_url", "bifrost_sql_endpoint", "ceph_zones", "console_base_domain", "console_public_url", "console_service_account_client_id", "custom_domain_target", "feature_flags", "llm_gateway_public_url", "managed_mail", "oidc_base_url", "oidc_expected_audiences", "preview_host_suffix", "sapience_api_url")
 	return nil
 }
 

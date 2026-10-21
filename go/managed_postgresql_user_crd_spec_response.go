@@ -23,7 +23,11 @@ func (v *ManagedPostgresqlUserCrdSpecResponse) UnmarshalJSON(data []byte) error 
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cluster_name", "permission_level", "username")
+	fields, err := objectFields(data, "ManagedPostgresqlUserCrdSpecResponse", "cluster_name", "permission_level", "username")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cluster_name", "permission_level", "username")
 	return nil
 }
 

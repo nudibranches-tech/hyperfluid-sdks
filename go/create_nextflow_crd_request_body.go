@@ -51,7 +51,11 @@ func (v *CreateNextflowCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "buckets", "config", "description", "egress", "head", "name", "runtime_image", "scm", "storage", "tags", "task_quota")
+	fields, err := objectFields(data, "CreateNextflowCrdRequestBody", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "buckets", "config", "description", "egress", "head", "name", "runtime_image", "scm", "storage", "tags", "task_quota")
 	return nil
 }
 

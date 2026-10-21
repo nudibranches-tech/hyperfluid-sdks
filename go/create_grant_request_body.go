@@ -39,7 +39,11 @@ func (v *CreateGrantRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "effect", "permission_id", "resource_uuid", "scope_path")
+	fields, err := objectFields(data, "CreateGrantRequestBody", "permission_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "effect", "permission_id", "resource_uuid", "scope_path")
 	return nil
 }
 

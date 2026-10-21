@@ -31,7 +31,11 @@ func (v *GDriveExtractionConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "extraction_type", "metadata_storage", "ocr_api_key", "ocr_api_key_secret", "ocr_provider")
+	fields, err := objectFields(data, "GDriveExtractionConfig", "extraction_type", "metadata_storage")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "extraction_type", "metadata_storage", "ocr_api_key", "ocr_api_key_secret", "ocr_provider")
 	return nil
 }
 

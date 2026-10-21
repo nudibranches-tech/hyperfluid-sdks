@@ -15,6 +15,7 @@ type ConsoleConfig struct {
 // RetrieveConfig sends GET /api/v1/config.
 func (a *ConsoleConfig) RetrieveConfig(ctx context.Context, opts ...RequestOption) (*GetConsoleConfigResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/config", opts)
+	req.SetSecurity([][]string{})
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],

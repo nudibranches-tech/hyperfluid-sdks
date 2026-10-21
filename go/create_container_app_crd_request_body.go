@@ -6,6 +6,20 @@ import "encoding/json"
 
 // CreateContainerAppCrdRequestBody is the CreateContainerAppCrdRequestBody object of the Hyperfluid API.
 type CreateContainerAppCrdRequestBody struct {
+	// With `image_source`: whether to create the default "Git sync failed"
+	// alert rule. Absent means yes.
+	AlertOnSyncFailure *bool `json:"alert_on_sync_failure,omitempty"`
+
+	// Arguments passed to the main container's entrypoint. Empty (or omitted)
+	// keeps the image's CMD.
+	Args []string `json:"args,omitempty"`
+
+	Autoscaling *AutoscalingSpec `json:"autoscaling,omitempty"`
+
+	// Entrypoint of the main container. Empty (or omitted) keeps the image's
+	// ENTRYPOINT.
+	Command []string `json:"command,omitempty"`
+
 	// Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
 	// `DomainVerification` for the operator to provision a route + cert; otherwise
 	// the per-domain status sits in `PendingVerification` until the user completes
@@ -13,6 +27,10 @@ type CreateContainerAppCrdRequestBody struct {
 	CustomDomains []CustomDomainInput `json:"custom_domains,omitempty"`
 
 	CustomResources *CustomResourceInput `json:"custom_resources,omitempty"`
+
+	// Free-text description, at most 1000 characters. A blank value is the
+	// same as leaving it out.
+	Description *string `json:"description,omitempty"`
 
 	Enabled bool `json:"enabled"`
 
@@ -37,13 +55,23 @@ type CreateContainerAppCrdRequestBody struct {
 	// Names of secrets from the secret store to use as image pull secrets.
 	ImagePullSecrets []string `json:"image_pull_secrets,omitempty"`
 
-	ImageRepository string `json:"image_repository"`
+	// Required unless `image_source` is set, and refused with it.
+	ImageRepository *string `json:"image_repository,omitempty"`
 
-	ImageTag string `json:"image_tag"`
+	ImageSource *ImageSource `json:"image_source,omitempty"`
+
+	// Required unless `image_source` is set, and refused with it.
+	ImageTag *string `json:"image_tag,omitempty"`
+
+	// Init containers, run to completion (in order) before the main
+	// container starts. Each inherits the app's resolved env and persistent
+	// volumes by default. Capped at 4 entries.
+	InitContainers []InitContainerInput `json:"init_containers,omitempty"`
 
 	Metrics *ContainerAppMetrics `json:"metrics,omitempty"`
 
-	// Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
+	// Display name shown in the console, at most 255 characters. Several apps
+	// may share one; only `slug` is unique.
 	Name string `json:"name"`
 
 	// Persistent volumes attached to the container. Each entry is reconciled
@@ -69,6 +97,16 @@ type CreateContainerAppCrdRequestBody struct {
 
 	SecretRefs []SecretRefInput `json:"secret_refs,omitempty"`
 
+	// The app's identifier, unique in its environment, used in its URL and
+	// Kubernetes resource names; it cannot change later. Lowercase letters,
+	// digits and single hyphens, not starting or ending with a hyphen, at most
+	// 49 characters. Derived from `name` when omitted, so a `name` that is
+	// already a valid slug is used as is.
+	Slug *string `json:"slug,omitempty"`
+
+	// Tags shown on the app: at most 20, none blank, each at most 64 characters.
+	Tags []string `json:"tags,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -80,7 +118,11 @@ func (v *CreateContainerAppCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "custom_domains", "custom_resources", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_tag", "metrics", "name", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "secret_refs")
+	fields, err := objectFields(data, "CreateContainerAppCrdRequestBody", "enabled", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "command", "custom_domains", "custom_resources", "description", "enabled", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_source", "image_tag", "init_containers", "metrics", "name", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "secret_refs", "slug", "tags")
 	return nil
 }
 

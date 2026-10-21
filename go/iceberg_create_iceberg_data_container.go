@@ -17,6 +17,7 @@ func (a *IcebergCreateIcebergDataContainer) CreateIcebergDataContainer(ctx conte
 	req := newRequest(http.MethodPost, "/api/v1/data-containers/iceberg", opts)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createIcebergDataContainerRequestBody)

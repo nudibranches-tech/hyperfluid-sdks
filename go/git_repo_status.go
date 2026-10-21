@@ -46,7 +46,11 @@ func (v *GitRepoStatus) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "branch", "cloned", "dir", "dirty", "id", "is_primary", "url")
+	fields, err := objectFields(data, "GitRepoStatus", "branch", "cloned", "dir", "dirty", "is_primary", "url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "branch", "cloned", "dir", "dirty", "id", "is_primary", "url")
 	return nil
 }
 

@@ -14,6 +14,16 @@ type OrgStorage struct {
 	client *Client
 }
 
+// Harbors returns the harbors API.
+func (a *OrgStorage) Harbors() *OrgStorageHarbors {
+	return &OrgStorageHarbors{client: a.client}
+}
+
+// Zones returns the zones API.
+func (a *OrgStorage) Zones() *OrgStorageZones {
+	return &OrgStorageZones{client: a.client}
+}
+
 // RetrieveOrganizationStorage sends GET /api/v1/organizations/{organization_id}/storage.
 func (a *OrgStorage) RetrieveOrganizationStorage(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*OrgStorageView, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/storage", opts)
@@ -38,68 +48,6 @@ func (a *OrgStorage) UpdateOrganizationStorage(ctx context.Context, organization
 		"404": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(patchOrgStorageRequest)
-	var out OrgStorageView
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListOrganizationStorageHarbors sends GET /api/v1/organizations/{organization_id}/storage/harbors.
-func (a *OrgStorage) ListOrganizationStorageHarbors(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) ([]HarborStorageBindingView, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/storage/harbors", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	var out []HarborStorageBindingView
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// UpdateOrganizationStorageHarbor sends PATCH /api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}.
-func (a *OrgStorage) UpdateOrganizationStorageHarbor(ctx context.Context, organizationID uuid.UUID, harborSlug string, patchHarborStorageBindingRequest PatchHarborStorageBindingRequest, opts ...RequestOption) (*HarborStorageBindingView, error) {
-	req := newRequest(http.MethodPatch, "/api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetPathParam("harbor_slug", harborSlug)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(patchHarborStorageBindingRequest)
-	var out HarborStorageBindingView
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListOrganizationStorageZones sends GET /api/v1/organizations/{organization_id}/storage/zones.
-func (a *OrgStorage) ListOrganizationStorageZones(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) ([]StorageZoneView, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/storage/zones", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	var out []StorageZoneView
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// EnableZone sends POST /api/v1/organizations/{organization_id}/storage/zones/{zone_id}.
-func (a *OrgStorage) EnableZone(ctx context.Context, organizationID uuid.UUID, zoneID string, opts ...RequestOption) (*OrgStorageView, error) {
-	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/storage/zones/{zone_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetPathParam("zone_id", zoneID)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
 	var out OrgStorageView
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err

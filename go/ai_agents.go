@@ -14,6 +14,11 @@ type AiAgents struct {
 	client *Client
 }
 
+// Sessions returns the sessions API.
+func (a *AiAgents) Sessions() *AiAgentsSessions {
+	return &AiAgentsSessions{client: a.client}
+}
+
 // List sends GET /api/v1/organizations/{organization_id}/ai-agents.
 func (a *AiAgents) List(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) ([]AiAgentResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/ai-agents", opts)
@@ -58,7 +63,6 @@ func (a *AiAgents) ListCapabilities(ctx context.Context, organizationID uuid.UUI
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
 	}
 	var out AiAgentCapabilitiesResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
@@ -172,54 +176,4 @@ func (a *AiAgents) RetrieveMemory(ctx context.Context, organizationID uuid.UUID,
 		return nil, err
 	}
 	return &out, nil
-}
-
-// ListSessions sends GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions.
-func (a *AiAgents) ListSessions(ctx context.Context, organizationID uuid.UUID, id uuid.UUID, opts ...RequestOption) (*AiAgentSessionsResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("id", id, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-		"503": errorSchema[APIErrorBody],
-	}
-	var out AiAgentSessionsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RetrieveSession sends GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}.
-func (a *AiAgents) RetrieveSession(ctx context.Context, organizationID uuid.UUID, id uuid.UUID, sessionID uuid.UUID, opts ...RequestOption) (*AiAgentSessionTurnsResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("id", id, "simple", false)
-	req.SetStyledPathParam("session_id", sessionID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-	}
-	var out AiAgentSessionTurnsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteSession sends DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}.
-func (a *AiAgents) DeleteSession(ctx context.Context, organizationID uuid.UUID, id uuid.UUID, sessionID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("id", id, "simple", false)
-	req.SetStyledPathParam("session_id", sessionID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
 }

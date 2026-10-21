@@ -46,7 +46,11 @@ func (v *ContainerAppVolumeUsageDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "capacity_bytes", "claim_name", "mount_path", "name", "size", "storage_class", "usage_percent", "used_bytes")
+	fields, err := objectFields(data, "ContainerAppVolumeUsageDto", "claim_name", "mount_path", "name", "size")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "capacity_bytes", "claim_name", "mount_path", "name", "size", "storage_class", "usage_percent", "used_bytes")
 	return nil
 }
 

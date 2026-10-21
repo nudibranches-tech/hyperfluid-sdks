@@ -19,7 +19,11 @@ func (v *VerifySignupRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "code")
+	fields, err := objectFields(data, "VerifySignupRequestBody", "code")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "code")
 	return nil
 }
 

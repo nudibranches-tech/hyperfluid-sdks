@@ -22,7 +22,11 @@ func (v *LabelTypeStaticVariant) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "type")
+	fields, err := objectFields(data, "LabelTypeStaticVariant")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "type")
 	return nil
 }
 

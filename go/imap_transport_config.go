@@ -50,7 +50,11 @@ func (v *ImapTransportConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "ca_cert", "catch_all", "folder", "host", "password", "password_secret", "port", "use_tls", "username")
+	fields, err := objectFields(data, "ImapTransportConfig", "folder", "host", "port", "username")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "ca_cert", "catch_all", "folder", "host", "password", "password_secret", "port", "use_tls", "username")
 	return nil
 }
 

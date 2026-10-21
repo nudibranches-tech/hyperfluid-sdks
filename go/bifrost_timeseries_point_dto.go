@@ -23,7 +23,11 @@ func (v *BifrostTimeseriesPointDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "protocol", "ts", "value")
+	fields, err := objectFields(data, "BifrostTimeseriesPointDto", "protocol", "ts", "value")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "protocol", "ts", "value")
 	return nil
 }
 

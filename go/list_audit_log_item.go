@@ -35,7 +35,7 @@ type ListAuditLogItem struct {
 
 	ServiceAccountName *string `json:"service_account_name,omitempty"`
 
-	User *User `json:"user,omitempty"`
+	User *AuditActor `json:"user,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -48,7 +48,11 @@ func (v *ListAuditLogItem) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "actor_kind", "created_at", "event", "id", "oauth_id", "organization_id", "original_timestamp", "platform_client_id", "service_account_id", "service_account_name", "user")
+	fields, err := objectFields(data, "ListAuditLogItem", "actor_kind", "created_at", "event", "id", "oauth_id", "organization_id", "original_timestamp")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "actor_kind", "created_at", "event", "id", "oauth_id", "organization_id", "original_timestamp", "platform_client_id", "service_account_id", "service_account_name", "user")
 	return nil
 }
 

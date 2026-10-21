@@ -8,7 +8,7 @@ import (
 import "github.com/google/uuid"
 
 func TestAuditLogs_GetAuditLogHandler(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"data":[{"actor_kind":"unknown","columns_accessed":["sample"],"event_type":"sample","id":"sample","kind":"event","oauth_id":"sample","resources":["sample"],"timestamp":"2023-12-31T23:59:59.999-05:30"}],"meta":{"current_page":-123456789,"first_page":-123456789,"first_page_url":"sample","last_page":123456789,"last_page_url":"sample","next_page":123456789,"per_page":2147483647,"total":123456789}}`)
+	client, requests := mock(200, "application/json", `{"data":[{"actor_kind":"unknown","columns_accessed":["sample"],"event_type":"sample","id":"sample","kind":"event","oauth_id":"sample","organization_id":"00000000-0000-0000-0000-000000000000","resources":["sample"],"timestamp":"2024-03-15T10:30:45.123+02:00"}],"has_more":true,"window_start":"2024-03-15T10:30:45.123+02:00"}`)
 	call(t, client.AuditLogs().GetAuditLogHandler, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/audit-log")
 }
@@ -23,10 +23,4 @@ func TestAuditLogs_RetrieveLive(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"data":[{"actor_kind":"service_account","created_at":"2023-12-31T23:59:59.999-05:30","event":{"type":"data_dock_opa_evaluation","data":{"decision_id":"sample","labels":{"alpha":{"key":"value","count":3,"ratio":0.5,"flags":[true,false],"nested":{"ok":true}}},"path":"sample","requested_by":"sample","timestamp":"sample"}},"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","oauth_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","original_timestamp":"2024-03-15T10:30:45.123+02:00"}]}`)
 	call(t, client.AuditLogs().RetrieveLive, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/audit-log/live")
-}
-
-func TestAuditLogs_ListSecurityDecisions(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"logs":[{"decision":"sample","evaluated_switches":{"key":"value","count":3,"ratio":0.5,"flags":[true,false],"nested":{"ok":true}},"operation":"sample","resource_path":"sample","resource_type":"sample","user_context":{"key":"value","count":3,"ratio":0.5,"flags":[true,false],"nested":{"ok":true}},"user_id":"sample"}]}`)
-	call(t, client.AuditLogs().ListSecurityDecisions, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
-	expect(t, requests, "GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/audit-logs/security-decisions")
 }

@@ -4,64 +4,8 @@ package hyperfluid_test
 
 import (
 	"testing"
-
-	"github.com/nudibranches-tech/sdks/go"
 )
 import "github.com/google/uuid"
-
-func TestServiceAccounts_CreateCrd(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":false,"iam_sa_client_id":"sample","iam_sa_credentials_path":"sample","iam_sa_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","public_client":false,"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
-	call(t, client.ServiceAccounts().CreateCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateServiceAccountCrdRequestBody](t, `{"client_id":"sample"}`))
-	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/crd")
-}
-
-func TestServiceAccounts_RetrieveCrd(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"client_id":"sample","direct_access_grants_enabled":false,"enabled":true,"public_client":false,"ready":true,"redirect_uris":["sample"],"secret_rotation_pending":true,"service_accounts_enabled":false,"web_origins":["sample"]}`)
-	call(t, client.ServiceAccounts().RetrieveCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "client_id")
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/crd/client_id")
-}
-
-func TestServiceAccounts_UpdateCrd(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"client_id":"sample","direct_access_grants_enabled":false,"enabled":true,"public_client":false,"ready":true,"redirect_uris":["sample"],"secret_rotation_pending":true,"service_accounts_enabled":false,"web_origins":["sample"]}`)
-	call(t, client.ServiceAccounts().UpdateCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "client_id", decode[hyperfluid.UpdateServiceAccountCrdRequestBody](t, `{"enabled":true,"public_client":false,"redirect_uris":["sample"],"web_origins":["sample"]}`))
-	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/crd/client_id")
-}
-
-func TestServiceAccounts_DeleteCrd(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.ServiceAccounts().DeleteCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "client_id")
-	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/crd/client_id")
-}
-
-func TestServiceAccounts_RotateSecretCrd(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"client_id":"sample","direct_access_grants_enabled":false,"enabled":true,"public_client":false,"ready":true,"redirect_uris":["sample"],"secret_rotation_pending":true,"service_accounts_enabled":false,"web_origins":["sample"]}`)
-	call(t, client.ServiceAccounts().RotateSecretCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "client_id")
-	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/crd/client_id/rotate-secret")
-}
-
-func TestServiceAccounts_ListAttributes(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"attributes":["sample"]}`)
-	call(t, client.ServiceAccounts().ListAttributes, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/attributes")
-}
-
-func TestServiceAccounts_UpdateAttributes(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.ServiceAccounts().UpdateAttributes, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.SetServiceAccountAttributesRequest](t, `{"attributes":["sample"]}`))
-	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/attributes")
-}
-
-func TestServiceAccounts_CreateAttribute(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.ServiceAccounts().CreateAttribute, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.AddServiceAccountAttributeRequest](t, `{"attribute":"sample"}`))
-	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/attributes")
-}
-
-func TestServiceAccounts_DeleteAttribute(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.ServiceAccounts().DeleteAttribute, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "attribute")
-	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-accounts/3fa85f64-5717-4562-b3fc-2c963f66afa6/attributes/attribute")
-}
 
 func TestServiceAccounts_List(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"service_accounts":[{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":true,"iam_sa_client_id":"sample","iam_sa_credentials_path":"sample","iam_sa_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","public_client":false,"updated_at":"2023-12-31T23:59:59.999-05:30"}]}`)

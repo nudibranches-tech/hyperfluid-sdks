@@ -27,7 +27,11 @@ func (v *CopySourceConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "extra_filter", "import_api_key", "import_api_url")
+	fields, err := objectFields(data, "CopySourceConfig", "import_api_key", "import_api_url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "extra_filter", "import_api_key", "import_api_url")
 	return nil
 }
 

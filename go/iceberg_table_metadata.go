@@ -40,7 +40,11 @@ func (v *IcebergTableMetadata) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "creator_id", "ddl_statement", "id", "schema_id", "table_name", "updated_at")
+	fields, err := objectFields(data, "IcebergTableMetadata", "created_at", "creator_id", "ddl_statement", "id", "schema_id", "table_name", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "creator_id", "ddl_statement", "id", "schema_id", "table_name", "updated_at")
 	return nil
 }
 

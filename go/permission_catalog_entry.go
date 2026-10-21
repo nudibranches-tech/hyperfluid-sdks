@@ -34,7 +34,11 @@ func (v *PermissionCatalogEntry) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "action", "description", "id", "key", "resource_type")
+	fields, err := objectFields(data, "PermissionCatalogEntry", "action", "id", "key", "resource_type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "action", "description", "id", "key", "resource_type")
 	return nil
 }
 

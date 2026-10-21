@@ -26,7 +26,11 @@ func (v *CephZoneResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "id", "name")
+	fields, err := objectFields(data, "CephZoneResponse", "id", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "description", "id", "name")
 	return nil
 }
 

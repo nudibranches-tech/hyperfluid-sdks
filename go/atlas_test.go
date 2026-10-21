@@ -27,18 +27,6 @@ func TestAtlas_DocsAssistantOrganization(t *testing.T) {
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/docs/assistant")
 }
 
-func TestAtlas_UpdateOrganizationDocEntry(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"expected_revision":9007199254740993,"kind":"progress","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","owner_id":"00000000-0000-0000-0000-000000000000","revision":9007199254740993,"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
-	call(t, client.Atlas().UpdateOrganizationDocEntry, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.AtlasSaveEntry](t, `{"expected_revision":9007199254740993,"kind":"progress"}`))
-	expect(t, requests, "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/docs/entries/3fa85f64-5717-4562-b3fc-2c963f66afa6")
-}
-
-func TestAtlas_ListOrganizationDocEntryHistory(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"content":{"expected_revision":9007199254740993,"kind":"collection"},"created_at":"2023-12-31T23:59:59.999-05:30","revision":9007199254740993}]`)
-	call(t, client.Atlas().ListOrganizationDocEntryHistory, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
-	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/docs/entries/3fa85f64-5717-4562-b3fc-2c963f66afa6/history")
-}
-
 func TestAtlas_RetrieveOrganizationDocsManifest(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"articles":[{"capability_ids":["sample"],"id":"sample","kind":"sample","locale":"sample","path":"sample","personas":["sample"],"reading_minutes":-123456789,"related":["sample"],"services":["sample"],"source_paths":["sample"],"summary":"sample","title":"sample","verification":{"reviewed_at":"sample","runtime_verified":true,"status":"sample"}}],"personas":[{"id":"sample","label":{"en":"sample","fr":"sample"},"summary":{"en":"sample","fr":"sample"}}],"schema_version":-2147483648,"version":"sample"}`)
 	call(t, client.Atlas().RetrieveOrganizationDocsManifest, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)

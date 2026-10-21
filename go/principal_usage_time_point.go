@@ -38,7 +38,11 @@ func (v *PrincipalUsageTimePoint) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "input_tokens", "key_prefix", "name", "output_tokens", "principal_id", "principal_type", "ts")
+	fields, err := objectFields(data, "PrincipalUsageTimePoint", "input_tokens", "output_tokens", "principal_id", "principal_type", "ts")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "input_tokens", "key_prefix", "name", "output_tokens", "principal_id", "principal_type", "ts")
 	return nil
 }
 

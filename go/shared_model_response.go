@@ -101,7 +101,11 @@ func (v *SharedModelResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "active_model", "context_tokens", "cpu", "endpoint", "gpu", "kind", "max_replicas", "memory", "model_type", "name", "phase", "protocol", "replicas", "runtime", "servable", "served_model_name", "tool_calling", "unservable_detail", "unservable_reason")
+	fields, err := objectFields(data, "SharedModelResponse", "cpu", "gpu", "kind", "memory", "model_type", "name", "phase", "runtime")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "active_model", "context_tokens", "cpu", "endpoint", "gpu", "kind", "max_replicas", "memory", "model_type", "name", "phase", "protocol", "replicas", "runtime", "servable", "served_model_name", "tool_calling", "unservable_detail", "unservable_reason")
 	return nil
 }
 

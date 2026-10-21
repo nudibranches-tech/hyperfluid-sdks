@@ -45,7 +45,11 @@ func (v *CustomDomainResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "certificate_secret_name", "fqdn", "message", "observed_addresses", "state", "target", "tls_mode", "tls_secret_name")
+	fields, err := objectFields(data, "CustomDomainResponse", "fqdn", "tls_mode")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "certificate_secret_name", "fqdn", "message", "observed_addresses", "state", "target", "tls_mode", "tls_secret_name")
 	return nil
 }
 

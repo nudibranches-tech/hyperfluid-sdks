@@ -21,18 +21,6 @@ func TestDataDocks_Update(t *testing.T) {
 	expect(t, requests, "PATCH /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
 
-func TestDataDocks_RetrieveCatalog(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"catalogs":[{"catalog_name":"sample","schemas":[{"schema_name":"sample","tables":[{"catalog_name":"sample","columns":[{"data_type":"Timestamp","name":"sample"}],"schema_name":"sample","table_name":"sample"}]}]}]}`)
-	call(t, client.DataDocks().RetrieveCatalog, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalog")
-}
-
-func TestDataDocks_RefreshCatalog(t *testing.T) {
-	client, requests := mock(204, "", ``)
-	call(t, client.DataDocks().RefreshCatalog, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "POST /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/catalog/refresh")
-}
-
 func TestDataDocks_DeleteCrd(t *testing.T) {
 	client, requests := mock(204, "", ``)
 	call(t, client.DataDocks().DeleteCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))

@@ -35,7 +35,11 @@ func (v *InstancePage) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "has_more", "instances", "limit", "object_type_id", "offset")
+	fields, err := objectFields(data, "InstancePage", "has_more", "instances", "limit", "object_type_id", "offset")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "has_more", "instances", "limit", "object_type_id", "offset")
 	return nil
 }
 

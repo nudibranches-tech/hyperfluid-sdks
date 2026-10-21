@@ -41,7 +41,11 @@ func (v *SheetPreview) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "columns", "error", "first_row", "header_row", "last_row", "name", "rows", "total_rows")
+	fields, err := objectFields(data, "SheetPreview", "columns", "rows", "total_rows")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "columns", "error", "first_row", "header_row", "last_row", "name", "rows", "total_rows")
 	return nil
 }
 

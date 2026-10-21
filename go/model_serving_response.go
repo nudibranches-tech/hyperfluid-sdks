@@ -58,7 +58,11 @@ func (v *ModelServingResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "config", "display_name", "enabled", "endpoint", "message", "model_id", "model_type", "name", "phase", "ready_replicas", "reason", "resources", "runtime", "total_replicas")
+	fields, err := objectFields(data, "ModelServingResponse", "config", "display_name", "enabled", "model_id", "model_type", "name", "ready_replicas", "resources", "runtime", "total_replicas")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "config", "display_name", "enabled", "endpoint", "message", "model_id", "model_type", "name", "phase", "ready_replicas", "reason", "resources", "runtime", "total_replicas")
 	return nil
 }
 

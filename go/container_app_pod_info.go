@@ -6,6 +6,20 @@ import "encoding/json"
 
 // ContainerAppPodInfo is the ContainerAppPodInfo object of the Hyperfluid API.
 type ContainerAppPodInfo struct {
+	// Name of the container `status_reason`/`status_message` describe, when
+	// it names an init container specifically (e.g. `Init:0/1` surfaces as
+	// "blocked on init container `bootstrap-oidc`" rather than a bare
+	// phase). `None` when the app has no init containers, every init
+	// container has already completed, or the pod is ready.
+	BlockingContainer *string `json:"blocking_container,omitempty"`
+
+	// Every container this pod actually has, app container first then init
+	// containers in declared order (`pod_container_names`). The log-picker
+	// UI builds its options from here, not from the CRD's current spec, so
+	// an older or newer pod mid-rollout only ever offers containers it
+	// really has.
+	Containers RequiredSlice[string] `json:"containers"`
+
 	// The main container's image reference as Kubernetes resolved it. May
 	// still be a tag rather than a digest. Empty until the container has
 	// reported a status.
@@ -52,7 +66,11 @@ func (v *ContainerAppPodInfo) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "image", "image_id", "name", "phase", "ready", "restarts", "started_at", "starting", "status_message", "status_reason")
+	fields, err := objectFields(data, "ContainerAppPodInfo", "containers", "image", "name", "phase", "ready", "restarts")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "blocking_container", "containers", "image", "image_id", "name", "phase", "ready", "restarts", "started_at", "starting", "status_message", "status_reason")
 	return nil
 }
 

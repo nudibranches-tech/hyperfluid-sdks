@@ -43,7 +43,11 @@ func (v *UpdateSharePointSourceConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "client_id", "client_secret", "client_secret_secret", "drive_name", "prefix", "site_url", "tenant_id")
+	fields, err := objectFields(data, "UpdateSharePointSourceConfig", "client_id", "site_url", "tenant_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "client_id", "client_secret", "client_secret_secret", "drive_name", "prefix", "site_url", "tenant_id")
 	return nil
 }
 

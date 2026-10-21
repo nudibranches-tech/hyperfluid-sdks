@@ -81,10 +81,15 @@ const (
 	PermissionKeyManagedPostgresqlImportCreate   PermissionKey = "managed_postgresql_import:create"
 	PermissionKeyManagedPostgresqlImportRead     PermissionKey = "managed_postgresql_import:read"
 	PermissionKeyManagedPostgresqlImportDelete   PermissionKey = "managed_postgresql_import:delete"
-	PermissionKeyDagsterCreate                   PermissionKey = "dagster:create"
-	PermissionKeyDagsterRead                     PermissionKey = "dagster:read"
-	PermissionKeyDagsterUpdate                   PermissionKey = "dagster:update"
-	PermissionKeyDagsterDelete                   PermissionKey = "dagster:delete"
+	PermissionKeyVirtualMachineCreate            PermissionKey = "virtual_machine:create"
+	PermissionKeyVirtualMachineRead              PermissionKey = "virtual_machine:read"
+	PermissionKeyVirtualMachineUpdate            PermissionKey = "virtual_machine:update"
+	PermissionKeyVirtualMachineDelete            PermissionKey = "virtual_machine:delete"
+	PermissionKeyVirtualMachineConsole           PermissionKey = "virtual_machine:console"
+	PermissionKeyVirtualMachineUserCreate        PermissionKey = "virtual_machine_user:create"
+	PermissionKeyVirtualMachineUserRead          PermissionKey = "virtual_machine_user:read"
+	PermissionKeyVirtualMachineUserUpdate        PermissionKey = "virtual_machine_user:update"
+	PermissionKeyVirtualMachineUserDelete        PermissionKey = "virtual_machine_user:delete"
 	PermissionKeyAirflowCreate                   PermissionKey = "airflow:create"
 	PermissionKeyAirflowRead                     PermissionKey = "airflow:read"
 	PermissionKeyAirflowUpdate                   PermissionKey = "airflow:update"
@@ -190,6 +195,15 @@ const (
 	PermissionKeyOntologyExecute                 PermissionKey = "ontology:execute"
 	PermissionKeyWorkloadSecurityRead            PermissionKey = "workload_security:read"
 	PermissionKeyWorkloadSecurityScan            PermissionKey = "workload_security:scan"
+	PermissionKeySQLEngineTableDescribe          PermissionKey = "sql_engine_table:describe"
+	PermissionKeySQLEngineTableSelect            PermissionKey = "sql_engine_table:select"
+	PermissionKeySQLEngineTableInsert            PermissionKey = "sql_engine_table:insert"
+	PermissionKeySQLEngineTableUpdate            PermissionKey = "sql_engine_table:update"
+	PermissionKeySQLEngineTableDelete            PermissionKey = "sql_engine_table:delete"
+	PermissionKeySQLEngineTableAnnotate          PermissionKey = "sql_engine_table:annotate"
+	PermissionKeySQLEngineTableAlter             PermissionKey = "sql_engine_table:alter"
+	PermissionKeySQLEngineTableCreate            PermissionKey = "sql_engine_table:create"
+	PermissionKeySQLEngineTableDrop              PermissionKey = "sql_engine_table:drop"
 )
 
 // AllPermissionKeyValues lists every PermissionKey value known to this SDK version.
@@ -263,10 +277,15 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyManagedPostgresqlImportCreate,
 	PermissionKeyManagedPostgresqlImportRead,
 	PermissionKeyManagedPostgresqlImportDelete,
-	PermissionKeyDagsterCreate,
-	PermissionKeyDagsterRead,
-	PermissionKeyDagsterUpdate,
-	PermissionKeyDagsterDelete,
+	PermissionKeyVirtualMachineCreate,
+	PermissionKeyVirtualMachineRead,
+	PermissionKeyVirtualMachineUpdate,
+	PermissionKeyVirtualMachineDelete,
+	PermissionKeyVirtualMachineConsole,
+	PermissionKeyVirtualMachineUserCreate,
+	PermissionKeyVirtualMachineUserRead,
+	PermissionKeyVirtualMachineUserUpdate,
+	PermissionKeyVirtualMachineUserDelete,
 	PermissionKeyAirflowCreate,
 	PermissionKeyAirflowRead,
 	PermissionKeyAirflowUpdate,
@@ -372,6 +391,15 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyOntologyExecute,
 	PermissionKeyWorkloadSecurityRead,
 	PermissionKeyWorkloadSecurityScan,
+	PermissionKeySQLEngineTableDescribe,
+	PermissionKeySQLEngineTableSelect,
+	PermissionKeySQLEngineTableInsert,
+	PermissionKeySQLEngineTableUpdate,
+	PermissionKeySQLEngineTableDelete,
+	PermissionKeySQLEngineTableAnnotate,
+	PermissionKeySQLEngineTableAlter,
+	PermissionKeySQLEngineTableCreate,
+	PermissionKeySQLEngineTableDrop,
 }
 
 // String returns the wire representation of the value.

@@ -23,7 +23,11 @@ func (v *WorkstationToolDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "manager", "name")
+	fields, err := objectFields(data, "WorkstationToolDto", "manager", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "manager", "name")
 	return nil
 }
 

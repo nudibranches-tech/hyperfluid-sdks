@@ -42,7 +42,11 @@ func (v *GpuConsumerView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "gpu_count", "namespace", "organization_id", "owner_kind", "owner_name", "redacted")
+	fields, err := objectFields(data, "GpuConsumerView", "gpu_count", "redacted")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "gpu_count", "namespace", "organization_id", "owner_kind", "owner_name", "redacted")
 	return nil
 }
 

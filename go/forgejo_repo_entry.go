@@ -32,7 +32,11 @@ func (v *ForgejoRepoEntry) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "clone_url", "default_branch", "full_name")
+	fields, err := objectFields(data, "ForgejoRepoEntry", "clone_url", "default_branch", "full_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "clone_url", "default_branch", "full_name")
 	return nil
 }
 

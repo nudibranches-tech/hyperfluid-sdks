@@ -26,6 +26,9 @@ type UnifiedCatalogResponse struct {
 
 	TotalCount int32 `json:"total_count"`
 
+	// Docks left out because their policy engine could not say what the caller may see.
+	UnavailableDataDocks []string `json:"unavailable_data_docks,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -37,7 +40,11 @@ func (v *UnifiedCatalogResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "by_catalog", "by_data_dock", "by_schema", "data_dock_counts", "last_updated", "search_index", "tables", "total_count")
+	fields, err := objectFields(data, "UnifiedCatalogResponse", "by_catalog", "by_data_dock", "by_schema", "data_dock_counts", "last_updated", "search_index", "tables", "total_count")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "by_catalog", "by_data_dock", "by_schema", "data_dock_counts", "last_updated", "search_index", "tables", "total_count", "unavailable_data_docks")
 	return nil
 }
 

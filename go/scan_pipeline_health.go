@@ -49,7 +49,11 @@ func (v *ScanPipelineHealth) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "broken", "degraded", "disabled", "failed", "inflight", "inventory_age_seconds", "oldest_success_age_seconds", "reasons", "trivy_db_age_hours")
+	fields, err := objectFields(data, "ScanPipelineHealth", "broken", "degraded", "disabled", "failed", "inflight", "reasons")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "broken", "degraded", "disabled", "failed", "inflight", "inventory_age_seconds", "oldest_success_age_seconds", "reasons", "trivy_db_age_hours")
 	return nil
 }
 

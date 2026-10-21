@@ -22,7 +22,11 @@ func (v *DataDockKindExternalResponseTrinoInternalVariant) UnmarshalJSON(data []
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "content", "type")
+	fields, err := objectFields(data, "DataDockKindExternalResponseTrinoInternalVariant", "content")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "content", "type")
 	return nil
 }
 

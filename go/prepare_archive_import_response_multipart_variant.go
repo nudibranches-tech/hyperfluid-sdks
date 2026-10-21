@@ -34,7 +34,11 @@ func (v *PrepareArchiveImportResponseMultipartVariant) UnmarshalJSON(data []byte
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket", "file_path", "key", "part_size", "part_urls", "upload_id", "upload_type")
+	fields, err := objectFields(data, "PrepareArchiveImportResponseMultipartVariant", "bucket", "file_path", "key", "part_size", "part_urls", "upload_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket", "file_path", "key", "part_size", "part_urls", "upload_id", "upload_type")
 	return nil
 }
 

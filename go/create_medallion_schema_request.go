@@ -25,7 +25,11 @@ func (v *CreateMedallionSchemaRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cdc_enabled", "description", "name", "tier")
+	fields, err := objectFields(data, "CreateMedallionSchemaRequest", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cdc_enabled", "description", "name", "tier")
 	return nil
 }
 

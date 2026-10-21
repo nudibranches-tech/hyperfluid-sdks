@@ -4,6 +4,7 @@ package hyperfluid
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 
 	"github.com/google/uuid"
@@ -16,7 +17,8 @@ type SecretsListOptions struct {
 
 	Tag *string
 
-	// Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`).
+	// Folder to list (e.g. `my-app/staging`, trailing `/` optional): only the
+	// secrets directly in it; its sub-folders come back as `common_prefixes`.
 	Prefix *string
 
 	SecretType *SecretType
@@ -33,7 +35,8 @@ type SecretsCountOptions struct {
 
 	Tag *string
 
-	// Filter secrets whose name starts with this prefix (e.g. `my-app/staging/`).
+	// Folder to count (e.g. `my-app/staging`, trailing `/` optional): only the
+	// secrets directly in it, not those of its sub-folders.
 	Prefix *string
 }
 
@@ -42,8 +45,8 @@ type Secrets struct {
 	client *Client
 }
 
-// List sends GET /api/v1/organizations/{organization_id}/secrets.
-func (a *Secrets) List(ctx context.Context, organizationID uuid.UUID, options *SecretsListOptions, opts ...RequestOption) (*ListSecretsResponse, error) {
+// fetchList sends GET /api/v1/organizations/{organization_id}/secrets and decodes the response, for [Secrets.List].
+func (a *Secrets) fetchList(ctx context.Context, organizationID uuid.UUID, options *SecretsListOptions, opts ...RequestOption) (*ListSecretsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/secrets", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
@@ -73,6 +76,78 @@ func (a *Secrets) List(ctx context.Context, organizationID uuid.UUID, options *S
 		return nil, err
 	}
 	return &out, nil
+}
+
+// SecretsListPage is a page of [Secrets.List]. It embeds the
+// decoded [ListSecretsResponse], promoting its fields, with the Items of the page; a field
+// named like a page member stays reachable through the embedded ListSecretsResponse.
+type SecretsListPage struct {
+	ListSecretsResponse
+
+	// Items holds the items of this page.
+	Items []SecretMetadataResponse
+
+	next func(ctx context.Context) (*SecretsListPage, error)
+}
+
+// HasNextPage reports whether another page follows this one.
+func (p *SecretsListPage) HasNextPage() bool {
+	return p != nil && p.next != nil
+}
+
+// NextPage fetches the page after this one. It returns nil and no error after
+// the last page.
+func (p *SecretsListPage) NextPage(ctx context.Context) (*SecretsListPage, error) {
+	if !p.HasNextPage() {
+		return nil, nil
+	}
+	return p.next(ctx)
+}
+
+// MarshalJSON encodes the ListSecretsResponse of the page, as received.
+func (p SecretsListPage) MarshalJSON() ([]byte, error) {
+	return json.Marshal(&p.ListSecretsResponse)
+}
+
+func (p *SecretsListPage) pageItems() []SecretMetadataResponse { return p.Items }
+
+// List sends GET /api/v1/organizations/{organization_id}/secrets and returns the first page of results.
+//
+// [Secrets.ListAutoPaging] iterates over every item instead.
+func (a *Secrets) List(ctx context.Context, organizationID uuid.UUID, options *SecretsListOptions, opts ...RequestOption) (*SecretsListPage, error) {
+	var params SecretsListOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchList(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &SecretsListPage{ListSecretsResponse: *resp, Items: resp.Secrets}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	var next int64
+	if params.Offset != nil {
+		next = *params.Offset
+	}
+	next += int64(len(page.Items))
+	if reached(next, resp.Total) {
+		return page, nil
+	}
+	params.Offset = &next
+	page.next = func(ctx context.Context) (*SecretsListPage, error) {
+		return a.List(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// ListAutoPaging iterates over every item of [Secrets.List], fetching
+// further pages on demand.
+func (a *Secrets) ListAutoPaging(ctx context.Context, organizationID uuid.UUID, options *SecretsListOptions, opts ...RequestOption) *AutoPager[SecretMetadataResponse] {
+	return newAutoPager[SecretMetadataResponse](ctx, func(ctx context.Context) (*SecretsListPage, error) {
+		return a.List(ctx, organizationID, options, opts...)
+	})
 }
 
 // Create sends POST /api/v1/organizations/{organization_id}/secrets.

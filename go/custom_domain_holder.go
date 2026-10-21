@@ -36,7 +36,11 @@ func (v *CustomDomainHolder) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "app_slug", "container_app_id", "harbor_slug", "same_organization")
+	fields, err := objectFields(data, "CustomDomainHolder", "same_organization")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "app_slug", "container_app_id", "harbor_slug", "same_organization")
 	return nil
 }
 

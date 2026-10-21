@@ -34,7 +34,11 @@ func (v *CreatePipelineRequestV2FileSorterVariant) UnmarshalJSON(data []byte) er
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "classification", "destination", "metadata_storage", "pipeline", "routing", "source", "type")
+	fields, err := objectFields(data, "CreatePipelineRequestV2FileSorterVariant", "classification", "destination", "metadata_storage", "pipeline", "routing", "source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "classification", "destination", "metadata_storage", "pipeline", "routing", "source", "type")
 	return nil
 }
 

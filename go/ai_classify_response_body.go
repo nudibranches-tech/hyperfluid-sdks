@@ -25,7 +25,11 @@ func (v *AiClassifyResponseBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "classified_count", "failed_count", "results")
+	fields, err := objectFields(data, "AiClassifyResponseBody", "classified_count", "failed_count", "results")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "classified_count", "failed_count", "results")
 	return nil
 }
 

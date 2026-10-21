@@ -19,9 +19,12 @@ type Org struct {
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
-	// External HTTPS S3/RGW endpoint for this org's shared object storage,
-	// set by the operator's OrgStorage reconciler once it is exposed
-	// (`https://<slug>.s3.<domain>`). `None` until provisioned.
+	// External HTTPS S3 endpoint for this org's shared object storage — s0's
+	// own external endpoint (`https://<slug>.s3-gateway.<domain>`), set by
+	// the operator's OrgStorage reconciler once it is published. `None`
+	// until provisioned. Never RGW's (ADR-0048 Amendment 1 / decommission
+	// PR 7, decision 7, 2026-09-30: RGW has no external endpoint at all any
+	// more).
 	ExternalS3Endpoint *string `json:"external_s3_endpoint,omitempty"`
 
 	ID uuid.UUID `json:"id"`
@@ -48,7 +51,11 @@ func (v *Org) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "external_s3_endpoint", "id", "logs_retention_days", "name", "slug")
+	fields, err := objectFields(data, "Org", "created_at", "id", "name", "slug")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "external_s3_endpoint", "id", "logs_retention_days", "name", "slug")
 	return nil
 }
 

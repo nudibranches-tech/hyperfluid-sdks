@@ -6,6 +6,7 @@ import "encoding/json"
 
 // UpsertOptimizeConfigRequest is the UpsertOptimizeConfigRequest object of the Hyperfluid API.
 type UpsertOptimizeConfigRequest struct {
+	// Collect table statistics with `ANALYZE` on every run. Off by default.
 	AnalyzeStatisticsEnabled *bool `json:"analyze_statistics_enabled,omitempty"`
 
 	CompactFilesEnabled *bool `json:"compact_files_enabled,omitempty"`
@@ -45,7 +46,11 @@ func (v *UpsertOptimizeConfigRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "analyze_statistics_enabled", "compact_files_enabled", "compact_files_size_threshold", "exclude_patterns", "expire_snapshots_enabled", "expire_snapshots_retention", "include_patterns", "max_duration_minutes", "max_parallel_tables", "remove_orphan_files_enabled", "remove_orphan_files_retention", "schedule", "skip_unchanged", "suspend")
+	fields, err := objectFields(data, "UpsertOptimizeConfigRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "analyze_statistics_enabled", "compact_files_enabled", "compact_files_size_threshold", "exclude_patterns", "expire_snapshots_enabled", "expire_snapshots_retention", "include_patterns", "max_duration_minutes", "max_parallel_tables", "remove_orphan_files_enabled", "remove_orphan_files_retention", "schedule", "skip_unchanged", "suspend")
 	return nil
 }
 

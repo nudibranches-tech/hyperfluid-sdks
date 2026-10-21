@@ -21,7 +21,11 @@ func (v *SecretRefSpecResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "env_var_name", "secret_name")
+	fields, err := objectFields(data, "SecretRefSpecResponse", "env_var_name", "secret_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "env_var_name", "secret_name")
 	return nil
 }
 

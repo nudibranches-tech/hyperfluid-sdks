@@ -53,7 +53,11 @@ func (v *AppTemplateResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "description", "display_name", "icon", "id", "license", "maintainer", "name", "singleton", "source_url", "spec", "tags", "updated_at", "version")
+	fields, err := objectFields(data, "AppTemplateResponse", "created_at", "id", "name", "singleton", "tags", "updated_at", "version")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "description", "display_name", "icon", "id", "license", "maintainer", "name", "singleton", "source_url", "spec", "tags", "updated_at", "version")
 	return nil
 }
 

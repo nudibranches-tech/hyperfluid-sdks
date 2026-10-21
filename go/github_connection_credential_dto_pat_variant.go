@@ -27,7 +27,11 @@ func (v *GithubConnectionCredentialDtoPatVariant) UnmarshalJSON(data []byte) err
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "kind", "token")
+	fields, err := objectFields(data, "GithubConnectionCredentialDtoPatVariant", "token")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "kind", "token")
 	return nil
 }
 

@@ -26,7 +26,11 @@ func (v *SetAPIKeyRateLimitsRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "max_llm_rpm", "max_llm_tpm")
+	fields, err := objectFields(data, "SetAPIKeyRateLimitsRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "max_llm_rpm", "max_llm_tpm")
 	return nil
 }
 

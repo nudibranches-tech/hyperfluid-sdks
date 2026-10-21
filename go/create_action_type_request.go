@@ -34,7 +34,11 @@ func (v *CreateActionTypeRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "api_name", "description", "display_name", "object_type_id", "operation", "parameters")
+	fields, err := objectFields(data, "CreateActionTypeRequest", "api_name", "display_name", "object_type_id", "operation")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "api_name", "description", "display_name", "object_type_id", "operation", "parameters")
 	return nil
 }
 

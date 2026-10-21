@@ -46,7 +46,11 @@ func (v *PitrRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "archive_interval_seconds", "enabled")
+	fields, err := objectFields(data, "PitrRequest", "enabled")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "archive_interval_seconds", "enabled")
 	return nil
 }
 

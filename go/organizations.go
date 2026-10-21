@@ -29,7 +29,6 @@ type Organizations struct {
 // List sends GET /api/v1/organizations.
 func (a *Organizations) List(ctx context.Context, options *OrganizationsListOptions, opts ...RequestOption) ([]Org, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations", opts)
-	req.SetSecurity([][]string{{"shared_secret"}})
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
@@ -85,7 +84,6 @@ func (a *Organizations) CheckNameAvailability(ctx context.Context, slug string, 
 func (a *Organizations) Retrieve(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*Org, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetSecurity([][]string{{"shared_secret"}})
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
@@ -125,7 +123,6 @@ func (a *Organizations) DeleteCrd(ctx context.Context, organizationID uuid.UUID,
 func (a *Organizations) UpdateLogsRetention(ctx context.Context, organizationID uuid.UUID, setOrganizationLogsRetentionRequestBody SetOrganizationLogsRetentionRequestBody, opts ...RequestOption) (*Org, error) {
 	req := newRequest(http.MethodPatch, "/api/v1/organizations/{organization_id}/logs-retention", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetSecurity([][]string{{"shared_secret"}})
 	req.errors = errorSchemas{
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],

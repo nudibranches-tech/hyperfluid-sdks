@@ -42,7 +42,11 @@ func (v *DeletePreviewResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "crd_present", "downstream", "fqn", "owner", "short_name", "warnings")
+	fields, err := objectFields(data, "DeletePreviewResponse", "crd_present", "downstream", "fqn", "short_name", "warnings")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "crd_present", "downstream", "fqn", "owner", "short_name", "warnings")
 	return nil
 }
 

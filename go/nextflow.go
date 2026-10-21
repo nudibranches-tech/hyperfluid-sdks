@@ -9,23 +9,14 @@ import (
 	"github.com/google/uuid"
 )
 
-// NextflowListRunLogsOptions carries the optional query and header parameters of
-// [Nextflow.ListRunLogs]. Leave a field nil to omit it.
-type NextflowListRunLogsOptions struct {
-	// Number of tail lines to start from (default: 200).
-	TailLines *int64
-}
-
-// NextflowListRunTaskLogsOptions carries the optional query and header parameters of
-// [Nextflow.ListRunTaskLogs]. Leave a field nil to omit it.
-type NextflowListRunTaskLogsOptions struct {
-	// Number of tail lines to start from (default: 200).
-	TailLines *int64
-}
-
 // Nextflow groups the nextflow operations of the Hyperfluid API.
 type Nextflow struct {
 	client *Client
+}
+
+// Runs returns the runs API.
+func (a *Nextflow) Runs() *NextflowRuns {
+	return &NextflowRuns{client: a.client}
 }
 
 // List sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows.
@@ -141,142 +132,4 @@ func (a *Nextflow) UpdateCrd(ctx context.Context, organizationID uuid.UUID, next
 	}
 	req.SetJSONBody(patchNextflowCrdRequestBody)
 	return a.client.execute(ctx, req, nil)
-}
-
-// ListRuns sends GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs.
-func (a *Nextflow) ListRuns(ctx context.Context, organizationID uuid.UUID, nextflowID uuid.UUID, opts ...RequestOption) ([]NextflowRunResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("nextflow_id", nextflowID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out []NextflowRunResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// CreateRun sends POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs.
-func (a *Nextflow) CreateRun(ctx context.Context, organizationID uuid.UUID, nextflowID uuid.UUID, launchNextflowRunRequestBody LaunchNextflowRunRequestBody, opts ...RequestOption) (*NextflowRunResponse, error) {
-	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("nextflow_id", nextflowID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(launchNextflowRunRequestBody)
-	var out NextflowRunResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RetrieveRun sends GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}.
-func (a *Nextflow) RetrieveRun(ctx context.Context, organizationID uuid.UUID, nextflowID uuid.UUID, runID uuid.UUID, opts ...RequestOption) (*NextflowRunDetailResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("nextflow_id", nextflowID, "simple", false)
-	req.SetStyledPathParam("run_id", runID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out NextflowRunDetailResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteRun sends DELETE /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}.
-func (a *Nextflow) DeleteRun(ctx context.Context, organizationID uuid.UUID, nextflowID uuid.UUID, runID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("nextflow_id", nextflowID, "simple", false)
-	req.SetStyledPathParam("run_id", runID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
-}
-
-// CancelRun sends POST /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/cancel.
-func (a *Nextflow) CancelRun(ctx context.Context, organizationID uuid.UUID, nextflowID uuid.UUID, runID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/cancel", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("nextflow_id", nextflowID, "simple", false)
-	req.SetStyledPathParam("run_id", runID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
-}
-
-// ListRunLogs sends GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/logs and streams its events.
-func (a *Nextflow) ListRunLogs(ctx context.Context, organizationID uuid.UUID, nextflowID uuid.UUID, runID uuid.UUID, options *NextflowListRunLogsOptions, opts ...RequestOption) (*EventStream, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/logs", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("nextflow_id", nextflowID, "simple", false)
-	req.SetStyledPathParam("run_id", runID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.TailLines != nil {
-		req.SetQueryParam("tail_lines", formatInt(*options.TailLines))
-	}
-	return a.client.executeEventStream(ctx, req)
-}
-
-// ListRunTasks sends GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks.
-func (a *Nextflow) ListRunTasks(ctx context.Context, organizationID uuid.UUID, nextflowID uuid.UUID, runID uuid.UUID, opts ...RequestOption) ([]NextflowRunTaskResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("nextflow_id", nextflowID, "simple", false)
-	req.SetStyledPathParam("run_id", runID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out []NextflowRunTaskResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// ListRunTaskLogs sends GET /api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks/{pod_name}/logs and streams its events.
-func (a *Nextflow) ListRunTaskLogs(ctx context.Context, organizationID uuid.UUID, nextflowID uuid.UUID, runID uuid.UUID, podName string, options *NextflowListRunTaskLogsOptions, opts ...RequestOption) (*EventStream, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks/{pod_name}/logs", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("nextflow_id", nextflowID, "simple", false)
-	req.SetStyledPathParam("run_id", runID, "simple", false)
-	req.SetPathParam("pod_name", podName)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.TailLines != nil {
-		req.SetQueryParam("tail_lines", formatInt(*options.TailLines))
-	}
-	return a.client.executeEventStream(ctx, req)
 }

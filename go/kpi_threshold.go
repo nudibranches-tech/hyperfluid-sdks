@@ -25,7 +25,11 @@ func (v *KpiThreshold) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "at", "color")
+	fields, err := objectFields(data, "KpiThreshold", "at", "color")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "at", "color")
 	return nil
 }
 

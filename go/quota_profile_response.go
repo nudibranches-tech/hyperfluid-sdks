@@ -70,7 +70,11 @@ func (v *QuotaProfileResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "id", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "name", "slug")
+	fields, err := objectFields(data, "QuotaProfileResponse", "id", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "name", "slug")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "description", "id", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "name", "slug")
 	return nil
 }
 

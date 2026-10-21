@@ -61,7 +61,11 @@ func (v *CreateAirflowCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "config", "dag_bucket_ref", "description", "egress", "name", "node_tier", "postgres_ref", "runtime_image", "sleep_mode", "tags", "task_quota_max_pods", "triggerer_enabled")
+	fields, err := objectFields(data, "CreateAirflowCrdRequestBody", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "config", "dag_bucket_ref", "description", "egress", "name", "node_tier", "postgres_ref", "runtime_image", "sleep_mode", "tags", "task_quota_max_pods", "triggerer_enabled")
 	return nil
 }
 

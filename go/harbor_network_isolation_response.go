@@ -19,7 +19,11 @@ func (v *HarborNetworkIsolationResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "network_isolation")
+	fields, err := objectFields(data, "HarborNetworkIsolationResponse", "network_isolation")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "network_isolation")
 	return nil
 }
 

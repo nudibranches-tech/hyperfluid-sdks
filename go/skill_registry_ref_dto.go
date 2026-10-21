@@ -27,7 +27,11 @@ func (v *SkillRegistryRefDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "name", "scope")
+	fields, err := objectFields(data, "SkillRegistryRefDto", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "name", "scope")
 	return nil
 }
 

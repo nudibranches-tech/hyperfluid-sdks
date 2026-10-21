@@ -9,74 +9,14 @@ import (
 	"github.com/google/uuid"
 )
 
-// S3LongLivedKeysListHarborS3KeysOptions carries the optional query and header parameters of
-// [S3LongLivedKeys.ListHarborS3Keys]. Leave a field nil to omit it.
-type S3LongLivedKeysListHarborS3KeysOptions struct {
-	ZoneID *string
-}
-
-// S3LongLivedKeysRevokeS3KeyOptions carries the optional query and header parameters of
-// [S3LongLivedKeys.RevokeS3Key]. Leave a field nil to omit it.
-type S3LongLivedKeysRevokeS3KeyOptions struct {
-	ZoneID *string
-}
-
 // S3LongLivedKeys groups the s3 long lived keys operations of the Hyperfluid API.
 type S3LongLivedKeys struct {
 	client *Client
 }
 
-// ListHarborS3Keys sends GET /api/v1/harbors/{harbor_id}/s3-keys.
-func (a *S3LongLivedKeys) ListHarborS3Keys(ctx context.Context, harborID uuid.UUID, options *S3LongLivedKeysListHarborS3KeysOptions, opts ...RequestOption) ([]S3KeyListEntry, error) {
-	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/s3-keys", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.ZoneID != nil {
-		req.SetQueryParam("zone_id", *options.ZoneID)
-	}
-	var out []S3KeyListEntry
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// CreateHarborS3Key sends POST /api/v1/harbors/{harbor_id}/s3-keys.
-func (a *S3LongLivedKeys) CreateHarborS3Key(ctx context.Context, harborID uuid.UUID, issueS3KeyRequest IssueS3KeyRequest, opts ...RequestOption) (*IssuedS3Key, error) {
-	req := newRequest(http.MethodPost, "/api/v1/harbors/{harbor_id}/s3-keys", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"409": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(issueS3KeyRequest)
-	var out IssuedS3Key
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RevokeS3Key sends DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}.
-func (a *S3LongLivedKeys) RevokeS3Key(ctx context.Context, harborID uuid.UUID, keyID uuid.UUID, options *S3LongLivedKeysRevokeS3KeyOptions, opts ...RequestOption) (*RevokedS3Key, error) {
-	req := newRequest(http.MethodDelete, "/api/v1/harbors/{harbor_id}/s3-keys/{key_id}", opts)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetStyledPathParam("key_id", keyID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.ZoneID != nil {
-		req.SetQueryParam("zone_id", *options.ZoneID)
-	}
-	var out RevokedS3Key
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
+// S3Keys returns the s3 keys API.
+func (a *S3LongLivedKeys) S3Keys() *S3LongLivedKeysS3Keys {
+	return &S3LongLivedKeysS3Keys{client: a.client}
 }
 
 // CreateHarborScopedS3Key sends POST /api/v1/harbors/{harbor_id}/scoped-s3-keys.

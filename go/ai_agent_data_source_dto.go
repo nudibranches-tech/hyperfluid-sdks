@@ -32,7 +32,11 @@ func (v *AiAgentDataSourceDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_dock_id", "slug", "tables")
+	fields, err := objectFields(data, "AiAgentDataSourceDto", "data_dock_id", "slug")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_dock_id", "slug", "tables")
 	return nil
 }
 

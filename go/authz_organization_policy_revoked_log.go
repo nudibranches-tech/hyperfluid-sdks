@@ -39,7 +39,11 @@ func (v *AuthzOrganizationPolicyRevokedLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "action", "policy_id", "resource_pattern", "triggering_resource_path", "triggering_resource_type")
+	fields, err := objectFields(data, "AuthzOrganizationPolicyRevokedLog", "action", "policy_id", "resource_pattern", "triggering_resource_path", "triggering_resource_type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "action", "policy_id", "resource_pattern", "triggering_resource_path", "triggering_resource_type")
 	return nil
 }
 

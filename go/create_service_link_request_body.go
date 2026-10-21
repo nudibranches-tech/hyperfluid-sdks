@@ -25,7 +25,11 @@ func (v *CreateServiceLinkRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "consumer", "target", "target_ports")
+	fields, err := objectFields(data, "CreateServiceLinkRequestBody", "consumer", "target")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "consumer", "target", "target_ports")
 	return nil
 }
 

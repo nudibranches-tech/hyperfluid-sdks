@@ -16,6 +16,11 @@ type ContainerRow struct {
 
 	InitContainer bool `json:"init_container"`
 
+	// Platform machinery rather than the organization's own container.
+	// Always `false` in an organization-facing response (those rows are
+	// filtered out, see [`Audience`]); the cockpit renders it as a badge.
+	Internal bool `json:"internal"`
+
 	LastTerminationExitCode *int32 `json:"last_termination_exit_code,omitempty"`
 
 	LastTerminationReason *string `json:"last_termination_reason,omitempty"`
@@ -47,7 +52,11 @@ func (v *ContainerRow) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "container", "image_digest", "image_ref", "init_container", "last_termination_exit_code", "last_termination_reason", "node", "pod", "pod_phase", "pod_reason", "ready", "restart_count", "runtime_class", "waiting_reason")
+	fields, err := objectFields(data, "ContainerRow", "container", "image_ref", "init_container", "internal", "pod", "pod_phase", "ready", "restart_count")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "container", "image_digest", "image_ref", "init_container", "internal", "last_termination_exit_code", "last_termination_reason", "node", "pod", "pod_phase", "pod_reason", "ready", "restart_count", "runtime_class", "waiting_reason")
 	return nil
 }
 

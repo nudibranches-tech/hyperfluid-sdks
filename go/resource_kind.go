@@ -30,6 +30,7 @@ const (
 	ResourceKindHfKeyValueCache  ResourceKind = "hf_key_value_cache"
 	ResourceKindDevWorkstation   ResourceKind = "dev_workstation"
 	ResourceKindGithubRunnerPool ResourceKind = "github_runner_pool"
+	ResourceKindScheduledQuery   ResourceKind = "scheduled_query"
 )
 
 // AllResourceKindValues lists every ResourceKind value known to this SDK version.
@@ -42,6 +43,7 @@ var AllResourceKindValues = []ResourceKind{
 	ResourceKindHfKeyValueCache,
 	ResourceKindDevWorkstation,
 	ResourceKindGithubRunnerPool,
+	ResourceKindScheduledQuery,
 }
 
 // String returns the wire representation of the value.

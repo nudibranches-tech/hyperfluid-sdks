@@ -31,7 +31,11 @@ func (v *HealthThresholds) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "from_schedule", "small_file_threshold_bytes", "snapshot_retention_days")
+	fields, err := objectFields(data, "HealthThresholds", "from_schedule", "small_file_threshold_bytes", "snapshot_retention_days")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "from_schedule", "small_file_threshold_bytes", "snapshot_retention_days")
 	return nil
 }
 

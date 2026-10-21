@@ -25,7 +25,11 @@ func (v *KafkaMetadata) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cluster_id", "consumer_groups", "topics")
+	fields, err := objectFields(data, "KafkaMetadata")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cluster_id", "consumer_groups", "topics")
 	return nil
 }
 

@@ -29,7 +29,11 @@ func (v *BifrostInfoResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "graphql_url_template", "pgwire_endpoint", "rest_url")
+	fields, err := objectFields(data, "BifrostInfoResponse", "graphql_url_template", "pgwire_endpoint", "rest_url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "graphql_url_template", "pgwire_endpoint", "rest_url")
 	return nil
 }
 

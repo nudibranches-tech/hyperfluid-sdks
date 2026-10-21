@@ -26,7 +26,11 @@ func (v *CustomDomainDNSRecord) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "name", "record_type", "value")
+	fields, err := objectFields(data, "CustomDomainDNSRecord", "name", "record_type", "value")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "name", "record_type", "value")
 	return nil
 }
 

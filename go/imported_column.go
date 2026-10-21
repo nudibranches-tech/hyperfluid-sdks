@@ -25,7 +25,11 @@ func (v *ImportedColumn) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_type", "name", "source_name")
+	fields, err := objectFields(data, "ImportedColumn", "data_type", "name", "source_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_type", "name", "source_name")
 	return nil
 }
 

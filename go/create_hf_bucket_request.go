@@ -6,7 +6,20 @@ import "encoding/json"
 
 // CreateHfBucketRequest is the CreateHFBucketRequest object of the Hyperfluid API.
 type CreateHfBucketRequest struct {
+	// On an `s3`-driver zone this is the suffix only: the console prepends
+	// the organization's prefix (ADR-0048 D6) before anything is created.
 	Name string `json:"name"`
+
+	// Per-bucket quota in GB, at least 1. Omit it to take the organization's
+	// default per-bucket quota on the zone. A quota above the ceiling of the
+	// organization's grant on the zone's backend is refused (403), never
+	// lowered (ADR-0048 D4).
+	QuotaGb *int32 `json:"quota_gb,omitempty"`
+
+	// Data classification (ADR-0048 D3, decision 13). `High` is refused when
+	// the zone's resolved backend perimeter is `Outside` the customer's
+	// certified perimeter. `None` means "unset / low default".
+	Sensitivity *string `json:"sensitivity,omitempty"`
 
 	// Storage zone the bucket lands in; omit for the primary. A non-default
 	// value must be a zone the org has enabled.
@@ -23,7 +36,11 @@ func (v *CreateHfBucketRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "name", "zone_id")
+	fields, err := objectFields(data, "CreateHfBucketRequest", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "name", "quota_gb", "sensitivity", "zone_id")
 	return nil
 }
 

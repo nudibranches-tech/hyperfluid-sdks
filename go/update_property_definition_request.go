@@ -34,7 +34,11 @@ func (v *UpdatePropertyDefinitionRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_type", "description", "display_name", "is_primary_key", "is_title", "source_column")
+	fields, err := objectFields(data, "UpdatePropertyDefinitionRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_type", "description", "display_name", "is_primary_key", "is_title", "source_column")
 	return nil
 }
 

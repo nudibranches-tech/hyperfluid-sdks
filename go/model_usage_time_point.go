@@ -32,7 +32,11 @@ func (v *ModelUsageTimePoint) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "input_tokens", "model", "output_tokens", "ts")
+	fields, err := objectFields(data, "ModelUsageTimePoint", "input_tokens", "model", "output_tokens", "ts")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "input_tokens", "model", "output_tokens", "ts")
 	return nil
 }
 

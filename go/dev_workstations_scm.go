@@ -26,6 +26,23 @@ type DevWorkstationsScmListDevScmRepositoriesOptions struct {
 	Q *string
 }
 
+// DevWorkstationsScmListScmRepositoriesOptions carries the optional query and header parameters of
+// [DevWorkstationsScm.ListScmRepositories]. Leave a field nil to omit it.
+type DevWorkstationsScmListScmRepositoriesOptions struct {
+	// Case-insensitive substring filter. A repository matches on its
+	// `full_name`, and on GitLab also on its display name, which the path is
+	// only a slug of (`Billing Service` lives at `acme/billing-service`).
+	//
+	// The forge sees it: GitLab searches its whole project list server-side,
+	// and GitHub — whose listing is affiliation-scoped and has no server-side
+	// search that keeps that scope — is walked page by page until the matches
+	// are found. Without that, a needle applied only to the first 100 rows
+	// answered "no matches" for any repository outside the 100 most recently
+	// active ones, and the picker is a closed list with no way to type the path
+	// in by hand.
+	Q *string
+}
+
 // DevWorkstationsScm groups the dev workstations scm operations of the Hyperfluid API.
 type DevWorkstationsScm struct {
 	client *Client
@@ -53,6 +70,46 @@ func (a *DevWorkstationsScm) ListDevScmBranches(ctx context.Context, secretID uu
 // ListDevScmRepositories sends GET /api/dev/scm/{secret_id}/repositories.
 func (a *DevWorkstationsScm) ListDevScmRepositories(ctx context.Context, secretID uuid.UUID, options *DevWorkstationsScmListDevScmRepositoriesOptions, opts ...RequestOption) ([]ScmRepository, error) {
 	req := newRequest(http.MethodGet, "/api/dev/scm/{secret_id}/repositories", opts)
+	req.SetStyledPathParam("secret_id", secretID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"401": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Q != nil {
+		req.SetQueryParam("q", *options.Q)
+	}
+	var out []ScmRepository
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListScmBranches sends GET /api/v1/scm/{secret_id}/branches.
+func (a *DevWorkstationsScm) ListScmBranches(ctx context.Context, secretID uuid.UUID, repo string, opts ...RequestOption) ([]ScmBranch, error) {
+	req := newRequest(http.MethodGet, "/api/v1/scm/{secret_id}/branches", opts)
+	req.SetStyledPathParam("secret_id", secretID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"401": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetQueryParam("repo", repo)
+	var out []ScmBranch
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListScmRepositories sends GET /api/v1/scm/{secret_id}/repositories.
+func (a *DevWorkstationsScm) ListScmRepositories(ctx context.Context, secretID uuid.UUID, options *DevWorkstationsScmListScmRepositoriesOptions, opts ...RequestOption) ([]ScmRepository, error) {
+	req := newRequest(http.MethodGet, "/api/v1/scm/{secret_id}/repositories", opts)
 	req.SetStyledPathParam("secret_id", secretID, "simple", false)
 	req.errors = errorSchemas{
 		"400": errorSchema[APIErrorBody],

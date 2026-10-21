@@ -34,7 +34,11 @@ func (v *GroupMember) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "principal_id", "principal_name", "principal_type")
+	fields, err := objectFields(data, "GroupMember", "principal_id", "principal_name", "principal_type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "principal_id", "principal_name", "principal_type")
 	return nil
 }
 

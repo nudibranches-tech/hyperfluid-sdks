@@ -46,7 +46,11 @@ func (v *BifrostOverviewResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "distinct_principals", "distinct_tables", "end", "error_rate", "p50_duration_ms", "p95_duration_ms", "p99_duration_ms", "range", "start", "total_bytes", "total_queries", "total_rows")
+	fields, err := objectFields(data, "BifrostOverviewResponse", "distinct_principals", "distinct_tables", "end", "error_rate", "range", "start", "total_queries")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "distinct_principals", "distinct_tables", "end", "error_rate", "p50_duration_ms", "p95_duration_ms", "p99_duration_ms", "range", "start", "total_bytes", "total_queries", "total_rows")
 	return nil
 }
 

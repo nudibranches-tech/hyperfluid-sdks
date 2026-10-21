@@ -4,6 +4,7 @@ package hyperfluid
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 
 	"github.com/google/uuid"
@@ -20,6 +21,11 @@ type LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions struct {
 // LlmCredits groups the llm credits operations of the Hyperfluid API.
 type LlmCredits struct {
 	client *Client
+}
+
+// Budgets returns the budgets API.
+func (a *LlmCredits) Budgets() *LlmCreditsBudgets {
+	return &LlmCreditsBudgets{client: a.client}
 }
 
 // ListOrganizationSapienceCredits sends GET /api/v1/organizations/{organization_id}/sapience/credits.
@@ -41,61 +47,6 @@ func (a *LlmCredits) ListOrganizationSapienceCredits(ctx context.Context, organi
 	return &out, nil
 }
 
-// ListOrganizationSapienceCreditsBudgets sends GET /api/v1/organizations/{organization_id}/sapience/credits/budgets.
-//
-// Every ceiling in force for this organization: its own, and its keys'.
-func (a *LlmCredits) ListOrganizationSapienceCreditsBudgets(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*CreditBudgetsResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/credits/budgets", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-	}
-	var out CreditBudgetsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// UpdateOrganizationSapienceCreditsBudgets sends PUT /api/v1/organizations/{organization_id}/sapience/credits/budgets.
-//
-// Set a ceiling on one API key.
-//
-// Refused when it exceeds the organization's own ceiling for the same window:
-// a key that could out-spend its organization would make the platform's
-// ceiling a suggestion.
-func (a *LlmCredits) UpdateOrganizationSapienceCreditsBudgets(ctx context.Context, organizationID uuid.UUID, setKeyBudgetBody SetKeyBudgetBody, opts ...RequestOption) (*SpendBudget, error) {
-	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/sapience/credits/budgets", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(setKeyBudgetBody)
-	var out SpendBudget
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteOrganizationSapienceCreditBudget sends DELETE /api/v1/organizations/{organization_id}/sapience/credits/budgets/{budget_id}.
-//
-// Remove a ceiling.
-//
-// Only the organization's own rows: a platform-set ceiling bounds our
-// exposure and is not the tenant's to delete.
-func (a *LlmCredits) DeleteOrganizationSapienceCreditBudget(ctx context.Context, organizationID uuid.UUID, budgetID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/sapience/credits/budgets/{budget_id}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("budget_id", budgetID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
-}
-
 // RetrieveOrganizationSapienceCreditsByModel sends GET /api/v1/organizations/{organization_id}/sapience/credits/by-model.
 //
 // Where the credits went, by model.
@@ -112,10 +63,8 @@ func (a *LlmCredits) RetrieveOrganizationSapienceCreditsByModel(ctx context.Cont
 	return &out, nil
 }
 
-// RetrieveOrganizationSapienceCreditsLedger sends GET /api/v1/organizations/{organization_id}/sapience/credits/ledger.
-//
-// The statement, newest first.
-func (a *LlmCredits) RetrieveOrganizationSapienceCreditsLedger(ctx context.Context, organizationID uuid.UUID, options *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions, opts ...RequestOption) (*CreditLedgerResponse, error) {
+// fetchRetrieveOrganizationSapienceCreditsLedger sends GET /api/v1/organizations/{organization_id}/sapience/credits/ledger and decodes the response, for [LlmCredits.RetrieveOrganizationSapienceCreditsLedger].
+func (a *LlmCredits) fetchRetrieveOrganizationSapienceCreditsLedger(ctx context.Context, organizationID uuid.UUID, options *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions, opts ...RequestOption) (*CreditLedgerResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/credits/ledger", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
@@ -132,4 +81,80 @@ func (a *LlmCredits) RetrieveOrganizationSapienceCreditsLedger(ctx context.Conte
 		return nil, err
 	}
 	return &out, nil
+}
+
+// LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage is a page of [LlmCredits.RetrieveOrganizationSapienceCreditsLedger]. It embeds the
+// decoded [CreditLedgerResponse], promoting its fields, with the Items of the page; a field
+// named like a page member stays reachable through the embedded CreditLedgerResponse.
+type LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage struct {
+	CreditLedgerResponse
+
+	// Items holds the items of this page.
+	Items []CreditLedgerLine
+
+	next func(ctx context.Context) (*LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage, error)
+}
+
+// HasNextPage reports whether another page follows this one.
+func (p *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage) HasNextPage() bool {
+	return p != nil && p.next != nil
+}
+
+// NextPage fetches the page after this one. It returns nil and no error after
+// the last page.
+func (p *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage) NextPage(ctx context.Context) (*LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage, error) {
+	if !p.HasNextPage() {
+		return nil, nil
+	}
+	return p.next(ctx)
+}
+
+// MarshalJSON encodes the CreditLedgerResponse of the page, as received.
+func (p LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage) MarshalJSON() ([]byte, error) {
+	return json.Marshal(&p.CreditLedgerResponse)
+}
+
+func (p *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage) pageItems() []CreditLedgerLine {
+	return p.Items
+}
+
+// RetrieveOrganizationSapienceCreditsLedger sends GET /api/v1/organizations/{organization_id}/sapience/credits/ledger and returns the first page of results.
+//
+// The statement, newest first.
+//
+// [LlmCredits.RetrieveOrganizationSapienceCreditsLedgerAutoPaging] iterates over every item instead.
+func (a *LlmCredits) RetrieveOrganizationSapienceCreditsLedger(ctx context.Context, organizationID uuid.UUID, options *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions, opts ...RequestOption) (*LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage, error) {
+	var params LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions
+	if options != nil {
+		params = *options
+	}
+	resp, err := a.fetchRetrieveOrganizationSapienceCreditsLedger(ctx, organizationID, &params, opts...)
+	if err != nil {
+		return nil, err
+	}
+	page := &LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage{CreditLedgerResponse: *resp, Items: resp.Lines}
+	if len(page.Items) == 0 {
+		return page, nil
+	}
+	var next int64
+	if params.Offset != nil {
+		next = *params.Offset
+	}
+	next += int64(len(page.Items))
+	if reached(next, resp.Total) {
+		return page, nil
+	}
+	params.Offset = &next
+	page.next = func(ctx context.Context) (*LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage, error) {
+		return a.RetrieveOrganizationSapienceCreditsLedger(ctx, organizationID, &params, opts...)
+	}
+	return page, nil
+}
+
+// RetrieveOrganizationSapienceCreditsLedgerAutoPaging iterates over every item of [LlmCredits.RetrieveOrganizationSapienceCreditsLedger], fetching
+// further pages on demand.
+func (a *LlmCredits) RetrieveOrganizationSapienceCreditsLedgerAutoPaging(ctx context.Context, organizationID uuid.UUID, options *LlmCreditsRetrieveOrganizationSapienceCreditsLedgerOptions, opts ...RequestOption) *AutoPager[CreditLedgerLine] {
+	return newAutoPager[CreditLedgerLine](ctx, func(ctx context.Context) (*LlmCreditsRetrieveOrganizationSapienceCreditsLedgerPage, error) {
+		return a.RetrieveOrganizationSapienceCreditsLedger(ctx, organizationID, options, opts...)
+	})
 }

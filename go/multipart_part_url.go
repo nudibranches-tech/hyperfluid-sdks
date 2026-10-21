@@ -21,7 +21,11 @@ func (v *MultipartPartURL) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "part_number", "upload_url")
+	fields, err := objectFields(data, "MultipartPartURL", "part_number", "upload_url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "part_number", "upload_url")
 	return nil
 }
 

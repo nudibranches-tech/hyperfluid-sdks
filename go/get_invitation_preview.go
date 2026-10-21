@@ -16,6 +16,7 @@ type GetInvitationPreview struct {
 func (a *GetInvitationPreview) PreviewInvitation(ctx context.Context, token string, opts ...RequestOption) (*InvitationPreview, error) {
 	req := newRequest(http.MethodGet, "/api/v1/invitations/{token}/preview", opts)
 	req.SetPathParam("token", token)
+	req.SetSecurity([][]string{})
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],

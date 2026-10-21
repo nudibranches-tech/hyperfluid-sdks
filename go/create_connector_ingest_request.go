@@ -45,7 +45,11 @@ func (v *CreateConnectorIngestRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "connector_slug", "data_container_id", "params", "pipeline", "schema_name", "table_name")
+	fields, err := objectFields(data, "CreateConnectorIngestRequest", "connector_slug", "data_container_id", "params", "pipeline", "schema_name", "table_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "connector_slug", "data_container_id", "params", "pipeline", "schema_name", "table_name")
 	return nil
 }
 

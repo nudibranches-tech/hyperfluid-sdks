@@ -23,7 +23,11 @@ func (v *CreateOrganizationRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "name", "quota_profile_slug", "slug")
+	fields, err := objectFields(data, "CreateOrganizationRequestBody", "name", "slug")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "name", "quota_profile_slug", "slug")
 	return nil
 }
 

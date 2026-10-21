@@ -25,7 +25,11 @@ func (v *AirflowConnectionConditionResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "message", "reason", "status", "type_")
+	fields, err := objectFields(data, "AirflowConnectionConditionResponse", "status", "type_")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "message", "reason", "status", "type_")
 	return nil
 }
 

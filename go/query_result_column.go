@@ -21,7 +21,11 @@ func (v *QueryResultColumn) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_type", "name")
+	fields, err := objectFields(data, "QueryResultColumn", "data_type", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_type", "name")
 	return nil
 }
 

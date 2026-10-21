@@ -29,7 +29,11 @@ func (v *AuthzBreakGlassUsedLog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "action", "resource_hrn", "subject")
+	fields, err := objectFields(data, "AuthzBreakGlassUsedLog", "action", "resource_hrn", "subject")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "action", "resource_hrn", "subject")
 	return nil
 }
 

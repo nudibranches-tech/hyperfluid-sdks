@@ -55,7 +55,11 @@ func (v *NextflowRunTaskResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "exit_code", "finished_at", "message", "name", "node", "phase", "process", "reason", "started_at", "task_name")
+	fields, err := objectFields(data, "NextflowRunTaskResponse", "name", "phase")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "exit_code", "finished_at", "message", "name", "node", "phase", "process", "reason", "started_at", "task_name")
 	return nil
 }
 

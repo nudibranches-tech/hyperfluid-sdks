@@ -48,7 +48,11 @@ func (v *ResourceLogsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "end", "entries", "histogram", "limit", "range", "resource_id", "resource_type", "sources", "start", "truncated")
+	fields, err := objectFields(data, "ResourceLogsResponse", "end", "entries", "histogram", "limit", "range", "resource_id", "resource_type", "sources", "start", "truncated")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "end", "entries", "histogram", "limit", "range", "resource_id", "resource_type", "sources", "start", "truncated")
 	return nil
 }
 

@@ -19,7 +19,11 @@ func (v *AccessCheckRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "checks")
+	fields, err := objectFields(data, "AccessCheckRequestBody", "checks")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "checks")
 	return nil
 }
 

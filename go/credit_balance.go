@@ -36,7 +36,11 @@ func (v *CreditBalance) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "balance_micro_credits", "lifetime_granted_micro_credits", "organization_id", "updated_at")
+	fields, err := objectFields(data, "CreditBalance", "balance_micro_credits", "lifetime_granted_micro_credits", "organization_id", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "balance_micro_credits", "lifetime_granted_micro_credits", "organization_id", "updated_at")
 	return nil
 }
 

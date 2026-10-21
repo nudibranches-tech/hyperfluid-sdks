@@ -37,7 +37,11 @@ func (v *AppliedProposal) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "link_types_created", "link_types_skipped", "object_types_created", "object_types_skipped", "properties_created", "properties_skipped")
+	fields, err := objectFields(data, "AppliedProposal", "link_types_created", "link_types_skipped", "object_types_created", "object_types_skipped", "properties_created", "properties_skipped")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "link_types_created", "link_types_skipped", "object_types_created", "object_types_skipped", "properties_created", "properties_skipped")
 	return nil
 }
 

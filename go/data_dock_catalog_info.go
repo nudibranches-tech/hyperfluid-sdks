@@ -38,7 +38,11 @@ func (v *DataDockCatalogInfo) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "kind", "message", "name", "phase")
+	fields, err := objectFields(data, "DataDockCatalogInfo", "kind", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "kind", "message", "name", "phase")
 	return nil
 }
 

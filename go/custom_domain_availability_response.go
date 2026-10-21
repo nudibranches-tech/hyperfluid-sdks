@@ -40,7 +40,11 @@ func (v *CustomDomainAvailabilityResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "available", "dns_record", "fqdn", "holder", "ownership_verified", "reason", "required_apex", "verified_by_apex")
+	fields, err := objectFields(data, "CustomDomainAvailabilityResponse", "available", "fqdn", "ownership_verified")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "available", "dns_record", "fqdn", "holder", "ownership_verified", "reason", "required_apex", "verified_by_apex")
 	return nil
 }
 

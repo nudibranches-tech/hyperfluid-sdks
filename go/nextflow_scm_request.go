@@ -30,7 +30,11 @@ func (v *NextflowScmRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "platform", "server", "token_secret", "user")
+	fields, err := objectFields(data, "NextflowScmRequest", "platform", "token_secret")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "platform", "server", "token_secret", "user")
 	return nil
 }
 

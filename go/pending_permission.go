@@ -40,7 +40,11 @@ func (v *PendingPermission) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "action", "id", "resources", "session_id")
+	fields, err := objectFields(data, "PendingPermission", "action", "id", "resources", "session_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "action", "id", "resources", "session_id")
 	return nil
 }
 

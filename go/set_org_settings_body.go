@@ -19,7 +19,11 @@ func (v *SetOrgSettingsBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "scan_interval_hours")
+	fields, err := objectFields(data, "SetOrgSettingsBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "scan_interval_hours")
 	return nil
 }
 

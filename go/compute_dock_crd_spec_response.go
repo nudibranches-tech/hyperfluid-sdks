@@ -43,7 +43,11 @@ func (v *ComputeDockCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "accounting_enabled", "auto_suspend_enabled", "auto_suspend_idle_minutes", "enabled", "engine", "home_size", "home_storage_class", "login_enabled", "login_replicas", "partitions", "rest_api_enabled", "rest_api_replicas", "version")
+	fields, err := objectFields(data, "ComputeDockCrdSpecResponse", "accounting_enabled", "auto_suspend_enabled", "enabled", "engine", "home_size", "login_enabled", "login_replicas", "partitions", "rest_api_enabled", "rest_api_replicas")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "accounting_enabled", "auto_suspend_enabled", "auto_suspend_idle_minutes", "enabled", "engine", "home_size", "home_storage_class", "login_enabled", "login_replicas", "partitions", "rest_api_enabled", "rest_api_replicas", "version")
 	return nil
 }
 

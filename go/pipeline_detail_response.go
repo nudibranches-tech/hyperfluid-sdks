@@ -48,7 +48,11 @@ func (v *PipelineDetailResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "destination_prefix", "groups", "harbor_id", "id", "name", "schedule", "status", "suspended", "type")
+	fields, err := objectFields(data, "PipelineDetailResponse", "created_at", "groups", "harbor_id", "id", "name", "schedule", "status", "suspended", "type")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "destination_prefix", "groups", "harbor_id", "id", "name", "schedule", "status", "suspended", "type")
 	return nil
 }
 

@@ -69,7 +69,11 @@ func (v *ServiceAccount) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "description", "enabled", "iam_sa_client_id", "iam_sa_credentials_path", "iam_sa_id", "iam_sa_subject", "id", "managed_by_resource_id", "managed_by_resource_type", "name", "organization_id", "public_client", "updated_at")
+	fields, err := objectFields(data, "ServiceAccount", "created_at", "enabled", "iam_sa_client_id", "iam_sa_credentials_path", "iam_sa_id", "id", "name", "organization_id", "public_client", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "description", "enabled", "iam_sa_client_id", "iam_sa_credentials_path", "iam_sa_id", "iam_sa_subject", "id", "managed_by_resource_id", "managed_by_resource_type", "name", "organization_id", "public_client", "updated_at")
 	return nil
 }
 

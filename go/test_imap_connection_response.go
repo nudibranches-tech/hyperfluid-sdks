@@ -21,7 +21,11 @@ func (v *TestImapConnectionResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "message", "success")
+	fields, err := objectFields(data, "TestImapConnectionResponse", "message", "success")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "message", "success")
 	return nil
 }
 

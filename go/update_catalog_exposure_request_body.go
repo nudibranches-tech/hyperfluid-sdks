@@ -23,7 +23,11 @@ func (v *UpdateCatalogExposureRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "exposure_mode", "tables")
+	fields, err := objectFields(data, "UpdateCatalogExposureRequestBody", "exposure_mode")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "exposure_mode", "tables")
 	return nil
 }
 

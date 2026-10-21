@@ -31,7 +31,11 @@ func (v *CustomFlavorBoundsDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "cpu_max", "cpu_min", "disk_max", "disk_min", "memory_max", "memory_min")
+	fields, err := objectFields(data, "CustomFlavorBoundsDto", "cpu_max", "cpu_min", "disk_max", "disk_min", "memory_max", "memory_min")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "cpu_max", "cpu_min", "disk_max", "disk_min", "memory_max", "memory_min")
 	return nil
 }
 

@@ -33,7 +33,11 @@ func (v *DestinationConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_id", "data_dock_id", "prefix")
+	fields, err := objectFields(data, "DestinationConfig", "bucket_id", "data_dock_id", "prefix")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_id", "data_dock_id", "prefix")
 	return nil
 }
 

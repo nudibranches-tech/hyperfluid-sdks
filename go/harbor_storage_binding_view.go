@@ -11,7 +11,8 @@ import (
 type HarborStorageBindingView struct {
 	// Full set of `.status.conditions` from the HarborStorageBinding CRD,
 	// surfaced to the UI so operators can see per-subsystem state
-	// (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady).
+	// (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady,
+	// OwnerIamCapsRevoked).
 	Conditions []ConditionView `json:"conditions,omitempty"`
 
 	HarborSlug string `json:"harbor_slug"`
@@ -58,7 +59,11 @@ func (v *HarborStorageBindingView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "conditions", "harbor_slug", "last_message", "last_transition_time", "name", "namespace", "owner_credentials_secret_ref", "owner_user_ensured", "quota_gb", "ready", "rgw_user", "sts_role_arn", "tenant", "tenant_ensured", "zone_id")
+	fields, err := objectFields(data, "HarborStorageBindingView", "harbor_slug", "name", "namespace", "owner_user_ensured", "quota_gb", "ready", "tenant", "tenant_ensured", "zone_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "conditions", "harbor_slug", "last_message", "last_transition_time", "name", "namespace", "owner_credentials_secret_ref", "owner_user_ensured", "quota_gb", "ready", "rgw_user", "sts_role_arn", "tenant", "tenant_ensured", "zone_id")
 	return nil
 }
 

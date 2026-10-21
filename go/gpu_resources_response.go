@@ -24,7 +24,11 @@ func (v *GpuResourcesResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "nodes", "summary")
+	fields, err := objectFields(data, "GpuResourcesResponse", "nodes", "summary")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "nodes", "summary")
 	return nil
 }
 

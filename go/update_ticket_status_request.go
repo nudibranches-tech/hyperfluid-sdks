@@ -23,7 +23,11 @@ func (v *UpdateTicketStatusRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "status")
+	fields, err := objectFields(data, "UpdateTicketStatusRequest", "status")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "status")
 	return nil
 }
 

@@ -29,7 +29,11 @@ func (v *BifrostFeatureStatusResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "full_text_search_enabled", "graphql_enabled", "mcp_enabled", "openapi_enabled", "postgresql_enabled", "vector_search_enabled")
+	fields, err := objectFields(data, "BifrostFeatureStatusResponse", "full_text_search_enabled", "graphql_enabled", "mcp_enabled", "openapi_enabled", "postgresql_enabled", "vector_search_enabled")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "full_text_search_enabled", "graphql_enabled", "mcp_enabled", "openapi_enabled", "postgresql_enabled", "vector_search_enabled")
 	return nil
 }
 

@@ -35,7 +35,11 @@ func (v *ComputeDockPartitionStatus) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "name", "ready_nodes", "total_nodes")
+	fields, err := objectFields(data, "ComputeDockPartitionStatus", "name", "ready_nodes", "total_nodes")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "name", "ready_nodes", "total_nodes")
 	return nil
 }
 

@@ -26,7 +26,11 @@ func (v *BifrostTopRowDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "key", "queries", "rows")
+	fields, err := objectFields(data, "BifrostTopRowDto", "key", "queries")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "key", "queries", "rows")
 	return nil
 }
 

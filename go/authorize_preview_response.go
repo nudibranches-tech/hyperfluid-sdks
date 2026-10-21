@@ -35,7 +35,11 @@ func (v *AuthorizePreviewResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "handoff_url")
+	fields, err := objectFields(data, "AuthorizePreviewResponse")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "handoff_url")
 	return nil
 }
 

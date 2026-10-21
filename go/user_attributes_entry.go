@@ -29,7 +29,11 @@ func (v *UserAttributesEntry) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "attributes", "user_id")
+	fields, err := objectFields(data, "UserAttributesEntry", "attributes", "user_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "attributes", "user_id")
 	return nil
 }
 

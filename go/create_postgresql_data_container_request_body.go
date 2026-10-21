@@ -32,7 +32,11 @@ func (v *CreatePostgresqlDataContainerRequestBody) UnmarshalJSON(data []byte) er
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_dock_id", "managed_postgresql_user_id", "name")
+	fields, err := objectFields(data, "CreatePostgresqlDataContainerRequestBody", "data_dock_id", "managed_postgresql_user_id", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_dock_id", "managed_postgresql_user_id", "name")
 	return nil
 }
 

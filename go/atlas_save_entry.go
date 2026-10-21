@@ -35,7 +35,11 @@ func (v *AtlasSaveEntry) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "body", "doc_id", "doc_ids", "expected_revision", "kind", "section_id", "status", "title", "visibility")
+	fields, err := objectFields(data, "AtlasSaveEntry", "expected_revision", "kind")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "body", "doc_id", "doc_ids", "expected_revision", "kind", "section_id", "status", "title", "visibility")
 	return nil
 }
 

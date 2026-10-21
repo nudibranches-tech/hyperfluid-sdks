@@ -43,7 +43,11 @@ func (v *AlertRuleBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "comparator", "critical_value", "enabled", "for_seconds", "panel_id", "resource_kind", "resource_name", "resource_ref", "warning_value")
+	fields, err := objectFields(data, "AlertRuleBody", "comparator", "panel_id", "resource_kind", "resource_name", "resource_ref")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "comparator", "critical_value", "enabled", "for_seconds", "panel_id", "resource_kind", "resource_name", "resource_ref", "warning_value")
 	return nil
 }
 

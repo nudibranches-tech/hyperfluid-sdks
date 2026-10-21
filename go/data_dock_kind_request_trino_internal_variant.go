@@ -22,7 +22,11 @@ func (v *DataDockKindRequestTrinoInternalVariant) UnmarshalJSON(data []byte) err
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "content", "type")
+	fields, err := objectFields(data, "DataDockKindRequestTrinoInternalVariant", "content")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "content", "type")
 	return nil
 }
 

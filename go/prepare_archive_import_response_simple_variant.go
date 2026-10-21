@@ -26,7 +26,11 @@ func (v *PrepareArchiveImportResponseSimpleVariant) UnmarshalJSON(data []byte) e
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "file_path", "upload_type", "upload_url")
+	fields, err := objectFields(data, "PrepareArchiveImportResponseSimpleVariant", "file_path", "upload_url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "file_path", "upload_type", "upload_url")
 	return nil
 }
 

@@ -19,7 +19,11 @@ func (v *CliVersionResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "version")
+	fields, err := objectFields(data, "CliVersionResponse", "version")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "version")
 	return nil
 }
 

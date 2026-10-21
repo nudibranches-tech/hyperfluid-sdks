@@ -27,7 +27,11 @@ func (v *UpdateOrgSecuritySettingsBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "office_hours_enabled", "office_hours_end_utc", "office_hours_start_utc", "zero_trust_mode")
+	fields, err := objectFields(data, "UpdateOrgSecuritySettingsBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "office_hours_enabled", "office_hours_end_utc", "office_hours_start_utc", "zero_trust_mode")
 	return nil
 }
 

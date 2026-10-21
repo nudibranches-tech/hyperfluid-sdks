@@ -26,7 +26,6 @@ type UnifiedCatalog struct {
 // Get unified catalog of all tables from Trino DataDocks
 func (a *UnifiedCatalog) Retrieve(ctx context.Context, options *UnifiedCatalogRetrieveOptions, opts ...RequestOption) (*UnifiedCatalogResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/unified-catalog", opts)
-	req.SetSecurity([][]string{{"api_key"}})
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 	}

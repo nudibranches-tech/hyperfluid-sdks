@@ -31,7 +31,11 @@ func (v *AssistantRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "model", "question")
+	fields, err := objectFields(data, "AssistantRequest", "question")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "model", "question")
 	return nil
 }
 

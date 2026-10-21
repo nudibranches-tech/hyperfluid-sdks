@@ -21,7 +21,11 @@ func (v *TrinoCatalog) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "catalog_name", "schemas")
+	fields, err := objectFields(data, "TrinoCatalog", "catalog_name", "schemas")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "catalog_name", "schemas")
 	return nil
 }
 

@@ -23,7 +23,11 @@ func (v *SetOrganizationLogsRetentionRequestBody) UnmarshalJSON(data []byte) err
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "logs_retention_days")
+	fields, err := objectFields(data, "SetOrganizationLogsRetentionRequestBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "logs_retention_days")
 	return nil
 }
 

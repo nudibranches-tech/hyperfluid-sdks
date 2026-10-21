@@ -21,7 +21,11 @@ func (v *CreateDomainVerificationRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "apex")
+	fields, err := objectFields(data, "CreateDomainVerificationRequestBody", "apex")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "apex")
 	return nil
 }
 

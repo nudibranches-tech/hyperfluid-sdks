@@ -26,7 +26,11 @@ func (v *CopilotTurn) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "content", "role")
+	fields, err := objectFields(data, "CopilotTurn", "content", "role")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "content", "role")
 	return nil
 }
 

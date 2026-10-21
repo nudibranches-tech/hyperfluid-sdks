@@ -31,7 +31,11 @@ func (v *CreateOrganizationPolicyRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "action", "description", "requirements", "resource_id")
+	fields, err := objectFields(data, "CreateOrganizationPolicyRequestBody", "action", "resource_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "action", "description", "requirements", "resource_id")
 	return nil
 }
 

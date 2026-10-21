@@ -25,7 +25,11 @@ func (v *SignalBindingsDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "channel_ids", "signal")
+	fields, err := objectFields(data, "SignalBindingsDto", "channel_ids", "signal")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "channel_ids", "signal")
 	return nil
 }
 

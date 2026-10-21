@@ -30,7 +30,11 @@ func (v *PatchOrgStorageRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "default_per_bucket_quota_gb", "freeze_writes", "rgw_instances", "storage_quota_gb")
+	fields, err := objectFields(data, "PatchOrgStorageRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "default_per_bucket_quota_gb", "freeze_writes", "rgw_instances", "storage_quota_gb")
 	return nil
 }
 

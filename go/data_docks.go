@@ -14,11 +14,17 @@ type DataDocks struct {
 	client *Client
 }
 
+// Catalog returns the catalog API.
+func (a *DataDocks) Catalog() *DataDocksCatalog {
+	return &DataDocksCatalog{client: a.client}
+}
+
 // CreateCrd sends POST /api/v1/data-docks/crd.
 func (a *DataDocks) CreateCrd(ctx context.Context, createDataDockRequestBody CreateDataDockRequestBody, opts ...RequestOption) (*DataDockExternalResponseData, error) {
 	req := newRequest(http.MethodPost, "/api/v1/data-docks/crd", opts)
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createDataDockRequestBody)
@@ -44,32 +50,6 @@ func (a *DataDocks) Update(ctx context.Context, dataDockID uuid.UUID, updateData
 		return nil, err
 	}
 	return &out, nil
-}
-
-// RetrieveCatalog sends GET /api/v1/data-docks/{data_dock_id}/catalog.
-func (a *DataDocks) RetrieveCatalog(ctx context.Context, dataDockID uuid.UUID, opts ...RequestOption) (*TrinoMetadata, error) {
-	req := newRequest(http.MethodGet, "/api/v1/data-docks/{data_dock_id}/catalog", opts)
-	req.SetStyledPathParam("data_dock_id", dataDockID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out TrinoMetadata
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RefreshCatalog sends POST /api/v1/data-docks/{data_dock_id}/catalog/refresh.
-func (a *DataDocks) RefreshCatalog(ctx context.Context, dataDockID uuid.UUID, opts ...RequestOption) error {
-	req := newRequest(http.MethodPost, "/api/v1/data-docks/{data_dock_id}/catalog/refresh", opts)
-	req.SetStyledPathParam("data_dock_id", dataDockID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
 }
 
 // DeleteCrd sends DELETE /api/v1/data-docks/{data_dock_id}/crd.

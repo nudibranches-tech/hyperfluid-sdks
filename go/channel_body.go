@@ -30,7 +30,11 @@ func (v *ChannelBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "enabled", "kind", "name", "recipients", "url")
+	fields, err := objectFields(data, "ChannelBody", "kind", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "enabled", "kind", "name", "recipients", "url")
 	return nil
 }
 

@@ -19,7 +19,11 @@ func (v *CountSecretsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "count")
+	fields, err := objectFields(data, "CountSecretsResponse", "count")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "count")
 	return nil
 }
 

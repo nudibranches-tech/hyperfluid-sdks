@@ -45,7 +45,11 @@ func (v *ServiceAccountCrdConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "client_id", "description", "direct_access_grants_enabled", "enabled", "public_client", "ready", "redirect_uris", "secret_rotation_pending", "service_accounts_enabled", "web_origins")
+	fields, err := objectFields(data, "ServiceAccountCrdConfig", "client_id", "direct_access_grants_enabled", "enabled", "public_client", "ready", "redirect_uris", "secret_rotation_pending", "service_accounts_enabled", "web_origins")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "client_id", "description", "direct_access_grants_enabled", "enabled", "public_client", "ready", "redirect_uris", "secret_rotation_pending", "service_accounts_enabled", "web_origins")
 	return nil
 }
 

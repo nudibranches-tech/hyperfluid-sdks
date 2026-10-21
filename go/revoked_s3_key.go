@@ -34,7 +34,11 @@ func (v *RevokedS3Key) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "also_revoked", "effective_within_seconds", "id", "revoked_at")
+	fields, err := objectFields(data, "RevokedS3Key", "also_revoked", "effective_within_seconds", "id", "revoked_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "also_revoked", "effective_within_seconds", "id", "revoked_at")
 	return nil
 }
 

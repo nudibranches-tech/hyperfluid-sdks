@@ -32,7 +32,11 @@ func (v *WorkstationRepositoryInput) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "provider", "repo_ref", "url")
+	fields, err := objectFields(data, "WorkstationRepositoryInput", "url")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "provider", "repo_ref", "url")
 	return nil
 }
 

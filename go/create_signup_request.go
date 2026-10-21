@@ -19,6 +19,7 @@ type CreateSignupRequest struct {
 // `/signup-requests/{id}/verify`.
 func (a *CreateSignupRequest) CreateSignupRequest(ctx context.Context, createSignupRequestBody CreateSignupRequestBody, opts ...RequestOption) (*CreateSignupRequestResponse, error) {
 	req := newRequest(http.MethodPost, "/api/v1/signup-requests", opts)
+	req.SetSecurity([][]string{})
 	req.errors = errorSchemas{
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],

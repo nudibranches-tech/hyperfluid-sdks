@@ -64,7 +64,11 @@ func (v *RegistryResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "external_endpoint", "harbor_id", "id", "is_ready", "name", "organization_id", "registry_base_domain", "slug", "updated_at")
+	fields, err := objectFields(data, "RegistryResponse", "created_at", "harbor_id", "id", "is_ready", "name", "organization_id", "registry_base_domain", "slug", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "external_endpoint", "harbor_id", "id", "is_ready", "name", "organization_id", "registry_base_domain", "slug", "updated_at")
 	return nil
 }
 

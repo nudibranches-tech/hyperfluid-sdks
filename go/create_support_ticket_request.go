@@ -43,7 +43,11 @@ func (v *CreateSupportTicketRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "body_markdown", "category", "harbor_id", "hyperfluid_version", "priority", "resource_id", "resource_kind", "subject")
+	fields, err := objectFields(data, "CreateSupportTicketRequest", "body_markdown", "subject")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "body_markdown", "category", "harbor_id", "hyperfluid_version", "priority", "resource_id", "resource_kind", "subject")
 	return nil
 }
 

@@ -37,7 +37,11 @@ func (v *CreateLinkTypeRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "api_name", "cardinality", "description", "display_name", "source_object_type_id", "source_property", "target_object_type_id", "target_property")
+	fields, err := objectFields(data, "CreateLinkTypeRequest", "api_name", "cardinality", "display_name", "source_object_type_id", "target_object_type_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "api_name", "cardinality", "description", "display_name", "source_object_type_id", "source_property", "target_object_type_id", "target_property")
 	return nil
 }
 

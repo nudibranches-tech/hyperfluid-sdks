@@ -38,7 +38,11 @@ func (v *DevWorkstationSetupReportResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "exit_code", "finished_at", "message", "outcome", "output_truncated", "script_output", "started_at")
+	fields, err := objectFields(data, "DevWorkstationSetupReportResponse", "outcome", "output_truncated", "script_output")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "exit_code", "finished_at", "message", "outcome", "output_truncated", "script_output", "started_at")
 	return nil
 }
 

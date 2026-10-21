@@ -39,7 +39,11 @@ func (v *TrinoInternalConfig) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "coordinator_cpu", "coordinator_memory", "hash_partition_count", "max_memory_per_node", "query_max_execution_time", "query_max_memory", "task_concurrency", "worker_auto_scaling", "worker_cpu", "worker_memory", "worker_replicas")
+	fields, err := objectFields(data, "TrinoInternalConfig", "worker_replicas")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "coordinator_cpu", "coordinator_memory", "hash_partition_count", "max_memory_per_node", "query_max_execution_time", "query_max_memory", "task_concurrency", "worker_auto_scaling", "worker_cpu", "worker_memory", "worker_replicas")
 	return nil
 }
 

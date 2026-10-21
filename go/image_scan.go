@@ -60,7 +60,11 @@ func (v *ImageScan) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "counts", "created_at", "digest", "error", "id", "registry_id", "report", "repository", "scanned_at", "scanner_version", "severity_max", "status", "trigger", "updated_at")
+	fields, err := objectFields(data, "ImageScan", "counts", "created_at", "digest", "id", "registry_id", "repository", "status", "trigger", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "counts", "created_at", "digest", "error", "id", "registry_id", "report", "repository", "scanned_at", "scanner_version", "severity_max", "status", "trigger", "updated_at")
 	return nil
 }
 

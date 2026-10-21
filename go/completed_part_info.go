@@ -25,7 +25,11 @@ func (v *CompletedPartInfo) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "e_tag", "part_number")
+	fields, err := objectFields(data, "CompletedPartInfo", "e_tag", "part_number")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "e_tag", "part_number")
 	return nil
 }
 

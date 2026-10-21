@@ -23,7 +23,11 @@ func (v *AtlasPersona) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "id", "label", "summary")
+	fields, err := objectFields(data, "AtlasPersona", "id", "label", "summary")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "id", "label", "summary")
 	return nil
 }
 

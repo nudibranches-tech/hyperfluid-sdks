@@ -25,7 +25,11 @@ func (v *ImportAPIExtraFilter) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "field", "value")
+	fields, err := objectFields(data, "ImportAPIExtraFilter", "field", "value")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "field", "value")
 	return nil
 }
 

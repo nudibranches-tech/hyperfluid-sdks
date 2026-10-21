@@ -27,7 +27,11 @@ func (v *Platform) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "arch", "os")
+	fields, err := objectFields(data, "Platform", "arch", "os")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "arch", "os")
 	return nil
 }
 

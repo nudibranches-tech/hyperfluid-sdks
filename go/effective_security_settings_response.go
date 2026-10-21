@@ -12,6 +12,8 @@ type EffectiveSecuritySettingsResponse struct {
 
 	ContextualRestrictionsEnabled bool `json:"contextual_restrictions_enabled"`
 
+	DataAccessBaseline DataAccessBaseline `json:"data_access_baseline"`
+
 	OfficeHoursEnabled bool `json:"office_hours_enabled"`
 
 	OfficeHoursEndUtc *string `json:"office_hours_end_utc,omitempty"`
@@ -45,7 +47,11 @@ func (v *EffectiveSecuritySettingsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "column_label_matching", "contextual_restrictions_enabled", "office_hours_enabled", "office_hours_end_utc", "office_hours_start_utc", "read_only_mode", "rls_enabled_catalogs", "rls_enabled_schemas", "rls_enabled_tables", "rls_label_column", "sensitivity_enforcement", "table_label_matching", "zero_trust_mode")
+	fields, err := objectFields(data, "EffectiveSecuritySettingsResponse", "column_label_matching", "contextual_restrictions_enabled", "data_access_baseline", "office_hours_enabled", "read_only_mode", "rls_enabled_catalogs", "rls_enabled_schemas", "rls_enabled_tables", "rls_label_column", "sensitivity_enforcement", "table_label_matching", "zero_trust_mode")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "column_label_matching", "contextual_restrictions_enabled", "data_access_baseline", "office_hours_enabled", "office_hours_end_utc", "office_hours_start_utc", "read_only_mode", "rls_enabled_catalogs", "rls_enabled_schemas", "rls_enabled_tables", "rls_label_column", "sensitivity_enforcement", "table_label_matching", "zero_trust_mode")
 	return nil
 }
 

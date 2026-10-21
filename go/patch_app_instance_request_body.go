@@ -26,7 +26,11 @@ func (v *PatchAppInstanceRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "description", "tags")
+	fields, err := objectFields(data, "PatchAppInstanceRequestBody")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "description", "tags")
 	return nil
 }
 

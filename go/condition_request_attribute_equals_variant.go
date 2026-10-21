@@ -28,7 +28,11 @@ func (v *ConditionRequestAttributeEqualsVariant) UnmarshalJSON(data []byte) erro
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "key", "kind", "value")
+	fields, err := objectFields(data, "ConditionRequestAttributeEqualsVariant", "key", "value")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "key", "kind", "value")
 	return nil
 }
 

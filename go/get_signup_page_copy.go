@@ -25,6 +25,7 @@ type GetSignupPageCopy struct {
 func (a *GetSignupPageCopy) RetrieveSignupPageCopy(ctx context.Context, locale string, opts ...RequestOption) (*PublicSignupPageCopy, error) {
 	req := newRequest(http.MethodGet, "/api/v1/signup-page-copy/{locale}", opts)
 	req.SetPathParam("locale", locale)
+	req.SetSecurity([][]string{})
 	req.errors = errorSchemas{
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],

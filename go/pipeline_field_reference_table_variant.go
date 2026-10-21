@@ -32,7 +32,11 @@ func (v *PipelineFieldReferenceTableVariant) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "data_container_id", "kind", "schema", "table")
+	fields, err := objectFields(data, "PipelineFieldReferenceTableVariant", "data_container_id", "schema", "table")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "data_container_id", "kind", "schema", "table")
 	return nil
 }
 

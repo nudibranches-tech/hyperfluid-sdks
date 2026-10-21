@@ -19,6 +19,7 @@ type OpenData struct {
 // Same pattern as `handle_get_console_config`.
 func (a *OpenData) RetrieveCatalog(ctx context.Context, opts ...RequestOption) (*OpenDataCatalogResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/open-data/catalog", opts)
+	req.SetSecurity([][]string{})
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 	}
@@ -35,6 +36,7 @@ func (a *OpenData) RetrieveCatalog(ctx context.Context, opts ...RequestOption) (
 // No auth required — this is static public metadata.
 func (a *OpenData) ListConnectors(ctx context.Context, opts ...RequestOption) (*ListConnectorsResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/opendata/connectors", opts)
+	req.SetSecurity([][]string{})
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],

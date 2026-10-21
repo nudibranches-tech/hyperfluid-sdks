@@ -4,6 +4,9 @@ package hyperfluid
 
 // RescanScope is one of [AllRescanScopeValues], or a value this SDK version
 // does not know.
+//
+// What an organization-scoped rescan may target. Every scope is bounded by
+// the caller's organization.
 type RescanScope string
 
 // Known values of RescanScope.

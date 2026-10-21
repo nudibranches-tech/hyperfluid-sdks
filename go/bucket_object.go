@@ -27,7 +27,11 @@ func (v *BucketObject) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "etag", "key", "last_modified", "size", "storage_class")
+	fields, err := objectFields(data, "BucketObject", "key", "last_modified", "size")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "etag", "key", "last_modified", "size", "storage_class")
 	return nil
 }
 

@@ -29,7 +29,11 @@ func (v *DevWorkstationStatusResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "message", "phase", "pod_name", "pod_namespace", "template_ref")
+	fields, err := objectFields(data, "DevWorkstationStatusResponse", "phase")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "message", "phase", "pod_name", "pod_namespace", "template_ref")
 	return nil
 }
 

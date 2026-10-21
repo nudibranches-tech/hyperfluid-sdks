@@ -25,7 +25,11 @@ func (v *AccessCheckResult) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "action", "allowed", "resource_id")
+	fields, err := objectFields(data, "AccessCheckResult", "action", "allowed", "resource_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "action", "allowed", "resource_id")
 	return nil
 }
 

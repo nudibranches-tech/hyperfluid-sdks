@@ -34,7 +34,11 @@ func (v *GcStatusResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "last_gc_result", "last_gc_time", "schedule", "suspended")
+	fields, err := objectFields(data, "GcStatusResponse", "schedule", "suspended")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "last_gc_result", "last_gc_time", "schedule", "suspended")
 	return nil
 }
 

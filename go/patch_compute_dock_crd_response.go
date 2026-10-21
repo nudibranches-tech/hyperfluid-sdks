@@ -27,7 +27,11 @@ func (v *PatchComputeDockCrdResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "orphaned_partitions")
+	fields, err := objectFields(data, "PatchComputeDockCrdResponse", "orphaned_partitions")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "orphaned_partitions")
 	return nil
 }
 

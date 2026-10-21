@@ -50,7 +50,11 @@ func (v *BifrostEventDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bytes_scanned", "data_dock_id", "duration_ms", "error_type", "principal_id", "principal_name", "principal_type", "protocol", "query_fingerprint", "query_id", "rows_returned", "status", "table", "ts")
+	fields, err := objectFields(data, "BifrostEventDto", "ts")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bytes_scanned", "data_dock_id", "duration_ms", "error_type", "principal_id", "principal_name", "principal_type", "protocol", "query_fingerprint", "query_id", "rows_returned", "status", "table", "ts")
 	return nil
 }
 

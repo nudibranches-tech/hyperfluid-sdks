@@ -59,7 +59,11 @@ func (v *GpuNodeView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "allocatable", "allocated", "capacity", "consumers", "free", "gpu_resource_key", "last_observed", "node_name", "product_name", "schedulable", "taints", "vendor", "vram_per_device")
+	fields, err := objectFields(data, "GpuNodeView", "allocatable", "allocated", "capacity", "consumers", "free", "gpu_resource_key", "node_name", "schedulable", "taints")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "allocatable", "allocated", "capacity", "consumers", "free", "gpu_resource_key", "last_observed", "node_name", "product_name", "schedulable", "taints", "vendor", "vram_per_device")
 	return nil
 }
 

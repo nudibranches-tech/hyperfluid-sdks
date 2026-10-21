@@ -68,7 +68,11 @@ func (v *ManagedPostgresqlBackupResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "backup_id", "backup_name", "cnpg_backup_name", "conditions", "created_at", "error", "harbor_id", "id", "managed_postgresql_id", "method", "name", "organization_id", "origin", "phase", "scheduled_backup_name", "size_bytes", "slug", "started_at", "stopped_at", "target", "updated_at")
+	fields, err := objectFields(data, "ManagedPostgresqlBackupResponse", "created_at", "harbor_id", "id", "managed_postgresql_id", "method", "name", "organization_id", "origin", "phase", "slug", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "backup_id", "backup_name", "cnpg_backup_name", "conditions", "created_at", "error", "harbor_id", "id", "managed_postgresql_id", "method", "name", "organization_id", "origin", "phase", "scheduled_backup_name", "size_bytes", "slug", "started_at", "stopped_at", "target", "updated_at")
 	return nil
 }
 

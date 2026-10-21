@@ -51,18 +51,6 @@ func TestSecurity_DeleteContextualRestriction(t *testing.T) {
 	expect(t, requests, "DELETE /api/v1/contextual-restrictions/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
 
-func TestSecurity_GetDataDockSecuritySettingsHandler(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"column_label_matching":false,"contextual_restrictions_enabled":true,"created_at":"2023-12-31T23:59:59.999-05:30","data_dock_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","read_only_mode":true,"rls_enabled_catalogs":["sample"],"rls_enabled_schemas":["sample"],"rls_enabled_tables":["sample"],"rls_label_column":"sample","sensitivity_enforcement":false,"table_label_matching":true,"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
-	call(t, client.Security().GetDataDockSecuritySettingsHandler, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/security/settings")
-}
-
-func TestSecurity_UpdateDataDockSecuritySettingsHandler(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"column_label_matching":false,"contextual_restrictions_enabled":true,"created_at":"2023-12-31T23:59:59.999-05:30","data_dock_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","read_only_mode":true,"rls_enabled_catalogs":["sample"],"rls_enabled_schemas":["sample"],"rls_enabled_tables":["sample"],"rls_label_column":"sample","sensitivity_enforcement":false,"table_label_matching":true,"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
-	call(t, client.Security().UpdateDataDockSecuritySettingsHandler, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateDataDockSecuritySettingsBody](t, `{}`))
-	expect(t, requests, "PUT /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/security/settings")
-}
-
 func TestSecurity_ListOrgContextProviders(t *testing.T) {
 	client, requests := mock(200, "application/json", `{"providers":[{"created_at":"2023-12-31T23:59:59.999-05:30","enabled":false,"id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","provider_type":"sample","sync_interval_seconds":-2147483648,"updated_at":"2023-12-31T23:59:59.999-05:30"}]}`)
 	call(t, client.Security().ListOrgContextProviders, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
@@ -88,21 +76,9 @@ func TestSecurity_CreateOrgContextualRestriction(t *testing.T) {
 }
 
 func TestSecurity_RetrieveEffective(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"column_label_matching":false,"contextual_restrictions_enabled":true,"office_hours_enabled":false,"read_only_mode":true,"rls_enabled_catalogs":["sample"],"rls_enabled_schemas":["sample"],"rls_enabled_tables":["sample"],"rls_label_column":"sample","sensitivity_enforcement":false,"table_label_matching":true,"zero_trust_mode":false}`)
+	client, requests := mock(200, "application/json", `{"column_label_matching":false,"contextual_restrictions_enabled":true,"data_access_baseline":"all","office_hours_enabled":true,"read_only_mode":false,"rls_enabled_catalogs":["sample"],"rls_enabled_schemas":["sample"],"rls_enabled_tables":["sample"],"rls_label_column":"sample","sensitivity_enforcement":true,"table_label_matching":false,"zero_trust_mode":false}`)
 	call(t, client.Security().RetrieveEffective, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6/security/effective")
-}
-
-func TestSecurity_GetOrgSecuritySettingsHandler(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","office_hours_enabled":true,"organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00","zero_trust_mode":false}`)
-	call(t, client.Security().GetOrgSecuritySettingsHandler, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
-	expect(t, requests, "GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/security/settings")
-}
-
-func TestSecurity_UpdateOrgSecuritySettingsHandler(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","office_hours_enabled":true,"organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00","zero_trust_mode":false}`)
-	call(t, client.Security().UpdateOrgSecuritySettingsHandler, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateOrgSecuritySettingsBody](t, `{}`))
-	expect(t, requests, "PUT /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/security/settings")
 }
 
 func TestSecurity_RetrieveOrgUserContext(t *testing.T) {

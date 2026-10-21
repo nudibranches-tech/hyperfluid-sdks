@@ -27,7 +27,11 @@ func (v *ModelUsage) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "input_tokens", "model", "output_tokens", "request_count")
+	fields, err := objectFields(data, "ModelUsage", "input_tokens", "model", "output_tokens", "request_count")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "input_tokens", "model", "output_tokens", "request_count")
 	return nil
 }
 

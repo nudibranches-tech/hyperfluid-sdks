@@ -12,6 +12,12 @@ type PatchHfBucketRequest struct {
 	// New per-bucket quota in GB. `Some(0)` clears the quota (admins only).
 	QuotaGb *Nullable[int32] `json:"quota_gb,omitempty"`
 
+	// Raise or lower the data classification (ADR-0048 D3, decision 13).
+	// Raising to `High` is refused when the bucket's zone resolves to a
+	// backend whose perimeter is `Outside` the customer's certified
+	// perimeter.
+	Sensitivity *Nullable[string] `json:"sensitivity,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -23,7 +29,11 @@ func (v *PatchHfBucketRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "freeze_writes", "quota_gb")
+	fields, err := objectFields(data, "PatchHfBucketRequest")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "freeze_writes", "quota_gb", "sensitivity")
 	return nil
 }
 

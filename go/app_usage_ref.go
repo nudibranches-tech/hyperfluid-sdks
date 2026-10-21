@@ -35,7 +35,11 @@ func (v *AppUsageRef) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "containerAppId", "fqdn", "name")
+	fields, err := objectFields(data, "AppUsageRef", "fqdn", "name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "containerAppId", "fqdn", "name")
 	return nil
 }
 

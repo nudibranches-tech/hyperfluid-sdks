@@ -19,7 +19,11 @@ func (v *CheckOrganizationNameAvailabilityResponseData) UnmarshalJSON(data []byt
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "available")
+	fields, err := objectFields(data, "CheckOrganizationNameAvailabilityResponseData", "available")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "available")
 	return nil
 }
 

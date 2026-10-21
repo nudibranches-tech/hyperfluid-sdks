@@ -33,7 +33,11 @@ func (v *CatalogRepositoryResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "harbor", "image", "project", "repository")
+	fields, err := objectFields(data, "CatalogRepositoryResponse", "harbor", "image", "project", "repository")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "harbor", "image", "project", "repository")
 	return nil
 }
 

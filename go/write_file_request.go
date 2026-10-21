@@ -29,7 +29,11 @@ func (v *WriteFileRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "base_hash", "content", "path", "repo")
+	fields, err := objectFields(data, "WriteFileRequest", "content", "path")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "base_hash", "content", "path", "repo")
 	return nil
 }
 

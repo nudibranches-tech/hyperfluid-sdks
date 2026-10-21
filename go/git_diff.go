@@ -25,7 +25,11 @@ func (v *GitDiff) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "clean", "diff", "files")
+	fields, err := objectFields(data, "GitDiff", "clean", "diff", "files")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "clean", "diff", "files")
 	return nil
 }
 

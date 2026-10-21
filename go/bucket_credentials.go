@@ -23,7 +23,11 @@ func (v *BucketCredentials) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "access_key", "endpoint", "secret_key")
+	fields, err := objectFields(data, "BucketCredentials", "access_key", "endpoint", "secret_key")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "access_key", "endpoint", "secret_key")
 	return nil
 }
 

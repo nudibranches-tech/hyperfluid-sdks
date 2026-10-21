@@ -47,7 +47,11 @@ func (v *ManagedPostgresqlCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "backup_retention", "backup_schedule", "cpu_limit", "cpu_request", "enable_superuser_access", "engine", "expose_to_internet", "has_backup", "has_pooler", "instances", "memory_limit", "memory_request", "storage_class", "storage_size", "version")
+	fields, err := objectFields(data, "ManagedPostgresqlCrdSpecResponse", "enable_superuser_access", "engine", "expose_to_internet", "has_backup", "has_pooler", "instances", "storage_size", "version")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "backup_retention", "backup_schedule", "cpu_limit", "cpu_request", "enable_superuser_access", "engine", "expose_to_internet", "has_backup", "has_pooler", "instances", "memory_limit", "memory_request", "storage_class", "storage_size", "version")
 	return nil
 }
 

@@ -45,7 +45,11 @@ func (v *AlertEventDto) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "fired_at", "id", "last_notified_at", "resolved_at", "resource_id", "resource_name", "severity", "signal", "status", "value_pct")
+	fields, err := objectFields(data, "AlertEventDto", "fired_at", "id", "resource_id", "resource_name", "severity", "signal", "status", "value_pct")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "fired_at", "id", "last_notified_at", "resolved_at", "resource_id", "resource_name", "severity", "signal", "status", "value_pct")
 	return nil
 }
 

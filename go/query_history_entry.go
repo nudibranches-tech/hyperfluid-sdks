@@ -100,7 +100,11 @@ func (v *QueryHistoryEntry) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "analysis_time_ms", "bytes_scanned", "cpu_time_ms", "created_at", "data_dock_id", "error_message", "executed_as_service_account_id", "execution_time_ms", "id", "organization_id", "output_bytes", "output_rows", "peak_memory_bytes", "physical_input_bytes", "physical_input_rows", "planning_time_ms", "queued_time_ms", "result_data", "rows_returned", "saved_query_id", "scheduled_query_id", "sql_text", "statement_type", "status", "trino_query_id", "user_id")
+	fields, err := objectFields(data, "QueryHistoryEntry", "created_at", "data_dock_id", "id", "organization_id", "sql_text", "status", "user_id")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "analysis_time_ms", "bytes_scanned", "cpu_time_ms", "created_at", "data_dock_id", "error_message", "executed_as_service_account_id", "execution_time_ms", "id", "organization_id", "output_bytes", "output_rows", "peak_memory_bytes", "physical_input_bytes", "physical_input_rows", "planning_time_ms", "queued_time_ms", "result_data", "rows_returned", "saved_query_id", "scheduled_query_id", "sql_text", "statement_type", "status", "trino_query_id", "user_id")
 	return nil
 }
 

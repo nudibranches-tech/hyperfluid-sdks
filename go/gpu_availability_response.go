@@ -47,7 +47,11 @@ func (v *GpuAvailabilityResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "budget", "budget_remaining", "entitled", "fleet_allocatable", "fleet_free", "fleet_schedulable_allocatable", "held", "max_grantable")
+	fields, err := objectFields(data, "GpuAvailabilityResponse", "budget", "budget_remaining", "entitled", "fleet_allocatable", "fleet_free", "fleet_schedulable_allocatable", "held", "max_grantable")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "budget", "budget_remaining", "entitled", "fleet_allocatable", "fleet_free", "fleet_schedulable_allocatable", "held", "max_grantable")
 	return nil
 }
 

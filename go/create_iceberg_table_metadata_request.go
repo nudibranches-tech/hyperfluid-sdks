@@ -10,19 +10,15 @@ import (
 
 // CreateIcebergTableMetadataRequest is the CreateIcebergTableMetadataRequest object of the Hyperfluid API.
 //
-// Request to create Iceberg table metadata.
-//
-// The modern flow is structured: the client sends `columns`,
-// `medallion_tier`, and optional partitioning/sort/properties; the backend
-// generates the DDL, executes it, saves metadata, and materializes the
-// TrinoTable CRD from the same structured input.
-//
-// `ddl_statement` is kept as an optional backward-compatibility field for
-// callers that still generate DDL client-side. When both are present,
-// structured fields win and `ddl_statement` is ignored.
+// Request to create an Iceberg table. The backend renders the DDL from
+// `columns`, saves the metadata and materializes the TrinoTable CRD from the
+// same input. `columns` is required: a request without it gets a 400.
 type CreateIcebergTableMetadataRequest struct {
 	Columns []IcebergColumnDefinition `json:"columns,omitempty"`
 
+	// Ignored: the DDL is rendered from `columns`.
+	//
+	// Deprecated: this field is deprecated in the Hyperfluid API.
 	DdlStatement *string `json:"ddl_statement,omitempty"`
 
 	Description string `json:"description"`
@@ -52,7 +48,11 @@ func (v *CreateIcebergTableMetadataRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "columns", "ddl_statement", "description", "medallion_tier", "partition_by", "primary_key", "schema_id", "sort_order", "table_name", "table_properties")
+	fields, err := objectFields(data, "CreateIcebergTableMetadataRequest", "description", "schema_id", "table_name")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "columns", "ddl_statement", "description", "medallion_tier", "partition_by", "primary_key", "schema_id", "sort_order", "table_name", "table_properties")
 	return nil
 }
 

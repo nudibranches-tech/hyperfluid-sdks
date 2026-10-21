@@ -19,7 +19,11 @@ func (v *RescanResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "queued")
+	fields, err := objectFields(data, "RescanResponse", "queued")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "queued")
 	return nil
 }
 

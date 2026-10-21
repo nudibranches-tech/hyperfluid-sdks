@@ -19,7 +19,11 @@ func (v *ListRunsResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "runs")
+	fields, err := objectFields(data, "ListRunsResponse", "runs")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "runs")
 	return nil
 }
 

@@ -6,6 +6,15 @@ import "encoding/json"
 
 // ContainerAppCrdSpecResponse is the ContainerAppCrdSpecResponse object of the Hyperfluid API.
 type ContainerAppCrdSpecResponse struct {
+	// With `image_source`: whether the default "Git sync failed" alert rule
+	// is wanted.
+	AlertOnSyncFailure *bool `json:"alert_on_sync_failure,omitempty"`
+
+	// Main container arguments override. Empty = the image's CMD.
+	Args []string `json:"args,omitempty"`
+
+	Autoscaling *AutoscalingSpec `json:"autoscaling,omitempty"`
+
 	// The free burst above the sold envelope, in millicores
 	// (`cpu_limit millis - entitlement_cpu_millis`), read directly off the live
 	// `cpu_limit`/entitlement — not re-derived from `CaasTierConfig` ratios, which
@@ -15,6 +24,9 @@ type ContainerAppCrdSpecResponse struct {
 	BonusCPUMillis *int64 `json:"bonus_cpu_millis,omitempty"`
 
 	BucketRefs RequiredSlice[BucketRefSpecResponse] `json:"bucket_refs"`
+
+	// Main container entrypoint override. Empty = the image's ENTRYPOINT.
+	Command []string `json:"command,omitempty"`
 
 	CPULimit *string `json:"cpu_limit,omitempty"`
 
@@ -45,11 +57,24 @@ type ContainerAppCrdSpecResponse struct {
 
 	HealthCheckPort *int32 `json:"health_check_port,omitempty"`
 
+	// Digest the main image is pinned to, when there is one.
+	ImageDigest *string `json:"image_digest,omitempty"`
+
 	ImagePullSecrets RequiredSlice[string] `json:"image_pull_secrets"`
 
 	ImageRepository string `json:"image_repository"`
 
+	ImageSource *ImageSource `json:"image_source,omitempty"`
+
+	ImageSourceStatus *ImageSourceStatus `json:"image_source_status,omitempty"`
+
 	ImageTag string `json:"image_tag"`
+
+	// Init containers, run to completion (in order) before the main
+	// container starts. Defaults to empty so a newer hfctl (or any other
+	// generated client) talking to a server that predates this field does
+	// not fail to deserialize the response.
+	InitContainers []InitContainerResponse `json:"init_containers,omitempty"`
 
 	MemoryLimit *string `json:"memory_limit,omitempty"`
 
@@ -131,7 +156,11 @@ func (v *ContainerAppCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bonus_cpu_millis", "bucket_refs", "cpu_limit", "cpu_request", "custom_domains", "enabled", "entitlement_cpu_millis", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_pull_secrets", "image_repository", "image_tag", "memory_limit", "memory_limit_bytes", "memory_request", "memory_request_bytes", "metrics", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "rightsizing", "secret_refs", "tag_is_floating")
+	fields, err := objectFields(data, "ContainerAppCrdSpecResponse", "bucket_refs", "custom_domains", "enabled", "env", "expose_to_internet", "file_mounts", "image_pull_secrets", "image_repository", "image_tag", "persistence", "ports", "replicas", "resource_mode", "resource_version", "secret_refs", "tag_is_floating")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "alert_on_sync_failure", "args", "autoscaling", "bonus_cpu_millis", "bucket_refs", "command", "cpu_limit", "cpu_request", "custom_domains", "enabled", "entitlement_cpu_millis", "env", "expose_to_internet", "file_mounts", "health_check_path", "health_check_port", "image_digest", "image_pull_secrets", "image_repository", "image_source", "image_source_status", "image_tag", "init_containers", "memory_limit", "memory_limit_bytes", "memory_request", "memory_request_bytes", "metrics", "persistence", "port", "ports", "replicas", "resource_mode", "resource_tier", "resource_version", "rightsizing", "secret_refs", "tag_is_floating")
 	return nil
 }
 

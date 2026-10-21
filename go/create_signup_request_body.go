@@ -31,7 +31,11 @@ func (v *CreateSignupRequestBody) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "email", "intended_use", "organization_name", "requested_size", "requester_kind", "use_case")
+	fields, err := objectFields(data, "CreateSignupRequestBody", "email", "intended_use", "requested_size", "requester_kind", "use_case")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "email", "intended_use", "organization_name", "requested_size", "requester_kind", "use_case")
 	return nil
 }
 

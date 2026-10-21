@@ -33,9 +33,14 @@ type OrgStorageView struct {
 
 	ReplicationSize int32 `json:"replication_size"`
 
-	RgwEndpoint *string `json:"rgw_endpoint,omitempty"`
-
 	RgwInstances int32 `json:"rgw_instances"`
+
+	// External HTTPS endpoint of the per-org s0 gateway — the org's only
+	// path to object storage (ADR-0048 Amendment 1: s0 is mandatory). `None`
+	// until the operator's first reconcile publishes it. Replaces the RGW
+	// endpoint this field used to carry (`hfctl storage get`'s data source;
+	// decommission PR 5e).
+	S3GatewayEndpoint *string `json:"s3_gateway_endpoint,omitempty"`
 
 	StorageNamespace *string `json:"storage_namespace,omitempty"`
 
@@ -52,7 +57,11 @@ func (v *OrgStorageView) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "bucket_index_max_shards", "conditions", "default_per_bucket_quota_gb", "freeze_writes", "name", "namespace", "opa_endpoint", "organization_id", "ready", "replication_size", "rgw_endpoint", "rgw_instances", "storage_namespace", "storage_quota_gb")
+	fields, err := objectFields(data, "OrgStorageView", "bucket_index_max_shards", "default_per_bucket_quota_gb", "freeze_writes", "name", "namespace", "ready", "replication_size", "rgw_instances", "storage_quota_gb")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "bucket_index_max_shards", "conditions", "default_per_bucket_quota_gb", "freeze_writes", "name", "namespace", "opa_endpoint", "organization_id", "ready", "replication_size", "rgw_instances", "s3_gateway_endpoint", "storage_namespace", "storage_quota_gb")
 	return nil
 }
 

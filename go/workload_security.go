@@ -20,6 +20,16 @@ type WorkloadSecurity struct {
 	client *Client
 }
 
+// Settings returns the settings API.
+func (a *WorkloadSecurity) Settings() *WorkloadSecuritySettings {
+	return &WorkloadSecuritySettings{client: a.client}
+}
+
+// Workloads returns the workloads API.
+func (a *WorkloadSecurity) Workloads() *WorkloadSecurityWorkloads {
+	return &WorkloadSecurityWorkloads{client: a.client}
+}
+
 // ListFlows sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/flows.
 //
 // The harbor-aggregate form of the per-workload observed-flow read
@@ -93,43 +103,6 @@ func (a *WorkloadSecurity) ListRestarts(ctx context.Context, organizationID uuid
 	return out, nil
 }
 
-// ListWorkloads sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads.
-func (a *WorkloadSecurity) ListWorkloads(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, opts ...RequestOption) ([]WorkloadRow, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out []WorkloadRow
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// RetrieveWorkload sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}.
-func (a *WorkloadSecurity) RetrieveWorkload(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, namespace string, kind WorkloadKind, name string, opts ...RequestOption) (*WorkloadDetail, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetPathParam("namespace", namespace)
-	req.SetStyledPathParam("kind", kind, "simple", false)
-	req.SetPathParam("name", name)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out WorkloadDetail
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // RetrieveImage sends GET /api/v1/organizations/{organization_id}/workload-security/images/{digest}.
 func (a *WorkloadSecurity) RetrieveImage(ctx context.Context, organizationID uuid.UUID, digest string, opts ...RequestOption) (*ImageScanDetail, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/workload-security/images/{digest}", opts)
@@ -174,38 +147,6 @@ func (a *WorkloadSecurity) Rescan(ctx context.Context, organizationID uuid.UUID,
 	}
 	req.SetJSONBody(orgRescanRequestBody)
 	var out RescanResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListSettings sends GET /api/v1/organizations/{organization_id}/workload-security/settings.
-func (a *WorkloadSecurity) ListSettings(ctx context.Context, organizationID uuid.UUID, opts ...RequestOption) (*OrgWorkloadScanSettingsResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/workload-security/settings", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out OrgWorkloadScanSettingsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// UpdateSettings sends PUT /api/v1/organizations/{organization_id}/workload-security/settings.
-func (a *WorkloadSecurity) UpdateSettings(ctx context.Context, organizationID uuid.UUID, setOrgSettingsBody SetOrgSettingsBody, opts ...RequestOption) (*OrgWorkloadScanSettingsResponse, error) {
-	req := newRequest(http.MethodPut, "/api/v1/organizations/{organization_id}/workload-security/settings", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.errors = errorSchemas{
-		"400": errorSchema[APIErrorBody],
-		"403": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	req.SetJSONBody(setOrgSettingsBody)
-	var out OrgWorkloadScanSettingsResponse
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

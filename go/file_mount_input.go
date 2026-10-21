@@ -28,7 +28,11 @@ func (v *FileMountInput) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "mode", "mount_path", "source")
+	fields, err := objectFields(data, "FileMountInput", "mount_path", "source")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "mode", "mount_path", "source")
 	return nil
 }
 

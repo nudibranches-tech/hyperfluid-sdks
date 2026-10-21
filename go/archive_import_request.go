@@ -28,7 +28,11 @@ func (v *ArchiveImportRequest) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "deduping_strategy", "destination_bucket_name", "file_path", "prefix")
+	fields, err := objectFields(data, "ArchiveImportRequest", "destination_bucket_name", "file_path")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "deduping_strategy", "destination_bucket_name", "file_path", "prefix")
 	return nil
 }
 

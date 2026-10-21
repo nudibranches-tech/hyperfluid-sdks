@@ -58,7 +58,11 @@ func (v *HfKeyValueCacheResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(data, "created_at", "credentials_secret_name", "description", "harbor_id", "host", "id", "image", "maxmemory", "maxmemory_policy", "message", "name", "organization_id", "phase", "port", "slug", "tags", "updated_at")
+	fields, err := objectFields(data, "HfKeyValueCacheResponse", "created_at", "harbor_id", "id", "image", "name", "organization_id", "slug", "tags", "updated_at")
+	if err != nil {
+		return err
+	}
+	v.ExtraFields = extraFields(fields, "created_at", "credentials_secret_name", "description", "harbor_id", "host", "id", "image", "maxmemory", "maxmemory_policy", "message", "name", "organization_id", "phase", "port", "slug", "tags", "updated_at")
 	return nil
 }
 

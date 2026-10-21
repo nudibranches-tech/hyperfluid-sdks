@@ -9,27 +9,14 @@ import (
 	"github.com/google/uuid"
 )
 
-// RegistryViewsRetrieveOrganizationHarborRegistryProjectImageScanOptions carries the optional query and header parameters of
-// [RegistryViews.RetrieveOrganizationHarborRegistryProjectImageScan]. Leave a field nil to omit it.
-type RegistryViewsRetrieveOrganizationHarborRegistryProjectImageScanOptions struct {
-	// Tag or digest to scan. A `sha256:…` value is used directly; anything else
-	// is treated as a tag and resolved to its manifest digest. Defaults to
-	// `latest`.
-	Reference *string
-}
-
-// RegistryViewsScanOrganizationHarborRegistryProjectImageOptions carries the optional query and header parameters of
-// [RegistryViews.ScanOrganizationHarborRegistryProjectImage]. Leave a field nil to omit it.
-type RegistryViewsScanOrganizationHarborRegistryProjectImageOptions struct {
-	// Tag or digest to scan. A `sha256:…` value is used directly; anything else
-	// is treated as a tag and resolved to its manifest digest. Defaults to
-	// `latest`.
-	Reference *string
-}
-
 // RegistryViews groups the registry views operations of the Hyperfluid API.
 type RegistryViews struct {
 	client *Client
+}
+
+// Projects returns the projects API.
+func (a *RegistryViews) Projects() *RegistryViewsProjects {
+	return &RegistryViewsProjects{client: a.client}
 }
 
 // RetrieveOrganizationHarborRegistryCatalog sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/catalog.
@@ -93,122 +80,6 @@ func (a *RegistryViews) RegistryOrganizationHarbor(ctx context.Context, organiza
 		"500": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
-}
-
-// DeleteOrganizationHarborRegistryProjectImage sends DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}.
-//
-// Delete a whole image: resolve every tag's digest and delete each manifest.
-// Editor role. Idempotent in spirit — an image with no tags is a no-op `204`.
-func (a *RegistryViews) DeleteOrganizationHarborRegistryProjectImage(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, projectID uuid.UUID, image string, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetStyledPathParam("project_id", projectID, "simple", false)
-	req.SetPathParam("image", image)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
-}
-
-// DeleteOrganizationHarborRegistryProjectImageManifest sends DELETE /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/manifests/{digest}.
-//
-// Delete a single manifest by digest. Every tag pointing at this digest is
-// removed with it (registry v2 deletes by digest). Editor role.
-func (a *RegistryViews) DeleteOrganizationHarborRegistryProjectImageManifest(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, projectID uuid.UUID, image string, digest string, opts ...RequestOption) error {
-	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/manifests/{digest}", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetStyledPathParam("project_id", projectID, "simple", false)
-	req.SetPathParam("image", image)
-	req.SetPathParam("digest", digest)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	return a.client.execute(ctx, req, nil)
-}
-
-// RetrieveOrganizationHarborRegistryProjectImageScan sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan.
-//
-// Fetch the stored scan report for an image reference's digest. `404` when the
-// caller has no org role or the digest has no recorded scan.
-func (a *RegistryViews) RetrieveOrganizationHarborRegistryProjectImageScan(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, projectID uuid.UUID, image string, options *RegistryViewsRetrieveOrganizationHarborRegistryProjectImageScanOptions, opts ...RequestOption) (*ImageScan, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetStyledPathParam("project_id", projectID, "simple", false)
-	req.SetPathParam("image", image)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.Reference != nil {
-		req.SetQueryParam("reference", *options.Reference)
-	}
-	var out ImageScan
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ScanOrganizationHarborRegistryProjectImage sends POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan.
-//
-// Request a manual scan of an image reference. Records a `pending` row and
-// creates a `RegistryScan` CR (operator → Trivy Job → report). Editor role.
-// Idempotent: re-requesting the same digest resets the row to `pending` and the
-// CR create is a no-op on the deterministic name.
-func (a *RegistryViews) ScanOrganizationHarborRegistryProjectImage(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, projectID uuid.UUID, image string, options *RegistryViewsScanOrganizationHarborRegistryProjectImageOptions, opts ...RequestOption) (*ImageScan, error) {
-	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetStyledPathParam("project_id", projectID, "simple", false)
-	req.SetPathParam("image", image)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	if options != nil && options.Reference != nil {
-		req.SetQueryParam("reference", *options.Reference)
-	}
-	var out ImageScan
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListOrganizationHarborRegistryProjectImageTags sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/tags.
-//
-// List tags for `<harbor>/<project>/<image>`, with each tag's manifest digest and
-// best-effort size, gated on the caller's Hyperfluid org role.
-//
-// Any org member (viewer / editor / owner) can read tags for any project in
-// the harbor's registry. A caller with no org role gets `404` (indistinguishable
-// from "no such project" — no existence leak). This mirrors how caas / dbaas /
-// buckets are gated — a single org-level role, no per-project membership table.
-func (a *RegistryViews) ListOrganizationHarborRegistryProjectImageTags(ctx context.Context, organizationID uuid.UUID, harborID uuid.UUID, projectID uuid.UUID, image string, opts ...RequestOption) (*TagsResponse, error) {
-	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/tags", opts)
-	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
-	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
-	req.SetStyledPathParam("project_id", projectID, "simple", false)
-	req.SetPathParam("image", image)
-	req.errors = errorSchemas{
-		"403": errorSchema[APIErrorBody],
-		"404": errorSchema[APIErrorBody],
-		"500": errorSchema[APIErrorBody],
-	}
-	var out TagsResponse
-	if err := a.client.execute(ctx, req, &out); err != nil {
-		return nil, err
-	}
-	return &out, nil
 }
 
 // RetrieveOrganizationHarborRegistryUsage sends GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/usage.
