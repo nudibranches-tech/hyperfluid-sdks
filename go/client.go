@@ -23,7 +23,7 @@ var defaultSecurity = [][]string{{"bearer"}}
 //	result, err := client.AppTemplates().List(ctx)
 //
 // Homepage: https://hyperfluid.cloud
-// Source: https://github.com/nudibranches-tech/sdks
+// Source: https://github.com/nudibranches-tech/hyperfluid-sdks
 // License: Apache-2.0
 type Client struct {
 	cfg *config

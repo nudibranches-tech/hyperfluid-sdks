@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nudibranches-tech/sdks/go"
+	"github.com/nudibranches-tech/hyperfluid-sdks/go"
 )
 
 // mock returns a client answering every request with this response, and the method and path

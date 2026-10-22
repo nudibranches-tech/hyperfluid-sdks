@@ -16,7 +16,7 @@
     <PackageTags>hyperfluid;api;sdk</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageProjectUrl>https://hyperfluid.cloud</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/nudibranches-tech/sdks</RepositoryUrl><RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/nudibranches-tech/hyperfluid-sdks</RepositoryUrl><RepositoryType>git</RepositoryType>
     <PackageReadmeFile Condition="Exists('../README.md')">README.md</PackageReadmeFile>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>

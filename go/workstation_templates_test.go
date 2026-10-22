@@ -5,7 +5,7 @@ package hyperfluid_test
 import (
 	"testing"
 
-	"github.com/nudibranches-tech/sdks/go"
+	"github.com/nudibranches-tech/hyperfluid-sdks/go"
 )
 
 func TestWorkstationTemplates_List(t *testing.T) {
