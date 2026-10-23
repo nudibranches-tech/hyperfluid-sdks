@@ -1434,6 +1434,7 @@ public sealed class AuthorizationApiWithRawResponse : IAuthorizationApiWithRawRe
         };
         request.AddQuery("scope_path", options.ScopePath);
         request.AddQuery("include_inherited", options.IncludeInherited);
+        request.AddQuery("include_descendants", options.IncludeDescendants);
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.JsonListAccessBinding,

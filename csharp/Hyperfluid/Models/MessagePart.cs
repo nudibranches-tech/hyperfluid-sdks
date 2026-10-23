@@ -35,6 +35,10 @@ public abstract partial record MessagePart
         public override string Kind => "text";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Text"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator MessagePart(MessagePartTextVariant value) => new Text(value);
+
     /// <summary>The <c>reasoning</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Reasoning(MessagePartReasoningVariant Value) : MessagePart
@@ -42,6 +46,10 @@ public abstract partial record MessagePart
         /// <inheritdoc/>
         public override string Kind => "reasoning";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Reasoning"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator MessagePart(MessagePartReasoningVariant value) => new Reasoning(value);
 
     /// <summary>The <c>tool</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -51,6 +59,10 @@ public abstract partial record MessagePart
         public override string Kind => "tool";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Tool"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator MessagePart(MessagePartToolVariant value) => new Tool(value);
+
     /// <summary>The <c>patch</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Patch(MessagePartPatchVariant Value) : MessagePart
@@ -59,6 +71,10 @@ public abstract partial record MessagePart
         public override string Kind => "patch";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Patch"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator MessagePart(MessagePartPatchVariant value) => new Patch(value);
+
     /// <summary>The <c>file</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record File(MessagePartFileVariant Value) : MessagePart
@@ -66,6 +82,10 @@ public abstract partial record MessagePart
         /// <inheritdoc/>
         public override string Kind => "file";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="File"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator MessagePart(MessagePartFileVariant value) => new File(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>kind</c> of the variant.</param>

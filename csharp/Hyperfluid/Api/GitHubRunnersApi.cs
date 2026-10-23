@@ -25,7 +25,6 @@ public interface IGitHubRunnersApi
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<GithubConnectionResponse>> ListOrganizationGithubConnectionsAsync(
         Guid organizationId,
@@ -59,7 +58,6 @@ public interface IGitHubRunnersApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500, 502: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500, 502: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
@@ -129,7 +127,6 @@ public interface IGitHubRunnersApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task DeleteOrganizationGithubConnectionAsync(
@@ -669,7 +666,6 @@ public sealed class GitHubRunnersApiWithRawResponse : IGitHubRunnersApiWithRawRe
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendJsonAsync(
@@ -706,7 +702,6 @@ public sealed class GitHubRunnersApiWithRawResponse : IGitHubRunnersApiWithRawRe
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
             new("502", HyperfluidJsonContext.Default.ApiErrorBody),
@@ -788,7 +783,6 @@ public sealed class GitHubRunnersApiWithRawResponse : IGitHubRunnersApiWithRawRe
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };

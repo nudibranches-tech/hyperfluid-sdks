@@ -36,10 +36,6 @@ public sealed partial record OrganizationOverviewResponse
     [JsonPropertyName("container_apps")]
     public required ResourceOverviewResponse ContainerApps { get; init; }
 
-    /// <summary>The <c>dagster</c> property.</summary>
-    [JsonPropertyName("dagster")]
-    public required ResourceOverviewResponse Dagster { get; init; }
-
     /// <summary>The <c>dashboards</c> property.</summary>
     [JsonPropertyName("dashboards")]
     public required ResourceOverviewResponse Dashboards { get; init; }
@@ -93,7 +89,6 @@ public sealed partial record OrganizationOverviewResponse
         && global::Hyperfluid.Equality.Equal(AppInstances, other.AppInstances)
         && global::Hyperfluid.Equality.Equal(Catalogs, other.Catalogs)
         && global::Hyperfluid.Equality.Equal(ContainerApps, other.ContainerApps)
-        && global::Hyperfluid.Equality.Equal(Dagster, other.Dagster)
         && global::Hyperfluid.Equality.Equal(Dashboards, other.Dashboards)
         && global::Hyperfluid.Equality.Equal(Databases, other.Databases)
         && global::Hyperfluid.Equality.Equal(DevWorkstations, other.DevWorkstations)
@@ -114,7 +109,6 @@ public sealed partial record OrganizationOverviewResponse
         hash.Add(global::Hyperfluid.Equality.Hash(AppInstances));
         hash.Add(global::Hyperfluid.Equality.Hash(Catalogs));
         hash.Add(global::Hyperfluid.Equality.Hash(ContainerApps));
-        hash.Add(global::Hyperfluid.Equality.Hash(Dagster));
         hash.Add(global::Hyperfluid.Equality.Hash(Dashboards));
         hash.Add(global::Hyperfluid.Equality.Hash(Databases));
         hash.Add(global::Hyperfluid.Equality.Hash(DevWorkstations));

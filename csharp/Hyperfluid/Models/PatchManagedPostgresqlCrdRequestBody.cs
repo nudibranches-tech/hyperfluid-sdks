@@ -12,6 +12,12 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>PatchManagedPostgresqlCrdRequestBody</c> object.</summary>
 public sealed partial record PatchManagedPostgresqlCrdRequestBody
 {
+    /// <summary>The <c>backup_placement</c> property.</summary>
+    [JsonPropertyName("backup_placement")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<BackupPlacement?>))]
+    public MaybeUnset<BackupPlacement?> BackupPlacement { get; init; }
+
     /// <summary>The <c>backup_policy</c> property.</summary>
     [JsonPropertyName("backup_policy")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -87,6 +93,7 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(PatchManagedPostgresqlCrdRequestBody? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(BackupPlacement, other.BackupPlacement)
         && global::Hyperfluid.Equality.Equal(BackupPolicy, other.BackupPolicy)
         && global::Hyperfluid.Equality.Equal(BackupTargetId, other.BackupTargetId)
         && global::Hyperfluid.Equality.Equal(Configuration, other.Configuration)
@@ -102,6 +109,7 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(BackupPlacement));
         hash.Add(global::Hyperfluid.Equality.Hash(BackupPolicy));
         hash.Add(global::Hyperfluid.Equality.Hash(BackupTargetId));
         hash.Add(global::Hyperfluid.Equality.Hash(Configuration));

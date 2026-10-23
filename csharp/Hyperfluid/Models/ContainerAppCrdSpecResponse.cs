@@ -13,6 +13,23 @@ namespace Hyperfluid.Models;
 public sealed partial record ContainerAppCrdSpecResponse
 {
     /// <summary>
+    /// With <c>image_source</c>: whether the default "Git sync failed" alert rule
+    /// is wanted.
+    /// </summary>
+    [JsonPropertyName("alert_on_sync_failure")]
+    public bool? AlertOnSyncFailure { get; init; }
+
+    /// <summary>
+    /// Main container arguments override. Empty = the image's CMD.
+    /// </summary>
+    [JsonPropertyName("args")]
+    public IReadOnlyList<string>? Args { get; init; }
+
+    /// <summary>The <c>autoscaling</c> property.</summary>
+    [JsonPropertyName("autoscaling")]
+    public AutoscalingSpec? Autoscaling { get; init; }
+
+    /// <summary>
     /// The free burst above the sold envelope, in millicores
     /// (<c>cpu_limit millis - entitlement_cpu_millis</c>), read directly off the live
     /// <c>cpu_limit</c>/entitlement — not re-derived from <c>CaasTierConfig</c> ratios, which
@@ -26,6 +43,12 @@ public sealed partial record ContainerAppCrdSpecResponse
     /// <summary>The <c>bucket_refs</c> property.</summary>
     [JsonPropertyName("bucket_refs")]
     public required IReadOnlyList<BucketRefSpecResponse> BucketRefs { get; init; }
+
+    /// <summary>
+    /// Main container entrypoint override. Empty = the image's ENTRYPOINT.
+    /// </summary>
+    [JsonPropertyName("command")]
+    public IReadOnlyList<string>? Command { get; init; }
 
     /// <summary>The <c>cpu_limit</c> property.</summary>
     [JsonPropertyName("cpu_limit")]
@@ -78,6 +101,12 @@ public sealed partial record ContainerAppCrdSpecResponse
     [JsonPropertyName("health_check_port")]
     public int? HealthCheckPort { get; init; }
 
+    /// <summary>
+    /// Digest the main image is pinned to, when there is one.
+    /// </summary>
+    [JsonPropertyName("image_digest")]
+    public string? ImageDigest { get; init; }
+
     /// <summary>The <c>image_pull_secrets</c> property.</summary>
     [JsonPropertyName("image_pull_secrets")]
     public required IReadOnlyList<string> ImagePullSecrets { get; init; }
@@ -86,9 +115,26 @@ public sealed partial record ContainerAppCrdSpecResponse
     [JsonPropertyName("image_repository")]
     public required string ImageRepository { get; init; }
 
+    /// <summary>The <c>image_source</c> property.</summary>
+    [JsonPropertyName("image_source")]
+    public ImageSource? ImageSource { get; init; }
+
+    /// <summary>The <c>image_source_status</c> property.</summary>
+    [JsonPropertyName("image_source_status")]
+    public ImageSourceStatus? ImageSourceStatus { get; init; }
+
     /// <summary>The <c>image_tag</c> property.</summary>
     [JsonPropertyName("image_tag")]
     public required string ImageTag { get; init; }
+
+    /// <summary>
+    /// Init containers, run to completion (in order) before the main
+    /// container starts. Defaults to empty so a newer hfctl (or any other
+    /// generated client) talking to a server that predates this field does
+    /// not fail to deserialize the response.
+    /// </summary>
+    [JsonPropertyName("init_containers")]
+    public IReadOnlyList<InitContainerResponse>? InitContainers { get; init; }
 
     /// <summary>The <c>memory_limit</c> property.</summary>
     [JsonPropertyName("memory_limit")]
@@ -205,8 +251,12 @@ public sealed partial record ContainerAppCrdSpecResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(ContainerAppCrdSpecResponse? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AlertOnSyncFailure, other.AlertOnSyncFailure)
+        && global::Hyperfluid.Equality.Equal(Args, other.Args)
+        && global::Hyperfluid.Equality.Equal(Autoscaling, other.Autoscaling)
         && global::Hyperfluid.Equality.Equal(BonusCpuMillis, other.BonusCpuMillis)
         && global::Hyperfluid.Equality.Equal(BucketRefs, other.BucketRefs)
+        && global::Hyperfluid.Equality.Equal(Command, other.Command)
         && global::Hyperfluid.Equality.Equal(CpuLimit, other.CpuLimit)
         && global::Hyperfluid.Equality.Equal(CpuRequest, other.CpuRequest)
         && global::Hyperfluid.Equality.Equal(CustomDomains, other.CustomDomains)
@@ -217,9 +267,13 @@ public sealed partial record ContainerAppCrdSpecResponse
         && global::Hyperfluid.Equality.Equal(FileMounts, other.FileMounts)
         && global::Hyperfluid.Equality.Equal(HealthCheckPath, other.HealthCheckPath)
         && global::Hyperfluid.Equality.Equal(HealthCheckPort, other.HealthCheckPort)
+        && global::Hyperfluid.Equality.Equal(ImageDigest, other.ImageDigest)
         && global::Hyperfluid.Equality.Equal(ImagePullSecrets, other.ImagePullSecrets)
         && global::Hyperfluid.Equality.Equal(ImageRepository, other.ImageRepository)
+        && global::Hyperfluid.Equality.Equal(ImageSource, other.ImageSource)
+        && global::Hyperfluid.Equality.Equal(ImageSourceStatus, other.ImageSourceStatus)
         && global::Hyperfluid.Equality.Equal(ImageTag, other.ImageTag)
+        && global::Hyperfluid.Equality.Equal(InitContainers, other.InitContainers)
         && global::Hyperfluid.Equality.Equal(MemoryLimit, other.MemoryLimit)
         && global::Hyperfluid.Equality.Equal(MemoryLimitBytes, other.MemoryLimitBytes)
         && global::Hyperfluid.Equality.Equal(MemoryRequest, other.MemoryRequest)
@@ -241,8 +295,12 @@ public sealed partial record ContainerAppCrdSpecResponse
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AlertOnSyncFailure));
+        hash.Add(global::Hyperfluid.Equality.Hash(Args));
+        hash.Add(global::Hyperfluid.Equality.Hash(Autoscaling));
         hash.Add(global::Hyperfluid.Equality.Hash(BonusCpuMillis));
         hash.Add(global::Hyperfluid.Equality.Hash(BucketRefs));
+        hash.Add(global::Hyperfluid.Equality.Hash(Command));
         hash.Add(global::Hyperfluid.Equality.Hash(CpuLimit));
         hash.Add(global::Hyperfluid.Equality.Hash(CpuRequest));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomDomains));
@@ -253,9 +311,13 @@ public sealed partial record ContainerAppCrdSpecResponse
         hash.Add(global::Hyperfluid.Equality.Hash(FileMounts));
         hash.Add(global::Hyperfluid.Equality.Hash(HealthCheckPath));
         hash.Add(global::Hyperfluid.Equality.Hash(HealthCheckPort));
+        hash.Add(global::Hyperfluid.Equality.Hash(ImageDigest));
         hash.Add(global::Hyperfluid.Equality.Hash(ImagePullSecrets));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageRepository));
+        hash.Add(global::Hyperfluid.Equality.Hash(ImageSource));
+        hash.Add(global::Hyperfluid.Equality.Hash(ImageSourceStatus));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageTag));
+        hash.Add(global::Hyperfluid.Equality.Hash(InitContainers));
         hash.Add(global::Hyperfluid.Equality.Hash(MemoryLimit));
         hash.Add(global::Hyperfluid.Equality.Hash(MemoryLimitBytes));
         hash.Add(global::Hyperfluid.Equality.Hash(MemoryRequest));

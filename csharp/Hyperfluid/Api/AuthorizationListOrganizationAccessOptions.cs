@@ -23,4 +23,10 @@ public sealed record AuthorizationListOrganizationAccessOptions
     /// <c>false</c>, returning only the bindings attached to exactly this path.
     /// </summary>
     public bool? IncludeInherited { get; init; }
+
+    /// <summary>
+    /// When <c>true</c>, also return the bindings attached beneath this path
+    /// (<c>scope_path/...</c>, wildcard patterns included). Defaults to <c>false</c>.
+    /// </summary>
+    public bool? IncludeDescendants { get; init; }
 }

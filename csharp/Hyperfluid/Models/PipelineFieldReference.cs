@@ -44,6 +44,11 @@ public abstract partial record PipelineFieldReference
         public override string Kind => "bucket";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Bucket"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator PipelineFieldReference(PipelineFieldReferenceBucketVariant value) =>
+        new Bucket(value);
+
     /// <summary>The <c>shared_model</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record SharedModel(PipelineFieldReferenceSharedModelVariant Value) : PipelineFieldReference
@@ -51,6 +56,11 @@ public abstract partial record PipelineFieldReference
         /// <inheritdoc/>
         public override string Kind => "shared_model";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SharedModel"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator PipelineFieldReference(PipelineFieldReferenceSharedModelVariant value) =>
+        new SharedModel(value);
 
     /// <summary>The <c>table</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -60,6 +70,11 @@ public abstract partial record PipelineFieldReference
         public override string Kind => "table";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Table"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator PipelineFieldReference(PipelineFieldReferenceTableVariant value) =>
+        new Table(value);
+
     /// <summary>The <c>credential</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Credential(PipelineFieldReferenceCredentialVariant Value) : PipelineFieldReference
@@ -67,6 +82,11 @@ public abstract partial record PipelineFieldReference
         /// <inheritdoc/>
         public override string Kind => "credential";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Credential"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator PipelineFieldReference(PipelineFieldReferenceCredentialVariant value) =>
+        new Credential(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>kind</c> of the variant.</param>

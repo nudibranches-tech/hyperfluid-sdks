@@ -80,79 +80,6 @@ public class ContainerAppsTests
     }
 
     [Fact]
-    public async Task RetrieveCrd()
-    {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "{\"bucket_refs\":[{\"bucket_name\":\"sample\",\"env_var_name\":\"sample\",\"field\":\"accessKeyId\"}],\"custom_domains\":[{\"fqdn\":\"sample\",\"tls_mode\":\"sample\"}],\"enabled\":true,\"env\":[{\"name\":\"sample\",\"value\":\"sample\"}],\"expose_to_internet\":false,\"file_mounts\":[{\"mount_path\":\"sample\",\"source\":{\"type\":\"Inline\",\"content\":\"sample\"}}],\"image_pull_secrets\":[\"sample\"],\"image_repository\":\"sample\",\"image_tag\":\"sample\",\"persistence\":[{\"mount_path\":\"sample\",\"name\":\"sample\",\"size\":\"sample\"}],\"ports\":[{\"container_port\":2147483647,\"primary\":true,\"protocol\":\"UDP\"}],\"replicas\":123456789,\"resource_mode\":\"manual\",\"resource_version\":\"sample\",\"secret_refs\":[{\"env_var_name\":\"sample\",\"secret_name\":\"sample\"}],\"tag_is_floating\":true}"
-        );
-        await mock.Client.ContainerApps.RetrieveCrdAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
-        );
-        Assert.Equal(
-            new[]
-            {
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task DeleteCrd()
-    {
-        using var mock = new PerseidMock(204, null, "");
-        await mock.Client.ContainerApps.DeleteCrdAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
-        );
-        Assert.Equal(
-            new[]
-            {
-                "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task UpdateCrd()
-    {
-        using var mock = new PerseidMock(204, null, "");
-        await mock.Client.ContainerApps.UpdateCrdAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            PerseidMock.Decode<global::Hyperfluid.Models.PatchContainerAppCrdRequestBody>("{}")
-        );
-        Assert.Equal(
-            new[]
-            {
-                "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task CrdRestart()
-    {
-        using var mock = new PerseidMock(204, null, "");
-        await mock.Client.ContainerApps.CrdRestartAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
-        );
-        Assert.Equal(
-            new[]
-            {
-                "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/crd/restart",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
     public async Task ListLogs()
     {
         using var mock = new PerseidMock(200, "text/event-stream", "data: sample\n\n");
@@ -174,49 +101,6 @@ public class ContainerAppsTests
     }
 
     [Fact]
-    public async Task ListPods()
-    {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "[{\"image\":\"sample\",\"name\":\"sample\",\"phase\":\"sample\",\"ready\":false,\"restarts\":2147483647}]"
-        );
-        await mock.Client.ContainerApps.ListPodsAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
-        );
-        Assert.Equal(
-            new[]
-            {
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/pods",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task ListPodLogs()
-    {
-        using var mock = new PerseidMock(200, "text/event-stream", "data: sample\n\n");
-        await using var stream = await mock.Client.ContainerApps.ListPodLogsAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            "pod_name"
-        );
-        await foreach (var item in stream)
-        {
-            Assert.NotNull(item);
-        }
-        Assert.Equal(
-            new[]
-            {
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/3fa85f64-5717-4562-b3fc-2c963f66afa6/pods/pod_name/logs",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
     public async Task List()
     {
         using var mock = new PerseidMock(
@@ -232,26 +116,6 @@ public class ContainerAppsTests
             new[]
             {
                 "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task CreateCrd()
-    {
-        using var mock = new PerseidMock(204, null, "");
-        await mock.Client.ContainerApps.CreateCrdAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            PerseidMock.Decode<global::Hyperfluid.Models.CreateContainerAppCrdRequestBody>(
-                "{\"enabled\":false,\"image_repository\":\"sample\",\"image_tag\":\"sample\",\"name\":\"sample\"}"
-            )
-        );
-        Assert.Equal(
-            new[]
-            {
-                "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/container-apps/crd",
             },
             mock.Requests
         );

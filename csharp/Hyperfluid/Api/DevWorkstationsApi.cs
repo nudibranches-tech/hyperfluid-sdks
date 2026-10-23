@@ -18,6 +18,9 @@ public interface IDevWorkstationsApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IDevWorkstationsApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>terminals</c> operations.</summary>
+    IDevWorkstationsTerminalsApi Terminals { get; }
+
     /// <summary>Calls <c>GET /api/dev/workstations</c>.</summary>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -152,56 +155,14 @@ public interface IDevWorkstationsApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
-
-    /// <summary>Calls <c>GET /api/dev/workstations/{id}/terminals</c>.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<List<string>> ListDevWorkstationTerminalsAsync(
-        Guid id,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>DELETE /api/dev/workstations/{id}/terminals/{name}</c>.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="name">The <c>name</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task DeleteDevWorkstationTerminalAsync(
-        Guid id,
-        string name,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>PATCH /api/dev/workstations/{id}/terminals/{name}</c>.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="name">The <c>name</c> path parameter.</param>
-    /// <param name="renameTerminalRequest">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<List<string>> UpdateDevWorkstationTerminalAsync(
-        Guid id,
-        string name,
-        RenameTerminalRequest renameTerminalRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
 }
 
 /// <summary>The <c>dev_workstations</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IDevWorkstationsApiWithRawResponse
 {
+    /// <summary>The <c>terminals</c> operations, returning the status and headers of the response with its body.</summary>
+    IDevWorkstationsTerminalsApiWithRawResponse Terminals { get; }
+
     /// <summary><see cref="IDevWorkstationsApi.ListDevWorkstationsAsync"/>, with the status and headers of the response.</summary>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -295,42 +256,6 @@ public interface IDevWorkstationsApiWithRawResponse
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
-
-    /// <summary><see cref="IDevWorkstationsApi.ListDevWorkstationTerminalsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<List<string>>> ListDevWorkstationTerminalsAsync(
-        Guid id,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IDevWorkstationsApi.DeleteDevWorkstationTerminalAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="name">The <c>name</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> DeleteDevWorkstationTerminalAsync(
-        Guid id,
-        string name,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IDevWorkstationsApi.UpdateDevWorkstationTerminalAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="name">The <c>name</c> path parameter.</param>
-    /// <param name="renameTerminalRequest">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<List<string>>> UpdateDevWorkstationTerminalAsync(
-        Guid id,
-        string name,
-        RenameTerminalRequest renameTerminalRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
 }
 
 /// <summary>The <c>dev_workstations</c> operations. Get it from <see cref="HyperfluidClient.DevWorkstations"/>.</summary>
@@ -339,12 +264,18 @@ public sealed partial class DevWorkstationsApi : IDevWorkstationsApi
     internal DevWorkstationsApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Terminals = new(transport);
     }
 
     /// <inheritdoc cref="IDevWorkstationsApi.WithRawResponse"/>
     public DevWorkstationsApiWithRawResponse WithRawResponse { get; }
 
     IDevWorkstationsApiWithRawResponse IDevWorkstationsApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IDevWorkstationsApi.Terminals"/>
+    public DevWorkstationsTerminalsApi Terminals { get; }
+
+    IDevWorkstationsTerminalsApi IDevWorkstationsApi.Terminals => Terminals;
 
     /// <inheritdoc/>
     public async Task<List<DevWorkstationResponse>> ListDevWorkstationsAsync(
@@ -463,42 +394,6 @@ public sealed partial class DevWorkstationsApi : IDevWorkstationsApi
             .ConfigureAwait(false);
         return response.Value;
     }
-
-    /// <inheritdoc/>
-    public async Task<List<string>> ListDevWorkstationTerminalsAsync(
-        Guid id,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListDevWorkstationTerminalsAsync(id, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public Task DeleteDevWorkstationTerminalAsync(
-        Guid id,
-        string name,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    ) => WithRawResponse.DeleteDevWorkstationTerminalAsync(id, name, requestOptions, cancellationToken);
-
-    /// <inheritdoc/>
-    public async Task<List<string>> UpdateDevWorkstationTerminalAsync(
-        Guid id,
-        string name,
-        RenameTerminalRequest renameTerminalRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .UpdateDevWorkstationTerminalAsync(id, name, renameTerminalRequest, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
 }
 
 /// <summary>The <c>dev_workstations</c> operations, returning the status and headers of the response with its body.</summary>
@@ -509,7 +404,13 @@ public sealed class DevWorkstationsApiWithRawResponse : IDevWorkstationsApiWithR
     internal DevWorkstationsApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Terminals = new(transport);
     }
+
+    /// <inheritdoc cref="IDevWorkstationsApiWithRawResponse.Terminals"/>
+    public DevWorkstationsTerminalsApiWithRawResponse Terminals { get; }
+
+    IDevWorkstationsTerminalsApiWithRawResponse IDevWorkstationsApiWithRawResponse.Terminals => Terminals;
 
     /// <inheritdoc/>
     public Task<ApiResponse<List<DevWorkstationResponse>>> ListDevWorkstationsAsync(
@@ -756,91 +657,6 @@ public sealed class DevWorkstationsApiWithRawResponse : IDevWorkstationsApiWithR
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.WorkstationSkillRegistriesResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<List<string>>> ListDevWorkstationTerminalsAsync(
-        Guid id,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var idSegment = ApiRequest.EncodePathParam("id", id, HyperfluidJsonContext.Default.Guid, "simple", false);
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/dev/workstations/{idSegment}/terminals",
-            "dev_workstations.list_dev_workstation_terminals"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.JsonListString,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse> DeleteDevWorkstationTerminalAsync(
-        Guid id,
-        string name,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentException.ThrowIfNullOrEmpty(name);
-
-        var idSegment = ApiRequest.EncodePathParam("id", id, HyperfluidJsonContext.Default.Guid, "simple", false);
-        var request = new ApiRequest(
-            HttpMethod.Delete,
-            $"/api/dev/workstations/{idSegment}/terminals/{Uri.EscapeDataString(name)}",
-            "dev_workstations.delete_dev_workstation_terminal"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<List<string>>> UpdateDevWorkstationTerminalAsync(
-        Guid id,
-        string name,
-        RenameTerminalRequest renameTerminalRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentException.ThrowIfNullOrEmpty(name);
-        ArgumentNullException.ThrowIfNull(renameTerminalRequest);
-
-        var idSegment = ApiRequest.EncodePathParam("id", id, HyperfluidJsonContext.Default.Guid, "simple", false);
-        var request = new ApiRequest(
-            HttpMethod.Patch,
-            $"/api/dev/workstations/{idSegment}/terminals/{Uri.EscapeDataString(name)}",
-            "dev_workstations.update_dev_workstation_terminal"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.SetJsonBody(renameTerminalRequest, HyperfluidJsonContext.Default.RenameTerminalRequest);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.JsonListString,
             requestOptions,
             cancellationToken
         );

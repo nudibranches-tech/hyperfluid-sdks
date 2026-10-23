@@ -19,7 +19,8 @@ namespace Hyperfluid.Models;
 public sealed partial record PatchContainerAppRequestBody
 {
     /// <summary>
-    /// Optional free-text description. Pass <c>null</c> to clear an existing description.
+    /// Optional free-text description, at most 1000 characters. Pass <c>null</c> (or a
+    /// blank value) to clear an existing description.
     /// </summary>
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -27,7 +28,7 @@ public sealed partial record PatchContainerAppRequestBody
     public MaybeUnset<string?> Description { get; init; }
 
     /// <summary>
-    /// Human-readable display name. Must not be empty when provided.
+    /// Human-readable display name. Must not be empty when provided; at most 255 characters.
     /// </summary>
     [JsonPropertyName("name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -35,7 +36,8 @@ public sealed partial record PatchContainerAppRequestBody
     public MaybeUnset<string?> Name { get; init; }
 
     /// <summary>
-    /// Replacement tag list. Pass an empty array to clear all tags.
+    /// Replacement tag list: at most 20, none blank, each at most 64 characters.
+    /// Pass an empty array to clear all tags.
     /// </summary>
     [JsonPropertyName("tags")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

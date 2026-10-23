@@ -29,6 +29,10 @@ public abstract partial record SecretValue
         public override string Type => "plaintext";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Plaintext"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator SecretValue(SecretValuePlaintextVariant value) => new Plaintext(value);
+
     /// <summary>The <c>json</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Json(SecretValueJsonVariant Value) : SecretValue
@@ -37,6 +41,10 @@ public abstract partial record SecretValue
         public override string Type => "json";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Json"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator SecretValue(SecretValueJsonVariant value) => new Json(value);
+
     /// <summary>The <c>oci_registry_config</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record OciRegistryConfig(SecretValueOciRegistryConfigVariant Value) : SecretValue
@@ -44,6 +52,11 @@ public abstract partial record SecretValue
         /// <inheritdoc/>
         public override string Type => "oci_registry_config";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="OciRegistryConfig"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator SecretValue(SecretValueOciRegistryConfigVariant value) =>
+        new OciRegistryConfig(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>

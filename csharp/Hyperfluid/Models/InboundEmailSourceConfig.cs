@@ -33,6 +33,11 @@ public abstract partial record InboundEmailSourceConfig
         public override string Transport => "imap";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Imap"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator InboundEmailSourceConfig(InboundEmailSourceConfigImapVariant value) =>
+        new Imap(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>transport</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>

@@ -28,7 +28,6 @@ public interface IModelCatalogApi
     /// <returns>Awaited, the first <see cref="ModelCatalogRetrievePage"/>; enumerated with <c>await foreach</c>,
     /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     AsyncPager<ModelCatalogRetrievePage, CatalogModel> RetrieveAsync(
         Guid organizationId,
         ModelCatalogRetrieveOptions? options = null,
@@ -130,7 +129,6 @@ public sealed class ModelCatalogApiWithRawResponse : IModelCatalogApiWithRawResp
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("search", options?.Search);
         request.AddQuery("vendor", options?.Vendor);

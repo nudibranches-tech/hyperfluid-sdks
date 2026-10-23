@@ -26,6 +26,10 @@ public sealed partial record DataDockSecuritySettingsResponse
     [JsonPropertyName("created_at")]
     public required DateTimeOffset CreatedAt { get; init; }
 
+    /// <summary>The <c>data_access_baseline</c> property.</summary>
+    [JsonPropertyName("data_access_baseline")]
+    public DataAccessBaseline? DataAccessBaseline { get; init; }
+
     /// <summary>The <c>data_dock_id</c> property.</summary>
     [JsonPropertyName("data_dock_id")]
     public required Guid DataDockId { get; init; }
@@ -78,6 +82,7 @@ public sealed partial record DataDockSecuritySettingsResponse
         && global::Hyperfluid.Equality.Equal(ColumnLabelMatching, other.ColumnLabelMatching)
         && global::Hyperfluid.Equality.Equal(ContextualRestrictionsEnabled, other.ContextualRestrictionsEnabled)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
+        && global::Hyperfluid.Equality.Equal(DataAccessBaseline, other.DataAccessBaseline)
         && global::Hyperfluid.Equality.Equal(DataDockId, other.DataDockId)
         && global::Hyperfluid.Equality.Equal(OfficeHoursEnabled, other.OfficeHoursEnabled)
         && global::Hyperfluid.Equality.Equal(ReadOnlyMode, other.ReadOnlyMode)
@@ -97,6 +102,7 @@ public sealed partial record DataDockSecuritySettingsResponse
         hash.Add(global::Hyperfluid.Equality.Hash(ColumnLabelMatching));
         hash.Add(global::Hyperfluid.Equality.Hash(ContextualRestrictionsEnabled));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(DataAccessBaseline));
         hash.Add(global::Hyperfluid.Equality.Hash(DataDockId));
         hash.Add(global::Hyperfluid.Equality.Hash(OfficeHoursEnabled));
         hash.Add(global::Hyperfluid.Equality.Hash(ReadOnlyMode));

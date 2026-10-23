@@ -35,6 +35,10 @@ public abstract partial record RunnerFlavorDto
         public override string Kind => "s";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="S"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator RunnerFlavorDto(RunnerFlavorDtoSVariant value) => new S(value);
+
     /// <summary>The <c>m</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record M(RunnerFlavorDtoMVariant Value) : RunnerFlavorDto
@@ -42,6 +46,10 @@ public abstract partial record RunnerFlavorDto
         /// <inheritdoc/>
         public override string Kind => "m";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="M"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator RunnerFlavorDto(RunnerFlavorDtoMVariant value) => new M(value);
 
     /// <summary>The <c>l</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -51,6 +59,10 @@ public abstract partial record RunnerFlavorDto
         public override string Kind => "l";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="L"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator RunnerFlavorDto(RunnerFlavorDtoLVariant value) => new L(value);
+
     /// <summary>The <c>xl</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Xl(RunnerFlavorDtoXlVariant Value) : RunnerFlavorDto
@@ -58,6 +70,10 @@ public abstract partial record RunnerFlavorDto
         /// <inheritdoc/>
         public override string Kind => "xl";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Xl"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator RunnerFlavorDto(RunnerFlavorDtoXlVariant value) => new Xl(value);
 
     /// <summary>The <c>c2</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -67,6 +83,10 @@ public abstract partial record RunnerFlavorDto
         public override string Kind => "c2";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="C2"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator RunnerFlavorDto(RunnerFlavorDtoC2Variant value) => new C2(value);
+
     /// <summary>The <c>c3</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record C3(RunnerFlavorDtoC3Variant Value) : RunnerFlavorDto
@@ -74,6 +94,10 @@ public abstract partial record RunnerFlavorDto
         /// <inheritdoc/>
         public override string Kind => "c3";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="C3"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator RunnerFlavorDto(RunnerFlavorDtoC3Variant value) => new C3(value);
 
     /// <summary>The <c>c4</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -83,6 +107,10 @@ public abstract partial record RunnerFlavorDto
         public override string Kind => "c4";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="C4"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator RunnerFlavorDto(RunnerFlavorDtoC4Variant value) => new C4(value);
+
     /// <summary>The <c>c8</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record C8(RunnerFlavorDtoC8Variant Value) : RunnerFlavorDto
@@ -91,6 +119,10 @@ public abstract partial record RunnerFlavorDto
         public override string Kind => "c8";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="C8"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator RunnerFlavorDto(RunnerFlavorDtoC8Variant value) => new C8(value);
+
     /// <summary>The <c>custom</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Custom(RunnerFlavorDtoCustomVariant Value) : RunnerFlavorDto
@@ -98,6 +130,10 @@ public abstract partial record RunnerFlavorDto
         /// <inheritdoc/>
         public override string Kind => "custom";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Custom"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator RunnerFlavorDto(RunnerFlavorDtoCustomVariant value) => new Custom(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>kind</c> of the variant.</param>

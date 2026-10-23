@@ -18,6 +18,9 @@ public interface IIcebergOptimizeApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IIcebergOptimizeApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>runs</c> operations.</summary>
+    IIcebergOptimizeRunsApi Runs { get; }
+
     /// <summary>Calls <c>GET /api/v1/data-containers/{data_container_id}/optimize</c>.</summary>
     /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -62,58 +65,16 @@ public interface IIcebergOptimizeApi
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>Awaited, the first <see cref="IcebergOptimizeListDataContainerOptimizeHistoryPage"/>; enumerated with <c>await foreach</c>,
+    /// every item of every page, each page fetched as the enumeration reaches it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<List<IcebergOptimizeRun>> ListDataContainerOptimizeHistoryAsync(
+    AsyncPager<
+        IcebergOptimizeListDataContainerOptimizeHistoryPage,
+        IcebergOptimizeRun
+    > ListDataContainerOptimizeHistoryAsync(
         Guid dataContainerId,
         IcebergOptimizeListDataContainerOptimizeHistoryOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>GET /api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}</c>.</summary>
-    /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
-    /// <param name="runId">The <c>run_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<IcebergOptimizeRun> RetrieveDataContainerOptimizeRunAsync(
-        Guid dataContainerId,
-        Guid runId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// The logs of one maintenance run, read from the collected pod stream
-    /// (ADR-0020), newest first.
-    /// </summary>
-    /// <remarks>
-    /// <para>
-    /// A run is exactly one pod, whose name it recorded when it registered, so this
-    /// route resolves <c>run → pod</c> and hands off to <c>MonitoringService::resource_logs</c>
-    /// like every other <c>/logs</c> route. The <c>pod</c> query parameter is accepted (the
-    /// shared logs parameter set) but ignored — the run already pins one pod.
-    /// </para>
-    /// <para>
-    /// The query window defaults to the run's own span, so no <c>range</c> or
-    /// <c>start</c>/<c>end</c> is needed to read an old run; supplying both overrides it.
-    /// </para>
-    /// </remarks>
-    /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
-    /// <param name="runId">The <c>run_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<ResourceLogsResponse> ListDataContainerOptimizeRunLogsAsync(
-        Guid dataContainerId,
-        Guid runId,
-        IcebergOptimizeListDataContainerOptimizeRunLogsOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -154,6 +115,9 @@ public interface IIcebergOptimizeApi
 /// <summary>The <c>iceberg_optimize</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IIcebergOptimizeApiWithRawResponse
 {
+    /// <summary>The <c>runs</c> operations, returning the status and headers of the response with its body.</summary>
+    IIcebergOptimizeRunsApiWithRawResponse Runs { get; }
+
     /// <summary><see cref="IIcebergOptimizeApi.RetrieveDataContainerOptimizeAsync"/>, with the status and headers of the response.</summary>
     /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -186,40 +150,14 @@ public interface IIcebergOptimizeApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IIcebergOptimizeApi.ListDataContainerOptimizeHistoryAsync"/>, with the status and headers of the response.</summary>
+    /// <summary>The single request of a page of <see cref="IIcebergOptimizeApi.ListDataContainerOptimizeHistoryAsync"/>, with the status and headers of the response.</summary>
     /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<List<IcebergOptimizeRun>>> ListDataContainerOptimizeHistoryAsync(
+    Task<ApiResponse<IcebergOptimizeRunsPage>> ListDataContainerOptimizeHistoryAsync(
         Guid dataContainerId,
         IcebergOptimizeListDataContainerOptimizeHistoryOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IIcebergOptimizeApi.RetrieveDataContainerOptimizeRunAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
-    /// <param name="runId">The <c>run_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<IcebergOptimizeRun>> RetrieveDataContainerOptimizeRunAsync(
-        Guid dataContainerId,
-        Guid runId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IIcebergOptimizeApi.ListDataContainerOptimizeRunLogsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="dataContainerId">The <c>data_container_id</c> path parameter.</param>
-    /// <param name="runId">The <c>run_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<ResourceLogsResponse>> ListDataContainerOptimizeRunLogsAsync(
-        Guid dataContainerId,
-        Guid runId,
-        IcebergOptimizeListDataContainerOptimizeRunLogsOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -251,12 +189,18 @@ public sealed partial class IcebergOptimizeApi : IIcebergOptimizeApi
     internal IcebergOptimizeApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Runs = new(transport);
     }
 
     /// <inheritdoc cref="IIcebergOptimizeApi.WithRawResponse"/>
     public IcebergOptimizeApiWithRawResponse WithRawResponse { get; }
 
     IIcebergOptimizeApiWithRawResponse IIcebergOptimizeApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IIcebergOptimizeApi.Runs"/>
+    public IcebergOptimizeRunsApi Runs { get; }
+
+    IIcebergOptimizeRunsApi IIcebergOptimizeApi.Runs => Runs;
 
     /// <inheritdoc/>
     public async Task<IcebergOptimizeConfig> RetrieveDataContainerOptimizeAsync(
@@ -298,46 +242,40 @@ public sealed partial class IcebergOptimizeApi : IIcebergOptimizeApi
     ) => WithRawResponse.DeleteDataContainerOptimizeAsync(dataContainerId, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
-    public async Task<List<IcebergOptimizeRun>> ListDataContainerOptimizeHistoryAsync(
+    public AsyncPager<
+        IcebergOptimizeListDataContainerOptimizeHistoryPage,
+        IcebergOptimizeRun
+    > ListDataContainerOptimizeHistoryAsync(
         Guid dataContainerId,
         IcebergOptimizeListDataContainerOptimizeHistoryOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     )
     {
-        var response = await WithRawResponse
-            .ListDataContainerOptimizeHistoryAsync(dataContainerId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<IcebergOptimizeRun> RetrieveDataContainerOptimizeRunAsync(
-        Guid dataContainerId,
-        Guid runId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .RetrieveDataContainerOptimizeRunAsync(dataContainerId, runId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<ResourceLogsResponse> ListDataContainerOptimizeRunLogsAsync(
-        Guid dataContainerId,
-        Guid runId,
-        IcebergOptimizeListDataContainerOptimizeRunLogsOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListDataContainerOptimizeRunLogsAsync(dataContainerId, runId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
+        return Paging.Numbered<
+            IcebergOptimizeListDataContainerOptimizeHistoryPage,
+            IcebergOptimizeRunsPage,
+            IcebergOptimizeRun
+        >(
+            options?.Page ?? 0,
+            0,
+            pages: true,
+            (param, ct) =>
+                WithRawResponse.ListDataContainerOptimizeHistoryAsync(
+                    dataContainerId,
+                    (options ?? new()) with
+                    {
+                        Page = (long)param,
+                    },
+                    requestOptions,
+                    ct
+                ),
+            (body, items, next) => new(body, items, next),
+            body => body.Data,
+            null,
+            null,
+            cancellationToken
+        );
     }
 
     /// <inheritdoc/>
@@ -375,7 +313,13 @@ public sealed class IcebergOptimizeApiWithRawResponse : IIcebergOptimizeApiWithR
     internal IcebergOptimizeApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Runs = new(transport);
     }
+
+    /// <inheritdoc cref="IIcebergOptimizeApiWithRawResponse.Runs"/>
+    public IcebergOptimizeRunsApiWithRawResponse Runs { get; }
+
+    IIcebergOptimizeRunsApiWithRawResponse IIcebergOptimizeApiWithRawResponse.Runs => Runs;
 
     /// <inheritdoc/>
     public Task<ApiResponse<IcebergOptimizeConfig>> RetrieveDataContainerOptimizeAsync(
@@ -474,7 +418,7 @@ public sealed class IcebergOptimizeApiWithRawResponse : IIcebergOptimizeApiWithR
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<List<IcebergOptimizeRun>>> ListDataContainerOptimizeHistoryAsync(
+    public Task<ApiResponse<IcebergOptimizeRunsPage>> ListDataContainerOptimizeHistoryAsync(
         Guid dataContainerId,
         IcebergOptimizeListDataContainerOptimizeHistoryOptions? options = null,
         RequestOptions? requestOptions = null,
@@ -498,104 +442,11 @@ public sealed class IcebergOptimizeApiWithRawResponse : IIcebergOptimizeApiWithR
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
         };
-        request.AddQuery("limit", options?.Limit);
-        request.AddQuery("offset", options?.Offset);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.JsonListIcebergOptimizeRun,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<IcebergOptimizeRun>> RetrieveDataContainerOptimizeRunAsync(
-        Guid dataContainerId,
-        Guid runId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var dataContainerIdSegment = ApiRequest.EncodePathParam(
-            "data_container_id",
-            dataContainerId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var runIdSegment = ApiRequest.EncodePathParam(
-            "run_id",
-            runId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/data-containers/{dataContainerIdSegment}/optimize/runs/{runIdSegment}",
-            "iceberg_optimize.retrieve_data_container_optimize_run"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.IcebergOptimizeRun,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<ResourceLogsResponse>> ListDataContainerOptimizeRunLogsAsync(
-        Guid dataContainerId,
-        Guid runId,
-        IcebergOptimizeListDataContainerOptimizeRunLogsOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var dataContainerIdSegment = ApiRequest.EncodePathParam(
-            "data_container_id",
-            dataContainerId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var runIdSegment = ApiRequest.EncodePathParam(
-            "run_id",
-            runId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/data-containers/{dataContainerIdSegment}/optimize/runs/{runIdSegment}/logs",
-            "iceberg_optimize.list_data_container_optimize_run_logs"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("range", options?.Range);
-        request.AddQuery("search", options?.Search);
-        request.AddQuery("search_mode", options?.SearchMode);
-        request.AddQuery("pod", options?.Pod);
-        request.AddQuery("container", options?.Container);
-        request.AddQuery("stream", options?.Stream);
-        request.AddQuery("level", options?.Level);
-        request.AddQuery("start", options?.Start);
-        request.AddQuery("end", options?.End);
+        request.AddQuery("page", options?.Page);
         request.AddQuery("limit", options?.Limit);
         return _transport.SendJsonAsync(
             request,
-            HyperfluidJsonContext.Default.ResourceLogsResponse,
+            HyperfluidJsonContext.Default.IcebergOptimizeRunsPage,
             requestOptions,
             cancellationToken
         );
@@ -665,4 +516,33 @@ public sealed class IcebergOptimizeApiWithRawResponse : IIcebergOptimizeApiWithR
             cancellationToken
         );
     }
+}
+
+/// <summary>A page of <see cref="IcebergOptimizeApi.ListDataContainerOptimizeHistoryAsync"/>: its <see cref="IcebergOptimizeRunsPage"/> body,
+/// whose properties it repeats, and the paging members.</summary>
+public sealed class IcebergOptimizeListDataContainerOptimizeHistoryPage
+    : Page<IcebergOptimizeListDataContainerOptimizeHistoryPage, IcebergOptimizeRunsPage, IcebergOptimizeRun>
+{
+    /// <summary>A page of <paramref name="items"/> from <paramref name="body"/>, for fakes of the operation in tests.</summary>
+    /// <param name="body">The decoded response body.</param>
+    /// <param name="items">The items of the page.</param>
+    /// <param name="next">Fetches the next page; <c>null</c> on the last page.</param>
+    public IcebergOptimizeListDataContainerOptimizeHistoryPage(
+        IcebergOptimizeRunsPage body,
+        IReadOnlyList<IcebergOptimizeRun> items,
+        Func<CancellationToken, Task<IcebergOptimizeListDataContainerOptimizeHistoryPage>>? next = null
+    )
+        : base(body, items, next) { }
+
+    /// <inheritdoc cref="IcebergOptimizeRunsPage.Data"/>
+    public IReadOnlyList<IcebergOptimizeRun> Data => Body.Data;
+
+    /// <inheritdoc cref="IcebergOptimizeRunsPage.Limit"/>
+    public long Limit => Body.Limit;
+
+    /// <inheritdoc cref="IcebergOptimizeRunsPage.Page"/>
+    public long Page => Body.Page;
+
+    /// <inheritdoc cref="IcebergOptimizeRunsPage.Total"/>
+    public long Total => Body.Total;
 }

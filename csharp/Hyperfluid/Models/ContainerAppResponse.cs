@@ -54,9 +54,10 @@ public sealed partial record ContainerAppResponse
     public required Guid Id { get; init; }
 
     /// <summary>
-    /// The <c>repository:tag</c> the app is configured to run, from its CRD.
-    /// Populated on list only. Absent when the CRD could not be read, and for
-    /// a freshly created app until the operator has written its console id
+    /// The image reference the app runs, from its CRD: <c>spec.image</c>, or the
+    /// image its Git source resolved. Populated on list only. Absent when the
+    /// CRD could not be read, when a Git source has resolved nothing yet, and
+    /// for a freshly created app until the operator has written its console id
     /// back to the CRD status (that id is what the CRD is matched on).
     /// </summary>
     [JsonPropertyName("image")]

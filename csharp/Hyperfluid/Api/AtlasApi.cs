@@ -18,6 +18,9 @@ public interface IAtlasApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IAtlasApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>entries</c> operations.</summary>
+    IAtlasEntriesApi Entries { get; }
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/docs/articles/{doc_id}</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="docId">The <c>doc_id</c> path parameter.</param>
@@ -39,9 +42,10 @@ public interface IAtlasApi
     /// <param name="assetId">The <c>asset_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The response once its headers arrive, its body streaming in: dispose of it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<byte[]> RetrieveOrganizationDocAssetAsync(
+    Task<BinaryResponse> RetrieveOrganizationDocAssetAsync(
         Guid organizationId,
         string assetId,
         RequestOptions? requestOptions = null,
@@ -59,54 +63,6 @@ public interface IAtlasApi
     Task<AtlasAssistantResponse> DocsAssistantOrganizationAsync(
         Guid organizationId,
         AtlasAssistantRequest atlasAssistantRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>PUT /api/v1/organizations/{organization_id}/docs/entries/{entry_id}</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="entryId">The <c>entry_id</c> path parameter.</param>
-    /// <param name="atlasSaveEntry">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<AtlasEntry> UpdateOrganizationDocEntryAsync(
-        Guid organizationId,
-        Guid entryId,
-        AtlasSaveEntry atlasSaveEntry,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>DELETE /api/v1/organizations/{organization_id}/docs/entries/{entry_id}</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="entryId">The <c>entry_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task DeleteOrganizationDocEntryAsync(
-        Guid organizationId,
-        Guid entryId,
-        AtlasDeleteOrganizationDocEntryOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="entryId">The <c>entry_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<List<AtlasProcedureRevision>> ListOrganizationDocEntryHistoryAsync(
-        Guid organizationId,
-        Guid entryId,
-        AtlasListOrganizationDocEntryHistoryOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -152,6 +108,9 @@ public interface IAtlasApi
 /// <summary>The <c>atlas</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IAtlasApiWithRawResponse
 {
+    /// <summary>The <c>entries</c> operations, returning the status and headers of the response with its body.</summary>
+    IAtlasEntriesApiWithRawResponse Entries { get; }
+
     /// <summary><see cref="IAtlasApi.RetrieveOrganizationDocArticleAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="docId">The <c>doc_id</c> path parameter.</param>
@@ -171,7 +130,7 @@ public interface IAtlasApiWithRawResponse
     /// <param name="assetId">The <c>asset_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<byte[]>> RetrieveOrganizationDocAssetAsync(
+    Task<ApiResponse<BinaryResponse>> RetrieveOrganizationDocAssetAsync(
         Guid organizationId,
         string assetId,
         RequestOptions? requestOptions = null,
@@ -186,48 +145,6 @@ public interface IAtlasApiWithRawResponse
     Task<ApiResponse<AtlasAssistantResponse>> DocsAssistantOrganizationAsync(
         Guid organizationId,
         AtlasAssistantRequest atlasAssistantRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IAtlasApi.UpdateOrganizationDocEntryAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="entryId">The <c>entry_id</c> path parameter.</param>
-    /// <param name="atlasSaveEntry">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<AtlasEntry>> UpdateOrganizationDocEntryAsync(
-        Guid organizationId,
-        Guid entryId,
-        AtlasSaveEntry atlasSaveEntry,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IAtlasApi.DeleteOrganizationDocEntryAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="entryId">The <c>entry_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> DeleteOrganizationDocEntryAsync(
-        Guid organizationId,
-        Guid entryId,
-        AtlasDeleteOrganizationDocEntryOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IAtlasApi.ListOrganizationDocEntryHistoryAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="entryId">The <c>entry_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<List<AtlasProcedureRevision>>> ListOrganizationDocEntryHistoryAsync(
-        Guid organizationId,
-        Guid entryId,
-        AtlasListOrganizationDocEntryHistoryOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -273,12 +190,18 @@ public sealed partial class AtlasApi : IAtlasApi
     internal AtlasApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Entries = new(transport);
     }
 
     /// <inheritdoc cref="IAtlasApi.WithRawResponse"/>
     public AtlasApiWithRawResponse WithRawResponse { get; }
 
     IAtlasApiWithRawResponse IAtlasApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IAtlasApi.Entries"/>
+    public AtlasEntriesApi Entries { get; }
+
+    IAtlasEntriesApi IAtlasApi.Entries => Entries;
 
     /// <inheritdoc/>
     public async Task<AtlasArticle> RetrieveOrganizationDocArticleAsync(
@@ -296,7 +219,7 @@ public sealed partial class AtlasApi : IAtlasApi
     }
 
     /// <inheritdoc/>
-    public async Task<byte[]> RetrieveOrganizationDocAssetAsync(
+    public async Task<BinaryResponse> RetrieveOrganizationDocAssetAsync(
         Guid organizationId,
         string assetId,
         RequestOptions? requestOptions = null,
@@ -319,52 +242,6 @@ public sealed partial class AtlasApi : IAtlasApi
     {
         var response = await WithRawResponse
             .DocsAssistantOrganizationAsync(organizationId, atlasAssistantRequest, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<AtlasEntry> UpdateOrganizationDocEntryAsync(
-        Guid organizationId,
-        Guid entryId,
-        AtlasSaveEntry atlasSaveEntry,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .UpdateOrganizationDocEntryAsync(organizationId, entryId, atlasSaveEntry, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public Task DeleteOrganizationDocEntryAsync(
-        Guid organizationId,
-        Guid entryId,
-        AtlasDeleteOrganizationDocEntryOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    ) =>
-        WithRawResponse.DeleteOrganizationDocEntryAsync(
-            organizationId,
-            entryId,
-            options,
-            requestOptions,
-            cancellationToken
-        );
-
-    /// <inheritdoc/>
-    public async Task<List<AtlasProcedureRevision>> ListOrganizationDocEntryHistoryAsync(
-        Guid organizationId,
-        Guid entryId,
-        AtlasListOrganizationDocEntryHistoryOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListOrganizationDocEntryHistoryAsync(organizationId, entryId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -419,7 +296,13 @@ public sealed class AtlasApiWithRawResponse : IAtlasApiWithRawResponse
     internal AtlasApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Entries = new(transport);
     }
+
+    /// <inheritdoc cref="IAtlasApiWithRawResponse.Entries"/>
+    public AtlasEntriesApiWithRawResponse Entries { get; }
+
+    IAtlasEntriesApiWithRawResponse IAtlasApiWithRawResponse.Entries => Entries;
 
     /// <inheritdoc/>
     public Task<ApiResponse<AtlasArticle>> RetrieveOrganizationDocArticleAsync(
@@ -459,7 +342,7 @@ public sealed class AtlasApiWithRawResponse : IAtlasApiWithRawResponse
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<byte[]>> RetrieveOrganizationDocAssetAsync(
+    public Task<ApiResponse<BinaryResponse>> RetrieveOrganizationDocAssetAsync(
         Guid organizationId,
         string assetId,
         RequestOptions? requestOptions = null,
@@ -485,7 +368,7 @@ public sealed class AtlasApiWithRawResponse : IAtlasApiWithRawResponse
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
         };
-        return _transport.SendBytesAsync(request, requestOptions, cancellationToken);
+        return _transport.SendBinaryAsync(request, requestOptions, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -520,131 +403,6 @@ public sealed class AtlasApiWithRawResponse : IAtlasApiWithRawResponse
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.AtlasAssistantResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<AtlasEntry>> UpdateOrganizationDocEntryAsync(
-        Guid organizationId,
-        Guid entryId,
-        AtlasSaveEntry atlasSaveEntry,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(atlasSaveEntry);
-
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var entryIdSegment = ApiRequest.EncodePathParam(
-            "entry_id",
-            entryId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Put,
-            $"/api/v1/organizations/{organizationIdSegment}/docs/entries/{entryIdSegment}",
-            "atlas.update_organization_doc_entry"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.SetJsonBody(atlasSaveEntry, HyperfluidJsonContext.Default.AtlasSaveEntry);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.AtlasEntry,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse> DeleteOrganizationDocEntryAsync(
-        Guid organizationId,
-        Guid entryId,
-        AtlasDeleteOrganizationDocEntryOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(options);
-
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var entryIdSegment = ApiRequest.EncodePathParam(
-            "entry_id",
-            entryId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Delete,
-            $"/api/v1/organizations/{organizationIdSegment}/docs/entries/{entryIdSegment}",
-            "atlas.delete_organization_doc_entry"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("revision", options.Revision);
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<List<AtlasProcedureRevision>>> ListOrganizationDocEntryHistoryAsync(
-        Guid organizationId,
-        Guid entryId,
-        AtlasListOrganizationDocEntryHistoryOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var entryIdSegment = ApiRequest.EncodePathParam(
-            "entry_id",
-            entryId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/docs/entries/{entryIdSegment}/history",
-            "atlas.list_organization_doc_entry_history"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("before", options?.Before);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.JsonListAtlasProcedureRevision,
             requestOptions,
             cancellationToken
         );

@@ -12,6 +12,13 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>CreateSavedQueryRequest</c> object.</summary>
 public sealed partial record CreateSavedQueryRequest
 {
+    /// <summary>
+    /// Whether the schedule gets its default "keeps failing" alert rule.
+    /// Omitted means yes.
+    /// </summary>
+    [JsonPropertyName("alert_on_failure")]
+    public bool? AlertOnFailure { get; init; }
+
     /// <summary>The <c>data_dock_id</c> property.</summary>
     [JsonPropertyName("data_dock_id")]
     public required Guid DataDockId { get; init; }
@@ -59,6 +66,7 @@ public sealed partial record CreateSavedQueryRequest
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(CreateSavedQueryRequest? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AlertOnFailure, other.AlertOnFailure)
         && global::Hyperfluid.Equality.Equal(DataDockId, other.DataDockId)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(Schedule, other.Schedule)
@@ -73,6 +81,7 @@ public sealed partial record CreateSavedQueryRequest
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AlertOnFailure));
         hash.Add(global::Hyperfluid.Equality.Hash(DataDockId));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(Schedule));

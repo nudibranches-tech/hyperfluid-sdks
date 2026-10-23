@@ -18,6 +18,9 @@ public interface ILlmCreditsApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     ILlmCreditsApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>budgets</c> operations.</summary>
+    ILlmCreditsBudgetsApi Budgets { get; }
+
     /// <summary>
     /// What the organization holds.
     /// </summary>
@@ -31,60 +34,6 @@ public interface ILlmCreditsApi
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<CreditBalance> ListOrganizationSapienceCreditsAsync(
         Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Every ceiling in force for this organization: its own, and its keys'.
-    /// </summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<CreditBudgetsResponse> ListOrganizationSapienceCreditsBudgetsAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Set a ceiling on one API key.
-    /// </summary>
-    /// <remarks>
-    /// Refused when it exceeds the organization's own ceiling for the same window:
-    /// a key that could out-spend its organization would make the platform's
-    /// ceiling a suggestion.
-    /// </remarks>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="setKeyBudgetBody">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<SpendBudget> UpdateOrganizationSapienceCreditsBudgetsAsync(
-        Guid organizationId,
-        SetKeyBudgetBody setKeyBudgetBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Remove a ceiling.
-    /// </summary>
-    /// <remarks>
-    /// Only the organization's own rows: a platform-set ceiling bounds our
-    /// exposure and is not the tenant's to delete.
-    /// </remarks>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="budgetId">The <c>budget_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task DeleteOrganizationSapienceCreditBudgetAsync(
-        Guid organizationId,
-        Guid budgetId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -126,46 +75,15 @@ public interface ILlmCreditsApi
 /// <summary>The <c>llm_credits</c> operations, returning the status and headers of the response with its body.</summary>
 public interface ILlmCreditsApiWithRawResponse
 {
+    /// <summary>The <c>budgets</c> operations, returning the status and headers of the response with its body.</summary>
+    ILlmCreditsBudgetsApiWithRawResponse Budgets { get; }
+
     /// <summary><see cref="ILlmCreditsApi.ListOrganizationSapienceCreditsAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse<CreditBalance>> ListOrganizationSapienceCreditsAsync(
         Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="ILlmCreditsApi.ListOrganizationSapienceCreditsBudgetsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<CreditBudgetsResponse>> ListOrganizationSapienceCreditsBudgetsAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="ILlmCreditsApi.UpdateOrganizationSapienceCreditsBudgetsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="setKeyBudgetBody">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<SpendBudget>> UpdateOrganizationSapienceCreditsBudgetsAsync(
-        Guid organizationId,
-        SetKeyBudgetBody setKeyBudgetBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="ILlmCreditsApi.DeleteOrganizationSapienceCreditBudgetAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="budgetId">The <c>budget_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> DeleteOrganizationSapienceCreditBudgetAsync(
-        Guid organizationId,
-        Guid budgetId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -199,12 +117,18 @@ public sealed partial class LlmCreditsApi : ILlmCreditsApi
     internal LlmCreditsApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Budgets = new(transport);
     }
 
     /// <inheritdoc cref="ILlmCreditsApi.WithRawResponse"/>
     public LlmCreditsApiWithRawResponse WithRawResponse { get; }
 
     ILlmCreditsApiWithRawResponse ILlmCreditsApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="ILlmCreditsApi.Budgets"/>
+    public LlmCreditsBudgetsApi Budgets { get; }
+
+    ILlmCreditsBudgetsApi ILlmCreditsApi.Budgets => Budgets;
 
     /// <inheritdoc/>
     public async Task<CreditBalance> ListOrganizationSapienceCreditsAsync(
@@ -218,52 +142,6 @@ public sealed partial class LlmCreditsApi : ILlmCreditsApi
             .ConfigureAwait(false);
         return response.Value;
     }
-
-    /// <inheritdoc/>
-    public async Task<CreditBudgetsResponse> ListOrganizationSapienceCreditsBudgetsAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListOrganizationSapienceCreditsBudgetsAsync(organizationId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<SpendBudget> UpdateOrganizationSapienceCreditsBudgetsAsync(
-        Guid organizationId,
-        SetKeyBudgetBody setKeyBudgetBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .UpdateOrganizationSapienceCreditsBudgetsAsync(
-                organizationId,
-                setKeyBudgetBody,
-                requestOptions,
-                cancellationToken
-            )
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public Task DeleteOrganizationSapienceCreditBudgetAsync(
-        Guid organizationId,
-        Guid budgetId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    ) =>
-        WithRawResponse.DeleteOrganizationSapienceCreditBudgetAsync(
-            organizationId,
-            budgetId,
-            requestOptions,
-            cancellationToken
-        );
 
     /// <inheritdoc/>
     public async Task<CreditSpendByModelResponse> RetrieveOrganizationSapienceCreditsByModelAsync(
@@ -324,7 +202,13 @@ public sealed class LlmCreditsApiWithRawResponse : ILlmCreditsApiWithRawResponse
     internal LlmCreditsApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Budgets = new(transport);
     }
+
+    /// <inheritdoc cref="ILlmCreditsApiWithRawResponse.Budgets"/>
+    public LlmCreditsBudgetsApiWithRawResponse Budgets { get; }
+
+    ILlmCreditsBudgetsApiWithRawResponse ILlmCreditsApiWithRawResponse.Budgets => Budgets;
 
     /// <inheritdoc/>
     public Task<ApiResponse<CreditBalance>> ListOrganizationSapienceCreditsAsync(
@@ -355,108 +239,6 @@ public sealed class LlmCreditsApiWithRawResponse : ILlmCreditsApiWithRawResponse
             requestOptions,
             cancellationToken
         );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<CreditBudgetsResponse>> ListOrganizationSapienceCreditsBudgetsAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/sapience/credits/budgets",
-            "llm_credits.list_organization_sapience_credits_budgets"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.CreditBudgetsResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<SpendBudget>> UpdateOrganizationSapienceCreditsBudgetsAsync(
-        Guid organizationId,
-        SetKeyBudgetBody setKeyBudgetBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(setKeyBudgetBody);
-
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Put,
-            $"/api/v1/organizations/{organizationIdSegment}/sapience/credits/budgets",
-            "llm_credits.update_organization_sapience_credits_budgets"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.SetJsonBody(setKeyBudgetBody, HyperfluidJsonContext.Default.SetKeyBudgetBody);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.SpendBudget,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse> DeleteOrganizationSapienceCreditBudgetAsync(
-        Guid organizationId,
-        Guid budgetId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var budgetIdSegment = ApiRequest.EncodePathParam(
-            "budget_id",
-            budgetId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Delete,
-            $"/api/v1/organizations/{organizationIdSegment}/sapience/credits/budgets/{budgetIdSegment}",
-            "llm_credits.delete_organization_sapience_credit_budget"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 
     /// <inheritdoc/>

@@ -69,6 +69,12 @@ public sealed partial record DataDock
     public string? OpaUri { get; init; }
 
     /// <summary>
+    /// JWT <c>sub</c> of the dock's <c>&lt;dock&gt;-trino-oauth-sa</c>, written by the operator.
+    /// </summary>
+    [JsonPropertyName("operator_identity_subject")]
+    public string? OperatorIdentitySubject { get; init; }
+
+    /// <summary>
     /// This is i16 to match the sqlx type for port but this should never be negative (constraints are already in place in the db)
     /// </summary>
     [JsonPropertyName("port")]
@@ -125,6 +131,7 @@ public sealed partial record DataDock
         && global::Hyperfluid.Equality.Equal(MaintenanceIdentitySubject, other.MaintenanceIdentitySubject)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(OpaUri, other.OpaUri)
+        && global::Hyperfluid.Equality.Equal(OperatorIdentitySubject, other.OperatorIdentitySubject)
         && global::Hyperfluid.Equality.Equal(Port, other.Port)
         && global::Hyperfluid.Equality.Equal(RefreshInterval, other.RefreshInterval)
         && global::Hyperfluid.Equality.Equal(RefreshedAt, other.RefreshedAt)
@@ -150,6 +157,7 @@ public sealed partial record DataDock
         hash.Add(global::Hyperfluid.Equality.Hash(MaintenanceIdentitySubject));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(OpaUri));
+        hash.Add(global::Hyperfluid.Equality.Hash(OperatorIdentitySubject));
         hash.Add(global::Hyperfluid.Equality.Hash(Port));
         hash.Add(global::Hyperfluid.Equality.Hash(RefreshInterval));
         hash.Add(global::Hyperfluid.Equality.Hash(RefreshedAt));

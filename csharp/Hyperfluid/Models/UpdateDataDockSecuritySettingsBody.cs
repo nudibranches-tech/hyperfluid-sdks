@@ -22,6 +22,10 @@ public sealed partial record UpdateDataDockSecuritySettingsBody
     [JsonPropertyName("contextual_restrictions_enabled")]
     public bool? ContextualRestrictionsEnabled { get; init; }
 
+    /// <summary>The <c>data_access_baseline</c> property.</summary>
+    [JsonPropertyName("data_access_baseline")]
+    public DataAccessBaseline? DataAccessBaseline { get; init; }
+
     /// <summary>
     /// Office hours override: "inherit", "enabled", or "disabled"
     /// </summary>
@@ -67,6 +71,7 @@ public sealed partial record UpdateDataDockSecuritySettingsBody
         other is not null
         && global::Hyperfluid.Equality.Equal(ColumnLabelMatching, other.ColumnLabelMatching)
         && global::Hyperfluid.Equality.Equal(ContextualRestrictionsEnabled, other.ContextualRestrictionsEnabled)
+        && global::Hyperfluid.Equality.Equal(DataAccessBaseline, other.DataAccessBaseline)
         && global::Hyperfluid.Equality.Equal(OfficeHoursOverride, other.OfficeHoursOverride)
         && global::Hyperfluid.Equality.Equal(ReadOnlyMode, other.ReadOnlyMode)
         && global::Hyperfluid.Equality.Equal(RlsEnabledCatalogs, other.RlsEnabledCatalogs)
@@ -83,6 +88,7 @@ public sealed partial record UpdateDataDockSecuritySettingsBody
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(ColumnLabelMatching));
         hash.Add(global::Hyperfluid.Equality.Hash(ContextualRestrictionsEnabled));
+        hash.Add(global::Hyperfluid.Equality.Hash(DataAccessBaseline));
         hash.Add(global::Hyperfluid.Equality.Hash(OfficeHoursOverride));
         hash.Add(global::Hyperfluid.Equality.Hash(ReadOnlyMode));
         hash.Add(global::Hyperfluid.Equality.Hash(RlsEnabledCatalogs));

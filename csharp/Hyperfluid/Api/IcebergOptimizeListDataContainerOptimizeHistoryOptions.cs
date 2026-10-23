@@ -11,9 +11,13 @@ namespace Hyperfluid;
 /// <summary>Query and header parameters of <see cref="IcebergOptimizeApi.ListDataContainerOptimizeHistoryAsync"/>.</summary>
 public sealed record IcebergOptimizeListDataContainerOptimizeHistoryOptions
 {
-    /// <summary>The <c>limit</c> query parameter.</summary>
-    public long? Limit { get; init; }
+    /// <summary>
+    /// Zero-based page index (default 0).
+    /// </summary>
+    public long? Page { get; init; }
 
-    /// <summary>The <c>offset</c> query parameter.</summary>
-    public long? Offset { get; init; }
+    /// <summary>
+    /// Page size, clamped to 1–200 (default 20).
+    /// </summary>
+    public long? Limit { get; init; }
 }

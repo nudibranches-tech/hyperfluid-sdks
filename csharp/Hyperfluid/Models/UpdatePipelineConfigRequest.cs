@@ -42,6 +42,11 @@ public abstract partial record UpdatePipelineConfigRequest
         public override string Type => "share_point";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SharePoint"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator UpdatePipelineConfigRequest(UpdatePipelineConfigRequestSharePointVariant value) =>
+        new SharePoint(value);
+
     /// <summary>The <c>g_drive</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record GDrive(UpdatePipelineConfigRequestGDriveVariant Value) : UpdatePipelineConfigRequest
@@ -49,6 +54,11 @@ public abstract partial record UpdatePipelineConfigRequest
         /// <inheritdoc/>
         public override string Type => "g_drive";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="GDrive"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator UpdatePipelineConfigRequest(UpdatePipelineConfigRequestGDriveVariant value) =>
+        new GDrive(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>

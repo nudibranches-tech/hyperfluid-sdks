@@ -18,11 +18,15 @@ public interface IDataDocksApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IDataDocksApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>catalog</c> operations.</summary>
+    IDataDocksCatalogApi Catalog { get; }
+
     /// <summary>Calls <c>POST /api/v1/data-docks/crd</c>.</summary>
     /// <param name="createDataDockRequestBody">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<DataDockExternalResponseData> CreateCrdAsync(
         CreateDataDockRequestBody createDataDockRequestBody,
@@ -41,30 +45,6 @@ public interface IDataDocksApi
     Task<DataDockExternalResponseData> UpdateAsync(
         Guid dataDockId,
         UpdateDataDockRequest updateDataDockRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>GET /api/v1/data-docks/{data_dock_id}/catalog</c>.</summary>
-    /// <param name="dataDockId">The <c>data_dock_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<TrinoMetadata> RetrieveCatalogAsync(
-        Guid dataDockId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>POST /api/v1/data-docks/{data_dock_id}/catalog/refresh</c>.</summary>
-    /// <param name="dataDockId">The <c>data_dock_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task RefreshCatalogAsync(
-        Guid dataDockId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -109,6 +89,9 @@ public interface IDataDocksApi
 /// <summary>The <c>data_docks</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IDataDocksApiWithRawResponse
 {
+    /// <summary>The <c>catalog</c> operations, returning the status and headers of the response with its body.</summary>
+    IDataDocksCatalogApiWithRawResponse Catalog { get; }
+
     /// <summary><see cref="IDataDocksApi.CreateCrdAsync"/>, with the status and headers of the response.</summary>
     /// <param name="createDataDockRequestBody">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -127,26 +110,6 @@ public interface IDataDocksApiWithRawResponse
     Task<ApiResponse<DataDockExternalResponseData>> UpdateAsync(
         Guid dataDockId,
         UpdateDataDockRequest updateDataDockRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IDataDocksApi.RetrieveCatalogAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="dataDockId">The <c>data_dock_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<TrinoMetadata>> RetrieveCatalogAsync(
-        Guid dataDockId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IDataDocksApi.RefreshCatalogAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="dataDockId">The <c>data_dock_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> RefreshCatalogAsync(
-        Guid dataDockId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -188,12 +151,18 @@ public sealed partial class DataDocksApi : IDataDocksApi
     internal DataDocksApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Catalog = new(transport);
     }
 
     /// <inheritdoc cref="IDataDocksApi.WithRawResponse"/>
     public DataDocksApiWithRawResponse WithRawResponse { get; }
 
     IDataDocksApiWithRawResponse IDataDocksApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IDataDocksApi.Catalog"/>
+    public DataDocksCatalogApi Catalog { get; }
+
+    IDataDocksCatalogApi IDataDocksApi.Catalog => Catalog;
 
     /// <inheritdoc/>
     public async Task<DataDockExternalResponseData> CreateCrdAsync(
@@ -221,26 +190,6 @@ public sealed partial class DataDocksApi : IDataDocksApi
             .ConfigureAwait(false);
         return response.Value;
     }
-
-    /// <inheritdoc/>
-    public async Task<TrinoMetadata> RetrieveCatalogAsync(
-        Guid dataDockId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .RetrieveCatalogAsync(dataDockId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public Task RefreshCatalogAsync(
-        Guid dataDockId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    ) => WithRawResponse.RefreshCatalogAsync(dataDockId, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
     public Task DeleteCrdAsync(
@@ -272,7 +221,13 @@ public sealed class DataDocksApiWithRawResponse : IDataDocksApiWithRawResponse
     internal DataDocksApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Catalog = new(transport);
     }
+
+    /// <inheritdoc cref="IDataDocksApiWithRawResponse.Catalog"/>
+    public DataDocksCatalogApiWithRawResponse Catalog { get; }
+
+    IDataDocksCatalogApiWithRawResponse IDataDocksApiWithRawResponse.Catalog => Catalog;
 
     /// <inheritdoc/>
     public Task<ApiResponse<DataDockExternalResponseData>> CreateCrdAsync(
@@ -287,6 +242,7 @@ public sealed class DataDocksApiWithRawResponse : IDataDocksApiWithRawResponse
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(createDataDockRequestBody, HyperfluidJsonContext.Default.CreateDataDockRequestBody);
@@ -329,65 +285,6 @@ public sealed class DataDocksApiWithRawResponse : IDataDocksApiWithRawResponse
             requestOptions,
             cancellationToken
         );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<TrinoMetadata>> RetrieveCatalogAsync(
-        Guid dataDockId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var dataDockIdSegment = ApiRequest.EncodePathParam(
-            "data_dock_id",
-            dataDockId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/data-docks/{dataDockIdSegment}/catalog",
-            "data_docks.retrieve_catalog"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.TrinoMetadata,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse> RefreshCatalogAsync(
-        Guid dataDockId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var dataDockIdSegment = ApiRequest.EncodePathParam(
-            "data_dock_id",
-            dataDockId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Post,
-            $"/api/v1/data-docks/{dataDockIdSegment}/catalog/refresh",
-            "data_docks.refresh_catalog"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 
     /// <inheritdoc/>

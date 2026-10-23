@@ -18,6 +18,9 @@ public interface IAiAgentsApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IAiAgentsApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>sessions</c> operations.</summary>
+    IAiAgentsSessionsApi Sessions { get; }
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/ai-agents</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -59,7 +62,6 @@ public interface IAiAgentsApi
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<AiAgentCapabilitiesResponse> ListCapabilitiesAsync(
         Guid organizationId,
         RequestOptions? requestOptions = null,
@@ -166,61 +168,14 @@ public interface IAiAgentsApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
-
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">503: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<AiAgentSessionsResponse> ListSessionsAsync(
-        Guid organizationId,
-        Guid id,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="sessionId">The <c>session_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<AiAgentSessionTurnsResponse> RetrieveSessionAsync(
-        Guid organizationId,
-        Guid id,
-        Guid sessionId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>DELETE /api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="sessionId">The <c>session_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task DeleteSessionAsync(
-        Guid organizationId,
-        Guid id,
-        Guid sessionId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
 }
 
 /// <summary>The <c>ai_agents</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IAiAgentsApiWithRawResponse
 {
+    /// <summary>The <c>sessions</c> operations, returning the status and headers of the response with its body.</summary>
+    IAiAgentsSessionsApiWithRawResponse Sessions { get; }
+
     /// <summary><see cref="IAiAgentsApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -328,46 +283,6 @@ public interface IAiAgentsApiWithRawResponse
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
-
-    /// <summary><see cref="IAiAgentsApi.ListSessionsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<AiAgentSessionsResponse>> ListSessionsAsync(
-        Guid organizationId,
-        Guid id,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IAiAgentsApi.RetrieveSessionAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="sessionId">The <c>session_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<AiAgentSessionTurnsResponse>> RetrieveSessionAsync(
-        Guid organizationId,
-        Guid id,
-        Guid sessionId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IAiAgentsApi.DeleteSessionAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="id">The <c>id</c> path parameter.</param>
-    /// <param name="sessionId">The <c>session_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> DeleteSessionAsync(
-        Guid organizationId,
-        Guid id,
-        Guid sessionId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
 }
 
 /// <summary>The <c>ai_agents</c> operations. Get it from <see cref="HyperfluidClient.AiAgents"/>.</summary>
@@ -376,12 +291,18 @@ public sealed partial class AiAgentsApi : IAiAgentsApi
     internal AiAgentsApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Sessions = new(transport);
     }
 
     /// <inheritdoc cref="IAiAgentsApi.WithRawResponse"/>
     public AiAgentsApiWithRawResponse WithRawResponse { get; }
 
     IAiAgentsApiWithRawResponse IAiAgentsApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IAiAgentsApi.Sessions"/>
+    public AiAgentsSessionsApi Sessions { get; }
+
+    IAiAgentsSessionsApi IAiAgentsApi.Sessions => Sessions;
 
     /// <inheritdoc/>
     public async Task<List<AiAgentResponse>> ListAsync(
@@ -502,44 +423,6 @@ public sealed partial class AiAgentsApi : IAiAgentsApi
             .ConfigureAwait(false);
         return response.Value;
     }
-
-    /// <inheritdoc/>
-    public async Task<AiAgentSessionsResponse> ListSessionsAsync(
-        Guid organizationId,
-        Guid id,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListSessionsAsync(organizationId, id, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<AiAgentSessionTurnsResponse> RetrieveSessionAsync(
-        Guid organizationId,
-        Guid id,
-        Guid sessionId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .RetrieveSessionAsync(organizationId, id, sessionId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public Task DeleteSessionAsync(
-        Guid organizationId,
-        Guid id,
-        Guid sessionId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    ) => WithRawResponse.DeleteSessionAsync(organizationId, id, sessionId, requestOptions, cancellationToken);
 }
 
 /// <summary>The <c>ai_agents</c> operations, returning the status and headers of the response with its body.</summary>
@@ -550,7 +433,13 @@ public sealed class AiAgentsApiWithRawResponse : IAiAgentsApiWithRawResponse
     internal AiAgentsApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Sessions = new(transport);
     }
+
+    /// <inheritdoc cref="IAiAgentsApiWithRawResponse.Sessions"/>
+    public AiAgentsSessionsApiWithRawResponse Sessions { get; }
+
+    IAiAgentsSessionsApiWithRawResponse IAiAgentsApiWithRawResponse.Sessions => Sessions;
 
     /// <inheritdoc/>
     public Task<ApiResponse<List<AiAgentResponse>>> ListAsync(
@@ -643,7 +532,6 @@ public sealed class AiAgentsApiWithRawResponse : IAiAgentsApiWithRawResponse
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendJsonAsync(
             request,
@@ -871,122 +759,5 @@ public sealed class AiAgentsApiWithRawResponse : IAiAgentsApiWithRawResponse
             requestOptions,
             cancellationToken
         );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<AiAgentSessionsResponse>> ListSessionsAsync(
-        Guid organizationId,
-        Guid id,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var idSegment = ApiRequest.EncodePathParam("id", id, HyperfluidJsonContext.Default.Guid, "simple", false);
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/ai-agents/{idSegment}/sessions",
-            "ai_agents.list_sessions"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("503", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.AiAgentSessionsResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<AiAgentSessionTurnsResponse>> RetrieveSessionAsync(
-        Guid organizationId,
-        Guid id,
-        Guid sessionId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var idSegment = ApiRequest.EncodePathParam("id", id, HyperfluidJsonContext.Default.Guid, "simple", false);
-        var sessionIdSegment = ApiRequest.EncodePathParam(
-            "session_id",
-            sessionId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/ai-agents/{idSegment}/sessions/{sessionIdSegment}",
-            "ai_agents.retrieve_session"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.AiAgentSessionTurnsResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse> DeleteSessionAsync(
-        Guid organizationId,
-        Guid id,
-        Guid sessionId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var idSegment = ApiRequest.EncodePathParam("id", id, HyperfluidJsonContext.Default.Guid, "simple", false);
-        var sessionIdSegment = ApiRequest.EncodePathParam(
-            "session_id",
-            sessionId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Delete,
-            $"/api/v1/organizations/{organizationIdSegment}/ai-agents/{idSegment}/sessions/{sessionIdSegment}",
-            "ai_agents.delete_session"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 }

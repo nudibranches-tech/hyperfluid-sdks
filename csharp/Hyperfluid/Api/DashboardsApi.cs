@@ -18,6 +18,9 @@ public interface IDashboardsApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IDashboardsApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>versions</c> operations.</summary>
+    IDashboardsVersionsApi Versions { get; }
+
     /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/dashboards</c>.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -179,40 +182,14 @@ public interface IDashboardsApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
-
-    /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions</c>.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="dashboardId">The <c>dashboard_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<List<DashboardVersionSummary>> ListVersionsAsync(
-        Guid harborId,
-        Guid dashboardId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>POST /api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore</c>.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="dashboardId">The <c>dashboard_id</c> path parameter.</param>
-    /// <param name="versionNo">The <c>version_no</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<Dashboard> RestoreVersionAsync(
-        Guid harborId,
-        Guid dashboardId,
-        int versionNo,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
 }
 
 /// <summary>The <c>dashboards</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IDashboardsApiWithRawResponse
 {
+    /// <summary>The <c>versions</c> operations, returning the status and headers of the response with its body.</summary>
+    IDashboardsVersionsApiWithRawResponse Versions { get; }
+
     /// <summary><see cref="IDashboardsApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -348,32 +325,6 @@ public interface IDashboardsApiWithRawResponse
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
-
-    /// <summary><see cref="IDashboardsApi.ListVersionsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="dashboardId">The <c>dashboard_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<List<DashboardVersionSummary>>> ListVersionsAsync(
-        Guid harborId,
-        Guid dashboardId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IDashboardsApi.RestoreVersionAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="dashboardId">The <c>dashboard_id</c> path parameter.</param>
-    /// <param name="versionNo">The <c>version_no</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<Dashboard>> RestoreVersionAsync(
-        Guid harborId,
-        Guid dashboardId,
-        int versionNo,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
 }
 
 /// <summary>The <c>dashboards</c> operations. Get it from <see cref="HyperfluidClient.Dashboards"/>.</summary>
@@ -382,12 +333,18 @@ public sealed partial class DashboardsApi : IDashboardsApi
     internal DashboardsApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Versions = new(transport);
     }
 
     /// <inheritdoc cref="IDashboardsApi.WithRawResponse"/>
     public DashboardsApiWithRawResponse WithRawResponse { get; }
 
     IDashboardsApiWithRawResponse IDashboardsApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IDashboardsApi.Versions"/>
+    public DashboardsVersionsApi Versions { get; }
+
+    IDashboardsVersionsApi IDashboardsApi.Versions => Versions;
 
     /// <inheritdoc/>
     public async Task<List<DashboardSummary>> ListAsync(
@@ -538,35 +495,6 @@ public sealed partial class DashboardsApi : IDashboardsApi
             .ConfigureAwait(false);
         return response.Value;
     }
-
-    /// <inheritdoc/>
-    public async Task<List<DashboardVersionSummary>> ListVersionsAsync(
-        Guid harborId,
-        Guid dashboardId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListVersionsAsync(harborId, dashboardId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<Dashboard> RestoreVersionAsync(
-        Guid harborId,
-        Guid dashboardId,
-        int versionNo,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .RestoreVersionAsync(harborId, dashboardId, versionNo, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
 }
 
 /// <summary>The <c>dashboards</c> operations, returning the status and headers of the response with its body.</summary>
@@ -577,7 +505,13 @@ public sealed class DashboardsApiWithRawResponse : IDashboardsApiWithRawResponse
     internal DashboardsApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Versions = new(transport);
     }
+
+    /// <inheritdoc cref="IDashboardsApiWithRawResponse.Versions"/>
+    public DashboardsVersionsApiWithRawResponse Versions { get; }
+
+    IDashboardsVersionsApiWithRawResponse IDashboardsApiWithRawResponse.Versions => Versions;
 
     /// <inheritdoc/>
     public Task<ApiResponse<List<DashboardSummary>>> ListAsync(
@@ -996,93 +930,6 @@ public sealed class DashboardsApiWithRawResponse : IDashboardsApiWithRawResponse
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(transferDashboardRequest, HyperfluidJsonContext.Default.TransferDashboardRequest);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.Dashboard,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<List<DashboardVersionSummary>>> ListVersionsAsync(
-        Guid harborId,
-        Guid dashboardId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var harborIdSegment = ApiRequest.EncodePathParam(
-            "harbor_id",
-            harborId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var dashboardIdSegment = ApiRequest.EncodePathParam(
-            "dashboard_id",
-            dashboardId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/harbors/{harborIdSegment}/dashboards/{dashboardIdSegment}/versions",
-            "dashboards.list_versions"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.JsonListDashboardVersionSummary,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<Dashboard>> RestoreVersionAsync(
-        Guid harborId,
-        Guid dashboardId,
-        int versionNo,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var harborIdSegment = ApiRequest.EncodePathParam(
-            "harbor_id",
-            harborId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var dashboardIdSegment = ApiRequest.EncodePathParam(
-            "dashboard_id",
-            dashboardId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var versionNoSegment = ApiRequest.EncodePathParam(
-            "version_no",
-            versionNo,
-            HyperfluidJsonContext.Default.Int32,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Post,
-            $"/api/v1/harbors/{harborIdSegment}/dashboards/{dashboardIdSegment}/versions/{versionNoSegment}/restore",
-            "dashboards.restore_version"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.Dashboard,

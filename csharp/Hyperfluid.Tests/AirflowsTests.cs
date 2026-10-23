@@ -107,49 +107,6 @@ public class AirflowsTests
     }
 
     [Fact]
-    public async Task ListPods()
-    {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "[{\"component\":\"sample\",\"name\":\"sample\",\"namespace\":\"sample\",\"phase\":\"sample\",\"ready\":false,\"restarts\":2147483647}]"
-        );
-        await mock.Client.Airflows.ListPodsAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
-        );
-        Assert.Equal(
-            new[]
-            {
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/pods",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task ListPodLogs()
-    {
-        using var mock = new PerseidMock(200, "text/event-stream", "data: sample\n\n");
-        await using var stream = await mock.Client.Airflows.ListPodLogsAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            "pod_name"
-        );
-        await foreach (var item in stream)
-        {
-            Assert.NotNull(item);
-        }
-        Assert.Equal(
-            new[]
-            {
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/airflows/3fa85f64-5717-4562-b3fc-2c963f66afa6/pods/pod_name/logs",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
     public async Task Restart()
     {
         using var mock = new PerseidMock(204, null, "");

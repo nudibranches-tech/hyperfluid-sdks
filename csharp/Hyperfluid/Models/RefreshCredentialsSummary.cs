@@ -11,8 +11,8 @@ namespace Hyperfluid.Models;
 
 /// <summary>
 /// Summary returned by <c>PipelineCrdPublisher::refresh_pipeline_credentials</c>.
-/// Lists which backing source (<c>legacy</c> per-DataDock Vault, <c>shared_rgw</c> per-Org
-/// RGW) supplied creds for each S3 connection that was rewritten.
+/// Lists which backing source supplied creds for each S3 connection that was
+/// rewritten: always <c>s0</c>, the org's S3 gateway.
 /// </summary>
 public sealed partial record RefreshCredentialsSummary
 {
@@ -25,9 +25,8 @@ public sealed partial record RefreshCredentialsSummary
     public required DateTimeOffset RefreshedAt { get; init; }
 
     /// <summary>
-    /// Backing source per refreshed S3 connection. Values are <c>"legacy"</c> or
-    /// <c>"shared_rgw"</c>. Duplicates are kept so callers can see one entry per
-    /// connection that was patched.
+    /// Backing source per refreshed S3 connection: <c>"s0"</c>. Duplicates are kept
+    /// so callers can see one entry per connection that was patched.
     /// </summary>
     [JsonPropertyName("sources")]
     public required IReadOnlyList<string> Sources { get; init; }

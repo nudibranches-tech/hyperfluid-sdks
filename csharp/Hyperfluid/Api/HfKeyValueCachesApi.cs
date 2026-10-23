@@ -43,7 +43,7 @@ public interface IHfKeyValueCachesApi
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<HfKeyValueCacheResponse> CreateHfKeyValueCacheCrdAsync(
+    Task<HfKeyValueCacheResponse> CreateCrdAsync(
         Guid organizationId,
         Guid harborId,
         CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody,
@@ -130,13 +130,13 @@ public interface IHfKeyValueCachesApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IHfKeyValueCachesApi.CreateHfKeyValueCacheCrdAsync"/>, with the status and headers of the response.</summary>
+    /// <summary><see cref="IHfKeyValueCachesApi.CreateCrdAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="createHfKeyValueCacheCrdRequestBody">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<HfKeyValueCacheResponse>> CreateHfKeyValueCacheCrdAsync(
+    Task<ApiResponse<HfKeyValueCacheResponse>> CreateCrdAsync(
         Guid organizationId,
         Guid harborId,
         CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody,
@@ -223,7 +223,7 @@ public sealed partial class HfKeyValueCachesApi : IHfKeyValueCachesApi
     }
 
     /// <inheritdoc/>
-    public async Task<HfKeyValueCacheResponse> CreateHfKeyValueCacheCrdAsync(
+    public async Task<HfKeyValueCacheResponse> CreateCrdAsync(
         Guid organizationId,
         Guid harborId,
         CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody,
@@ -232,7 +232,7 @@ public sealed partial class HfKeyValueCachesApi : IHfKeyValueCachesApi
     )
     {
         var response = await WithRawResponse
-            .CreateHfKeyValueCacheCrdAsync(
+            .CreateCrdAsync(
                 organizationId,
                 harborId,
                 createHfKeyValueCacheCrdRequestBody,
@@ -347,7 +347,7 @@ public sealed class HfKeyValueCachesApiWithRawResponse : IHfKeyValueCachesApiWit
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<HfKeyValueCacheResponse>> CreateHfKeyValueCacheCrdAsync(
+    public Task<ApiResponse<HfKeyValueCacheResponse>> CreateCrdAsync(
         Guid organizationId,
         Guid harborId,
         CreateHfKeyValueCacheCrdRequestBody createHfKeyValueCacheCrdRequestBody,
@@ -374,7 +374,7 @@ public sealed class HfKeyValueCachesApiWithRawResponse : IHfKeyValueCachesApiWit
         var request = new ApiRequest(
             HttpMethod.Post,
             $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/hf-key-value-caches/crd",
-            "hf_key_value_caches.create_hf_key_value_cache_crd"
+            "hf_key_value_caches.create_crd"
         );
         request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
         {

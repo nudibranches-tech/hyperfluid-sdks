@@ -12,6 +12,12 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>ApiErrorBody</c> object.</summary>
 public sealed partial record ApiErrorBody
 {
+    /// <summary>
+    /// Validation detail of a 422: a string or a map of field errors
+    /// </summary>
+    [JsonPropertyName("errors")]
+    public JsonNode? Errors { get; init; }
+
     /// <summary>The <c>message</c> property.</summary>
     [JsonPropertyName("message")]
     public string? Message { get; init; }
@@ -37,6 +43,7 @@ public sealed partial record ApiErrorBody
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(ApiErrorBody? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Errors, other.Errors)
         && global::Hyperfluid.Equality.Equal(Message, other.Message)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(RequiredPermission, other.RequiredPermission)
@@ -47,6 +54,7 @@ public sealed partial record ApiErrorBody
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Errors));
         hash.Add(global::Hyperfluid.Equality.Hash(Message));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(RequiredPermission));

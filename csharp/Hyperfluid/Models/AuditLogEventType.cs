@@ -56,6 +56,18 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
     /// <summary><c>managed_postgresql_import_created</c></summary>
     public static AuditLogEventType ManagedPostgresqlImportCreated { get; } = new("managed_postgresql_import_created");
 
+    /// <summary><c>virtual_machine_console_session</c></summary>
+    public static AuditLogEventType VirtualMachineConsoleSession { get; } = new("virtual_machine_console_session");
+
+    /// <summary><c>container_app_image_synced</c></summary>
+    public static AuditLogEventType ContainerAppImageSynced { get; } = new("container_app_image_synced");
+
+    /// <summary><c>object_storage_owner_key_revealed</c></summary>
+    public static AuditLogEventType ObjectStorageOwnerKeyRevealed { get; } = new("object_storage_owner_key_revealed");
+
+    /// <summary><c>object_storage_usage_collected</c></summary>
+    public static AuditLogEventType ObjectStorageUsageCollected { get; } = new("object_storage_usage_collected");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -73,7 +85,11 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
                 or "workstation_agent_request"
                 or "workstation_terminal_command"
                 or "workstation_preview_session"
-                or "managed_postgresql_import_created";
+                or "managed_postgresql_import_created"
+                or "virtual_machine_console_session"
+                or "container_app_image_synced"
+                or "object_storage_owner_key_revealed"
+                or "object_storage_usage_collected";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -122,6 +138,18 @@ public readonly partial record struct AuditLogEventType(string Value) : IStringE
 
         /// <summary><c>managed_postgresql_import_created</c></summary>
         public const string ManagedPostgresqlImportCreated = "managed_postgresql_import_created";
+
+        /// <summary><c>virtual_machine_console_session</c></summary>
+        public const string VirtualMachineConsoleSession = "virtual_machine_console_session";
+
+        /// <summary><c>container_app_image_synced</c></summary>
+        public const string ContainerAppImageSynced = "container_app_image_synced";
+
+        /// <summary><c>object_storage_owner_key_revealed</c></summary>
+        public const string ObjectStorageOwnerKeyRevealed = "object_storage_owner_key_revealed";
+
+        /// <summary><c>object_storage_usage_collected</c></summary>
+        public const string ObjectStorageUsageCollected = "object_storage_usage_collected";
     }
 
     static AuditLogEventType IStringEnum<AuditLogEventType>.FromValue(string value) => new(value);

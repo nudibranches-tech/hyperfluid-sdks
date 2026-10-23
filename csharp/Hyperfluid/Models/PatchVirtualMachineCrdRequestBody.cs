@@ -1,0 +1,74 @@
+// this file is @generated
+#pragma warning disable CS0612, CS0618 // generated code may use deprecated API
+#pragma warning disable CA1707, CA1711, CA1716, CA1720 // identifiers follow the API's own names
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+
+namespace Hyperfluid.Models;
+
+/// <summary>The <c>PatchVirtualMachineCrdRequestBody</c> object.</summary>
+public sealed partial record PatchVirtualMachineCrdRequestBody
+{
+    /// <summary>
+    /// Optional description (DB-only, not stored in CRD).
+    /// </summary>
+    [JsonPropertyName("description")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
+    public MaybeUnset<string?> Description { get; init; }
+
+    /// <summary>
+    /// Set to <c>true</c> to detach the installation media of a VM installed from
+    /// an installer image. Takes effect at the next restart.
+    /// </summary>
+    [JsonPropertyName("remove_install_media")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> RemoveInstallMedia { get; init; }
+
+    /// <summary>
+    /// Set to <c>true</c> to start the VM, <c>false</c> to stop it.
+    /// </summary>
+    [JsonPropertyName("running")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> Running { get; init; }
+
+    /// <summary>
+    /// User-defined tags (DB-only, not stored in CRD).
+    /// </summary>
+    [JsonPropertyName("tags")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<string>?>))]
+    public MaybeUnset<IReadOnlyList<string>?> Tags { get; init; }
+
+    /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
+    [JsonExtensionData]
+    public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
+
+    /// <summary>Whether <paramref name="other"/> holds the same values, collections and JSON compared by content.</summary>
+    /// <param name="other">The record to compare with.</param>
+    /// <returns>Whether the records are equal.</returns>
+    public bool Equals(PatchVirtualMachineCrdRequestBody? other) =>
+        other is not null
+        && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(RemoveInstallMedia, other.RemoveInstallMedia)
+        && global::Hyperfluid.Equality.Equal(Running, other.Running)
+        && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
+        && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(RemoveInstallMedia));
+        hash.Add(global::Hyperfluid.Equality.Hash(Running));
+        hash.Add(global::Hyperfluid.Equality.Hash(Tags));
+        hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
+        return hash.ToHashCode();
+    }
+}

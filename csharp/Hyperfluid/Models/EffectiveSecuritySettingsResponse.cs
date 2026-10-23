@@ -22,6 +22,10 @@ public sealed partial record EffectiveSecuritySettingsResponse
     [JsonPropertyName("contextual_restrictions_enabled")]
     public required bool ContextualRestrictionsEnabled { get; init; }
 
+    /// <summary>The <c>data_access_baseline</c> property.</summary>
+    [JsonPropertyName("data_access_baseline")]
+    public required DataAccessBaseline DataAccessBaseline { get; init; }
+
     /// <summary>The <c>office_hours_enabled</c> property.</summary>
     [JsonPropertyName("office_hours_enabled")]
     public required bool OfficeHoursEnabled { get; init; }
@@ -77,6 +81,7 @@ public sealed partial record EffectiveSecuritySettingsResponse
         other is not null
         && global::Hyperfluid.Equality.Equal(ColumnLabelMatching, other.ColumnLabelMatching)
         && global::Hyperfluid.Equality.Equal(ContextualRestrictionsEnabled, other.ContextualRestrictionsEnabled)
+        && global::Hyperfluid.Equality.Equal(DataAccessBaseline, other.DataAccessBaseline)
         && global::Hyperfluid.Equality.Equal(OfficeHoursEnabled, other.OfficeHoursEnabled)
         && global::Hyperfluid.Equality.Equal(OfficeHoursEndUtc, other.OfficeHoursEndUtc)
         && global::Hyperfluid.Equality.Equal(OfficeHoursStartUtc, other.OfficeHoursStartUtc)
@@ -96,6 +101,7 @@ public sealed partial record EffectiveSecuritySettingsResponse
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(ColumnLabelMatching));
         hash.Add(global::Hyperfluid.Equality.Hash(ContextualRestrictionsEnabled));
+        hash.Add(global::Hyperfluid.Equality.Hash(DataAccessBaseline));
         hash.Add(global::Hyperfluid.Equality.Hash(OfficeHoursEnabled));
         hash.Add(global::Hyperfluid.Equality.Hash(OfficeHoursEndUtc));
         hash.Add(global::Hyperfluid.Equality.Hash(OfficeHoursStartUtc));

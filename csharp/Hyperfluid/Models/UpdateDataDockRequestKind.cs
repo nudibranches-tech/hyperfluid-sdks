@@ -29,6 +29,11 @@ public abstract partial record UpdateDataDockRequestKind
         public override string Type => "TrinoInternal";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="TrinoInternal"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator UpdateDataDockRequestKind(UpdateDataDockRequestKindTrinoInternalVariant value) =>
+        new TrinoInternal(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>

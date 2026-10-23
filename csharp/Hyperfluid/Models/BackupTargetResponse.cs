@@ -61,6 +61,13 @@ public sealed partial record BackupTargetResponse
     public required string Phase { get; init; }
 
     /// <summary>
+    /// Set only on the platform's external target: the retention its operating
+    /// party must configure there (Object Lock). Required, not verified.
+    /// </summary>
+    [JsonPropertyName("required_retention_days")]
+    public int? RequiredRetentionDays { get; init; }
+
+    /// <summary>
     /// Days of backups and WAL archives this target keeps before expiring them.
     /// </summary>
     [JsonPropertyName("retention_days")]
@@ -103,6 +110,7 @@ public sealed partial record BackupTargetResponse
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(Phase, other.Phase)
+        && global::Hyperfluid.Equality.Equal(RequiredRetentionDays, other.RequiredRetentionDays)
         && global::Hyperfluid.Equality.Equal(RetentionDays, other.RetentionDays)
         && global::Hyperfluid.Equality.Equal(SecretAccessKeySecretName, other.SecretAccessKeySecretName)
         && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
@@ -126,6 +134,7 @@ public sealed partial record BackupTargetResponse
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(Phase));
+        hash.Add(global::Hyperfluid.Equality.Hash(RequiredRetentionDays));
         hash.Add(global::Hyperfluid.Equality.Hash(RetentionDays));
         hash.Add(global::Hyperfluid.Equality.Hash(SecretAccessKeySecretName));
         hash.Add(global::Hyperfluid.Equality.Hash(Slug));

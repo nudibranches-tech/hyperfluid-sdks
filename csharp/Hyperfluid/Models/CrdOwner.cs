@@ -34,6 +34,10 @@ public abstract partial record CrdOwner
         public override string Kind => "ui";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Ui"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CrdOwner(CrdOwnerUiVariant value) => new Ui(value);
+
     /// <summary>The <c>pipeline</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Pipeline(CrdOwnerPipelineVariant Value) : CrdOwner
@@ -41,6 +45,10 @@ public abstract partial record CrdOwner
         /// <inheritdoc/>
         public override string Kind => "pipeline";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Pipeline"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CrdOwner(CrdOwnerPipelineVariant value) => new Pipeline(value);
 
     /// <summary>The <c>gitops</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -50,6 +58,10 @@ public abstract partial record CrdOwner
         public override string Kind => "gitops";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Gitops"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CrdOwner(CrdOwnerGitopsVariant value) => new Gitops(value);
+
     /// <summary>The <c>unknown</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Unknown(CrdOwnerUnknownVariant Value) : CrdOwner
@@ -57,6 +69,10 @@ public abstract partial record CrdOwner
         /// <inheritdoc/>
         public override string Kind => "unknown";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Unknown"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CrdOwner(CrdOwnerUnknownVariant value) => new Unknown(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>kind</c> of the variant.</param>

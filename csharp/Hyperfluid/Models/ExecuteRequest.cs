@@ -20,11 +20,22 @@ public sealed partial record ExecuteRequest
     [JsonPropertyName("limit")]
     public long? Limit { get; init; }
 
+    /// <summary>
+    /// Id for the run's history entry, chosen by the caller so it can cancel
+    /// the run while it executes. Generated server-side when absent.
+    /// </summary>
+    [JsonPropertyName("query_id")]
+    public Guid? QueryId { get; init; }
+
     /// <summary>The <c>sql</c> property.</summary>
     [JsonPropertyName("sql")]
     public required string Sql { get; init; }
 
-    /// <summary>The <c>timeout_seconds</c> property.</summary>
+    /// <summary>
+    /// Seconds before the statement is cancelled. Must sit inside the range
+    /// <c>GET /api/v1/harbors/{harbor_id}/tiny-query/limits</c> returns; omitted,
+    /// the server default applies.
+    /// </summary>
     [JsonPropertyName("timeout_seconds")]
     public long? TimeoutSeconds { get; init; }
 
@@ -39,6 +50,7 @@ public sealed partial record ExecuteRequest
         other is not null
         && global::Hyperfluid.Equality.Equal(DataDockId, other.DataDockId)
         && global::Hyperfluid.Equality.Equal(Limit, other.Limit)
+        && global::Hyperfluid.Equality.Equal(QueryId, other.QueryId)
         && global::Hyperfluid.Equality.Equal(Sql, other.Sql)
         && global::Hyperfluid.Equality.Equal(TimeoutSeconds, other.TimeoutSeconds)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -49,6 +61,7 @@ public sealed partial record ExecuteRequest
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(DataDockId));
         hash.Add(global::Hyperfluid.Equality.Hash(Limit));
+        hash.Add(global::Hyperfluid.Equality.Hash(QueryId));
         hash.Add(global::Hyperfluid.Equality.Hash(Sql));
         hash.Add(global::Hyperfluid.Equality.Hash(TimeoutSeconds));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

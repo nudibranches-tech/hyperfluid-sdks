@@ -13,6 +13,26 @@ namespace Hyperfluid.Models;
 public sealed partial record ContainerAppPodInfo
 {
     /// <summary>
+    /// Name of the container <c>status_reason</c>/<c>status_message</c> describe, when
+    /// it names an init container specifically (e.g. <c>Init:0/1</c> surfaces as
+    /// "blocked on init container <c>bootstrap-oidc</c>" rather than a bare
+    /// phase). <c>None</c> when the app has no init containers, every init
+    /// container has already completed, or the pod is ready.
+    /// </summary>
+    [JsonPropertyName("blocking_container")]
+    public string? BlockingContainer { get; init; }
+
+    /// <summary>
+    /// Every container this pod actually has, app container first then init
+    /// containers in declared order (<c>pod_container_names</c>). The log-picker
+    /// UI builds its options from here, not from the CRD's current spec, so
+    /// an older or newer pod mid-rollout only ever offers containers it
+    /// really has.
+    /// </summary>
+    [JsonPropertyName("containers")]
+    public required IReadOnlyList<string> Containers { get; init; }
+
+    /// <summary>
     /// The main container's image reference as Kubernetes resolved it. May
     /// still be a tag rather than a digest. Empty until the container has
     /// reported a status.
@@ -81,6 +101,8 @@ public sealed partial record ContainerAppPodInfo
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(ContainerAppPodInfo? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(BlockingContainer, other.BlockingContainer)
+        && global::Hyperfluid.Equality.Equal(Containers, other.Containers)
         && global::Hyperfluid.Equality.Equal(Image, other.Image)
         && global::Hyperfluid.Equality.Equal(ImageId, other.ImageId)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
@@ -97,6 +119,8 @@ public sealed partial record ContainerAppPodInfo
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(BlockingContainer));
+        hash.Add(global::Hyperfluid.Equality.Hash(Containers));
         hash.Add(global::Hyperfluid.Equality.Hash(Image));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageId));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));

@@ -12,7 +12,9 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>UpsertOptimizeConfigRequest</c> object.</summary>
 public sealed partial record UpsertOptimizeConfigRequest
 {
-    /// <summary>The <c>analyze_statistics_enabled</c> property.</summary>
+    /// <summary>
+    /// Collect table statistics with <c>ANALYZE</c> on every run. Off by default.
+    /// </summary>
     [JsonPropertyName("analyze_statistics_enabled")]
     public bool? AnalyzeStatisticsEnabled { get; init; }
 

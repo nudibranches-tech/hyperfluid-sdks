@@ -32,7 +32,7 @@ public sealed partial record ModelOption
     public long? Context { get; init; }
 
     /// <summary>
-    /// "providerID/modelID", e.g. "openrouter/anthropic/claude-3.5-sonnet".
+    /// "providerID/modelID", e.g. "openrouter/&lt;provider&gt;/&lt;model&gt;".
     /// </summary>
     [JsonPropertyName("id")]
     public required string Id { get; init; }

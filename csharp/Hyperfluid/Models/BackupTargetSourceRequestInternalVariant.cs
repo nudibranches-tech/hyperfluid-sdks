@@ -10,16 +10,18 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Backup written to the harbor's default per-org Ceph bucket. The operator
-/// resolves the endpoint, bucket name, and credentials at reconcile time from
-/// the OrgStorage → HarborStorageBinding chain. The named HFBucket CR must
-/// exist in the harbor's org namespace.
+/// Backup written to a bucket of this environment, on whichever storage
+/// backend the bucket lives. The operator resolves the endpoint, bucket
+/// name, and credentials at reconcile time, through the bucket's own
+/// storage gateway. The bucket must already exist, belong to this
+/// environment, and sit on a backend the organization's grant covers for
+/// it (403 otherwise).
 /// </summary>
 public sealed partial record BackupTargetSourceRequestInternalVariant
 {
     /// <summary>
-    /// Name of the HFBucket CR in the harbor's org namespace
-    /// (e.g. <c>"my-harbor-backup"</c>). The bucket must already exist.
+    /// The bucket's object name (e.g. <c>"my-harbor-backup"</c>), as the
+    /// bucket routes and <c>HFBucket</c> name it. The bucket must already exist.
     /// </summary>
     [JsonPropertyName("bucket_name")]
     public required string BucketName { get; init; }

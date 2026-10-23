@@ -35,6 +35,10 @@ public abstract partial record FileMountSourceInput
         public override string Type => "Inline";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Inline"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator FileMountSourceInput(FileMountSourceInputInlineVariant value) => new Inline(value);
+
     /// <summary>The <c>SecretManager</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record SecretManager(FileMountSourceInputSecretManagerVariant Value) : FileMountSourceInput
@@ -42,6 +46,11 @@ public abstract partial record FileMountSourceInput
         /// <inheritdoc/>
         public override string Type => "SecretManager";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SecretManager"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator FileMountSourceInput(FileMountSourceInputSecretManagerVariant value) =>
+        new SecretManager(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>

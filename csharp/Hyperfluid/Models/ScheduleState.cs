@@ -20,6 +20,13 @@ namespace Hyperfluid.Models;
 public sealed partial record ScheduleState
 {
     /// <summary>
+    /// Whether the query has its default "keeps failing" alert rule. The
+    /// rule itself lives on the Alerting page, where it can be tuned.
+    /// </summary>
+    [JsonPropertyName("alert_on_failure")]
+    public required bool AlertOnFailure { get; init; }
+
+    /// <summary>
     /// Consecutive scheduled-run failures, reset to 0 on a successful run.
     /// Lets the UI distinguish a single blip from a schedule that's been
     /// failing repeatedly.
@@ -117,6 +124,7 @@ public sealed partial record ScheduleState
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(ScheduleState? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AlertOnFailure, other.AlertOnFailure)
         && global::Hyperfluid.Equality.Equal(ConsecutiveFailures, other.ConsecutiveFailures)
         && global::Hyperfluid.Equality.Equal(Cron, other.Cron)
         && global::Hyperfluid.Equality.Equal(LastError, other.LastError)
@@ -132,6 +140,7 @@ public sealed partial record ScheduleState
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AlertOnFailure));
         hash.Add(global::Hyperfluid.Equality.Hash(ConsecutiveFailures));
         hash.Add(global::Hyperfluid.Equality.Hash(Cron));
         hash.Add(global::Hyperfluid.Equality.Hash(LastError));

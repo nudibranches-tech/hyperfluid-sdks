@@ -41,7 +41,7 @@ public class BucketsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"created_at\":\"sample\",\"freeze_writes\":true,\"harbor_name\":\"sample\",\"name\":\"sample\",\"quota_is_default\":false,\"ready\":true,\"region\":\"sample\",\"s3_gateway_enabled\":true,\"zone_id\":\"sample\"}"
+            "{\"created_at\":\"sample\",\"freeze_writes\":false,\"harbor_name\":\"sample\",\"name\":\"sample\",\"quota_is_default\":true,\"ready\":false,\"region\":\"sample\",\"s3_gateway_enabled\":false,\"zone_id\":\"sample\"}"
         );
         await mock.Client.Buckets.RetrieveAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name");
         Assert.Equal(
@@ -187,68 +187,6 @@ public class BucketsTests
     }
 
     [Fact]
-    public async Task ArchiveOperations()
-    {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "[{\"bucket_name\":\"sample\",\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"destination_bucket_name\":\"sample\",\"file_name\":\"sample\",\"file_type\":\"application/zip\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"operation_type\":\"import\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":\"processing\",\"strip_prefix\":false,\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}]"
-        );
-        await mock.Client.Buckets.ArchiveOperationsAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            "bucket_name"
-        );
-        Assert.Equal(
-            new[] { "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/archive-operations" },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task RetrieveArchiveOperation()
-    {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "{\"bucket_name\":\"sample\",\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"destination_bucket_name\":\"sample\",\"file_name\":\"sample\",\"file_type\":\"application/zip\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"operation_type\":\"import\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"status\":\"processing\",\"strip_prefix\":false,\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}"
-        );
-        await mock.Client.Buckets.RetrieveArchiveOperationAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            "bucket_name",
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
-        );
-        Assert.Equal(
-            new[]
-            {
-                "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/archive-operations/3fa85f64-5717-4562-b3fc-2c963f66afa6",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task DownloadArchiveOperation()
-    {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "{\"expires_in_seconds\":-9007199254740993,\"url\":\"sample\"}"
-        );
-        await mock.Client.Buckets.DownloadArchiveOperationAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            "bucket_name",
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
-        );
-        Assert.Equal(
-            new[]
-            {
-                "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/archive-operations/3fa85f64-5717-4562-b3fc-2c963f66afa6/download",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
     public async Task ListCredentials()
     {
         using var mock = new PerseidMock(
@@ -262,21 +200,6 @@ public class BucketsTests
         );
         Assert.Equal(
             new[] { "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/credentials" },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task ListObjects()
-    {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "{\"common_prefixes\":[\"sample\"],\"is_truncated\":false,\"objects\":[{\"key\":\"sample\",\"last_modified\":\"sample\",\"size\":9007199254740993}],\"prefix\":\"sample\"}"
-        );
-        await mock.Client.Buckets.ListObjectsAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "bucket_name");
-        Assert.Equal(
-            new[] { "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/buckets/bucket_name/objects" },
             mock.Requests
         );
     }

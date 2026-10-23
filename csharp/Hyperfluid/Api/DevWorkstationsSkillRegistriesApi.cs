@@ -18,6 +18,9 @@ public interface IDevWorkstationsSkillRegistriesApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IDevWorkstationsSkillRegistriesApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>skills</c> operations.</summary>
+    IDevWorkstationsSkillRegistriesSkillsApi Skills { get; }
+
     /// <summary>
     /// The registry catalog for a harbor: its own registries first, then the
     /// platform's stock ones. Every entry carries <c>scope</c>, <c>read_only</c>,
@@ -141,75 +144,14 @@ public interface IDevWorkstationsSkillRegistriesApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
-
-    /// <summary>
-    /// Add a skill to a harbor registry. The body is markdown **without** front
-    /// matter — the operator composes it when rendering the file into the pod.
-    /// </summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="registryId">The <c>registry_id</c> path parameter.</param>
-    /// <param name="createSkillRequest">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<SkillResponse> CreateDevHarborSkillRegistrySkillAsync(
-        Guid harborId,
-        Guid registryId,
-        CreateSkillRequest createSkillRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Delete a skill. The registry's revision is bumped and the CR re-applied, so
-    /// the skill stops reaching attached pods on the operator's next pass.
-    /// </summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="registryId">The <c>registry_id</c> path parameter.</param>
-    /// <param name="skillId">The <c>skill_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task DeleteDevHarborSkillRegistrySkillAsync(
-        Guid harborId,
-        Guid registryId,
-        Guid skillId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Patch a skill's description or body. <c>name</c> is immutable.
-    /// </summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="registryId">The <c>registry_id</c> path parameter.</param>
-    /// <param name="skillId">The <c>skill_id</c> path parameter.</param>
-    /// <param name="updateSkillRequest">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<SkillResponse> UpdateDevHarborSkillRegistrySkillAsync(
-        Guid harborId,
-        Guid registryId,
-        Guid skillId,
-        UpdateSkillRequest updateSkillRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
 }
 
 /// <summary>The <c>dev_workstations_skill_registries</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IDevWorkstationsSkillRegistriesApiWithRawResponse
 {
+    /// <summary>The <c>skills</c> operations, returning the status and headers of the response with its body.</summary>
+    IDevWorkstationsSkillRegistriesSkillsApiWithRawResponse Skills { get; }
+
     /// <summary><see cref="IDevWorkstationsSkillRegistriesApi.ListDevHarborSkillRegistriesAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -281,50 +223,6 @@ public interface IDevWorkstationsSkillRegistriesApiWithRawResponse
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
-
-    /// <summary><see cref="IDevWorkstationsSkillRegistriesApi.CreateDevHarborSkillRegistrySkillAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="registryId">The <c>registry_id</c> path parameter.</param>
-    /// <param name="createSkillRequest">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<SkillResponse>> CreateDevHarborSkillRegistrySkillAsync(
-        Guid harborId,
-        Guid registryId,
-        CreateSkillRequest createSkillRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IDevWorkstationsSkillRegistriesApi.DeleteDevHarborSkillRegistrySkillAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="registryId">The <c>registry_id</c> path parameter.</param>
-    /// <param name="skillId">The <c>skill_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> DeleteDevHarborSkillRegistrySkillAsync(
-        Guid harborId,
-        Guid registryId,
-        Guid skillId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IDevWorkstationsSkillRegistriesApi.UpdateDevHarborSkillRegistrySkillAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="registryId">The <c>registry_id</c> path parameter.</param>
-    /// <param name="skillId">The <c>skill_id</c> path parameter.</param>
-    /// <param name="updateSkillRequest">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<SkillResponse>> UpdateDevHarborSkillRegistrySkillAsync(
-        Guid harborId,
-        Guid registryId,
-        Guid skillId,
-        UpdateSkillRequest updateSkillRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
 }
 
 /// <summary>The <c>dev_workstations_skill_registries</c> operations. Get it from <see cref="HyperfluidClient.DevWorkstationsSkillRegistries"/>.</summary>
@@ -333,6 +231,7 @@ public sealed partial class DevWorkstationsSkillRegistriesApi : IDevWorkstations
     internal DevWorkstationsSkillRegistriesApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Skills = new(transport);
     }
 
     /// <inheritdoc cref="IDevWorkstationsSkillRegistriesApi.WithRawResponse"/>
@@ -340,6 +239,11 @@ public sealed partial class DevWorkstationsSkillRegistriesApi : IDevWorkstations
 
     IDevWorkstationsSkillRegistriesApiWithRawResponse IDevWorkstationsSkillRegistriesApi.WithRawResponse =>
         WithRawResponse;
+
+    /// <inheritdoc cref="IDevWorkstationsSkillRegistriesApi.Skills"/>
+    public DevWorkstationsSkillRegistriesSkillsApi Skills { get; }
+
+    IDevWorkstationsSkillRegistriesSkillsApi IDevWorkstationsSkillRegistriesApi.Skills => Skills;
 
     /// <inheritdoc/>
     public async Task<List<SkillRegistryCatalogEntry>> ListDevHarborSkillRegistriesAsync(
@@ -424,66 +328,6 @@ public sealed partial class DevWorkstationsSkillRegistriesApi : IDevWorkstations
             .ConfigureAwait(false);
         return response.Value;
     }
-
-    /// <inheritdoc/>
-    public async Task<SkillResponse> CreateDevHarborSkillRegistrySkillAsync(
-        Guid harborId,
-        Guid registryId,
-        CreateSkillRequest createSkillRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .CreateDevHarborSkillRegistrySkillAsync(
-                harborId,
-                registryId,
-                createSkillRequest,
-                requestOptions,
-                cancellationToken
-            )
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public Task DeleteDevHarborSkillRegistrySkillAsync(
-        Guid harborId,
-        Guid registryId,
-        Guid skillId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    ) =>
-        WithRawResponse.DeleteDevHarborSkillRegistrySkillAsync(
-            harborId,
-            registryId,
-            skillId,
-            requestOptions,
-            cancellationToken
-        );
-
-    /// <inheritdoc/>
-    public async Task<SkillResponse> UpdateDevHarborSkillRegistrySkillAsync(
-        Guid harborId,
-        Guid registryId,
-        Guid skillId,
-        UpdateSkillRequest updateSkillRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .UpdateDevHarborSkillRegistrySkillAsync(
-                harborId,
-                registryId,
-                skillId,
-                updateSkillRequest,
-                requestOptions,
-                cancellationToken
-            )
-            .ConfigureAwait(false);
-        return response.Value;
-    }
 }
 
 /// <summary>The <c>dev_workstations_skill_registries</c> operations, returning the status and headers of the response with its body.</summary>
@@ -494,7 +338,14 @@ public sealed class DevWorkstationsSkillRegistriesApiWithRawResponse : IDevWorks
     internal DevWorkstationsSkillRegistriesApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Skills = new(transport);
     }
+
+    /// <inheritdoc cref="IDevWorkstationsSkillRegistriesApiWithRawResponse.Skills"/>
+    public DevWorkstationsSkillRegistriesSkillsApiWithRawResponse Skills { get; }
+
+    IDevWorkstationsSkillRegistriesSkillsApiWithRawResponse IDevWorkstationsSkillRegistriesApiWithRawResponse.Skills =>
+        Skills;
 
     /// <inheritdoc/>
     public Task<ApiResponse<List<SkillRegistryCatalogEntry>>> ListDevHarborSkillRegistriesAsync(
@@ -718,151 +569,6 @@ public sealed class DevWorkstationsSkillRegistriesApiWithRawResponse : IDevWorks
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.SkillRegistryResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<SkillResponse>> CreateDevHarborSkillRegistrySkillAsync(
-        Guid harborId,
-        Guid registryId,
-        CreateSkillRequest createSkillRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(createSkillRequest);
-
-        var harborIdSegment = ApiRequest.EncodePathParam(
-            "harbor_id",
-            harborId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var registryIdSegment = ApiRequest.EncodePathParam(
-            "registry_id",
-            registryId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Post,
-            $"/api/dev/harbors/{harborIdSegment}/skill-registries/{registryIdSegment}/skills",
-            "dev_workstations_skill_registries.create_dev_harbor_skill_registry_skill"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.SetJsonBody(createSkillRequest, HyperfluidJsonContext.Default.CreateSkillRequest);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.SkillResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse> DeleteDevHarborSkillRegistrySkillAsync(
-        Guid harborId,
-        Guid registryId,
-        Guid skillId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var harborIdSegment = ApiRequest.EncodePathParam(
-            "harbor_id",
-            harborId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var registryIdSegment = ApiRequest.EncodePathParam(
-            "registry_id",
-            registryId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var skillIdSegment = ApiRequest.EncodePathParam(
-            "skill_id",
-            skillId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Delete,
-            $"/api/dev/harbors/{harborIdSegment}/skill-registries/{registryIdSegment}/skills/{skillIdSegment}",
-            "dev_workstations_skill_registries.delete_dev_harbor_skill_registry_skill"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<SkillResponse>> UpdateDevHarborSkillRegistrySkillAsync(
-        Guid harborId,
-        Guid registryId,
-        Guid skillId,
-        UpdateSkillRequest updateSkillRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(updateSkillRequest);
-
-        var harborIdSegment = ApiRequest.EncodePathParam(
-            "harbor_id",
-            harborId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var registryIdSegment = ApiRequest.EncodePathParam(
-            "registry_id",
-            registryId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var skillIdSegment = ApiRequest.EncodePathParam(
-            "skill_id",
-            skillId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Patch,
-            $"/api/dev/harbors/{harborIdSegment}/skill-registries/{registryIdSegment}/skills/{skillIdSegment}",
-            "dev_workstations_skill_registries.update_dev_harbor_skill_registry_skill"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.SetJsonBody(updateSkillRequest, HyperfluidJsonContext.Default.UpdateSkillRequest);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.SkillResponse,
             requestOptions,
             cancellationToken
         );

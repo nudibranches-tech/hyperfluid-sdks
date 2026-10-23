@@ -38,6 +38,9 @@ public readonly partial record struct QuotaResourceType(string Value) : IStringE
     /// <summary><c>nextflow_environment</c></summary>
     public static QuotaResourceType NextflowEnvironment { get; } = new("nextflow_environment");
 
+    /// <summary><c>virtual_machine</c></summary>
+    public static QuotaResourceType VirtualMachine { get; } = new("virtual_machine");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -49,7 +52,8 @@ public readonly partial record struct QuotaResourceType(string Value) : IStringE
                 or "api_key"
                 or "service_account"
                 or "kafka_service"
-                or "nextflow_environment";
+                or "nextflow_environment"
+                or "virtual_machine";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -80,6 +84,9 @@ public readonly partial record struct QuotaResourceType(string Value) : IStringE
 
         /// <summary><c>nextflow_environment</c></summary>
         public const string NextflowEnvironment = "nextflow_environment";
+
+        /// <summary><c>virtual_machine</c></summary>
+        public const string VirtualMachine = "virtual_machine";
     }
 
     static QuotaResourceType IStringEnum<QuotaResourceType>.FromValue(string value) => new(value);

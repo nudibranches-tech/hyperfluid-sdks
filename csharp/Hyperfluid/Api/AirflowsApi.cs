@@ -18,6 +18,9 @@ public interface IAirflowsApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IAirflowsApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>pods</c> operations.</summary>
+    IAirflowsPodsApi Pods { get; }
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/airflows/{instance_id}</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
@@ -98,40 +101,6 @@ public interface IAirflowsApi
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<List<AirflowPodResponse>> ListPodsAsync(
-        Guid organizationId,
-        Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
-    /// <param name="podName">The <c>pod_name</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<EventStream> ListPodLogsAsync(
-        Guid organizationId,
-        Guid instanceId,
-        string podName,
-        AirflowsListPodLogsOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
     /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/airflows/{instance_id}/restart</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
@@ -184,6 +153,9 @@ public interface IAirflowsApi
 /// <summary>The <c>airflows</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IAirflowsApiWithRawResponse
 {
+    /// <summary>The <c>pods</c> operations, returning the status and headers of the response with its body.</summary>
+    IAirflowsPodsApiWithRawResponse Pods { get; }
+
     /// <summary><see cref="IAirflowsApi.RetrieveAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
@@ -248,34 +220,6 @@ public interface IAirflowsApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IAirflowsApi.ListPodsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<List<AirflowPodResponse>>> ListPodsAsync(
-        Guid organizationId,
-        Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IAirflowsApi.ListPodLogsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
-    /// <param name="podName">The <c>pod_name</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<EventStream>> ListPodLogsAsync(
-        Guid organizationId,
-        Guid instanceId,
-        string podName,
-        AirflowsListPodLogsOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
     /// <summary><see cref="IAirflowsApi.RestartAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="instanceId">The <c>instance_id</c> path parameter.</param>
@@ -321,12 +265,18 @@ public sealed partial class AirflowsApi : IAirflowsApi
     internal AirflowsApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Pods = new(transport);
     }
 
     /// <inheritdoc cref="IAirflowsApi.WithRawResponse"/>
     public AirflowsApiWithRawResponse WithRawResponse { get; }
 
     IAirflowsApiWithRawResponse IAirflowsApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IAirflowsApi.Pods"/>
+    public AirflowsPodsApi Pods { get; }
+
+    IAirflowsPodsApi IAirflowsApi.Pods => Pods;
 
     /// <inheritdoc/>
     public async Task<AirflowResponse> RetrieveAsync(
@@ -396,36 +346,6 @@ public sealed partial class AirflowsApi : IAirflowsApi
     }
 
     /// <inheritdoc/>
-    public async Task<List<AirflowPodResponse>> ListPodsAsync(
-        Guid organizationId,
-        Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListPodsAsync(organizationId, instanceId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<EventStream> ListPodLogsAsync(
-        Guid organizationId,
-        Guid instanceId,
-        string podName,
-        AirflowsListPodLogsOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListPodLogsAsync(organizationId, instanceId, podName, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
     public Task RestartAsync(
         Guid organizationId,
         Guid instanceId,
@@ -471,7 +391,13 @@ public sealed class AirflowsApiWithRawResponse : IAirflowsApiWithRawResponse
     internal AirflowsApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Pods = new(transport);
     }
+
+    /// <inheritdoc cref="IAirflowsApiWithRawResponse.Pods"/>
+    public AirflowsPodsApiWithRawResponse Pods { get; }
+
+    IAirflowsPodsApiWithRawResponse IAirflowsApiWithRawResponse.Pods => Pods;
 
     /// <inheritdoc/>
     public Task<ApiResponse<AirflowResponse>> RetrieveAsync(
@@ -667,90 +593,6 @@ public sealed class AirflowsApiWithRawResponse : IAirflowsApiWithRawResponse
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("tail_lines", options?.TailLines);
-        return _transport.SendEventStreamAsync(request, requestOptions, cancellationToken);
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<List<AirflowPodResponse>>> ListPodsAsync(
-        Guid organizationId,
-        Guid instanceId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var instanceIdSegment = ApiRequest.EncodePathParam(
-            "instance_id",
-            instanceId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/airflows/{instanceIdSegment}/pods",
-            "airflows.list_pods"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.JsonListAirflowPodResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<EventStream>> ListPodLogsAsync(
-        Guid organizationId,
-        Guid instanceId,
-        string podName,
-        AirflowsListPodLogsOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentException.ThrowIfNullOrEmpty(podName);
-
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var instanceIdSegment = ApiRequest.EncodePathParam(
-            "instance_id",
-            instanceId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/airflows/{instanceIdSegment}/pods/{Uri.EscapeDataString(podName)}/logs",
-            "airflows.list_pod_logs"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("tail_lines", options?.TailLines);
-        request.AddQuery("previous", options?.Previous);
-        request.AddQuery("container", options?.Container);
         return _transport.SendEventStreamAsync(request, requestOptions, cancellationToken);
     }
 

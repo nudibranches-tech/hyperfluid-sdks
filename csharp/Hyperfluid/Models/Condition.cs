@@ -41,6 +41,11 @@ public abstract partial record Condition
         public override string Kind => "principal_attribute_equals";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="PrincipalAttributeEquals"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator Condition(ConditionPrincipalAttributeEqualsVariant value) =>
+        new PrincipalAttributeEquals(value);
+
     /// <summary>The <c>request_attribute_equals</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record RequestAttributeEquals(ConditionRequestAttributeEqualsVariant Value) : Condition
@@ -48,6 +53,11 @@ public abstract partial record Condition
         /// <inheritdoc/>
         public override string Kind => "request_attribute_equals";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="RequestAttributeEquals"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator Condition(ConditionRequestAttributeEqualsVariant value) =>
+        new RequestAttributeEquals(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>kind</c> of the variant.</param>
