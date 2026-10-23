@@ -30,9 +30,6 @@ public readonly partial record struct WorkloadKind(string Value) : IStringEnum<W
     /// <summary><c>Airflow</c></summary>
     public static WorkloadKind Airflow { get; } = new("Airflow");
 
-    /// <summary><c>Dagster</c></summary>
-    public static WorkloadKind Dagster { get; } = new("Dagster");
-
     /// <summary><c>ComputeDock</c></summary>
     public static WorkloadKind ComputeDock { get; } = new("ComputeDock");
 
@@ -82,7 +79,6 @@ public readonly partial record struct WorkloadKind(string Value) : IStringEnum<W
                 or "AppInstance"
                 or "Pipeline"
                 or "Airflow"
-                or "Dagster"
                 or "ComputeDock"
                 or "DevWorkstation"
                 or "AiAgent"
@@ -112,9 +108,6 @@ public readonly partial record struct WorkloadKind(string Value) : IStringEnum<W
 
         /// <summary><c>Airflow</c></summary>
         public const string Airflow = "Airflow";
-
-        /// <summary><c>Dagster</c></summary>
-        public const string Dagster = "Dagster";
 
         /// <summary><c>ComputeDock</c></summary>
         public const string ComputeDock = "ComputeDock";

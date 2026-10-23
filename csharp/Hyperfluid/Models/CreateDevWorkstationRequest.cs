@@ -47,7 +47,7 @@ public sealed partial record CreateDevWorkstationRequest
 
     /// <summary>
     /// Provider-qualified opencode model id the agent defaults to, e.g.
-    /// <c>deepseek/deepseek-chat</c> or <c>anthropic/claude-3.5-sonnet</c>. When omitted,
+    /// <c>&lt;provider&gt;/&lt;model&gt;</c>. When omitted,
     /// the workstation entrypoint's curated default for the provider applies.
     /// </summary>
     [JsonPropertyName("inference_model")]

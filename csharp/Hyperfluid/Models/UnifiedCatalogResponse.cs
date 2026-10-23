@@ -44,6 +44,12 @@ public sealed partial record UnifiedCatalogResponse
     [JsonPropertyName("total_count")]
     public required int TotalCount { get; init; }
 
+    /// <summary>
+    /// Docks left out because their policy engine could not say what the caller may see.
+    /// </summary>
+    [JsonPropertyName("unavailable_data_docks")]
+    public IReadOnlyList<string>? UnavailableDataDocks { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -61,6 +67,7 @@ public sealed partial record UnifiedCatalogResponse
         && global::Hyperfluid.Equality.Equal(SearchIndex, other.SearchIndex)
         && global::Hyperfluid.Equality.Equal(Tables, other.Tables)
         && global::Hyperfluid.Equality.Equal(TotalCount, other.TotalCount)
+        && global::Hyperfluid.Equality.Equal(UnavailableDataDocks, other.UnavailableDataDocks)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -75,6 +82,7 @@ public sealed partial record UnifiedCatalogResponse
         hash.Add(global::Hyperfluid.Equality.Hash(SearchIndex));
         hash.Add(global::Hyperfluid.Equality.Hash(Tables));
         hash.Add(global::Hyperfluid.Equality.Hash(TotalCount));
+        hash.Add(global::Hyperfluid.Equality.Hash(UnavailableDataDocks));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

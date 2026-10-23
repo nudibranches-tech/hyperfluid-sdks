@@ -29,6 +29,11 @@ public abstract partial record PrepareArchiveImportResponse
         public override string UploadType => "simple";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Simple"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator PrepareArchiveImportResponse(PrepareArchiveImportResponseSimpleVariant value) =>
+        new Simple(value);
+
     /// <summary>The <c>multipart</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Multipart(PrepareArchiveImportResponseMultipartVariant Value) : PrepareArchiveImportResponse
@@ -36,6 +41,11 @@ public abstract partial record PrepareArchiveImportResponse
         /// <inheritdoc/>
         public override string UploadType => "multipart";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Multipart"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator PrepareArchiveImportResponse(PrepareArchiveImportResponseMultipartVariant value) =>
+        new Multipart(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>upload_type</c> of the variant.</param>

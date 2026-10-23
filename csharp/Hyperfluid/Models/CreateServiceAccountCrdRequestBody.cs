@@ -26,13 +26,24 @@ namespace Hyperfluid.Models;
 /// </remarks>
 public sealed partial record CreateServiceAccountCrdRequestBody
 {
-    /// <summary>The <c>client_id</c> property.</summary>
+    /// <summary>
+    /// The Keycloak client id, also the name of the <c>ServiceAccount</c> resource:
+    /// lowercase letters, digits and hyphens. Clients usually derive it from
+    /// <c>display_name</c> as a slug.
+    /// </summary>
     [JsonPropertyName("client_id")]
     public required string ClientId { get; init; }
 
     /// <summary>The <c>description</c> property.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
+
+    /// <summary>
+    /// Human-readable name shown in the console; any characters. Defaults to
+    /// <c>client_id</c>.
+    /// </summary>
+    [JsonPropertyName("display_name")]
+    public string? DisplayName { get; init; }
 
     /// <summary>The <c>enabled</c> property.</summary>
     [JsonPropertyName("enabled")]
@@ -61,6 +72,7 @@ public sealed partial record CreateServiceAccountCrdRequestBody
         other is not null
         && global::Hyperfluid.Equality.Equal(ClientId, other.ClientId)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(PublicClient, other.PublicClient)
         && global::Hyperfluid.Equality.Equal(RedirectUris, other.RedirectUris)
@@ -73,6 +85,7 @@ public sealed partial record CreateServiceAccountCrdRequestBody
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(ClientId));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(PublicClient));
         hash.Add(global::Hyperfluid.Equality.Hash(RedirectUris));

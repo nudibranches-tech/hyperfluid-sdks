@@ -43,6 +43,12 @@ public abstract partial record InboundEmailDestinationConfig
         public override string Type => "data_container";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="DataContainer"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator InboundEmailDestinationConfig(
+        InboundEmailDestinationConfigDataContainerVariant value
+    ) => new DataContainer(value);
+
     /// <summary>The <c>harbor_bucket</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record HarborBucket(InboundEmailDestinationConfigHarborBucketVariant Value)
@@ -51,6 +57,12 @@ public abstract partial record InboundEmailDestinationConfig
         /// <inheritdoc/>
         public override string Type => "harbor_bucket";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="HarborBucket"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator InboundEmailDestinationConfig(
+        InboundEmailDestinationConfigHarborBucketVariant value
+    ) => new HarborBucket(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>

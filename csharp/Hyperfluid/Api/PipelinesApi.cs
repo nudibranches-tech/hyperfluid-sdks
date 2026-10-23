@@ -18,6 +18,12 @@ public interface IPipelinesApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IPipelinesApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>runs</c> operations.</summary>
+    IPipelinesRunsApi Runs { get; }
+
+    /// <summary>The <c>stats</c> operations.</summary>
+    IPipelinesStatsApi Stats { get; }
+
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/pipelines</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -31,21 +37,6 @@ public interface IPipelinesApi
     AsyncPager<PipelinesListPage, PipelineResponseData> ListAsync(
         Guid organizationId,
         PipelinesListOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/pipelines/stats</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<PipelinesStats> GetPipelinesStatsAsync(
-        Guid organizationId,
-        PipelinesGetPipelinesStatsOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -199,81 +190,6 @@ public interface IPipelinesApi
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<ListRunsResponse> ListRunsAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/runs/{run_id}</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
-    /// <param name="runId">The <c>run_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<GetRunResponse> RetrieveRunAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        Guid runId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// List the logs of one pipeline run, newest first.
-    /// </summary>
-    /// <remarks>
-    /// Scoped to the pod that executed the run, so the <c>pod</c> query parameter is
-    /// accepted (the shared logs parameter set) but **ignored** — the run already
-    /// pins exactly one pod. <c>search</c>, <c>level</c>, <c>container</c>, <c>stream</c> and <c>limit</c>
-    /// all apply. The query window defaults to the run's own span, so no <c>range</c>
-    /// or <c>start</c>/<c>end</c> is needed to read an old run; supplying both <c>start</c> and
-    /// <c>end</c> overrides it.
-    /// </remarks>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
-    /// <param name="runId">The <c>run_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<ResourceLogsResponse> ListRunLogsAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        Guid runId,
-        PipelinesListRunLogsOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<PipelineStats> GetPipelineStatsAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
     /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/suspend</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
@@ -397,6 +313,12 @@ public interface IPipelinesApi
 /// <summary>The <c>pipelines</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IPipelinesApiWithRawResponse
 {
+    /// <summary>The <c>runs</c> operations, returning the status and headers of the response with its body.</summary>
+    IPipelinesRunsApiWithRawResponse Runs { get; }
+
+    /// <summary>The <c>stats</c> operations, returning the status and headers of the response with its body.</summary>
+    IPipelinesStatsApiWithRawResponse Stats { get; }
+
     /// <summary>The single request of a page of <see cref="IPipelinesApi.ListAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -405,18 +327,6 @@ public interface IPipelinesApiWithRawResponse
     Task<ApiResponse<PipelinesPage>> ListAsync(
         Guid organizationId,
         PipelinesListOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IPipelinesApi.GetPipelinesStatsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<PipelinesStats>> GetPipelinesStatsAsync(
-        Guid organizationId,
-        PipelinesGetPipelinesStatsOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -523,60 +433,6 @@ public interface IPipelinesApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IPipelinesApi.ListRunsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<ListRunsResponse>> ListRunsAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IPipelinesApi.RetrieveRunAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
-    /// <param name="runId">The <c>run_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<GetRunResponse>> RetrieveRunAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        Guid runId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IPipelinesApi.ListRunLogsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
-    /// <param name="runId">The <c>run_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<ResourceLogsResponse>> ListRunLogsAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        Guid runId,
-        PipelinesListRunLogsOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IPipelinesApi.GetPipelineStatsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<PipelineStats>> GetPipelineStatsAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
     /// <summary><see cref="IPipelinesApi.SuspendAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="pipelineId">The <c>pipeline_id</c> path parameter.</param>
@@ -660,12 +516,24 @@ public sealed partial class PipelinesApi : IPipelinesApi
     internal PipelinesApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Runs = new(transport);
+        Stats = new(transport);
     }
 
     /// <inheritdoc cref="IPipelinesApi.WithRawResponse"/>
     public PipelinesApiWithRawResponse WithRawResponse { get; }
 
     IPipelinesApiWithRawResponse IPipelinesApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IPipelinesApi.Runs"/>
+    public PipelinesRunsApi Runs { get; }
+
+    IPipelinesRunsApi IPipelinesApi.Runs => Runs;
+
+    /// <inheritdoc cref="IPipelinesApi.Stats"/>
+    public PipelinesStatsApi Stats { get; }
+
+    IPipelinesStatsApi IPipelinesApi.Stats => Stats;
 
     /// <inheritdoc/>
     public AsyncPager<PipelinesListPage, PipelineResponseData> ListAsync(
@@ -695,20 +563,6 @@ public sealed partial class PipelinesApi : IPipelinesApi
             null,
             cancellationToken
         );
-    }
-
-    /// <inheritdoc/>
-    public async Task<PipelinesStats> GetPipelinesStatsAsync(
-        Guid organizationId,
-        PipelinesGetPipelinesStatsOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .GetPipelinesStatsAsync(organizationId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
     }
 
     /// <inheritdoc/>
@@ -817,65 +671,6 @@ public sealed partial class PipelinesApi : IPipelinesApi
     ) => WithRawResponse.ResumeAsync(organizationId, pipelineId, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
-    public async Task<ListRunsResponse> ListRunsAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListRunsAsync(organizationId, pipelineId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<GetRunResponse> RetrieveRunAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        Guid runId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .RetrieveRunAsync(organizationId, pipelineId, runId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<ResourceLogsResponse> ListRunLogsAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        Guid runId,
-        PipelinesListRunLogsOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListRunLogsAsync(organizationId, pipelineId, runId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<PipelineStats> GetPipelineStatsAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .GetPipelineStatsAsync(organizationId, pipelineId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
     public Task SuspendAsync(
         Guid organizationId,
         Guid pipelineId,
@@ -966,7 +761,19 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
     internal PipelinesApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Runs = new(transport);
+        Stats = new(transport);
     }
+
+    /// <inheritdoc cref="IPipelinesApiWithRawResponse.Runs"/>
+    public PipelinesRunsApiWithRawResponse Runs { get; }
+
+    IPipelinesRunsApiWithRawResponse IPipelinesApiWithRawResponse.Runs => Runs;
+
+    /// <inheritdoc cref="IPipelinesApiWithRawResponse.Stats"/>
+    public PipelinesStatsApiWithRawResponse Stats { get; }
+
+    IPipelinesStatsApiWithRawResponse IPipelinesApiWithRawResponse.Stats => Stats;
 
     /// <inheritdoc/>
     public Task<ApiResponse<PipelinesPage>> ListAsync(
@@ -1002,41 +809,6 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.PipelinesPage,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<PipelinesStats>> GetPipelinesStatsAsync(
-        Guid organizationId,
-        PipelinesGetPipelinesStatsOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/pipelines/stats",
-            "pipelines.get_pipelines_stats"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("harbor_id", options?.HarborId);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.PipelinesStats,
             requestOptions,
             cancellationToken
         );
@@ -1356,196 +1128,6 @@ public sealed class PipelinesApiWithRawResponse : IPipelinesApiWithRawResponse
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         return _transport.SendAsync(request, requestOptions, cancellationToken);
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<ListRunsResponse>> ListRunsAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var pipelineIdSegment = ApiRequest.EncodePathParam(
-            "pipeline_id",
-            pipelineId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/pipelines/{pipelineIdSegment}/runs",
-            "pipelines.list_runs"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.ListRunsResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<GetRunResponse>> RetrieveRunAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        Guid runId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var pipelineIdSegment = ApiRequest.EncodePathParam(
-            "pipeline_id",
-            pipelineId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var runIdSegment = ApiRequest.EncodePathParam(
-            "run_id",
-            runId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/pipelines/{pipelineIdSegment}/runs/{runIdSegment}",
-            "pipelines.retrieve_run"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.GetRunResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<ResourceLogsResponse>> ListRunLogsAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        Guid runId,
-        PipelinesListRunLogsOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var pipelineIdSegment = ApiRequest.EncodePathParam(
-            "pipeline_id",
-            pipelineId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var runIdSegment = ApiRequest.EncodePathParam(
-            "run_id",
-            runId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/pipelines/{pipelineIdSegment}/runs/{runIdSegment}/logs",
-            "pipelines.list_run_logs"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("range", options?.Range);
-        request.AddQuery("search", options?.Search);
-        request.AddQuery("search_mode", options?.SearchMode);
-        request.AddQuery("pod", options?.Pod);
-        request.AddQuery("container", options?.Container);
-        request.AddQuery("stream", options?.Stream);
-        request.AddQuery("level", options?.Level);
-        request.AddQuery("start", options?.Start);
-        request.AddQuery("end", options?.End);
-        request.AddQuery("limit", options?.Limit);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.ResourceLogsResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<PipelineStats>> GetPipelineStatsAsync(
-        Guid organizationId,
-        Guid pipelineId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var pipelineIdSegment = ApiRequest.EncodePathParam(
-            "pipeline_id",
-            pipelineId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/pipelines/{pipelineIdSegment}/stats",
-            "pipelines.get_pipeline_stats"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.PipelineStats,
-            requestOptions,
-            cancellationToken
-        );
     }
 
     /// <inheritdoc/>

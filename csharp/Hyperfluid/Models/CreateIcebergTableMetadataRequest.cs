@@ -10,29 +10,21 @@ using System.Text.Json.Serialization;
 namespace Hyperfluid.Models;
 
 /// <summary>
-/// Request to create Iceberg table metadata.
+/// Request to create an Iceberg table. The backend renders the DDL from
+/// <c>columns</c>, saves the metadata and materializes the TrinoTable CRD from the
+/// same input. <c>columns</c> is required: a request without it gets a 400.
 /// </summary>
-/// <remarks>
-/// <para>
-/// The modern flow is structured: the client sends <c>columns</c>,
-/// <c>medallion_tier</c>, and optional partitioning/sort/properties; the backend
-/// generates the DDL, executes it, saves metadata, and materializes the
-/// TrinoTable CRD from the same structured input.
-/// </para>
-/// <para>
-/// <c>ddl_statement</c> is kept as an optional backward-compatibility field for
-/// callers that still generate DDL client-side. When both are present,
-/// structured fields win and <c>ddl_statement</c> is ignored.
-/// </para>
-/// </remarks>
 public sealed partial record CreateIcebergTableMetadataRequest
 {
     /// <summary>The <c>columns</c> property.</summary>
     [JsonPropertyName("columns")]
     public IReadOnlyList<IcebergColumnDefinition>? Columns { get; init; }
 
-    /// <summary>The <c>ddl_statement</c> property.</summary>
+    /// <summary>
+    /// Ignored: the DDL is rendered from <c>columns</c>.
+    /// </summary>
     [JsonPropertyName("ddl_statement")]
+    [Obsolete("Deprecated by the API.")]
     public string? DdlStatement { get; init; }
 
     /// <summary>The <c>description</c> property.</summary>

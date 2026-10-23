@@ -17,7 +17,7 @@ public sealed partial record ResourceOrigin
     public required bool DeletionProtected { get; init; }
 
     /// <summary>
-    /// Extensible controller type: app_template, system, airflow, dagster, etc.
+    /// Extensible controller type: app_template, system, airflow, etc.
     /// </summary>
     [JsonPropertyName("source_type")]
     public required string SourceType { get; init; }

@@ -13,6 +13,31 @@ namespace Hyperfluid.Models;
 public sealed partial record CreateContainerAppCrdRequestBody
 {
     /// <summary>
+    /// With <c>image_source</c>: whether to create the default "Git sync failed"
+    /// alert rule. Absent means yes.
+    /// </summary>
+    [JsonPropertyName("alert_on_sync_failure")]
+    public bool? AlertOnSyncFailure { get; init; }
+
+    /// <summary>
+    /// Arguments passed to the main container's entrypoint. Empty (or omitted)
+    /// keeps the image's CMD.
+    /// </summary>
+    [JsonPropertyName("args")]
+    public IReadOnlyList<string>? Args { get; init; }
+
+    /// <summary>The <c>autoscaling</c> property.</summary>
+    [JsonPropertyName("autoscaling")]
+    public AutoscalingSpec? Autoscaling { get; init; }
+
+    /// <summary>
+    /// Entrypoint of the main container. Empty (or omitted) keeps the image's
+    /// ENTRYPOINT.
+    /// </summary>
+    [JsonPropertyName("command")]
+    public IReadOnlyList<string>? Command { get; init; }
+
+    /// <summary>
     /// Bring-your-own custom domains. Each FQDN's apex must have a <c>Verified</c>
     /// <c>DomainVerification</c> for the operator to provision a route + cert; otherwise
     /// the per-domain status sits in <c>PendingVerification</c> until the user completes
@@ -24,6 +49,13 @@ public sealed partial record CreateContainerAppCrdRequestBody
     /// <summary>The <c>custom_resources</c> property.</summary>
     [JsonPropertyName("custom_resources")]
     public CustomResourceInput? CustomResources { get; init; }
+
+    /// <summary>
+    /// Free-text description, at most 1000 characters. A blank value is the
+    /// same as leaving it out.
+    /// </summary>
+    [JsonPropertyName("description")]
+    public string? Description { get; init; }
 
     /// <summary>The <c>enabled</c> property.</summary>
     [JsonPropertyName("enabled")]
@@ -65,20 +97,37 @@ public sealed partial record CreateContainerAppCrdRequestBody
     [JsonPropertyName("image_pull_secrets")]
     public IReadOnlyList<string>? ImagePullSecrets { get; init; }
 
-    /// <summary>The <c>image_repository</c> property.</summary>
+    /// <summary>
+    /// Required unless <c>image_source</c> is set, and refused with it.
+    /// </summary>
     [JsonPropertyName("image_repository")]
-    public required string ImageRepository { get; init; }
+    public string? ImageRepository { get; init; }
 
-    /// <summary>The <c>image_tag</c> property.</summary>
+    /// <summary>The <c>image_source</c> property.</summary>
+    [JsonPropertyName("image_source")]
+    public ImageSource? ImageSource { get; init; }
+
+    /// <summary>
+    /// Required unless <c>image_source</c> is set, and refused with it.
+    /// </summary>
     [JsonPropertyName("image_tag")]
-    public required string ImageTag { get; init; }
+    public string? ImageTag { get; init; }
+
+    /// <summary>
+    /// Init containers, run to completion (in order) before the main
+    /// container starts. Each inherits the app's resolved env and persistent
+    /// volumes by default. Capped at 4 entries.
+    /// </summary>
+    [JsonPropertyName("init_containers")]
+    public IReadOnlyList<InitContainerInput>? InitContainers { get; init; }
 
     /// <summary>The <c>metrics</c> property.</summary>
     [JsonPropertyName("metrics")]
     public ContainerAppMetrics? Metrics { get; init; }
 
     /// <summary>
-    /// Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
+    /// Display name shown in the console, at most 255 characters. Several apps
+    /// may share one; only <c>slug</c> is unique.
     /// </summary>
     [JsonPropertyName("name")]
     public required string Name { get; init; }
@@ -123,6 +172,22 @@ public sealed partial record CreateContainerAppCrdRequestBody
     [JsonPropertyName("secret_refs")]
     public IReadOnlyList<SecretRefInput>? SecretRefs { get; init; }
 
+    /// <summary>
+    /// The app's identifier, unique in its environment, used in its URL and
+    /// Kubernetes resource names; it cannot change later. Lowercase letters,
+    /// digits and single hyphens, not starting or ending with a hyphen, at most
+    /// 49 characters. Derived from <c>name</c> when omitted, so a <c>name</c> that is
+    /// already a valid slug is used as is.
+    /// </summary>
+    [JsonPropertyName("slug")]
+    public string? Slug { get; init; }
+
+    /// <summary>
+    /// Tags shown on the app: at most 20, none blank, each at most 64 characters.
+    /// </summary>
+    [JsonPropertyName("tags")]
+    public IReadOnlyList<string>? Tags { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -132,8 +197,13 @@ public sealed partial record CreateContainerAppCrdRequestBody
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(CreateContainerAppCrdRequestBody? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AlertOnSyncFailure, other.AlertOnSyncFailure)
+        && global::Hyperfluid.Equality.Equal(Args, other.Args)
+        && global::Hyperfluid.Equality.Equal(Autoscaling, other.Autoscaling)
+        && global::Hyperfluid.Equality.Equal(Command, other.Command)
         && global::Hyperfluid.Equality.Equal(CustomDomains, other.CustomDomains)
         && global::Hyperfluid.Equality.Equal(CustomResources, other.CustomResources)
+        && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(Env, other.Env)
         && global::Hyperfluid.Equality.Equal(ExposeToInternet, other.ExposeToInternet)
@@ -142,7 +212,9 @@ public sealed partial record CreateContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(HealthCheckPort, other.HealthCheckPort)
         && global::Hyperfluid.Equality.Equal(ImagePullSecrets, other.ImagePullSecrets)
         && global::Hyperfluid.Equality.Equal(ImageRepository, other.ImageRepository)
+        && global::Hyperfluid.Equality.Equal(ImageSource, other.ImageSource)
         && global::Hyperfluid.Equality.Equal(ImageTag, other.ImageTag)
+        && global::Hyperfluid.Equality.Equal(InitContainers, other.InitContainers)
         && global::Hyperfluid.Equality.Equal(Metrics, other.Metrics)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Persistence, other.Persistence)
@@ -152,14 +224,21 @@ public sealed partial record CreateContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(ResourceMode, other.ResourceMode)
         && global::Hyperfluid.Equality.Equal(ResourceTier, other.ResourceTier)
         && global::Hyperfluid.Equality.Equal(SecretRefs, other.SecretRefs)
+        && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
+        && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AlertOnSyncFailure));
+        hash.Add(global::Hyperfluid.Equality.Hash(Args));
+        hash.Add(global::Hyperfluid.Equality.Hash(Autoscaling));
+        hash.Add(global::Hyperfluid.Equality.Hash(Command));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomDomains));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomResources));
+        hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(Env));
         hash.Add(global::Hyperfluid.Equality.Hash(ExposeToInternet));
@@ -168,7 +247,9 @@ public sealed partial record CreateContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(HealthCheckPort));
         hash.Add(global::Hyperfluid.Equality.Hash(ImagePullSecrets));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageRepository));
+        hash.Add(global::Hyperfluid.Equality.Hash(ImageSource));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageTag));
+        hash.Add(global::Hyperfluid.Equality.Hash(InitContainers));
         hash.Add(global::Hyperfluid.Equality.Hash(Metrics));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Persistence));
@@ -178,6 +259,8 @@ public sealed partial record CreateContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceMode));
         hash.Add(global::Hyperfluid.Equality.Hash(ResourceTier));
         hash.Add(global::Hyperfluid.Equality.Hash(SecretRefs));
+        hash.Add(global::Hyperfluid.Equality.Hash(Slug));
+        hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

@@ -47,7 +47,10 @@ public class KafkaServicesTests
     public async Task RetrieveLastBundle()
     {
         using var mock = new PerseidMock(200, "application/octet-stream", "sample");
-        await mock.Client.KafkaServices.RetrieveLastBundleAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        await using var body = await mock.Client.KafkaServices.RetrieveLastBundleAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal("sample", System.Text.Encoding.UTF8.GetString(await body.ReadAsBytesAsync()));
         Assert.Equal(
             new[] { "GET /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/last-bundle" },
             mock.Requests

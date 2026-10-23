@@ -14,6 +14,10 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record PersistenceResponse
 {
+    /// <summary>The <c>access</c> property.</summary>
+    [JsonPropertyName("access")]
+    public required PersistenceAccess Access { get; init; }
+
     /// <summary>The <c>mount_path</c> property.</summary>
     [JsonPropertyName("mount_path")]
     public required string MountPath { get; init; }
@@ -39,6 +43,7 @@ public sealed partial record PersistenceResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(PersistenceResponse? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Access, other.Access)
         && global::Hyperfluid.Equality.Equal(MountPath, other.MountPath)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Size, other.Size)
@@ -49,6 +54,7 @@ public sealed partial record PersistenceResponse
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Access));
         hash.Add(global::Hyperfluid.Equality.Hash(MountPath));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Size));

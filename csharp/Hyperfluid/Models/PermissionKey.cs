@@ -218,17 +218,32 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
     /// <summary><c>managed_postgresql_import:delete</c></summary>
     public static PermissionKey ManagedPostgresqlImportDelete { get; } = new("managed_postgresql_import:delete");
 
-    /// <summary><c>dagster:create</c></summary>
-    public static PermissionKey DagsterCreate { get; } = new("dagster:create");
+    /// <summary><c>virtual_machine:create</c></summary>
+    public static PermissionKey VirtualMachineCreate { get; } = new("virtual_machine:create");
 
-    /// <summary><c>dagster:read</c></summary>
-    public static PermissionKey DagsterRead { get; } = new("dagster:read");
+    /// <summary><c>virtual_machine:read</c></summary>
+    public static PermissionKey VirtualMachineRead { get; } = new("virtual_machine:read");
 
-    /// <summary><c>dagster:update</c></summary>
-    public static PermissionKey DagsterUpdate { get; } = new("dagster:update");
+    /// <summary><c>virtual_machine:update</c></summary>
+    public static PermissionKey VirtualMachineUpdate { get; } = new("virtual_machine:update");
 
-    /// <summary><c>dagster:delete</c></summary>
-    public static PermissionKey DagsterDelete { get; } = new("dagster:delete");
+    /// <summary><c>virtual_machine:delete</c></summary>
+    public static PermissionKey VirtualMachineDelete { get; } = new("virtual_machine:delete");
+
+    /// <summary><c>virtual_machine:console</c></summary>
+    public static PermissionKey VirtualMachineConsole { get; } = new("virtual_machine:console");
+
+    /// <summary><c>virtual_machine_user:create</c></summary>
+    public static PermissionKey VirtualMachineUserCreate { get; } = new("virtual_machine_user:create");
+
+    /// <summary><c>virtual_machine_user:read</c></summary>
+    public static PermissionKey VirtualMachineUserRead { get; } = new("virtual_machine_user:read");
+
+    /// <summary><c>virtual_machine_user:update</c></summary>
+    public static PermissionKey VirtualMachineUserUpdate { get; } = new("virtual_machine_user:update");
+
+    /// <summary><c>virtual_machine_user:delete</c></summary>
+    public static PermissionKey VirtualMachineUserDelete { get; } = new("virtual_machine_user:delete");
 
     /// <summary><c>airflow:create</c></summary>
     public static PermissionKey AirflowCreate { get; } = new("airflow:create");
@@ -545,6 +560,33 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
     /// <summary><c>workload_security:scan</c></summary>
     public static PermissionKey WorkloadSecurityScan { get; } = new("workload_security:scan");
 
+    /// <summary><c>sql_engine_table:describe</c></summary>
+    public static PermissionKey SqlEngineTableDescribe { get; } = new("sql_engine_table:describe");
+
+    /// <summary><c>sql_engine_table:select</c></summary>
+    public static PermissionKey SqlEngineTableSelect { get; } = new("sql_engine_table:select");
+
+    /// <summary><c>sql_engine_table:insert</c></summary>
+    public static PermissionKey SqlEngineTableInsert { get; } = new("sql_engine_table:insert");
+
+    /// <summary><c>sql_engine_table:update</c></summary>
+    public static PermissionKey SqlEngineTableUpdate { get; } = new("sql_engine_table:update");
+
+    /// <summary><c>sql_engine_table:delete</c></summary>
+    public static PermissionKey SqlEngineTableDelete { get; } = new("sql_engine_table:delete");
+
+    /// <summary><c>sql_engine_table:annotate</c></summary>
+    public static PermissionKey SqlEngineTableAnnotate { get; } = new("sql_engine_table:annotate");
+
+    /// <summary><c>sql_engine_table:alter</c></summary>
+    public static PermissionKey SqlEngineTableAlter { get; } = new("sql_engine_table:alter");
+
+    /// <summary><c>sql_engine_table:create</c></summary>
+    public static PermissionKey SqlEngineTableCreate { get; } = new("sql_engine_table:create");
+
+    /// <summary><c>sql_engine_table:drop</c></summary>
+    public static PermissionKey SqlEngineTableDrop { get; } = new("sql_engine_table:drop");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -617,10 +659,15 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
                 or "managed_postgresql_import:create"
                 or "managed_postgresql_import:read"
                 or "managed_postgresql_import:delete"
-                or "dagster:create"
-                or "dagster:read"
-                or "dagster:update"
-                or "dagster:delete"
+                or "virtual_machine:create"
+                or "virtual_machine:read"
+                or "virtual_machine:update"
+                or "virtual_machine:delete"
+                or "virtual_machine:console"
+                or "virtual_machine_user:create"
+                or "virtual_machine_user:read"
+                or "virtual_machine_user:update"
+                or "virtual_machine_user:delete"
                 or "airflow:create"
                 or "airflow:read"
                 or "airflow:update"
@@ -725,7 +772,16 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
                 or "ontology:delete"
                 or "ontology:execute"
                 or "workload_security:read"
-                or "workload_security:scan";
+                or "workload_security:scan"
+                or "sql_engine_table:describe"
+                or "sql_engine_table:select"
+                or "sql_engine_table:insert"
+                or "sql_engine_table:update"
+                or "sql_engine_table:delete"
+                or "sql_engine_table:annotate"
+                or "sql_engine_table:alter"
+                or "sql_engine_table:create"
+                or "sql_engine_table:drop";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -937,17 +993,32 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
         /// <summary><c>managed_postgresql_import:delete</c></summary>
         public const string ManagedPostgresqlImportDelete = "managed_postgresql_import:delete";
 
-        /// <summary><c>dagster:create</c></summary>
-        public const string DagsterCreate = "dagster:create";
+        /// <summary><c>virtual_machine:create</c></summary>
+        public const string VirtualMachineCreate = "virtual_machine:create";
 
-        /// <summary><c>dagster:read</c></summary>
-        public const string DagsterRead = "dagster:read";
+        /// <summary><c>virtual_machine:read</c></summary>
+        public const string VirtualMachineRead = "virtual_machine:read";
 
-        /// <summary><c>dagster:update</c></summary>
-        public const string DagsterUpdate = "dagster:update";
+        /// <summary><c>virtual_machine:update</c></summary>
+        public const string VirtualMachineUpdate = "virtual_machine:update";
 
-        /// <summary><c>dagster:delete</c></summary>
-        public const string DagsterDelete = "dagster:delete";
+        /// <summary><c>virtual_machine:delete</c></summary>
+        public const string VirtualMachineDelete = "virtual_machine:delete";
+
+        /// <summary><c>virtual_machine:console</c></summary>
+        public const string VirtualMachineConsole = "virtual_machine:console";
+
+        /// <summary><c>virtual_machine_user:create</c></summary>
+        public const string VirtualMachineUserCreate = "virtual_machine_user:create";
+
+        /// <summary><c>virtual_machine_user:read</c></summary>
+        public const string VirtualMachineUserRead = "virtual_machine_user:read";
+
+        /// <summary><c>virtual_machine_user:update</c></summary>
+        public const string VirtualMachineUserUpdate = "virtual_machine_user:update";
+
+        /// <summary><c>virtual_machine_user:delete</c></summary>
+        public const string VirtualMachineUserDelete = "virtual_machine_user:delete";
 
         /// <summary><c>airflow:create</c></summary>
         public const string AirflowCreate = "airflow:create";
@@ -1263,6 +1334,33 @@ public readonly partial record struct PermissionKey(string Value) : IStringEnum<
 
         /// <summary><c>workload_security:scan</c></summary>
         public const string WorkloadSecurityScan = "workload_security:scan";
+
+        /// <summary><c>sql_engine_table:describe</c></summary>
+        public const string SqlEngineTableDescribe = "sql_engine_table:describe";
+
+        /// <summary><c>sql_engine_table:select</c></summary>
+        public const string SqlEngineTableSelect = "sql_engine_table:select";
+
+        /// <summary><c>sql_engine_table:insert</c></summary>
+        public const string SqlEngineTableInsert = "sql_engine_table:insert";
+
+        /// <summary><c>sql_engine_table:update</c></summary>
+        public const string SqlEngineTableUpdate = "sql_engine_table:update";
+
+        /// <summary><c>sql_engine_table:delete</c></summary>
+        public const string SqlEngineTableDelete = "sql_engine_table:delete";
+
+        /// <summary><c>sql_engine_table:annotate</c></summary>
+        public const string SqlEngineTableAnnotate = "sql_engine_table:annotate";
+
+        /// <summary><c>sql_engine_table:alter</c></summary>
+        public const string SqlEngineTableAlter = "sql_engine_table:alter";
+
+        /// <summary><c>sql_engine_table:create</c></summary>
+        public const string SqlEngineTableCreate = "sql_engine_table:create";
+
+        /// <summary><c>sql_engine_table:drop</c></summary>
+        public const string SqlEngineTableDrop = "sql_engine_table:drop";
     }
 
     static PermissionKey IStringEnum<PermissionKey>.FromValue(string value) => new(value);

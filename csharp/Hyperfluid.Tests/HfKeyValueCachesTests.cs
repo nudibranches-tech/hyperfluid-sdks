@@ -30,14 +30,14 @@ public class HfKeyValueCachesTests
     }
 
     [Fact]
-    public async Task CreateHfKeyValueCacheCrd()
+    public async Task CreateCrd()
     {
         using var mock = new PerseidMock(
             200,
             "application/json",
             "{\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"image\":\"sample\",\"name\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"slug\":\"sample\",\"tags\":[\"sample\"],\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}"
         );
-        await mock.Client.HfKeyValueCaches.CreateHfKeyValueCacheCrdAsync(
+        await mock.Client.HfKeyValueCaches.CreateCrdAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.CreateHfKeyValueCacheCrdRequestBody>("{\"name\":\"sample\"}")

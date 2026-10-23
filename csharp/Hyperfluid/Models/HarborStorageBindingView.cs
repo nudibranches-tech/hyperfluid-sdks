@@ -15,7 +15,8 @@ public sealed partial record HarborStorageBindingView
     /// <summary>
     /// Full set of <c>.status.conditions</c> from the HarborStorageBinding CRD,
     /// surfaced to the UI so operators can see per-subsystem state
-    /// (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady).
+    /// (OrgStorageReady, TenantEnsured, OwnerUserEnsured, StsRoleReady,
+    /// OwnerIamCapsRevoked).
     /// </summary>
     [JsonPropertyName("conditions")]
     public IReadOnlyList<ConditionView>? Conditions { get; init; }

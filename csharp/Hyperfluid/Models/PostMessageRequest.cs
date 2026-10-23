@@ -35,7 +35,7 @@ public sealed partial record PostMessageRequest
 
     /// <summary>
     /// Model to run this turn on, as "providerID/modelID" (e.g.
-    /// "openrouter/anthropic/claude-3.5-sonnet"). Split on the FIRST slash.
+    /// "openrouter/&lt;provider&gt;/&lt;model&gt;"). Split on the FIRST slash.
     /// Omitted → opencode uses the workstation default model.
     /// </summary>
     [JsonPropertyName("model")]

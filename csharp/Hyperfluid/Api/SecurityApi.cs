@@ -18,6 +18,9 @@ public interface ISecurityApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     ISecurityApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>settings</c> operations.</summary>
+    ISecuritySettingsApi Settings { get; }
+
     /// <summary>
     /// Get a context provider by ID.
     /// </summary>
@@ -123,36 +126,6 @@ public interface ISecurityApi
     );
 
     /// <summary>
-    /// Get datadock security settings.
-    /// </summary>
-    /// <param name="dataDockId">The <c>data_dock_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<DataDockSecuritySettingsResponse> GetDataDockSecuritySettingsHandlerAsync(
-        Guid dataDockId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Update datadock security settings.
-    /// </summary>
-    /// <param name="dataDockId">The <c>data_dock_id</c> path parameter.</param>
-    /// <param name="updateDataDockSecuritySettingsBody">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<DataDockSecuritySettingsResponse> UpdateDataDockSecuritySettingsHandlerAsync(
-        Guid dataDockId,
-        UpdateDataDockSecuritySettingsBody updateDataDockSecuritySettingsBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
     /// List context providers for an organization.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
@@ -231,36 +204,6 @@ public interface ISecurityApi
     );
 
     /// <summary>
-    /// Get organization security settings.
-    /// </summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<OrgSecuritySettingsResponse> GetOrgSecuritySettingsHandlerAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
-    /// Update organization security settings.
-    /// </summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="updateOrgSecuritySettingsBody">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<OrgSecuritySettingsResponse> UpdateOrgSecuritySettingsHandlerAsync(
-        Guid organizationId,
-        UpdateOrgSecuritySettingsBody updateOrgSecuritySettingsBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>
     /// Get aggregated user context.
     /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
@@ -280,6 +223,9 @@ public interface ISecurityApi
 /// <summary>The <c>security</c> operations, returning the status and headers of the response with its body.</summary>
 public interface ISecurityApiWithRawResponse
 {
+    /// <summary>The <c>settings</c> operations, returning the status and headers of the response with its body.</summary>
+    ISecuritySettingsApiWithRawResponse Settings { get; }
+
     /// <summary><see cref="ISecurityApi.RetrieveContextProviderAsync"/>, with the status and headers of the response.</summary>
     /// <param name="providerId">The <c>provider_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -354,28 +300,6 @@ public interface ISecurityApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="ISecurityApi.GetDataDockSecuritySettingsHandlerAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="dataDockId">The <c>data_dock_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<DataDockSecuritySettingsResponse>> GetDataDockSecuritySettingsHandlerAsync(
-        Guid dataDockId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="ISecurityApi.UpdateDataDockSecuritySettingsHandlerAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="dataDockId">The <c>data_dock_id</c> path parameter.</param>
-    /// <param name="updateDataDockSecuritySettingsBody">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<DataDockSecuritySettingsResponse>> UpdateDataDockSecuritySettingsHandlerAsync(
-        Guid dataDockId,
-        UpdateDataDockSecuritySettingsBody updateDataDockSecuritySettingsBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
     /// <summary><see cref="ISecurityApi.ListOrgContextProvidersAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -436,28 +360,6 @@ public interface ISecurityApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="ISecurityApi.GetOrgSecuritySettingsHandlerAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<OrgSecuritySettingsResponse>> GetOrgSecuritySettingsHandlerAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="ISecurityApi.UpdateOrgSecuritySettingsHandlerAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="updateOrgSecuritySettingsBody">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<OrgSecuritySettingsResponse>> UpdateOrgSecuritySettingsHandlerAsync(
-        Guid organizationId,
-        UpdateOrgSecuritySettingsBody updateOrgSecuritySettingsBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
     /// <summary><see cref="ISecurityApi.RetrieveOrgUserContextAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="userId">The <c>user_id</c> path parameter.</param>
@@ -477,12 +379,18 @@ public sealed partial class SecurityApi : ISecurityApi
     internal SecurityApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Settings = new(transport);
     }
 
     /// <inheritdoc cref="ISecurityApi.WithRawResponse"/>
     public SecurityApiWithRawResponse WithRawResponse { get; }
 
     ISecurityApiWithRawResponse ISecurityApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="ISecurityApi.Settings"/>
+    public SecuritySettingsApi Settings { get; }
+
+    ISecuritySettingsApi ISecurityApi.Settings => Settings;
 
     /// <inheritdoc/>
     public async Task<ContextProviderResponse> RetrieveContextProviderAsync(
@@ -565,38 +473,6 @@ public sealed partial class SecurityApi : ISecurityApi
     ) => WithRawResponse.DeleteContextualRestrictionAsync(restrictionId, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
-    public async Task<DataDockSecuritySettingsResponse> GetDataDockSecuritySettingsHandlerAsync(
-        Guid dataDockId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .GetDataDockSecuritySettingsHandlerAsync(dataDockId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<DataDockSecuritySettingsResponse> UpdateDataDockSecuritySettingsHandlerAsync(
-        Guid dataDockId,
-        UpdateDataDockSecuritySettingsBody updateDataDockSecuritySettingsBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .UpdateDataDockSecuritySettingsHandlerAsync(
-                dataDockId,
-                updateDataDockSecuritySettingsBody,
-                requestOptions,
-                cancellationToken
-            )
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
     public async Task<ListContextProvidersResponse> ListOrgContextProvidersAsync(
         Guid organizationId,
         RequestOptions? requestOptions = null,
@@ -673,38 +549,6 @@ public sealed partial class SecurityApi : ISecurityApi
     }
 
     /// <inheritdoc/>
-    public async Task<OrgSecuritySettingsResponse> GetOrgSecuritySettingsHandlerAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .GetOrgSecuritySettingsHandlerAsync(organizationId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<OrgSecuritySettingsResponse> UpdateOrgSecuritySettingsHandlerAsync(
-        Guid organizationId,
-        UpdateOrgSecuritySettingsBody updateOrgSecuritySettingsBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .UpdateOrgSecuritySettingsHandlerAsync(
-                organizationId,
-                updateOrgSecuritySettingsBody,
-                requestOptions,
-                cancellationToken
-            )
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
     public async Task<UserContextResponse> RetrieveOrgUserContextAsync(
         Guid organizationId,
         string userId,
@@ -727,7 +571,13 @@ public sealed class SecurityApiWithRawResponse : ISecurityApiWithRawResponse
     internal SecurityApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Settings = new(transport);
     }
+
+    /// <inheritdoc cref="ISecurityApiWithRawResponse.Settings"/>
+    public SecuritySettingsApiWithRawResponse Settings { get; }
+
+    ISecuritySettingsApiWithRawResponse ISecurityApiWithRawResponse.Settings => Settings;
 
     /// <inheritdoc/>
     public Task<ApiResponse<ContextProviderResponse>> RetrieveContextProviderAsync(
@@ -952,77 +802,6 @@ public sealed class SecurityApiWithRawResponse : ISecurityApiWithRawResponse
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<DataDockSecuritySettingsResponse>> GetDataDockSecuritySettingsHandlerAsync(
-        Guid dataDockId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var dataDockIdSegment = ApiRequest.EncodePathParam(
-            "data_dock_id",
-            dataDockId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/data-docks/{dataDockIdSegment}/security/settings",
-            "security.get_data_dock_security_settings_handler"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.DataDockSecuritySettingsResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<DataDockSecuritySettingsResponse>> UpdateDataDockSecuritySettingsHandlerAsync(
-        Guid dataDockId,
-        UpdateDataDockSecuritySettingsBody updateDataDockSecuritySettingsBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(updateDataDockSecuritySettingsBody);
-
-        var dataDockIdSegment = ApiRequest.EncodePathParam(
-            "data_dock_id",
-            dataDockId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Put,
-            $"/api/v1/data-docks/{dataDockIdSegment}/security/settings",
-            "security.update_data_dock_security_settings_handler"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.SetJsonBody(
-            updateDataDockSecuritySettingsBody,
-            HyperfluidJsonContext.Default.UpdateDataDockSecuritySettingsBody
-        );
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.DataDockSecuritySettingsResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
     public Task<ApiResponse<ListContextProvidersResponse>> ListOrgContextProvidersAsync(
         Guid organizationId,
         RequestOptions? requestOptions = null,
@@ -1198,74 +977,6 @@ public sealed class SecurityApiWithRawResponse : ISecurityApiWithRawResponse
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.EffectiveSecuritySettingsResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<OrgSecuritySettingsResponse>> GetOrgSecuritySettingsHandlerAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/orgs/{organizationIdSegment}/security/settings",
-            "security.get_org_security_settings_handler"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.OrgSecuritySettingsResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<OrgSecuritySettingsResponse>> UpdateOrgSecuritySettingsHandlerAsync(
-        Guid organizationId,
-        UpdateOrgSecuritySettingsBody updateOrgSecuritySettingsBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(updateOrgSecuritySettingsBody);
-
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Put,
-            $"/api/v1/orgs/{organizationIdSegment}/security/settings",
-            "security.update_org_security_settings_handler"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.SetJsonBody(updateOrgSecuritySettingsBody, HyperfluidJsonContext.Default.UpdateOrgSecuritySettingsBody);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.OrgSecuritySettingsResponse,
             requestOptions,
             cancellationToken
         );

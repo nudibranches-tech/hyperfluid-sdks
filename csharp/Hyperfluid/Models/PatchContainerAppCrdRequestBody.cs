@@ -13,6 +13,40 @@ namespace Hyperfluid.Models;
 public sealed partial record PatchContainerAppCrdRequestBody
 {
     /// <summary>
+    /// Enable or disable the default "Git sync failed" alert rule of an app
+    /// with a Git source. Omit to leave it unchanged.
+    /// </summary>
+    [JsonPropertyName("alert_on_sync_failure")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> AlertOnSyncFailure { get; init; }
+
+    /// <summary>
+    /// Main container arguments. PATCH semantics: <c>null</c> (omit) leaves the
+    /// current value alone; an empty array clears it back to the image's CMD;
+    /// a non-empty array replaces it.
+    /// </summary>
+    [JsonPropertyName("args")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<string>?>))]
+    public MaybeUnset<IReadOnlyList<string>?> Args { get; init; }
+
+    /// <summary>The <c>autoscaling</c> property.</summary>
+    [JsonPropertyName("autoscaling")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<AutoscalingSpec?>))]
+    public MaybeUnset<AutoscalingSpec?> Autoscaling { get; init; }
+
+    /// <summary>
+    /// When <c>true</c>, removes the autoscaling: the app runs <c>replicas</c> again.
+    /// Mutually exclusive with <c>autoscaling</c>.
+    /// </summary>
+    [JsonPropertyName("clear_autoscaling")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> ClearAutoscaling { get; init; }
+
+    /// <summary>
     /// When <c>true</c>, removes any existing health check from the spec. Mutually
     /// exclusive with <c>health_check_path</c> / <c>health_check_port</c>: sending both
     /// returns a 400 Bad Request.
@@ -30,6 +64,29 @@ public sealed partial record PatchContainerAppCrdRequestBody
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
     public MaybeUnset<bool?> ClearMetrics { get; init; }
+
+    /// <summary>
+    /// Main container entrypoint. PATCH semantics: <c>null</c> (omit) leaves the
+    /// current value alone; an empty array clears it back to the image's
+    /// ENTRYPOINT; a non-empty array replaces it.
+    /// </summary>
+    [JsonPropertyName("command")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<string>?>))]
+    public MaybeUnset<IReadOnlyList<string>?> Command { get; init; }
+
+    /// <summary>
+    /// Must be <c>true</c> to lower the replica reservation (<c>replicas</c>, or
+    /// <c>autoscaling.maxReplicas</c> for an autoscaled app) of an app with a
+    /// <c>perReplica</c> volume: the volumes of the replicas above the new
+    /// reservation are deleted once those replicas are gone, with their data.
+    /// Without it such a patch is refused with 400. Stopping the app
+    /// (<c>enabled: false</c>) keeps every volume and needs no confirmation.
+    /// </summary>
+    [JsonPropertyName("confirm_volume_deletion")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<bool?>))]
+    public MaybeUnset<bool?> ConfirmVolumeDeletion { get; init; }
 
     /// <summary>
     /// Custom domains to expose the app on. PATCH semantics: <c>null</c> (omit)
@@ -106,17 +163,38 @@ public sealed partial record PatchContainerAppCrdRequestBody
     [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<string>?>))]
     public MaybeUnset<IReadOnlyList<string>?> ImagePullSecrets { get; init; }
 
-    /// <summary>The <c>image_repository</c> property.</summary>
+    /// <summary>
+    /// Refused with 409 while a Git source is attached: Git owns the image.
+    /// </summary>
     [JsonPropertyName("image_repository")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
     public MaybeUnset<string?> ImageRepository { get; init; }
 
-    /// <summary>The <c>image_tag</c> property.</summary>
+    /// <summary>The <c>image_source</c> property.</summary>
+    [JsonPropertyName("image_source")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<ImageSource?>))]
+    public MaybeUnset<ImageSource?> ImageSource { get; init; }
+
+    /// <summary>
+    /// Refused with 409 while a Git source is attached: Git owns the image.
+    /// </summary>
     [JsonPropertyName("image_tag")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
     public MaybeUnset<string?> ImageTag { get; init; }
+
+    /// <summary>
+    /// Init containers. PATCH semantics: <c>null</c> (omit) leaves existing entries
+    /// alone, which is what protects a template-provisioned init container
+    /// (e.g. Forgejo's <c>bootstrap-oidc</c>) from an unrelated edit; an empty
+    /// array clears every entry; a non-empty array replaces the full list.
+    /// </summary>
+    [JsonPropertyName("init_containers")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<InitContainerInput>?>))]
+    public MaybeUnset<IReadOnlyList<InitContainerInput>?> InitContainers { get; init; }
 
     /// <summary>The <c>metrics</c> property.</summary>
     [JsonPropertyName("metrics")]
@@ -212,8 +290,14 @@ public sealed partial record PatchContainerAppCrdRequestBody
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(PatchContainerAppCrdRequestBody? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AlertOnSyncFailure, other.AlertOnSyncFailure)
+        && global::Hyperfluid.Equality.Equal(Args, other.Args)
+        && global::Hyperfluid.Equality.Equal(Autoscaling, other.Autoscaling)
+        && global::Hyperfluid.Equality.Equal(ClearAutoscaling, other.ClearAutoscaling)
         && global::Hyperfluid.Equality.Equal(ClearHealthCheck, other.ClearHealthCheck)
         && global::Hyperfluid.Equality.Equal(ClearMetrics, other.ClearMetrics)
+        && global::Hyperfluid.Equality.Equal(Command, other.Command)
+        && global::Hyperfluid.Equality.Equal(ConfirmVolumeDeletion, other.ConfirmVolumeDeletion)
         && global::Hyperfluid.Equality.Equal(CustomDomains, other.CustomDomains)
         && global::Hyperfluid.Equality.Equal(CustomResources, other.CustomResources)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
@@ -224,7 +308,9 @@ public sealed partial record PatchContainerAppCrdRequestBody
         && global::Hyperfluid.Equality.Equal(HealthCheckPort, other.HealthCheckPort)
         && global::Hyperfluid.Equality.Equal(ImagePullSecrets, other.ImagePullSecrets)
         && global::Hyperfluid.Equality.Equal(ImageRepository, other.ImageRepository)
+        && global::Hyperfluid.Equality.Equal(ImageSource, other.ImageSource)
         && global::Hyperfluid.Equality.Equal(ImageTag, other.ImageTag)
+        && global::Hyperfluid.Equality.Equal(InitContainers, other.InitContainers)
         && global::Hyperfluid.Equality.Equal(Metrics, other.Metrics)
         && global::Hyperfluid.Equality.Equal(Persistence, other.Persistence)
         && global::Hyperfluid.Equality.Equal(Port, other.Port)
@@ -240,8 +326,14 @@ public sealed partial record PatchContainerAppCrdRequestBody
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AlertOnSyncFailure));
+        hash.Add(global::Hyperfluid.Equality.Hash(Args));
+        hash.Add(global::Hyperfluid.Equality.Hash(Autoscaling));
+        hash.Add(global::Hyperfluid.Equality.Hash(ClearAutoscaling));
         hash.Add(global::Hyperfluid.Equality.Hash(ClearHealthCheck));
         hash.Add(global::Hyperfluid.Equality.Hash(ClearMetrics));
+        hash.Add(global::Hyperfluid.Equality.Hash(Command));
+        hash.Add(global::Hyperfluid.Equality.Hash(ConfirmVolumeDeletion));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomDomains));
         hash.Add(global::Hyperfluid.Equality.Hash(CustomResources));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
@@ -252,7 +344,9 @@ public sealed partial record PatchContainerAppCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(HealthCheckPort));
         hash.Add(global::Hyperfluid.Equality.Hash(ImagePullSecrets));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageRepository));
+        hash.Add(global::Hyperfluid.Equality.Hash(ImageSource));
         hash.Add(global::Hyperfluid.Equality.Hash(ImageTag));
+        hash.Add(global::Hyperfluid.Equality.Hash(InitContainers));
         hash.Add(global::Hyperfluid.Equality.Hash(Metrics));
         hash.Add(global::Hyperfluid.Equality.Hash(Persistence));
         hash.Add(global::Hyperfluid.Equality.Hash(Port));

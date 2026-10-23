@@ -32,6 +32,11 @@ public abstract partial record CreatePipelineRequestV2
         public override string Type => "file_sorter";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="FileSorter"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2FileSorterVariant value) =>
+        new FileSorter(value);
+
     /// <summary>The <c>trino</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Trino(CreatePipelineRequestV2TrinoVariant Value) : CreatePipelineRequestV2
@@ -39,6 +44,11 @@ public abstract partial record CreatePipelineRequestV2
         /// <inheritdoc/>
         public override string Type => "trino";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Trino"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2TrinoVariant value) =>
+        new Trino(value);
 
     /// <summary>The <c>file_router</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -48,6 +58,11 @@ public abstract partial record CreatePipelineRequestV2
         public override string Type => "file_router";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="FileRouter"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2FileRouterVariant value) =>
+        new FileRouter(value);
+
     /// <summary>The <c>copy</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Copy(CreatePipelineRequestV2CopyVariant Value) : CreatePipelineRequestV2
@@ -55,6 +70,11 @@ public abstract partial record CreatePipelineRequestV2
         /// <inheritdoc/>
         public override string Type => "copy";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Copy"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2CopyVariant value) =>
+        new Copy(value);
 
     /// <summary>The <c>s3_copy</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -64,6 +84,11 @@ public abstract partial record CreatePipelineRequestV2
         public override string Type => "s3_copy";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="S3Copy"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2s3CopyVariant value) =>
+        new S3Copy(value);
+
     /// <summary>The <c>page_splitter</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record PageSplitter(CreatePipelineRequestV2PageSplitterVariant Value) : CreatePipelineRequestV2
@@ -71,6 +96,11 @@ public abstract partial record CreatePipelineRequestV2
         /// <inheritdoc/>
         public override string Type => "page_splitter";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="PageSplitter"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2PageSplitterVariant value) =>
+        new PageSplitter(value);
 
     /// <summary>The <c>context_enricher</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -80,6 +110,11 @@ public abstract partial record CreatePipelineRequestV2
         public override string Type => "context_enricher";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ContextEnricher"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2ContextEnricherVariant value) =>
+        new ContextEnricher(value);
+
     /// <summary>The <c>g_drive</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record GDrive(CreatePipelineRequestV2gDriveVariant Value) : CreatePipelineRequestV2
@@ -87,6 +122,11 @@ public abstract partial record CreatePipelineRequestV2
         /// <inheritdoc/>
         public override string Type => "g_drive";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="GDrive"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2gDriveVariant value) =>
+        new GDrive(value);
 
     /// <summary>The <c>inbound_email</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -96,6 +136,11 @@ public abstract partial record CreatePipelineRequestV2
         public override string Type => "inbound_email";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="InboundEmail"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2InboundEmailVariant value) =>
+        new InboundEmail(value);
+
     /// <summary>The <c>open_data</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record OpenData(CreatePipelineRequestV2OpenDataVariant Value) : CreatePipelineRequestV2
@@ -104,6 +149,11 @@ public abstract partial record CreatePipelineRequestV2
         public override string Type => "open_data";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="OpenData"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2OpenDataVariant value) =>
+        new OpenData(value);
+
     /// <summary>The <c>share_point</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record SharePoint(CreatePipelineRequestV2SharePointVariant Value) : CreatePipelineRequestV2
@@ -111,6 +161,11 @@ public abstract partial record CreatePipelineRequestV2
         /// <inheritdoc/>
         public override string Type => "share_point";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SharePoint"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2SharePointVariant value) =>
+        new SharePoint(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>

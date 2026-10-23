@@ -67,6 +67,13 @@ public sealed partial record ManagedPostgresqlResponse
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
+    /// <summary>
+    /// Archives this database wrote before it moved to another backup target,
+    /// each restorable to a point inside its span until <c>expires_at</c>.
+    /// </summary>
+    [JsonPropertyName("earlier_recovery_windows")]
+    public IReadOnlyList<EarlierRecoveryWindow>? EarlierRecoveryWindows { get; init; }
+
     /// <summary>The <c>engine</c> property.</summary>
     [JsonPropertyName("engine")]
     public required string Engine { get; init; }
@@ -80,7 +87,8 @@ public sealed partial record ManagedPostgresqlResponse
     /// database that archives nowhere; <c>first_recoverability_point</c> and
     /// <c>last_successful_backup_time</c> are both <c>null</c> on one that archives WAL
     /// and has never had a base backup — which is not restorable, however
-    /// healthy its archiver looks.
+    /// healthy its archiver looks. Right after a move to another target, the
+    /// last backup is the earlier archive's until the new one has its own.
     /// </summary>
     [JsonPropertyName("first_recoverability_point")]
     public DateTimeOffset? FirstRecoverabilityPoint { get; init; }
@@ -177,6 +185,7 @@ public sealed partial record ManagedPostgresqlResponse
         && global::Hyperfluid.Equality.Equal(CurrentPrimary, other.CurrentPrimary)
         && global::Hyperfluid.Equality.Equal(DatabaseName, other.DatabaseName)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(EarlierRecoveryWindows, other.EarlierRecoveryWindows)
         && global::Hyperfluid.Equality.Equal(Engine, other.Engine)
         && global::Hyperfluid.Equality.Equal(ExternalEndpoint, other.ExternalEndpoint)
         && global::Hyperfluid.Equality.Equal(FirstRecoverabilityPoint, other.FirstRecoverabilityPoint)
@@ -215,6 +224,7 @@ public sealed partial record ManagedPostgresqlResponse
         hash.Add(global::Hyperfluid.Equality.Hash(CurrentPrimary));
         hash.Add(global::Hyperfluid.Equality.Hash(DatabaseName));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(EarlierRecoveryWindows));
         hash.Add(global::Hyperfluid.Equality.Hash(Engine));
         hash.Add(global::Hyperfluid.Equality.Hash(ExternalEndpoint));
         hash.Add(global::Hyperfluid.Equality.Hash(FirstRecoverabilityPoint));

@@ -18,6 +18,14 @@ public sealed partial record HfBucketView
     [JsonPropertyName("created_at")]
     public string? CreatedAt { get; init; }
 
+    /// <summary>
+    /// True once the bucket is being deleted (the HFBucket has a
+    /// <c>deletionTimestamp</c>) and the operator's finalizer has not let it go
+    /// yet: whatever <c>ready</c> says, the bucket is on its way out.
+    /// </summary>
+    [JsonPropertyName("deleting")]
+    public bool? Deleting { get; init; }
+
     /// <summary>The <c>harbor_name</c> property.</summary>
     [JsonPropertyName("harbor_name")]
     public required string HarborName { get; init; }
@@ -31,10 +39,44 @@ public sealed partial record HfBucketView
     public required string Namespace { get; init; }
 
     /// <summary>
+    /// True when the bucket's grant on its backend is gone (ADR-0048 D4, the
+    /// HFBucket's <c>GrantRevoked</c> condition): the bucket is kept and readable,
+    /// but writes are refused and nothing new is created on it.
+    /// </summary>
+    [JsonPropertyName("read_only")]
+    public bool? ReadOnly { get; init; }
+
+    /// <summary>
+    /// Why the bucket is read-only: the <c>GrantRevoked</c> condition's message,
+    /// in the operator's words (it names CRD fields). Secondary detail: a
+    /// tenant-facing UI words <c>read_only_reason_code</c> instead.
+    /// </summary>
+    [JsonPropertyName("read_only_reason")]
+    public string? ReadOnlyReason { get; init; }
+
+    /// <summary>
+    /// The <c>GrantRevoked</c> condition's reason, a stable code for why the
+    /// bucket is read-only: <c>NoGrant</c>, <c>HarborNotGranted</c>, <c>DuplicateGrant</c>,
+    /// <c>BackendNotFound</c>, <c>PlatformBackend</c>, <c>SharedIsolationNotAccepted</c>
+    /// (the operator's <c>GrantRefusal</c> reasons), or <c>GrantRevoked</c> when it
+    /// gave none.
+    /// </summary>
+    [JsonPropertyName("read_only_reason_code")]
+    public string? ReadOnlyReasonCode { get; init; }
+
+    /// <summary>
     /// True when the operator has marked the bucket as Ready in <c>.status</c>.
     /// </summary>
     [JsonPropertyName("ready")]
     public required bool Ready { get; init; }
+
+    /// <summary>
+    /// The <c>Ready</c> condition's reason (<c>BucketProvisioned</c>, <c>NotGranted</c>,
+    /// <c>Conflict</c>, <c>BackendNotReady</c>, ...), so a caller can tell a refused
+    /// bucket from one still provisioning.
+    /// </summary>
+    [JsonPropertyName("ready_reason")]
+    public string? ReadyReason { get; init; }
 
     /// <summary>The <c>source</c> property.</summary>
     [JsonPropertyName("source")]
@@ -50,6 +92,21 @@ public sealed partial record HfBucketView
     [JsonPropertyName("zone_id")]
     public required string ZoneId { get; init; }
 
+    /// <summary>
+    /// The zone's display name, from the backend catalogue — present even
+    /// while the zone is not granted (and so absent from the zone list).
+    /// <c>None</c> when no backend serves the zone any more.
+    /// </summary>
+    [JsonPropertyName("zone_name")]
+    public string? ZoneName { get; init; }
+
+    /// <summary>
+    /// The zone backend's free-form tier label (<c>spec.tier</c>), from the same
+    /// catalogue; <c>None</c> when it has none or no backend serves the zone.
+    /// </summary>
+    [JsonPropertyName("zone_tier")]
+    public string? ZoneTier { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -60,13 +117,20 @@ public sealed partial record HfBucketView
     public bool Equals(HfBucketView? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
+        && global::Hyperfluid.Equality.Equal(Deleting, other.Deleting)
         && global::Hyperfluid.Equality.Equal(HarborName, other.HarborName)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Namespace, other.Namespace)
+        && global::Hyperfluid.Equality.Equal(ReadOnly, other.ReadOnly)
+        && global::Hyperfluid.Equality.Equal(ReadOnlyReason, other.ReadOnlyReason)
+        && global::Hyperfluid.Equality.Equal(ReadOnlyReasonCode, other.ReadOnlyReasonCode)
         && global::Hyperfluid.Equality.Equal(Ready, other.Ready)
+        && global::Hyperfluid.Equality.Equal(ReadyReason, other.ReadyReason)
         && global::Hyperfluid.Equality.Equal(Source, other.Source)
         && global::Hyperfluid.Equality.Equal(StatusMessage, other.StatusMessage)
         && global::Hyperfluid.Equality.Equal(ZoneId, other.ZoneId)
+        && global::Hyperfluid.Equality.Equal(ZoneName, other.ZoneName)
+        && global::Hyperfluid.Equality.Equal(ZoneTier, other.ZoneTier)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -74,13 +138,20 @@ public sealed partial record HfBucketView
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(Deleting));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborName));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Namespace));
+        hash.Add(global::Hyperfluid.Equality.Hash(ReadOnly));
+        hash.Add(global::Hyperfluid.Equality.Hash(ReadOnlyReason));
+        hash.Add(global::Hyperfluid.Equality.Hash(ReadOnlyReasonCode));
         hash.Add(global::Hyperfluid.Equality.Hash(Ready));
+        hash.Add(global::Hyperfluid.Equality.Hash(ReadyReason));
         hash.Add(global::Hyperfluid.Equality.Hash(Source));
         hash.Add(global::Hyperfluid.Equality.Hash(StatusMessage));
         hash.Add(global::Hyperfluid.Equality.Hash(ZoneId));
+        hash.Add(global::Hyperfluid.Equality.Hash(ZoneName));
+        hash.Add(global::Hyperfluid.Equality.Hash(ZoneTier));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

@@ -18,6 +18,9 @@ public interface IHarborsApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IHarborsApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>crd</c> operations.</summary>
+    IHarborsCrdApi Crd { get; }
+
     /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/data-docks</c>.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -48,7 +51,10 @@ public interface IHarborsApi
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors</c>.</summary>
+    /// <summary>
+    /// Lists the harbors the caller may read: all of them with an org-wide
+    /// <c>harbor:read</c>, otherwise only those a harbor-scoped grant reaches.
+    /// </summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
@@ -58,37 +64,6 @@ public interface IHarborsApi
     Task<List<Harbor>> ListAsync(
         Guid organizationId,
         HarborsListOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/harbors/crd</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="createHarborCrdRequestBody">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<Harbor> CreateCrdAsync(
-        Guid organizationId,
-        CreateHarborCrdRequestBody createHarborCrdRequestBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>DELETE /api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="harborSlug">The <c>harbor_slug</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task DeleteCrdAsync(
-        Guid organizationId,
-        string harborSlug,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -112,6 +87,9 @@ public interface IHarborsApi
 /// <summary>The <c>harbors</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IHarborsApiWithRawResponse
 {
+    /// <summary>The <c>crd</c> operations, returning the status and headers of the response with its body.</summary>
+    IHarborsCrdApiWithRawResponse Crd { get; }
+
     /// <summary><see cref="IHarborsApi.ListDataDocksAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -148,30 +126,6 @@ public interface IHarborsApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IHarborsApi.CreateCrdAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="createHarborCrdRequestBody">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<Harbor>> CreateCrdAsync(
-        Guid organizationId,
-        CreateHarborCrdRequestBody createHarborCrdRequestBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IHarborsApi.DeleteCrdAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="harborSlug">The <c>harbor_slug</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> DeleteCrdAsync(
-        Guid organizationId,
-        string harborSlug,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
     /// <summary><see cref="IHarborsApi.RetrieveNetworkIsolationAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -191,12 +145,18 @@ public sealed partial class HarborsApi : IHarborsApi
     internal HarborsApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Crd = new(transport);
     }
 
     /// <inheritdoc cref="IHarborsApi.WithRawResponse"/>
     public HarborsApiWithRawResponse WithRawResponse { get; }
 
     IHarborsApiWithRawResponse IHarborsApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IHarborsApi.Crd"/>
+    public HarborsCrdApi Crd { get; }
+
+    IHarborsCrdApi IHarborsApi.Crd => Crd;
 
     /// <inheritdoc/>
     public async Task<List<DataDockExternalResponseData>> ListDataDocksAsync(
@@ -241,28 +201,6 @@ public sealed partial class HarborsApi : IHarborsApi
     }
 
     /// <inheritdoc/>
-    public async Task<Harbor> CreateCrdAsync(
-        Guid organizationId,
-        CreateHarborCrdRequestBody createHarborCrdRequestBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .CreateCrdAsync(organizationId, createHarborCrdRequestBody, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public Task DeleteCrdAsync(
-        Guid organizationId,
-        string harborSlug,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    ) => WithRawResponse.DeleteCrdAsync(organizationId, harborSlug, requestOptions, cancellationToken);
-
-    /// <inheritdoc/>
     public async Task<HarborNetworkIsolationResponse> RetrieveNetworkIsolationAsync(
         Guid organizationId,
         Guid harborId,
@@ -285,7 +223,13 @@ public sealed class HarborsApiWithRawResponse : IHarborsApiWithRawResponse
     internal HarborsApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Crd = new(transport);
     }
+
+    /// <inheritdoc cref="IHarborsApiWithRawResponse.Crd"/>
+    public HarborsCrdApiWithRawResponse Crd { get; }
+
+    IHarborsCrdApiWithRawResponse IHarborsApiWithRawResponse.Crd => Crd;
 
     /// <inheritdoc/>
     public Task<ApiResponse<List<DataDockExternalResponseData>>> ListDataDocksAsync(
@@ -394,75 +338,6 @@ public sealed class HarborsApiWithRawResponse : IHarborsApiWithRawResponse
             requestOptions,
             cancellationToken
         );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<Harbor>> CreateCrdAsync(
-        Guid organizationId,
-        CreateHarborCrdRequestBody createHarborCrdRequestBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(createHarborCrdRequestBody);
-
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Post,
-            $"/api/v1/organizations/{organizationIdSegment}/harbors/crd",
-            "harbors.create_crd"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.SetJsonBody(createHarborCrdRequestBody, HyperfluidJsonContext.Default.CreateHarborCrdRequestBody);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.Harbor,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse> DeleteCrdAsync(
-        Guid organizationId,
-        string harborSlug,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentException.ThrowIfNullOrEmpty(harborSlug);
-
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Delete,
-            $"/api/v1/organizations/{organizationIdSegment}/harbors/crd/{Uri.EscapeDataString(harborSlug)}",
-            "harbors.delete_crd"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 
     /// <inheritdoc/>

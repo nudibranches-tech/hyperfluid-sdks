@@ -32,6 +32,10 @@ public abstract partial record OcrProviderConfig
         public override string Type => "mistral";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Mistral"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator OcrProviderConfig(OcrProviderConfigMistralVariant value) => new Mistral(value);
+
     /// <summary>The <c>local</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Local(OcrProviderConfigLocalVariant Value) : OcrProviderConfig
@@ -39,6 +43,10 @@ public abstract partial record OcrProviderConfig
         /// <inheritdoc/>
         public override string Type => "local";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Local"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator OcrProviderConfig(OcrProviderConfigLocalVariant value) => new Local(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>

@@ -32,6 +32,10 @@ public abstract partial record GithubRunnerScope
         public override string Kind => "org";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Org"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator GithubRunnerScope(GithubRunnerScopeOrgVariant value) => new Org(value);
+
     /// <summary>The <c>repo</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record Repo(GithubRunnerScopeRepoVariant Value) : GithubRunnerScope
@@ -39,6 +43,10 @@ public abstract partial record GithubRunnerScope
         /// <inheritdoc/>
         public override string Kind => "repo";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Repo"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator GithubRunnerScope(GithubRunnerScopeRepoVariant value) => new Repo(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>kind</c> of the variant.</param>

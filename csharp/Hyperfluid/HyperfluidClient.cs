@@ -78,6 +78,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>container_apps</c> operations.</summary>
     IContainerAppsApi ContainerApps { get; }
 
+    /// <summary>The <c>container_apps_git_source</c> operations.</summary>
+    IContainerAppsGitSourceApi ContainerAppsGitSource { get; }
+
     /// <summary>The <c>converters</c> operations.</summary>
     IConvertersApi Converters { get; }
 
@@ -92,9 +95,6 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>create_signup_request</c> operations.</summary>
     ICreateSignupRequestApi CreateSignupRequest { get; }
-
-    /// <summary>The <c>dagsters</c> operations.</summary>
-    IDagstersApi Dagsters { get; }
 
     /// <summary>The <c>dashboards</c> operations.</summary>
     IDashboardsApi Dashboards { get; }
@@ -357,6 +357,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>security</c> operations.</summary>
     ISecurityApi Security { get; }
 
+    /// <summary>The <c>security_policies</c> operations.</summary>
+    ISecurityPoliciesApi SecurityPolicies { get; }
+
     /// <summary>The <c>service_accounts</c> operations.</summary>
     IServiceAccountsApi ServiceAccounts { get; }
 
@@ -371,6 +374,9 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>super_catalog_handlers</c> operations.</summary>
     ISuperCatalogHandlersApi SuperCatalogHandlers { get; }
+
+    /// <summary>The <c>super_data_access_handlers</c> operations.</summary>
+    ISuperDataAccessHandlersApi SuperDataAccessHandlers { get; }
 
     /// <summary>The <c>super_internet_exposure_handlers</c> operations.</summary>
     ISuperInternetExposureHandlersApi SuperInternetExposureHandlers { get; }
@@ -407,6 +413,12 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>verify_signup_request</c> operations.</summary>
     IVerifySignupRequestApi VerifySignupRequest { get; }
+
+    /// <summary>The <c>virtual_machine_users</c> operations.</summary>
+    IVirtualMachineUsersApi VirtualMachineUsers { get; }
+
+    /// <summary>The <c>virtual_machines</c> operations.</summary>
+    IVirtualMachinesApi VirtualMachines { get; }
 
     /// <summary>The <c>workload_security</c> operations.</summary>
     IWorkloadSecurityApi WorkloadSecurity { get; }
@@ -463,12 +475,12 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ComputeDocks = new(_transport);
         ConsoleConfig = new(_transport);
         ContainerApps = new(_transport);
+        ContainerAppsGitSource = new(_transport);
         Converters = new(_transport);
         CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable = new(_transport);
         CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers = new(_transport);
         CreateInvitation = new(_transport);
         CreateSignupRequest = new(_transport);
-        Dagsters = new(_transport);
         Dashboards = new(_transport);
         DataDocks = new(_transport);
         DeclineInvitation = new(_transport);
@@ -556,11 +568,13 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         SapienceResources = new(_transport);
         Secrets = new(_transport);
         Security = new(_transport);
+        SecurityPolicies = new(_transport);
         ServiceAccounts = new(_transport);
         ServiceLinks = new(_transport);
         SharedModels = new(_transport);
         SuperCatalogExposureHandlers = new(_transport);
         SuperCatalogHandlers = new(_transport);
+        SuperDataAccessHandlers = new(_transport);
         SuperInternetExposureHandlers = new(_transport);
         SuperOrganizationsListUsers = new(_transport);
         SuperResourceGroupsHandlers = new(_transport);
@@ -573,6 +587,8 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         UnifiedCatalog = new(_transport);
         UserAttributes = new(_transport);
         VerifySignupRequest = new(_transport);
+        VirtualMachineUsers = new(_transport);
+        VirtualMachines = new(_transport);
         WorkloadSecurity = new(_transport);
         WorkstationTemplates = new(_transport);
     }
@@ -610,12 +626,12 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ComputeDocks = new(_transport);
         ConsoleConfig = new(_transport);
         ContainerApps = new(_transport);
+        ContainerAppsGitSource = new(_transport);
         Converters = new(_transport);
         CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable = new(_transport);
         CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers = new(_transport);
         CreateInvitation = new(_transport);
         CreateSignupRequest = new(_transport);
-        Dagsters = new(_transport);
         Dashboards = new(_transport);
         DataDocks = new(_transport);
         DeclineInvitation = new(_transport);
@@ -703,11 +719,13 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         SapienceResources = new(_transport);
         Secrets = new(_transport);
         Security = new(_transport);
+        SecurityPolicies = new(_transport);
         ServiceAccounts = new(_transport);
         ServiceLinks = new(_transport);
         SharedModels = new(_transport);
         SuperCatalogExposureHandlers = new(_transport);
         SuperCatalogHandlers = new(_transport);
+        SuperDataAccessHandlers = new(_transport);
         SuperInternetExposureHandlers = new(_transport);
         SuperOrganizationsListUsers = new(_transport);
         SuperResourceGroupsHandlers = new(_transport);
@@ -720,6 +738,8 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         UnifiedCatalog = new(_transport);
         UserAttributes = new(_transport);
         VerifySignupRequest = new(_transport);
+        VirtualMachineUsers = new(_transport);
+        VirtualMachines = new(_transport);
         WorkloadSecurity = new(_transport);
         WorkstationTemplates = new(_transport);
     }
@@ -845,6 +865,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     IContainerAppsApi IHyperfluidClient.ContainerApps => ContainerApps;
 
+    /// <summary>The <c>container_apps_git_source</c> operations.</summary>
+    public ContainerAppsGitSourceApi ContainerAppsGitSource { get; }
+
+    IContainerAppsGitSourceApi IHyperfluidClient.ContainerAppsGitSource => ContainerAppsGitSource;
+
     /// <summary>The <c>converters</c> operations.</summary>
     public ConvertersApi Converters { get; }
 
@@ -871,11 +896,6 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public CreateSignupRequestApi CreateSignupRequest { get; }
 
     ICreateSignupRequestApi IHyperfluidClient.CreateSignupRequest => CreateSignupRequest;
-
-    /// <summary>The <c>dagsters</c> operations.</summary>
-    public DagstersApi Dagsters { get; }
-
-    IDagstersApi IHyperfluidClient.Dagsters => Dagsters;
 
     /// <summary>The <c>dashboards</c> operations.</summary>
     public DashboardsApi Dashboards { get; }
@@ -1318,6 +1338,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     ISecurityApi IHyperfluidClient.Security => Security;
 
+    /// <summary>The <c>security_policies</c> operations.</summary>
+    public SecurityPoliciesApi SecurityPolicies { get; }
+
+    ISecurityPoliciesApi IHyperfluidClient.SecurityPolicies => SecurityPolicies;
+
     /// <summary>The <c>service_accounts</c> operations.</summary>
     public ServiceAccountsApi ServiceAccounts { get; }
 
@@ -1342,6 +1367,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public SuperCatalogHandlersApi SuperCatalogHandlers { get; }
 
     ISuperCatalogHandlersApi IHyperfluidClient.SuperCatalogHandlers => SuperCatalogHandlers;
+
+    /// <summary>The <c>super_data_access_handlers</c> operations.</summary>
+    public SuperDataAccessHandlersApi SuperDataAccessHandlers { get; }
+
+    ISuperDataAccessHandlersApi IHyperfluidClient.SuperDataAccessHandlers => SuperDataAccessHandlers;
 
     /// <summary>The <c>super_internet_exposure_handlers</c> operations.</summary>
     public SuperInternetExposureHandlersApi SuperInternetExposureHandlers { get; }
@@ -1402,6 +1432,16 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public VerifySignupRequestApi VerifySignupRequest { get; }
 
     IVerifySignupRequestApi IHyperfluidClient.VerifySignupRequest => VerifySignupRequest;
+
+    /// <summary>The <c>virtual_machine_users</c> operations.</summary>
+    public VirtualMachineUsersApi VirtualMachineUsers { get; }
+
+    IVirtualMachineUsersApi IHyperfluidClient.VirtualMachineUsers => VirtualMachineUsers;
+
+    /// <summary>The <c>virtual_machines</c> operations.</summary>
+    public VirtualMachinesApi VirtualMachines { get; }
+
+    IVirtualMachinesApi IHyperfluidClient.VirtualMachines => VirtualMachines;
 
     /// <summary>The <c>workload_security</c> operations.</summary>
     public WorkloadSecurityApi WorkloadSecurity { get; }

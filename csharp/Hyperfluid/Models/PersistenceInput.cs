@@ -15,11 +15,15 @@ namespace Hyperfluid.Models;
 /// <remarks>
 /// Lifecycle is coupled to the <c>ContainerApp</c> — deleting the app deletes the
 /// PVC, which in turn releases the PV per its StorageClass <c>reclaimPolicy</c>.
-/// PVCs are always <c>ReadWriteOnce</c>; <c>size</c> and <c>storageClass</c> are immutable
-/// after creation (volume expansion is out of scope for v1).
+/// <c>size</c>, <c>storageClass</c> and <c>access</c> are immutable after creation (volume
+/// expansion is out of scope for v1).
 /// </remarks>
 public sealed partial record PersistenceInput
 {
+    /// <summary>The <c>access</c> property.</summary>
+    [JsonPropertyName("access")]
+    public PersistenceAccess? Access { get; init; }
+
     /// <summary>
     /// Absolute filesystem path inside the container, e.g. <c>/data</c>.
     /// </summary>
@@ -55,6 +59,7 @@ public sealed partial record PersistenceInput
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(PersistenceInput? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Access, other.Access)
         && global::Hyperfluid.Equality.Equal(MountPath, other.MountPath)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Size, other.Size)
@@ -65,6 +70,7 @@ public sealed partial record PersistenceInput
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Access));
         hash.Add(global::Hyperfluid.Equality.Hash(MountPath));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Size));

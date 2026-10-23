@@ -26,7 +26,6 @@ public interface IS3SessionsApi
     /// <exception cref="UnauthorizedException">401: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<S3SessionCredentials> CreateAsync(
         Guid harborId,
         S3SessionsCreateOptions? options = null,
@@ -114,7 +113,6 @@ public sealed class S3SessionsApiWithRawResponse : IS3SessionsApiWithRawResponse
             new("401", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.AddQuery("zone_id", options?.ZoneId);
         return _transport.SendJsonAsync(

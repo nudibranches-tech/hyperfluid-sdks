@@ -17,9 +17,6 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
     /// <summary><c>vauban_preview</c></summary>
     public static ConsoleConfigFeatureFlag VaubanPreview { get; } = new("vauban_preview");
 
-    /// <summary><c>dagster_enabled</c></summary>
-    public static ConsoleConfigFeatureFlag DagsterEnabled { get; } = new("dagster_enabled");
-
     /// <summary><c>airflow_enabled</c></summary>
     public static ConsoleConfigFeatureFlag AirflowEnabled { get; } = new("airflow_enabled");
 
@@ -59,12 +56,18 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
     /// <summary><c>model_catalog_enabled</c></summary>
     public static ConsoleConfigFeatureFlag ModelCatalogEnabled { get; } = new("model_catalog_enabled");
 
+    /// <summary><c>virtual_machines_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag VirtualMachinesEnabled { get; } = new("virtual_machines_enabled");
+
+    /// <summary><c>container_command_override_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag ContainerCommandOverrideEnabled { get; } =
+        new("container_command_override_enabled");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
             is "show_demo_banner"
                 or "vauban_preview"
-                or "dagster_enabled"
                 or "airflow_enabled"
                 or "show_marketing"
                 or "sapience_agent_enabled"
@@ -77,7 +80,9 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
                 or "scheduled_queries_enabled"
                 or "compute_docks_enabled"
                 or "nextflow_enabled"
-                or "model_catalog_enabled";
+                or "model_catalog_enabled"
+                or "virtual_machines_enabled"
+                or "container_command_override_enabled";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -87,9 +92,6 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
 
         /// <summary><c>vauban_preview</c></summary>
         public const string VaubanPreview = "vauban_preview";
-
-        /// <summary><c>dagster_enabled</c></summary>
-        public const string DagsterEnabled = "dagster_enabled";
 
         /// <summary><c>airflow_enabled</c></summary>
         public const string AirflowEnabled = "airflow_enabled";
@@ -129,6 +131,12 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
 
         /// <summary><c>model_catalog_enabled</c></summary>
         public const string ModelCatalogEnabled = "model_catalog_enabled";
+
+        /// <summary><c>virtual_machines_enabled</c></summary>
+        public const string VirtualMachinesEnabled = "virtual_machines_enabled";
+
+        /// <summary><c>container_command_override_enabled</c></summary>
+        public const string ContainerCommandOverrideEnabled = "container_command_override_enabled";
     }
 
     static ConsoleConfigFeatureFlag IStringEnum<ConsoleConfigFeatureFlag>.FromValue(string value) => new(value);

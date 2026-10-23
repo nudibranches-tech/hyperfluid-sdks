@@ -72,6 +72,17 @@ public interface IPetiteRequeteApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/tiny-query/limits</c>.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<TinyQueryLimitsResponse> ListHarborTinyQueryLimitsAsync(
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/tiny-query/queries</c>.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -83,20 +94,6 @@ public interface IPetiteRequeteApi
     AsyncPager<PetiteRequeteListHarborTinyQueryQueriesPage, SavedQuery> ListHarborTinyQueryQueriesAsync(
         Guid harborId,
         PetiteRequeteListHarborTinyQueryQueriesOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>POST /api/v1/tiny-query/cancel/{trino_query_id}</c>.</summary>
-    /// <param name="trinoQueryId">The <c>trino_query_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task CancelQueryHandlerAsync(
-        string trinoQueryId,
-        PetiteRequeteCancelQueryHandlerOptions options,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -124,12 +121,20 @@ public interface IPetiteRequeteApi
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>Calls <c>POST /api/v1/tiny-query/execute</c>.</summary>
+    /// <summary>
+    /// Run a query and wait for its result
+    /// </summary>
+    /// <remarks>
+    /// The request stays silent for the whole run, so a gateway idle timeout
+    /// (300 s on Cilium) cuts off a longer one: start those with
+    /// <c>POST /api/v1/tiny-query/runs</c> and poll instead.
+    /// </remarks>
     /// <param name="executeRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<QueryResult> TinyQueryExecuteAsync(
         ExecuteRequest executeRequest,
@@ -151,6 +156,22 @@ public interface IPetiteRequeteApi
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<QueryHistoryEntry> RetrieveTinyQueryHistoryAsync(
+        Guid historyId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Cancel a running query by its history id — the <c>query_id</c> the caller sent
+    /// to <c>/execute</c>, so it is known while the query runs.
+    /// </summary>
+    /// <param name="historyId">The <c>history_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task CancelTinyQueryHistoryAsync(
         Guid historyId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -241,6 +262,46 @@ public interface IPetiteRequeteApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>
+    /// Start a query run
+    /// </summary>
+    /// <remarks>
+    /// Answers at once with the run's id; poll <c>GET /api/v1/tiny-query/runs/{query_id}</c>
+    /// for its outcome. Takes the same body as <c>POST /api/v1/tiny-query/execute</c>.
+    /// </remarks>
+    /// <param name="executeRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<QueryRun> CreateTinyQueryRunAsync(
+        ExecuteRequest executeRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Poll a query run
+    /// </summary>
+    /// <remarks>
+    /// Waits up to <c>wait_seconds</c> for the run to end, then answers where it stands:
+    /// <c>running</c>, <c>completed</c> with the first page of rows, or <c>failed</c> with the
+    /// status and message <c>POST /api/v1/tiny-query/execute</c> would have returned.
+    /// </remarks>
+    /// <param name="queryId">The <c>query_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<QueryRun> RetrieveTinyQueryRunAsync(
+        Guid queryId,
+        PetiteRequeteRetrieveTinyQueryRunOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/tiny-query/schema/{data_dock_id}</c>.</summary>
     /// <param name="dataDockId">The <c>data_dock_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -307,6 +368,16 @@ public interface IPetiteRequeteApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
+    /// <summary><see cref="IPetiteRequeteApi.ListHarborTinyQueryLimitsAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<TinyQueryLimitsResponse>> ListHarborTinyQueryLimitsAsync(
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>The single request of a page of <see cref="IPetiteRequeteApi.ListHarborTinyQueryQueriesAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
     /// <param name="options">The query and header parameters.</param>
@@ -315,18 +386,6 @@ public interface IPetiteRequeteApiWithRawResponse
     Task<ApiResponse<SavedQueriesPage>> ListHarborTinyQueryQueriesAsync(
         Guid harborId,
         PetiteRequeteListHarborTinyQueryQueriesOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IPetiteRequeteApi.CancelQueryHandlerAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="trinoQueryId">The <c>trino_query_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse> CancelQueryHandlerAsync(
-        string trinoQueryId,
-        PetiteRequeteCancelQueryHandlerOptions options,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -356,6 +415,16 @@ public interface IPetiteRequeteApiWithRawResponse
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse<QueryHistoryEntry>> RetrieveTinyQueryHistoryAsync(
+        Guid historyId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IPetiteRequeteApi.CancelTinyQueryHistoryAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="historyId">The <c>history_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse> CancelTinyQueryHistoryAsync(
         Guid historyId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -421,6 +490,28 @@ public interface IPetiteRequeteApiWithRawResponse
     Task<ApiResponse<ResultsPage>> RetrieveTinyQueryResultAsync(
         Guid queryId,
         PetiteRequeteRetrieveTinyQueryResultOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IPetiteRequeteApi.CreateTinyQueryRunAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="executeRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<QueryRun>> CreateTinyQueryRunAsync(
+        ExecuteRequest executeRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IPetiteRequeteApi.RetrieveTinyQueryRunAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="queryId">The <c>query_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<QueryRun>> RetrieveTinyQueryRunAsync(
+        Guid queryId,
+        PetiteRequeteRetrieveTinyQueryRunOptions? options = null,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -524,6 +615,19 @@ public sealed partial class PetiteRequeteApi : IPetiteRequeteApi
     }
 
     /// <inheritdoc/>
+    public async Task<TinyQueryLimitsResponse> ListHarborTinyQueryLimitsAsync(
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListHarborTinyQueryLimitsAsync(harborId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
     public AsyncPager<PetiteRequeteListHarborTinyQueryQueriesPage, SavedQuery> ListHarborTinyQueryQueriesAsync(
         Guid harborId,
         PetiteRequeteListHarborTinyQueryQueriesOptions? options = null,
@@ -552,14 +656,6 @@ public sealed partial class PetiteRequeteApi : IPetiteRequeteApi
             cancellationToken
         );
     }
-
-    /// <inheritdoc/>
-    public Task CancelQueryHandlerAsync(
-        string trinoQueryId,
-        PetiteRequeteCancelQueryHandlerOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    ) => WithRawResponse.CancelQueryHandlerAsync(trinoQueryId, options, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
     public async Task<SqlCopilotResponse> TinyQueryCopilotGenerateAsync(
@@ -599,6 +695,13 @@ public sealed partial class PetiteRequeteApi : IPetiteRequeteApi
             .ConfigureAwait(false);
         return response.Value;
     }
+
+    /// <inheritdoc/>
+    public Task CancelTinyQueryHistoryAsync(
+        Guid historyId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    ) => WithRawResponse.CancelTinyQueryHistoryAsync(historyId, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
     public async Task<SavedQuery> CreateTinyQueryQueryAsync(
@@ -670,6 +773,33 @@ public sealed partial class PetiteRequeteApi : IPetiteRequeteApi
     {
         var response = await WithRawResponse
             .RetrieveTinyQueryResultAsync(queryId, options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<QueryRun> CreateTinyQueryRunAsync(
+        ExecuteRequest executeRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .CreateTinyQueryRunAsync(executeRequest, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<QueryRun> RetrieveTinyQueryRunAsync(
+        Guid queryId,
+        PetiteRequeteRetrieveTinyQueryRunOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveTinyQueryRunAsync(queryId, options, requestOptions, cancellationToken)
             .ConfigureAwait(false);
         return response.Value;
     }
@@ -843,6 +973,37 @@ public sealed class PetiteRequeteApiWithRawResponse : IPetiteRequeteApiWithRawRe
     }
 
     /// <inheritdoc/>
+    public Task<ApiResponse<TinyQueryLimitsResponse>> ListHarborTinyQueryLimitsAsync(
+        Guid harborId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var harborIdSegment = ApiRequest.EncodePathParam(
+            "harbor_id",
+            harborId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/harbors/{harborIdSegment}/tiny-query/limits",
+            "petite_requete.list_harbor_tiny_query_limits"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.TinyQueryLimitsResponse,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponse<SavedQueriesPage>> ListHarborTinyQueryQueriesAsync(
         Guid harborId,
         PetiteRequeteListHarborTinyQueryQueriesOptions? options = null,
@@ -884,31 +1045,6 @@ public sealed class PetiteRequeteApiWithRawResponse : IPetiteRequeteApiWithRawRe
             requestOptions,
             cancellationToken
         );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse> CancelQueryHandlerAsync(
-        string trinoQueryId,
-        PetiteRequeteCancelQueryHandlerOptions options,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentException.ThrowIfNullOrEmpty(trinoQueryId);
-        ArgumentNullException.ThrowIfNull(options);
-
-        var request = new ApiRequest(
-            HttpMethod.Post,
-            $"/api/v1/tiny-query/cancel/{Uri.EscapeDataString(trinoQueryId)}",
-            "petite_requete.cancel_query_handler"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("data_dock_id", options.DataDockId);
-        return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -958,6 +1094,7 @@ public sealed class PetiteRequeteApiWithRawResponse : IPetiteRequeteApiWithRawRe
         {
             new("400", HyperfluidJsonContext.Default.ApiErrorBody),
             new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
         request.SetJsonBody(executeRequest, HyperfluidJsonContext.Default.ExecuteRequest);
@@ -999,6 +1136,34 @@ public sealed class PetiteRequeteApiWithRawResponse : IPetiteRequeteApiWithRawRe
             requestOptions,
             cancellationToken
         );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse> CancelTinyQueryHistoryAsync(
+        Guid historyId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var historyIdSegment = ApiRequest.EncodePathParam(
+            "history_id",
+            historyId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            $"/api/v1/tiny-query/history/{historyIdSegment}/cancel",
+            "petite_requete.cancel_tiny_query_history"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -1188,6 +1353,69 @@ public sealed class PetiteRequeteApiWithRawResponse : IPetiteRequeteApiWithRawRe
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.ResultsPage,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<QueryRun>> CreateTinyQueryRunAsync(
+        ExecuteRequest executeRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(executeRequest);
+
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            "/api/v1/tiny-query/runs",
+            "petite_requete.create_tiny_query_run"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(executeRequest, HyperfluidJsonContext.Default.ExecuteRequest);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.QueryRun,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<QueryRun>> RetrieveTinyQueryRunAsync(
+        Guid queryId,
+        PetiteRequeteRetrieveTinyQueryRunOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var queryIdSegment = ApiRequest.EncodePathParam(
+            "query_id",
+            queryId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/tiny-query/runs/{queryIdSegment}",
+            "petite_requete.retrieve_tiny_query_run"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("wait_seconds", options?.WaitSeconds);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.QueryRun,
             requestOptions,
             cancellationToken
         );

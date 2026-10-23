@@ -41,6 +41,11 @@ public abstract partial record GithubConnectionCredentialDto
         public override string Kind => "pat";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="Pat"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator GithubConnectionCredentialDto(GithubConnectionCredentialDtoPatVariant value) =>
+        new Pat(value);
+
     /// <summary>The <c>github_app</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record GithubApp(GithubConnectionCredentialDtoGithubAppVariant Value) : GithubConnectionCredentialDto
@@ -48,6 +53,12 @@ public abstract partial record GithubConnectionCredentialDto
         /// <inheritdoc/>
         public override string Kind => "github_app";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="GithubApp"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator GithubConnectionCredentialDto(
+        GithubConnectionCredentialDtoGithubAppVariant value
+    ) => new GithubApp(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>kind</c> of the variant.</param>

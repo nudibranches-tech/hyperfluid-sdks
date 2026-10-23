@@ -49,37 +49,6 @@ public class HarborsTests
     }
 
     [Fact]
-    public async Task CreateCrd()
-    {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"namespace\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"slug\":\"sample\"}"
-        );
-        await mock.Client.Harbors.CreateCrdAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            PerseidMock.Decode<global::Hyperfluid.Models.CreateHarborCrdRequestBody>(
-                "{\"name\":\"sample\",\"slug\":\"sample\"}"
-            )
-        );
-        Assert.Equal(
-            new[] { "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/crd" },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task DeleteCrd()
-    {
-        using var mock = new PerseidMock(204, null, "");
-        await mock.Client.Harbors.DeleteCrdAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "harbor_slug");
-        Assert.Equal(
-            new[] { "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/crd/harbor_slug" },
-            mock.Requests
-        );
-    }
-
-    [Fact]
     public async Task RetrieveNetworkIsolation()
     {
         using var mock = new PerseidMock(200, "application/json", "{\"network_isolation\":\"strict\"}");

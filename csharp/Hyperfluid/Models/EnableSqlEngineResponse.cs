@@ -32,6 +32,16 @@ public sealed partial record EnableSqlEngineResponse
     [JsonPropertyName("data_dock_slug")]
     public required string DataDockSlug { get; init; }
 
+    /// <summary>
+    /// ADR-0048 D6/P10: set when the demo bucket name is already taken by a
+    /// DIFFERENT (harbor, zone) — the slug of the harbor that actually owns
+    /// it. The demo catalog is skipped (no catalog, best-effort), but the
+    /// <c>/enable</c> call itself still succeeds. <c>null</c> on a clean create, or on
+    /// an idempotent re-run of this harbor's own <c>default</c>-zone demo bucket.
+    /// </summary>
+    [JsonPropertyName("demo_bucket_conflict")]
+    public string? DemoBucketConflict { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -43,6 +53,7 @@ public sealed partial record EnableSqlEngineResponse
         other is not null
         && global::Hyperfluid.Equality.Equal(CatalogName, other.CatalogName)
         && global::Hyperfluid.Equality.Equal(DataDockSlug, other.DataDockSlug)
+        && global::Hyperfluid.Equality.Equal(DemoBucketConflict, other.DemoBucketConflict)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -51,6 +62,7 @@ public sealed partial record EnableSqlEngineResponse
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CatalogName));
         hash.Add(global::Hyperfluid.Equality.Hash(DataDockSlug));
+        hash.Add(global::Hyperfluid.Equality.Hash(DemoBucketConflict));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

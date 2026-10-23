@@ -77,6 +77,23 @@ public class PetiteRequeteTests
     }
 
     [Fact]
+    public async Task ListHarborTinyQueryLimits()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"default_timeout_seconds\":-9007199254740993,\"max_timeout_seconds\":9007199254740993,\"min_timeout_seconds\":-9007199254740993}"
+        );
+        await mock.Client.PetiteRequete.ListHarborTinyQueryLimitsAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[] { "GET /api/v1/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/tiny-query/limits" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task ListHarborTinyQueryQueries()
     {
         using var mock = new PerseidMock(
@@ -140,6 +157,17 @@ public class PetiteRequeteTests
     }
 
     [Fact]
+    public async Task CancelTinyQueryHistory()
+    {
+        using var mock = new PerseidMock(204, null, "");
+        await mock.Client.PetiteRequete.CancelTinyQueryHistoryAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        Assert.Equal(
+            new[] { "POST /api/v1/tiny-query/history/3fa85f64-5717-4562-b3fc-2c963f66afa6/cancel" },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task CreateTinyQueryQuery()
     {
         using var mock = new PerseidMock(
@@ -149,7 +177,7 @@ public class PetiteRequeteTests
         );
         await mock.Client.PetiteRequete.CreateTinyQueryQueryAsync(
             PerseidMock.Decode<global::Hyperfluid.Models.CreateSavedQueryRequest>(
-                "{\"data_dock_id\":\"00000000-0000-0000-0000-000000000000\",\"sql_text\":\"sample\",\"title\":\"sample\"}"
+                "{\"data_dock_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"sql_text\":\"sample\",\"title\":\"sample\"}"
             )
         );
         Assert.Equal(new[] { "POST /api/v1/tiny-query/queries" }, mock.Requests);
@@ -217,6 +245,34 @@ public class PetiteRequeteTests
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
         );
         Assert.Equal(new[] { "GET /api/v1/tiny-query/results/3fa85f64-5717-4562-b3fc-2c963f66afa6" }, mock.Requests);
+    }
+
+    [Fact]
+    public async Task CreateTinyQueryRun()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"query_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":\"completed\"}"
+        );
+        await mock.Client.PetiteRequete.CreateTinyQueryRunAsync(
+            PerseidMock.Decode<global::Hyperfluid.Models.ExecuteRequest>(
+                "{\"data_dock_id\":\"00000000-0000-0000-0000-000000000000\",\"sql\":\"sample\"}"
+            )
+        );
+        Assert.Equal(new[] { "POST /api/v1/tiny-query/runs" }, mock.Requests);
+    }
+
+    [Fact]
+    public async Task RetrieveTinyQueryRun()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"query_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"status\":\"completed\"}"
+        );
+        await mock.Client.PetiteRequete.RetrieveTinyQueryRunAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        Assert.Equal(new[] { "GET /api/v1/tiny-query/runs/3fa85f64-5717-4562-b3fc-2c963f66afa6" }, mock.Requests);
     }
 
     [Fact]

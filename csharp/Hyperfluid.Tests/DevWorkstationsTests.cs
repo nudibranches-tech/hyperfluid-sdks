@@ -133,46 +133,4 @@ public class DevWorkstationsTests
             mock.Requests
         );
     }
-
-    [Fact]
-    public async Task ListDevWorkstationTerminals()
-    {
-        using var mock = new PerseidMock(200, "application/json", "[\"sample\"]");
-        await mock.Client.DevWorkstations.ListDevWorkstationTerminalsAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
-        );
-        Assert.Equal(
-            new[] { "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/terminals" },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task DeleteDevWorkstationTerminal()
-    {
-        using var mock = new PerseidMock(204, null, "");
-        await mock.Client.DevWorkstations.DeleteDevWorkstationTerminalAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            "name"
-        );
-        Assert.Equal(
-            new[] { "DELETE /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/terminals/name" },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task UpdateDevWorkstationTerminal()
-    {
-        using var mock = new PerseidMock(200, "application/json", "[\"sample\"]");
-        await mock.Client.DevWorkstations.UpdateDevWorkstationTerminalAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            "name",
-            PerseidMock.Decode<global::Hyperfluid.Models.RenameTerminalRequest>("{\"name\":\"sample\"}")
-        );
-        Assert.Equal(
-            new[] { "PATCH /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/terminals/name" },
-            mock.Requests
-        );
-    }
 }

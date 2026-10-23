@@ -19,9 +19,6 @@ namespace Hyperfluid.Models;
 [JsonConverter(typeof(StringEnumConverter<OrgFeature>))]
 public readonly partial record struct OrgFeature(string Value) : IStringEnum<OrgFeature>
 {
-    /// <summary><c>dagster_enabled</c></summary>
-    public static OrgFeature DagsterEnabled { get; } = new("dagster_enabled");
-
     /// <summary><c>airflow_enabled</c></summary>
     public static OrgFeature AirflowEnabled { get; } = new("airflow_enabled");
 
@@ -58,11 +55,16 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
     /// <summary><c>nextflow_enabled</c></summary>
     public static OrgFeature NextflowEnabled { get; } = new("nextflow_enabled");
 
+    /// <summary><c>virtual_machines_enabled</c></summary>
+    public static OrgFeature VirtualMachinesEnabled { get; } = new("virtual_machines_enabled");
+
+    /// <summary><c>container_command_override_enabled</c></summary>
+    public static OrgFeature ContainerCommandOverrideEnabled { get; } = new("container_command_override_enabled");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
-            is "dagster_enabled"
-                or "airflow_enabled"
+            is "airflow_enabled"
                 or "sapience_agent_enabled"
                 or "sapience_resources_enabled"
                 or "ontology_enabled"
@@ -73,14 +75,13 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
                 or "scheduled_queries_enabled"
                 or "compute_docks_enabled"
                 or "model_catalog_enabled"
-                or "nextflow_enabled";
+                or "nextflow_enabled"
+                or "virtual_machines_enabled"
+                or "container_command_override_enabled";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
     {
-        /// <summary><c>dagster_enabled</c></summary>
-        public const string DagsterEnabled = "dagster_enabled";
-
         /// <summary><c>airflow_enabled</c></summary>
         public const string AirflowEnabled = "airflow_enabled";
 
@@ -116,6 +117,12 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
 
         /// <summary><c>nextflow_enabled</c></summary>
         public const string NextflowEnabled = "nextflow_enabled";
+
+        /// <summary><c>virtual_machines_enabled</c></summary>
+        public const string VirtualMachinesEnabled = "virtual_machines_enabled";
+
+        /// <summary><c>container_command_override_enabled</c></summary>
+        public const string ContainerCommandOverrideEnabled = "container_command_override_enabled";
     }
 
     static OrgFeature IStringEnum<OrgFeature>.FromValue(string value) => new(value);

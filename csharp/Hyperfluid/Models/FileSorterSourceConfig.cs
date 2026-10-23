@@ -47,6 +47,11 @@ public abstract partial record FileSorterSourceConfig
         public override string Type => "data_container";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="DataContainer"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator FileSorterSourceConfig(FileSorterSourceConfigDataContainerVariant value) =>
+        new DataContainer(value);
+
     /// <summary>The <c>harbor_bucket</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record HarborBucket(FileSorterSourceConfigHarborBucketVariant Value) : FileSorterSourceConfig
@@ -54,6 +59,11 @@ public abstract partial record FileSorterSourceConfig
         /// <inheritdoc/>
         public override string Type => "harbor_bucket";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="HarborBucket"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator FileSorterSourceConfig(FileSorterSourceConfigHarborBucketVariant value) =>
+        new HarborBucket(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>

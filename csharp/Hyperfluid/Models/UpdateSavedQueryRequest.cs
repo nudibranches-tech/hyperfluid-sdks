@@ -12,6 +12,12 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>UpdateSavedQueryRequest</c> object.</summary>
 public sealed partial record UpdateSavedQueryRequest
 {
+    /// <summary>
+    /// Omitted leaves the alert choice unchanged.
+    /// </summary>
+    [JsonPropertyName("alert_on_failure")]
+    public bool? AlertOnFailure { get; init; }
+
     /// <summary>The <c>description</c> property.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
@@ -73,6 +79,7 @@ public sealed partial record UpdateSavedQueryRequest
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(UpdateSavedQueryRequest? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(AlertOnFailure, other.AlertOnFailure)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(Schedule, other.Schedule)
         && global::Hyperfluid.Equality.Equal(ServiceAccountId, other.ServiceAccountId)
@@ -87,6 +94,7 @@ public sealed partial record UpdateSavedQueryRequest
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(AlertOnFailure));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(Schedule));
         hash.Add(global::Hyperfluid.Equality.Hash(ServiceAccountId));

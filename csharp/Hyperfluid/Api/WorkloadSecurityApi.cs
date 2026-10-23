@@ -18,6 +18,12 @@ public interface IWorkloadSecurityApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IWorkloadSecurityApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>settings</c> operations.</summary>
+    IWorkloadSecuritySettingsApi Settings { get; }
+
+    /// <summary>The <c>workloads</c> operations.</summary>
+    IWorkloadSecurityWorkloadsApi Workloads { get; }
+
     /// <summary>
     /// The harbor-aggregate form of the per-workload observed-flow read
     /// (<c>reads::declared_network_and_observed</c>) — same Hubble/VictoriaMetrics
@@ -85,42 +91,6 @@ public interface IWorkloadSecurityApi
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<List<WorkloadRow>> ListWorkloadsAsync(
-        Guid organizationId,
-        Guid harborId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="namespace">The <c>namespace</c> path parameter.</param>
-    /// <param name="kind">The <c>kind</c> path parameter.</param>
-    /// <param name="name">The <c>name</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<WorkloadDetail> RetrieveWorkloadAsync(
-        Guid organizationId,
-        Guid harborId,
-        string @namespace,
-        WorkloadKind kind,
-        string name,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
     /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/workload-security/images/{digest}</c>.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="digest">The <c>digest</c> path parameter.</param>
@@ -163,38 +133,17 @@ public interface IWorkloadSecurityApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
-
-    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/workload-security/settings</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<OrgWorkloadScanSettingsResponse> ListSettingsAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>PUT /api/v1/organizations/{organization_id}/workload-security/settings</c>.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="setOrgSettingsBody">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<OrgWorkloadScanSettingsResponse> UpdateSettingsAsync(
-        Guid organizationId,
-        SetOrgSettingsBody setOrgSettingsBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
 }
 
 /// <summary>The <c>workload_security</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IWorkloadSecurityApiWithRawResponse
 {
+    /// <summary>The <c>settings</c> operations, returning the status and headers of the response with its body.</summary>
+    IWorkloadSecuritySettingsApiWithRawResponse Settings { get; }
+
+    /// <summary>The <c>workloads</c> operations, returning the status and headers of the response with its body.</summary>
+    IWorkloadSecurityWorkloadsApiWithRawResponse Workloads { get; }
+
     /// <summary><see cref="IWorkloadSecurityApi.ListFlowsAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -233,36 +182,6 @@ public interface IWorkloadSecurityApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
-    /// <summary><see cref="IWorkloadSecurityApi.ListWorkloadsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<List<WorkloadRow>>> ListWorkloadsAsync(
-        Guid organizationId,
-        Guid harborId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IWorkloadSecurityApi.RetrieveWorkloadAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="namespace">The <c>namespace</c> path parameter.</param>
-    /// <param name="kind">The <c>kind</c> path parameter.</param>
-    /// <param name="name">The <c>name</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<WorkloadDetail>> RetrieveWorkloadAsync(
-        Guid organizationId,
-        Guid harborId,
-        string @namespace,
-        WorkloadKind kind,
-        string name,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
     /// <summary><see cref="IWorkloadSecurityApi.RetrieveImageAsync"/>, with the status and headers of the response.</summary>
     /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
     /// <param name="digest">The <c>digest</c> path parameter.</param>
@@ -296,28 +215,6 @@ public interface IWorkloadSecurityApiWithRawResponse
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
-
-    /// <summary><see cref="IWorkloadSecurityApi.ListSettingsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<OrgWorkloadScanSettingsResponse>> ListSettingsAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IWorkloadSecurityApi.UpdateSettingsAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
-    /// <param name="setOrgSettingsBody">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<OrgWorkloadScanSettingsResponse>> UpdateSettingsAsync(
-        Guid organizationId,
-        SetOrgSettingsBody setOrgSettingsBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
 }
 
 /// <summary>The <c>workload_security</c> operations. Get it from <see cref="HyperfluidClient.WorkloadSecurity"/>.</summary>
@@ -326,12 +223,24 @@ public sealed partial class WorkloadSecurityApi : IWorkloadSecurityApi
     internal WorkloadSecurityApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        Settings = new(transport);
+        Workloads = new(transport);
     }
 
     /// <inheritdoc cref="IWorkloadSecurityApi.WithRawResponse"/>
     public WorkloadSecurityApiWithRawResponse WithRawResponse { get; }
 
     IWorkloadSecurityApiWithRawResponse IWorkloadSecurityApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IWorkloadSecurityApi.Settings"/>
+    public WorkloadSecuritySettingsApi Settings { get; }
+
+    IWorkloadSecuritySettingsApi IWorkloadSecurityApi.Settings => Settings;
+
+    /// <inheritdoc cref="IWorkloadSecurityApi.Workloads"/>
+    public WorkloadSecurityWorkloadsApi Workloads { get; }
+
+    IWorkloadSecurityWorkloadsApi IWorkloadSecurityApi.Workloads => Workloads;
 
     /// <inheritdoc/>
     public async Task<ObservedFlows> ListFlowsAsync(
@@ -377,37 +286,6 @@ public sealed partial class WorkloadSecurityApi : IWorkloadSecurityApi
     }
 
     /// <inheritdoc/>
-    public async Task<List<WorkloadRow>> ListWorkloadsAsync(
-        Guid organizationId,
-        Guid harborId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListWorkloadsAsync(organizationId, harborId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<WorkloadDetail> RetrieveWorkloadAsync(
-        Guid organizationId,
-        Guid harborId,
-        string @namespace,
-        WorkloadKind kind,
-        string name,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .RetrieveWorkloadAsync(organizationId, harborId, @namespace, kind, name, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
     public async Task<ImageScanDetail> RetrieveImageAsync(
         Guid organizationId,
         string digest,
@@ -447,33 +325,6 @@ public sealed partial class WorkloadSecurityApi : IWorkloadSecurityApi
             .ConfigureAwait(false);
         return response.Value;
     }
-
-    /// <inheritdoc/>
-    public async Task<OrgWorkloadScanSettingsResponse> ListSettingsAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListSettingsAsync(organizationId, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<OrgWorkloadScanSettingsResponse> UpdateSettingsAsync(
-        Guid organizationId,
-        SetOrgSettingsBody setOrgSettingsBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .UpdateSettingsAsync(organizationId, setOrgSettingsBody, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
 }
 
 /// <summary>The <c>workload_security</c> operations, returning the status and headers of the response with its body.</summary>
@@ -484,7 +335,19 @@ public sealed class WorkloadSecurityApiWithRawResponse : IWorkloadSecurityApiWit
     internal WorkloadSecurityApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        Settings = new(transport);
+        Workloads = new(transport);
     }
+
+    /// <inheritdoc cref="IWorkloadSecurityApiWithRawResponse.Settings"/>
+    public WorkloadSecuritySettingsApiWithRawResponse Settings { get; }
+
+    IWorkloadSecuritySettingsApiWithRawResponse IWorkloadSecurityApiWithRawResponse.Settings => Settings;
+
+    /// <inheritdoc cref="IWorkloadSecurityApiWithRawResponse.Workloads"/>
+    public WorkloadSecurityWorkloadsApiWithRawResponse Workloads { get; }
+
+    IWorkloadSecurityWorkloadsApiWithRawResponse IWorkloadSecurityApiWithRawResponse.Workloads => Workloads;
 
     /// <inheritdoc/>
     public Task<ApiResponse<ObservedFlows>> ListFlowsAsync(
@@ -609,101 +472,6 @@ public sealed class WorkloadSecurityApiWithRawResponse : IWorkloadSecurityApiWit
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<List<WorkloadRow>>> ListWorkloadsAsync(
-        Guid organizationId,
-        Guid harborId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var harborIdSegment = ApiRequest.EncodePathParam(
-            "harbor_id",
-            harborId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/workload-security/workloads",
-            "workload_security.list_workloads"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.JsonListWorkloadRow,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<WorkloadDetail>> RetrieveWorkloadAsync(
-        Guid organizationId,
-        Guid harborId,
-        string @namespace,
-        WorkloadKind kind,
-        string name,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentException.ThrowIfNullOrEmpty(@namespace);
-        ArgumentException.ThrowIfNullOrEmpty(name);
-
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var harborIdSegment = ApiRequest.EncodePathParam(
-            "harbor_id",
-            harborId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var kindSegment = ApiRequest.EncodePathParam(
-            "kind",
-            kind,
-            HyperfluidJsonContext.Default.WorkloadKind,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/harbors/{harborIdSegment}/workload-security/workloads/{Uri.EscapeDataString(@namespace)}/{kindSegment}/{Uri.EscapeDataString(name)}",
-            "workload_security.retrieve_workload"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.WorkloadDetail,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
     public Task<ApiResponse<ImageScanDetail>> RetrieveImageAsync(
         Guid organizationId,
         string digest,
@@ -804,75 +572,6 @@ public sealed class WorkloadSecurityApiWithRawResponse : IWorkloadSecurityApiWit
         return _transport.SendJsonAsync(
             request,
             HyperfluidJsonContext.Default.RescanResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<OrgWorkloadScanSettingsResponse>> ListSettingsAsync(
-        Guid organizationId,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/organizations/{organizationIdSegment}/workload-security/settings",
-            "workload_security.list_settings"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.OrgWorkloadScanSettingsResponse,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<OrgWorkloadScanSettingsResponse>> UpdateSettingsAsync(
-        Guid organizationId,
-        SetOrgSettingsBody setOrgSettingsBody,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(setOrgSettingsBody);
-
-        var organizationIdSegment = ApiRequest.EncodePathParam(
-            "organization_id",
-            organizationId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Put,
-            $"/api/v1/organizations/{organizationIdSegment}/workload-security/settings",
-            "workload_security.update_settings"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.SetJsonBody(setOrgSettingsBody, HyperfluidJsonContext.Default.SetOrgSettingsBody);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.OrgWorkloadScanSettingsResponse,
             requestOptions,
             cancellationToken
         );

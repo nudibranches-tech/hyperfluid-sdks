@@ -21,8 +21,8 @@ public sealed partial record CreateBackupTargetCrdRequestBody
     /// <summary>
     /// Skip TLS certificate verification when probing the S3 endpoint.
     /// Intended for development (self-signed certs). Defaults to false.
-    /// Ignored for <c>internal</c> source — credentials resolved from OrgStorage
-    /// go to a cluster-local plaintext RGW endpoint.
+    /// Ignored for <c>internal</c> source, which is reached through the bucket's
+    /// own in-cluster storage gateway.
     /// </summary>
     [JsonPropertyName("insecure")]
     public bool? Insecure { get; init; }

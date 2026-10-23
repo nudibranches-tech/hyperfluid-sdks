@@ -1,0 +1,76 @@
+// this file is @generated
+#pragma warning disable CS0612, CS0618 // generated code may use deprecated API
+#pragma warning disable CA1707, CA1711, CA1716, CA1720 // identifiers follow the API's own names
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Nodes;
+using Hyperfluid.Models;
+
+namespace Hyperfluid;
+
+/// <summary>Query and header parameters of <see cref="MonitoringContainerAppsApi.ListLogsAsync"/>.</summary>
+public sealed record MonitoringContainerAppsListLogsOptions
+{
+    /// <summary>The <c>range</c> query parameter.</summary>
+    public MetricsRange? Range { get; init; }
+
+    /// <summary>
+    /// Optional free-text search term, matched against the log message.
+    /// Embedded as an escaped, case-insensitive LogsQL regex filter — never
+    /// raw query syntax. Interpreted according to <c>search_mode</c>.
+    /// </summary>
+    public string? Search { get; init; }
+
+    /// <summary>
+    /// How to interpret <c>search</c>: <c>text</c> (default, case-insensitive substring)
+    /// or <c>regex</c> (a validated RE2 pattern). Ignored when <c>search</c> is empty.
+    /// </summary>
+    public SearchMode? SearchMode { get; init; }
+
+    /// <summary>
+    /// Optional exact <c>kubernetes.pod_name</c> source filter (one entry from the
+    /// <c>sources</c> facet). Validated as a plausible k8s name and embedded as an
+    /// exact <c>:=</c> filter.
+    /// </summary>
+    public string? Pod { get; init; }
+
+    /// <summary>
+    /// Optional exact <c>kubernetes.container_name</c> source filter (one entry from
+    /// the <c>sources</c> facet). Validated as a plausible k8s name and embedded as
+    /// an exact <c>:=</c> filter.
+    /// </summary>
+    public string? Container { get; init; }
+
+    /// <summary>
+    /// Optional CRI stream filter (<c>stdout</c> | <c>stderr</c>). Maps to a static exact
+    /// <c>stream:="…"</c> LogsQL filter.
+    /// </summary>
+    public LogStream? Stream { get; init; }
+
+    /// <summary>
+    /// Optional severity filter. Maps to a static case-insensitive
+    /// prefix-token LogsQL clause over the unstructured message text
+    /// (heuristic — see ADR-0020; false positives accepted).
+    /// </summary>
+    public LogLevel? Level { get; init; }
+
+    /// <summary>
+    /// Optional custom window start (unix epoch SECONDS). When BOTH <c>start</c>
+    /// and <c>end</c> are provided they define the query window and <c>range</c> is
+    /// ignored; otherwise <c>range</c> applies. The effective (possibly
+    /// org-retention-clamped) window is echoed back in the response
+    /// <c>start</c>/<c>end</c> fields.
+    /// </summary>
+    public long? Start { get; init; }
+
+    /// <summary>
+    /// Optional custom window end (unix epoch SECONDS). See <c>start</c>. May be
+    /// slightly in the future (client clock slack); it is clamped to "now".
+    /// </summary>
+    public long? End { get; init; }
+
+    /// <summary>
+    /// Maximum number of entries to return (clamped to 1..=1000, default 500).
+    /// </summary>
+    public int? Limit { get; init; }
+}

@@ -30,10 +30,11 @@ public class AtlasTests
     public async Task RetrieveOrganizationDocAsset()
     {
         using var mock = new PerseidMock(200, "application/octet-stream", "sample");
-        await mock.Client.Atlas.RetrieveOrganizationDocAssetAsync(
+        await using var body = await mock.Client.Atlas.RetrieveOrganizationDocAssetAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             "asset_id"
         );
+        Assert.Equal("sample", System.Text.Encoding.UTF8.GetString(await body.ReadAsBytesAsync()));
         Assert.Equal(
             new[] { "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/docs/assets/asset_id" },
             mock.Requests
@@ -54,51 +55,6 @@ public class AtlasTests
         );
         Assert.Equal(
             new[] { "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/docs/assistant" },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task UpdateOrganizationDocEntry()
-    {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "{\"expected_revision\":9007199254740993,\"kind\":\"progress\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"owner_id\":\"00000000-0000-0000-0000-000000000000\",\"revision\":9007199254740993,\"updated_at\":\"2023-12-31T23:59:59.999-05:30\"}"
-        );
-        await mock.Client.Atlas.UpdateOrganizationDocEntryAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            PerseidMock.Decode<global::Hyperfluid.Models.AtlasSaveEntry>(
-                "{\"expected_revision\":9007199254740993,\"kind\":\"progress\"}"
-            )
-        );
-        Assert.Equal(
-            new[]
-            {
-                "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/docs/entries/3fa85f64-5717-4562-b3fc-2c963f66afa6",
-            },
-            mock.Requests
-        );
-    }
-
-    [Fact]
-    public async Task ListOrganizationDocEntryHistory()
-    {
-        using var mock = new PerseidMock(
-            200,
-            "application/json",
-            "[{\"content\":{\"expected_revision\":9007199254740993,\"kind\":\"collection\"},\"created_at\":\"2023-12-31T23:59:59.999-05:30\",\"revision\":9007199254740993}]"
-        );
-        await mock.Client.Atlas.ListOrganizationDocEntryHistoryAsync(
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
-        );
-        Assert.Equal(
-            new[]
-            {
-                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/docs/entries/3fa85f64-5717-4562-b3fc-2c963f66afa6/history",
-            },
             mock.Requests
         );
     }

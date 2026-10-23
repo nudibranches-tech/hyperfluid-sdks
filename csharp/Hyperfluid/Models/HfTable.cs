@@ -20,6 +20,12 @@ public sealed partial record HfTable
     [JsonPropertyName("columns")]
     public required IReadOnlyList<HfCollumn> Columns { get; init; }
 
+    /// <summary>
+    /// The relation is a view, not a base table.
+    /// </summary>
+    [JsonPropertyName("is_view")]
+    public bool? IsView { get; init; }
+
     /// <summary>The <c>schema_name</c> property.</summary>
     [JsonPropertyName("schema_name")]
     public required string SchemaName { get; init; }
@@ -39,6 +45,7 @@ public sealed partial record HfTable
         other is not null
         && global::Hyperfluid.Equality.Equal(CatalogName, other.CatalogName)
         && global::Hyperfluid.Equality.Equal(Columns, other.Columns)
+        && global::Hyperfluid.Equality.Equal(IsView, other.IsView)
         && global::Hyperfluid.Equality.Equal(SchemaName, other.SchemaName)
         && global::Hyperfluid.Equality.Equal(TableName, other.TableName)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -49,6 +56,7 @@ public sealed partial record HfTable
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CatalogName));
         hash.Add(global::Hyperfluid.Equality.Hash(Columns));
+        hash.Add(global::Hyperfluid.Equality.Hash(IsView));
         hash.Add(global::Hyperfluid.Equality.Hash(SchemaName));
         hash.Add(global::Hyperfluid.Equality.Hash(TableName));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

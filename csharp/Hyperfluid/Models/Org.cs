@@ -19,9 +19,12 @@ public sealed partial record Org
     public required DateTimeOffset CreatedAt { get; init; }
 
     /// <summary>
-    /// External HTTPS S3/RGW endpoint for this org's shared object storage,
-    /// set by the operator's OrgStorage reconciler once it is exposed
-    /// (<c>https://&lt;slug&gt;.s3.&lt;domain&gt;</c>). <c>None</c> until provisioned.
+    /// External HTTPS S3 endpoint for this org's shared object storage — s0's
+    /// own external endpoint (<c>https://&lt;slug&gt;.s3-gateway.&lt;domain&gt;</c>), set by
+    /// the operator's OrgStorage reconciler once it is published. <c>None</c>
+    /// until provisioned. Never RGW's (ADR-0048 Amendment 1 / decommission
+    /// PR 7, decision 7, 2026-09-30: RGW has no external endpoint at all any
+    /// more).
     /// </summary>
     [JsonPropertyName("external_s3_endpoint")]
     public string? ExternalS3Endpoint { get; init; }

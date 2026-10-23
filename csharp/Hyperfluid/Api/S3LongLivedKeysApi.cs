@@ -18,49 +18,8 @@ public interface IS3LongLivedKeysApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IS3LongLivedKeysApiWithRawResponse WithRawResponse { get; }
 
-    /// <summary>Calls <c>GET /api/v1/harbors/{harbor_id}/s3-keys</c>.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<List<S3KeyListEntry>> ListHarborS3KeysAsync(
-        Guid harborId,
-        S3LongLivedKeysListHarborS3KeysOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>POST /api/v1/harbors/{harbor_id}/s3-keys</c>.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="issueS3KeyRequest">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<IssuedS3Key> CreateHarborS3KeyAsync(
-        Guid harborId,
-        IssueS3KeyRequest issueS3KeyRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Calls <c>DELETE /api/v1/harbors/{harbor_id}/s3-keys/{key_id}</c>.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="keyId">The <c>key_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<RevokedS3Key> RevokeS3KeyAsync(
-        Guid harborId,
-        Guid keyId,
-        S3LongLivedKeysRevokeS3KeyOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
+    /// <summary>The <c>s3_keys</c> operations.</summary>
+    IS3LongLivedKeysS3KeysApi S3Keys { get; }
 
     /// <summary>
     /// Issue a long-lived S3 key confined to one or more buckets (optionally to
@@ -107,43 +66,8 @@ public interface IS3LongLivedKeysApi
 /// <summary>The <c>s3_long_lived_keys</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IS3LongLivedKeysApiWithRawResponse
 {
-    /// <summary><see cref="IS3LongLivedKeysApi.ListHarborS3KeysAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<List<S3KeyListEntry>>> ListHarborS3KeysAsync(
-        Guid harborId,
-        S3LongLivedKeysListHarborS3KeysOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IS3LongLivedKeysApi.CreateHarborS3KeyAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="issueS3KeyRequest">The request body.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<IssuedS3Key>> CreateHarborS3KeyAsync(
-        Guid harborId,
-        IssueS3KeyRequest issueS3KeyRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary><see cref="IS3LongLivedKeysApi.RevokeS3KeyAsync"/>, with the status and headers of the response.</summary>
-    /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
-    /// <param name="keyId">The <c>key_id</c> path parameter.</param>
-    /// <param name="options">The query and header parameters.</param>
-    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<RevokedS3Key>> RevokeS3KeyAsync(
-        Guid harborId,
-        Guid keyId,
-        S3LongLivedKeysRevokeS3KeyOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    );
+    /// <summary>The <c>s3_keys</c> operations, returning the status and headers of the response with its body.</summary>
+    IS3LongLivedKeysS3KeysApiWithRawResponse S3Keys { get; }
 
     /// <summary><see cref="IS3LongLivedKeysApi.CreateHarborScopedS3KeyAsync"/>, with the status and headers of the response.</summary>
     /// <param name="harborId">The <c>harbor_id</c> path parameter.</param>
@@ -164,6 +88,7 @@ public sealed partial class S3LongLivedKeysApi : IS3LongLivedKeysApi
     internal S3LongLivedKeysApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        S3Keys = new(transport);
     }
 
     /// <inheritdoc cref="IS3LongLivedKeysApi.WithRawResponse"/>
@@ -171,48 +96,10 @@ public sealed partial class S3LongLivedKeysApi : IS3LongLivedKeysApi
 
     IS3LongLivedKeysApiWithRawResponse IS3LongLivedKeysApi.WithRawResponse => WithRawResponse;
 
-    /// <inheritdoc/>
-    public async Task<List<S3KeyListEntry>> ListHarborS3KeysAsync(
-        Guid harborId,
-        S3LongLivedKeysListHarborS3KeysOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .ListHarborS3KeysAsync(harborId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
+    /// <inheritdoc cref="IS3LongLivedKeysApi.S3Keys"/>
+    public S3LongLivedKeysS3KeysApi S3Keys { get; }
 
-    /// <inheritdoc/>
-    public async Task<IssuedS3Key> CreateHarborS3KeyAsync(
-        Guid harborId,
-        IssueS3KeyRequest issueS3KeyRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .CreateHarborS3KeyAsync(harborId, issueS3KeyRequest, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
-
-    /// <inheritdoc/>
-    public async Task<RevokedS3Key> RevokeS3KeyAsync(
-        Guid harborId,
-        Guid keyId,
-        S3LongLivedKeysRevokeS3KeyOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var response = await WithRawResponse
-            .RevokeS3KeyAsync(harborId, keyId, options, requestOptions, cancellationToken)
-            .ConfigureAwait(false);
-        return response.Value;
-    }
+    IS3LongLivedKeysS3KeysApi IS3LongLivedKeysApi.S3Keys => S3Keys;
 
     /// <inheritdoc/>
     public async Task<IssuedScopedS3Key> CreateHarborScopedS3KeyAsync(
@@ -237,119 +124,13 @@ public sealed class S3LongLivedKeysApiWithRawResponse : IS3LongLivedKeysApiWithR
     internal S3LongLivedKeysApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        S3Keys = new(transport);
     }
 
-    /// <inheritdoc/>
-    public Task<ApiResponse<List<S3KeyListEntry>>> ListHarborS3KeysAsync(
-        Guid harborId,
-        S3LongLivedKeysListHarborS3KeysOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var harborIdSegment = ApiRequest.EncodePathParam(
-            "harbor_id",
-            harborId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Get,
-            $"/api/v1/harbors/{harborIdSegment}/s3-keys",
-            "s3_long_lived_keys.list_harbor_s3_keys"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("zone_id", options?.ZoneId);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.JsonListS3KeyListEntry,
-            requestOptions,
-            cancellationToken
-        );
-    }
+    /// <inheritdoc cref="IS3LongLivedKeysApiWithRawResponse.S3Keys"/>
+    public S3LongLivedKeysS3KeysApiWithRawResponse S3Keys { get; }
 
-    /// <inheritdoc/>
-    public Task<ApiResponse<IssuedS3Key>> CreateHarborS3KeyAsync(
-        Guid harborId,
-        IssueS3KeyRequest issueS3KeyRequest,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        ArgumentNullException.ThrowIfNull(issueS3KeyRequest);
-
-        var harborIdSegment = ApiRequest.EncodePathParam(
-            "harbor_id",
-            harborId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Post,
-            $"/api/v1/harbors/{harborIdSegment}/s3-keys",
-            "s3_long_lived_keys.create_harbor_s3_key"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.SetJsonBody(issueS3KeyRequest, HyperfluidJsonContext.Default.IssueS3KeyRequest);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.IssuedS3Key,
-            requestOptions,
-            cancellationToken
-        );
-    }
-
-    /// <inheritdoc/>
-    public Task<ApiResponse<RevokedS3Key>> RevokeS3KeyAsync(
-        Guid harborId,
-        Guid keyId,
-        S3LongLivedKeysRevokeS3KeyOptions? options = null,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        var harborIdSegment = ApiRequest.EncodePathParam(
-            "harbor_id",
-            harborId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var keyIdSegment = ApiRequest.EncodePathParam(
-            "key_id",
-            keyId,
-            HyperfluidJsonContext.Default.Guid,
-            "simple",
-            false
-        );
-        var request = new ApiRequest(
-            HttpMethod.Delete,
-            $"/api/v1/harbors/{harborIdSegment}/s3-keys/{keyIdSegment}",
-            "s3_long_lived_keys.revoke_s3_key"
-        );
-        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
-        {
-            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
-            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
-        };
-        request.AddQuery("zone_id", options?.ZoneId);
-        return _transport.SendJsonAsync(
-            request,
-            HyperfluidJsonContext.Default.RevokedS3Key,
-            requestOptions,
-            cancellationToken
-        );
-    }
+    IS3LongLivedKeysS3KeysApiWithRawResponse IS3LongLivedKeysApiWithRawResponse.S3Keys => S3Keys;
 
     /// <inheritdoc/>
     public Task<ApiResponse<IssuedScopedS3Key>> CreateHarborScopedS3KeyAsync(

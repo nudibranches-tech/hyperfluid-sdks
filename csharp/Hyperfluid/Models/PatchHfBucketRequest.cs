@@ -28,6 +28,17 @@ public sealed partial record PatchHfBucketRequest
     [JsonConverter(typeof(MaybeUnsetConverter<int?>))]
     public MaybeUnset<int?> QuotaGb { get; init; }
 
+    /// <summary>
+    /// Raise or lower the data classification (ADR-0048 D3, decision 13).
+    /// Raising to <c>High</c> is refused when the bucket's zone resolves to a
+    /// backend whose perimeter is <c>Outside</c> the customer's certified
+    /// perimeter.
+    /// </summary>
+    [JsonPropertyName("sensitivity")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<string?>))]
+    public MaybeUnset<string?> Sensitivity { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -39,6 +50,7 @@ public sealed partial record PatchHfBucketRequest
         other is not null
         && global::Hyperfluid.Equality.Equal(FreezeWrites, other.FreezeWrites)
         && global::Hyperfluid.Equality.Equal(QuotaGb, other.QuotaGb)
+        && global::Hyperfluid.Equality.Equal(Sensitivity, other.Sensitivity)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -47,6 +59,7 @@ public sealed partial record PatchHfBucketRequest
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(FreezeWrites));
         hash.Add(global::Hyperfluid.Equality.Hash(QuotaGb));
+        hash.Add(global::Hyperfluid.Equality.Hash(Sensitivity));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

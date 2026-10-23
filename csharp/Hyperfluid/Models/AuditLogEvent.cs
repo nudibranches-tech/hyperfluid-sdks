@@ -29,6 +29,11 @@ public abstract partial record AuditLogEvent
         public override string Type => "data_dock_opa_evaluation";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="DataDockOpaEvaluation"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventDataDockOpaEvaluationVariant value) =>
+        new DataDockOpaEvaluation(value);
+
     /// <summary>The <c>security_decision</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record SecurityDecision(AuditLogEventSecurityDecisionVariant Value) : AuditLogEvent
@@ -36,6 +41,11 @@ public abstract partial record AuditLogEvent
         /// <inheritdoc/>
         public override string Type => "security_decision";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="SecurityDecision"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventSecurityDecisionVariant value) =>
+        new SecurityDecision(value);
 
     /// <summary>The <c>console_authz_decision</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -45,6 +55,11 @@ public abstract partial record AuditLogEvent
         public override string Type => "console_authz_decision";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ConsoleAuthzDecision"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventConsoleAuthzDecisionVariant value) =>
+        new ConsoleAuthzDecision(value);
+
     /// <summary>The <c>s3_gateway_decision</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record S3GatewayDecision(AuditLogEventS3GatewayDecisionVariant Value) : AuditLogEvent
@@ -52,6 +67,11 @@ public abstract partial record AuditLogEvent
         /// <inheritdoc/>
         public override string Type => "s3_gateway_decision";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="S3GatewayDecision"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventS3GatewayDecisionVariant value) =>
+        new S3GatewayDecision(value);
 
     /// <summary>The <c>s3_gateway_session_issued</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -61,6 +81,11 @@ public abstract partial record AuditLogEvent
         public override string Type => "s3_gateway_session_issued";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="S3GatewaySessionIssued"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventS3GatewaySessionIssuedVariant value) =>
+        new S3GatewaySessionIssued(value);
+
     /// <summary>The <c>s3_gateway_gate_denied</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record S3GatewayGateDenied(AuditLogEventS3GatewayGateDeniedVariant Value) : AuditLogEvent
@@ -68,6 +93,11 @@ public abstract partial record AuditLogEvent
         /// <inheritdoc/>
         public override string Type => "s3_gateway_gate_denied";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="S3GatewayGateDenied"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventS3GatewayGateDeniedVariant value) =>
+        new S3GatewayGateDenied(value);
 
     /// <summary>The <c>authz_organization_policy_revoked</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -78,6 +108,11 @@ public abstract partial record AuditLogEvent
         public override string Type => "authz_organization_policy_revoked";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AuthzOrganizationPolicyRevoked"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAuthzOrganizationPolicyRevokedVariant value) =>
+        new AuthzOrganizationPolicyRevoked(value);
+
     /// <summary>The <c>authz_break_glass_used</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record AuthzBreakGlassUsed(AuditLogEventAuthzBreakGlassUsedVariant Value) : AuditLogEvent
@@ -85,6 +120,11 @@ public abstract partial record AuditLogEvent
         /// <inheritdoc/>
         public override string Type => "authz_break_glass_used";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="AuthzBreakGlassUsed"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventAuthzBreakGlassUsedVariant value) =>
+        new AuthzBreakGlassUsed(value);
 
     /// <summary>The <c>platform_admin_action</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -94,6 +134,11 @@ public abstract partial record AuditLogEvent
         public override string Type => "platform_admin_action";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="PlatformAdminAction"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventPlatformAdminActionVariant value) =>
+        new PlatformAdminAction(value);
+
     /// <summary>The <c>runtime_security_alert</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record RuntimeSecurityAlert(AuditLogEventRuntimeSecurityAlertVariant Value) : AuditLogEvent
@@ -101,6 +146,11 @@ public abstract partial record AuditLogEvent
         /// <inheritdoc/>
         public override string Type => "runtime_security_alert";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="RuntimeSecurityAlert"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventRuntimeSecurityAlertVariant value) =>
+        new RuntimeSecurityAlert(value);
 
     /// <summary>The <c>trino_query_completed</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -110,6 +160,11 @@ public abstract partial record AuditLogEvent
         public override string Type => "trino_query_completed";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="TrinoQueryCompleted"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventTrinoQueryCompletedVariant value) =>
+        new TrinoQueryCompleted(value);
+
     /// <summary>The <c>workstation_agent_request</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record WorkstationAgentRequest(AuditLogEventWorkstationAgentRequestVariant Value) : AuditLogEvent
@@ -117,6 +172,11 @@ public abstract partial record AuditLogEvent
         /// <inheritdoc/>
         public override string Type => "workstation_agent_request";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="WorkstationAgentRequest"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventWorkstationAgentRequestVariant value) =>
+        new WorkstationAgentRequest(value);
 
     /// <summary>The <c>workstation_terminal_command</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -127,6 +187,11 @@ public abstract partial record AuditLogEvent
         public override string Type => "workstation_terminal_command";
     }
 
+    /// <summary>Wraps <paramref name="value"/> in <see cref="WorkstationTerminalCommand"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventWorkstationTerminalCommandVariant value) =>
+        new WorkstationTerminalCommand(value);
+
     /// <summary>The <c>workstation_preview_session</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
     public sealed record WorkstationPreviewSession(AuditLogEventWorkstationPreviewSessionVariant Value) : AuditLogEvent
@@ -134,6 +199,11 @@ public abstract partial record AuditLogEvent
         /// <inheritdoc/>
         public override string Type => "workstation_preview_session";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="WorkstationPreviewSession"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventWorkstationPreviewSessionVariant value) =>
+        new WorkstationPreviewSession(value);
 
     /// <summary>The <c>managed_postgresql_import_created</c> variant.</summary>
     /// <param name="Value">The fields of the variant.</param>
@@ -143,6 +213,66 @@ public abstract partial record AuditLogEvent
         /// <inheritdoc/>
         public override string Type => "managed_postgresql_import_created";
     }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ManagedPostgresqlImportCreated"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventManagedPostgresqlImportCreatedVariant value) =>
+        new ManagedPostgresqlImportCreated(value);
+
+    /// <summary>The <c>virtual_machine_console_session</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record VirtualMachineConsoleSession(AuditLogEventVirtualMachineConsoleSessionVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "virtual_machine_console_session";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="VirtualMachineConsoleSession"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventVirtualMachineConsoleSessionVariant value) =>
+        new VirtualMachineConsoleSession(value);
+
+    /// <summary>The <c>container_app_image_synced</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ContainerAppImageSynced(AuditLogEventContainerAppImageSyncedVariant Value) : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "container_app_image_synced";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ContainerAppImageSynced"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventContainerAppImageSyncedVariant value) =>
+        new ContainerAppImageSynced(value);
+
+    /// <summary>The <c>object_storage_owner_key_revealed</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ObjectStorageOwnerKeyRevealed(AuditLogEventObjectStorageOwnerKeyRevealedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "object_storage_owner_key_revealed";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ObjectStorageOwnerKeyRevealed"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventObjectStorageOwnerKeyRevealedVariant value) =>
+        new ObjectStorageOwnerKeyRevealed(value);
+
+    /// <summary>The <c>object_storage_usage_collected</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record ObjectStorageUsageCollected(AuditLogEventObjectStorageUsageCollectedVariant Value)
+        : AuditLogEvent
+    {
+        /// <inheritdoc/>
+        public override string Type => "object_storage_usage_collected";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="ObjectStorageUsageCollected"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator AuditLogEvent(AuditLogEventObjectStorageUsageCollectedVariant value) =>
+        new ObjectStorageUsageCollected(value);
 
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
@@ -217,6 +347,18 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
             "managed_postgresql_import_created" => new AuditLogEvent.ManagedPostgresqlImportCreated(
                 Json.Deserialize<AuditLogEventManagedPostgresqlImportCreatedVariant>(root, options)
             ),
+            "virtual_machine_console_session" => new AuditLogEvent.VirtualMachineConsoleSession(
+                Json.Deserialize<AuditLogEventVirtualMachineConsoleSessionVariant>(root, options)
+            ),
+            "container_app_image_synced" => new AuditLogEvent.ContainerAppImageSynced(
+                Json.Deserialize<AuditLogEventContainerAppImageSyncedVariant>(root, options)
+            ),
+            "object_storage_owner_key_revealed" => new AuditLogEvent.ObjectStorageOwnerKeyRevealed(
+                Json.Deserialize<AuditLogEventObjectStorageOwnerKeyRevealedVariant>(root, options)
+            ),
+            "object_storage_usage_collected" => new AuditLogEvent.ObjectStorageUsageCollected(
+                Json.Deserialize<AuditLogEventObjectStorageUsageCollectedVariant>(root, options)
+            ),
             var tag => new AuditLogEvent.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
     }
@@ -274,6 +416,18 @@ internal sealed class AuditLogEventConverter : JsonConverter<AuditLogEvent>
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case AuditLogEvent.ManagedPostgresqlImportCreated variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.VirtualMachineConsoleSession variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ContainerAppImageSynced variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ObjectStorageOwnerKeyRevealed variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case AuditLogEvent.ObjectStorageUsageCollected variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

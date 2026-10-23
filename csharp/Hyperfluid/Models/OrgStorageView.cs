@@ -56,13 +56,19 @@ public sealed partial record OrgStorageView
     [JsonPropertyName("replication_size")]
     public required int ReplicationSize { get; init; }
 
-    /// <summary>The <c>rgw_endpoint</c> property.</summary>
-    [JsonPropertyName("rgw_endpoint")]
-    public string? RgwEndpoint { get; init; }
-
     /// <summary>The <c>rgw_instances</c> property.</summary>
     [JsonPropertyName("rgw_instances")]
     public required int RgwInstances { get; init; }
+
+    /// <summary>
+    /// External HTTPS endpoint of the per-org s0 gateway — the org's only
+    /// path to object storage (ADR-0048 Amendment 1: s0 is mandatory). <c>None</c>
+    /// until the operator's first reconcile publishes it. Replaces the RGW
+    /// endpoint this field used to carry (<c>hfctl storage get</c>'s data source;
+    /// decommission PR 5e).
+    /// </summary>
+    [JsonPropertyName("s3_gateway_endpoint")]
+    public string? S3GatewayEndpoint { get; init; }
 
     /// <summary>The <c>storage_namespace</c> property.</summary>
     [JsonPropertyName("storage_namespace")]
@@ -91,8 +97,8 @@ public sealed partial record OrgStorageView
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(Ready, other.Ready)
         && global::Hyperfluid.Equality.Equal(ReplicationSize, other.ReplicationSize)
-        && global::Hyperfluid.Equality.Equal(RgwEndpoint, other.RgwEndpoint)
         && global::Hyperfluid.Equality.Equal(RgwInstances, other.RgwInstances)
+        && global::Hyperfluid.Equality.Equal(S3GatewayEndpoint, other.S3GatewayEndpoint)
         && global::Hyperfluid.Equality.Equal(StorageNamespace, other.StorageNamespace)
         && global::Hyperfluid.Equality.Equal(StorageQuotaGb, other.StorageQuotaGb)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -111,8 +117,8 @@ public sealed partial record OrgStorageView
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(Ready));
         hash.Add(global::Hyperfluid.Equality.Hash(ReplicationSize));
-        hash.Add(global::Hyperfluid.Equality.Hash(RgwEndpoint));
         hash.Add(global::Hyperfluid.Equality.Hash(RgwInstances));
+        hash.Add(global::Hyperfluid.Equality.Hash(S3GatewayEndpoint));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageNamespace));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageQuotaGb));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

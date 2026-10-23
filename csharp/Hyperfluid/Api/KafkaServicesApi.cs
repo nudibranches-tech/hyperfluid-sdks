@@ -63,10 +63,11 @@ public interface IKafkaServicesApi
     /// <param name="kafkaServiceId">The <c>kafka_service_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
+    /// <returns>The response once its headers arrive, its body streaming in: dispose of it.</returns>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<byte[]> RetrieveLastBundleAsync(
+    Task<BinaryResponse> RetrieveLastBundleAsync(
         Guid kafkaServiceId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -184,7 +185,7 @@ public interface IKafkaServicesApiWithRawResponse
     /// <param name="kafkaServiceId">The <c>kafka_service_id</c> path parameter.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<byte[]>> RetrieveLastBundleAsync(
+    Task<ApiResponse<BinaryResponse>> RetrieveLastBundleAsync(
         Guid kafkaServiceId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -291,7 +292,7 @@ public sealed partial class KafkaServicesApi : IKafkaServicesApi
     }
 
     /// <inheritdoc/>
-    public async Task<byte[]> RetrieveLastBundleAsync(
+    public async Task<BinaryResponse> RetrieveLastBundleAsync(
         Guid kafkaServiceId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -472,7 +473,7 @@ public sealed class KafkaServicesApiWithRawResponse : IKafkaServicesApiWithRawRe
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<byte[]>> RetrieveLastBundleAsync(
+    public Task<ApiResponse<BinaryResponse>> RetrieveLastBundleAsync(
         Guid kafkaServiceId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -496,7 +497,7 @@ public sealed class KafkaServicesApiWithRawResponse : IKafkaServicesApiWithRawRe
             new("404", HyperfluidJsonContext.Default.ApiErrorBody),
             new("500", HyperfluidJsonContext.Default.ApiErrorBody),
         };
-        return _transport.SendBytesAsync(request, requestOptions, cancellationToken);
+        return _transport.SendBinaryAsync(request, requestOptions, cancellationToken);
     }
 
     /// <inheritdoc/>

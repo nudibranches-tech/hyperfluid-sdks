@@ -46,6 +46,9 @@ public readonly partial record struct ResourceKind(string Value) : IStringEnum<R
     /// <summary><c>github_runner_pool</c></summary>
     public static ResourceKind GithubRunnerPool { get; } = new("github_runner_pool");
 
+    /// <summary><c>scheduled_query</c></summary>
+    public static ResourceKind ScheduledQuery { get; } = new("scheduled_query");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -56,7 +59,8 @@ public readonly partial record struct ResourceKind(string Value) : IStringEnum<R
                 or "kafka"
                 or "hf_key_value_cache"
                 or "dev_workstation"
-                or "github_runner_pool";
+                or "github_runner_pool"
+                or "scheduled_query";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -84,6 +88,9 @@ public readonly partial record struct ResourceKind(string Value) : IStringEnum<R
 
         /// <summary><c>github_runner_pool</c></summary>
         public const string GithubRunnerPool = "github_runner_pool";
+
+        /// <summary><c>scheduled_query</c></summary>
+        public const string ScheduledQuery = "scheduled_query";
     }
 
     static ResourceKind IStringEnum<ResourceKind>.FromValue(string value) => new(value);
