@@ -52663,6 +52663,13 @@
           "scheduled"
         ]
       },
+      "BackupPlacement": {
+        "type": "string",
+        "description": "Who chooses a database's backup target when `backupTarget` names none.",
+        "enum": [
+          "platform"
+        ]
+      },
       "BackupPolicy": {
         "type": "string",
         "enum": [
@@ -52764,6 +52771,13 @@
           },
           "phase": {
             "type": "string"
+          },
+          "required_retention_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Set only on the platform's external target: the retention its operating\nparty must configure there (Object Lock). Required, not verified.",
+            "minimum": 0,
+            "nullable": true
           },
           "retention_days": {
             "type": "integer",
@@ -57744,8 +57758,13 @@
           "database_name"
         ],
         "properties": {
+          "backup_placement": {
+            "$ref": "#/components/schemas/BackupPlacement",
+            "nullable": true
+          },
           "backup_policy": {
-            "$ref": "#/components/schemas/BackupPolicy"
+            "$ref": "#/components/schemas/BackupPolicy",
+            "nullable": true
           },
           "backup_target_id": {
             "type": "string",
@@ -61308,6 +61327,29 @@
           "source": {
             "type": "string",
             "description": "Instructions for the LLM on how to extract this value from the document"
+          }
+        }
+      },
+      "EarlierRecoveryWindow": {
+        "type": "object",
+        "description": "What an archive a database wrote before its current one can restore, kept\nuntil `expires_at` (ADR-0047 D8).",
+        "required": [
+          "start",
+          "end",
+          "expires_at"
+        ],
+        "properties": {
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -67729,6 +67771,13 @@
             "type": "string",
             "nullable": true
           },
+          "earlier_recovery_windows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EarlierRecoveryWindow"
+            },
+            "description": "Archives this database wrote before it moved to another backup target,\neach restorable to a point inside its span until `expires_at`."
+          },
           "engine": {
             "type": "string"
           },
@@ -67739,7 +67788,7 @@
           "first_recoverability_point": {
             "type": "string",
             "format": "date-time",
-            "description": "What barman says can actually be restored. All three are `null` on a\ndatabase that archives nowhere; `first_recoverability_point` and\n`last_successful_backup_time` are both `null` on one that archives WAL\nand has never had a base backup — which is not restorable, however\nhealthy its archiver looks.",
+            "description": "What barman says can actually be restored. All three are `null` on a\ndatabase that archives nowhere; `first_recoverability_point` and\n`last_successful_backup_time` are both `null` on one that archives WAL\nand has never had a base backup — which is not restorable, however\nhealthy its archiver looks. Right after a move to another target, the\nlast backup is the earlier archive's until the new one has its own.",
             "nullable": true
           },
           "harbor_id": {
@@ -71282,6 +71331,10 @@
       "PatchManagedPostgresqlCrdRequestBody": {
         "type": "object",
         "properties": {
+          "backup_placement": {
+            "$ref": "#/components/schemas/BackupPlacement",
+            "nullable": true
+          },
           "backup_policy": {
             "$ref": "#/components/schemas/BackupPolicy",
             "nullable": true
