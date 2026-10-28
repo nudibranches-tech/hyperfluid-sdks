@@ -409,6 +409,60 @@ public interface IAuthorizationApi
         CancellationToken cancellationToken = default
     );
 
+    /// <summary>Calls <c>GET /api/v1/organizations/{organization_id}/users/{user_id}/roles</c>.</summary>
+    /// <param name="userId">The <c>user_id</c> path parameter.</param>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<List<Role>> ListOrganizationUserRolesAsync(
+        Guid userId,
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}</c>.</summary>
+    /// <param name="userId">The <c>user_id</c> path parameter.</param>
+    /// <param name="roleId">The <c>role_id</c> path parameter.</param>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task UpdateOrganizationUserRoleAsync(
+        Guid userId,
+        Guid roleId,
+        Guid organizationId,
+        AuthorizationUpdateOrganizationUserRoleOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}</c>.</summary>
+    /// <param name="userId">The <c>user_id</c> path parameter.</param>
+    /// <param name="roleId">The <c>role_id</c> path parameter.</param>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task DeleteOrganizationUserRoleAsync(
+        Guid userId,
+        Guid roleId,
+        Guid organizationId,
+        AuthorizationDeleteOrganizationUserRoleOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary>Calls <c>GET /api/v1/permissions</c>.</summary>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -424,6 +478,75 @@ public interface IAuthorizationApi
     /// <param name="cancellationToken">Cancels the call.</param>
     /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     Task<List<ResourceFamily>> ListResourceFamiliesAsync(
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>GET /api/v1/roles</c>.</summary>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<ListRolesResponseData> ListRolesAsync(
+        AuthorizationListRolesOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>POST /api/v1/roles</c>.</summary>
+    /// <param name="createRoleRequestBody">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<Role> CreateRoleAsync(
+        CreateRoleRequestBody createRoleRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>GET /api/v1/roles/{role_id}</c>.</summary>
+    /// <param name="roleId">The <c>role_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<Role> RetrieveRoleAsync(
+        Guid roleId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>PUT /api/v1/roles/{role_id}</c>.</summary>
+    /// <param name="roleId">The <c>role_id</c> path parameter.</param>
+    /// <param name="updateRoleRequestBody">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="UnprocessableEntityException">422: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task<Role> UpdateRoleAsync(
+        Guid roleId,
+        UpdateRoleRequestBody updateRoleRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Calls <c>DELETE /api/v1/roles/{role_id}</c>.</summary>
+    /// <param name="roleId">The <c>role_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task DeleteRoleAsync(
+        Guid roleId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -828,6 +951,50 @@ public interface IAuthorizationApiWithRawResponse
         CancellationToken cancellationToken = default
     );
 
+    /// <summary><see cref="IAuthorizationApi.ListOrganizationUserRolesAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="userId">The <c>user_id</c> path parameter.</param>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<List<Role>>> ListOrganizationUserRolesAsync(
+        Guid userId,
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IAuthorizationApi.UpdateOrganizationUserRoleAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="userId">The <c>user_id</c> path parameter.</param>
+    /// <param name="roleId">The <c>role_id</c> path parameter.</param>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse> UpdateOrganizationUserRoleAsync(
+        Guid userId,
+        Guid roleId,
+        Guid organizationId,
+        AuthorizationUpdateOrganizationUserRoleOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IAuthorizationApi.DeleteOrganizationUserRoleAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="userId">The <c>user_id</c> path parameter.</param>
+    /// <param name="roleId">The <c>role_id</c> path parameter.</param>
+    /// <param name="organizationId">The <c>organization_id</c> path parameter.</param>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse> DeleteOrganizationUserRoleAsync(
+        Guid userId,
+        Guid roleId,
+        Guid organizationId,
+        AuthorizationDeleteOrganizationUserRoleOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
     /// <summary><see cref="IAuthorizationApi.ListPermissionsAsync"/>, with the status and headers of the response.</summary>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
@@ -840,6 +1007,58 @@ public interface IAuthorizationApiWithRawResponse
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse<List<ResourceFamily>>> ListResourceFamiliesAsync(
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IAuthorizationApi.ListRolesAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="options">The query and header parameters.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<ListRolesResponseData>> ListRolesAsync(
+        AuthorizationListRolesOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IAuthorizationApi.CreateRoleAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="createRoleRequestBody">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<Role>> CreateRoleAsync(
+        CreateRoleRequestBody createRoleRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IAuthorizationApi.RetrieveRoleAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="roleId">The <c>role_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<Role>> RetrieveRoleAsync(
+        Guid roleId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IAuthorizationApi.UpdateRoleAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="roleId">The <c>role_id</c> path parameter.</param>
+    /// <param name="updateRoleRequestBody">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse<Role>> UpdateRoleAsync(
+        Guid roleId,
+        UpdateRoleRequestBody updateRoleRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IAuthorizationApi.DeleteRoleAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="roleId">The <c>role_id</c> path parameter.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse> DeleteRoleAsync(
+        Guid roleId,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -1329,6 +1548,56 @@ public sealed partial class AuthorizationApi : IAuthorizationApi
     }
 
     /// <inheritdoc/>
+    public async Task<List<Role>> ListOrganizationUserRolesAsync(
+        Guid userId,
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListOrganizationUserRolesAsync(userId, organizationId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public Task UpdateOrganizationUserRoleAsync(
+        Guid userId,
+        Guid roleId,
+        Guid organizationId,
+        AuthorizationUpdateOrganizationUserRoleOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        WithRawResponse.UpdateOrganizationUserRoleAsync(
+            userId,
+            roleId,
+            organizationId,
+            options,
+            requestOptions,
+            cancellationToken
+        );
+
+    /// <inheritdoc/>
+    public Task DeleteOrganizationUserRoleAsync(
+        Guid userId,
+        Guid roleId,
+        Guid organizationId,
+        AuthorizationDeleteOrganizationUserRoleOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        WithRawResponse.DeleteOrganizationUserRoleAsync(
+            userId,
+            roleId,
+            organizationId,
+            options,
+            requestOptions,
+            cancellationToken
+        );
+
+    /// <inheritdoc/>
     public async Task<List<PermissionCatalogEntry>> ListPermissionsAsync(
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -1351,6 +1620,66 @@ public sealed partial class AuthorizationApi : IAuthorizationApi
             .ConfigureAwait(false);
         return response.Value;
     }
+
+    /// <inheritdoc/>
+    public async Task<ListRolesResponseData> ListRolesAsync(
+        AuthorizationListRolesOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .ListRolesAsync(options, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<Role> CreateRoleAsync(
+        CreateRoleRequestBody createRoleRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .CreateRoleAsync(createRoleRequestBody, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<Role> RetrieveRoleAsync(
+        Guid roleId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .RetrieveRoleAsync(roleId, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public async Task<Role> UpdateRoleAsync(
+        Guid roleId,
+        UpdateRoleRequestBody updateRoleRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var response = await WithRawResponse
+            .UpdateRoleAsync(roleId, updateRoleRequestBody, requestOptions, cancellationToken)
+            .ConfigureAwait(false);
+        return response.Value;
+    }
+
+    /// <inheritdoc/>
+    public Task DeleteRoleAsync(
+        Guid roleId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    ) => WithRawResponse.DeleteRoleAsync(roleId, requestOptions, cancellationToken);
 
     /// <inheritdoc/>
     public async Task<List<PermissionCatalogEntry>> ListRolePermissionsAsync(
@@ -2457,6 +2786,142 @@ public sealed class AuthorizationApiWithRawResponse : IAuthorizationApiWithRawRe
     }
 
     /// <inheritdoc/>
+    public Task<ApiResponse<List<Role>>> ListOrganizationUserRolesAsync(
+        Guid userId,
+        Guid organizationId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var userIdSegment = ApiRequest.EncodePathParam(
+            "user_id",
+            userId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Get,
+            $"/api/v1/organizations/{organizationIdSegment}/users/{userIdSegment}/roles",
+            "authorization.list_organization_user_roles"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.JsonListRole,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse> UpdateOrganizationUserRoleAsync(
+        Guid userId,
+        Guid roleId,
+        Guid organizationId,
+        AuthorizationUpdateOrganizationUserRoleOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var userIdSegment = ApiRequest.EncodePathParam(
+            "user_id",
+            userId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var roleIdSegment = ApiRequest.EncodePathParam(
+            "role_id",
+            roleId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            $"/api/v1/organizations/{organizationIdSegment}/users/{userIdSegment}/roles/{roleIdSegment}",
+            "authorization.update_organization_user_role"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("scope_path", options?.ScopePath);
+        request.AddQuery("resource_uuid", options?.ResourceUuid);
+        request.AddQuery("resource_type", options?.ResourceType);
+        return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse> DeleteOrganizationUserRoleAsync(
+        Guid userId,
+        Guid roleId,
+        Guid organizationId,
+        AuthorizationDeleteOrganizationUserRoleOptions? options = null,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var userIdSegment = ApiRequest.EncodePathParam(
+            "user_id",
+            userId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var roleIdSegment = ApiRequest.EncodePathParam(
+            "role_id",
+            roleId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var organizationIdSegment = ApiRequest.EncodePathParam(
+            "organization_id",
+            organizationId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(
+            HttpMethod.Delete,
+            $"/api/v1/organizations/{organizationIdSegment}/users/{userIdSegment}/roles/{roleIdSegment}",
+            "authorization.delete_organization_user_role"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("scope_path", options?.ScopePath);
+        return _transport.SendAsync(request, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public Task<ApiResponse<List<PermissionCatalogEntry>>> ListPermissionsAsync(
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
@@ -2497,6 +2962,130 @@ public sealed class AuthorizationApiWithRawResponse : IAuthorizationApiWithRawRe
             requestOptions,
             cancellationToken
         );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<ListRolesResponseData>> ListRolesAsync(
+        AuthorizationListRolesOptions options,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        var request = new ApiRequest(HttpMethod.Get, "/api/v1/roles", "authorization.list_roles");
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.AddQuery("name", options.Name);
+        request.AddQuery("organization_id", options.OrganizationId);
+        return _transport.SendJsonAsync(
+            request,
+            HyperfluidJsonContext.Default.ListRolesResponseData,
+            requestOptions,
+            cancellationToken
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<Role>> CreateRoleAsync(
+        CreateRoleRequestBody createRoleRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(createRoleRequestBody);
+
+        var request = new ApiRequest(HttpMethod.Post, "/api/v1/roles", "authorization.create_role");
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(createRoleRequestBody, HyperfluidJsonContext.Default.CreateRoleRequestBody);
+        return _transport.SendJsonAsync(request, HyperfluidJsonContext.Default.Role, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<Role>> RetrieveRoleAsync(
+        Guid roleId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var roleIdSegment = ApiRequest.EncodePathParam(
+            "role_id",
+            roleId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(HttpMethod.Get, $"/api/v1/roles/{roleIdSegment}", "authorization.retrieve_role");
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendJsonAsync(request, HyperfluidJsonContext.Default.Role, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse<Role>> UpdateRoleAsync(
+        Guid roleId,
+        UpdateRoleRequestBody updateRoleRequestBody,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(updateRoleRequestBody);
+
+        var roleIdSegment = ApiRequest.EncodePathParam(
+            "role_id",
+            roleId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(HttpMethod.Put, $"/api/v1/roles/{roleIdSegment}", "authorization.update_role");
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("409", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("422", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(updateRoleRequestBody, HyperfluidJsonContext.Default.UpdateRoleRequestBody);
+        return _transport.SendJsonAsync(request, HyperfluidJsonContext.Default.Role, requestOptions, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse> DeleteRoleAsync(
+        Guid roleId,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var roleIdSegment = ApiRequest.EncodePathParam(
+            "role_id",
+            roleId,
+            HyperfluidJsonContext.Default.Guid,
+            "simple",
+            false
+        );
+        var request = new ApiRequest(HttpMethod.Delete, $"/api/v1/roles/{roleIdSegment}", "authorization.delete_role");
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("404", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("500", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 
     /// <inheritdoc/>

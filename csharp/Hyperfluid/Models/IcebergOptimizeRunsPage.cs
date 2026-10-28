@@ -18,7 +18,9 @@ namespace Hyperfluid.Models;
 public sealed partial record IcebergOptimizeRunsPage
 {
     /// <summary>
-    /// Newest first.
+    /// Newest first. Each run comes without its heavy fields (<c>error_details</c>,
+    /// <c>log_output</c> and <c>table_results</c> are <c>null</c>); the run's own route
+    /// returns them.
     /// </summary>
     [JsonPropertyName("data")]
     public required IReadOnlyList<IcebergOptimizeRun> Data { get; init; }
