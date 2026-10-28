@@ -1,4 +1,4 @@
-module github.com/nudibranches-tech/sdks/go
+module github.com/nudibranches-tech/hyperfluid-sdks/go
 
 go 1.23
 

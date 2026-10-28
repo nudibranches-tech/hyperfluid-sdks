@@ -5,7 +5,7 @@ package hyperfluid_test
 import (
 	"testing"
 
-	"github.com/nudibranches-tech/sdks/go"
+	"github.com/nudibranches-tech/hyperfluid-sdks/go"
 )
 
 func TestPostgresqlCreatePostgresqlDataContainer_CreatePostgresqlDataContainer(t *testing.T) {

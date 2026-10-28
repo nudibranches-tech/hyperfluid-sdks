@@ -22,7 +22,7 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/nudibranches-tech/sdks"
+Repository = "https://github.com/nudibranches-tech/hyperfluid-sdks"
 Homepage = "https://hyperfluid.cloud"
 
 [project.optional-dependencies]
