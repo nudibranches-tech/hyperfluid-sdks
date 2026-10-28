@@ -498,6 +498,63 @@ public class AuthorizationTests
     }
 
     [Fact]
+    public async Task ListOrganizationUserRoles()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "[{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"is_system\":false,\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"updated_at\":\"2024-03-15T10:30:45.123+02:00\"}]"
+        );
+        await mock.Client.Authorization.ListOrganizationUserRolesAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task UpdateOrganizationUserRole()
+    {
+        using var mock = new PerseidMock(204, null, "");
+        await mock.Client.Authorization.UpdateOrganizationUserRoleAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
+    public async Task DeleteOrganizationUserRole()
+    {
+        using var mock = new PerseidMock(204, null, "");
+        await mock.Client.Authorization.DeleteOrganizationUserRoleAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+        );
+        Assert.Equal(
+            new[]
+            {
+                "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            },
+            mock.Requests
+        );
+    }
+
+    [Fact]
     public async Task ListPermissions()
     {
         using var mock = new PerseidMock(
@@ -515,6 +572,57 @@ public class AuthorizationTests
         using var mock = new PerseidMock(200, "application/json", "[{\"family\":\"sample\"}]");
         await mock.Client.Authorization.ListResourceFamiliesAsync();
         Assert.Equal(new[] { "GET /api/v1/resource-families" }, mock.Requests);
+    }
+
+    [Fact]
+    public async Task CreateRole()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"is_system\":false,\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"updated_at\":\"2024-03-15T10:30:45.123+02:00\"}"
+        );
+        await mock.Client.Authorization.CreateRoleAsync(
+            PerseidMock.Decode<global::Hyperfluid.Models.CreateRoleRequestBody>(
+                "{\"name\":\"sample\",\"organization_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\"}"
+            )
+        );
+        Assert.Equal(new[] { "POST /api/v1/roles" }, mock.Requests);
+    }
+
+    [Fact]
+    public async Task RetrieveRole()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"is_system\":false,\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"updated_at\":\"2024-03-15T10:30:45.123+02:00\"}"
+        );
+        await mock.Client.Authorization.RetrieveRoleAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        Assert.Equal(new[] { "GET /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6" }, mock.Requests);
+    }
+
+    [Fact]
+    public async Task UpdateRole()
+    {
+        using var mock = new PerseidMock(
+            200,
+            "application/json",
+            "{\"created_at\":\"2024-03-15T10:30:45.123+02:00\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"is_system\":false,\"name\":\"sample\",\"organization_id\":\"00000000-0000-0000-0000-000000000000\",\"updated_at\":\"2024-03-15T10:30:45.123+02:00\"}"
+        );
+        await mock.Client.Authorization.UpdateRoleAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            PerseidMock.Decode<global::Hyperfluid.Models.UpdateRoleRequestBody>("{\"name\":\"sample\"}")
+        );
+        Assert.Equal(new[] { "PUT /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6" }, mock.Requests);
+    }
+
+    [Fact]
+    public async Task DeleteRole()
+    {
+        using var mock = new PerseidMock(204, null, "");
+        await mock.Client.Authorization.DeleteRoleAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
+        Assert.Equal(new[] { "DELETE /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6" }, mock.Requests);
     }
 
     [Fact]

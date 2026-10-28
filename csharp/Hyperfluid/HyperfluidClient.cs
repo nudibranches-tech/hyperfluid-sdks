@@ -15,6 +15,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>accept_invitation</c> operations.</summary>
     IAcceptInvitationApi AcceptInvitation { get; }
 
+    /// <summary>The <c>account</c> operations.</summary>
+    IAccountApi Account { get; }
+
     /// <summary>The <c>ai_agents</c> operations.</summary>
     IAiAgentsApi AiAgents { get; }
 
@@ -454,6 +457,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     {
         _transport = CreateTransport(token, options ?? new(), http: null);
         AcceptInvitation = new(_transport);
+        Account = new(_transport);
         AiAgents = new(_transport);
         AirflowConnections = new(_transport);
         Airflows = new(_transport);
@@ -605,6 +609,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         ArgumentNullException.ThrowIfNull(httpClient);
         _transport = CreateTransport(token, options ?? new(), httpClient);
         AcceptInvitation = new(_transport);
+        Account = new(_transport);
         AiAgents = new(_transport);
         AirflowConnections = new(_transport);
         Airflows = new(_transport);
@@ -759,6 +764,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public AcceptInvitationApi AcceptInvitation { get; }
 
     IAcceptInvitationApi IHyperfluidClient.AcceptInvitation => AcceptInvitation;
+
+    /// <summary>The <c>account</c> operations.</summary>
+    public AccountApi Account { get; }
+
+    IAccountApi IHyperfluidClient.Account => Account;
 
     /// <summary>The <c>ai_agents</c> operations.</summary>
     public AiAgentsApi AiAgents { get; }

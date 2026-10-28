@@ -26,7 +26,10 @@ public sealed partial record IcebergOptimizeRun
     [JsonPropertyName("duration_ms")]
     public long? DurationMs { get; init; }
 
-    /// <summary>The <c>error_details</c> property.</summary>
+    /// <summary>
+    /// Errors the runner reported. Always <c>null</c> in the history list; read the
+    /// run itself (<c>GET …/optimize/runs/{run_id}</c>) for it.
+    /// </summary>
     [JsonPropertyName("error_details")]
     public JsonNode? ErrorDetails { get; init; }
 
@@ -48,7 +51,8 @@ public sealed partial record IcebergOptimizeRun
     /// <summary>
     /// Raw log lines the runner reported, newest last. The pod's full output
     /// lives in the log store and is read through the run's <c>/logs</c> route;
-    /// this is the summary the runner chose to persist.
+    /// this is the summary the runner chose to persist. Always <c>null</c> in the
+    /// history list; read the run itself for it.
     /// </summary>
     [JsonPropertyName("log_output")]
     public string? LogOutput { get; init; }
@@ -83,7 +87,8 @@ public sealed partial record IcebergOptimizeRun
     public required string Status { get; init; }
 
     /// <summary>
-    /// Per-table results — see [<c>OptimizeTableResult</c>].
+    /// Per-table results — see [<c>OptimizeTableResult</c>]. Always <c>null</c> in the
+    /// history list; read the run itself for it.
     /// </summary>
     [JsonPropertyName("table_results")]
     public JsonNode? TableResults { get; init; }
