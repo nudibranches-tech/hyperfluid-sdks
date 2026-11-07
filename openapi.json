@@ -1408,8 +1408,8 @@
               }
             }
           },
-          "500": {
-            "description": "Internal server error",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -1418,8 +1418,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -1814,8 +1814,70 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "409": {
             "description": "File changed on disk since it was read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Dev Workstations — Files"
+        ],
+        "operationId": "delete_path",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Dev workstation id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "description": "Repo-relative path.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "repo",
+            "in": "query",
+            "description": "Clone directory of the repository the path is relative to, as returned by\n`GET /api/dev/workstations/{id}/repositories`. Absent = the primary\nrepository, which is what a single-repo workstation always resolves to.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "File or folder (recursively) deleted"
+          },
+          "400": {
+            "description": "Invalid path (outside the repository, its root or .git)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1826,6 +1888,16 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing exists at this path",
             "content": {
               "application/json": {
                 "schema": {
@@ -1909,6 +1981,71 @@
           },
           "502": {
             "description": "Opencode upstream error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dev/workstations/{id}/agent/folder": {
+      "post": {
+        "tags": [
+          "Dev Workstations — Files"
+        ],
+        "operationId": "create_folder",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Dev workstation id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFolderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Folder created"
+          },
+          "400": {
+            "description": "Invalid path (outside the repository, its root or .git)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Something already exists at this path",
             "content": {
               "application/json": {
                 "schema": {
@@ -2029,8 +2166,8 @@
               }
             }
           },
-          "409": {
-            "description": "Working tree has uncommitted changes",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -2039,8 +2176,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "409": {
+            "description": "Working tree has uncommitted changes",
             "content": {
               "application/json": {
                 "schema": {
@@ -4552,8 +4689,8 @@
               }
             }
           },
-          "409": {
-            "description": "Repository already cloned into this workstation",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -4562,8 +4699,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "409": {
+            "description": "Repository already cloned into this workstation",
             "content": {
               "application/json": {
                 "schema": {
@@ -4607,8 +4744,8 @@
           "204": {
             "description": "Repository no longer tracked; its clone is left on the workspace volume"
           },
-          "404": {
-            "description": "No such repository on this workstation",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -4617,8 +4754,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "404": {
+            "description": "No such repository on this workstation",
             "content": {
               "application/json": {
                 "schema": {
@@ -14815,6 +14952,130 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/agent-verdicts": {
+      "get": {
+        "tags": [
+          "Agent verdicts"
+        ],
+        "operationId": "list_agent_verdicts",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The organization's agent verdicts, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentVerdictDto"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing agent_verdicts:read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/agent-verdicts/{verdict_id}/lift": {
+      "post": {
+        "tags": [
+          "Agent verdicts"
+        ],
+        "operationId": "lift_agent_verdict",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "verdict_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LiftAgentVerdictBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The lifted verdict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentVerdictDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or overlong reason",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing agent_verdicts:lift, or the caller is a service account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No active verdict with this id in the organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/ai-agents": {
       "get": {
         "tags": [
@@ -17711,8 +17972,8 @@
               }
             }
           },
-          "500": {
-            "description": "Internal server error",
+          "403": {
+            "description": "Not a member, quota reached, or the organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -17721,8 +17982,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -17854,6 +18115,16 @@
               }
             }
           },
+          "403": {
+            "description": "Not a member, or the organization does not have the AI Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found",
             "content": {
@@ -17866,16 +18137,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -18606,8 +18867,8 @@
               }
             }
           },
-          "500": {
-            "description": "Internal server error",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -18616,8 +18877,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -18666,6 +18927,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Container app not found",
             "content": {
@@ -18678,16 +18949,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -18754,6 +19015,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Container app not found",
             "content": {
@@ -18766,16 +19037,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -18824,6 +19085,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Container app not found",
             "content": {
@@ -18836,16 +19107,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -19039,6 +19300,16 @@
           "204": {
             "description": "Container app restart triggered"
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Container app not found",
             "content": {
@@ -19051,16 +19322,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -19109,6 +19370,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Container app not found",
             "content": {
@@ -19131,16 +19402,6 @@
           },
           "429": {
             "description": "Checked less than 10 seconds ago",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -19202,6 +19463,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Container app not found",
             "content": {
@@ -19214,16 +19485,6 @@
           },
           "409": {
             "description": "No Git source is attached, no image was sent while nothing was resolved yet, or the app changed meanwhile",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -19282,6 +19543,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Container app not found",
             "content": {
@@ -19304,16 +19575,6 @@
           },
           "429": {
             "description": "Synced less than 10 seconds ago",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -19393,8 +19654,8 @@
               }
             }
           },
-          "404": {
-            "description": "Container app not found",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -19403,8 +19664,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "404": {
+            "description": "Container app not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -19449,6 +19710,16 @@
               "text/event-stream": {}
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Container app or organization not found",
             "content": {
@@ -19461,16 +19732,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -19522,6 +19783,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Container app or organization not found",
             "content": {
@@ -19534,16 +19805,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -19627,6 +19888,16 @@
               "text/event-stream": {}
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Container app, organization, pod, or container not found",
             "content": {
@@ -19639,16 +19910,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -19772,8 +20033,8 @@
               }
             }
           },
-          "500": {
-            "description": "Internal server error",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -19782,8 +20043,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -20371,8 +20632,8 @@
               }
             }
           },
-          "500": {
-            "description": "Internal server error",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -20381,8 +20642,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -20440,6 +20701,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Organization not found",
             "content": {
@@ -20462,16 +20733,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -20520,6 +20781,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Domain verification not found",
             "content": {
@@ -20532,16 +20803,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -20581,6 +20842,16 @@
           "204": {
             "description": "Domain verification deleted"
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Domain verification not found",
             "content": {
@@ -20603,16 +20874,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -20661,6 +20922,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Domain verification not found",
             "content": {
@@ -20673,16 +20944,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -20731,6 +20992,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Domain verification not found",
             "content": {
@@ -20743,16 +21014,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -22560,6 +22821,16 @@
               }
             }
           },
+          "403": {
+            "description": "The organization lacks a product the template installs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Organization, harbor, or template not found",
             "content": {
@@ -22582,16 +22853,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -23214,8 +23475,8 @@
               }
             }
           },
-          "500": {
-            "description": "Internal server error",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -23224,8 +23485,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -23477,6 +23738,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Environment not found",
             "content": {
@@ -23489,16 +23760,6 @@
           },
           "429": {
             "description": "More than 120 checks in the last minute",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -23557,6 +23818,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Environment not found",
             "content": {
@@ -23569,16 +23840,6 @@
           },
           "429": {
             "description": "More than 20 tests in the last minute",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -23646,6 +23907,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Organization or harbor not found",
             "content": {
@@ -23658,16 +23929,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -23736,6 +23997,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Referenced secret not found",
             "content": {
@@ -23748,16 +24019,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -24731,8 +24992,8 @@
               }
             }
           },
-          "500": {
-            "description": "Internal server error",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -24741,8 +25002,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -24811,6 +25072,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Organization or harbor not found",
             "content": {
@@ -24823,6 +25094,159 @@
           },
           "409": {
             "description": "HfKeyValueCache already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs": {
+      "get": {
+        "tags": [
+          "HfRabbitMqs"
+        ],
+        "operationId": "list_hf_rabbitmqs",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of HfRabbitMq instances",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HfRabbitMqResponse"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-rabbitmqs/crd": {
+      "post": {
+        "tags": [
+          "HfRabbitMqs"
+        ],
+        "operationId": "create_hf_rabbitmq_crd",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateHfRabbitMqCrdRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "HfRabbitMq CRD created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HfRabbitMqResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Organization or harbor not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "HfRabbitMq already exists",
             "content": {
               "application/json": {
                 "schema": {
@@ -24894,8 +25318,8 @@
               }
             }
           },
-          "500": {
-            "description": "Internal server error",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -24904,8 +25328,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -25351,6 +25775,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Harbor not found",
             "content": {
@@ -25363,16 +25797,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -25433,6 +25857,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Organization or harbor not found",
             "content": {
@@ -25445,16 +25879,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -25495,6 +25919,16 @@
           "204": {
             "description": "Registry CR deleted"
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Organization, harbor, or registry not found",
             "content": {
@@ -25507,16 +25941,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -25566,6 +25990,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Harbor or registry not found",
             "content": {
@@ -25578,16 +26012,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -25638,6 +26062,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Organization has no (ready) registry",
             "content": {
@@ -25650,16 +26084,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -25709,6 +26133,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found, or caller has no org role",
             "content": {
@@ -25721,16 +26155,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -25771,6 +26195,16 @@
           "204": {
             "description": "GC trigger annotation patched; operator will schedule a GC Job"
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found, or caller lacks the editor role",
             "content": {
@@ -25783,16 +26217,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -25844,6 +26268,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Harbor or registry not found",
             "content": {
@@ -25856,16 +26290,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -25922,6 +26346,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Harbor or registry not found",
             "content": {
@@ -25944,16 +26378,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -26011,6 +26435,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Project not found",
             "content": {
@@ -26023,16 +26457,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -26081,6 +26505,16 @@
           "204": {
             "description": "Project deleted"
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Harbor, registry, or project not found",
             "content": {
@@ -26093,16 +26527,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -26163,6 +26587,16 @@
           "204": {
             "description": "Image deleted (all manifests removed)"
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found, or caller lacks the editor role",
             "content": {
@@ -26175,16 +26609,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -26254,6 +26678,16 @@
           "204": {
             "description": "Manifest deleted (every tag on this digest removed)"
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found, caller lacks the editor role, or the digest is gone",
             "content": {
@@ -26266,16 +26700,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -26351,6 +26775,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found, or caller has no org role, or never scanned",
             "content": {
@@ -26363,16 +26797,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -26446,6 +26870,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found, or caller lacks the editor role",
             "content": {
@@ -26458,16 +26892,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -26536,6 +26960,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Project/registry not found, or caller has no org role",
             "content": {
@@ -26548,16 +26982,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -26608,6 +27032,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Organization has no (ready) registry",
             "content": {
@@ -26620,16 +27054,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -27605,6 +28029,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "HfKeyValueCache not found",
             "content": {
@@ -27617,16 +28051,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -27675,6 +28099,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "HfKeyValueCache not found",
             "content": {
@@ -27687,16 +28121,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -27736,6 +28160,16 @@
           "204": {
             "description": "HfKeyValueCache CRD deleted successfully"
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "HfKeyValueCache not found",
             "content": {
@@ -27748,16 +28182,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -27817,8 +28241,355 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "HfKeyValueCache not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}": {
+      "get": {
+        "tags": [
+          "HfRabbitMqs"
+        ],
+        "operationId": "get_hf_rabbitmq",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rabbitmq_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HfRabbitMq found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HfRabbitMqResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "HfRabbitMq not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/crd": {
+      "get": {
+        "tags": [
+          "HfRabbitMqs"
+        ],
+        "operationId": "get_hf_rabbitmq_crd",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rabbitmq_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "HfRabbitMq CRD spec",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HfRabbitMqCrdSpecResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "HfRabbitMq not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "HfRabbitMqs"
+        ],
+        "operationId": "delete_hf_rabbitmq_crd",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rabbitmq_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "HfRabbitMq CRD deleted successfully"
+          },
+          "404": {
+            "description": "HfRabbitMq not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "HfRabbitMqs"
+        ],
+        "operationId": "patch_hf_rabbitmq_crd",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rabbitmq_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchHfRabbitMqCrdRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "HfRabbitMq CRD patched successfully"
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "HfRabbitMq not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/hf-rabbitmqs/{rabbitmq_id}/rotate-credentials": {
+      "post": {
+        "tags": [
+          "HfRabbitMqs"
+        ],
+        "summary": "Rotate the broker's admin password.",
+        "description": "The request is asynchronous: the operator changes the password on the\nrunning broker, then updates the connection secrets in place. The broker\nstays available; clients holding the old password must reconnect with the\nnew one.",
+        "operationId": "rotate_hf_rabbitmq_credentials",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rabbitmq_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Rotation requested"
+          },
+          "404": {
+            "description": "HfRabbitMq not found",
             "content": {
               "application/json": {
                 "schema": {
@@ -28280,11 +29051,11 @@
         },
         "responses": {
           "201": {
-            "description": "Invitation created and email sent",
+            "description": "Invitation created. With `delivery: email` the invitation is emailed; with `delivery: link` nothing is sent and `invite_url` is returned this once",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/OrganizationInvitation"
+                  "$ref": "#/components/schemas/IssuedInvitation"
                 }
               }
             }
@@ -28300,7 +29071,7 @@
             }
           },
           "403": {
-            "description": "Not an owner of this organization",
+            "description": "Not allowed to invite members to this organization, or `delivery: link` while the organization's `invitation_links` security policy is off",
             "content": {
               "application/json": {
                 "schema": {
@@ -28386,6 +29157,79 @@
           },
           "404": {
             "description": "Invitation not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/invitations/{invitation_id}/link": {
+      "post": {
+        "tags": [
+          "create_invitation_link"
+        ],
+        "summary": "Mint a shareable link for an existing invitation, for an invitee who can't\nreceive the email. Nothing is sent. The invitation gets a new token, so\nany link emailed or copied before stops working.",
+        "operationId": "create_invitation_link",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "description": "Organization id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "invitation_id",
+            "in": "path",
+            "description": "Invitation id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A new invitation link, returned this once",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationLink"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed to invite members to this organization, or the organization's `invitation_links` security policy is off",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invitation not found, already accepted, or declined (re-send it by email)",
             "content": {
               "application/json": {
                 "schema": {
@@ -28592,6 +29436,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Backup not found",
             "content": {
@@ -28604,16 +29458,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -28662,6 +29506,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Backup not found",
             "content": {
@@ -28674,16 +29528,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -28723,6 +29567,16 @@
           "204": {
             "description": "Backup CRD deleted successfully"
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Backup not found",
             "content": {
@@ -28735,16 +29589,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -28793,6 +29637,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Import not found",
             "content": {
@@ -28805,16 +29659,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -28863,6 +29707,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Import not found",
             "content": {
@@ -28875,16 +29729,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -28924,6 +29768,16 @@
           "204": {
             "description": "Import deleted. A running import is stopped and its transaction rolled back"
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Import not found",
             "content": {
@@ -28936,16 +29790,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -28997,8 +29841,8 @@
               }
             }
           },
-          "500": {
-            "description": "Internal server error",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -29007,8 +29851,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -29077,6 +29921,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Parent cluster not found",
             "content": {
@@ -29099,16 +29953,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -29166,6 +30010,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "User not found",
             "content": {
@@ -29178,16 +30032,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -29245,6 +30089,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "User not found",
             "content": {
@@ -29257,16 +30111,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -29315,6 +30159,16 @@
           "204": {
             "description": "Managed PostgreSQL user CRD deleted"
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "User not found",
             "content": {
@@ -29327,16 +30181,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -29405,6 +30249,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "User not found",
             "content": {
@@ -29417,16 +30271,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -29475,6 +30319,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Managed PostgreSQL not found",
             "content": {
@@ -29487,16 +30341,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -29545,6 +30389,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Managed PostgreSQL not found",
             "content": {
@@ -29557,16 +30411,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -29876,8 +30720,8 @@
               }
             }
           },
-          "500": {
-            "description": "Internal server error",
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -29886,8 +30730,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -29956,6 +30800,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Organization, harbor, or managed postgresql not found",
             "content": {
@@ -29978,16 +30832,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -30058,6 +30902,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Instance not found",
             "content": {
@@ -30070,16 +30924,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -30141,6 +30985,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Instance not found, or the bucket is not one of its harbor's",
             "content": {
@@ -30153,16 +31007,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -30224,6 +31068,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Instance not found, or the bucket is not one of its harbor's",
             "content": {
@@ -30236,16 +31090,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -30314,6 +31158,16 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Instance, user, bucket or staged object not found",
             "content": {
@@ -30336,16 +31190,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -30658,8 +31502,18 @@
               }
             }
           },
+          "400": {
+            "description": "Unsupported runtime/type combination for a decision model (`unsupported_decision_runtime`, `decision_config_requires_decision_model`, `decision_runner_requires_vllm`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "403": {
-            "description": "Custom model deployment is not enabled for this organization (`model_serving_not_entitled`), or the model-serving count quota is exhausted",
+            "description": "Decision models are not enabled for this organization (`decision_models_not_enabled`), custom model deployment is not enabled for this organization (`model_serving_not_entitled`), or the model-serving count quota is exhausted",
             "content": {
               "application/json": {
                 "schema": {
@@ -30949,6 +31803,106 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/model-servings/{name}/decisions": {
+      "post": {
+        "tags": [
+          "Decisions"
+        ],
+        "summary": "Ask an organization's own decision `ModelServing` one or more closed\nquestions about a state.",
+        "operationId": "decide_model_serving",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "One answer per question, in request order",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request, or the model is not a decision model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Decision models are not enabled for this organization (`decision_models_not_enabled`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Decision models are not available on this platform, or the model serving does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The gateway could not be reached or answered something unexpected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The model has no endpoint yet (still provisioning)",
             "content": {
               "application/json": {
                 "schema": {
@@ -33614,6 +34568,258 @@
         "responses": {
           "200": {
             "description": "Valkey cache metrics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceMetricsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/monitoring/hf-rabbitmqs/{rabbitmq_id}/logs": {
+      "get": {
+        "tags": [
+          "Monitoring"
+        ],
+        "summary": "Get historical logs for a RabbitMQ broker (HfRabbitMq).",
+        "operationId": "get_hf_rabbitmq_logs",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rabbitmq_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/MetricsRange"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Optional free-text search term, matched against the log message.\nEmbedded as an escaped, case-insensitive LogsQL regex filter — never\nraw query syntax. Interpreted according to `search_mode`.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "search_mode",
+            "in": "query",
+            "description": "How to interpret `search`: `text` (default, case-insensitive substring)\nor `regex` (a validated RE2 pattern). Ignored when `search` is empty.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SearchMode",
+              "nullable": true
+            }
+          },
+          {
+            "name": "pod",
+            "in": "query",
+            "description": "Optional exact `kubernetes.pod_name` source filter (one entry from the\n`sources` facet). Validated as a plausible k8s name and embedded as an\nexact `:=` filter.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "container",
+            "in": "query",
+            "description": "Optional exact `kubernetes.container_name` source filter (one entry from\nthe `sources` facet). Validated as a plausible k8s name and embedded as\nan exact `:=` filter.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "nullable": true
+            }
+          },
+          {
+            "name": "stream",
+            "in": "query",
+            "description": "Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact\n`stream:=\"…\"` LogsQL filter.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogStream",
+              "nullable": true
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "description": "Optional severity filter. Maps to a static case-insensitive\nprefix-token LogsQL clause over the unstructured message text\n(heuristic — see ADR-0020; false positives accepted).",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogLevel",
+              "nullable": true
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "description": "Optional custom window start (unix epoch SECONDS). When BOTH `start`\nand `end` are provided they define the query window and `range` is\nignored; otherwise `range` applies. The effective (possibly\norg-retention-clamped) window is echoed back in the response\n`start`/`end` fields.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "description": "Optional custom window end (unix epoch SECONDS). See `start`. May be\nslightly in the future (client clock slack); it is clamped to \"now\".",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of entries to return (clamped to 1..=1000, default 500).",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0,
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "RabbitMQ broker logs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceLogsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/monitoring/hf-rabbitmqs/{rabbitmq_id}/metrics": {
+      "get": {
+        "tags": [
+          "Monitoring"
+        ],
+        "summary": "Get metrics for a RabbitMQ broker (HfRabbitMq).",
+        "operationId": "get_hf_rabbitmq_metrics",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rabbitmq_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/MetricsRange"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "RabbitMQ broker metrics",
             "content": {
               "application/json": {
                 "schema": {
@@ -37640,7 +38846,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "The organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -37682,7 +38888,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "The organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -37743,7 +38949,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "The organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -37788,7 +38994,7 @@
             "description": "Removed"
           },
           "403": {
-            "description": "A platform-set ceiling cannot be removed here",
+            "description": "A platform-set ceiling cannot be removed here, or the organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -37840,7 +39046,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "The organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -37902,7 +39108,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "The organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -38114,7 +39320,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden, or the organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -38185,7 +39391,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden, or the organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -38241,7 +39447,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden, or the organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -38309,7 +39515,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden, or the organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -38380,7 +39586,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden, or the organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -38451,7 +39657,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden, or the organization does not have the AI Gateway",
             "content": {
               "application/json": {
                 "schema": {
@@ -40069,6 +41275,106 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/shared-models/{name}/decisions": {
+      "post": {
+        "tags": [
+          "Decisions"
+        ],
+        "summary": "Ask a platform shared decision model (e.g. `decide-s`) one or more closed\nquestions about a state. Metered and, when priced, debited per decision\nto the calling organization by the gateway (§7).",
+        "operationId": "decide_shared_model",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "One answer per question, in request order",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request, or the model cannot decide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits for a priced decision (relayed from the gateway)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Decision models are not enabled for this organization (`decision_models_not_enabled`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Decision models are not available on this platform",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The gateway could not be reached or answered something unexpected",
             "content": {
               "application/json": {
                 "schema": {
@@ -42587,6 +43893,345 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/workload-security/cve-policies": {
+      "get": {
+        "tags": [
+          "Workload Security"
+        ],
+        "summary": "The CVE policy rules that apply to the organization: the platform's\n(read-only) and its own.",
+        "operationId": "get_org_cve_policies",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgCvePolicyView"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/workload-security/cve-policies/enforcements": {
+      "get": {
+        "tags": [
+          "Workload Security"
+        ],
+        "summary": "The organization's CVE policy violations and what was done about them.",
+        "operationId": "list_org_cve_enforcements",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "include_released",
+            "in": "query",
+            "description": "Only violations still open (default true).",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CveEnforcement"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/workload-security/cve-policies/rules": {
+      "post": {
+        "tags": [
+          "Workload Security"
+        ],
+        "summary": "Add an organization rule. It applies on top of the platform's: an\norganization can tighten its posture, never loosen it.",
+        "operationId": "create_org_cve_policy_rule",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CveRuleInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CveRule"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid rule",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/workload-security/cve-policies/rules/{rule_id}": {
+      "put": {
+        "tags": [
+          "Workload Security"
+        ],
+        "operationId": "update_org_cve_policy_rule",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rule_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CveRuleInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CveRule"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid rule",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such rule in this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Workload Security"
+        ],
+        "operationId": "delete_org_cve_policy_rule",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rule_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such rule in this organization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -50011,6 +51656,25 @@
           }
         }
       },
+      "AgentDecisionUseDto": {
+        "type": "object",
+        "description": "One use of a decision model.",
+        "required": [
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Shared decision model or flavor name, e.g. `decide-s`."
+          },
+          "threshold": {
+            "type": "number",
+            "format": "double",
+            "description": "Probability to reach, strictly between 0 and 1. Absent = runtime default.",
+            "nullable": true
+          }
+        }
+      },
       "AgentMode": {
         "type": "object",
         "description": "An opencode agent/mode the user can switch between (Build, Plan, ...). The\nchat toolbar renders one toggle per primary agent.",
@@ -50044,6 +51708,60 @@
           "permission_policy_change",
           "inline_edit_instruction"
         ]
+      },
+      "AgentVerdictDto": {
+        "type": "object",
+        "description": "A data-access verdict on an AI agent's service account. While `active`, the\naccount reads nothing on any data dock.",
+        "required": [
+          "id",
+          "organization_id",
+          "service_account_id",
+          "rule",
+          "evidence",
+          "created_at",
+          "active"
+        ],
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/VerdictEvidence"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "lift_reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "lifted_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lifted_by": {
+            "type": "string",
+            "description": "The Keycloak subject of the human who lifted it.",
+            "nullable": true
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/VerdictRule"
+          },
+          "service_account_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
       },
       "AgentWorkspaces": {
         "type": "object",
@@ -50190,6 +51908,20 @@
               "type": "string"
             },
             "description": "Fully-qualified tables (`catalog.schema.table`) the agent may read in\nthis dock. Omitted or empty means the whole dock, which is what every\nagent created before this field gets."
+          }
+        }
+      },
+      "AiAgentDecisionsDto": {
+        "type": "object",
+        "description": "Decision models the agent consults (decision-models.md section 6.2).\n\n`routing` is accepted on a routing agent only, `grounding` on an agent that can\nretrieve content (`search` or `query`). A threshold left out is the runtime's\nconstant (routing 0.80, grounding 0.50) and is never filled in here.",
+        "properties": {
+          "grounding": {
+            "$ref": "#/components/schemas/AgentDecisionUseDto",
+            "nullable": true
+          },
+          "routing": {
+            "$ref": "#/components/schemas/AgentDecisionUseDto",
+            "nullable": true
           }
         }
       },
@@ -50441,6 +52173,10 @@
             "items": {
               "$ref": "#/components/schemas/AiAgentDataSourceDto"
             }
+          },
+          "decisions": {
+            "$ref": "#/components/schemas/AiAgentDecisionsDto",
+            "nullable": true
           },
           "description": {
             "type": "string",
@@ -51332,6 +53068,13 @@
           }
         }
       },
+      "AlertLevel": {
+        "type": "string",
+        "enum": [
+          "warning",
+          "critical"
+        ]
+      },
       "AlertRuleBody": {
         "type": "object",
         "description": "Write payload; maps 1:1 to [`AlertRuleInput`].",
@@ -51675,6 +53418,24 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "AppInstanceCustomDomain": {
+        "type": "object",
+        "description": "One install-time custom domain and the public app that serves it.",
+        "required": [
+          "component",
+          "fqdn"
+        ],
+        "properties": {
+          "component": {
+            "type": "string",
+            "description": "Template component name of a public ContainerApp (one declaring\n`network.host`)."
+          },
+          "fqdn": {
+            "type": "string",
+            "description": "FQDN the org has verified, e.g. `git.acme.com`."
           }
         }
       },
@@ -55772,7 +57533,6 @@
         "type": "string",
         "enum": [
           "show_demo_banner",
-          "vauban_preview",
           "airflow_enabled",
           "show_marketing",
           "sapience_agent_enabled",
@@ -55787,7 +57547,20 @@
           "nextflow_enabled",
           "model_catalog_enabled",
           "virtual_machines_enabled",
-          "container_command_override_enabled"
+          "decision_models_enabled",
+          "object_storage_enabled",
+          "sql_engine_enabled",
+          "tiny_query_enabled",
+          "dashboards_enabled",
+          "pipelines_enabled",
+          "container_apps_enabled",
+          "registry_enabled",
+          "managed_postgresql_enabled",
+          "kv_cache_enabled",
+          "dev_workstations_enabled",
+          "source_control_enabled",
+          "ai_gateway_enabled",
+          "rabbitmq_enabled"
         ]
       },
       "ConsoleSessionPhase": {
@@ -57167,6 +58940,10 @@
             },
             "description": "Data docks the agent may read."
           },
+          "decisions": {
+            "$ref": "#/components/schemas/AiAgentDecisionsDto",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "nullable": true
@@ -57431,6 +59208,13 @@
           "slug"
         ],
         "properties": {
+          "custom_domains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppInstanceCustomDomain"
+            },
+            "description": "Custom domains to attach at install time, each to the template's public\nContainerApp (a `ContainerApp` component declaring `network.host`) it\nnames. Optional, at most 8.\n\nAn initial value: the operator adds them once, after which each app's\nNetwork tab owns its list. Each must be covered by a verified domain\n(Organization → Domains) and not be used by another app, exactly as on\nthe Network tab."
+          },
           "parameters": {
             "description": "Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`.\nValidation against the declared parameter schema happens in the operator."
           },
@@ -57991,6 +59775,46 @@
           }
         }
       },
+      "CreateDecisionScanPipelineRequest": {
+        "type": "object",
+        "description": "A `DecisionScan` pipeline: one self-contained columns-mode decide step over\nan Iceberg table, writing column labels and raising the table's sensitivity.",
+        "required": [
+          "pipeline",
+          "source",
+          "url",
+          "questions"
+        ],
+        "properties": {
+          "pipeline": {
+            "$ref": "#/components/schemas/PipelineMetadata"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionQuestion"
+            },
+            "description": "Each question needs an id `[a-z0-9_]{1,32}`."
+          },
+          "sample_rows": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Sampled values per column (absent means 20, at most 200).",
+            "minimum": 0,
+            "nullable": true
+          },
+          "sensitivity": {
+            "$ref": "#/components/schemas/DecideSensitivity",
+            "nullable": true
+          },
+          "source": {
+            "$ref": "#/components/schemas/MetadataStorageConfig"
+          },
+          "url": {
+            "type": "string",
+            "description": "Per-model gateway URL, as in [`DecideStepConfig::url`]."
+          }
+        }
+      },
       "CreateDevWorkstationRequest": {
         "type": "object",
         "required": [
@@ -58232,6 +60056,23 @@
           }
         }
       },
+      "CreateFolderRequest": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Repo-relative path of the folder to create; missing parents are created\ntoo."
+          },
+          "repo": {
+            "type": "string",
+            "description": "Clone directory of the repository `path` is relative to. Absent = the\nprimary repository.",
+            "nullable": true
+          }
+        }
+      },
       "CreateForgejoRunnerRequest": {
         "type": "object",
         "description": "Request body for creating a `ForgejoRunner` CR.\n\nThe forge coordinates (namespace, container-app label) are resolved\nautomatically from `harbor_id` via `resolve_forge`; the caller never\nsupplies them directly.",
@@ -58295,6 +60136,10 @@
           "bucket_name": {
             "type": "string",
             "description": "HFBucket CRD name (must be Ready)"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/DecideStepConfig",
+            "nullable": true
           },
           "destination_prefix": {
             "type": "string",
@@ -58534,6 +60379,58 @@
           }
         }
       },
+      "CreateHfRabbitMqCrdRequestBody": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Optional description (DB-only).",
+            "nullable": true
+          },
+          "image": {
+            "type": "string",
+            "description": "RabbitMQ container image. Omit to track the platform default, which is\nresolved at reconcile time. Do NOT materialise it here, or the value is\npersisted into the CRD spec and frozen (see CLAUDE.md).",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Must be a valid RFC 1035 label: lowercase, starts with a letter, ends\nwith a letter or digit, only letters/digits/hyphens in between."
+          },
+          "plugins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RabbitMqPlugin"
+            },
+            "description": "Optional plugins to enable, from the fixed allowlist.",
+            "nullable": true
+          },
+          "replicas": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of broker nodes: 1, 3 or 5. Omit to track the platform default,\nwhich is resolved at reconcile time (never materialised here).",
+            "nullable": true
+          },
+          "resources": {
+            "$ref": "#/components/schemas/ResourceRequirementsSpec",
+            "nullable": true
+          },
+          "storage": {
+            "type": "string",
+            "description": "Volume size per node, a whole Kubernetes quantity such as \"20Gi\". Omit\nto track the platform default.",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "User-defined tags (DB-only)."
+          }
+        }
+      },
       "CreateIcebergDataContainerRequestBody": {
         "type": "object",
         "required": [
@@ -58670,6 +60567,10 @@
             },
             "description": "Optional allowlist of sender patterns. When non-empty, only emails whose\n`From` address matches at least one pattern are processed; all others are\nskipped and marked as seen without uploading attachments."
           },
+          "decision": {
+            "$ref": "#/components/schemas/DecideStepConfig",
+            "nullable": true
+          },
           "destination": {
             "$ref": "#/components/schemas/InboundEmailDestinationConfig"
           },
@@ -58694,6 +60595,9 @@
           "email"
         ],
         "properties": {
+          "delivery": {
+            "$ref": "#/components/schemas/InvitationDelivery"
+          },
           "email": {
             "type": "string"
           },
@@ -58994,6 +60898,10 @@
           "model_type"
         ],
         "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/DecisionServingConfig",
+            "nullable": true
+          },
           "display_name": {
             "type": "string",
             "description": "Human-readable display name"
@@ -59498,6 +61406,28 @@
               }
             ],
             "description": "SharePoint: download files from a SharePoint document library into S3"
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreateDecisionScanPipelineRequest"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "decision_scan"
+                    ]
+                  }
+                }
+              }
+            ],
+            "description": "DecisionScan: label an Iceberg table's columns with a decision model and\nraise its sensitivity level (#5186)"
           }
         ],
         "description": "Discriminated union for pipeline creation requests"
@@ -59842,6 +61772,10 @@
             "type": "string",
             "description": "HFBucket CRD name (must be Ready)"
           },
+          "decision": {
+            "$ref": "#/components/schemas/DecideStepConfig",
+            "nullable": true
+          },
           "destination_prefix": {
             "type": "string",
             "description": "Optional prefix path within the destination bucket",
@@ -60062,6 +61996,10 @@
         "properties": {
           "classification": {
             "$ref": "#/components/schemas/ClassificationConfig",
+            "nullable": true
+          },
+          "decision": {
+            "$ref": "#/components/schemas/DecideStepConfig",
             "nullable": true
           },
           "metadata_storage": {
@@ -60349,6 +62287,12 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "decisions": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Decisions a decision-model debit paid for (decision-models.md\nsection 7). `None` on every other line.",
+            "nullable": true
           },
           "id": {
             "type": "string",
@@ -60787,6 +62731,288 @@
             "type": "integer",
             "format": "int64",
             "description": "Memory, in MiB. Bounded by\n[`CUSTOM_MEMORY_MIB_MIN`]..=[`CUSTOM_MEMORY_MIB_MAX`]. Request and\nlimit are both set to this value — memory never gets a burst ceiling,\nthe same rule every tier follows."
+          }
+        }
+      },
+      "CveAction": {
+        "type": "string",
+        "description": "What a matching rule does, from the mildest to the most disruptive.",
+        "enum": [
+          "alert",
+          "block_deploy",
+          "cut_egress",
+          "cut_ingress",
+          "isolate",
+          "stop"
+        ]
+      },
+      "CveEnforcement": {
+        "type": "object",
+        "description": "One (workload, rule) violation and what was done about it.",
+        "required": [
+          "id",
+          "attribution",
+          "namespace",
+          "workload_kind",
+          "workload_name",
+          "rule_id",
+          "rule_name",
+          "mode",
+          "actions",
+          "alert_level",
+          "status",
+          "summary",
+          "matched",
+          "first_seen_at",
+          "last_evaluated_at"
+        ],
+        "properties": {
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CveAction"
+            }
+          },
+          "alert_level": {
+            "$ref": "#/components/schemas/AlertLevel"
+          },
+          "applied_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "attribution": {
+            "type": "string",
+            "description": "`organization` | `platform` | `unattributed`."
+          },
+          "enforce_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "first_seen_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_evaluated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "matched": {
+            "$ref": "#/components/schemas/RuleMatch"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/PolicyMode"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "quarantine_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "released_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "rule_id": {
+            "type": "string"
+          },
+          "rule_name": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/EnforcementStatus"
+          },
+          "status_message": {
+            "type": "string",
+            "nullable": true
+          },
+          "summary": {
+            "type": "string",
+            "description": "One line: the matched CVEs and the highest score."
+          },
+          "workload_kind": {
+            "type": "string"
+          },
+          "workload_name": {
+            "type": "string"
+          }
+        }
+      },
+      "CvePlatformPolicy": {
+        "type": "object",
+        "description": "Platform-wide switches (cockpit).",
+        "required": [
+          "preset",
+          "enforcement_enabled",
+          "max_enforcements_per_hour",
+          "internal_registry_requires_scan"
+        ],
+        "properties": {
+          "enforcement_enabled": {
+            "type": "boolean",
+            "description": "Off: every rule acts at most as `warn` (global dry run)."
+          },
+          "internal_registry_requires_scan": {
+            "type": "boolean",
+            "description": "\"No run without scan\" for images of a Hyperfluid registry."
+          },
+          "max_enforcements_per_hour": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Circuit breaker: quarantines applied in the last hour beyond this are\nsuppressed and the platform is alerted."
+          },
+          "preset": {
+            "$ref": "#/components/schemas/CvePolicyPreset"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updated_by": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "CvePolicyPreset": {
+        "type": "string",
+        "description": "Published as `CvePolicyPreset`: the dev-workstation agent permissions\nalready own the `PolicyPreset` schema name in the external document.",
+        "enum": [
+          "observer",
+          "standard",
+          "strict",
+          "sovereign"
+        ]
+      },
+      "CveRule": {
+        "type": "object",
+        "required": [
+          "id",
+          "origin",
+          "name",
+          "enabled",
+          "mode",
+          "grace_minutes",
+          "conditions",
+          "actions",
+          "alert_level"
+        ],
+        "properties": {
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CveAction"
+            }
+          },
+          "alert_level": {
+            "$ref": "#/components/schemas/AlertLevel"
+          },
+          "conditions": {
+            "$ref": "#/components/schemas/RuleConditions"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "grace_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Minutes between first detection and enforcement. Alerts are never delayed.",
+            "minimum": 0
+          },
+          "id": {
+            "type": "string",
+            "description": "`preset:<preset>:<slug>` for a preset rule, a UUID otherwise."
+          },
+          "mode": {
+            "$ref": "#/components/schemas/PolicyMode"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "origin": {
+            "$ref": "#/components/schemas/RuleOrigin"
+          },
+          "workload_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Workload kinds the rule applies to (empty = every kind)."
+          }
+        }
+      },
+      "CveRuleInput": {
+        "type": "object",
+        "description": "The writable part of a rule (create and replace).",
+        "required": [
+          "name",
+          "mode",
+          "conditions",
+          "actions"
+        ],
+        "properties": {
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CveAction"
+            }
+          },
+          "alert_level": {
+            "$ref": "#/components/schemas/AlertLevel"
+          },
+          "conditions": {
+            "$ref": "#/components/schemas/RuleConditions"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "grace_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "mode": {
+            "$ref": "#/components/schemas/PolicyMode"
+          },
+          "name": {
+            "type": "string"
+          },
+          "workload_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -61625,6 +63851,240 @@
           },
           "verb": {
             "$ref": "#/components/schemas/DataVerb"
+          }
+        }
+      },
+      "DecideSensitivity": {
+        "type": "object",
+        "description": "When a columns-mode scan raises the table's sensitivity.\n\n`PartialEq` only, like the `f64` it holds; the executor's step arguments\nwrite their `Eq` by hand, which holds because [`validate_decide_questions`]\nrefuses a non-finite threshold.",
+        "required": [
+          "question",
+          "level"
+        ],
+        "properties": {
+          "level": {
+            "type": "string",
+            "description": "`public`, `internal`, `confidential` or `restricted`."
+          },
+          "min_probability": {
+            "type": "number",
+            "format": "double",
+            "description": "Absent means 0.5.",
+            "nullable": true
+          },
+          "question": {
+            "type": "string",
+            "description": "Id of a `noul` question; a column passes when its `yes` probability\nreaches `min_probability`."
+          }
+        }
+      },
+      "DecideStepConfig": {
+        "type": "object",
+        "description": "A rows-mode decide step added after a document pipeline's text extraction.",
+        "required": [
+          "url",
+          "questions"
+        ],
+        "properties": {
+          "max_content_chars": {
+            "type": "integer",
+            "description": "Cap on the row content sent as the decision state, in characters.",
+            "minimum": 0,
+            "nullable": true
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionQuestion"
+            },
+            "description": "Each question needs an id `[a-z0-9_]{1,32}`."
+          },
+          "route_by": {
+            "type": "string",
+            "description": "Id of a `choice` question whose label becomes the row's category, so a\ncategory router downstream files the document by it.",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "description": "Per-model gateway URL `<gw>/v1/organizations/<org>/(models|shared-models)/<model>`.\nThe operator mints the pipeline's gateway key for it."
+          }
+        }
+      },
+      "DecisionAnswer": {
+        "type": "object",
+        "required": [
+          "index",
+          "type",
+          "options"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "index": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "label": {
+            "type": "string",
+            "description": "Top option for `choice`/`noul`; absent for `score`.",
+            "nullable": true
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OptionProbability"
+            },
+            "description": "Sums to 1 (±1e-9). `choice`: request order. `noul`/`score`: [yes, no]."
+          },
+          "score": {
+            "type": "number",
+            "format": "double",
+            "description": "`score` only: P(yes) in [0,1].",
+            "nullable": true
+          },
+          "type": {
+            "$ref": "#/components/schemas/QuestionKind"
+          }
+        }
+      },
+      "DecisionQuestion": {
+        "type": "object",
+        "required": [
+          "type",
+          "question"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Optional caller id, echoed back. Unique within a request, 1..=64 chars.",
+            "nullable": true
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "`choice` only (2..=26, unique, 1..=128 chars each). Must be empty for `noul`/`score`."
+          },
+          "question": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/QuestionKind"
+          }
+        }
+      },
+      "DecisionRequest": {
+        "type": "object",
+        "required": [
+          "state",
+          "questions"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Org-scoped surface only; ignored on per-model routes.",
+            "nullable": true
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionQuestion"
+            }
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "DecisionResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "object",
+          "model",
+          "answers",
+          "usage"
+        ],
+        "properties": {
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionAnswer"
+            },
+            "description": "One per question, in request order."
+          },
+          "id": {
+            "type": "string",
+            "description": "`dec-<uuid v4>` (the gateway request id)."
+          },
+          "model": {
+            "type": "string",
+            "description": "The name the caller addressed (flavor or model)."
+          },
+          "object": {
+            "type": "string",
+            "description": "Always `decision`."
+          },
+          "usage": {
+            "$ref": "#/components/schemas/DecisionUsage"
+          }
+        }
+      },
+      "DecisionRunner": {
+        "type": "string",
+        "description": "vLLM runner for a decision serving.",
+        "enum": [
+          "generate",
+          "pooling"
+        ]
+      },
+      "DecisionServingConfig": {
+        "type": "object",
+        "description": "Decision-specific serving options. Every field is an explicit override:\nabsent means \"the platform resolves it at reconcile\".",
+        "properties": {
+          "runner": {
+            "$ref": "#/components/schemas/DecisionRunner",
+            "nullable": true
+          },
+          "surfaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionSurface"
+            },
+            "description": "Pins the surfaces this serving exposes (e.g. `[chat-logprobs]` for a\nguard model); absent means derived from the runtime and runner.",
+            "nullable": true
+          }
+        }
+      },
+      "DecisionSurface": {
+        "type": "string",
+        "description": "A decision API a serving exposes (`docs/architecture/decision-models.md` §3).",
+        "enum": [
+          "systemone",
+          "score",
+          "chat-logprobs"
+        ]
+      },
+      "DecisionUsage": {
+        "type": "object",
+        "required": [
+          "decisions",
+          "prompt_tokens"
+        ],
+        "properties": {
+          "decisions": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "prompt_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
           }
         }
       },
@@ -62727,6 +65187,16 @@
           }
         }
       },
+      "EnforcementStatus": {
+        "type": "string",
+        "enum": [
+          "pending_grace",
+          "active",
+          "dry_run",
+          "suppressed",
+          "released"
+        ]
+      },
       "Engine": {
         "type": "string",
         "enum": [
@@ -63457,6 +65927,7 @@
       },
       "Finding": {
         "type": "object",
+        "description": "One compacted finding — the shape both `compact_findings` callers (the\nconsole's `WorkloadVulnerability` DTO, and any future consumer) mirror.\n\nThe scoring fields (ADR-0055 §1) are optional on the wire: rows written\nbefore they existed, and scanners that do not report them, read back as\n`None`/empty rather than failing to deserialize.",
         "required": [
           "id",
           "severity",
@@ -63465,15 +65936,49 @@
           "target"
         ],
         "properties": {
+          "cvss_score": {
+            "type": "number",
+            "format": "double",
+            "description": "Highest relevant CVSS base score (v4 or v3), see\n[`crate::workload_security::scan_report`] for the source order.",
+            "nullable": true
+          },
+          "cvss_vector": {
+            "type": "string",
+            "description": "The vector that score came from, e.g. `CVSS:3.1/AV:N/AC:L/PR:N/…`.",
+            "nullable": true
+          },
+          "cwe_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "`CWE-<n>` identifiers, as the scanner reports them."
+          },
+          "description": {
+            "type": "string",
+            "description": "Longer free text, kept short: the RCE classifier reads it when there is\nno CWE (Grype).",
+            "nullable": true
+          },
+          "epss": {
+            "type": "number",
+            "format": "double",
+            "description": "FIRST EPSS probability, when the scanner reports one (Grype).",
+            "nullable": true
+          },
           "fixed_version": {
             "type": "string",
             "nullable": true
           },
           "id": {
-            "type": "string"
+            "type": "string",
+            "description": "`VulnerabilityID`, e.g. `CVE-2024-12345`."
           },
           "installed_version": {
             "type": "string"
+          },
+          "kev": {
+            "type": "boolean",
+            "description": "Known exploited, when the scanner itself says so (Grype). The console\nalso joins its own CISA KEV copy at evaluation time."
           },
           "pkg_name": {
             "type": "string"
@@ -63482,14 +65987,65 @@
             "type": "string",
             "nullable": true
           },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
           "severity": {
-            "type": "string"
+            "type": "string",
+            "description": "Canonical UPPERCASE severity token."
           },
           "target": {
-            "type": "string"
+            "type": "string",
+            "description": "The scanned `Target` (e.g. the layer or lockfile) this finding came\nfrom — the enclosing `Results[]` entry's `Target`, not per-finding."
           },
           "title": {
             "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "FindingFilter": {
+        "type": "object",
+        "description": "Which findings count. A finding counts when it passes every filter set.",
+        "properties": {
+          "classes_any": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RiskClass"
+            },
+            "description": "The finding has at least one of these classes."
+          },
+          "fixable_only": {
+            "type": "boolean",
+            "description": "Only findings a fixed version exists for."
+          },
+          "kev_only": {
+            "type": "boolean",
+            "description": "Only known-exploited (CISA KEV) findings."
+          },
+          "min_cvss": {
+            "type": "number",
+            "format": "double",
+            "description": "CVSS base score at least this (0–10).",
+            "nullable": true
+          },
+          "min_epss": {
+            "type": "number",
+            "format": "double",
+            "description": "EPSS probability at least this (0–1).",
+            "nullable": true
+          },
+          "min_severity": {
+            "$ref": "#/components/schemas/Severity",
+            "nullable": true
+          },
+          "older_than_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Only findings published more than this many days ago (the fix SLA).",
+            "minimum": 0,
             "nullable": true
           }
         }
@@ -65421,6 +67977,147 @@
           }
         }
       },
+      "HfRabbitMqCrdSpecResponse": {
+        "type": "object",
+        "required": [
+          "plugins"
+        ],
+        "properties": {
+          "image": {
+            "type": "string",
+            "description": "The image the broker runs: the operator's resolved image once it has\nreconciled, otherwise the pinned `spec.image`. Absent only before the\nfirst reconcile of a broker that pins none.",
+            "nullable": true
+          },
+          "plugins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RabbitMqPlugin"
+            }
+          },
+          "ready_replicas": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Nodes that are ready, from the CR status.",
+            "nullable": true
+          },
+          "replicas": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Pinned node count; absent when the broker tracks the platform default.",
+            "nullable": true
+          },
+          "resources": {
+            "$ref": "#/components/schemas/ResourceRequirementsSpec",
+            "nullable": true
+          },
+          "storage": {
+            "type": "string",
+            "description": "Pinned volume size; absent when the broker tracks the platform default.",
+            "nullable": true
+          }
+        }
+      },
+      "HfRabbitMqResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "organization_id",
+          "harbor_id",
+          "name",
+          "slug",
+          "plugins",
+          "tags",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "amqp_port": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "host": {
+            "type": "string",
+            "nullable": true
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "image": {
+            "type": "string",
+            "description": "Pinned image; absent when the broker tracks the platform default.",
+            "nullable": true
+          },
+          "management_port": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "phase": {
+            "type": "string",
+            "nullable": true
+          },
+          "plugins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RabbitMqPlugin"
+            }
+          },
+          "ready_replicas": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "replicas": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Pinned node count; absent when the user did not set it.",
+            "nullable": true
+          },
+          "slug": {
+            "type": "string"
+          },
+          "storage": {
+            "type": "string",
+            "description": "Pinned volume size; absent when the user did not set it.",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "HfTable": {
         "type": "object",
         "required": [
@@ -65758,10 +68455,6 @@
           },
           "remove_orphan_files_enabled": {
             "type": "boolean"
-          },
-          "remove_orphan_files_retention": {
-            "type": "string",
-            "nullable": true
           },
           "schedule": {
             "type": "string"
@@ -66502,6 +69195,12 @@
           "counts": {
             "$ref": "#/components/schemas/VulnerabilityCounts"
           },
+          "cvss_max": {
+            "type": "number",
+            "format": "double",
+            "description": "Highest CVSS score among the stored findings.",
+            "nullable": true
+          },
           "digest": {
             "type": "string"
           },
@@ -66537,6 +69236,11 @@
           "scanned_at": {
             "type": "string",
             "format": "date-time",
+            "nullable": true
+          },
+          "scanner": {
+            "type": "string",
+            "description": "`trivy` | `grype` — the backend of the last scan (ADR-0055 §4).",
             "nullable": true
           },
           "scanner_version": {
@@ -67135,6 +69839,14 @@
           "removing"
         ]
       },
+      "InvitationDelivery": {
+        "type": "string",
+        "description": "How an invitation's token reaches the invitee.",
+        "enum": [
+          "email",
+          "link"
+        ]
+      },
       "InvitationIdentityProvider": {
         "type": "object",
         "description": "An identity provider offered on the invitation page, so the invitee can\nsign in through it instead of setting a password. Only the fields the public\ninvite page needs — never any secret.",
@@ -67147,6 +69859,23 @@
             "type": "string"
           },
           "display_name": {
+            "type": "string"
+          }
+        }
+      },
+      "InvitationLink": {
+        "type": "object",
+        "description": "A shareable link minted for an existing invitation. Generating it replaces\nthe invitation's token, so any link sent or copied earlier stops working.",
+        "required": [
+          "invite_url",
+          "expires_at"
+        ],
+        "properties": {
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "invite_url": {
             "type": "string"
           }
         }
@@ -67245,6 +69974,23 @@
             "nullable": true
           }
         }
+      },
+      "IssuedInvitation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OrganizationInvitation"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "invite_url": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        ],
+        "description": "A freshly minted invitation. `invite_url` is set only for `link` delivery:\nit carries the raw token and is returned this once, never stored or listed."
       },
       "IssuedS3Key": {
         "type": "object",
@@ -67745,6 +70491,18 @@
             "description": "Wall-clock ceiling of the head, in minutes. Omitted resolves to the\nplatform default.",
             "minimum": 0,
             "nullable": true
+          }
+        }
+      },
+      "LiftAgentVerdictBody": {
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Why the restriction is no longer needed; kept on the verdict."
           }
         }
       },
@@ -69114,6 +71872,33 @@
           }
         }
       },
+      "MatchedFinding": {
+        "type": "object",
+        "required": [
+          "id",
+          "severity",
+          "classes"
+        ],
+        "properties": {
+          "classes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RiskClass"
+            }
+          },
+          "cvss": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/Severity"
+          }
+        }
+      },
       "MatchingTag": {
         "type": "object",
         "description": "A tag the pattern matched, with the version it read.",
@@ -69483,12 +72268,21 @@
         "type": "object",
         "description": "Extra configuration for the model serving instance.",
         "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/DecisionServingConfig",
+            "nullable": true
+          },
           "extraArgs": {
             "type": "array",
             "items": {
               "type": "string"
             },
             "description": "Extra CLI arguments passed to the runtime"
+          },
+          "image": {
+            "type": "string",
+            "description": "Container image override (decision servings). Absent means the\nplatform default, resolved at reconcile time and never written here,\nso an image bump reaches existing servings.",
+            "nullable": true
           },
           "maxModelLen": {
             "type": "integer",
@@ -69594,7 +72388,8 @@
         "enum": [
           "vllm",
           "tgi",
-          "external"
+          "external",
+          "encoder"
         ]
       },
       "ModelServingPhase": {
@@ -69626,6 +72421,14 @@
         "properties": {
           "config": {
             "$ref": "#/components/schemas/ModelConfig"
+          },
+          "decision_surfaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionSurface"
+            },
+            "description": "The decision surfaces this serving exposes, as published by the\noperator (decision servings only; `None` otherwise).",
+            "nullable": true
           },
           "display_name": {
             "type": "string",
@@ -69691,7 +72494,8 @@
         "enum": [
           "generation",
           "embedding",
-          "ocr"
+          "ocr",
+          "decision"
         ]
       },
       "ModelUsage": {
@@ -69701,9 +72505,15 @@
           "model",
           "input_tokens",
           "output_tokens",
-          "request_count"
+          "request_count",
+          "decisions"
         ],
         "properties": {
+          "decisions": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Decisions this model answered in the window."
+          },
           "input_tokens": {
             "type": "integer",
             "format": "int64"
@@ -69763,6 +72573,15 @@
             "type": "string"
           }
         }
+      },
+      "NetworkCondition": {
+        "type": "string",
+        "description": "The network situation a rule may require of the workload.",
+        "enum": [
+          "internet_ingress",
+          "internet_egress",
+          "internet_any"
+        ]
       },
       "NetworkIsolationView": {
         "type": "string",
@@ -71271,6 +74090,22 @@
           }
         }
       },
+      "OptionProbability": {
+        "type": "object",
+        "required": [
+          "label",
+          "probability"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "probability": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
       "Org": {
         "type": "object",
         "description": "An organization is a collection of [Users](super::user::User) and [DataDocks](super::datadock::DataDock)",
@@ -71308,9 +74143,37 @@
           }
         }
       },
+      "OrgCvePolicyView": {
+        "type": "object",
+        "description": "An organization's view: what applies to it, and its own rules.",
+        "required": [
+          "platform",
+          "platform_rules",
+          "organization_rules"
+        ],
+        "properties": {
+          "organization_rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CveRule"
+            },
+            "description": "The organization's own rules (it can only add to the platform's)."
+          },
+          "platform": {
+            "$ref": "#/components/schemas/CvePlatformPolicy"
+          },
+          "platform_rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CveRule"
+            },
+            "description": "Preset + platform custom rules (read-only for the organization)."
+          }
+        }
+      },
       "OrgFeature": {
         "type": "string",
-        "description": "The per-org sellable feature entitlements.\n\nEvery variant maps 1:1 onto a [`ConsoleConfigFeatureFlag`] variant — the\ndeployment-wide Helm flag stays the kill switch and the org entitlement\ndecides within it (`effective = global AND org`). Deployment-posture flags\n(`ShowMarketing`, `ShowDemoBanner`, `VaubanPreview`) deliberately have no\ncounterpart here: they are unauthenticated-bootstrap state, not\nentitlements.",
+        "description": "The per-org sellable feature entitlements.\n\nEvery variant maps 1:1 onto a [`ConsoleConfigFeatureFlag`] variant — the\ndeployment-wide Helm flag stays the kill switch and the org entitlement\ndecides within it (`effective = global AND org`). Deployment-posture flags\n(`ShowMarketing`, `ShowDemoBanner`) deliberately have no\ncounterpart here: they are unauthenticated-bootstrap state, not\nentitlements.",
         "enum": [
           "airflow_enabled",
           "sapience_agent_enabled",
@@ -71325,7 +74188,20 @@
           "model_catalog_enabled",
           "nextflow_enabled",
           "virtual_machines_enabled",
-          "container_command_override_enabled"
+          "decision_models_enabled",
+          "object_storage_enabled",
+          "sql_engine_enabled",
+          "tiny_query_enabled",
+          "dashboards_enabled",
+          "pipelines_enabled",
+          "container_apps_enabled",
+          "registry_enabled",
+          "managed_postgresql_enabled",
+          "kv_cache_enabled",
+          "dev_workstations_enabled",
+          "source_control_enabled",
+          "ai_gateway_enabled",
+          "rabbitmq_enabled"
         ]
       },
       "OrgFeatureState": {
@@ -71660,7 +74536,7 @@
       },
       "OrganizationInvitation": {
         "type": "object",
-        "description": "An invitation row as returned to API callers.\n\nThe token itself is deliberately absent: only its SHA-256 hash is persisted\n(`token_hash`), and the raw token is delivered to the invitee by email. This\nkeeps the org-viewer-gated list endpoint from ever exposing a usable token.",
+        "description": "An invitation row as returned to API callers.\n\nThe token itself is deliberately absent: only its SHA-256 hash is persisted\n(`token_hash`), and the raw token only ever leaves the console once, by\nemail or in the response that generated a link. This keeps the\norg-viewer-gated list endpoint from ever exposing a usable token.",
         "required": [
           "id",
           "organization_id",
@@ -71673,6 +74549,9 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "delivery": {
+            "$ref": "#/components/schemas/InvitationDelivery"
           },
           "email": {
             "type": "string"
@@ -71689,6 +74568,17 @@
             "type": "string",
             "format": "uuid",
             "description": "`None` for owner-bootstrap invitations sent by the platform cockpit,\nwhose admins are not console users.",
+            "nullable": true
+          },
+          "link_generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When a shareable link was last generated for this invitation.",
+            "nullable": true
+          },
+          "link_generated_by": {
+            "type": "string",
+            "description": "Who last generated a shareable link: the console user's email, or the\nplatform label for owner invitations (the admin is logged by the cockpit).",
             "nullable": true
           },
           "organization_id": {
@@ -71719,6 +74609,7 @@
           "databases",
           "message_queues",
           "key_value_caches",
+          "rabbitmqs",
           "container_apps",
           "nextflow",
           "app_instances",
@@ -71764,6 +74655,9 @@
             "$ref": "#/components/schemas/ResourceOverviewResponse"
           },
           "pipelines": {
+            "$ref": "#/components/schemas/ResourceOverviewResponse"
+          },
+          "rabbitmqs": {
             "$ref": "#/components/schemas/ResourceOverviewResponse"
           },
           "registry_projects": {
@@ -72447,6 +75341,52 @@
           }
         }
       },
+      "PatchHfRabbitMqCrdRequestBody": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Optional description (DB-only, not in CRD).",
+            "nullable": true
+          },
+          "image": {
+            "type": "string",
+            "description": "RabbitMQ container image.",
+            "nullable": true
+          },
+          "plugins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RabbitMqPlugin"
+            },
+            "description": "Plugins to enable, from the fixed allowlist. Replaces the current list.",
+            "nullable": true
+          },
+          "replicas": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of broker nodes: 1, 3 or 5. Can only grow: a RabbitMQ cluster\ncannot be scaled down, and a lower value is rejected with a 400.",
+            "nullable": true
+          },
+          "resources": {
+            "$ref": "#/components/schemas/ResourceRequirementsSpec",
+            "nullable": true
+          },
+          "storage": {
+            "type": "string",
+            "description": "Volume size per node (e.g. \"20Gi\"). Can only grow: a smaller value is\nrejected with a 400.",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "User-defined tags (DB-only, not in CRD).",
+            "nullable": true
+          }
+        }
+      },
       "PatchManagedPostgresqlCrdRequestBody": {
         "type": "object",
         "properties": {
@@ -72880,6 +75820,8 @@
           "dev_workstation:update",
           "dev_workstation:delete",
           "dev_workstation:audit_read",
+          "agent_verdicts:read",
+          "agent_verdicts:lift",
           "ai_agent:create",
           "ai_agent:read",
           "ai_agent:update",
@@ -72940,6 +75882,8 @@
           "forgejo_runner:manage",
           "hf_key_value_cache:read",
           "hf_key_value_cache:manage",
+          "hf_rabbitmq:read",
+          "hf_rabbitmq:manage",
           "service_link:read",
           "service_link:manage",
           "dashboard:read",
@@ -73528,7 +76472,8 @@
           "OpenData",
           "GDriveConnector",
           "InboundEmail",
-          "SharePointConnector"
+          "SharePointConnector",
+          "DecisionScan"
         ]
       },
       "PipelineTypeCount": {
@@ -73680,6 +76625,14 @@
             "type": "object"
           }
         }
+      },
+      "PolicyMode": {
+        "type": "string",
+        "enum": [
+          "audit",
+          "warn",
+          "enforce"
+        ]
       },
       "PolicyPreset": {
         "type": "string",
@@ -74151,9 +77104,15 @@
           "principal_id",
           "input_tokens",
           "output_tokens",
-          "request_count"
+          "request_count",
+          "decisions"
         ],
         "properties": {
+          "decisions": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Decisions this principal asked in the window."
+          },
           "input_tokens": {
             "type": "integer",
             "format": "int64"
@@ -74725,6 +77684,14 @@
           }
         }
       },
+      "QuestionKind": {
+        "type": "string",
+        "enum": [
+          "choice",
+          "noul",
+          "score"
+        ]
+      },
       "QuestionOption": {
         "type": "object",
         "description": "One selectable choice of a question.",
@@ -74942,6 +77909,16 @@
           }
         }
       },
+      "RabbitMqPlugin": {
+        "type": "string",
+        "description": "Optional RabbitMQ plugins a user can opt into. The management, Prometheus\nand Kubernetes peer-discovery plugins are always on and are not listed here.\nThis is an allowlist: anything else could break the cluster or escape the\ntenant.",
+        "enum": [
+          "stream",
+          "shovel",
+          "federation",
+          "mqtt"
+        ]
+      },
       "Ref": {
         "type": "object",
         "description": "A reference to a file in a storage bucket\nThis reference is created upon scanning a bucket and is used to track the\nstatus of the file through the pipeline.",
@@ -75074,7 +78051,8 @@
           "office_hours",
           "impersonation",
           "maintenance",
-          "agent_scope"
+          "agent_scope",
+          "agent_verdict"
         ]
       },
       "RegisterInvitationRequest": {
@@ -75449,6 +78427,7 @@
           "trino",
           "kafka",
           "hf_key_value_cache",
+          "hf_rabbitmq",
           "dev_workstation",
           "github_runner_pool",
           "scheduled_query"
@@ -75981,6 +78960,16 @@
           }
         }
       },
+      "RiskClass": {
+        "type": "string",
+        "description": "What a finding lets an attacker do, derived from its CWE, CVSS vector and\ntext — never stored, so a better classifier applies to every stored finding.",
+        "enum": [
+          "rce",
+          "network_reachable",
+          "known_exploited",
+          "privilege_escalation"
+        ]
+      },
       "Role": {
         "type": "object",
         "required": [
@@ -76023,6 +79012,59 @@
             "format": "date-time"
           }
         }
+      },
+      "RuleConditions": {
+        "type": "object",
+        "properties": {
+          "findings": {
+            "$ref": "#/components/schemas/FindingFilter"
+          },
+          "min_matches": {
+            "type": "integer",
+            "format": "int32",
+            "description": "At least this many findings must count (default 1).",
+            "minimum": 0
+          },
+          "network": {
+            "$ref": "#/components/schemas/NetworkCondition",
+            "nullable": true
+          }
+        }
+      },
+      "RuleMatch": {
+        "type": "object",
+        "required": [
+          "match_count",
+          "sample"
+        ],
+        "properties": {
+          "cvss_max": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "match_count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "sample": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchedFinding"
+            },
+            "description": "The most severe matched findings, highest CVSS first."
+          }
+        }
+      },
+      "RuleOrigin": {
+        "type": "string",
+        "description": "Where a rule comes from.",
+        "enum": [
+          "preset",
+          "platform",
+          "organization"
+        ]
       },
       "RunnerFlavorCatalogEntry": {
         "type": "object",
@@ -76893,6 +79935,14 @@
           "manual"
         ]
       },
+      "ScannerKind": {
+        "type": "string",
+        "description": "The vulnerability scanner backend a scan runs with.",
+        "enum": [
+          "trivy",
+          "grype"
+        ]
+      },
       "ScheduleState": {
         "type": "object",
         "description": "A saved query's cron schedule and everything about its scheduled\nexecution — grouped into one type so \"does this query have a schedule\"\nand \"what's its run state\" can't drift apart into independently optional\ncolumns that are only ever meaningful together. `None` on\n`SavedQuery.schedule` means on-demand execution only; every field here is\notherwise only ever read once that's `Some`.",
@@ -77418,7 +80468,9 @@
         "type": "string",
         "description": "Security rules the platform sets for an organization.\n\nUnlike an [`OrgFeature`](crate::domain::feature_flags::models::OrgFeature)\n(a sellable entitlement under a Helm kill switch, with plan defaults), a\nsecurity policy is posture: it tightens or relaxes how a product behaves,\nis set by platform admins only, and resolves as\n`org override ?? platform default ?? built-in default`.",
         "enum": [
-          "container_apps_git_auto_sync"
+          "container_apps_git_auto_sync",
+          "container_apps_command_override",
+          "invitation_links"
         ]
       },
       "SecurityPolicyValue": {
@@ -77707,6 +80759,7 @@
           "Airflow",
           "ContainerApp",
           "HfKeyValueCache",
+          "HfRabbitMq",
           "ManagedPostgreSQL",
           "Trino",
           "Kafka",
@@ -78024,6 +81077,17 @@
           "unknown"
         ]
       },
+      "Severity": {
+        "type": "string",
+        "description": "Finding severity, ordered so `>=` means \"at least as severe\".",
+        "enum": [
+          "unknown",
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ]
+      },
       "Sha256HashDedupingStrategy": {
         "type": "object",
         "required": [
@@ -78113,6 +81177,19 @@
           "cpu": {
             "type": "string",
             "description": "CPU resources"
+          },
+          "decision_price_micro_credits": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Price of one decision in micro-credits, as the gateway bills it: the\nserving's own price, else the gateway default for a decision model. A\ndecision flavor carries its active target's. `null` when no decision\nprice applies to the row.",
+            "nullable": true
+          },
+          "decision_surfaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecisionSurface"
+            },
+            "description": "Decision surfaces the serving declares (`systemone`, `chat-logprobs`,\n`score`); a decision flavor carries its active target's. Empty for a\nmodel that declares none — a generation model still answers decisions\nthrough `chat-logprobs` without declaring it. `serde(default)` so a\ngateway that predates decision models parses as \"none declared\"."
           },
           "endpoint": {
             "type": "string",
@@ -80320,6 +83397,10 @@
             },
             "nullable": true
           },
+          "decisions": {
+            "$ref": "#/components/schemas/AiAgentDecisionsDto",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "nullable": true
@@ -81642,10 +84723,6 @@
           "remove_orphan_files_enabled": {
             "type": "boolean"
           },
-          "remove_orphan_files_retention": {
-            "type": "string",
-            "nullable": true
-          },
           "schedule": {
             "type": "string"
           },
@@ -81672,9 +84749,15 @@
           "input_tokens",
           "output_tokens",
           "total_tokens",
-          "request_count"
+          "request_count",
+          "decisions"
         ],
         "properties": {
+          "decisions": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Decisions answered in the window: one per question of a successful\ndecision request."
+          },
           "input_tokens": {
             "type": "integer",
             "format": "int64"
@@ -81813,6 +84896,106 @@
           "currency",
           "percent",
           "duration"
+        ]
+      },
+      "VerdictEvidence": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "fingerprint",
+              "count",
+              "threshold",
+              "window_start",
+              "window_end",
+              "rule"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer",
+                "format": "int32",
+                "description": "How many times it ran inside the window.",
+                "minimum": 0
+              },
+              "fingerprint": {
+                "type": "string",
+                "description": "`sql_fingerprint_hash` of the repeated query."
+              },
+              "rule": {
+                "type": "string",
+                "enum": [
+                  "looping_agent"
+                ]
+              },
+              "threshold": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The `loop_per_minute` threshold in force.",
+                "minimum": 0
+              },
+              "window_end": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "window_start": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "distinct_tables",
+              "baseline",
+              "threshold",
+              "window_start",
+              "window_end",
+              "rule"
+            ],
+            "properties": {
+              "baseline": {
+                "type": "number",
+                "format": "double",
+                "description": "Mean distinct tables per ten-minute window over the previous seven\ndays (0 when the account has no history)."
+              },
+              "distinct_tables": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Distinct tables touched inside the window.",
+                "minimum": 0
+              },
+              "rule": {
+                "type": "string",
+                "enum": [
+                  "catalogue_sweep"
+                ]
+              },
+              "threshold": {
+                "type": "integer",
+                "format": "int32",
+                "description": "`max(sweep_floor, ceil(sweep_factor × baseline))`.",
+                "minimum": 0
+              },
+              "window_end": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "window_start": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        ],
+        "description": "What a detector saw. Counts, the window and query fingerprint hashes only:\nnever SQL text and never table names."
+      },
+      "VerdictRule": {
+        "type": "string",
+        "description": "The detector that produced a verdict. The wire names are the `rule` column\nand what OPA reports in `agent_verdicts[<subject>].rule`.",
+        "enum": [
+          "looping_agent",
+          "catalogue_sweep"
         ]
       },
       "VerifySignupRequestBody": {
@@ -82431,6 +85614,7 @@
           "ModelServing",
           "ManagedPostgreSQL",
           "HfKeyValueCache",
+          "HfRabbitMq",
           "Kafka",
           "Trino",
           "Registry",
@@ -82579,7 +85763,8 @@
         "enum": [
           "first_sight",
           "scheduled",
-          "manual"
+          "manual",
+          "db_update"
         ]
       },
       "WorkspaceMode": {
@@ -82656,6 +85841,10 @@
           "name"
         ],
         "properties": {
+          "is_dir": {
+            "type": "boolean",
+            "description": "True for an EMPTY folder. The tree infers every other folder from the\nfile paths nested under it, so only a folder with nothing inside (just\ncreated from the tree, say) needs its own entry. Always false in search\nresults."
+          },
           "name": {
             "type": "string",
             "description": "Basename, e.g. `main.rs`."
@@ -82939,6 +86128,10 @@
           "content": {
             "type": "string"
           },
+          "create_only": {
+            "type": "boolean",
+            "description": "Create a NEW file: the write is rejected with 409 when anything already\nexists at `path`, so \"new file\" in the tree can never clobber a file the\nlisting does not show (an ignored `.env`, say)."
+          },
           "path": {
             "type": "string"
           },
@@ -83091,7 +86284,7 @@
     },
     {
       "name": "Dev Workstations — Files",
-      "description": "Read + write workstation files"
+      "description": "Read, write, create and delete workstation files and folders"
     },
     {
       "name": "Dev Workstations — AI",
@@ -83144,6 +86337,10 @@
     {
       "name": "Alert rules",
       "description": "Panel-driven alert rules (ADR-0029)"
+    },
+    {
+      "name": "Agent verdicts",
+      "description": "Data-access verdicts on AI agents, and their human-only lift"
     },
     {
       "name": "Token Usage",
@@ -83228,6 +86425,14 @@
     {
       "name": "ServiceLinks",
       "description": "Service links between CaaS apps and data services"
+    },
+    {
+      "name": "HfRabbitMqs",
+      "description": "HfRabbitMq management"
+    },
+    {
+      "name": "Decisions",
+      "description": "Decision models: closed questions answered with calibrated probabilities"
     },
     {
       "name": "Airflows",
