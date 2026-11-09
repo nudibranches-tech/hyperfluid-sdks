@@ -5559,6 +5559,51 @@
         }
       }
     },
+    "/api/v1/changelogs/acknowledgements": {
+      "post": {
+        "tags": [
+          "Changelogs"
+        ],
+        "summary": "Marks release notes as read for the calling user.",
+        "description": "Idempotent. Ids that are not published entries (drafts, deleted rows,\ninvented ids) are ignored rather than rejected, so a stale console cannot\nmake the call fail.",
+        "operationId": "acknowledge_changelogs_handler",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcknowledgeChangelogsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Entries acknowledged"
+          },
+          "400": {
+            "description": "Empty or oversized id list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Service accounts cannot acknowledge release notes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/ci/runner-flavors": {
       "get": {
         "tags": [
@@ -30470,6 +30515,16 @@
               }
             }
           },
+          "409": {
+            "description": "A data-dock PostgreSQL connector still uses one of its users; the message names each connector and its data dock",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -30543,6 +30598,16 @@
           },
           "404": {
             "description": "Managed PostgreSQL not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The database already has a backup target; changing it is not supported",
             "content": {
               "application/json": {
                 "schema": {
@@ -30791,7 +30856,7 @@
             }
           },
           "400": {
-            "description": "Invalid request",
+            "description": "Invalid request, or the database has no backup target",
             "content": {
               "application/json": {
                 "schema": {
@@ -31871,6 +31936,16 @@
               }
             }
           },
+          "402": {
+            "description": "Not enough credits for a priced decision (relayed from the gateway)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Decision models are not enabled for this organization (`decision_models_not_enabled`)",
             "content": {
@@ -31891,6 +31966,16 @@
               }
             }
           },
+          "429": {
+            "description": "Rate limited (relayed from the gateway)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "502": {
             "description": "The gateway could not be reached or answered something unexpected",
             "content": {
@@ -31903,6 +31988,16 @@
           },
           "503": {
             "description": "The model has no endpoint yet (still provisioning)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The model did not answer in time (relayed from the gateway)",
             "content": {
               "application/json": {
                 "schema": {
@@ -41373,8 +41468,38 @@
               }
             }
           },
+          "429": {
+            "description": "Rate limited (relayed from the gateway)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "502": {
             "description": "The gateway could not be reached or answered something unexpected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The model is not ready to answer (relayed from the gateway)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The model did not answer in time (relayed from the gateway)",
             "content": {
               "application/json": {
                 "schema": {
@@ -51461,6 +51586,25 @@
           }
         }
       },
+      "AcknowledgeChangelogsRequest": {
+        "type": "object",
+        "description": "Ids of the entries the caller has just read (the dialog's content).",
+        "required": [
+          "entry_ids"
+        ],
+        "properties": {
+          "entry_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "1 to 100 entry ids. Ids that are not published entries are ignored.",
+            "maxItems": 100,
+            "minItems": 1
+          }
+        }
+      },
       "ActionParameter": {
         "type": "object",
         "description": "One declared parameter of an [`ActionType`] — a named input mapped to a\nbacking column *through* a property of the target object type\n(`property_api_name`), never a raw column. At execution the property\nresolves to its `source_column` + `data_type`, and the caller-supplied\nvalue is rendered to a typed SQL literal — the only way a value enters DML.",
@@ -51750,6 +51894,11 @@
             "description": "The Keycloak subject of the human who lifted it.",
             "nullable": true
           },
+          "lifted_by_name": {
+            "type": "string",
+            "description": "The name of the human who lifted it, when it can be resolved.",
+            "nullable": true
+          },
           "organization_id": {
             "type": "string",
             "format": "uuid"
@@ -51760,6 +51909,11 @@
           "service_account_id": {
             "type": "string",
             "format": "uuid"
+          },
+          "service_account_name": {
+            "type": "string",
+            "description": "The account's name, when it can be resolved.",
+            "nullable": true
           }
         }
       },
@@ -52797,6 +52951,10 @@
             "description": "Dedicated namespace the environment's task pods run in.",
             "nullable": true
           },
+          "ui_permissions": {
+            "$ref": "#/components/schemas/AirflowUiPermissionsResponse",
+            "nullable": true
+          },
           "unresolved_allowlists": {
             "type": "array",
             "items": {
@@ -53013,6 +53171,36 @@
           "web_url": {
             "type": "string",
             "nullable": true
+          }
+        }
+      },
+      "AirflowUiPermissionsResponse": {
+        "type": "object",
+        "description": "The last sync of IAM grants onto the environment's Keycloak roles. The\noperator re-runs it on every reconcile (at least every 5 minutes), so a\ngrant change reaches Airflow within that delay.",
+        "required": [
+          "unresolved_principals"
+        ],
+        "properties": {
+          "applied_revision": {
+            "type": "string",
+            "description": "Revision of the grants now applied in Keycloak — equal to the\n`revision` of the internal `ui-permissions` read at that time.",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "description": "Why the last sync failed; absent when it succeeded.",
+            "nullable": true
+          },
+          "synced_at": {
+            "type": "string",
+            "description": "When the last successful sync ran (RFC 3339).",
+            "nullable": true
+          },
+          "unresolved_principals": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Principals granted in IAM with no account in the organization's realm\nyet (they have never signed in); they get their access on a later sync.",
+            "minimum": 0
           }
         }
       },
@@ -56655,9 +56843,14 @@
           "title",
           "body_markdown",
           "published_at",
-          "announce"
+          "announce",
+          "acknowledged"
         ],
         "properties": {
+          "acknowledged": {
+            "type": "boolean",
+            "description": "Whether the calling user has already read this entry, on any browser.\nAlways false for a service account, which has no read state."
+          },
           "announce": {
             "type": "boolean",
             "description": "False for entries that belong in the history without popping the\nwhat's-new dialog (a small patch note)."
@@ -71148,6 +71341,8 @@
           "enable_superuser_access",
           "expose_to_internet",
           "has_backup",
+          "has_backup_target",
+          "platform_placed",
           "has_pooler"
         ],
         "properties": {
@@ -71179,6 +71374,10 @@
           "has_backup": {
             "type": "boolean"
           },
+          "has_backup_target": {
+            "type": "boolean",
+            "description": "Whether the database archives somewhere: its `spec.backupTarget`, or\nthe target the platform placed it on. Without one, no backup can run."
+          },
           "has_pooler": {
             "type": "boolean"
           },
@@ -71194,6 +71393,10 @@
           "memory_request": {
             "type": "string",
             "nullable": true
+          },
+          "platform_placed": {
+            "type": "boolean",
+            "description": "The platform chooses its backup target (`spec.backupPlacement:\nplatform`), whether or not it has placed it on one yet."
           },
           "storage_class": {
             "type": "string",
@@ -75401,7 +75604,7 @@
           "backup_target_id": {
             "type": "string",
             "format": "uuid",
-            "description": "Attach or change the backup target (by id). Enables on-demand backups on a\npreviously target-less database. `None` leaves the current target unchanged.",
+            "description": "Attach a backup target (by id) to a database that has none yet, which\nenables its backups. Refused with 409 once it archives somewhere: moving\nit would strand its backups on the old target. Re-sending the current\ntarget is a no-op. `None` leaves the current target unchanged.",
             "nullable": true
           },
           "configuration": {
@@ -75790,6 +75993,15 @@
           "airflow:read",
           "airflow:update",
           "airflow:delete",
+          "airflow:operate",
+          "airflow:dags_write",
+          "airflow:connections_manage",
+          "airflow:environment_logs_read",
+          "airflow:run_logs_read",
+          "airflow:ui_access",
+          "airflow:dag_run",
+          "airflow:ui_operate",
+          "airflow:ui_admin",
           "container_app:create",
           "container_app:read",
           "container_app:update",
@@ -86175,6 +86387,9 @@
           },
           "errors": {
             "description": "Validation detail of a 422: a string or a map of field errors"
+          },
+          "error": {
+            "description": "The reason, on a surface that answers `{\"error\":{\"type\",\"message\"}}` or `{\"error\":\"..\"}`"
           }
         }
       }
