@@ -36,7 +36,7 @@ export interface GithubConnectionTarget {
    * to); always `null` for a `pat` connection, which has no installation.
    */
   installationId?: number | null | undefined;
-  kind: GithubConnectionTargetKind;
+  kind: GithubConnectionTargetKind | (string & {});
   /**
    * Organization or user login, e.g. `nudibranches-tech`. Validated against
    * the GitHub login character set before being echoed.

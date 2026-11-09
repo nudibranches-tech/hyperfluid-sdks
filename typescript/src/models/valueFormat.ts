@@ -7,15 +7,15 @@ export const ValueFormat = {
   Percent: "percent",
   Duration: "duration",
 } as const;
-export type ValueFormat = (typeof ValueFormat)[keyof typeof ValueFormat] | (string & {});
+export type ValueFormat = (typeof ValueFormat)[keyof typeof ValueFormat];
 
 /** Converts `ValueFormat` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ValueFormatSerializer = {
   parse(json: any, path = "$"): ValueFormat {
-    return decodeString(json, path);
+    return decodeString(json, path) as ValueFormat;
   },
 
-  serialize(value: ValueFormat): any {
+  serialize(value: ValueFormat | (string & {})): any {
     return value;
   },
 };

@@ -11,7 +11,11 @@ import {
  * Same pagination contract as `PipelinesPage` (`data`/`total`/`page`/`limit`).
  */
 export interface IcebergOptimizeRunsPage {
-  /** Newest first. */
+  /**
+   * Newest first. Each run comes without its heavy fields (`error_details`,
+   * `log_output` and `table_results` are `null`); the run's own route
+   * returns them.
+   */
   data: IcebergOptimizeRun[];
   /** Page size actually served. */
   limit: number;

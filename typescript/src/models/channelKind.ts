@@ -10,15 +10,15 @@ export const ChannelKind = {
   SlackWebhook: "slack_webhook",
   DiscordWebhook: "discord_webhook",
 } as const;
-export type ChannelKind = (typeof ChannelKind)[keyof typeof ChannelKind] | (string & {});
+export type ChannelKind = (typeof ChannelKind)[keyof typeof ChannelKind];
 
 /** Converts `ChannelKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ChannelKindSerializer = {
   parse(json: any, path = "$"): ChannelKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as ChannelKind;
   },
 
-  serialize(value: ChannelKind): any {
+  serialize(value: ChannelKind | (string & {})): any {
     return value;
   },
 };

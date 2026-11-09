@@ -22,7 +22,7 @@ export interface ImagePosture {
   fixable: FixableCounts;
   imageRef: string;
   organizations: OrgRef[];
-  scanState: ScanState;
+  scanState: ScanState | (string & {});
   scannedAt?: Date | null | undefined;
   severityMax?: string | null | undefined;
   workloads: number;

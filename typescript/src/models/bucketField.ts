@@ -10,15 +10,15 @@ export const BucketField = {
   SecretAccessKey: "secretAccessKey",
   Region: "region",
 } as const;
-export type BucketField = (typeof BucketField)[keyof typeof BucketField] | (string & {});
+export type BucketField = (typeof BucketField)[keyof typeof BucketField];
 
 /** Converts `BucketField` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BucketFieldSerializer = {
   parse(json: any, path = "$"): BucketField {
-    return decodeString(json, path);
+    return decodeString(json, path) as BucketField;
   },
 
-  serialize(value: BucketField): any {
+  serialize(value: BucketField | (string & {})): any {
     return value;
   },
 };

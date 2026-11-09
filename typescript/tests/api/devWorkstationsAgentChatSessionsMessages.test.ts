@@ -41,11 +41,16 @@ test("dev_workstations_agent_chat.sessions.messages.retrieve_part_content", asyn
     contentType: "application/octet-stream",
     body: "sample",
   });
-  await client.devWorkstationsAgentChat.sessions.messages.retrievePartContent(
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    "sid",
-    "mid",
-    "pid"
+  assert.equal(
+    await (
+      await client.devWorkstationsAgentChat.sessions.messages.retrievePartContent(
+        "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "sid",
+        "mid",
+        "pid"
+      )
+    ).text(),
+    "sample"
   );
   assert.deepEqual(requests, [
     "GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/sessions/sid/messages/mid/parts/pid/content",

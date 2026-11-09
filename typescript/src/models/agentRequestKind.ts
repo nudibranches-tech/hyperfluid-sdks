@@ -8,17 +8,15 @@ export const AgentRequestKind = {
   PermissionPolicyChange: "permission_policy_change",
   InlineEditInstruction: "inline_edit_instruction",
 } as const;
-export type AgentRequestKind =
-  | (typeof AgentRequestKind)[keyof typeof AgentRequestKind]
-  | (string & {});
+export type AgentRequestKind = (typeof AgentRequestKind)[keyof typeof AgentRequestKind];
 
 /** Converts `AgentRequestKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AgentRequestKindSerializer = {
   parse(json: any, path = "$"): AgentRequestKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as AgentRequestKind;
   },
 
-  serialize(value: AgentRequestKind): any {
+  serialize(value: AgentRequestKind | (string & {})): any {
     return value;
   },
 };

@@ -5,9 +5,9 @@ import {
   CreateInvitationRequestSerializer,
 } from "../models/createInvitationRequest.js";
 import {
-  type OrganizationInvitation,
-  OrganizationInvitationSerializer,
-} from "../models/organizationInvitation.js";
+  type IssuedInvitation,
+  IssuedInvitationSerializer,
+} from "../models/issuedInvitation.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
   HyperfluidRequest,
@@ -25,7 +25,7 @@ export class CreateInvitation {
     organizationId: string,
     createInvitationRequest: CreateInvitationRequest,
     requestOptions?: RequestOptions
-  ): APIPromise<OrganizationInvitation> {
+  ): APIPromise<IssuedInvitation> {
     const request = new HyperfluidRequest(
       "POST",
       "/api/v1/organizations/{organization_id}/invitations"
@@ -35,7 +35,7 @@ export class CreateInvitation {
     request.setBody(CreateInvitationRequestSerializer.serialize(createInvitationRequest));
     return request.send(
       this.requestCtx,
-      OrganizationInvitationSerializer.parse,
+      IssuedInvitationSerializer.parse,
       requestOptions
     );
   }

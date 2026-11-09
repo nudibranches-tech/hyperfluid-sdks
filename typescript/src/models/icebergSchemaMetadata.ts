@@ -29,7 +29,7 @@ export interface IcebergSchemaMetadata {
   location: string;
   medallionTier: string;
   schemaName: string;
-  source?: ResourceSource | undefined;
+  source?: (ResourceSource | (string & {})) | undefined;
   status?: CrdStatusSnapshot | null | undefined;
   updatedAt: Date;
 }

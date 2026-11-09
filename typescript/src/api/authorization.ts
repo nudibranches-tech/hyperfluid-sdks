@@ -25,9 +25,17 @@ import {
   type CreateOrganizationPolicyRequestBody,
   CreateOrganizationPolicyRequestBodySerializer,
 } from "../models/createOrganizationPolicyRequestBody.js";
+import {
+  type CreateRoleRequestBody,
+  CreateRoleRequestBodySerializer,
+} from "../models/createRoleRequestBody.js";
 import { type Grant, GrantSerializer } from "../models/grant.js";
 import { type Group, GroupSerializer } from "../models/group.js";
 import { type GroupMember, GroupMemberSerializer } from "../models/groupMember.js";
+import {
+  type ListRolesResponseData,
+  ListRolesResponseDataSerializer,
+} from "../models/listRolesResponseData.js";
 import {
   type OrganizationPolicy,
   OrganizationPolicySerializer,
@@ -41,6 +49,7 @@ import {
   type ResourceFamily,
   ResourceFamilySerializer,
 } from "../models/resourceFamily.js";
+import { type Role, RoleSerializer } from "../models/role.js";
 import {
   type SetRolePermissionsRequestBody,
   SetRolePermissionsRequestBodySerializer,
@@ -49,6 +58,10 @@ import {
   type UpdateGroupRequestBody,
   UpdateGroupRequestBodySerializer,
 } from "../models/updateGroupRequestBody.js";
+import {
+  type UpdateRoleRequestBody,
+  UpdateRoleRequestBodySerializer,
+} from "../models/updateRoleRequestBody.js";
 import { decodeList, decodePath } from "../decode.js";
 import type { APIPromise } from "../apiPromise.js";
 import {
@@ -121,6 +134,31 @@ export interface AuthorizationDeleteOrganizationServiceAccountRoleOptions {
    * permissions. Only valid with an exact `scope_path`.
    */
   resourceType?: string | undefined;
+}
+
+/** The query and header parameters of `updateOrganizationUserRole`. */
+export interface AuthorizationUpdateOrganizationUserRoleOptions {
+  scopePath?: string | undefined;
+  resourceUuid?: string | undefined;
+  /**
+   * Resource family of the bound resource (e.g. `secret`). Filters the role
+   * bundle to that family so a scoped role grant ("Editor on this secret")
+   * applies only its same-family permissions. Only valid with an exact
+   * `scope_path`.
+   */
+  resourceType?: string | undefined;
+}
+
+/** The query and header parameters of `deleteOrganizationUserRole`. */
+export interface AuthorizationDeleteOrganizationUserRoleOptions {
+  scopePath?: string | undefined;
+}
+
+/** The query and header parameters of `listRoles`. */
+export interface AuthorizationListRolesOptions {
+  /** Case-insensitive substring filter on the role name. */
+  name?: string | undefined;
+  organizationId: string;
 }
 
 /** The authorization operations, reached through the client's `authorization`. */
@@ -664,6 +702,71 @@ export class Authorization {
     return request.send(this.requestCtx, GrantSerializer.parse, requestOptions);
   }
 
+  /** `GET /api/v1/organizations/{organization_id}/users/{user_id}/roles`. */
+  public listOrganizationUserRoles(
+    userId: string,
+    organizationId: string,
+    requestOptions?: RequestOptions
+  ): APIPromise<Role[]> {
+    const request = new HyperfluidRequest(
+      "GET",
+      "/api/v1/organizations/{organization_id}/users/{user_id}/roles"
+    );
+
+    request.setStyledPathParam("user_id", userId, "simple", false);
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    return request.send(
+      this.requestCtx,
+      (json: any) =>
+        decodeList(json, "$", undefined, (item: any, p: string, i: number) =>
+          RoleSerializer.parse(item, decodePath(p, i))
+        ),
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}`. */
+  public updateOrganizationUserRole(
+    userId: string,
+    roleId: string,
+    organizationId: string,
+    options?: AuthorizationUpdateOrganizationUserRoleOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "POST",
+      "/api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}"
+    );
+
+    request.setStyledPathParam("user_id", userId, "simple", false);
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("scope_path", options?.scopePath);
+    request.setQueryParam("resource_uuid", options?.resourceUuid);
+    request.setQueryParam("resource_type", options?.resourceType);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
+  /** `DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}`. */
+  public deleteOrganizationUserRole(
+    userId: string,
+    roleId: string,
+    organizationId: string,
+    options?: AuthorizationDeleteOrganizationUserRoleOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest(
+      "DELETE",
+      "/api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}"
+    );
+
+    request.setStyledPathParam("user_id", userId, "simple", false);
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    request.setStyledPathParam("organization_id", organizationId, "simple", false);
+    request.setQueryParam("scope_path", options?.scopePath);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
+  }
+
   /** `GET /api/v1/permissions`. */
   public listPermissions(
     requestOptions?: RequestOptions
@@ -694,6 +797,62 @@ export class Authorization {
         ),
       requestOptions
     );
+  }
+
+  /** `GET /api/v1/roles`. */
+  public listRoles(
+    options: AuthorizationListRolesOptions,
+    requestOptions?: RequestOptions
+  ): APIPromise<ListRolesResponseData> {
+    const request = new HyperfluidRequest("GET", "/api/v1/roles");
+
+    request.setQueryParam("name", options?.name);
+    request.setQueryParam("organization_id", options.organizationId);
+    return request.send(
+      this.requestCtx,
+      ListRolesResponseDataSerializer.parse,
+      requestOptions
+    );
+  }
+
+  /** `POST /api/v1/roles`. */
+  public createRole(
+    createRoleRequestBody: CreateRoleRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<Role> {
+    const request = new HyperfluidRequest("POST", "/api/v1/roles");
+
+    request.setBody(CreateRoleRequestBodySerializer.serialize(createRoleRequestBody));
+    return request.send(this.requestCtx, RoleSerializer.parse, requestOptions);
+  }
+
+  /** `GET /api/v1/roles/{role_id}`. */
+  public retrieveRole(roleId: string, requestOptions?: RequestOptions): APIPromise<Role> {
+    const request = new HyperfluidRequest("GET", "/api/v1/roles/{role_id}");
+
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    return request.send(this.requestCtx, RoleSerializer.parse, requestOptions);
+  }
+
+  /** `PUT /api/v1/roles/{role_id}`. */
+  public updateRole(
+    roleId: string,
+    updateRoleRequestBody: UpdateRoleRequestBody,
+    requestOptions?: RequestOptions
+  ): APIPromise<Role> {
+    const request = new HyperfluidRequest("PUT", "/api/v1/roles/{role_id}");
+
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    request.setBody(UpdateRoleRequestBodySerializer.serialize(updateRoleRequestBody));
+    return request.send(this.requestCtx, RoleSerializer.parse, requestOptions);
+  }
+
+  /** `DELETE /api/v1/roles/{role_id}`. */
+  public deleteRole(roleId: string, requestOptions?: RequestOptions): APIPromise<void> {
+    const request = new HyperfluidRequest("DELETE", "/api/v1/roles/{role_id}");
+
+    request.setStyledPathParam("role_id", roleId, "simple", false);
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 
   /** `GET /api/v1/roles/{role_id}/permissions`. */

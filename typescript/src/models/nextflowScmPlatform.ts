@@ -11,16 +11,15 @@ export const NextflowScmPlatform = {
   Bitbucket: "bitbucket",
 } as const;
 export type NextflowScmPlatform =
-  | (typeof NextflowScmPlatform)[keyof typeof NextflowScmPlatform]
-  | (string & {});
+  (typeof NextflowScmPlatform)[keyof typeof NextflowScmPlatform];
 
 /** Converts `NextflowScmPlatform` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NextflowScmPlatformSerializer = {
   parse(json: any, path = "$"): NextflowScmPlatform {
-    return decodeString(json, path);
+    return decodeString(json, path) as NextflowScmPlatform;
   },
 
-  serialize(value: NextflowScmPlatform): any {
+  serialize(value: NextflowScmPlatform | (string & {})): any {
     return value;
   },
 };

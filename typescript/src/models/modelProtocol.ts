@@ -22,17 +22,15 @@ export const ModelProtocol = {
   KserveV2: "kserve-v2",
   Unknown: "unknown",
 } as const;
-export type ModelProtocol =
-  | (typeof ModelProtocol)[keyof typeof ModelProtocol]
-  | (string & {});
+export type ModelProtocol = (typeof ModelProtocol)[keyof typeof ModelProtocol];
 
 /** Converts `ModelProtocol` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ModelProtocolSerializer = {
   parse(json: any, path = "$"): ModelProtocol {
-    return decodeString(json, path);
+    return decodeString(json, path) as ModelProtocol;
   },
 
-  serialize(value: ModelProtocol): any {
+  serialize(value: ModelProtocol | (string & {})): any {
     return value;
   },
 };

@@ -17,16 +17,15 @@ export const QuotaCapacityDimension = {
   Gpu: "gpu",
 } as const;
 export type QuotaCapacityDimension =
-  | (typeof QuotaCapacityDimension)[keyof typeof QuotaCapacityDimension]
-  | (string & {});
+  (typeof QuotaCapacityDimension)[keyof typeof QuotaCapacityDimension];
 
 /** Converts `QuotaCapacityDimension` values from (`parse`) and to (`serialize`) their JSON form. */
 export const QuotaCapacityDimensionSerializer = {
   parse(json: any, path = "$"): QuotaCapacityDimension {
-    return decodeString(json, path);
+    return decodeString(json, path) as QuotaCapacityDimension;
   },
 
-  serialize(value: QuotaCapacityDimension): any {
+  serialize(value: QuotaCapacityDimension | (string & {})): any {
     return value;
   },
 };

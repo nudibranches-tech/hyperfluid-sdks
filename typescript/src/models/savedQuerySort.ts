@@ -12,17 +12,15 @@ export const SavedQuerySort = {
   Failures: "failures",
   UpdatedAt: "updated_at",
 } as const;
-export type SavedQuerySort =
-  | (typeof SavedQuerySort)[keyof typeof SavedQuerySort]
-  | (string & {});
+export type SavedQuerySort = (typeof SavedQuerySort)[keyof typeof SavedQuerySort];
 
 /** Converts `SavedQuerySort` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SavedQuerySortSerializer = {
   parse(json: any, path = "$"): SavedQuerySort {
-    return decodeString(json, path);
+    return decodeString(json, path) as SavedQuerySort;
   },
 
-  serialize(value: SavedQuerySort): any {
+  serialize(value: SavedQuerySort | (string & {})): any {
     return value;
   },
 };

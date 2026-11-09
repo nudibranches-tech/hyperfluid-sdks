@@ -4,7 +4,7 @@ import { decodeBoolean, decodeObject, decodePath, decodeString } from "../decode
 import { type PermissionKey, PermissionKeySerializer } from "./permissionKey.js";
 /** The verdict for one checked pair (echoed back so the client can map results). */
 export interface AccessCheckResult {
-  action: PermissionKey;
+  action: PermissionKey | (string & {});
   allowed: boolean;
   resourceId: string;
 }

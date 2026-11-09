@@ -6,16 +6,15 @@ export const GDriveExtractionType = {
   Pdfeed: "pdfeed",
 } as const;
 export type GDriveExtractionType =
-  | (typeof GDriveExtractionType)[keyof typeof GDriveExtractionType]
-  | (string & {});
+  (typeof GDriveExtractionType)[keyof typeof GDriveExtractionType];
 
 /** Converts `GDriveExtractionType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GDriveExtractionTypeSerializer = {
   parse(json: any, path = "$"): GDriveExtractionType {
-    return decodeString(json, path);
+    return decodeString(json, path) as GDriveExtractionType;
   },
 
-  serialize(value: GDriveExtractionType): any {
+  serialize(value: GDriveExtractionType | (string & {})): any {
     return value;
   },
 };

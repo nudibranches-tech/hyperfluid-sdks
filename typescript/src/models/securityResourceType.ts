@@ -8,16 +8,15 @@ export const SecurityResourceType = {
   Column: "column",
 } as const;
 export type SecurityResourceType =
-  | (typeof SecurityResourceType)[keyof typeof SecurityResourceType]
-  | (string & {});
+  (typeof SecurityResourceType)[keyof typeof SecurityResourceType];
 
 /** Converts `SecurityResourceType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SecurityResourceTypeSerializer = {
   parse(json: any, path = "$"): SecurityResourceType {
-    return decodeString(json, path);
+    return decodeString(json, path) as SecurityResourceType;
   },
 
-  serialize(value: SecurityResourceType): any {
+  serialize(value: SecurityResourceType | (string & {})): any {
     return value;
   },
 };

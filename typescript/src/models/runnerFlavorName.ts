@@ -11,17 +11,15 @@ export const RunnerFlavorName = {
   C4: "c4",
   C8: "c8",
 } as const;
-export type RunnerFlavorName =
-  | (typeof RunnerFlavorName)[keyof typeof RunnerFlavorName]
-  | (string & {});
+export type RunnerFlavorName = (typeof RunnerFlavorName)[keyof typeof RunnerFlavorName];
 
 /** Converts `RunnerFlavorName` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RunnerFlavorNameSerializer = {
   parse(json: any, path = "$"): RunnerFlavorName {
-    return decodeString(json, path);
+    return decodeString(json, path) as RunnerFlavorName;
   },
 
-  serialize(value: RunnerFlavorName): any {
+  serialize(value: RunnerFlavorName | (string & {})): any {
     return value;
   },
 };

@@ -8,16 +8,15 @@ export const DataAccessBaseline = {
   All: "all",
 } as const;
 export type DataAccessBaseline =
-  | (typeof DataAccessBaseline)[keyof typeof DataAccessBaseline]
-  | (string & {});
+  (typeof DataAccessBaseline)[keyof typeof DataAccessBaseline];
 
 /** Converts `DataAccessBaseline` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataAccessBaselineSerializer = {
   parse(json: any, path = "$"): DataAccessBaseline {
-    return decodeString(json, path);
+    return decodeString(json, path) as DataAccessBaseline;
   },
 
-  serialize(value: DataAccessBaseline): any {
+  serialize(value: DataAccessBaseline | (string & {})): any {
     return value;
   },
 };

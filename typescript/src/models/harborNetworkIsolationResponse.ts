@@ -7,7 +7,7 @@ import {
 } from "./networkIsolationView.js";
 
 export interface HarborNetworkIsolationResponse {
-  networkIsolation: NetworkIsolationView;
+  networkIsolation: NetworkIsolationView | (string & {});
 }
 
 /** Converts `HarborNetworkIsolationResponse` values from (`parse`) and to (`serialize`) their JSON form. */

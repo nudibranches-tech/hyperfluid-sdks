@@ -13,16 +13,15 @@ export const ManagedPostgresqlImportPhase = {
   Deleting: "Deleting",
 } as const;
 export type ManagedPostgresqlImportPhase =
-  | (typeof ManagedPostgresqlImportPhase)[keyof typeof ManagedPostgresqlImportPhase]
-  | (string & {});
+  (typeof ManagedPostgresqlImportPhase)[keyof typeof ManagedPostgresqlImportPhase];
 
 /** Converts `ManagedPostgresqlImportPhase` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlImportPhaseSerializer = {
   parse(json: any, path = "$"): ManagedPostgresqlImportPhase {
-    return decodeString(json, path);
+    return decodeString(json, path) as ManagedPostgresqlImportPhase;
   },
 
-  serialize(value: ManagedPostgresqlImportPhase): any {
+  serialize(value: ManagedPostgresqlImportPhase | (string & {})): any {
     return value;
   },
 };

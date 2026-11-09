@@ -43,7 +43,7 @@ export interface GetConsoleConfigResponse {
   consolePublicUrl: string;
   consoleServiceAccountClientId: string;
   customDomainTarget?: CustomDomainTargetResponse | null | undefined;
-  featureFlags: ConsoleConfigFeatureFlag[];
+  featureFlags: (ConsoleConfigFeatureFlag | (string & {}))[];
   /**
    * Public ingress URL of the LLMaaS gateway, shown in copy-paste endpoint
    * snippets on model detail pages. Empty when the gateway has no public

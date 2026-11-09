@@ -29,9 +29,14 @@ test("atlas.retrieve_organization_doc_asset", async () => {
     contentType: "application/octet-stream",
     body: "sample",
   });
-  await client.atlas.retrieveOrganizationDocAsset(
-    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-    "asset_id"
+  assert.equal(
+    await (
+      await client.atlas.retrieveOrganizationDocAsset(
+        "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "asset_id"
+      )
+    ).text(),
+    "sample"
   );
   assert.deepEqual(requests, [
     "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/docs/assets/asset_id",

@@ -10,17 +10,15 @@ export const WarningSeverity = {
   Warning: "warning",
   Danger: "danger",
 } as const;
-export type WarningSeverity =
-  | (typeof WarningSeverity)[keyof typeof WarningSeverity]
-  | (string & {});
+export type WarningSeverity = (typeof WarningSeverity)[keyof typeof WarningSeverity];
 
 /** Converts `WarningSeverity` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WarningSeveritySerializer = {
   parse(json: any, path = "$"): WarningSeverity {
-    return decodeString(json, path);
+    return decodeString(json, path) as WarningSeverity;
   },
 
-  serialize(value: WarningSeverity): any {
+  serialize(value: WarningSeverity | (string & {})): any {
     return value;
   },
 };

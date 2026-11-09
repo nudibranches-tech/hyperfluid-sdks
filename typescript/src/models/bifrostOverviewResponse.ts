@@ -11,7 +11,7 @@ export interface BifrostOverviewResponse {
   p50DurationMs?: number | null | undefined;
   p95DurationMs?: number | null | undefined;
   p99DurationMs?: number | null | undefined;
-  range: MetricsRange;
+  range: MetricsRange | (string & {});
   start: number;
   /**
    * `None` under the same empty-window rule as `total_rows`; also honestly

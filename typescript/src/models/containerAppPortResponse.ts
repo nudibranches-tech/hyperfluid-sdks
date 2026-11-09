@@ -11,7 +11,7 @@ import { type AppProtocol, AppProtocolSerializer } from "./appProtocol.js";
 import { type PortProtocol, PortProtocolSerializer } from "./portProtocol.js";
 /** One port the container listens on, as returned to the UI. */
 export interface ContainerAppPortResponse {
-  appProtocol?: AppProtocol | null | undefined;
+  appProtocol?: (AppProtocol | (string & {})) | null | undefined;
   containerPort: number;
   /**
    * `null` for an app still on the deprecated single-`port` form, which
@@ -20,7 +20,7 @@ export interface ContainerAppPortResponse {
   name?: string | null | undefined;
   /** Whether public routes and the default health probe target this port. */
   primary: boolean;
-  protocol: PortProtocol;
+  protocol: PortProtocol | (string & {});
 }
 
 /** Converts `ContainerAppPortResponse` values from (`parse`) and to (`serialize`) their JSON form. */

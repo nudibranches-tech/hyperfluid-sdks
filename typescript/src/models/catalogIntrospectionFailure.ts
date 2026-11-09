@@ -15,7 +15,7 @@ export interface CatalogIntrospectionFailure {
    * [`kind`]: CatalogIntrospectionFailure::kind
    */
   error: string;
-  kind: CatalogFailureKind;
+  kind: CatalogFailureKind | (string & {});
 }
 
 /** Converts `CatalogIntrospectionFailure` values from (`parse`) and to (`serialize`) their JSON form. */

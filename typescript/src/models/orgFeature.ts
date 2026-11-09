@@ -6,7 +6,7 @@ import { decodeString } from "../decode.js";
  * Every variant maps 1:1 onto a [`ConsoleConfigFeatureFlag`] variant — the
  * deployment-wide Helm flag stays the kill switch and the org entitlement
  * decides within it (`effective = global AND org`). Deployment-posture flags
- * (`ShowMarketing`, `ShowDemoBanner`, `VaubanPreview`) deliberately have no
+ * (`ShowMarketing`, `ShowDemoBanner`) deliberately have no
  * counterpart here: they are unauthenticated-bootstrap state, not
  * entitlements.
  */
@@ -24,17 +24,30 @@ export const OrgFeature = {
   ModelCatalogEnabled: "model_catalog_enabled",
   NextflowEnabled: "nextflow_enabled",
   VirtualMachinesEnabled: "virtual_machines_enabled",
-  ContainerCommandOverrideEnabled: "container_command_override_enabled",
+  DecisionModelsEnabled: "decision_models_enabled",
+  ObjectStorageEnabled: "object_storage_enabled",
+  SqlEngineEnabled: "sql_engine_enabled",
+  TinyQueryEnabled: "tiny_query_enabled",
+  DashboardsEnabled: "dashboards_enabled",
+  PipelinesEnabled: "pipelines_enabled",
+  ContainerAppsEnabled: "container_apps_enabled",
+  RegistryEnabled: "registry_enabled",
+  ManagedPostgresqlEnabled: "managed_postgresql_enabled",
+  KvCacheEnabled: "kv_cache_enabled",
+  DevWorkstationsEnabled: "dev_workstations_enabled",
+  SourceControlEnabled: "source_control_enabled",
+  AiGatewayEnabled: "ai_gateway_enabled",
+  RabbitmqEnabled: "rabbitmq_enabled",
 } as const;
-export type OrgFeature = (typeof OrgFeature)[keyof typeof OrgFeature] | (string & {});
+export type OrgFeature = (typeof OrgFeature)[keyof typeof OrgFeature];
 
 /** Converts `OrgFeature` values from (`parse`) and to (`serialize`) their JSON form. */
 export const OrgFeatureSerializer = {
   parse(json: any, path = "$"): OrgFeature {
-    return decodeString(json, path);
+    return decodeString(json, path) as OrgFeature;
   },
 
-  serialize(value: OrgFeature): any {
+  serialize(value: OrgFeature | (string & {})): any {
     return value;
   },
 };

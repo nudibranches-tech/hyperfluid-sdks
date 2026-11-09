@@ -1,6 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodePath } from "../decode.js";
+import { type DecideStepConfig, DecideStepConfigSerializer } from "./decideStepConfig.js";
 import {
   type InboundEmailDestinationConfig,
   InboundEmailDestinationConfigSerializer,
@@ -30,6 +31,7 @@ export interface CreateInboundEmailPipelineRequest {
    * skipped and marked as seen without uploading attachments.
    */
   allowedSenders?: SenderPattern[] | undefined;
+  decision?: DecideStepConfig | null | undefined;
   destination: InboundEmailDestinationConfig;
   extraction?: InboundEmailExtractionConfig | null | undefined;
   pipeline: PipelineMetadata;
@@ -44,6 +46,7 @@ export const CreateInboundEmailPipelineRequestSerializer = {
     return {
       ...extraProperties(json, [
         "allowed_senders",
+        "decision",
         "destination",
         "extraction",
         "pipeline",
@@ -60,6 +63,13 @@ export const CreateInboundEmailPipelineRequestSerializer = {
                 SenderPatternSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
+      decision:
+        json["decision"] != null
+          ? DecideStepConfigSerializer.parse(
+              json["decision"],
+              decodePath(path, "decision")
+            )
+          : json["decision"],
       destination: InboundEmailDestinationConfigSerializer.parse(
         json["destination"],
         decodePath(path, "destination")
@@ -93,6 +103,7 @@ export const CreateInboundEmailPipelineRequestSerializer = {
     return {
       ...extraProperties(value, [
         "allowedSenders",
+        "decision",
         "destination",
         "extraction",
         "pipeline",
@@ -105,6 +116,10 @@ export const CreateInboundEmailPipelineRequestSerializer = {
               SenderPatternSerializer.serialize(item)
             )
           : undefined,
+      decision:
+        value.decision != null
+          ? DecideStepConfigSerializer.serialize(value.decision)
+          : value.decision,
       destination: InboundEmailDestinationConfigSerializer.serialize(value.destination),
       extraction:
         value.extraction != null

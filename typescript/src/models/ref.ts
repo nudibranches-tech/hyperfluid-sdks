@@ -36,7 +36,7 @@ export interface Ref {
   lockedBy?: string | null | undefined;
   pipelineChecksum: string;
   pipelineId: string;
-  status: RefStatus;
+  status: RefStatus | (string & {});
   updatedAt: Date;
 }
 

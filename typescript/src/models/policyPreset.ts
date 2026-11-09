@@ -13,17 +13,15 @@ export const PolicyPreset = {
   ReadOnly: "read_only",
   Custom: "custom",
 } as const;
-export type PolicyPreset =
-  | (typeof PolicyPreset)[keyof typeof PolicyPreset]
-  | (string & {});
+export type PolicyPreset = (typeof PolicyPreset)[keyof typeof PolicyPreset];
 
 /** Converts `PolicyPreset` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PolicyPresetSerializer = {
   parse(json: any, path = "$"): PolicyPreset {
-    return decodeString(json, path);
+    return decodeString(json, path) as PolicyPreset;
   },
 
-  serialize(value: PolicyPreset): any {
+  serialize(value: PolicyPreset | (string & {})): any {
     return value;
   },
 };

@@ -17,17 +17,15 @@ export const TopDimension = {
   Protocol: "protocol",
   Tier: "tier",
 } as const;
-export type TopDimension =
-  | (typeof TopDimension)[keyof typeof TopDimension]
-  | (string & {});
+export type TopDimension = (typeof TopDimension)[keyof typeof TopDimension];
 
 /** Converts `TopDimension` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TopDimensionSerializer = {
   parse(json: any, path = "$"): TopDimension {
-    return decodeString(json, path);
+    return decodeString(json, path) as TopDimension;
   },
 
-  serialize(value: TopDimension): any {
+  serialize(value: TopDimension | (string & {})): any {
     return value;
   },
 };

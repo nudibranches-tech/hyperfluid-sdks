@@ -45,7 +45,7 @@ export interface DataDock {
   serviceAccountId: string;
   serviceAccountSecret: string;
   slug: string;
-  status: DataDockStatus;
+  status: DataDockStatus | (string & {});
   /**
    * token issuer endpoint is the url to get
    * the token related to the service account

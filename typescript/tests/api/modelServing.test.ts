@@ -12,7 +12,7 @@ test("model_serving.list", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"config":{},"display_name":"sample","enabled":false,"model_id":"sample","model_type":"ocr","name":"sample","ready_replicas":2147483647,"resources":{},"runtime":"vllm","total_replicas":-2147483648}]',
+    body: '[{"config":{},"display_name":"sample","enabled":true,"model_id":"sample","model_type":"generation","name":"sample","ready_replicas":-123456789,"resources":{},"runtime":"encoder","total_replicas":-123456789}]',
   });
   await client.modelServing.list("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [
@@ -24,13 +24,13 @@ test("model_serving.create", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"config":{},"display_name":"sample","enabled":false,"model_id":"sample","model_type":"ocr","name":"sample","ready_replicas":2147483647,"resources":{},"runtime":"vllm","total_replicas":-2147483648}',
+    body: '{"config":{},"display_name":"sample","enabled":true,"model_id":"sample","model_type":"generation","name":"sample","ready_replicas":-123456789,"resources":{},"runtime":"encoder","total_replicas":-123456789}',
   });
   await client.modelServing.create(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     CreateModelServingRequestSerializer.parse(
       parseJson(
-        '{"display_name":"sample","model_id":"sample","model_type":"generation","runtime":"external"}'
+        '{"display_name":"sample","model_id":"sample","model_type":"embedding","runtime":"vllm"}'
       )
     )
   );
@@ -57,7 +57,7 @@ test("model_serving.retrieve", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"config":{},"display_name":"sample","enabled":false,"model_id":"sample","model_type":"ocr","name":"sample","ready_replicas":2147483647,"resources":{},"runtime":"vllm","total_replicas":-2147483648}',
+    body: '{"config":{},"display_name":"sample","enabled":true,"model_id":"sample","model_type":"generation","name":"sample","ready_replicas":-123456789,"resources":{},"runtime":"encoder","total_replicas":-123456789}',
   });
   await client.modelServing.retrieve("3fa85f64-5717-4562-b3fc-2c963f66afa6", "name");
   assert.deepEqual(requests, [
@@ -81,7 +81,7 @@ test("model_serving.update", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"config":{},"display_name":"sample","enabled":false,"model_id":"sample","model_type":"ocr","name":"sample","ready_replicas":2147483647,"resources":{},"runtime":"vllm","total_replicas":-2147483648}',
+    body: '{"config":{},"display_name":"sample","enabled":true,"model_id":"sample","model_type":"generation","name":"sample","ready_replicas":-123456789,"resources":{},"runtime":"encoder","total_replicas":-123456789}',
   });
   await client.modelServing.update(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

@@ -20,6 +20,7 @@ import {
   type HyperfluidRequestContext,
   type RequestOptions,
 } from "../request.js";
+import type { BinaryResponse } from "../streaming.js";
 
 /** The query and header parameters of `list`. */
 export interface KafkaServicesListOptions {
@@ -92,7 +93,7 @@ export class KafkaServices {
   public retrieveLastBundle(
     kafkaServiceId: string,
     requestOptions?: RequestOptions
-  ): APIPromise<Uint8Array> {
+  ): APIPromise<BinaryResponse> {
     const request = new HyperfluidRequest(
       "GET",
       "/api/v1/kafka-services/{kafka_service_id}/last-bundle"

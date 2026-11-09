@@ -22,7 +22,7 @@ export interface WorkstationTemplateResponse {
   name: string;
   organizationId?: string | null | undefined;
   ownerUserId?: string | null | undefined;
-  scope: WorkstationTemplateScopeDto;
+  scope: WorkstationTemplateScopeDto | (string & {});
   /**
    * The resolved setup script that the operator runs at provisioning.
    * `null` when neither tooling nor an explicit script is declared.

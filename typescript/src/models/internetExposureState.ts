@@ -20,16 +20,15 @@ export const InternetExposureState = {
   Removing: "removing",
 } as const;
 export type InternetExposureState =
-  | (typeof InternetExposureState)[keyof typeof InternetExposureState]
-  | (string & {});
+  (typeof InternetExposureState)[keyof typeof InternetExposureState];
 
 /** Converts `InternetExposureState` values from (`parse`) and to (`serialize`) their JSON form. */
 export const InternetExposureStateSerializer = {
   parse(json: any, path = "$"): InternetExposureState {
-    return decodeString(json, path);
+    return decodeString(json, path) as InternetExposureState;
   },
 
-  serialize(value: InternetExposureState): any {
+  serialize(value: InternetExposureState | (string & {})): any {
     return value;
   },
 };

@@ -16,6 +16,10 @@ import {
   AiAgentDataSourceDtoSerializer,
 } from "./aiAgentDataSourceDto.js";
 import {
+  type AiAgentDecisionsDto,
+  AiAgentDecisionsDtoSerializer,
+} from "./aiAgentDecisionsDto.js";
+import {
   type AiAgentDesiredStateDto,
   AiAgentDesiredStateDtoSerializer,
 } from "./aiAgentDesiredStateDto.js";
@@ -32,6 +36,7 @@ export interface UpdateAiAgentRequest {
   budgets?: AiAgentBudgetsDto | null | undefined;
   context?: string | null | undefined;
   dataSources?: AiAgentDataSourceDto[] | null | undefined;
+  decisions?: AiAgentDecisionsDto | null | undefined;
   description?: string | null | undefined;
   desiredState?: AiAgentDesiredStateDto | null | undefined;
   /** True detaches the current service account. */
@@ -62,6 +67,7 @@ export const UpdateAiAgentRequestSerializer = {
         "budgets",
         "context",
         "data_sources",
+        "decisions",
         "description",
         "desired_state",
         "detach_service_account",
@@ -97,6 +103,13 @@ export const UpdateAiAgentRequestSerializer = {
                 AiAgentDataSourceDtoSerializer.parse(item, decodePath(p, i))
             )
           : json["data_sources"],
+      decisions:
+        json["decisions"] != null
+          ? AiAgentDecisionsDtoSerializer.parse(
+              json["decisions"],
+              decodePath(path, "decisions")
+            )
+          : json["decisions"],
       description:
         json["description"] != null
           ? decodeString(json["description"], path, "description")
@@ -176,6 +189,7 @@ export const UpdateAiAgentRequestSerializer = {
         "budgets",
         "context",
         "dataSources",
+        "decisions",
         "description",
         "desiredState",
         "detachServiceAccount",
@@ -201,6 +215,10 @@ export const UpdateAiAgentRequestSerializer = {
               AiAgentDataSourceDtoSerializer.serialize(item)
             )
           : value.dataSources,
+      decisions:
+        value.decisions != null
+          ? AiAgentDecisionsDtoSerializer.serialize(value.decisions)
+          : value.decisions,
       description: value.description,
       desired_state:
         value.desiredState != null

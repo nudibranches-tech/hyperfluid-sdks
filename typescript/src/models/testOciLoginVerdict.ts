@@ -6,16 +6,15 @@ export const TestOciLoginVerdict = {
   AnonymousAccepted: "ANONYMOUS_ACCEPTED",
 } as const;
 export type TestOciLoginVerdict =
-  | (typeof TestOciLoginVerdict)[keyof typeof TestOciLoginVerdict]
-  | (string & {});
+  (typeof TestOciLoginVerdict)[keyof typeof TestOciLoginVerdict];
 
 /** Converts `TestOciLoginVerdict` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TestOciLoginVerdictSerializer = {
   parse(json: any, path = "$"): TestOciLoginVerdict {
-    return decodeString(json, path);
+    return decodeString(json, path) as TestOciLoginVerdict;
   },
 
-  serialize(value: TestOciLoginVerdict): any {
+  serialize(value: TestOciLoginVerdict | (string & {})): any {
     return value;
   },
 };

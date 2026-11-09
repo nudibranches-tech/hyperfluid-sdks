@@ -38,7 +38,7 @@ export interface DomainVerificationResponse {
   /** Timestamp of the most recent poll attempt (regardless of outcome). */
   lastCheckedAt?: Date | null | undefined;
   organizationId: string;
-  state: DomainVerificationStateDto;
+  state: DomainVerificationStateDto | (string & {});
   /** Timestamp at which ownership was successfully verified. */
   verifiedAt?: Date | null | undefined;
 }

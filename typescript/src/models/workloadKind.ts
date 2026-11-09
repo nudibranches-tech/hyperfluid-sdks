@@ -24,23 +24,22 @@ export const WorkloadKind = {
   ModelServing: "ModelServing",
   ManagedPostgreSql: "ManagedPostgreSQL",
   HfKeyValueCache: "HfKeyValueCache",
+  HfRabbitMq: "HfRabbitMq",
   Kafka: "Kafka",
   Trino: "Trino",
   Registry: "Registry",
   Platform: "Platform",
   Other: "Other",
 } as const;
-export type WorkloadKind =
-  | (typeof WorkloadKind)[keyof typeof WorkloadKind]
-  | (string & {});
+export type WorkloadKind = (typeof WorkloadKind)[keyof typeof WorkloadKind];
 
 /** Converts `WorkloadKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkloadKindSerializer = {
   parse(json: any, path = "$"): WorkloadKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as WorkloadKind;
   },
 
-  serialize(value: WorkloadKind): any {
+  serialize(value: WorkloadKind | (string & {})): any {
     return value;
   },
 };

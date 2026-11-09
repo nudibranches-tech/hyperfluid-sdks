@@ -6,7 +6,7 @@ import { type AuditActorKind, AuditActorKindSerializer } from "./auditActorKind.
 import { type AuditLogEvent, AuditLogEventSerializer } from "./auditLogEvent.js";
 
 export interface ListAuditLogItem {
-  actorKind: AuditActorKind;
+  actorKind: AuditActorKind | (string & {});
   createdAt: Date;
   event: AuditLogEvent;
   id: string;

@@ -10,17 +10,15 @@ export const TicketPriority = {
   High: "high",
   Urgent: "urgent",
 } as const;
-export type TicketPriority =
-  | (typeof TicketPriority)[keyof typeof TicketPriority]
-  | (string & {});
+export type TicketPriority = (typeof TicketPriority)[keyof typeof TicketPriority];
 
 /** Converts `TicketPriority` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TicketPrioritySerializer = {
   parse(json: any, path = "$"): TicketPriority {
-    return decodeString(json, path);
+    return decodeString(json, path) as TicketPriority;
   },
 
-  serialize(value: TicketPriority): any {
+  serialize(value: TicketPriority | (string & {})): any {
     return value;
   },
 };

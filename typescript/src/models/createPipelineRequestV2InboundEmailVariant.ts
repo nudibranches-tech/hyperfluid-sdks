@@ -19,6 +19,7 @@ export const CreatePipelineRequestV2InboundEmailVariantSerializer = {
       ...extraProperties(json, [
         "type",
         "allowed_senders",
+        "decision",
         "destination",
         "extraction",
         "pipeline",
@@ -27,6 +28,7 @@ export const CreatePipelineRequestV2InboundEmailVariantSerializer = {
       ]),
       ...pickProperties(CreateInboundEmailPipelineRequestSerializer.parse(json, path), [
         "allowedSenders",
+        "decision",
         "destination",
         "extraction",
         "pipeline",
@@ -45,6 +47,7 @@ export const CreatePipelineRequestV2InboundEmailVariantSerializer = {
       ...extraProperties(value, [
         "type",
         "allowedSenders",
+        "decision",
         "destination",
         "extraction",
         "pipeline",
@@ -53,6 +56,7 @@ export const CreatePipelineRequestV2InboundEmailVariantSerializer = {
       ]),
       ...pickProperties(CreateInboundEmailPipelineRequestSerializer.serialize(value), [
         "allowed_senders",
+        "decision",
         "destination",
         "extraction",
         "pipeline",

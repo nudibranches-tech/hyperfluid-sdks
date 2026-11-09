@@ -1,8 +1,13 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeObject, decodeString } from "../decode.js";
+import { decodeObject, decodePath, decodeString } from "../decode.js";
+import {
+  type InvitationDelivery,
+  InvitationDeliverySerializer,
+} from "./invitationDelivery.js";
 
 export interface CreateInvitationRequest {
+  delivery?: InvitationDelivery | undefined;
   email: string;
   roleId?: string | null | undefined;
 }
@@ -12,7 +17,14 @@ export const CreateInvitationRequestSerializer = {
   parse(json: any, path = "$"): CreateInvitationRequest {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, ["email", "role_id"]),
+      ...extraProperties(json, ["delivery", "email", "role_id"]),
+      delivery:
+        json["delivery"] != null
+          ? InvitationDeliverySerializer.parse(
+              json["delivery"],
+              decodePath(path, "delivery")
+            )
+          : undefined,
       email: decodeString(json["email"], path, "email"),
       roleId:
         json["role_id"] != null
@@ -23,7 +35,11 @@ export const CreateInvitationRequestSerializer = {
 
   serialize(value: CreateInvitationRequest): any {
     return {
-      ...extraProperties(value, ["email", "roleId"]),
+      ...extraProperties(value, ["delivery", "email", "roleId"]),
+      delivery:
+        value.delivery != null
+          ? InvitationDeliverySerializer.serialize(value.delivery)
+          : undefined,
       email: value.email,
       role_id: value.roleId,
     };

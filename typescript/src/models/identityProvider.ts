@@ -15,7 +15,7 @@ export interface IdentityProvider {
   clientId: string;
   displayName: string;
   enabled: boolean;
-  kind: IdentityProviderKind;
+  kind: IdentityProviderKind | (string & {});
   /** Issuer/base URL, present only for a custom OIDC provider. */
   oidcBaseUrl?: string | null | undefined;
 }

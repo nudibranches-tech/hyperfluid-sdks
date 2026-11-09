@@ -5,7 +5,7 @@ import { type BackendDriver, BackendDriverSerializer } from "./backendDriver.js"
 /** A `cephZones` catalog entry joined with whether the org has enabled it. */
 export interface StorageZoneView {
   description?: string | null | undefined;
-  driver: BackendDriver;
+  driver: BackendDriver | (string & {});
   /** Whether an OrgStorage exists for this org in this zone. */
   enabled: boolean;
   /**

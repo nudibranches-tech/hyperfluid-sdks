@@ -12,15 +12,15 @@ export const Unit = {
   Count: "count",
   OpsPerSecond: "ops_per_second",
 } as const;
-export type Unit = (typeof Unit)[keyof typeof Unit] | (string & {});
+export type Unit = (typeof Unit)[keyof typeof Unit];
 
 /** Converts `Unit` values from (`parse`) and to (`serialize`) their JSON form. */
 export const UnitSerializer = {
   parse(json: any, path = "$"): Unit {
-    return decodeString(json, path);
+    return decodeString(json, path) as Unit;
   },
 
-  serialize(value: Unit): any {
+  serialize(value: Unit | (string & {})): any {
     return value;
   },
 };

@@ -30,17 +30,15 @@ export const AirflowNodeTier = {
   Medium: "medium",
   Large: "large",
 } as const;
-export type AirflowNodeTier =
-  | (typeof AirflowNodeTier)[keyof typeof AirflowNodeTier]
-  | (string & {});
+export type AirflowNodeTier = (typeof AirflowNodeTier)[keyof typeof AirflowNodeTier];
 
 /** Converts `AirflowNodeTier` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AirflowNodeTierSerializer = {
   parse(json: any, path = "$"): AirflowNodeTier {
-    return decodeString(json, path);
+    return decodeString(json, path) as AirflowNodeTier;
   },
 
-  serialize(value: AirflowNodeTier): any {
+  serialize(value: AirflowNodeTier | (string & {})): any {
     return value;
   },
 };

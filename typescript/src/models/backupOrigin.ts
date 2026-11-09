@@ -11,17 +11,15 @@ export const BackupOrigin = {
   Manual: "manual",
   Scheduled: "scheduled",
 } as const;
-export type BackupOrigin =
-  | (typeof BackupOrigin)[keyof typeof BackupOrigin]
-  | (string & {});
+export type BackupOrigin = (typeof BackupOrigin)[keyof typeof BackupOrigin];
 
 /** Converts `BackupOrigin` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BackupOriginSerializer = {
   parse(json: any, path = "$"): BackupOrigin {
-    return decodeString(json, path);
+    return decodeString(json, path) as BackupOrigin;
   },
 
-  serialize(value: BackupOrigin): any {
+  serialize(value: BackupOrigin | (string & {})): any {
     return value;
   },
 };

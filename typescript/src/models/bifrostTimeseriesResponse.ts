@@ -10,9 +10,9 @@ import { type TimeseriesMetric, TimeseriesMetricSerializer } from "./timeseriesM
 
 export interface BifrostTimeseriesResponse {
   end: number;
-  metric: TimeseriesMetric;
+  metric: TimeseriesMetric | (string & {});
   points: BifrostTimeseriesPointDto[];
-  range: MetricsRange;
+  range: MetricsRange | (string & {});
   start: number;
 }
 

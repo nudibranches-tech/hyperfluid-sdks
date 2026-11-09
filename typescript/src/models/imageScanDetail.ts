@@ -4,6 +4,7 @@ import {
   decodeBoolean,
   decodeDateTime,
   decodeList,
+  decodeNumber,
   decodeObject,
   decodePath,
   decodeString,
@@ -27,6 +28,8 @@ import {
  */
 export interface ImageScanDetail {
   counts: VulnerabilityCounts;
+  /** Highest CVSS score among the stored findings. */
+  cvssMax?: number | null | undefined;
   digest: string;
   error?: string | null | undefined;
   findings?: Finding[] | null | undefined;
@@ -34,13 +37,15 @@ export interface ImageScanDetail {
   fixable: FixableCounts;
   imageRef: string;
   runningIn: WorkloadRef[];
-  scanState: ScanState;
+  scanState: ScanState | (string & {});
   scannedAt?: Date | null | undefined;
+  /** `trivy` | `grype` — the backend of the last scan (ADR-0055 §4). */
+  scanner?: string | null | undefined;
   scannerVersion?: string | null | undefined;
   severityMax?: string | null | undefined;
   sharedFromRegistryScan?: boolean | undefined;
-  status: ScanStatus;
-  trigger: WorkloadScanTrigger;
+  status: ScanStatus | (string & {});
+  trigger: WorkloadScanTrigger | (string & {});
   vulnDbUpdatedAt?: Date | null | undefined;
 }
 
@@ -51,6 +56,7 @@ export const ImageScanDetailSerializer = {
     return {
       ...extraProperties(json, [
         "counts",
+        "cvss_max",
         "digest",
         "error",
         "findings",
@@ -60,6 +66,7 @@ export const ImageScanDetailSerializer = {
         "running_in",
         "scan_state",
         "scanned_at",
+        "scanner",
         "scanner_version",
         "severity_max",
         "shared_from_registry_scan",
@@ -71,6 +78,10 @@ export const ImageScanDetailSerializer = {
         json["counts"],
         decodePath(path, "counts")
       ),
+      cvssMax:
+        json["cvss_max"] != null
+          ? decodeNumber(json["cvss_max"], path, "cvss_max")
+          : json["cvss_max"],
       digest: decodeString(json["digest"], path, "digest"),
       error:
         json["error"] != null
@@ -111,6 +122,10 @@ export const ImageScanDetailSerializer = {
         json["scanned_at"] != null
           ? decodeDateTime(json["scanned_at"], path, "scanned_at")
           : json["scanned_at"],
+      scanner:
+        json["scanner"] != null
+          ? decodeString(json["scanner"], path, "scanner")
+          : json["scanner"],
       scannerVersion:
         json["scanner_version"] != null
           ? decodeString(json["scanner_version"], path, "scanner_version")
@@ -143,6 +158,7 @@ export const ImageScanDetailSerializer = {
     return {
       ...extraProperties(value, [
         "counts",
+        "cvssMax",
         "digest",
         "error",
         "findings",
@@ -152,6 +168,7 @@ export const ImageScanDetailSerializer = {
         "runningIn",
         "scanState",
         "scannedAt",
+        "scanner",
         "scannerVersion",
         "severityMax",
         "sharedFromRegistryScan",
@@ -160,6 +177,7 @@ export const ImageScanDetailSerializer = {
         "vulnDbUpdatedAt",
       ]),
       counts: VulnerabilityCountsSerializer.serialize(value.counts),
+      cvss_max: value.cvssMax,
       digest: value.digest,
       error: value.error,
       findings:
@@ -174,6 +192,7 @@ export const ImageScanDetailSerializer = {
       ),
       scan_state: ScanStateSerializer.serialize(value.scanState),
       scanned_at: value.scannedAt,
+      scanner: value.scanner,
       scanner_version: value.scannerVersion,
       severity_max: value.severityMax,
       shared_from_registry_scan: value.sharedFromRegistryScan,

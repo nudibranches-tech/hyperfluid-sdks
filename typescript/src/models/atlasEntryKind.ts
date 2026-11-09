@@ -8,17 +8,15 @@ export const AtlasEntryKind = {
   Collection: "collection",
   Procedure: "procedure",
 } as const;
-export type AtlasEntryKind =
-  | (typeof AtlasEntryKind)[keyof typeof AtlasEntryKind]
-  | (string & {});
+export type AtlasEntryKind = (typeof AtlasEntryKind)[keyof typeof AtlasEntryKind];
 
 /** Converts `AtlasEntryKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasEntryKindSerializer = {
   parse(json: any, path = "$"): AtlasEntryKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as AtlasEntryKind;
   },
 
-  serialize(value: AtlasEntryKind): any {
+  serialize(value: AtlasEntryKind | (string & {})): any {
     return value;
   },
 };

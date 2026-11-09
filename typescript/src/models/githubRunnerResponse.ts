@@ -27,7 +27,7 @@ import {
 export interface GithubRunnerResponse {
   /** Leaf name of the `GithubConnection` backing this pool. */
   connection: string;
-  egressMode: GithubRunnerEgressModeDto;
+  egressMode: GithubRunnerEgressModeDto | (string & {});
   /**
    * Destinations allowed for this pool ON TOP of the mandatory GitHub
    * Actions / registry preset every runner gets — the user-editable half of

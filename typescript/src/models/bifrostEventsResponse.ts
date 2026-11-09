@@ -15,7 +15,7 @@ export interface BifrostEventsResponse {
   events: BifrostEventDto[];
   /** Opaque cursor for the next page; `None` when this was the last page. */
   nextCursor?: string | null | undefined;
-  range: MetricsRange;
+  range: MetricsRange | (string & {});
   start: number;
 }
 

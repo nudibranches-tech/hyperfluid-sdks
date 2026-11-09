@@ -5,17 +5,15 @@ export const AuditEntryKind = {
   Query: "query",
   Event: "event",
 } as const;
-export type AuditEntryKind =
-  | (typeof AuditEntryKind)[keyof typeof AuditEntryKind]
-  | (string & {});
+export type AuditEntryKind = (typeof AuditEntryKind)[keyof typeof AuditEntryKind];
 
 /** Converts `AuditEntryKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditEntryKindSerializer = {
   parse(json: any, path = "$"): AuditEntryKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as AuditEntryKind;
   },
 
-  serialize(value: AuditEntryKind): any {
+  serialize(value: AuditEntryKind | (string & {})): any {
     return value;
   },
 };

@@ -28,15 +28,15 @@ export interface ManagedPostgresqlImportCrdResponse {
   bucketName: string;
   clusterName: string;
   completedAt?: string | null | undefined;
-  compression: ManagedPostgresqlImportCompression;
+  compression: ManagedPostgresqlImportCompression | (string & {});
   conditions: ManagedPostgresqlImportCondition[];
   error?: string | null | undefined;
   errorCode?: string | null | undefined;
   fileName: string;
-  format: ManagedPostgresqlImportFormat;
+  format: ManagedPostgresqlImportFormat | (string & {});
   jobName?: string | null | undefined;
   objectKey: string;
-  phase?: ManagedPostgresqlImportPhase | null | undefined;
+  phase?: (ManagedPostgresqlImportPhase | (string & {})) | null | undefined;
   sizeBytes: number;
   startedAt?: string | null | undefined;
   userName: string;

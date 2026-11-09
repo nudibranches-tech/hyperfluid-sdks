@@ -17,10 +17,10 @@ export interface ObservedFlow {
    * namespace traffic — i.e. it was expected, not just observed.
    */
   declared: boolean;
-  direction: FlowDirection;
+  direction: FlowDirection | (string & {});
   peerNamespace: string;
   peerWorkload: string;
-  verdict: FlowVerdict;
+  verdict: FlowVerdict | (string & {});
 }
 
 /** Converts `ObservedFlow` values from (`parse`) and to (`serialize`) their JSON form. */

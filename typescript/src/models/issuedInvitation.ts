@@ -1,0 +1,91 @@
+// this file is @generated
+import { extraProperties, pickProperties } from "../json.js";
+import { decodeObject, decodeString } from "../decode.js";
+import {
+  type OrganizationInvitation,
+  OrganizationInvitationSerializer,
+} from "./organizationInvitation.js";
+/**
+ * A freshly minted invitation. `invite_url` is set only for `link` delivery:
+ * it carries the raw token and is returned this once, never stored or listed.
+ */
+export interface IssuedInvitation extends OrganizationInvitation {
+  inviteUrl?: string | null | undefined;
+}
+
+/** Converts `IssuedInvitation` values from (`parse`) and to (`serialize`) their JSON form. */
+export const IssuedInvitationSerializer = {
+  parse(json: any, path = "$"): IssuedInvitation {
+    decodeObject(json, path);
+    return {
+      ...extraProperties(json, [
+        "invite_url",
+        "created_at",
+        "delivery",
+        "email",
+        "expires_at",
+        "id",
+        "invited_by",
+        "link_generated_at",
+        "link_generated_by",
+        "organization_id",
+        "responded_at",
+        "role_id",
+        "status",
+      ]),
+      ...pickProperties(OrganizationInvitationSerializer.parse(json, path), [
+        "createdAt",
+        "delivery",
+        "email",
+        "expiresAt",
+        "id",
+        "invitedBy",
+        "linkGeneratedAt",
+        "linkGeneratedBy",
+        "organizationId",
+        "respondedAt",
+        "roleId",
+        "status",
+      ]),
+      inviteUrl:
+        json["invite_url"] != null
+          ? decodeString(json["invite_url"], path, "invite_url")
+          : json["invite_url"],
+    };
+  },
+
+  serialize(value: IssuedInvitation): any {
+    return {
+      ...extraProperties(value, [
+        "inviteUrl",
+        "createdAt",
+        "delivery",
+        "email",
+        "expiresAt",
+        "id",
+        "invitedBy",
+        "linkGeneratedAt",
+        "linkGeneratedBy",
+        "organizationId",
+        "respondedAt",
+        "roleId",
+        "status",
+      ]),
+      ...pickProperties(OrganizationInvitationSerializer.serialize(value), [
+        "created_at",
+        "delivery",
+        "email",
+        "expires_at",
+        "id",
+        "invited_by",
+        "link_generated_at",
+        "link_generated_by",
+        "organization_id",
+        "responded_at",
+        "role_id",
+        "status",
+      ]),
+      invite_url: value.inviteUrl,
+    };
+  },
+};

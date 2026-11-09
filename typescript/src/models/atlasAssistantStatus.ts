@@ -7,16 +7,15 @@ export const AtlasAssistantStatus = {
   Unavailable: "unavailable",
 } as const;
 export type AtlasAssistantStatus =
-  | (typeof AtlasAssistantStatus)[keyof typeof AtlasAssistantStatus]
-  | (string & {});
+  (typeof AtlasAssistantStatus)[keyof typeof AtlasAssistantStatus];
 
 /** Converts `AtlasAssistantStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AtlasAssistantStatusSerializer = {
   parse(json: any, path = "$"): AtlasAssistantStatus {
-    return decodeString(json, path);
+    return decodeString(json, path) as AtlasAssistantStatus;
   },
 
-  serialize(value: AtlasAssistantStatus): any {
+  serialize(value: AtlasAssistantStatus | (string & {})): any {
     return value;
   },
 };

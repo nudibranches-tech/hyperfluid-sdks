@@ -11,18 +11,17 @@ export const RefusalReason = {
   Impersonation: "impersonation",
   Maintenance: "maintenance",
   AgentScope: "agent_scope",
+  AgentVerdict: "agent_verdict",
 } as const;
-export type RefusalReason =
-  | (typeof RefusalReason)[keyof typeof RefusalReason]
-  | (string & {});
+export type RefusalReason = (typeof RefusalReason)[keyof typeof RefusalReason];
 
 /** Converts `RefusalReason` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RefusalReasonSerializer = {
   parse(json: any, path = "$"): RefusalReason {
-    return decodeString(json, path);
+    return decodeString(json, path) as RefusalReason;
   },
 
-  serialize(value: RefusalReason): any {
+  serialize(value: RefusalReason | (string & {})): any {
     return value;
   },
 };

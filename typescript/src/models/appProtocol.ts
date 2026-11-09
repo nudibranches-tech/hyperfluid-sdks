@@ -11,15 +11,15 @@ import { decodeString } from "../decode.js";
 export const AppProtocol = {
   Http: "http",
 } as const;
-export type AppProtocol = (typeof AppProtocol)[keyof typeof AppProtocol] | (string & {});
+export type AppProtocol = (typeof AppProtocol)[keyof typeof AppProtocol];
 
 /** Converts `AppProtocol` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AppProtocolSerializer = {
   parse(json: any, path = "$"): AppProtocol {
-    return decodeString(json, path);
+    return decodeString(json, path) as AppProtocol;
   },
 
-  serialize(value: AppProtocol): any {
+  serialize(value: AppProtocol | (string & {})): any {
     return value;
   },
 };

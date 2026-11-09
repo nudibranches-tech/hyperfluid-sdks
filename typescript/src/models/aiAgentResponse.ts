@@ -16,6 +16,10 @@ import {
   AiAgentDataSourceDtoSerializer,
 } from "./aiAgentDataSourceDto.js";
 import {
+  type AiAgentDecisionsDto,
+  AiAgentDecisionsDtoSerializer,
+} from "./aiAgentDecisionsDto.js";
+import {
   type AiAgentDesiredStateDto,
   AiAgentDesiredStateDtoSerializer,
 } from "./aiAgentDesiredStateDto.js";
@@ -34,8 +38,9 @@ export interface AiAgentResponse {
   context?: string | null | undefined;
   createdAt: Date;
   dataSources: AiAgentDataSourceDto[];
+  decisions?: AiAgentDecisionsDto | null | undefined;
   description?: string | null | undefined;
-  desiredState: AiAgentDesiredStateDto;
+  desiredState: AiAgentDesiredStateDto | (string & {});
   harborId: string;
   id: string;
   inference: AiAgentInferenceDto;
@@ -79,6 +84,7 @@ export const AiAgentResponseSerializer = {
         "context",
         "created_at",
         "data_sources",
+        "decisions",
         "description",
         "desired_state",
         "harbor_id",
@@ -116,6 +122,13 @@ export const AiAgentResponseSerializer = {
         (item: any, p: string, i: number) =>
           AiAgentDataSourceDtoSerializer.parse(item, decodePath(p, i))
       ),
+      decisions:
+        json["decisions"] != null
+          ? AiAgentDecisionsDtoSerializer.parse(
+              json["decisions"],
+              decodePath(path, "decisions")
+            )
+          : json["decisions"],
       description:
         json["description"] != null
           ? decodeString(json["description"], path, "description")
@@ -185,6 +198,7 @@ export const AiAgentResponseSerializer = {
         "context",
         "createdAt",
         "dataSources",
+        "decisions",
         "description",
         "desiredState",
         "harborId",
@@ -212,6 +226,10 @@ export const AiAgentResponseSerializer = {
       data_sources: value.dataSources.map((item: any) =>
         AiAgentDataSourceDtoSerializer.serialize(item)
       ),
+      decisions:
+        value.decisions != null
+          ? AiAgentDecisionsDtoSerializer.serialize(value.decisions)
+          : value.decisions,
       description: value.description,
       desired_state: AiAgentDesiredStateDtoSerializer.serialize(value.desiredState),
       harbor_id: value.harborId,

@@ -23,16 +23,15 @@ export const AuditLogEventType = {
   ObjectStorageUsageCollected: "object_storage_usage_collected",
 } as const;
 export type AuditLogEventType =
-  | (typeof AuditLogEventType)[keyof typeof AuditLogEventType]
-  | (string & {});
+  (typeof AuditLogEventType)[keyof typeof AuditLogEventType];
 
 /** Converts `AuditLogEventType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditLogEventTypeSerializer = {
   parse(json: any, path = "$"): AuditLogEventType {
-    return decodeString(json, path);
+    return decodeString(json, path) as AuditLogEventType;
   },
 
-  serialize(value: AuditLogEventType): any {
+  serialize(value: AuditLogEventType | (string & {})): any {
     return value;
   },
 };

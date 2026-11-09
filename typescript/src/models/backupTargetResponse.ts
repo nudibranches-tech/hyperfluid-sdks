@@ -22,6 +22,11 @@ export interface BackupTargetResponse {
   name: string;
   organizationId: string;
   phase: string;
+  /**
+   * Set only on the platform's external target: the retention its operating
+   * party must configure there (Object Lock). Required, not verified.
+   */
+  requiredRetentionDays?: number | null | undefined;
   /** Days of backups and WAL archives this target keeps before expiring them. */
   retentionDays: number;
   secretAccessKeySecretName?: string | null | undefined;
@@ -48,6 +53,7 @@ export const BackupTargetResponseSerializer = {
         "name",
         "organization_id",
         "phase",
+        "required_retention_days",
         "retention_days",
         "secret_access_key_secret_name",
         "slug",
@@ -72,6 +78,14 @@ export const BackupTargetResponseSerializer = {
       name: decodeString(json["name"], path, "name"),
       organizationId: decodeString(json["organization_id"], path, "organization_id"),
       phase: decodeString(json["phase"], path, "phase"),
+      requiredRetentionDays:
+        json["required_retention_days"] != null
+          ? decodeInteger(
+              json["required_retention_days"],
+              path,
+              "required_retention_days"
+            )
+          : json["required_retention_days"],
       retentionDays: decodeInteger(json["retention_days"], path, "retention_days"),
       secretAccessKeySecretName:
         json["secret_access_key_secret_name"] != null
@@ -104,6 +118,7 @@ export const BackupTargetResponseSerializer = {
         "name",
         "organizationId",
         "phase",
+        "requiredRetentionDays",
         "retentionDays",
         "secretAccessKeySecretName",
         "slug",
@@ -122,6 +137,7 @@ export const BackupTargetResponseSerializer = {
       name: value.name,
       organization_id: value.organizationId,
       phase: value.phase,
+      required_retention_days: value.requiredRetentionDays,
       retention_days: value.retentionDays,
       secret_access_key_secret_name: value.secretAccessKeySecretName,
       slug: value.slug,

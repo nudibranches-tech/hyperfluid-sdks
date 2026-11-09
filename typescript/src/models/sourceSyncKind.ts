@@ -12,17 +12,15 @@ export const SourceSyncKind = {
   Edited: "edited",
   Detached: "detached",
 } as const;
-export type SourceSyncKind =
-  | (typeof SourceSyncKind)[keyof typeof SourceSyncKind]
-  | (string & {});
+export type SourceSyncKind = (typeof SourceSyncKind)[keyof typeof SourceSyncKind];
 
 /** Converts `SourceSyncKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SourceSyncKindSerializer = {
   parse(json: any, path = "$"): SourceSyncKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as SourceSyncKind;
   },
 
-  serialize(value: SourceSyncKind): any {
+  serialize(value: SourceSyncKind | (string & {})): any {
     return value;
   },
 };

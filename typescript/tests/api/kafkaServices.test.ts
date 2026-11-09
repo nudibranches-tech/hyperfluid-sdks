@@ -53,7 +53,14 @@ test("kafka_services.retrieve_last_bundle", async () => {
     contentType: "application/octet-stream",
     body: "sample",
   });
-  await client.kafkaServices.retrieveLastBundle("3fa85f64-5717-4562-b3fc-2c963f66afa6");
+  assert.equal(
+    await (
+      await client.kafkaServices.retrieveLastBundle(
+        "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+      )
+    ).text(),
+    "sample"
+  );
   assert.deepEqual(requests, [
     "GET /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/last-bundle",
   ]);

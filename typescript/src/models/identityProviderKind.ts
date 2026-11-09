@@ -7,16 +7,15 @@ export const IdentityProviderKind = {
   Oidc: "oidc",
 } as const;
 export type IdentityProviderKind =
-  | (typeof IdentityProviderKind)[keyof typeof IdentityProviderKind]
-  | (string & {});
+  (typeof IdentityProviderKind)[keyof typeof IdentityProviderKind];
 
 /** Converts `IdentityProviderKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const IdentityProviderKindSerializer = {
   parse(json: any, path = "$"): IdentityProviderKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as IdentityProviderKind;
   },
 
-  serialize(value: IdentityProviderKind): any {
+  serialize(value: IdentityProviderKind | (string & {})): any {
     return value;
   },
 };

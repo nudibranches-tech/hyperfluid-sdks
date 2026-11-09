@@ -7,7 +7,7 @@ import {
 } from "./dataDockCatalogKind.js";
 /** One connector the platform can provision from user-supplied credentials. */
 export interface TrinoConnectorDescriptorResponse {
-  catalogKind?: DataDockCatalogKind | null | undefined;
+  catalogKind?: (DataDockCatalogKind | (string & {})) | null | undefined;
   /**
    * The Trino connector id — `mysql`, `postgresql`, … Also the `kind`
    * string a catalog reports, and the URL segment of its detail page.

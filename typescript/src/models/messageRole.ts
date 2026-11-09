@@ -9,15 +9,15 @@ export const MessageRole = {
   User: "user",
   Assistant: "assistant",
 } as const;
-export type MessageRole = (typeof MessageRole)[keyof typeof MessageRole] | (string & {});
+export type MessageRole = (typeof MessageRole)[keyof typeof MessageRole];
 
 /** Converts `MessageRole` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MessageRoleSerializer = {
   parse(json: any, path = "$"): MessageRole {
-    return decodeString(json, path);
+    return decodeString(json, path) as MessageRole;
   },
 
-  serialize(value: MessageRole): any {
+  serialize(value: MessageRole | (string & {})): any {
     return value;
   },
 };

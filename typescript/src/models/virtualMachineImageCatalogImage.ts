@@ -8,7 +8,7 @@ export interface VirtualMachineImageCatalogImage {
   description: string;
   /** Object key. Sent back as `image_key` when creating the VM. */
   key: string;
-  kind?: VmImageKind | null | undefined;
+  kind?: (VmImageKind | (string & {})) | null | undefined;
 }
 
 /** Converts `VirtualMachineImageCatalogImage` values from (`parse`) and to (`serialize`) their JSON form. */

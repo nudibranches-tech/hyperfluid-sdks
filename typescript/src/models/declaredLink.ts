@@ -12,7 +12,7 @@ import { type WorkloadKind, WorkloadKindSerializer } from "./workloadKind.js";
 /** A ServiceLink edge, as surfaced on a workload's declared network view. */
 export interface DeclaredLink {
   name: string;
-  peerKind: WorkloadKind;
+  peerKind: WorkloadKind | (string & {});
   peerName: string;
   ports: ServiceLinkPort[];
   ready: boolean;

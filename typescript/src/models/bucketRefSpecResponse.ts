@@ -12,7 +12,7 @@ export interface BucketRefSpecResponse {
   /** `HFBucket` CR name in the harbor's org namespace. */
   bucketName: string;
   envVarName: string;
-  field: BucketField;
+  field: BucketField | (string & {});
 }
 
 /** Converts `BucketRefSpecResponse` values from (`parse`) and to (`serialize`) their JSON form. */

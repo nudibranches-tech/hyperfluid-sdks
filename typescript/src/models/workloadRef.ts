@@ -9,7 +9,7 @@ import { type WorkloadKind, WorkloadKindSerializer } from "./workloadKind.js";
 export interface WorkloadRef {
   harborId?: string | null | undefined;
   harborSlug?: string | null | undefined;
-  kind: WorkloadKind;
+  kind: WorkloadKind | (string & {});
   name: string;
   namespace: string;
   organizationId?: string | null | undefined;

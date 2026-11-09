@@ -20,21 +20,20 @@ export const ResourceKind = {
   Trino: "trino",
   Kafka: "kafka",
   HfKeyValueCache: "hf_key_value_cache",
+  HfRabbitmq: "hf_rabbitmq",
   DevWorkstation: "dev_workstation",
   GithubRunnerPool: "github_runner_pool",
   ScheduledQuery: "scheduled_query",
 } as const;
-export type ResourceKind =
-  | (typeof ResourceKind)[keyof typeof ResourceKind]
-  | (string & {});
+export type ResourceKind = (typeof ResourceKind)[keyof typeof ResourceKind];
 
 /** Converts `ResourceKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceKindSerializer = {
   parse(json: any, path = "$"): ResourceKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as ResourceKind;
   },
 
-  serialize(value: ResourceKind): any {
+  serialize(value: ResourceKind | (string & {})): any {
     return value;
   },
 };

@@ -7,6 +7,10 @@ export interface IcebergOptimizeRun {
   createdAt: Date;
   /** Wall-clock duration measured by the runner. */
   durationMs?: number | null | undefined;
+  /**
+   * Errors the runner reported. Always `null` in the history list; read the
+   * run itself (`GET …/optimize/runs/{run_id}`) for it.
+   */
   errorDetails?: unknown | undefined;
   /**
    * Set when the terminal status did not come from the runner itself (today:
@@ -18,7 +22,8 @@ export interface IcebergOptimizeRun {
   /**
    * Raw log lines the runner reported, newest last. The pod's full output
    * lives in the log store and is read through the run's `/logs` route;
-   * this is the summary the runner chose to persist.
+   * this is the summary the runner chose to persist. Always `null` in the
+   * history list; read the run itself for it.
    */
   logOutput?: string | null | undefined;
   /** Run-level outcome totals — see [`OptimizeRunMetrics`]. */
@@ -32,7 +37,10 @@ export interface IcebergOptimizeRun {
   podName?: string | null | undefined;
   startedAt: Date;
   status: string;
-  /** Per-table results — see [`OptimizeTableResult`]. */
+  /**
+   * Per-table results — see [`OptimizeTableResult`]. Always `null` in the
+   * history list; read the run itself for it.
+   */
   tableResults?: unknown | undefined;
   tablesFailed?: number | null | undefined;
   tablesProcessed?: number | null | undefined;

@@ -7,15 +7,15 @@ export const RefStatus = {
   Failed: "failed",
   Skipped: "skipped",
 } as const;
-export type RefStatus = (typeof RefStatus)[keyof typeof RefStatus] | (string & {});
+export type RefStatus = (typeof RefStatus)[keyof typeof RefStatus];
 
 /** Converts `RefStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RefStatusSerializer = {
   parse(json: any, path = "$"): RefStatus {
-    return decodeString(json, path);
+    return decodeString(json, path) as RefStatus;
   },
 
-  serialize(value: RefStatus): any {
+  serialize(value: RefStatus | (string & {})): any {
     return value;
   },
 };

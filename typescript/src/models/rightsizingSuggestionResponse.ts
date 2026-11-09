@@ -19,7 +19,7 @@ import {
  * `resource_mode != Advisory` — see [`classify_rightsizing`].
  */
 export interface RightsizingSuggestionResponse {
-  direction?: RightsizingDirection | null | undefined;
+  direction?: (RightsizingDirection | (string & {})) | null | undefined;
   /**
    * The entitlement this app sold at measurement time — what "sized at"
    * in the over-sized banner refers to. Deliberately the snapshot the
@@ -49,7 +49,7 @@ export interface RightsizingSuggestionResponse {
    * so there is nothing this number would explain).
    */
   reservationCpuMillisAtMeasurement?: number | null | undefined;
-  suggestedTier?: ResourceTier | null | undefined;
+  suggestedTier?: (ResourceTier | (string & {})) | null | undefined;
 }
 
 /** Converts `RightsizingSuggestionResponse` values from (`parse`) and to (`serialize`) their JSON form. */

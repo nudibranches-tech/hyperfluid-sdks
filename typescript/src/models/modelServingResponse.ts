@@ -3,10 +3,12 @@ import { extraProperties } from "../json.js";
 import {
   decodeBoolean,
   decodeInteger,
+  decodeList,
   decodeObject,
   decodePath,
   decodeString,
 } from "../decode.js";
+import { type DecisionSurface, DecisionSurfaceSerializer } from "./decisionSurface.js";
 import { type ModelConfig, ModelConfigSerializer } from "./modelConfig.js";
 import { type ModelResources, ModelResourcesSerializer } from "./modelResources.js";
 import { type ModelRuntime, ModelRuntimeSerializer } from "./modelRuntime.js";
@@ -18,6 +20,11 @@ import { type ModelType, ModelTypeSerializer } from "./modelType.js";
 
 export interface ModelServingResponse {
   config: ModelConfig;
+  /**
+   * The decision surfaces this serving exposes, as published by the
+   * operator (decision servings only; `None` otherwise).
+   */
+  decisionSurfaces?: (DecisionSurface | (string & {}))[] | null | undefined;
   /** Human-readable display name */
   displayName: string;
   /**
@@ -35,10 +42,10 @@ export interface ModelServingResponse {
   message?: string | null | undefined;
   /** Model identifier */
   modelId: string;
-  modelType: ModelType;
+  modelType: ModelType | (string & {});
   /** CRD resource name */
   name: string;
-  phase?: ModelServingPhase | null | undefined;
+  phase?: (ModelServingPhase | (string & {})) | null | undefined;
   /** Ready replicas */
   readyReplicas: number;
   /**
@@ -47,7 +54,7 @@ export interface ModelServingResponse {
    */
   reason?: string | null | undefined;
   resources: ModelResources;
-  runtime: ModelRuntime;
+  runtime: ModelRuntime | (string & {});
   /** Total desired replicas */
   totalReplicas: number;
 }
@@ -59,6 +66,7 @@ export const ModelServingResponseSerializer = {
     return {
       ...extraProperties(json, [
         "config",
+        "decision_surfaces",
         "display_name",
         "enabled",
         "endpoint",
@@ -74,6 +82,16 @@ export const ModelServingResponseSerializer = {
         "total_replicas",
       ]),
       config: ModelConfigSerializer.parse(json["config"], decodePath(path, "config")),
+      decisionSurfaces:
+        json["decision_surfaces"] != null
+          ? decodeList(
+              json["decision_surfaces"],
+              path,
+              "decision_surfaces",
+              (item: any, p: string, i: number) =>
+                DecisionSurfaceSerializer.parse(item, decodePath(p, i))
+            )
+          : json["decision_surfaces"],
       displayName: decodeString(json["display_name"], path, "display_name"),
       enabled: decodeBoolean(json["enabled"], path, "enabled"),
       endpoint:
@@ -112,6 +130,7 @@ export const ModelServingResponseSerializer = {
     return {
       ...extraProperties(value, [
         "config",
+        "decisionSurfaces",
         "displayName",
         "enabled",
         "endpoint",
@@ -127,6 +146,12 @@ export const ModelServingResponseSerializer = {
         "totalReplicas",
       ]),
       config: ModelConfigSerializer.serialize(value.config),
+      decision_surfaces:
+        value.decisionSurfaces != null
+          ? value.decisionSurfaces.map((item: any) =>
+              DecisionSurfaceSerializer.serialize(item)
+            )
+          : value.decisionSurfaces,
       display_name: value.displayName,
       enabled: value.enabled,
       endpoint: value.endpoint,

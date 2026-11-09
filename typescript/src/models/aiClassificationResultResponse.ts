@@ -13,7 +13,7 @@ export interface AiClassificationResultResponse {
   complianceTags: string[];
   confidence: number;
   reasoning: string;
-  sensitivity: SensitivityLevel;
+  sensitivity: SensitivityLevel | (string & {});
   tableFqdn: string;
 }
 

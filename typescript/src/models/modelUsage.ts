@@ -3,6 +3,8 @@ import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodeString } from "../decode.js";
 /** Token totals grouped by model. */
 export interface ModelUsage {
+  /** Decisions this model answered in the window. */
+  decisions: number;
   inputTokens: number;
   model: string;
   outputTokens: number;
@@ -15,11 +17,13 @@ export const ModelUsageSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "decisions",
         "input_tokens",
         "model",
         "output_tokens",
         "request_count",
       ]),
+      decisions: decodeInteger(json["decisions"], path, "decisions"),
       inputTokens: decodeInteger(json["input_tokens"], path, "input_tokens"),
       model: decodeString(json["model"], path, "model"),
       outputTokens: decodeInteger(json["output_tokens"], path, "output_tokens"),
@@ -29,7 +33,14 @@ export const ModelUsageSerializer = {
 
   serialize(value: ModelUsage): any {
     return {
-      ...extraProperties(value, ["inputTokens", "model", "outputTokens", "requestCount"]),
+      ...extraProperties(value, [
+        "decisions",
+        "inputTokens",
+        "model",
+        "outputTokens",
+        "requestCount",
+      ]),
+      decisions: value.decisions,
       input_tokens: value.inputTokens,
       model: value.model,
       output_tokens: value.outputTokens,

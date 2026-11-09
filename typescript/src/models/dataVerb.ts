@@ -12,15 +12,15 @@ export const DataVerb = {
   Create: "create",
   Drop: "drop",
 } as const;
-export type DataVerb = (typeof DataVerb)[keyof typeof DataVerb] | (string & {});
+export type DataVerb = (typeof DataVerb)[keyof typeof DataVerb];
 
 /** Converts `DataVerb` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataVerbSerializer = {
   parse(json: any, path = "$"): DataVerb {
-    return decodeString(json, path);
+    return decodeString(json, path) as DataVerb;
   },
 
-  serialize(value: DataVerb): any {
+  serialize(value: DataVerb | (string & {})): any {
     return value;
   },
 };

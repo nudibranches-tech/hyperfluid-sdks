@@ -14,16 +14,15 @@ export const ResolveFailureReason = {
   NoMatchingTag: "NoMatchingTag",
 } as const;
 export type ResolveFailureReason =
-  | (typeof ResolveFailureReason)[keyof typeof ResolveFailureReason]
-  | (string & {});
+  (typeof ResolveFailureReason)[keyof typeof ResolveFailureReason];
 
 /** Converts `ResolveFailureReason` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResolveFailureReasonSerializer = {
   parse(json: any, path = "$"): ResolveFailureReason {
-    return decodeString(json, path);
+    return decodeString(json, path) as ResolveFailureReason;
   },
 
-  serialize(value: ResolveFailureReason): any {
+  serialize(value: ResolveFailureReason | (string & {})): any {
     return value;
   },
 };

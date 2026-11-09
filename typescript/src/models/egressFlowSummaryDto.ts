@@ -16,7 +16,7 @@ import { type EgressVerdictDto, EgressVerdictDtoSerializer } from "./egressVerdi
 export interface EgressFlowSummaryDto {
   count: number;
   destination: string;
-  kind: EgressDestinationKindDto;
+  kind: EgressDestinationKindDto | (string & {});
   lastSeen: Date;
   /**
    * Destination port shared by every flow counted in this row — the same
@@ -24,7 +24,7 @@ export interface EgressFlowSummaryDto {
    * TCP nor UDP.
    */
   port?: number | null | undefined;
-  verdict: EgressVerdictDto;
+  verdict: EgressVerdictDto | (string & {});
 }
 
 /** Converts `EgressFlowSummaryDto` values from (`parse`) and to (`serialize`) their JSON form. */

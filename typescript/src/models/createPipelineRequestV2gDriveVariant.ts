@@ -19,6 +19,7 @@ export const CreatePipelineRequestV2gDriveVariantSerializer = {
       ...extraProperties(json, [
         "type",
         "bucket_name",
+        "decision",
         "destination_prefix",
         "extraction",
         "harbor_id",
@@ -27,6 +28,7 @@ export const CreatePipelineRequestV2gDriveVariantSerializer = {
       ]),
       ...pickProperties(CreateGDrivePipelineRequestSerializer.parse(json, path), [
         "bucketName",
+        "decision",
         "destinationPrefix",
         "extraction",
         "harborId",
@@ -45,6 +47,7 @@ export const CreatePipelineRequestV2gDriveVariantSerializer = {
       ...extraProperties(value, [
         "type",
         "bucketName",
+        "decision",
         "destinationPrefix",
         "extraction",
         "harborId",
@@ -53,6 +56,7 @@ export const CreatePipelineRequestV2gDriveVariantSerializer = {
       ]),
       ...pickProperties(CreateGDrivePipelineRequestSerializer.serialize(value), [
         "bucket_name",
+        "decision",
         "destination_prefix",
         "extraction",
         "harbor_id",

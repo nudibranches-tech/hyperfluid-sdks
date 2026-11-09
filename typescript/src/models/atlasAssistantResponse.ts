@@ -14,7 +14,7 @@ export interface AtlasAssistantResponse {
   answer: string;
   model?: string | null | undefined;
   sources: AtlasAssistantSource[];
-  status: AtlasAssistantStatus;
+  status: AtlasAssistantStatus | (string & {});
 }
 
 /** Converts `AtlasAssistantResponse` values from (`parse`) and to (`serialize`) their JSON form. */

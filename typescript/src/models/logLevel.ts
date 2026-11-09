@@ -15,15 +15,15 @@ export const LogLevel = {
   Info: "info",
   Debug: "debug",
 } as const;
-export type LogLevel = (typeof LogLevel)[keyof typeof LogLevel] | (string & {});
+export type LogLevel = (typeof LogLevel)[keyof typeof LogLevel];
 
 /** Converts `LogLevel` values from (`parse`) and to (`serialize`) their JSON form. */
 export const LogLevelSerializer = {
   parse(json: any, path = "$"): LogLevel {
-    return decodeString(json, path);
+    return decodeString(json, path) as LogLevel;
   },
 
-  serialize(value: LogLevel): any {
+  serialize(value: LogLevel | (string & {})): any {
     return value;
   },
 };

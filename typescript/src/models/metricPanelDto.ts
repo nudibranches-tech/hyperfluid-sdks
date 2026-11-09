@@ -7,10 +7,10 @@ import { type Unit, UnitSerializer } from "./unit.js";
 
 export interface MetricPanelDto {
   id: string;
-  kind: PanelKind;
+  kind: PanelKind | (string & {});
   series: MetricSeriesDto[];
   title: string;
-  unit: Unit;
+  unit: Unit | (string & {});
 }
 
 /** Converts `MetricPanelDto` values from (`parse`) and to (`serialize`) their JSON form. */

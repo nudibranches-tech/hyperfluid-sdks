@@ -21,9 +21,9 @@ export interface SecretMetadataResponse {
    * is also the second segment of `name` (`users/<owner_user_id>/<leaf>`).
    */
   ownerUserId?: string | null | undefined;
-  scope: SecretScope;
+  scope: SecretScope | (string & {});
   secretPath: string;
-  secretType: SecretType;
+  secretType: SecretType | (string & {});
   tags: string[];
   updatedAt: Date;
 }

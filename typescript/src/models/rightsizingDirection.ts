@@ -9,16 +9,15 @@ export const RightsizingDirection = {
   OverSized: "overSized",
 } as const;
 export type RightsizingDirection =
-  | (typeof RightsizingDirection)[keyof typeof RightsizingDirection]
-  | (string & {});
+  (typeof RightsizingDirection)[keyof typeof RightsizingDirection];
 
 /** Converts `RightsizingDirection` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RightsizingDirectionSerializer = {
   parse(json: any, path = "$"): RightsizingDirection {
-    return decodeString(json, path);
+    return decodeString(json, path) as RightsizingDirection;
   },
 
-  serialize(value: RightsizingDirection): any {
+  serialize(value: RightsizingDirection | (string & {})): any {
     return value;
   },
 };

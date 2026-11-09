@@ -18,6 +18,7 @@ export const CreatePipelineRequestV2TrinoVariantSerializer = {
       ...extraProperties(json, [
         "type",
         "classification",
+        "decision",
         "metadata_storage",
         "ocr_provider",
         "pipeline",
@@ -27,6 +28,7 @@ export const CreatePipelineRequestV2TrinoVariantSerializer = {
       ]),
       ...pickProperties(CreateTrinoPipelineRequestSerializer.parse(json, path), [
         "classification",
+        "decision",
         "metadataStorage",
         "ocrProvider",
         "pipeline",
@@ -46,6 +48,7 @@ export const CreatePipelineRequestV2TrinoVariantSerializer = {
       ...extraProperties(value, [
         "type",
         "classification",
+        "decision",
         "metadataStorage",
         "ocrProvider",
         "pipeline",
@@ -55,6 +58,7 @@ export const CreatePipelineRequestV2TrinoVariantSerializer = {
       ]),
       ...pickProperties(CreateTrinoPipelineRequestSerializer.serialize(value), [
         "classification",
+        "decision",
         "metadata_storage",
         "ocr_provider",
         "pipeline",

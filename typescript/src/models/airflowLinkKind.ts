@@ -21,17 +21,15 @@ export const AirflowLinkKind = {
   HfKeyValueCache: "HfKeyValueCache",
   Trino: "Trino",
 } as const;
-export type AirflowLinkKind =
-  | (typeof AirflowLinkKind)[keyof typeof AirflowLinkKind]
-  | (string & {});
+export type AirflowLinkKind = (typeof AirflowLinkKind)[keyof typeof AirflowLinkKind];
 
 /** Converts `AirflowLinkKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AirflowLinkKindSerializer = {
   parse(json: any, path = "$"): AirflowLinkKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as AirflowLinkKind;
   },
 
-  serialize(value: AirflowLinkKind): any {
+  serialize(value: AirflowLinkKind | (string & {})): any {
     return value;
   },
 };

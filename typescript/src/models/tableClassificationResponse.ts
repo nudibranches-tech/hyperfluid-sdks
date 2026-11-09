@@ -22,7 +22,7 @@ export interface TableClassificationResponse {
   dataDockId: string;
   id: string;
   organizationId: string;
-  sensitivity: SensitivityLevel;
+  sensitivity: SensitivityLevel | (string & {});
   tableFqdn: string;
   updatedAt: Date;
 }

@@ -12,8 +12,8 @@ export interface QuotaUsageItemResponse {
   limit: number;
   /** Usage percentage (0-100+), -1 if unlimited */
   percentage: number;
-  resourceType: QuotaResourceType;
-  status: QuotaStatus;
+  resourceType: QuotaResourceType | (string & {});
+  status: QuotaStatus | (string & {});
 }
 
 /** Converts `QuotaUsageItemResponse` values from (`parse`) and to (`serialize`) their JSON form. */

@@ -9,17 +9,15 @@ export const EmailAuthPolicy = {
   RejectOnDmarcFail: "reject_on_dmarc_fail",
   RejectOnAnyAuthFail: "reject_on_any_auth_fail",
 } as const;
-export type EmailAuthPolicy =
-  | (typeof EmailAuthPolicy)[keyof typeof EmailAuthPolicy]
-  | (string & {});
+export type EmailAuthPolicy = (typeof EmailAuthPolicy)[keyof typeof EmailAuthPolicy];
 
 /** Converts `EmailAuthPolicy` values from (`parse`) and to (`serialize`) their JSON form. */
 export const EmailAuthPolicySerializer = {
   parse(json: any, path = "$"): EmailAuthPolicy {
-    return decodeString(json, path);
+    return decodeString(json, path) as EmailAuthPolicy;
   },
 
-  serialize(value: EmailAuthPolicy): any {
+  serialize(value: EmailAuthPolicy | (string & {})): any {
     return value;
   },
 };

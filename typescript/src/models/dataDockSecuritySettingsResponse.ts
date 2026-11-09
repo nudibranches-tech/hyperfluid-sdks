@@ -17,7 +17,7 @@ export interface DataDockSecuritySettingsResponse {
   columnLabelMatching: boolean;
   contextualRestrictionsEnabled: boolean;
   createdAt: Date;
-  dataAccessBaseline?: DataAccessBaseline | null | undefined;
+  dataAccessBaseline?: (DataAccessBaseline | (string & {})) | null | undefined;
   dataDockId: string;
   officeHoursEnabled?: boolean | null | undefined;
   readOnlyMode: boolean;

@@ -24,7 +24,7 @@ export interface SourceSyncEvent {
    * found.
    */
   image?: string | null | undefined;
-  kind: SourceSyncKind;
+  kind: SourceSyncKind | (string & {});
   lastSeenAt: Date;
   /** Image reference running before an `applied` event. */
   previousImage?: string | null | undefined;

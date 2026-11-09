@@ -13,17 +13,15 @@ export const AuditActorKind = {
   Platform: "platform",
   Unknown: "unknown",
 } as const;
-export type AuditActorKind =
-  | (typeof AuditActorKind)[keyof typeof AuditActorKind]
-  | (string & {});
+export type AuditActorKind = (typeof AuditActorKind)[keyof typeof AuditActorKind];
 
 /** Converts `AuditActorKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AuditActorKindSerializer = {
   parse(json: any, path = "$"): AuditActorKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as AuditActorKind;
   },
 
-  serialize(value: AuditActorKind): any {
+  serialize(value: AuditActorKind | (string & {})): any {
     return value;
   },
 };

@@ -5,7 +5,7 @@ import { type WarningSeverity, WarningSeveritySerializer } from "./warningSeveri
 
 export interface DeleteWarning {
   message: string;
-  severity: WarningSeverity;
+  severity: WarningSeverity | (string & {});
 }
 
 /** Converts `DeleteWarning` values from (`parse`) and to (`serialize`) their JSON form. */

@@ -14,7 +14,7 @@ export interface EnvironmentMapNode {
   exposed: boolean;
   /** The resource's console id, so the UI can deep-link to its detail page. */
   id?: string | null | undefined;
-  kind: ServiceLinkKind;
+  kind: ServiceLinkKind | (string & {});
   /** The resource's slug (matches the operator's pod selector). */
   name: string;
 }

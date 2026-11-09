@@ -13,7 +13,7 @@ import { type TicketStatus, TicketStatusSerializer } from "./ticketStatus.js";
  * on a reply is all the attribution the thread needs.
  */
 export interface SupportTicketResponse {
-  category: TicketCategory;
+  category: TicketCategory | (string & {});
   createdAt: Date;
   createdByDisplay: string;
   createdByUserId?: string | null | undefined;
@@ -22,12 +22,12 @@ export interface SupportTicketResponse {
   id: string;
   lastActivityAt: Date;
   organizationId: string;
-  priority: TicketPriority;
+  priority: TicketPriority | (string & {});
   /** Human-readable handle, `HF-<n>` — what to quote on a call. */
   reference: string;
   resourceId?: string | null | undefined;
   resourceKind?: string | null | undefined;
-  status: TicketStatus;
+  status: TicketStatus | (string & {});
   subject: string;
   updatedAt: Date;
 }

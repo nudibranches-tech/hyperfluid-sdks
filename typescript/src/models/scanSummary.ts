@@ -15,7 +15,7 @@ export interface ScanSummary {
   digest: string;
   scannedAt?: Date | null | undefined;
   severityMax?: string | null | undefined;
-  status: ScanStatus;
+  status: ScanStatus | (string & {});
 }
 
 /** Converts `ScanSummary` values from (`parse`) and to (`serialize`) their JSON form. */

@@ -5,15 +5,15 @@ export const VmImageKind = {
   Disk: "disk",
   Installer: "installer",
 } as const;
-export type VmImageKind = (typeof VmImageKind)[keyof typeof VmImageKind] | (string & {});
+export type VmImageKind = (typeof VmImageKind)[keyof typeof VmImageKind];
 
 /** Converts `VmImageKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const VmImageKindSerializer = {
   parse(json: any, path = "$"): VmImageKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as VmImageKind;
   },
 
-  serialize(value: VmImageKind): any {
+  serialize(value: VmImageKind | (string & {})): any {
     return value;
   },
 };

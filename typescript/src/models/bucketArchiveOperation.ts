@@ -33,18 +33,18 @@ export interface BucketArchiveOperation {
   filePath?: string | null | undefined;
   /** The size of the archive file */
   fileSize?: number | null | undefined;
-  fileType: ArchiveFileType;
+  fileType: ArchiveFileType | (string & {});
   /** The Harbor owning both the operated bucket and the staging bucket. */
   harborId: string;
   id: string;
-  operationType: ArchiveOperationType;
+  operationType: ArchiveOperationType | (string & {});
   organizationId: string;
   /**
    * If the operation is an import, the prefix to add to all files when extracting the archive
    * If the operation is an export, the prefix to filter which files to include in the export (only files matching this prefix will be exported)
    */
   prefix?: string | null | undefined;
-  status: ArchiveOperationStatus;
+  status: ArchiveOperationStatus | (string & {});
   /** Whether to strip the prefix from file paths when creating the archive (export only) */
   stripPrefix: boolean;
   updatedAt: Date;

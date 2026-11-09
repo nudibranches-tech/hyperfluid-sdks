@@ -6,17 +6,15 @@ export const PortProtocol = {
   Udp: "UDP",
   Sctp: "SCTP",
 } as const;
-export type PortProtocol =
-  | (typeof PortProtocol)[keyof typeof PortProtocol]
-  | (string & {});
+export type PortProtocol = (typeof PortProtocol)[keyof typeof PortProtocol];
 
 /** Converts `PortProtocol` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PortProtocolSerializer = {
   parse(json: any, path = "$"): PortProtocol {
-    return decodeString(json, path);
+    return decodeString(json, path) as PortProtocol;
   },
 
-  serialize(value: PortProtocol): any {
+  serialize(value: PortProtocol | (string & {})): any {
     return value;
   },
 };

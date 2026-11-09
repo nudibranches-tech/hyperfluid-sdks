@@ -14,7 +14,7 @@ import {
   type HyperfluidRequestContext,
   type RequestOptions,
 } from "../request.js";
-import type { UploadBody } from "../streaming.js";
+import type { BinaryResponse, UploadBody } from "../streaming.js";
 
 /** The query and header parameters of `list`. */
 export interface BucketsObjectsListOptions {
@@ -97,7 +97,7 @@ export class BucketsObjects {
     bucketName: string,
     options: BucketsObjectsDownloadOptions,
     requestOptions?: RequestOptions
-  ): APIPromise<Uint8Array> {
+  ): APIPromise<BinaryResponse> {
     const request = new HyperfluidRequest(
       "GET",
       "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download"

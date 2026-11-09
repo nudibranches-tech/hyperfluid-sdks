@@ -1,5 +1,7 @@
 // this file is @generated
 import { AcceptInvitation } from "./api/acceptInvitation.js";
+import { Account } from "./api/account.js";
+import { AgentVerdicts } from "./api/agentVerdicts.js";
 import { AiAgents } from "./api/aiAgents.js";
 import { AirflowConnections } from "./api/airflowConnections.js";
 import { Airflows } from "./api/airflows.js";
@@ -26,9 +28,11 @@ import { Converters } from "./api/converters.js";
 import { CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable } from "./api/crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable.js";
 import { CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers } from "./api/crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers.js";
 import { CreateInvitation } from "./api/createInvitation.js";
+import { CreateInvitationLink } from "./api/createInvitationLink.js";
 import { CreateSignupRequest } from "./api/createSignupRequest.js";
 import { Dashboards } from "./api/dashboards.js";
 import { DataDocks } from "./api/dataDocks.js";
+import { Decisions } from "./api/decisions.js";
 import { DeclineInvitation } from "./api/declineInvitation.js";
 import { DevWorkstations } from "./api/devWorkstations.js";
 import { DevWorkstationsAgentChat } from "./api/devWorkstationsAgentChat.js";
@@ -66,6 +70,7 @@ import { GitHubRunners } from "./api/gitHubRunners.js";
 import { Handlers } from "./api/handlers.js";
 import { Harbors } from "./api/harbors.js";
 import { HfKeyValueCaches } from "./api/hfKeyValueCaches.js";
+import { HfRabbitMqs } from "./api/hfRabbitMqs.js";
 import { IcebergCreateIcebergDataContainer } from "./api/icebergCreateIcebergDataContainer.js";
 import { IcebergCreateSchema } from "./api/icebergCreateSchema.js";
 import { IcebergCreateTable } from "./api/icebergCreateTable.js";
@@ -182,12 +187,14 @@ export { expandableId } from "./unions.js";
 export { LIB_VERSION, type RequestOptions } from "./request.js";
 export { APIPromise } from "./apiPromise.js";
 export { Page, PagePromise } from "./pagination.js";
-export { EventStream, Stream } from "./streaming.js";
+export { BinaryResponse, EventStream, Stream } from "./streaming.js";
 export type { WithResponse } from "./apiPromise.js";
 export * from "./models/index.js";
 export type { SseEvent, Upload, UploadBody } from "./streaming.js";
 
 export { AcceptInvitation } from "./api/acceptInvitation.js";
+export { Account } from "./api/account.js";
+export { AgentVerdicts } from "./api/agentVerdicts.js";
 export { AiAgents } from "./api/aiAgents.js";
 export { AiAgentsSessions } from "./api/aiAgentsSessions.js";
 export { AirflowConnections } from "./api/airflowConnections.js";
@@ -224,6 +231,9 @@ export type { AuthorizationUpdateOrganizationGroupRoleOptions } from "./api/auth
 export type { AuthorizationDeleteOrganizationGroupRoleOptions } from "./api/authorization.js";
 export type { AuthorizationUpdateOrganizationServiceAccountRoleOptions } from "./api/authorization.js";
 export type { AuthorizationDeleteOrganizationServiceAccountRoleOptions } from "./api/authorization.js";
+export type { AuthorizationUpdateOrganizationUserRoleOptions } from "./api/authorization.js";
+export type { AuthorizationDeleteOrganizationUserRoleOptions } from "./api/authorization.js";
+export type { AuthorizationListRolesOptions } from "./api/authorization.js";
 export { BackupTargets } from "./api/backupTargets.js";
 export { Bifrost } from "./api/bifrost.js";
 export { Buckets } from "./api/buckets.js";
@@ -262,12 +272,14 @@ export { CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable } from
 export { CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers } from "./api/crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers.js";
 export type { CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlersListDataDockDataContainersOptions } from "./api/crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers.js";
 export { CreateInvitation } from "./api/createInvitation.js";
+export { CreateInvitationLink } from "./api/createInvitationLink.js";
 export { CreateSignupRequest } from "./api/createSignupRequest.js";
 export { Dashboards } from "./api/dashboards.js";
 export type { DashboardsListOptions } from "./api/dashboards.js";
 export { DashboardsVersions } from "./api/dashboardsVersions.js";
 export { DataDocks } from "./api/dataDocks.js";
 export { DataDocksCatalog } from "./api/dataDocksCatalog.js";
+export { Decisions } from "./api/decisions.js";
 export { DeclineInvitation } from "./api/declineInvitation.js";
 export { DevWorkstations } from "./api/devWorkstations.js";
 export { DevWorkstationsTerminals } from "./api/devWorkstationsTerminals.js";
@@ -287,6 +299,7 @@ export { DevWorkstationsEgressFlows } from "./api/devWorkstationsEgressFlows.js"
 export type { DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions } from "./api/devWorkstationsEgressFlows.js";
 export { DevWorkstationsFiles } from "./api/devWorkstationsFiles.js";
 export type { DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions } from "./api/devWorkstationsFiles.js";
+export type { DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions } from "./api/devWorkstationsFiles.js";
 export { DevWorkstationsForgejo } from "./api/devWorkstationsForgejo.js";
 export type { DevWorkstationsForgejoListDevForgejoRepositoriesOptions } from "./api/devWorkstationsForgejo.js";
 export { DevWorkstationsGitOps } from "./api/devWorkstationsGitOps.js";
@@ -332,6 +345,7 @@ export type { HarborsListDataDocksOptions } from "./api/harbors.js";
 export type { HarborsListOptions } from "./api/harbors.js";
 export { HarborsCrd } from "./api/harborsCrd.js";
 export { HfKeyValueCaches } from "./api/hfKeyValueCaches.js";
+export { HfRabbitMqs } from "./api/hfRabbitMqs.js";
 export { IcebergCreateIcebergDataContainer } from "./api/icebergCreateIcebergDataContainer.js";
 export { IcebergCreateSchema } from "./api/icebergCreateSchema.js";
 export { IcebergCreateTable } from "./api/icebergCreateTable.js";
@@ -406,6 +420,9 @@ export type { MonitoringHarborsGithubRunnersListMetricsOptions } from "./api/mon
 export { MonitoringHfKeyValueCaches } from "./api/monitoringHfKeyValueCaches.js";
 export type { MonitoringHfKeyValueCachesListLogsOptions } from "./api/monitoringHfKeyValueCaches.js";
 export type { MonitoringHfKeyValueCachesListMetricsOptions } from "./api/monitoringHfKeyValueCaches.js";
+export { MonitoringHfRabbitmqs } from "./api/monitoringHfRabbitmqs.js";
+export type { MonitoringHfRabbitmqsListLogsOptions } from "./api/monitoringHfRabbitmqs.js";
+export type { MonitoringHfRabbitmqsListMetricsOptions } from "./api/monitoringHfRabbitmqs.js";
 export { MonitoringKafkaServices } from "./api/monitoringKafkaServices.js";
 export type { MonitoringKafkaServicesListLogsOptions } from "./api/monitoringKafkaServices.js";
 export type { MonitoringKafkaServicesListMetricsOptions } from "./api/monitoringKafkaServices.js";
@@ -526,6 +543,9 @@ export { VirtualMachines } from "./api/virtualMachines.js";
 export type { VirtualMachinesListOptions } from "./api/virtualMachines.js";
 export { WorkloadSecurity } from "./api/workloadSecurity.js";
 export type { WorkloadSecurityListRestartsOptions } from "./api/workloadSecurity.js";
+export { WorkloadSecurityCvePolicies } from "./api/workloadSecurityCvePolicies.js";
+export type { WorkloadSecurityCvePoliciesListEnforcementsOptions } from "./api/workloadSecurityCvePolicies.js";
+export { WorkloadSecurityCvePoliciesRules } from "./api/workloadSecurityCvePoliciesRules.js";
 export { WorkloadSecuritySettings } from "./api/workloadSecuritySettings.js";
 export { WorkloadSecurityWorkloads } from "./api/workloadSecurityWorkloads.js";
 export { WorkstationTemplates } from "./api/workstationTemplates.js";
@@ -575,9 +595,7 @@ const AUTH: { schemes: Record<string, SecurityScheme>; security: Security } = {
     bearer: { kind: "bearer" },
   },
   security: [["bearer"]],
-};
-
-/**
+}; /**
  * Hyperfluid API client.
  *
  * @example
@@ -604,7 +622,10 @@ export class Hyperfluid {
   static readonly APIDecodeError = APIDecodeError;
 
   private readonly requestCtx: HyperfluidRequestContext;
+  readonly #options: HyperfluidOptions;
   private _acceptInvitation?: AcceptInvitation;
+  private _account?: Account;
+  private _agentVerdicts?: AgentVerdicts;
   private _aiAgents?: AiAgents;
   private _airflowConnections?: AirflowConnections;
   private _airflows?: Airflows;
@@ -631,9 +652,11 @@ export class Hyperfluid {
   private _crateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable?: CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable;
   private _crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers?: CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers;
   private _createInvitation?: CreateInvitation;
+  private _createInvitationLink?: CreateInvitationLink;
   private _createSignupRequest?: CreateSignupRequest;
   private _dashboards?: Dashboards;
   private _dataDocks?: DataDocks;
+  private _decisions?: Decisions;
   private _declineInvitation?: DeclineInvitation;
   private _devWorkstations?: DevWorkstations;
   private _devWorkstationsAgentChat?: DevWorkstationsAgentChat;
@@ -671,6 +694,7 @@ export class Hyperfluid {
   private _handlers?: Handlers;
   private _harbors?: Harbors;
   private _hfKeyValueCaches?: HfKeyValueCaches;
+  private _hfRabbitMqs?: HfRabbitMqs;
   private _icebergCreateIcebergDataContainer?: IcebergCreateIcebergDataContainer;
   private _icebergCreateSchema?: IcebergCreateSchema;
   private _icebergCreateTable?: IcebergCreateTable;
@@ -748,6 +772,7 @@ export class Hyperfluid {
    * unless `options` sets them.
    */
   public constructor(options: HyperfluidOptions = {}) {
+    this.#options = options;
     const token = options.apiKey ?? readEnv("HYPERFLUID_API_KEY");
     const baseUrl = options.baseURL ?? readEnv("HYPERFLUID_BASE_URL");
     if (baseUrl === undefined) {
@@ -773,10 +798,27 @@ export class Hyperfluid {
     };
   }
 
+  /** A client with the options of this one, `options` overriding them. */
+  public withOptions(options: Partial<HyperfluidOptions>): Hyperfluid {
+    return new Hyperfluid({ ...this.#options, ...options });
+  }
+
   /** The accept invitation API. */
   public get acceptInvitation(): AcceptInvitation {
     this._acceptInvitation ??= new AcceptInvitation(this.requestCtx);
     return this._acceptInvitation;
+  }
+
+  /** The account API. */
+  public get account(): Account {
+    this._account ??= new Account(this.requestCtx);
+    return this._account;
+  }
+
+  /** The agent verdicts API. */
+  public get agentVerdicts(): AgentVerdicts {
+    this._agentVerdicts ??= new AgentVerdicts(this.requestCtx);
+    return this._agentVerdicts;
   }
 
   /** The ai agents API. */
@@ -941,6 +983,12 @@ export class Hyperfluid {
     return this._createInvitation;
   }
 
+  /** The create invitation link API. */
+  public get createInvitationLink(): CreateInvitationLink {
+    this._createInvitationLink ??= new CreateInvitationLink(this.requestCtx);
+    return this._createInvitationLink;
+  }
+
   /** The create signup request API. */
   public get createSignupRequest(): CreateSignupRequest {
     this._createSignupRequest ??= new CreateSignupRequest(this.requestCtx);
@@ -957,6 +1005,12 @@ export class Hyperfluid {
   public get dataDocks(): DataDocks {
     this._dataDocks ??= new DataDocks(this.requestCtx);
     return this._dataDocks;
+  }
+
+  /** The decisions API. */
+  public get decisions(): Decisions {
+    this._decisions ??= new Decisions(this.requestCtx);
+    return this._decisions;
   }
 
   /** The decline invitation API. */
@@ -1189,6 +1243,12 @@ export class Hyperfluid {
   public get hfKeyValueCaches(): HfKeyValueCaches {
     this._hfKeyValueCaches ??= new HfKeyValueCaches(this.requestCtx);
     return this._hfKeyValueCaches;
+  }
+
+  /** The hf rabbit mqs API. */
+  public get hfRabbitMqs(): HfRabbitMqs {
+    this._hfRabbitMqs ??= new HfRabbitMqs(this.requestCtx);
+    return this._hfRabbitMqs;
   }
 
   /** The iceberg create iceberg data container API. */
@@ -1631,3 +1691,5 @@ export class Hyperfluid {
     return this._workstationTemplates;
   }
 }
+
+export default Hyperfluid;

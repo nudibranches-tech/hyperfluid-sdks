@@ -47,7 +47,7 @@ export interface SkillRegistryResponse {
    * system context.
    */
   rootDoc?: string | null | undefined;
-  scope: SkillRegistryScopeDto;
+  scope: SkillRegistryScopeDto | (string & {});
   skills: SkillResponse[];
   updatedAt?: Date | null | undefined;
 }

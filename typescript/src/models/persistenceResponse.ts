@@ -7,7 +7,7 @@ import {
 } from "./persistenceAccess.js";
 /** One persistent volume attached to the container, as returned to the UI. */
 export interface PersistenceResponse {
-  access: PersistenceAccess;
+  access: PersistenceAccess | (string & {});
   mountPath: string;
   name: string;
   size: string;

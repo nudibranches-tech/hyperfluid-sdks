@@ -28,7 +28,7 @@ export interface WorkstationAgentRequestLog {
   /** What the user asked, truncated to [`MAX_RECORDED_PROMPT_CHARS`]. */
   content: string;
   contentTruncated: boolean;
-  kind: AgentRequestKind;
+  kind: AgentRequestKind | (string & {});
   /** `providerID/modelID` the turn was sent to. */
   model?: string | null | undefined;
   /**

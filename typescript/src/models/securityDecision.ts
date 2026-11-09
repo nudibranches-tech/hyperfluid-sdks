@@ -5,17 +5,15 @@ export const SecurityDecision = {
   Allow: "allow",
   Deny: "deny",
 } as const;
-export type SecurityDecision =
-  | (typeof SecurityDecision)[keyof typeof SecurityDecision]
-  | (string & {});
+export type SecurityDecision = (typeof SecurityDecision)[keyof typeof SecurityDecision];
 
 /** Converts `SecurityDecision` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SecurityDecisionSerializer = {
   parse(json: any, path = "$"): SecurityDecision {
-    return decodeString(json, path);
+    return decodeString(json, path) as SecurityDecision;
   },
 
-  serialize(value: SecurityDecision): any {
+  serialize(value: SecurityDecision | (string & {})): any {
     return value;
   },
 };

@@ -17,7 +17,7 @@ export interface TestOciLoginResponse {
    * request anonymously; `false` for any structured login failure.
    */
   ok: boolean;
-  verdict?: TestOciLoginVerdict | null | undefined;
+  verdict?: (TestOciLoginVerdict | (string & {})) | null | undefined;
 }
 
 /** Converts `TestOciLoginResponse` values from (`parse`) and to (`serialize`) their JSON form. */

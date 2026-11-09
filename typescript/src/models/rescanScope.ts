@@ -9,15 +9,15 @@ export const RescanScope = {
   Workload: "workload",
   Organization: "organization",
 } as const;
-export type RescanScope = (typeof RescanScope)[keyof typeof RescanScope] | (string & {});
+export type RescanScope = (typeof RescanScope)[keyof typeof RescanScope];
 
 /** Converts `RescanScope` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RescanScopeSerializer = {
   parse(json: any, path = "$"): RescanScope {
-    return decodeString(json, path);
+    return decodeString(json, path) as RescanScope;
   },
 
-  serialize(value: RescanScope): any {
+  serialize(value: RescanScope | (string & {})): any {
     return value;
   },
 };

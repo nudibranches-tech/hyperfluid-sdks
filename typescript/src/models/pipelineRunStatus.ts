@@ -8,16 +8,15 @@ export const PipelineRunStatus = {
   Failed: "failed",
 } as const;
 export type PipelineRunStatus =
-  | (typeof PipelineRunStatus)[keyof typeof PipelineRunStatus]
-  | (string & {});
+  (typeof PipelineRunStatus)[keyof typeof PipelineRunStatus];
 
 /** Converts `PipelineRunStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PipelineRunStatusSerializer = {
   parse(json: any, path = "$"): PipelineRunStatus {
-    return decodeString(json, path);
+    return decodeString(json, path) as PipelineRunStatus;
   },
 
-  serialize(value: PipelineRunStatus): any {
+  serialize(value: PipelineRunStatus | (string & {})): any {
     return value;
   },
 };

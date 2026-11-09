@@ -8,16 +8,15 @@ export const ArchiveOperationStatus = {
   Failed: "failed",
 } as const;
 export type ArchiveOperationStatus =
-  | (typeof ArchiveOperationStatus)[keyof typeof ArchiveOperationStatus]
-  | (string & {});
+  (typeof ArchiveOperationStatus)[keyof typeof ArchiveOperationStatus];
 
 /** Converts `ArchiveOperationStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ArchiveOperationStatusSerializer = {
   parse(json: any, path = "$"): ArchiveOperationStatus {
-    return decodeString(json, path);
+    return decodeString(json, path) as ArchiveOperationStatus;
   },
 
-  serialize(value: ArchiveOperationStatus): any {
+  serialize(value: ArchiveOperationStatus | (string & {})): any {
     return value;
   },
 };

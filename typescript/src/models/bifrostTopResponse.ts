@@ -6,9 +6,9 @@ import { type MetricsRange, MetricsRangeSerializer } from "./metricsRange.js";
 import { type TopDimension, TopDimensionSerializer } from "./topDimension.js";
 
 export interface BifrostTopResponse {
-  dimension: TopDimension;
+  dimension: TopDimension | (string & {});
   end: number;
-  range: MetricsRange;
+  range: MetricsRange | (string & {});
   rows: BifrostTopRowDto[];
   start: number;
 }

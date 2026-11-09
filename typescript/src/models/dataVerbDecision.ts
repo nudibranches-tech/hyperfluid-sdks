@@ -6,8 +6,8 @@ import { type RefusalReason, RefusalReasonSerializer } from "./refusalReason.js"
 /** Whether the caller may exercise one verb on a table, and why not. */
 export interface DataVerbDecision {
   allowed: boolean;
-  reasons: RefusalReason[];
-  verb: DataVerb;
+  reasons: (RefusalReason | (string & {}))[];
+  verb: DataVerb | (string & {});
 }
 
 /** Converts `DataVerbDecision` values from (`parse`) and to (`serialize`) their JSON form. */

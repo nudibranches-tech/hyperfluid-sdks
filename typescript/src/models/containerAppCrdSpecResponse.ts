@@ -151,8 +151,8 @@ export interface ContainerAppCrdSpecResponse {
    */
   ports: ContainerAppPortResponse[];
   replicas: number;
-  resourceMode: ResourceMode;
-  resourceTier?: ResourceTier | null | undefined;
+  resourceMode: ResourceMode | (string & {});
+  resourceTier?: (ResourceTier | (string & {})) | null | undefined;
   /**
    * Opaque concurrency token for this object's **spec**, to be round-tripped
    * verbatim as `resource_version` in PATCH requests; the server returns 409

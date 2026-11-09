@@ -11,7 +11,7 @@ export interface TestImagePullFailure {
   code: string;
   /** Human-readable detail, mostly for surfacing in the UI. */
   message: string;
-  reason: TestImagePullFailureReason;
+  reason: TestImagePullFailureReason | (string & {});
   /** Registry host the request was made against. */
   registry: string;
   /** Repository portion of the reference. */

@@ -1,10 +1,15 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeInteger, decodeObject, decodePath, decodeString } from "../decode.js";
+import {
+  type DecisionServingConfig,
+  DecisionServingConfigSerializer,
+} from "./decisionServingConfig.js";
 import { type ModelRuntime, ModelRuntimeSerializer } from "./modelRuntime.js";
 import { type ModelType, ModelTypeSerializer } from "./modelType.js";
 
 export interface CreateModelServingRequest {
+  decision?: DecisionServingConfig | null | undefined;
   /** Human-readable display name */
   displayName: string;
   /** GPU count */
@@ -25,6 +30,7 @@ export const CreateModelServingRequestSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "decision",
         "display_name",
         "gpu",
         "max_model_len",
@@ -33,6 +39,13 @@ export const CreateModelServingRequestSerializer = {
         "model_type",
         "runtime",
       ]),
+      decision:
+        json["decision"] != null
+          ? DecisionServingConfigSerializer.parse(
+              json["decision"],
+              decodePath(path, "decision")
+            )
+          : json["decision"],
       displayName: decodeString(json["display_name"], path, "display_name"),
       gpu: json["gpu"] != null ? decodeInteger(json["gpu"], path, "gpu") : undefined,
       maxModelLen:
@@ -53,6 +66,7 @@ export const CreateModelServingRequestSerializer = {
   serialize(value: CreateModelServingRequest): any {
     return {
       ...extraProperties(value, [
+        "decision",
         "displayName",
         "gpu",
         "maxModelLen",
@@ -61,6 +75,10 @@ export const CreateModelServingRequestSerializer = {
         "modelType",
         "runtime",
       ]),
+      decision:
+        value.decision != null
+          ? DecisionServingConfigSerializer.serialize(value.decision)
+          : value.decision,
       display_name: value.displayName,
       gpu: value.gpu,
       max_model_len: value.maxModelLen,

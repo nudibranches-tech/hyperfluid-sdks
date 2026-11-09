@@ -7,16 +7,15 @@ export const WorkstationTemplateScopeDto = {
   User: "user",
 } as const;
 export type WorkstationTemplateScopeDto =
-  | (typeof WorkstationTemplateScopeDto)[keyof typeof WorkstationTemplateScopeDto]
-  | (string & {});
+  (typeof WorkstationTemplateScopeDto)[keyof typeof WorkstationTemplateScopeDto];
 
 /** Converts `WorkstationTemplateScopeDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const WorkstationTemplateScopeDtoSerializer = {
   parse(json: any, path = "$"): WorkstationTemplateScopeDto {
-    return decodeString(json, path);
+    return decodeString(json, path) as WorkstationTemplateScopeDto;
   },
 
-  serialize(value: WorkstationTemplateScopeDto): any {
+  serialize(value: WorkstationTemplateScopeDto | (string & {})): any {
     return value;
   },
 };

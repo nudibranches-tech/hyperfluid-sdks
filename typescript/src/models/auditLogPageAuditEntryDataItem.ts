@@ -16,7 +16,7 @@ import { type AuditLogEvent, AuditLogEventSerializer } from "./auditLogEvent.js"
 export interface AuditLogPageAuditEntryDataItem {
   /** The OPA operation for an event (`GetObject`, …); `None` for a query row. */
   action?: string | null | undefined;
-  actorKind: AuditActorKind;
+  actorKind: AuditActorKind | (string & {});
   /** Overall verdict; `None` when no boolean decision contributed one (filter-only). */
   allow?: boolean | null | undefined;
   /** `context.source` — the client that submitted the query (`trino-cli`, `bifrost`, …). */
@@ -47,7 +47,7 @@ export interface AuditLogPageAuditEntryDataItem {
   ingestedAt?: Date | null | undefined;
   inputBytes?: number | null | undefined;
   inputRows?: number | null | undefined;
-  kind: AuditEntryKind;
+  kind: AuditEntryKind | (string & {});
   oauthId: string;
   /**
    * Always the row's real org, projected on every branch of the union — including on the

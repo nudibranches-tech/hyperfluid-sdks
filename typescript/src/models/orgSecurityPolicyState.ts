@@ -8,7 +8,7 @@ import {
 } from "./securityPolicyValue.js";
 
 export interface OrgSecurityPolicyState {
-  policy: SecurityPolicy;
+  policy: SecurityPolicy | (string & {});
   value: SecurityPolicyValue;
 }
 

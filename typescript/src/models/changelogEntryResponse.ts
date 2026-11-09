@@ -9,6 +9,11 @@ import { decodeBoolean, decodeDateTime, decodeObject, decodeString } from "../de
  */
 export interface ChangelogEntryResponse {
   /**
+   * Whether the calling user has already read this entry, on any browser.
+   * Always false for a service account, which has no read state.
+   */
+  acknowledged: boolean;
+  /**
    * False for entries that belong in the history without popping the
    * what's-new dialog (a small patch note).
    */
@@ -30,6 +35,7 @@ export const ChangelogEntryResponseSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "acknowledged",
         "announce",
         "body_markdown",
         "id",
@@ -37,6 +43,7 @@ export const ChangelogEntryResponseSerializer = {
         "title",
         "version",
       ]),
+      acknowledged: decodeBoolean(json["acknowledged"], path, "acknowledged"),
       announce: decodeBoolean(json["announce"], path, "announce"),
       bodyMarkdown: decodeString(json["body_markdown"], path, "body_markdown"),
       id: decodeString(json["id"], path, "id"),
@@ -49,6 +56,7 @@ export const ChangelogEntryResponseSerializer = {
   serialize(value: ChangelogEntryResponse): any {
     return {
       ...extraProperties(value, [
+        "acknowledged",
         "announce",
         "bodyMarkdown",
         "id",
@@ -56,6 +64,7 @@ export const ChangelogEntryResponseSerializer = {
         "title",
         "version",
       ]),
+      acknowledged: value.acknowledged,
       announce: value.announce,
       body_markdown: value.bodyMarkdown,
       id: value.id,

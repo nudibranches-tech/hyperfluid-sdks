@@ -14,7 +14,7 @@ export interface NotificationChannelDto {
   createdAt: Date;
   enabled: boolean;
   id: string;
-  kind: ChannelKind;
+  kind: ChannelKind | (string & {});
   name: string;
   /** Email channels only. Empty means "the organization's admins". */
   recipients: string[];

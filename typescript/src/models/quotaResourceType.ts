@@ -14,16 +14,15 @@ export const QuotaResourceType = {
   VirtualMachine: "virtual_machine",
 } as const;
 export type QuotaResourceType =
-  | (typeof QuotaResourceType)[keyof typeof QuotaResourceType]
-  | (string & {});
+  (typeof QuotaResourceType)[keyof typeof QuotaResourceType];
 
 /** Converts `QuotaResourceType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const QuotaResourceTypeSerializer = {
   parse(json: any, path = "$"): QuotaResourceType {
-    return decodeString(json, path);
+    return decodeString(json, path) as QuotaResourceType;
   },
 
-  serialize(value: QuotaResourceType): any {
+  serialize(value: QuotaResourceType | (string & {})): any {
     return value;
   },
 };

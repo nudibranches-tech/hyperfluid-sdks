@@ -19,7 +19,7 @@ import {
  */
 export interface PipelineFieldReferenceCredentialVariant {
   kind: "credential";
-  location: CredentialLocation;
+  location: CredentialLocation | (string & {});
 }
 
 /** Converts `PipelineFieldReferenceCredentialVariant` values from (`parse`) and to (`serialize`) their JSON form. */
