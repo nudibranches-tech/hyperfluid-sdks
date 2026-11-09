@@ -15,7 +15,7 @@ class SharedModelsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"cpu\":\"sample\",\"gpu\":-2147483648,\"kind\":\"sample\",\"memory\":\"sample\",\"model_type\":\"sample\",\"name\":\"sample\",\"phase\":\"sample\",\"runtime\":\"sample\"}]");
+                        "[{\"cpu\":\"sample\",\"gpu\":-123456789,\"kind\":\"sample\",\"memory\":\"sample\",\"model_type\":\"sample\",\"name\":\"sample\",\"phase\":\"sample\",\"runtime\":\"sample\"}]");
         mock.client.sharedModels().list();
         assertEquals(List.of("GET /api/v1/shared-models"), mock.requests);
     }
@@ -26,7 +26,7 @@ class SharedModelsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"cpu\":\"sample\",\"gpu\":-2147483648,\"kind\":\"sample\",\"memory\":\"sample\",\"model_type\":\"sample\",\"name\":\"sample\",\"phase\":\"sample\",\"runtime\":\"sample\"}");
+                        "{\"cpu\":\"sample\",\"gpu\":-123456789,\"kind\":\"sample\",\"memory\":\"sample\",\"model_type\":\"sample\",\"name\":\"sample\",\"phase\":\"sample\",\"runtime\":\"sample\"}");
         mock.client.sharedModels().retrieve("name");
         assertEquals(List.of("GET /api/v1/shared-models/name"), mock.requests);
     }

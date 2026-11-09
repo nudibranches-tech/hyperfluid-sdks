@@ -29,6 +29,8 @@ public final class WorkloadSecurity {
     private final HyperfluidHttpClient client;
     private final WithRawResponse withRawResponse;
 
+    private final WorkloadSecurityCvePolicies cvePolicies;
+
     private final WorkloadSecuritySettings settings;
 
     private final WorkloadSecurityWorkloads workloads;
@@ -42,6 +44,8 @@ public final class WorkloadSecurity {
         this.client = client;
         this.withRawResponse = new WithRawResponse();
 
+        this.cvePolicies = new WorkloadSecurityCvePolicies(client);
+
         this.settings = new WorkloadSecuritySettings(client);
 
         this.workloads = new WorkloadSecurityWorkloads(client);
@@ -54,6 +58,15 @@ public final class WorkloadSecurity {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code cve_policies} operations.
+     *
+     * @return the operations
+     */
+    public WorkloadSecurityCvePolicies cvePolicies() {
+        return cvePolicies;
     }
 
     /**
@@ -484,6 +497,15 @@ public final class WorkloadSecurity {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code cve_policies} operations.
+         *
+         * @return the operations
+         */
+        public WorkloadSecurityCvePolicies.WithRawResponse cvePolicies() {
+            return WorkloadSecurity.this.cvePolicies.withRawResponse();
+        }
 
         /**
          * The {@code settings} operations.

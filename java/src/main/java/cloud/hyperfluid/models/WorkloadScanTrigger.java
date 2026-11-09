@@ -35,11 +35,16 @@ public final class WorkloadScanTrigger implements ToQueryParam {
     public static final WorkloadScanTrigger MANUAL =
             new WorkloadScanTrigger("manual", Value.MANUAL);
 
+    /** The value {@code "db_update"}. */
+    public static final WorkloadScanTrigger DB_UPDATE =
+            new WorkloadScanTrigger("db_update", Value.DB_UPDATE);
+
     private static final Map<String, WorkloadScanTrigger> constants =
             Map.ofEntries(
                     Map.entry("first_sight", FIRST_SIGHT),
                     Map.entry("scheduled", SCHEDULED),
-                    Map.entry("manual", MANUAL));
+                    Map.entry("manual", MANUAL),
+                    Map.entry("db_update", DB_UPDATE));
 
     private final String value;
     private final Value variant;
@@ -132,7 +137,9 @@ public final class WorkloadScanTrigger implements ToQueryParam {
         /** The {@code SCHEDULED} constant. */
         SCHEDULED,
         /** The {@code MANUAL} constant. */
-        MANUAL
+        MANUAL,
+        /** The {@code DB_UPDATE} constant. */
+        DB_UPDATE
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -143,6 +150,8 @@ public final class WorkloadScanTrigger implements ToQueryParam {
         SCHEDULED,
         /** The {@code MANUAL} constant. */
         MANUAL,
+        /** The {@code DB_UPDATE} constant. */
+        DB_UPDATE,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

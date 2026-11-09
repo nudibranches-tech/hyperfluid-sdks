@@ -25,8 +25,9 @@ import java.util.UUID;
  * An invitation row as returned to API callers.
  *
  * <p>The token itself is deliberately absent: only its SHA-256 hash is persisted (<code>token_hash
- * </code>), and the raw token is delivered to the invitee by email. This keeps the org-viewer-gated
- * list endpoint from ever exposing a usable token.
+ * </code>), and the raw token only ever leaves the console once, by email or in the response that
+ * generated a link. This keeps the org-viewer-gated list endpoint from ever exposing a usable
+ * token.
  *
  * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
  */
@@ -40,6 +41,9 @@ public final class OrganizationInvitation {
     @JsonProperty("created_at")
     private OffsetDateTime createdAt;
 
+    @JsonProperty("delivery")
+    private InvitationDelivery delivery;
+
     @JsonProperty("email")
     private String email;
 
@@ -52,6 +56,14 @@ public final class OrganizationInvitation {
     @JsonProperty("invited_by")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<UUID> invitedBy = JsonField.missing();
+
+    @JsonProperty("link_generated_at")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffsetDateTime> linkGeneratedAt = JsonField.missing();
+
+    @JsonProperty("link_generated_by")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> linkGeneratedBy = JsonField.missing();
 
     @JsonProperty("organization_id")
     private UUID organizationId;
@@ -73,10 +85,13 @@ public final class OrganizationInvitation {
 
     private OrganizationInvitation(Builder builder) {
         this.createdAt = builder.createdAt;
+        this.delivery = builder.delivery;
         this.email = builder.email;
         this.expiresAt = builder.expiresAt;
         this.id = builder.id;
         this.invitedBy = builder.invitedBy;
+        this.linkGeneratedAt = builder.linkGeneratedAt;
+        this.linkGeneratedBy = builder.linkGeneratedBy;
         this.organizationId = builder.organizationId;
         this.respondedAt = builder.respondedAt;
         this.roleId = builder.roleId;
@@ -101,10 +116,13 @@ public final class OrganizationInvitation {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.createdAt = createdAt;
+        builder.delivery = delivery;
         builder.email = email;
         builder.expiresAt = expiresAt;
         builder.id = id;
         builder.invitedBy = invitedBy;
+        builder.linkGeneratedAt = linkGeneratedAt;
+        builder.linkGeneratedBy = linkGeneratedBy;
         builder.organizationId = organizationId;
         builder.respondedAt = respondedAt;
         builder.roleId = roleId;
@@ -120,6 +138,15 @@ public final class OrganizationInvitation {
      */
     public OffsetDateTime createdAt() {
         return Utils.required(createdAt, "created_at");
+    }
+
+    /**
+     * The {@code delivery} property.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<InvitationDelivery> delivery() {
+        return Optional.ofNullable(delivery);
     }
 
     /**
@@ -157,6 +184,25 @@ public final class OrganizationInvitation {
      */
     public Optional<UUID> invitedBy() {
         return invitedBy.asOptional();
+    }
+
+    /**
+     * When a shareable link was last generated for this invitation.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffsetDateTime> linkGeneratedAt() {
+        return linkGeneratedAt.asOptional();
+    }
+
+    /**
+     * Who last generated a shareable link: the console user's email, or the platform label for
+     * owner invitations (the admin is logged by the cockpit).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> linkGeneratedBy() {
+        return linkGeneratedBy.asOptional();
     }
 
     /**
@@ -224,10 +270,13 @@ public final class OrganizationInvitation {
         }
         OrganizationInvitation that = (OrganizationInvitation) o;
         return Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(delivery, that.delivery)
                 && Objects.equals(email, that.email)
                 && Objects.equals(expiresAt, that.expiresAt)
                 && Objects.equals(id, that.id)
                 && Objects.equals(invitedBy, that.invitedBy)
+                && Objects.equals(linkGeneratedAt, that.linkGeneratedAt)
+                && Objects.equals(linkGeneratedBy, that.linkGeneratedBy)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(respondedAt, that.respondedAt)
                 && Objects.equals(roleId, that.roleId)
@@ -239,10 +288,13 @@ public final class OrganizationInvitation {
     public int hashCode() {
         return Objects.hash(
                 createdAt,
+                delivery,
                 email,
                 expiresAt,
                 id,
                 invitedBy,
+                linkGeneratedAt,
+                linkGeneratedBy,
                 organizationId,
                 respondedAt,
                 roleId,
@@ -255,6 +307,8 @@ public final class OrganizationInvitation {
         return "OrganizationInvitation{"
                 + "createdAt="
                 + createdAt
+                + ", delivery="
+                + delivery
                 + ", email="
                 + email
                 + ", expiresAt="
@@ -263,6 +317,10 @@ public final class OrganizationInvitation {
                 + id
                 + ", invitedBy="
                 + invitedBy
+                + ", linkGeneratedAt="
+                + linkGeneratedAt
+                + ", linkGeneratedBy="
+                + linkGeneratedBy
                 + ", organizationId="
                 + organizationId
                 + ", respondedAt="
@@ -279,10 +337,13 @@ public final class OrganizationInvitation {
     /** Builds {@link OrganizationInvitation}. */
     public static final class Builder {
         private OffsetDateTime createdAt;
+        private InvitationDelivery delivery;
         private String email;
         private OffsetDateTime expiresAt;
         private UUID id;
         private JsonField<UUID> invitedBy = JsonField.missing();
+        private JsonField<OffsetDateTime> linkGeneratedAt = JsonField.missing();
+        private JsonField<String> linkGeneratedBy = JsonField.missing();
         private UUID organizationId;
         private JsonField<OffsetDateTime> respondedAt = JsonField.missing();
         private JsonField<UUID> roleId = JsonField.missing();
@@ -299,6 +360,17 @@ public final class OrganizationInvitation {
          */
         public Builder createdAt(OffsetDateTime createdAt) {
             this.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * The {@code delivery} property.
+         *
+         * @param delivery the value
+         * @return this builder
+         */
+        public Builder delivery(InvitationDelivery delivery) {
+            this.delivery = delivery;
             return this;
         }
 
@@ -344,6 +416,29 @@ public final class OrganizationInvitation {
          */
         public Builder invitedBy(UUID invitedBy) {
             this.invitedBy = JsonField.ofNullable(invitedBy);
+            return this;
+        }
+
+        /**
+         * When a shareable link was last generated for this invitation.
+         *
+         * @param linkGeneratedAt the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder linkGeneratedAt(OffsetDateTime linkGeneratedAt) {
+            this.linkGeneratedAt = JsonField.ofNullable(linkGeneratedAt);
+            return this;
+        }
+
+        /**
+         * Who last generated a shareable link: the console user's email, or the platform label for
+         * owner invitations (the admin is logged by the cockpit).
+         *
+         * @param linkGeneratedBy the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder linkGeneratedBy(String linkGeneratedBy) {
+            this.linkGeneratedBy = JsonField.ofNullable(linkGeneratedBy);
             return this;
         }
 

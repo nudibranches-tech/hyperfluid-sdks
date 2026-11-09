@@ -27,6 +27,9 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class ApiErrorBody {
+    @JsonProperty("error")
+    private Object error;
+
     @JsonProperty("errors")
     private Object errors;
 
@@ -51,6 +54,7 @@ public final class ApiErrorBody {
     private ApiErrorBody() {}
 
     private ApiErrorBody(Builder builder) {
+        this.error = builder.error;
         this.errors = builder.errors;
         this.message = builder.message;
         this.organizationId = builder.organizationId;
@@ -75,6 +79,7 @@ public final class ApiErrorBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.error = error;
         builder.errors = errors;
         builder.message = message;
         builder.organizationId = organizationId;
@@ -82,6 +87,16 @@ public final class ApiErrorBody {
         builder.resource = resource;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The reason, on a surface that answers <code>{"error":{"type","message"}}</code> or <code>
+     * {"error":".."}</code>
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Object> error() {
+        return Optional.ofNullable(error);
     }
 
     /**
@@ -157,7 +172,8 @@ public final class ApiErrorBody {
             return false;
         }
         ApiErrorBody that = (ApiErrorBody) o;
-        return Objects.equals(errors, that.errors)
+        return Objects.equals(error, that.error)
+                && Objects.equals(errors, that.errors)
                 && Objects.equals(message, that.message)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(requiredPermission, that.requiredPermission)
@@ -168,6 +184,7 @@ public final class ApiErrorBody {
     @Override
     public int hashCode() {
         return Objects.hash(
+                error,
                 errors,
                 message,
                 organizationId,
@@ -179,7 +196,9 @@ public final class ApiErrorBody {
     @Override
     public String toString() {
         return "ApiErrorBody{"
-                + "errors="
+                + "error="
+                + error
+                + ", errors="
                 + errors
                 + ", message="
                 + message
@@ -196,6 +215,7 @@ public final class ApiErrorBody {
 
     /** Builds {@link ApiErrorBody}. */
     public static final class Builder {
+        private Object error;
         private Object errors;
         private JsonField<String> message = JsonField.missing();
         private JsonField<String> organizationId = JsonField.missing();
@@ -204,6 +224,18 @@ public final class ApiErrorBody {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The reason, on a surface that answers <code>{"error":{"type","message"}}</code> or <code>
+         * {"error":".."}</code>
+         *
+         * @param error the value
+         * @return this builder
+         */
+        public Builder error(Object error) {
+            this.error = error;
+            return this;
+        }
 
         /**
          * Validation detail of a 422: a string or a map of field errors

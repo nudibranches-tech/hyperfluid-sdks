@@ -55,6 +55,9 @@ public final class ManagedPostgresqlCrdSpecResponse {
     @JsonProperty("has_backup")
     private Boolean hasBackup;
 
+    @JsonProperty("has_backup_target")
+    private Boolean hasBackupTarget;
+
     @JsonProperty("has_pooler")
     private Boolean hasPooler;
 
@@ -68,6 +71,9 @@ public final class ManagedPostgresqlCrdSpecResponse {
     @JsonProperty("memory_request")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> memoryRequest = JsonField.missing();
+
+    @JsonProperty("platform_placed")
+    private Boolean platformPlaced;
 
     @JsonProperty("storage_class")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -92,10 +98,12 @@ public final class ManagedPostgresqlCrdSpecResponse {
         this.engine = builder.engine;
         this.exposeToInternet = builder.exposeToInternet;
         this.hasBackup = builder.hasBackup;
+        this.hasBackupTarget = builder.hasBackupTarget;
         this.hasPooler = builder.hasPooler;
         this.instances = builder.instances;
         this.memoryLimit = builder.memoryLimit;
         this.memoryRequest = builder.memoryRequest;
+        this.platformPlaced = builder.platformPlaced;
         this.storageClass = builder.storageClass;
         this.storageSize = builder.storageSize;
         this.version = builder.version;
@@ -126,10 +134,12 @@ public final class ManagedPostgresqlCrdSpecResponse {
         builder.engine = engine;
         builder.exposeToInternet = exposeToInternet;
         builder.hasBackup = hasBackup;
+        builder.hasBackupTarget = hasBackupTarget;
         builder.hasPooler = hasPooler;
         builder.instances = instances;
         builder.memoryLimit = memoryLimit;
         builder.memoryRequest = memoryRequest;
+        builder.platformPlaced = platformPlaced;
         builder.storageClass = storageClass;
         builder.storageSize = storageSize;
         builder.version = version;
@@ -210,6 +220,16 @@ public final class ManagedPostgresqlCrdSpecResponse {
     }
 
     /**
+     * Whether the database archives somewhere: its <code>spec.backupTarget</code>, or the target
+     * the platform placed it on. Without one, no backup can run.
+     *
+     * @return the value, never null
+     */
+    public Boolean hasBackupTarget() {
+        return Utils.required(hasBackupTarget, "has_backup_target");
+    }
+
+    /**
      * The {@code has_pooler} property.
      *
      * @return the value, never null
@@ -243,6 +263,16 @@ public final class ManagedPostgresqlCrdSpecResponse {
      */
     public Optional<String> memoryRequest() {
         return memoryRequest.asOptional();
+    }
+
+    /**
+     * The platform chooses its backup target (<code>spec.backupPlacement:
+     * platform</code>), whether or not it has placed it on one yet.
+     *
+     * @return the value, never null
+     */
+    public Boolean platformPlaced() {
+        return Utils.required(platformPlaced, "platform_placed");
     }
 
     /**
@@ -308,10 +338,12 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 && Objects.equals(engine, that.engine)
                 && Objects.equals(exposeToInternet, that.exposeToInternet)
                 && Objects.equals(hasBackup, that.hasBackup)
+                && Objects.equals(hasBackupTarget, that.hasBackupTarget)
                 && Objects.equals(hasPooler, that.hasPooler)
                 && Objects.equals(instances, that.instances)
                 && Objects.equals(memoryLimit, that.memoryLimit)
                 && Objects.equals(memoryRequest, that.memoryRequest)
+                && Objects.equals(platformPlaced, that.platformPlaced)
                 && Objects.equals(storageClass, that.storageClass)
                 && Objects.equals(storageSize, that.storageSize)
                 && Objects.equals(version, that.version)
@@ -329,10 +361,12 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 engine,
                 exposeToInternet,
                 hasBackup,
+                hasBackupTarget,
                 hasPooler,
                 instances,
                 memoryLimit,
                 memoryRequest,
+                platformPlaced,
                 storageClass,
                 storageSize,
                 version,
@@ -358,6 +392,8 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 + exposeToInternet
                 + ", hasBackup="
                 + hasBackup
+                + ", hasBackupTarget="
+                + hasBackupTarget
                 + ", hasPooler="
                 + hasPooler
                 + ", instances="
@@ -366,6 +402,8 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 + memoryLimit
                 + ", memoryRequest="
                 + memoryRequest
+                + ", platformPlaced="
+                + platformPlaced
                 + ", storageClass="
                 + storageClass
                 + ", storageSize="
@@ -387,10 +425,12 @@ public final class ManagedPostgresqlCrdSpecResponse {
         private String engine;
         private Boolean exposeToInternet;
         private Boolean hasBackup;
+        private Boolean hasBackupTarget;
         private Boolean hasPooler;
         private Integer instances;
         private JsonField<String> memoryLimit = JsonField.missing();
         private JsonField<String> memoryRequest = JsonField.missing();
+        private Boolean platformPlaced;
         private JsonField<String> storageClass = JsonField.missing();
         private String storageSize;
         private String version;
@@ -487,6 +527,18 @@ public final class ManagedPostgresqlCrdSpecResponse {
         }
 
         /**
+         * Whether the database archives somewhere: its <code>spec.backupTarget</code>, or the
+         * target the platform placed it on. Without one, no backup can run.
+         *
+         * @param hasBackupTarget the value
+         * @return this builder
+         */
+        public Builder hasBackupTarget(Boolean hasBackupTarget) {
+            this.hasBackupTarget = hasBackupTarget;
+            return this;
+        }
+
+        /**
          * The {@code has_pooler} property.
          *
          * @param hasPooler the value
@@ -527,6 +579,18 @@ public final class ManagedPostgresqlCrdSpecResponse {
          */
         public Builder memoryRequest(String memoryRequest) {
             this.memoryRequest = JsonField.ofNullable(memoryRequest);
+            return this;
+        }
+
+        /**
+         * The platform chooses its backup target (<code>spec.backupPlacement:
+         * platform</code>), whether or not it has placed it on one yet.
+         *
+         * @param platformPlaced the value
+         * @return this builder
+         */
+        public Builder platformPlaced(Boolean platformPlaced) {
+            this.platformPlaced = platformPlaced;
             return this;
         }
 
@@ -608,8 +672,10 @@ public final class ManagedPostgresqlCrdSpecResponse {
             Utils.checkRequired(engine, "engine");
             Utils.checkRequired(exposeToInternet, "expose_to_internet");
             Utils.checkRequired(hasBackup, "has_backup");
+            Utils.checkRequired(hasBackupTarget, "has_backup_target");
             Utils.checkRequired(hasPooler, "has_pooler");
             Utils.checkRequired(instances, "instances");
+            Utils.checkRequired(platformPlaced, "platform_placed");
             Utils.checkRequired(storageSize, "storage_size");
             Utils.checkRequired(version, "version");
             return new ManagedPostgresqlCrdSpecResponse(this);

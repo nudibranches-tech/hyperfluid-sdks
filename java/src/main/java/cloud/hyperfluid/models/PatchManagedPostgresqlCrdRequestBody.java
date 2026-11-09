@@ -30,6 +30,10 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class PatchManagedPostgresqlCrdRequestBody {
+    @JsonProperty("backup_placement")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<BackupPlacement> backupPlacement = JsonField.missing();
+
     @JsonProperty("backup_policy")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<BackupPolicy> backupPolicy = JsonField.missing();
@@ -71,6 +75,7 @@ public final class PatchManagedPostgresqlCrdRequestBody {
     private PatchManagedPostgresqlCrdRequestBody() {}
 
     private PatchManagedPostgresqlCrdRequestBody(Builder builder) {
+        this.backupPlacement = builder.backupPlacement;
         this.backupPolicy = builder.backupPolicy;
         this.backupTargetId = builder.backupTargetId;
         this.configuration = builder.configuration;
@@ -99,6 +104,7 @@ public final class PatchManagedPostgresqlCrdRequestBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.backupPlacement = backupPlacement;
         builder.backupPolicy = backupPolicy;
         builder.backupTargetId = backupTargetId;
         builder.configuration = configuration;
@@ -113,6 +119,15 @@ public final class PatchManagedPostgresqlCrdRequestBody {
     }
 
     /**
+     * The {@code backup_placement} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<BackupPlacement> backupPlacement() {
+        return backupPlacement.asOptional();
+    }
+
+    /**
      * The {@code backup_policy} property.
      *
      * @return the value, empty when unset or null
@@ -122,8 +137,10 @@ public final class PatchManagedPostgresqlCrdRequestBody {
     }
 
     /**
-     * Attach or change the backup target (by id). Enables on-demand backups on a previously
-     * target-less database. <code>None</code> leaves the current target unchanged.
+     * Attach a backup target (by id) to a database that has none yet, which enables its backups.
+     * Refused with 409 once it archives somewhere: moving it would strand its backups on the old
+     * target. Re-sending the current target is a no-op. <code>None</code> leaves the current target
+     * unchanged.
      *
      * @return the value, empty when unset or null
      */
@@ -223,7 +240,8 @@ public final class PatchManagedPostgresqlCrdRequestBody {
             return false;
         }
         PatchManagedPostgresqlCrdRequestBody that = (PatchManagedPostgresqlCrdRequestBody) o;
-        return Objects.equals(backupPolicy, that.backupPolicy)
+        return Objects.equals(backupPlacement, that.backupPlacement)
+                && Objects.equals(backupPolicy, that.backupPolicy)
                 && Objects.equals(backupTargetId, that.backupTargetId)
                 && Objects.equals(configuration, that.configuration)
                 && Objects.equals(description, that.description)
@@ -238,6 +256,7 @@ public final class PatchManagedPostgresqlCrdRequestBody {
     @Override
     public int hashCode() {
         return Objects.hash(
+                backupPlacement,
                 backupPolicy,
                 backupTargetId,
                 configuration,
@@ -253,7 +272,9 @@ public final class PatchManagedPostgresqlCrdRequestBody {
     @Override
     public String toString() {
         return "PatchManagedPostgresqlCrdRequestBody{"
-                + "backupPolicy="
+                + "backupPlacement="
+                + backupPlacement
+                + ", backupPolicy="
                 + backupPolicy
                 + ", backupTargetId="
                 + backupTargetId
@@ -278,6 +299,7 @@ public final class PatchManagedPostgresqlCrdRequestBody {
 
     /** Builds {@link PatchManagedPostgresqlCrdRequestBody}. */
     public static final class Builder {
+        private JsonField<BackupPlacement> backupPlacement = JsonField.missing();
         private JsonField<BackupPolicy> backupPolicy = JsonField.missing();
         private JsonField<UUID> backupTargetId = JsonField.missing();
         private JsonField<Configuration> configuration = JsonField.missing();
@@ -292,6 +314,17 @@ public final class PatchManagedPostgresqlCrdRequestBody {
         private Builder() {}
 
         /**
+         * The {@code backup_placement} property.
+         *
+         * @param backupPlacement the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder backupPlacement(BackupPlacement backupPlacement) {
+            this.backupPlacement = JsonField.ofNullable(backupPlacement);
+            return this;
+        }
+
+        /**
          * The {@code backup_policy} property.
          *
          * @param backupPolicy the value, null to send an explicit {@code null}
@@ -303,8 +336,10 @@ public final class PatchManagedPostgresqlCrdRequestBody {
         }
 
         /**
-         * Attach or change the backup target (by id). Enables on-demand backups on a previously
-         * target-less database. <code>None</code> leaves the current target unchanged.
+         * Attach a backup target (by id) to a database that has none yet, which enables its
+         * backups. Refused with 409 once it archives somewhere: moving it would strand its backups
+         * on the old target. Re-sending the current target is a no-op. <code>None</code> leaves the
+         * current target unchanged.
          *
          * @param backupTargetId the value, null to send an explicit {@code null}
          * @return this builder

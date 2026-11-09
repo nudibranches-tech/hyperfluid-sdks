@@ -2,6 +2,8 @@
 package cloud.hyperfluid;
 
 import cloud.hyperfluid.api.AcceptInvitationAsync;
+import cloud.hyperfluid.api.AccountAsync;
+import cloud.hyperfluid.api.AgentVerdictsAsync;
 import cloud.hyperfluid.api.AiAgentsAsync;
 import cloud.hyperfluid.api.AirflowConnectionsAsync;
 import cloud.hyperfluid.api.AirflowsAsync;
@@ -28,9 +30,11 @@ import cloud.hyperfluid.api.ConvertersAsync;
 import cloud.hyperfluid.api.CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTableAsync;
 import cloud.hyperfluid.api.CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlersAsync;
 import cloud.hyperfluid.api.CreateInvitationAsync;
+import cloud.hyperfluid.api.CreateInvitationLinkAsync;
 import cloud.hyperfluid.api.CreateSignupRequestAsync;
 import cloud.hyperfluid.api.DashboardsAsync;
 import cloud.hyperfluid.api.DataDocksAsync;
+import cloud.hyperfluid.api.DecisionsAsync;
 import cloud.hyperfluid.api.DeclineInvitationAsync;
 import cloud.hyperfluid.api.DevWorkstationsAgentChatAsync;
 import cloud.hyperfluid.api.DevWorkstationsAiAsync;
@@ -68,6 +72,7 @@ import cloud.hyperfluid.api.GitHubRunnersAsync;
 import cloud.hyperfluid.api.HandlersAsync;
 import cloud.hyperfluid.api.HarborsAsync;
 import cloud.hyperfluid.api.HfKeyValueCachesAsync;
+import cloud.hyperfluid.api.HfRabbitMqsAsync;
 import cloud.hyperfluid.api.IcebergCreateIcebergDataContainerAsync;
 import cloud.hyperfluid.api.IcebergCreateSchemaAsync;
 import cloud.hyperfluid.api.IcebergCreateTableAsync;
@@ -149,6 +154,8 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final Hyperfluid sync;
     private final WithRawResponse withRawResponse;
     private final AcceptInvitationAsync acceptInvitation;
+    private final AccountAsync account;
+    private final AgentVerdictsAsync agentVerdicts;
     private final AiAgentsAsync aiAgents;
     private final AirflowConnectionsAsync airflowConnections;
     private final AirflowsAsync airflows;
@@ -177,9 +184,11 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlersAsync
             crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers;
     private final CreateInvitationAsync createInvitation;
+    private final CreateInvitationLinkAsync createInvitationLink;
     private final CreateSignupRequestAsync createSignupRequest;
     private final DashboardsAsync dashboards;
     private final DataDocksAsync dataDocks;
+    private final DecisionsAsync decisions;
     private final DeclineInvitationAsync declineInvitation;
     private final DevWorkstationsAsync devWorkstations;
     private final DevWorkstationsAgentChatAsync devWorkstationsAgentChat;
@@ -217,6 +226,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final HandlersAsync handlers;
     private final HarborsAsync harbors;
     private final HfKeyValueCachesAsync hfKeyValueCaches;
+    private final HfRabbitMqsAsync hfRabbitMqs;
     private final IcebergCreateIcebergDataContainerAsync icebergCreateIcebergDataContainer;
     private final IcebergCreateSchemaAsync icebergCreateSchema;
     private final IcebergCreateTableAsync icebergCreateTable;
@@ -293,6 +303,8 @@ public final class HyperfluidAsync implements AutoCloseable {
     HyperfluidAsync(Hyperfluid sync) {
         this.sync = sync;
         this.acceptInvitation = new AcceptInvitationAsync(sync.acceptInvitation());
+        this.account = new AccountAsync(sync.account());
+        this.agentVerdicts = new AgentVerdictsAsync(sync.agentVerdicts());
         this.aiAgents = new AiAgentsAsync(sync.aiAgents());
         this.airflowConnections = new AirflowConnectionsAsync(sync.airflowConnections());
         this.airflows = new AirflowsAsync(sync.airflows());
@@ -324,9 +336,11 @@ public final class HyperfluidAsync implements AutoCloseable {
                 new CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlersAsync(
                         sync.crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers());
         this.createInvitation = new CreateInvitationAsync(sync.createInvitation());
+        this.createInvitationLink = new CreateInvitationLinkAsync(sync.createInvitationLink());
         this.createSignupRequest = new CreateSignupRequestAsync(sync.createSignupRequest());
         this.dashboards = new DashboardsAsync(sync.dashboards());
         this.dataDocks = new DataDocksAsync(sync.dataDocks());
+        this.decisions = new DecisionsAsync(sync.decisions());
         this.declineInvitation = new DeclineInvitationAsync(sync.declineInvitation());
         this.devWorkstations = new DevWorkstationsAsync(sync.devWorkstations());
         this.devWorkstationsAgentChat =
@@ -376,6 +390,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.handlers = new HandlersAsync(sync.handlers());
         this.harbors = new HarborsAsync(sync.harbors());
         this.hfKeyValueCaches = new HfKeyValueCachesAsync(sync.hfKeyValueCaches());
+        this.hfRabbitMqs = new HfRabbitMqsAsync(sync.hfRabbitMqs());
         this.icebergCreateIcebergDataContainer =
                 new IcebergCreateIcebergDataContainerAsync(
                         sync.icebergCreateIcebergDataContainer());
@@ -491,6 +506,24 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public AcceptInvitationAsync acceptInvitation() {
         return acceptInvitation;
+    }
+
+    /**
+     * The {@code account} operations.
+     *
+     * @return the operations
+     */
+    public AccountAsync account() {
+        return account;
+    }
+
+    /**
+     * The {@code agent_verdicts} operations.
+     *
+     * @return the operations
+     */
+    public AgentVerdictsAsync agentVerdicts() {
+        return agentVerdicts;
     }
 
     /**
@@ -732,6 +765,15 @@ public final class HyperfluidAsync implements AutoCloseable {
     }
 
     /**
+     * The {@code create_invitation_link} operations.
+     *
+     * @return the operations
+     */
+    public CreateInvitationLinkAsync createInvitationLink() {
+        return createInvitationLink;
+    }
+
+    /**
      * The {@code create_signup_request} operations.
      *
      * @return the operations
@@ -756,6 +798,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public DataDocksAsync dataDocks() {
         return dataDocks;
+    }
+
+    /**
+     * The {@code decisions} operations.
+     *
+     * @return the operations
+     */
+    public DecisionsAsync decisions() {
+        return decisions;
     }
 
     /**
@@ -1089,6 +1140,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public HfKeyValueCachesAsync hfKeyValueCaches() {
         return hfKeyValueCaches;
+    }
+
+    /**
+     * The {@code hf_rabbit_mqs} operations.
+     *
+     * @return the operations
+     */
+    public HfRabbitMqsAsync hfRabbitMqs() {
+        return hfRabbitMqs;
     }
 
     /**
@@ -1750,6 +1810,24 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code account} operations.
+         *
+         * @return the operations
+         */
+        public AccountAsync.WithRawResponse account() {
+            return account.withRawResponse();
+        }
+
+        /**
+         * The {@code agent_verdicts} operations.
+         *
+         * @return the operations
+         */
+        public AgentVerdictsAsync.WithRawResponse agentVerdicts() {
+            return agentVerdicts.withRawResponse();
+        }
+
+        /**
          * The {@code ai_agents} operations.
          *
          * @return the operations
@@ -1990,6 +2068,15 @@ public final class HyperfluidAsync implements AutoCloseable {
         }
 
         /**
+         * The {@code create_invitation_link} operations.
+         *
+         * @return the operations
+         */
+        public CreateInvitationLinkAsync.WithRawResponse createInvitationLink() {
+            return createInvitationLink.withRawResponse();
+        }
+
+        /**
          * The {@code create_signup_request} operations.
          *
          * @return the operations
@@ -2014,6 +2101,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public DataDocksAsync.WithRawResponse dataDocks() {
             return dataDocks.withRawResponse();
+        }
+
+        /**
+         * The {@code decisions} operations.
+         *
+         * @return the operations
+         */
+        public DecisionsAsync.WithRawResponse decisions() {
+            return decisions.withRawResponse();
         }
 
         /**
@@ -2349,6 +2445,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public HfKeyValueCachesAsync.WithRawResponse hfKeyValueCaches() {
             return hfKeyValueCaches.withRawResponse();
+        }
+
+        /**
+         * The {@code hf_rabbit_mqs} operations.
+         *
+         * @return the operations
+         */
+        public HfRabbitMqsAsync.WithRawResponse hfRabbitMqs() {
+            return hfRabbitMqs.withRawResponse();
         }
 
         /**

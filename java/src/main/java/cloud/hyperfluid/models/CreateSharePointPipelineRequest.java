@@ -42,6 +42,10 @@ public final class CreateSharePointPipelineRequest {
     @JsonProperty("bucket_name")
     private String bucketName;
 
+    @JsonProperty("decision")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<DecideStepConfig> decision = JsonField.missing();
+
     @JsonProperty("destination_prefix")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> destinationPrefix = JsonField.missing();
@@ -65,6 +69,7 @@ public final class CreateSharePointPipelineRequest {
 
     private CreateSharePointPipelineRequest(Builder builder) {
         this.bucketName = builder.bucketName;
+        this.decision = builder.decision;
         this.destinationPrefix = builder.destinationPrefix;
         this.extraction = builder.extraction;
         this.harborId = builder.harborId;
@@ -90,6 +95,7 @@ public final class CreateSharePointPipelineRequest {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.bucketName = bucketName;
+        builder.decision = decision;
         builder.destinationPrefix = destinationPrefix;
         builder.extraction = extraction;
         builder.harborId = harborId;
@@ -106,6 +112,15 @@ public final class CreateSharePointPipelineRequest {
      */
     public String bucketName() {
         return Utils.required(bucketName, "bucket_name");
+    }
+
+    /**
+     * The {@code decision} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<DecideStepConfig> decision() {
+        return decision.asOptional();
     }
 
     /**
@@ -182,6 +197,7 @@ public final class CreateSharePointPipelineRequest {
         }
         CreateSharePointPipelineRequest that = (CreateSharePointPipelineRequest) o;
         return Objects.equals(bucketName, that.bucketName)
+                && Objects.equals(decision, that.decision)
                 && Objects.equals(destinationPrefix, that.destinationPrefix)
                 && Objects.equals(extraction, that.extraction)
                 && Objects.equals(harborId, that.harborId)
@@ -194,6 +210,7 @@ public final class CreateSharePointPipelineRequest {
     public int hashCode() {
         return Objects.hash(
                 bucketName,
+                decision,
                 destinationPrefix,
                 extraction,
                 harborId,
@@ -207,6 +224,8 @@ public final class CreateSharePointPipelineRequest {
         return "CreateSharePointPipelineRequest{"
                 + "bucketName="
                 + bucketName
+                + ", decision="
+                + decision
                 + ", destinationPrefix="
                 + destinationPrefix
                 + ", extraction="
@@ -225,6 +244,7 @@ public final class CreateSharePointPipelineRequest {
     /** Builds {@link CreateSharePointPipelineRequest}. */
     public static final class Builder {
         private String bucketName;
+        private JsonField<DecideStepConfig> decision = JsonField.missing();
         private JsonField<String> destinationPrefix = JsonField.missing();
         private JsonField<GDriveExtractionConfig> extraction = JsonField.missing();
         private UUID harborId;
@@ -242,6 +262,17 @@ public final class CreateSharePointPipelineRequest {
          */
         public Builder bucketName(String bucketName) {
             this.bucketName = bucketName;
+            return this;
+        }
+
+        /**
+         * The {@code decision} property.
+         *
+         * @param decision the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder decision(DecideStepConfig decision) {
+            this.decision = JsonField.ofNullable(decision);
             return this;
         }
 

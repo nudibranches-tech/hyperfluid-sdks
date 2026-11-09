@@ -26,8 +26,20 @@ public final class SecurityPolicy implements ToQueryParam {
     public static final SecurityPolicy CONTAINER_APPS_GIT_AUTO_SYNC =
             new SecurityPolicy("container_apps_git_auto_sync", Value.CONTAINER_APPS_GIT_AUTO_SYNC);
 
+    /** The value {@code "container_apps_command_override"}. */
+    public static final SecurityPolicy CONTAINER_APPS_COMMAND_OVERRIDE =
+            new SecurityPolicy(
+                    "container_apps_command_override", Value.CONTAINER_APPS_COMMAND_OVERRIDE);
+
+    /** The value {@code "invitation_links"}. */
+    public static final SecurityPolicy INVITATION_LINKS =
+            new SecurityPolicy("invitation_links", Value.INVITATION_LINKS);
+
     private static final Map<String, SecurityPolicy> constants =
-            Map.ofEntries(Map.entry("container_apps_git_auto_sync", CONTAINER_APPS_GIT_AUTO_SYNC));
+            Map.ofEntries(
+                    Map.entry("container_apps_git_auto_sync", CONTAINER_APPS_GIT_AUTO_SYNC),
+                    Map.entry("container_apps_command_override", CONTAINER_APPS_COMMAND_OVERRIDE),
+                    Map.entry("invitation_links", INVITATION_LINKS));
 
     private final String value;
     private final Value variant;
@@ -115,13 +127,21 @@ public final class SecurityPolicy implements ToQueryParam {
     /** The values this version of the SDK knows. */
     public enum Known {
         /** The {@code CONTAINER_APPS_GIT_AUTO_SYNC} constant. */
-        CONTAINER_APPS_GIT_AUTO_SYNC
+        CONTAINER_APPS_GIT_AUTO_SYNC,
+        /** The {@code CONTAINER_APPS_COMMAND_OVERRIDE} constant. */
+        CONTAINER_APPS_COMMAND_OVERRIDE,
+        /** The {@code INVITATION_LINKS} constant. */
+        INVITATION_LINKS
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
     public enum Value {
         /** The {@code CONTAINER_APPS_GIT_AUTO_SYNC} constant. */
         CONTAINER_APPS_GIT_AUTO_SYNC,
+        /** The {@code CONTAINER_APPS_COMMAND_OVERRIDE} constant. */
+        CONTAINER_APPS_COMMAND_OVERRIDE,
+        /** The {@code INVITATION_LINKS} constant. */
+        INVITATION_LINKS,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

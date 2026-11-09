@@ -10,6 +10,7 @@ import cloud.hyperfluid.models.ModelUsage;
 import cloud.hyperfluid.models.PrincipalUsage;
 import cloud.hyperfluid.models.UsageSource;
 import cloud.hyperfluid.models.UsageSummary;
+import cloud.hyperfluid.streaming.BinaryResponse;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -229,9 +230,9 @@ public final class TokenUsage {
      * range.
      *
      * @param organizationId the {@code organization_id} path parameter
-     * @return the response body
+     * @return the response body, streamed as it arrives: close it
      */
-    public byte[] retrieveReport(final UUID organizationId) {
+    public BinaryResponse retrieveReport(final UUID organizationId) {
         return retrieveReport(
                 organizationId, TokenUsageRetrieveReportOptions.none(), RequestOptions.none());
     }
@@ -242,9 +243,9 @@ public final class TokenUsage {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
-     * @return the response body
+     * @return the response body, streamed as it arrives: close it
      */
-    public byte[] retrieveReport(
+    public BinaryResponse retrieveReport(
             final UUID organizationId, final TokenUsageRetrieveReportOptions options) {
         return retrieveReport(organizationId, options, RequestOptions.none());
     }
@@ -255,9 +256,10 @@ public final class TokenUsage {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the response body, streamed as it arrives: close it
      */
-    public byte[] retrieveReport(final UUID organizationId, final RequestOptions requestOptions) {
+    public BinaryResponse retrieveReport(
+            final UUID organizationId, final RequestOptions requestOptions) {
         return retrieveReport(
                 organizationId, TokenUsageRetrieveReportOptions.none(), requestOptions);
     }
@@ -269,16 +271,16 @@ public final class TokenUsage {
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the response body, streamed as it arrives: close it
      */
-    public byte[] retrieveReport(
+    public BinaryResponse retrieveReport(
             final UUID organizationId,
             final TokenUsageRetrieveReportOptions options,
             final RequestOptions requestOptions) {
         return exchangeRetrieveReport(organizationId, options, requestOptions).send();
     }
 
-    HyperfluidHttpClient.Exchange<byte[]> exchangeRetrieveReport(
+    HyperfluidHttpClient.Exchange<BinaryResponse> exchangeRetrieveReport(
             final UUID organizationId,
             final TokenUsageRetrieveReportOptions options,
             final RequestOptions requestOptions) {
@@ -303,7 +305,7 @@ public final class TokenUsage {
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "401", "403")
                 .options(requestOptions)
-                .returningBytes();
+                .returningBinary();
     }
 
     /**
@@ -514,7 +516,7 @@ public final class TokenUsage {
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and body
          */
-        public ApiResponse<byte[]> retrieveReport(final UUID organizationId) {
+        public ApiResponse<BinaryResponse> retrieveReport(final UUID organizationId) {
             return retrieveReport(
                     organizationId, TokenUsageRetrieveReportOptions.none(), RequestOptions.none());
         }
@@ -527,7 +529,7 @@ public final class TokenUsage {
          * @param options the optional parameters
          * @return the status, headers and body
          */
-        public ApiResponse<byte[]> retrieveReport(
+        public ApiResponse<BinaryResponse> retrieveReport(
                 final UUID organizationId, final TokenUsageRetrieveReportOptions options) {
             return retrieveReport(organizationId, options, RequestOptions.none());
         }
@@ -540,7 +542,7 @@ public final class TokenUsage {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<byte[]> retrieveReport(
+        public ApiResponse<BinaryResponse> retrieveReport(
                 final UUID organizationId, final RequestOptions requestOptions) {
             return retrieveReport(
                     organizationId, TokenUsageRetrieveReportOptions.none(), requestOptions);
@@ -555,7 +557,7 @@ public final class TokenUsage {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<byte[]> retrieveReport(
+        public ApiResponse<BinaryResponse> retrieveReport(
                 final UUID organizationId,
                 final TokenUsageRetrieveReportOptions options,
                 final RequestOptions requestOptions) {

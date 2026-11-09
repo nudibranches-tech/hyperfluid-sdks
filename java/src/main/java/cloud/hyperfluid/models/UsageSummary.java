@@ -29,6 +29,9 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class UsageSummary {
+    @JsonProperty("decisions")
+    private Long decisions;
+
     @JsonProperty("input_tokens")
     private Long inputTokens;
 
@@ -46,6 +49,7 @@ public final class UsageSummary {
     private UsageSummary() {}
 
     private UsageSummary(Builder builder) {
+        this.decisions = builder.decisions;
         this.inputTokens = builder.inputTokens;
         this.outputTokens = builder.outputTokens;
         this.requestCount = builder.requestCount;
@@ -69,12 +73,22 @@ public final class UsageSummary {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.decisions = decisions;
         builder.inputTokens = inputTokens;
         builder.outputTokens = outputTokens;
         builder.requestCount = requestCount;
         builder.totalTokens = totalTokens;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Decisions answered in the window: one per question of a successful decision request.
+     *
+     * @return the value, never null
+     */
+    public Long decisions() {
+        return Utils.required(decisions, "decisions");
     }
 
     /**
@@ -141,7 +155,8 @@ public final class UsageSummary {
             return false;
         }
         UsageSummary that = (UsageSummary) o;
-        return Objects.equals(inputTokens, that.inputTokens)
+        return Objects.equals(decisions, that.decisions)
+                && Objects.equals(inputTokens, that.inputTokens)
                 && Objects.equals(outputTokens, that.outputTokens)
                 && Objects.equals(requestCount, that.requestCount)
                 && Objects.equals(totalTokens, that.totalTokens)
@@ -151,13 +166,20 @@ public final class UsageSummary {
     @Override
     public int hashCode() {
         return Objects.hash(
-                inputTokens, outputTokens, requestCount, totalTokens, additionalProperties);
+                decisions,
+                inputTokens,
+                outputTokens,
+                requestCount,
+                totalTokens,
+                additionalProperties);
     }
 
     @Override
     public String toString() {
         return "UsageSummary{"
-                + "inputTokens="
+                + "decisions="
+                + decisions
+                + ", inputTokens="
                 + inputTokens
                 + ", outputTokens="
                 + outputTokens
@@ -172,6 +194,7 @@ public final class UsageSummary {
 
     /** Builds {@link UsageSummary}. */
     public static final class Builder {
+        private Long decisions;
         private Long inputTokens;
         private Long outputTokens;
         private Long requestCount;
@@ -179,6 +202,17 @@ public final class UsageSummary {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Decisions answered in the window: one per question of a successful decision request.
+         *
+         * @param decisions the value
+         * @return this builder
+         */
+        public Builder decisions(Long decisions) {
+            this.decisions = decisions;
+            return this;
+        }
 
         /**
          * The {@code input_tokens} property.
@@ -265,6 +299,7 @@ public final class UsageSummary {
          * @throws IllegalStateException when a required property is not set
          */
         public UsageSummary build() {
+            Utils.checkRequired(decisions, "decisions");
             Utils.checkRequired(inputTokens, "input_tokens");
             Utils.checkRequired(outputTokens, "output_tokens");
             Utils.checkRequired(requestCount, "request_count");

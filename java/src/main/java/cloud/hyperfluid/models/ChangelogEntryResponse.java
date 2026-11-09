@@ -33,6 +33,9 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class ChangelogEntryResponse {
+    @JsonProperty("acknowledged")
+    private Boolean acknowledged;
+
     @JsonProperty("announce")
     private Boolean announce;
 
@@ -56,6 +59,7 @@ public final class ChangelogEntryResponse {
     private ChangelogEntryResponse() {}
 
     private ChangelogEntryResponse(Builder builder) {
+        this.acknowledged = builder.acknowledged;
         this.announce = builder.announce;
         this.bodyMarkdown = builder.bodyMarkdown;
         this.id = builder.id;
@@ -81,6 +85,7 @@ public final class ChangelogEntryResponse {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.acknowledged = acknowledged;
         builder.announce = announce;
         builder.bodyMarkdown = bodyMarkdown;
         builder.id = id;
@@ -89,6 +94,16 @@ public final class ChangelogEntryResponse {
         builder.version = version;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Whether the calling user has already read this entry, on any browser. Always false for a
+     * service account, which has no read state.
+     *
+     * @return the value, never null
+     */
+    public Boolean acknowledged() {
+        return Utils.required(acknowledged, "acknowledged");
     }
 
     /**
@@ -175,7 +190,8 @@ public final class ChangelogEntryResponse {
             return false;
         }
         ChangelogEntryResponse that = (ChangelogEntryResponse) o;
-        return Objects.equals(announce, that.announce)
+        return Objects.equals(acknowledged, that.acknowledged)
+                && Objects.equals(announce, that.announce)
                 && Objects.equals(bodyMarkdown, that.bodyMarkdown)
                 && Objects.equals(id, that.id)
                 && Objects.equals(publishedAt, that.publishedAt)
@@ -187,13 +203,22 @@ public final class ChangelogEntryResponse {
     @Override
     public int hashCode() {
         return Objects.hash(
-                announce, bodyMarkdown, id, publishedAt, title, version, additionalProperties);
+                acknowledged,
+                announce,
+                bodyMarkdown,
+                id,
+                publishedAt,
+                title,
+                version,
+                additionalProperties);
     }
 
     @Override
     public String toString() {
         return "ChangelogEntryResponse{"
-                + "announce="
+                + "acknowledged="
+                + acknowledged
+                + ", announce="
                 + announce
                 + ", bodyMarkdown="
                 + bodyMarkdown
@@ -212,6 +237,7 @@ public final class ChangelogEntryResponse {
 
     /** Builds {@link ChangelogEntryResponse}. */
     public static final class Builder {
+        private Boolean acknowledged;
         private Boolean announce;
         private String bodyMarkdown;
         private UUID id;
@@ -221,6 +247,18 @@ public final class ChangelogEntryResponse {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Whether the calling user has already read this entry, on any browser. Always false for a
+         * service account, which has no read state.
+         *
+         * @param acknowledged the value
+         * @return this builder
+         */
+        public Builder acknowledged(Boolean acknowledged) {
+            this.acknowledged = acknowledged;
+            return this;
+        }
 
         /**
          * False for entries that belong in the history without popping the what's-new dialog (a
@@ -331,6 +369,7 @@ public final class ChangelogEntryResponse {
          * @throws IllegalStateException when a required property is not set
          */
         public ChangelogEntryResponse build() {
+            Utils.checkRequired(acknowledged, "acknowledged");
             Utils.checkRequired(announce, "announce");
             Utils.checkRequired(bodyMarkdown, "body_markdown");
             Utils.checkRequired(id, "id");

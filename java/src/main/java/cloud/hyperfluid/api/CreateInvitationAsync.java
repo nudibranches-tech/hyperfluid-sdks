@@ -4,7 +4,7 @@ package cloud.hyperfluid.api;
 import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.CreateInvitationRequest;
-import cloud.hyperfluid.models.OrganizationInvitation;
+import cloud.hyperfluid.models.IssuedInvitation;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -43,7 +43,7 @@ public final class CreateInvitationAsync {
      * @param createInvitationRequest the request body
      * @return the response body, once received
      */
-    public CompletableFuture<OrganizationInvitation> createOrganizationInvitation(
+    public CompletableFuture<IssuedInvitation> createOrganizationInvitation(
             final UUID organizationId, final CreateInvitationRequest createInvitationRequest) {
         return createOrganizationInvitation(
                 organizationId, createInvitationRequest, RequestOptions.none());
@@ -57,7 +57,7 @@ public final class CreateInvitationAsync {
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body, once received
      */
-    public CompletableFuture<OrganizationInvitation> createOrganizationInvitation(
+    public CompletableFuture<IssuedInvitation> createOrganizationInvitation(
             final UUID organizationId,
             final CreateInvitationRequest createInvitationRequest,
             final RequestOptions requestOptions) {
@@ -77,7 +77,7 @@ public final class CreateInvitationAsync {
          * @param createInvitationRequest the request body
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<OrganizationInvitation>> createOrganizationInvitation(
+        public CompletableFuture<ApiResponse<IssuedInvitation>> createOrganizationInvitation(
                 final UUID organizationId, final CreateInvitationRequest createInvitationRequest) {
             return createOrganizationInvitation(
                     organizationId, createInvitationRequest, RequestOptions.none());
@@ -91,7 +91,7 @@ public final class CreateInvitationAsync {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<OrganizationInvitation>> createOrganizationInvitation(
+        public CompletableFuture<ApiResponse<IssuedInvitation>> createOrganizationInvitation(
                 final UUID organizationId,
                 final CreateInvitationRequest createInvitationRequest,
                 final RequestOptions requestOptions) {

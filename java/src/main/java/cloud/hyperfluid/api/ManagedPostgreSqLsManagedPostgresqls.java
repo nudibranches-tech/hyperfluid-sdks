@@ -195,7 +195,7 @@ public final class ManagedPostgreSqLsManagedPostgresqls {
                         .addPathSegments("crd")
                         .build();
         return client.call("DELETE", url)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "409", "500")
                 .options(requestOptions)
                 .returningNothing();
     }
@@ -268,7 +268,13 @@ public final class ManagedPostgreSqLsManagedPostgresqls {
                         .build();
         return client.call("PATCH", url)
                 .json(patchManagedPostgresqlCrdRequestBody)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "409",
+                        "500")
                 .options(requestOptions)
                 .returningNothing();
     }

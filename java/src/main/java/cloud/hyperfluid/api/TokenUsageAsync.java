@@ -6,6 +6,7 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.ModelUsage;
 import cloud.hyperfluid.models.PrincipalUsage;
 import cloud.hyperfluid.models.UsageSummary;
+import cloud.hyperfluid.streaming.BinaryResponse;
 
 import java.util.List;
 import java.util.UUID;
@@ -157,9 +158,9 @@ public final class TokenUsageAsync {
      * range.
      *
      * @param organizationId the {@code organization_id} path parameter
-     * @return the response body, once received
+     * @return the response body, streamed as it arrives: close it, once received
      */
-    public CompletableFuture<byte[]> retrieveReport(final UUID organizationId) {
+    public CompletableFuture<BinaryResponse> retrieveReport(final UUID organizationId) {
         return retrieveReport(
                 organizationId, TokenUsageRetrieveReportOptions.none(), RequestOptions.none());
     }
@@ -170,9 +171,9 @@ public final class TokenUsageAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
-     * @return the response body, once received
+     * @return the response body, streamed as it arrives: close it, once received
      */
-    public CompletableFuture<byte[]> retrieveReport(
+    public CompletableFuture<BinaryResponse> retrieveReport(
             final UUID organizationId, final TokenUsageRetrieveReportOptions options) {
         return retrieveReport(organizationId, options, RequestOptions.none());
     }
@@ -183,9 +184,9 @@ public final class TokenUsageAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the response body, streamed as it arrives: close it, once received
      */
-    public CompletableFuture<byte[]> retrieveReport(
+    public CompletableFuture<BinaryResponse> retrieveReport(
             final UUID organizationId, final RequestOptions requestOptions) {
         return retrieveReport(
                 organizationId, TokenUsageRetrieveReportOptions.none(), requestOptions);
@@ -198,9 +199,9 @@ public final class TokenUsageAsync {
      * @param organizationId the {@code organization_id} path parameter
      * @param options the optional parameters
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the response body, streamed as it arrives: close it, once received
      */
-    public CompletableFuture<byte[]> retrieveReport(
+    public CompletableFuture<BinaryResponse> retrieveReport(
             final UUID organizationId,
             final TokenUsageRetrieveReportOptions options,
             final RequestOptions requestOptions) {
@@ -382,7 +383,8 @@ public final class TokenUsageAsync {
          * @param organizationId the {@code organization_id} path parameter
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<byte[]>> retrieveReport(final UUID organizationId) {
+        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveReport(
+                final UUID organizationId) {
             return retrieveReport(
                     organizationId, TokenUsageRetrieveReportOptions.none(), RequestOptions.none());
         }
@@ -395,7 +397,7 @@ public final class TokenUsageAsync {
          * @param options the optional parameters
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<byte[]>> retrieveReport(
+        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveReport(
                 final UUID organizationId, final TokenUsageRetrieveReportOptions options) {
             return retrieveReport(organizationId, options, RequestOptions.none());
         }
@@ -408,7 +410,7 @@ public final class TokenUsageAsync {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<byte[]>> retrieveReport(
+        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveReport(
                 final UUID organizationId, final RequestOptions requestOptions) {
             return retrieveReport(
                     organizationId, TokenUsageRetrieveReportOptions.none(), requestOptions);
@@ -423,7 +425,7 @@ public final class TokenUsageAsync {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<byte[]>> retrieveReport(
+        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveReport(
                 final UUID organizationId,
                 final TokenUsageRetrieveReportOptions options,
                 final RequestOptions requestOptions) {

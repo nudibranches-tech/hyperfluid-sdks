@@ -23,6 +23,8 @@ public final class WorkloadSecurityAsync {
     private final WorkloadSecurity sync;
     private final WithRawResponse withRawResponse;
 
+    private final WorkloadSecurityCvePoliciesAsync cvePolicies;
+
     private final WorkloadSecuritySettingsAsync settings;
 
     private final WorkloadSecurityWorkloadsAsync workloads;
@@ -36,6 +38,8 @@ public final class WorkloadSecurityAsync {
         this.sync = sync;
         this.withRawResponse = new WithRawResponse();
 
+        this.cvePolicies = new WorkloadSecurityCvePoliciesAsync(sync.cvePolicies());
+
         this.settings = new WorkloadSecuritySettingsAsync(sync.settings());
 
         this.workloads = new WorkloadSecurityWorkloadsAsync(sync.workloads());
@@ -48,6 +52,15 @@ public final class WorkloadSecurityAsync {
      */
     public WithRawResponse withRawResponse() {
         return withRawResponse;
+    }
+
+    /**
+     * The {@code cve_policies} operations.
+     *
+     * @return the operations
+     */
+    public WorkloadSecurityCvePoliciesAsync cvePolicies() {
+        return cvePolicies;
     }
 
     /**
@@ -318,6 +331,15 @@ public final class WorkloadSecurityAsync {
     /** The operations, returning the status and headers along with the body. */
     public final class WithRawResponse {
         private WithRawResponse() {}
+
+        /**
+         * The {@code cve_policies} operations.
+         *
+         * @return the operations
+         */
+        public WorkloadSecurityCvePoliciesAsync.WithRawResponse cvePolicies() {
+            return WorkloadSecurityAsync.this.cvePolicies.withRawResponse();
+        }
 
         /**
          * The {@code settings} operations.

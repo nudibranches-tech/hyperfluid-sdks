@@ -354,6 +354,42 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey AIRFLOW_DELETE =
             new PermissionKey("airflow:delete", Value.AIRFLOW_DELETE);
 
+    /** The value {@code "airflow:operate"}. */
+    public static final PermissionKey AIRFLOW_OPERATE =
+            new PermissionKey("airflow:operate", Value.AIRFLOW_OPERATE);
+
+    /** The value {@code "airflow:dags_write"}. */
+    public static final PermissionKey AIRFLOW_DAGS_WRITE =
+            new PermissionKey("airflow:dags_write", Value.AIRFLOW_DAGS_WRITE);
+
+    /** The value {@code "airflow:connections_manage"}. */
+    public static final PermissionKey AIRFLOW_CONNECTIONS_MANAGE =
+            new PermissionKey("airflow:connections_manage", Value.AIRFLOW_CONNECTIONS_MANAGE);
+
+    /** The value {@code "airflow:environment_logs_read"}. */
+    public static final PermissionKey AIRFLOW_ENVIRONMENT_LOGS_READ =
+            new PermissionKey("airflow:environment_logs_read", Value.AIRFLOW_ENVIRONMENT_LOGS_READ);
+
+    /** The value {@code "airflow:run_logs_read"}. */
+    public static final PermissionKey AIRFLOW_RUN_LOGS_READ =
+            new PermissionKey("airflow:run_logs_read", Value.AIRFLOW_RUN_LOGS_READ);
+
+    /** The value {@code "airflow:ui_access"}. */
+    public static final PermissionKey AIRFLOW_UI_ACCESS =
+            new PermissionKey("airflow:ui_access", Value.AIRFLOW_UI_ACCESS);
+
+    /** The value {@code "airflow:dag_run"}. */
+    public static final PermissionKey AIRFLOW_DAG_RUN =
+            new PermissionKey("airflow:dag_run", Value.AIRFLOW_DAG_RUN);
+
+    /** The value {@code "airflow:ui_operate"}. */
+    public static final PermissionKey AIRFLOW_UI_OPERATE =
+            new PermissionKey("airflow:ui_operate", Value.AIRFLOW_UI_OPERATE);
+
+    /** The value {@code "airflow:ui_admin"}. */
+    public static final PermissionKey AIRFLOW_UI_ADMIN =
+            new PermissionKey("airflow:ui_admin", Value.AIRFLOW_UI_ADMIN);
+
     /** The value {@code "container_app:create"}. */
     public static final PermissionKey CONTAINER_APP_CREATE =
             new PermissionKey("container_app:create", Value.CONTAINER_APP_CREATE);
@@ -473,6 +509,14 @@ public final class PermissionKey implements ToQueryParam {
     /** The value {@code "dev_workstation:audit_read"}. */
     public static final PermissionKey DEV_WORKSTATION_AUDIT_READ =
             new PermissionKey("dev_workstation:audit_read", Value.DEV_WORKSTATION_AUDIT_READ);
+
+    /** The value {@code "agent_verdicts:read"}. */
+    public static final PermissionKey AGENT_VERDICTS_READ =
+            new PermissionKey("agent_verdicts:read", Value.AGENT_VERDICTS_READ);
+
+    /** The value {@code "agent_verdicts:lift"}. */
+    public static final PermissionKey AGENT_VERDICTS_LIFT =
+            new PermissionKey("agent_verdicts:lift", Value.AGENT_VERDICTS_LIFT);
 
     /** The value {@code "ai_agent:create"}. */
     public static final PermissionKey AI_AGENT_CREATE =
@@ -712,6 +756,14 @@ public final class PermissionKey implements ToQueryParam {
     public static final PermissionKey HF_KEY_VALUE_CACHE_MANAGE =
             new PermissionKey("hf_key_value_cache:manage", Value.HF_KEY_VALUE_CACHE_MANAGE);
 
+    /** The value {@code "hf_rabbitmq:read"}. */
+    public static final PermissionKey HF_RABBITMQ_READ =
+            new PermissionKey("hf_rabbitmq:read", Value.HF_RABBITMQ_READ);
+
+    /** The value {@code "hf_rabbitmq:manage"}. */
+    public static final PermissionKey HF_RABBITMQ_MANAGE =
+            new PermissionKey("hf_rabbitmq:manage", Value.HF_RABBITMQ_MANAGE);
+
     /** The value {@code "service_link:read"}. */
     public static final PermissionKey SERVICE_LINK_READ =
             new PermissionKey("service_link:read", Value.SERVICE_LINK_READ);
@@ -876,6 +928,15 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("airflow:read", AIRFLOW_READ),
                     Map.entry("airflow:update", AIRFLOW_UPDATE),
                     Map.entry("airflow:delete", AIRFLOW_DELETE),
+                    Map.entry("airflow:operate", AIRFLOW_OPERATE),
+                    Map.entry("airflow:dags_write", AIRFLOW_DAGS_WRITE),
+                    Map.entry("airflow:connections_manage", AIRFLOW_CONNECTIONS_MANAGE),
+                    Map.entry("airflow:environment_logs_read", AIRFLOW_ENVIRONMENT_LOGS_READ),
+                    Map.entry("airflow:run_logs_read", AIRFLOW_RUN_LOGS_READ),
+                    Map.entry("airflow:ui_access", AIRFLOW_UI_ACCESS),
+                    Map.entry("airflow:dag_run", AIRFLOW_DAG_RUN),
+                    Map.entry("airflow:ui_operate", AIRFLOW_UI_OPERATE),
+                    Map.entry("airflow:ui_admin", AIRFLOW_UI_ADMIN),
                     Map.entry("container_app:create", CONTAINER_APP_CREATE),
                     Map.entry("container_app:read", CONTAINER_APP_READ),
                     Map.entry("container_app:update", CONTAINER_APP_UPDATE),
@@ -906,6 +967,8 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("dev_workstation:update", DEV_WORKSTATION_UPDATE),
                     Map.entry("dev_workstation:delete", DEV_WORKSTATION_DELETE),
                     Map.entry("dev_workstation:audit_read", DEV_WORKSTATION_AUDIT_READ),
+                    Map.entry("agent_verdicts:read", AGENT_VERDICTS_READ),
+                    Map.entry("agent_verdicts:lift", AGENT_VERDICTS_LIFT),
                     Map.entry("ai_agent:create", AI_AGENT_CREATE),
                     Map.entry("ai_agent:read", AI_AGENT_READ),
                     Map.entry("ai_agent:update", AI_AGENT_UPDATE),
@@ -968,6 +1031,8 @@ public final class PermissionKey implements ToQueryParam {
                     Map.entry("forgejo_runner:manage", FORGEJO_RUNNER_MANAGE),
                     Map.entry("hf_key_value_cache:read", HF_KEY_VALUE_CACHE_READ),
                     Map.entry("hf_key_value_cache:manage", HF_KEY_VALUE_CACHE_MANAGE),
+                    Map.entry("hf_rabbitmq:read", HF_RABBITMQ_READ),
+                    Map.entry("hf_rabbitmq:manage", HF_RABBITMQ_MANAGE),
                     Map.entry("service_link:read", SERVICE_LINK_READ),
                     Map.entry("service_link:manage", SERVICE_LINK_MANAGE),
                     Map.entry("dashboard:read", DASHBOARD_READ),
@@ -1238,6 +1303,24 @@ public final class PermissionKey implements ToQueryParam {
         AIRFLOW_UPDATE,
         /** The {@code AIRFLOW_DELETE} constant. */
         AIRFLOW_DELETE,
+        /** The {@code AIRFLOW_OPERATE} constant. */
+        AIRFLOW_OPERATE,
+        /** The {@code AIRFLOW_DAGS_WRITE} constant. */
+        AIRFLOW_DAGS_WRITE,
+        /** The {@code AIRFLOW_CONNECTIONS_MANAGE} constant. */
+        AIRFLOW_CONNECTIONS_MANAGE,
+        /** The {@code AIRFLOW_ENVIRONMENT_LOGS_READ} constant. */
+        AIRFLOW_ENVIRONMENT_LOGS_READ,
+        /** The {@code AIRFLOW_RUN_LOGS_READ} constant. */
+        AIRFLOW_RUN_LOGS_READ,
+        /** The {@code AIRFLOW_UI_ACCESS} constant. */
+        AIRFLOW_UI_ACCESS,
+        /** The {@code AIRFLOW_DAG_RUN} constant. */
+        AIRFLOW_DAG_RUN,
+        /** The {@code AIRFLOW_UI_OPERATE} constant. */
+        AIRFLOW_UI_OPERATE,
+        /** The {@code AIRFLOW_UI_ADMIN} constant. */
+        AIRFLOW_UI_ADMIN,
         /** The {@code CONTAINER_APP_CREATE} constant. */
         CONTAINER_APP_CREATE,
         /** The {@code CONTAINER_APP_READ} constant. */
@@ -1298,6 +1381,10 @@ public final class PermissionKey implements ToQueryParam {
         DEV_WORKSTATION_DELETE,
         /** The {@code DEV_WORKSTATION_AUDIT_READ} constant. */
         DEV_WORKSTATION_AUDIT_READ,
+        /** The {@code AGENT_VERDICTS_READ} constant. */
+        AGENT_VERDICTS_READ,
+        /** The {@code AGENT_VERDICTS_LIFT} constant. */
+        AGENT_VERDICTS_LIFT,
         /** The {@code AI_AGENT_CREATE} constant. */
         AI_AGENT_CREATE,
         /** The {@code AI_AGENT_READ} constant. */
@@ -1418,6 +1505,10 @@ public final class PermissionKey implements ToQueryParam {
         HF_KEY_VALUE_CACHE_READ,
         /** The {@code HF_KEY_VALUE_CACHE_MANAGE} constant. */
         HF_KEY_VALUE_CACHE_MANAGE,
+        /** The {@code HF_RABBITMQ_READ} constant. */
+        HF_RABBITMQ_READ,
+        /** The {@code HF_RABBITMQ_MANAGE} constant. */
+        HF_RABBITMQ_MANAGE,
         /** The {@code SERVICE_LINK_READ} constant. */
         SERVICE_LINK_READ,
         /** The {@code SERVICE_LINK_MANAGE} constant. */
@@ -1626,6 +1717,24 @@ public final class PermissionKey implements ToQueryParam {
         AIRFLOW_UPDATE,
         /** The {@code AIRFLOW_DELETE} constant. */
         AIRFLOW_DELETE,
+        /** The {@code AIRFLOW_OPERATE} constant. */
+        AIRFLOW_OPERATE,
+        /** The {@code AIRFLOW_DAGS_WRITE} constant. */
+        AIRFLOW_DAGS_WRITE,
+        /** The {@code AIRFLOW_CONNECTIONS_MANAGE} constant. */
+        AIRFLOW_CONNECTIONS_MANAGE,
+        /** The {@code AIRFLOW_ENVIRONMENT_LOGS_READ} constant. */
+        AIRFLOW_ENVIRONMENT_LOGS_READ,
+        /** The {@code AIRFLOW_RUN_LOGS_READ} constant. */
+        AIRFLOW_RUN_LOGS_READ,
+        /** The {@code AIRFLOW_UI_ACCESS} constant. */
+        AIRFLOW_UI_ACCESS,
+        /** The {@code AIRFLOW_DAG_RUN} constant. */
+        AIRFLOW_DAG_RUN,
+        /** The {@code AIRFLOW_UI_OPERATE} constant. */
+        AIRFLOW_UI_OPERATE,
+        /** The {@code AIRFLOW_UI_ADMIN} constant. */
+        AIRFLOW_UI_ADMIN,
         /** The {@code CONTAINER_APP_CREATE} constant. */
         CONTAINER_APP_CREATE,
         /** The {@code CONTAINER_APP_READ} constant. */
@@ -1686,6 +1795,10 @@ public final class PermissionKey implements ToQueryParam {
         DEV_WORKSTATION_DELETE,
         /** The {@code DEV_WORKSTATION_AUDIT_READ} constant. */
         DEV_WORKSTATION_AUDIT_READ,
+        /** The {@code AGENT_VERDICTS_READ} constant. */
+        AGENT_VERDICTS_READ,
+        /** The {@code AGENT_VERDICTS_LIFT} constant. */
+        AGENT_VERDICTS_LIFT,
         /** The {@code AI_AGENT_CREATE} constant. */
         AI_AGENT_CREATE,
         /** The {@code AI_AGENT_READ} constant. */
@@ -1806,6 +1919,10 @@ public final class PermissionKey implements ToQueryParam {
         HF_KEY_VALUE_CACHE_READ,
         /** The {@code HF_KEY_VALUE_CACHE_MANAGE} constant. */
         HF_KEY_VALUE_CACHE_MANAGE,
+        /** The {@code HF_RABBITMQ_READ} constant. */
+        HF_RABBITMQ_READ,
+        /** The {@code HF_RABBITMQ_MANAGE} constant. */
+        HF_RABBITMQ_MANAGE,
         /** The {@code SERVICE_LINK_READ} constant. */
         SERVICE_LINK_READ,
         /** The {@code SERVICE_LINK_MANAGE} constant. */

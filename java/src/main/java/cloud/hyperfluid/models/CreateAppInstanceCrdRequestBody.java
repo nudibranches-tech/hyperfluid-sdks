@@ -12,8 +12,10 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -26,6 +28,9 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateAppInstanceCrdRequestBody {
+    @JsonProperty("custom_domains")
+    private List<AppInstanceCustomDomain> customDomains;
+
     @JsonProperty("parameters")
     private Object parameters;
 
@@ -43,6 +48,7 @@ public final class CreateAppInstanceCrdRequestBody {
     private CreateAppInstanceCrdRequestBody() {}
 
     private CreateAppInstanceCrdRequestBody(Builder builder) {
+        this.customDomains = Utils.copyList(builder.customDomains);
         this.parameters = builder.parameters;
         this.slug = builder.slug;
         this.templateName = builder.templateName;
@@ -66,12 +72,28 @@ public final class CreateAppInstanceCrdRequestBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.customDomains = Utils.mutableList(customDomains);
         builder.parameters = parameters;
         builder.slug = slug;
         builder.templateName = templateName;
         builder.templateVersion = templateVersion;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Custom domains to attach at install time, each to the template's public ContainerApp (a
+     * <code>ContainerApp</code> component declaring <code>network.host</code>) it names. Optional,
+     * at most 8.
+     *
+     * <p>An initial value: the operator adds them once, after which each app's Network tab owns its
+     * list. Each must be covered by a verified domain (Organization → Domains) and not be used by
+     * another app, exactly as on the Network tab.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<AppInstanceCustomDomain>> customDomains() {
+        return Optional.ofNullable(customDomains);
     }
 
     /**
@@ -140,7 +162,8 @@ public final class CreateAppInstanceCrdRequestBody {
             return false;
         }
         CreateAppInstanceCrdRequestBody that = (CreateAppInstanceCrdRequestBody) o;
-        return Objects.equals(parameters, that.parameters)
+        return Objects.equals(customDomains, that.customDomains)
+                && Objects.equals(parameters, that.parameters)
                 && Objects.equals(slug, that.slug)
                 && Objects.equals(templateName, that.templateName)
                 && Objects.equals(templateVersion, that.templateVersion)
@@ -149,13 +172,21 @@ public final class CreateAppInstanceCrdRequestBody {
 
     @Override
     public int hashCode() {
-        return Objects.hash(parameters, slug, templateName, templateVersion, additionalProperties);
+        return Objects.hash(
+                customDomains,
+                parameters,
+                slug,
+                templateName,
+                templateVersion,
+                additionalProperties);
     }
 
     @Override
     public String toString() {
         return "CreateAppInstanceCrdRequestBody{"
-                + "parameters="
+                + "customDomains="
+                + customDomains
+                + ", parameters="
                 + parameters
                 + ", slug="
                 + slug
@@ -170,6 +201,7 @@ public final class CreateAppInstanceCrdRequestBody {
 
     /** Builds {@link CreateAppInstanceCrdRequestBody}. */
     public static final class Builder {
+        private List<AppInstanceCustomDomain> customDomains;
         private Object parameters;
         private String slug;
         private String templateName;
@@ -177,6 +209,37 @@ public final class CreateAppInstanceCrdRequestBody {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Custom domains to attach at install time, each to the template's public ContainerApp (a
+         * <code>ContainerApp</code> component declaring <code>network.host</code>) it names.
+         * Optional, at most 8.
+         *
+         * <p>An initial value: the operator adds them once, after which each app's Network tab owns
+         * its list. Each must be covered by a verified domain (Organization → Domains) and not be
+         * used by another app, exactly as on the Network tab.
+         *
+         * @param customDomains the value
+         * @return this builder
+         */
+        public Builder customDomains(List<AppInstanceCustomDomain> customDomains) {
+            this.customDomains = Utils.mutableList(customDomains);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code custom_domains}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addCustomDomainsItem(AppInstanceCustomDomain item) {
+            if (this.customDomains == null) {
+                this.customDomains = new ArrayList<>();
+            }
+            this.customDomains.add(item);
+            return this;
+        }
 
         /**
          * Concrete parameter values. Keys must match <code>AppTemplate.spec.parameters[*].name

@@ -40,6 +40,8 @@ public final class Monitoring {
 
     private final MonitoringHfKeyValueCaches hfKeyValueCaches;
 
+    private final MonitoringHfRabbitmqs hfRabbitmqs;
+
     private final MonitoringKafkaServices kafkaServices;
 
     private final MonitoringManagedPostgresqls managedPostgresqls;
@@ -68,6 +70,8 @@ public final class Monitoring {
         this.harbors = new MonitoringHarbors(client);
 
         this.hfKeyValueCaches = new MonitoringHfKeyValueCaches(client);
+
+        this.hfRabbitmqs = new MonitoringHfRabbitmqs(client);
 
         this.kafkaServices = new MonitoringKafkaServices(client);
 
@@ -146,6 +150,15 @@ public final class Monitoring {
      */
     public MonitoringHfKeyValueCaches hfKeyValueCaches() {
         return hfKeyValueCaches;
+    }
+
+    /**
+     * The {@code hf_rabbitmqs} operations.
+     *
+     * @return the operations
+     */
+    public MonitoringHfRabbitmqs hfRabbitmqs() {
+        return hfRabbitmqs;
     }
 
     /**
@@ -1031,6 +1044,15 @@ public final class Monitoring {
          */
         public MonitoringHfKeyValueCaches.WithRawResponse hfKeyValueCaches() {
             return Monitoring.this.hfKeyValueCaches.withRawResponse();
+        }
+
+        /**
+         * The {@code hf_rabbitmqs} operations.
+         *
+         * @return the operations
+         */
+        public MonitoringHfRabbitmqs.WithRawResponse hfRabbitmqs() {
+            return Monitoring.this.hfRabbitmqs.withRawResponse();
         }
 
         /**

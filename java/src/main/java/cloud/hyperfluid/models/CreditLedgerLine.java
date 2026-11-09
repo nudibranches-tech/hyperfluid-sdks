@@ -50,6 +50,10 @@ public final class CreditLedgerLine {
     @JsonProperty("created_at")
     private OffsetDateTime createdAt;
 
+    @JsonProperty("decisions")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> decisions = JsonField.missing();
+
     @JsonProperty("id")
     private UUID id;
 
@@ -86,6 +90,7 @@ public final class CreditLedgerLine {
         this.balanceAfterMicroCredits = builder.balanceAfterMicroCredits;
         this.completionTokens = builder.completionTokens;
         this.createdAt = builder.createdAt;
+        this.decisions = builder.decisions;
         this.id = builder.id;
         this.kind = builder.kind;
         this.modelId = builder.modelId;
@@ -117,6 +122,7 @@ public final class CreditLedgerLine {
         builder.balanceAfterMicroCredits = balanceAfterMicroCredits;
         builder.completionTokens = completionTokens;
         builder.createdAt = createdAt;
+        builder.decisions = decisions;
         builder.id = id;
         builder.kind = kind;
         builder.modelId = modelId;
@@ -172,6 +178,16 @@ public final class CreditLedgerLine {
      */
     public OffsetDateTime createdAt() {
         return Utils.required(createdAt, "created_at");
+    }
+
+    /**
+     * Decisions a decision-model debit paid for (decision-models.md section 7). <code>None</code>
+     * on every other line.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> decisions() {
+        return decisions.asOptional();
     }
 
     /**
@@ -270,6 +286,7 @@ public final class CreditLedgerLine {
                 && Objects.equals(balanceAfterMicroCredits, that.balanceAfterMicroCredits)
                 && Objects.equals(completionTokens, that.completionTokens)
                 && Objects.equals(createdAt, that.createdAt)
+                && Objects.equals(decisions, that.decisions)
                 && Objects.equals(id, that.id)
                 && Objects.equals(kind, that.kind)
                 && Objects.equals(modelId, that.modelId)
@@ -288,6 +305,7 @@ public final class CreditLedgerLine {
                 balanceAfterMicroCredits,
                 completionTokens,
                 createdAt,
+                decisions,
                 id,
                 kind,
                 modelId,
@@ -311,6 +329,8 @@ public final class CreditLedgerLine {
                 + completionTokens
                 + ", createdAt="
                 + createdAt
+                + ", decisions="
+                + decisions
                 + ", id="
                 + id
                 + ", kind="
@@ -337,6 +357,7 @@ public final class CreditLedgerLine {
         private Long balanceAfterMicroCredits;
         private JsonField<Long> completionTokens = JsonField.missing();
         private OffsetDateTime createdAt;
+        private JsonField<Long> decisions = JsonField.missing();
         private UUID id;
         private String kind;
         private JsonField<String> modelId = JsonField.missing();
@@ -401,6 +422,18 @@ public final class CreditLedgerLine {
          */
         public Builder createdAt(OffsetDateTime createdAt) {
             this.createdAt = createdAt;
+            return this;
+        }
+
+        /**
+         * Decisions a decision-model debit paid for (decision-models.md section 7). <code>None
+         * </code> on every other line.
+         *
+         * @param decisions the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder decisions(Long decisions) {
+            this.decisions = JsonField.ofNullable(decisions);
             return this;
         }
 

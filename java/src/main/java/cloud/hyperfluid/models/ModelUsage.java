@@ -29,6 +29,9 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class ModelUsage {
+    @JsonProperty("decisions")
+    private Long decisions;
+
     @JsonProperty("input_tokens")
     private Long inputTokens;
 
@@ -46,6 +49,7 @@ public final class ModelUsage {
     private ModelUsage() {}
 
     private ModelUsage(Builder builder) {
+        this.decisions = builder.decisions;
         this.inputTokens = builder.inputTokens;
         this.model = builder.model;
         this.outputTokens = builder.outputTokens;
@@ -69,12 +73,22 @@ public final class ModelUsage {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.decisions = decisions;
         builder.inputTokens = inputTokens;
         builder.model = model;
         builder.outputTokens = outputTokens;
         builder.requestCount = requestCount;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Decisions this model answered in the window.
+     *
+     * @return the value, never null
+     */
+    public Long decisions() {
+        return Utils.required(decisions, "decisions");
     }
 
     /**
@@ -141,7 +155,8 @@ public final class ModelUsage {
             return false;
         }
         ModelUsage that = (ModelUsage) o;
-        return Objects.equals(inputTokens, that.inputTokens)
+        return Objects.equals(decisions, that.decisions)
+                && Objects.equals(inputTokens, that.inputTokens)
                 && Objects.equals(model, that.model)
                 && Objects.equals(outputTokens, that.outputTokens)
                 && Objects.equals(requestCount, that.requestCount)
@@ -150,13 +165,16 @@ public final class ModelUsage {
 
     @Override
     public int hashCode() {
-        return Objects.hash(inputTokens, model, outputTokens, requestCount, additionalProperties);
+        return Objects.hash(
+                decisions, inputTokens, model, outputTokens, requestCount, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "ModelUsage{"
-                + "inputTokens="
+                + "decisions="
+                + decisions
+                + ", inputTokens="
                 + inputTokens
                 + ", model="
                 + model
@@ -171,6 +189,7 @@ public final class ModelUsage {
 
     /** Builds {@link ModelUsage}. */
     public static final class Builder {
+        private Long decisions;
         private Long inputTokens;
         private String model;
         private Long outputTokens;
@@ -178,6 +197,17 @@ public final class ModelUsage {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Decisions this model answered in the window.
+         *
+         * @param decisions the value
+         * @return this builder
+         */
+        public Builder decisions(Long decisions) {
+            this.decisions = decisions;
+            return this;
+        }
 
         /**
          * The {@code input_tokens} property.
@@ -264,6 +294,7 @@ public final class ModelUsage {
          * @throws IllegalStateException when a required property is not set
          */
         public ModelUsage build() {
+            Utils.checkRequired(decisions, "decisions");
             Utils.checkRequired(inputTokens, "input_tokens");
             Utils.checkRequired(model, "model");
             Utils.checkRequired(outputTokens, "output_tokens");

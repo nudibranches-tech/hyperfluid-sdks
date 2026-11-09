@@ -13,8 +13,10 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -37,6 +39,13 @@ public final class SharedModelResponse {
 
     @JsonProperty("cpu")
     private String cpu;
+
+    @JsonProperty("decision_price_micro_credits")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Long> decisionPriceMicroCredits = JsonField.missing();
+
+    @JsonProperty("decision_surfaces")
+    private List<DecisionSurface> decisionSurfaces;
 
     @JsonProperty("endpoint")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -101,6 +110,8 @@ public final class SharedModelResponse {
         this.activeModel = builder.activeModel;
         this.contextTokens = builder.contextTokens;
         this.cpu = builder.cpu;
+        this.decisionPriceMicroCredits = builder.decisionPriceMicroCredits;
+        this.decisionSurfaces = Utils.copyList(builder.decisionSurfaces);
         this.endpoint = builder.endpoint;
         this.gpu = builder.gpu;
         this.kind = builder.kind;
@@ -139,6 +150,8 @@ public final class SharedModelResponse {
         builder.activeModel = activeModel;
         builder.contextTokens = contextTokens;
         builder.cpu = cpu;
+        builder.decisionPriceMicroCredits = decisionPriceMicroCredits;
+        builder.decisionSurfaces = Utils.mutableList(decisionSurfaces);
         builder.endpoint = endpoint;
         builder.gpu = gpu;
         builder.kind = kind;
@@ -185,6 +198,30 @@ public final class SharedModelResponse {
      */
     public String cpu() {
         return Utils.required(cpu, "cpu");
+    }
+
+    /**
+     * Price of one decision in micro-credits, as the gateway bills it: the serving's own price,
+     * else the gateway default for a decision model. A decision flavor carries its active target's.
+     * <code>null</code> when no decision price applies to the row.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Long> decisionPriceMicroCredits() {
+        return decisionPriceMicroCredits.asOptional();
+    }
+
+    /**
+     * Decision surfaces the serving declares (<code>systemone</code>, <code>chat-logprobs</code>,
+     * <code>score</code>); a decision flavor carries its active target's. Empty for a model that
+     * declares none — a generation model still answers decisions through <code>chat-logprobs</code>
+     * without declaring it. <code>serde(default)</code> so a gateway that predates decision models
+     * parses as "none declared".
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<DecisionSurface>> decisionSurfaces() {
+        return Optional.ofNullable(decisionSurfaces);
     }
 
     /**
@@ -387,6 +424,8 @@ public final class SharedModelResponse {
         return Objects.equals(activeModel, that.activeModel)
                 && Objects.equals(contextTokens, that.contextTokens)
                 && Objects.equals(cpu, that.cpu)
+                && Objects.equals(decisionPriceMicroCredits, that.decisionPriceMicroCredits)
+                && Objects.equals(decisionSurfaces, that.decisionSurfaces)
                 && Objects.equals(endpoint, that.endpoint)
                 && Objects.equals(gpu, that.gpu)
                 && Objects.equals(kind, that.kind)
@@ -412,6 +451,8 @@ public final class SharedModelResponse {
                 activeModel,
                 contextTokens,
                 cpu,
+                decisionPriceMicroCredits,
+                decisionSurfaces,
                 endpoint,
                 gpu,
                 kind,
@@ -440,6 +481,10 @@ public final class SharedModelResponse {
                 + contextTokens
                 + ", cpu="
                 + cpu
+                + ", decisionPriceMicroCredits="
+                + decisionPriceMicroCredits
+                + ", decisionSurfaces="
+                + decisionSurfaces
                 + ", endpoint="
                 + endpoint
                 + ", gpu="
@@ -482,6 +527,8 @@ public final class SharedModelResponse {
         private JsonField<String> activeModel = JsonField.missing();
         private JsonField<Integer> contextTokens = JsonField.missing();
         private String cpu;
+        private JsonField<Long> decisionPriceMicroCredits = JsonField.missing();
+        private List<DecisionSurface> decisionSurfaces;
         private JsonField<String> endpoint = JsonField.missing();
         private Integer gpu;
         private String kind;
@@ -533,6 +580,48 @@ public final class SharedModelResponse {
          */
         public Builder cpu(String cpu) {
             this.cpu = cpu;
+            return this;
+        }
+
+        /**
+         * Price of one decision in micro-credits, as the gateway bills it: the serving's own price,
+         * else the gateway default for a decision model. A decision flavor carries its active
+         * target's. <code>null</code> when no decision price applies to the row.
+         *
+         * @param decisionPriceMicroCredits the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder decisionPriceMicroCredits(Long decisionPriceMicroCredits) {
+            this.decisionPriceMicroCredits = JsonField.ofNullable(decisionPriceMicroCredits);
+            return this;
+        }
+
+        /**
+         * Decision surfaces the serving declares (<code>systemone</code>, <code>chat-logprobs
+         * </code>, <code>score</code>); a decision flavor carries its active target's. Empty for a
+         * model that declares none — a generation model still answers decisions through <code>
+         * chat-logprobs</code> without declaring it. <code>serde(default)</code> so a gateway that
+         * predates decision models parses as "none declared".
+         *
+         * @param decisionSurfaces the value
+         * @return this builder
+         */
+        public Builder decisionSurfaces(List<DecisionSurface> decisionSurfaces) {
+            this.decisionSurfaces = Utils.mutableList(decisionSurfaces);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code decision_surfaces}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addDecisionSurfacesItem(DecisionSurface item) {
+            if (this.decisionSurfaces == null) {
+                this.decisionSurfaces = new ArrayList<>();
+            }
+            this.decisionSurfaces.add(item);
             return this;
         }
 

@@ -46,7 +46,8 @@ import java.util.Objects;
     @JsonSubTypes.Type(value = CreatePipelineRequestV2.GDrive.class, name = "g_drive"),
     @JsonSubTypes.Type(value = CreatePipelineRequestV2.InboundEmail.class, name = "inbound_email"),
     @JsonSubTypes.Type(value = CreatePipelineRequestV2.OpenData.class, name = "open_data"),
-    @JsonSubTypes.Type(value = CreatePipelineRequestV2.SharePoint.class, name = "share_point")
+    @JsonSubTypes.Type(value = CreatePipelineRequestV2.SharePoint.class, name = "share_point"),
+    @JsonSubTypes.Type(value = CreatePipelineRequestV2.DecisionScan.class, name = "decision_scan")
 })
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -309,6 +310,28 @@ public abstract class CreatePipelineRequestV2 {
     }
 
     /**
+     * Whether this is the {@code decision_scan} variant.
+     *
+     * @return whether it is
+     */
+    public final boolean isDecisionScan() {
+        return this instanceof DecisionScan;
+    }
+
+    /**
+     * This value as the {@code decision_scan} variant.
+     *
+     * @return the variant
+     * @throws IllegalStateException if this is another variant
+     */
+    public final DecisionScan asDecisionScan() {
+        if (this instanceof DecisionScan) {
+            return (DecisionScan) this;
+        }
+        throw new IllegalStateException("not the decision_scan variant: " + type());
+    }
+
+    /**
      * Whether this is a variant this version of the SDK does not know.
      *
      * @return whether it is
@@ -432,6 +455,14 @@ public abstract class CreatePipelineRequestV2 {
          * @return the result
          */
         R visitSharePoint(CreatePipelineRequestV2SharePointVariant value);
+
+        /**
+         * Visits the {@code decision_scan} variant.
+         *
+         * @param value the variant
+         * @return the result
+         */
+        R visitDecisionScan(CreatePipelineRequestV2DecisionScanVariant value);
 
         /**
          * Visits a variant this version of the SDK does not know.
@@ -1245,6 +1276,77 @@ public abstract class CreatePipelineRequestV2 {
         @Override
         public <R> R accept(Visitor<R> visitor) {
             return visitor.visitSharePoint(data);
+        }
+    }
+
+    /** The {@code decision_scan} variant. */
+    @JsonTypeName("decision_scan")
+    public static final class DecisionScan extends CreatePipelineRequestV2 {
+        @JsonUnwrapped
+        @JsonIgnoreProperties(value = "type", allowSetters = true)
+        private CreatePipelineRequestV2DecisionScanVariant data;
+
+        private DecisionScan() {}
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         */
+        public DecisionScan(CreatePipelineRequestV2DecisionScanVariant data) {
+            this.data = Objects.requireNonNull(data, "data");
+        }
+
+        /**
+         * The variant holding {@code data}.
+         *
+         * @param data the value of the variant
+         * @return the variant
+         */
+        public static DecisionScan of(CreatePipelineRequestV2DecisionScanVariant data) {
+            return new DecisionScan(data);
+        }
+
+        @Override
+        @JsonProperty("type")
+        public String type() {
+            return "decision_scan";
+        }
+
+        /**
+         * The value of the variant.
+         *
+         * @return the value
+         */
+        public CreatePipelineRequestV2DecisionScanVariant data() {
+            return data;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) {
+                return true;
+            }
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            DecisionScan that = (DecisionScan) o;
+            return Objects.equals(data, that.data);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(data);
+        }
+
+        @Override
+        public String toString() {
+            return "DecisionScan{" + "data=" + data + "}";
+        }
+
+        @Override
+        public <R> R accept(Visitor<R> visitor) {
+            return visitor.visitDecisionScan(data);
         }
     }
 

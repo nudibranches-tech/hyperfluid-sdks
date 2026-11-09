@@ -38,6 +38,10 @@ public final class ImageScanDetail {
     @JsonProperty("counts")
     private VulnerabilityCounts counts;
 
+    @JsonProperty("cvss_max")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Double> cvssMax = JsonField.missing();
+
     @JsonProperty("digest")
     private String digest;
 
@@ -68,6 +72,10 @@ public final class ImageScanDetail {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<OffsetDateTime> scannedAt = JsonField.missing();
 
+    @JsonProperty("scanner")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> scanner = JsonField.missing();
+
     @JsonProperty("scanner_version")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> scannerVersion = JsonField.missing();
@@ -95,6 +103,7 @@ public final class ImageScanDetail {
 
     private ImageScanDetail(Builder builder) {
         this.counts = builder.counts;
+        this.cvssMax = builder.cvssMax;
         this.digest = builder.digest;
         this.error = builder.error;
         this.findings = builder.findings.map(Utils::copyList);
@@ -104,6 +113,7 @@ public final class ImageScanDetail {
         this.runningIn = Utils.copyList(builder.runningIn);
         this.scanState = builder.scanState;
         this.scannedAt = builder.scannedAt;
+        this.scanner = builder.scanner;
         this.scannerVersion = builder.scannerVersion;
         this.severityMax = builder.severityMax;
         this.sharedFromRegistryScan = builder.sharedFromRegistryScan;
@@ -130,6 +140,7 @@ public final class ImageScanDetail {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.counts = counts;
+        builder.cvssMax = cvssMax;
         builder.digest = digest;
         builder.error = error;
         builder.findings = findings.map(Utils::mutableList);
@@ -139,6 +150,7 @@ public final class ImageScanDetail {
         builder.runningIn = Utils.mutableList(runningIn);
         builder.scanState = scanState;
         builder.scannedAt = scannedAt;
+        builder.scanner = scanner;
         builder.scannerVersion = scannerVersion;
         builder.severityMax = severityMax;
         builder.sharedFromRegistryScan = sharedFromRegistryScan;
@@ -156,6 +168,15 @@ public final class ImageScanDetail {
      */
     public VulnerabilityCounts counts() {
         return Utils.required(counts, "counts");
+    }
+
+    /**
+     * Highest CVSS score among the stored findings.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Double> cvssMax() {
+        return cvssMax.asOptional();
     }
 
     /**
@@ -237,6 +258,15 @@ public final class ImageScanDetail {
      */
     public Optional<OffsetDateTime> scannedAt() {
         return scannedAt.asOptional();
+    }
+
+    /**
+     * <code>trivy</code> | <code>grype</code> — the backend of the last scan (ADR-0055 §4).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> scanner() {
+        return scanner.asOptional();
     }
 
     /**
@@ -322,6 +352,7 @@ public final class ImageScanDetail {
         }
         ImageScanDetail that = (ImageScanDetail) o;
         return Objects.equals(counts, that.counts)
+                && Objects.equals(cvssMax, that.cvssMax)
                 && Objects.equals(digest, that.digest)
                 && Objects.equals(error, that.error)
                 && Objects.equals(findings, that.findings)
@@ -331,6 +362,7 @@ public final class ImageScanDetail {
                 && Objects.equals(runningIn, that.runningIn)
                 && Objects.equals(scanState, that.scanState)
                 && Objects.equals(scannedAt, that.scannedAt)
+                && Objects.equals(scanner, that.scanner)
                 && Objects.equals(scannerVersion, that.scannerVersion)
                 && Objects.equals(severityMax, that.severityMax)
                 && Objects.equals(sharedFromRegistryScan, that.sharedFromRegistryScan)
@@ -344,6 +376,7 @@ public final class ImageScanDetail {
     public int hashCode() {
         return Objects.hash(
                 counts,
+                cvssMax,
                 digest,
                 error,
                 findings,
@@ -353,6 +386,7 @@ public final class ImageScanDetail {
                 runningIn,
                 scanState,
                 scannedAt,
+                scanner,
                 scannerVersion,
                 severityMax,
                 sharedFromRegistryScan,
@@ -367,6 +401,8 @@ public final class ImageScanDetail {
         return "ImageScanDetail{"
                 + "counts="
                 + counts
+                + ", cvssMax="
+                + cvssMax
                 + ", digest="
                 + digest
                 + ", error="
@@ -385,6 +421,8 @@ public final class ImageScanDetail {
                 + scanState
                 + ", scannedAt="
                 + scannedAt
+                + ", scanner="
+                + scanner
                 + ", scannerVersion="
                 + scannerVersion
                 + ", severityMax="
@@ -405,6 +443,7 @@ public final class ImageScanDetail {
     /** Builds {@link ImageScanDetail}. */
     public static final class Builder {
         private VulnerabilityCounts counts;
+        private JsonField<Double> cvssMax = JsonField.missing();
         private String digest;
         private JsonField<String> error = JsonField.missing();
         private JsonField<List<Finding>> findings = JsonField.missing();
@@ -414,6 +453,7 @@ public final class ImageScanDetail {
         private List<WorkloadRef> runningIn;
         private ScanState scanState;
         private JsonField<OffsetDateTime> scannedAt = JsonField.missing();
+        private JsonField<String> scanner = JsonField.missing();
         private JsonField<String> scannerVersion = JsonField.missing();
         private JsonField<String> severityMax = JsonField.missing();
         private Boolean sharedFromRegistryScan;
@@ -432,6 +472,17 @@ public final class ImageScanDetail {
          */
         public Builder counts(VulnerabilityCounts counts) {
             this.counts = counts;
+            return this;
+        }
+
+        /**
+         * Highest CVSS score among the stored findings.
+         *
+         * @param cvssMax the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cvssMax(Double cvssMax) {
+            this.cvssMax = JsonField.ofNullable(cvssMax);
             return this;
         }
 
@@ -561,6 +612,17 @@ public final class ImageScanDetail {
          */
         public Builder scannedAt(OffsetDateTime scannedAt) {
             this.scannedAt = JsonField.ofNullable(scannedAt);
+            return this;
+        }
+
+        /**
+         * <code>trivy</code> | <code>grype</code> — the backend of the last scan (ADR-0055 §4).
+         *
+         * @param scanner the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder scanner(String scanner) {
+            this.scanner = JsonField.ofNullable(scanner);
             return this;
         }
 

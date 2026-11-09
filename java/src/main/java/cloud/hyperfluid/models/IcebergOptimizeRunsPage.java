@@ -83,7 +83,9 @@ public final class IcebergOptimizeRunsPage {
     }
 
     /**
-     * Newest first.
+     * Newest first. Each run comes without its heavy fields (<code>error_details</code>, <code>
+     * log_output</code> and <code>table_results</code> are <code>null</code>); the run's own route
+     * returns them.
      *
      * @return the value, never null
      */
@@ -185,7 +187,9 @@ public final class IcebergOptimizeRunsPage {
         private Builder() {}
 
         /**
-         * Newest first.
+         * Newest first. Each run comes without its heavy fields (<code>error_details</code>, <code>
+         * log_output</code> and <code>table_results</code> are <code>null</code>); the run's own
+         * route returns them.
          *
          * @param data the value
          * @return this builder

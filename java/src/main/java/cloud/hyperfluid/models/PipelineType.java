@@ -61,6 +61,10 @@ public final class PipelineType implements ToQueryParam {
     public static final PipelineType SHARE_POINT_CONNECTOR =
             new PipelineType("SharePointConnector", Value.SHARE_POINT_CONNECTOR);
 
+    /** The value {@code "DecisionScan"}. */
+    public static final PipelineType DECISION_SCAN =
+            new PipelineType("DecisionScan", Value.DECISION_SCAN);
+
     private static final Map<String, PipelineType> constants =
             Map.ofEntries(
                     Map.entry("Markitdown", MARKITDOWN),
@@ -75,7 +79,8 @@ public final class PipelineType implements ToQueryParam {
                     Map.entry("OpenData", OPEN_DATA),
                     Map.entry("GDriveConnector", G_DRIVE_CONNECTOR),
                     Map.entry("InboundEmail", INBOUND_EMAIL),
-                    Map.entry("SharePointConnector", SHARE_POINT_CONNECTOR));
+                    Map.entry("SharePointConnector", SHARE_POINT_CONNECTOR),
+                    Map.entry("DecisionScan", DECISION_SCAN));
 
     private final String value;
     private final Value variant;
@@ -187,7 +192,9 @@ public final class PipelineType implements ToQueryParam {
         /** The {@code INBOUND_EMAIL} constant. */
         INBOUND_EMAIL,
         /** The {@code SHARE_POINT_CONNECTOR} constant. */
-        SHARE_POINT_CONNECTOR
+        SHARE_POINT_CONNECTOR,
+        /** The {@code DECISION_SCAN} constant. */
+        DECISION_SCAN
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -218,6 +225,8 @@ public final class PipelineType implements ToQueryParam {
         INBOUND_EMAIL,
         /** The {@code SHARE_POINT_CONNECTOR} constant. */
         SHARE_POINT_CONNECTOR,
+        /** The {@code DECISION_SCAN} constant. */
+        DECISION_SCAN,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

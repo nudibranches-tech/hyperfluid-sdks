@@ -81,10 +81,6 @@ public final class IcebergOptimizeConfig {
     @JsonProperty("remove_orphan_files_enabled")
     private Boolean removeOrphanFilesEnabled;
 
-    @JsonProperty("remove_orphan_files_retention")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
-    private JsonField<String> removeOrphanFilesRetention = JsonField.missing();
-
     @JsonProperty("schedule")
     private String schedule;
 
@@ -121,7 +117,6 @@ public final class IcebergOptimizeConfig {
         this.maxDurationMinutes = builder.maxDurationMinutes;
         this.maxParallelTables = builder.maxParallelTables;
         this.removeOrphanFilesEnabled = builder.removeOrphanFilesEnabled;
-        this.removeOrphanFilesRetention = builder.removeOrphanFilesRetention;
         this.schedule = builder.schedule;
         this.skipUnchanged = builder.skipUnchanged;
         this.suspend = builder.suspend;
@@ -161,7 +156,6 @@ public final class IcebergOptimizeConfig {
         builder.maxDurationMinutes = maxDurationMinutes;
         builder.maxParallelTables = maxParallelTables;
         builder.removeOrphanFilesEnabled = removeOrphanFilesEnabled;
-        builder.removeOrphanFilesRetention = removeOrphanFilesRetention;
         builder.schedule = schedule;
         builder.skipUnchanged = skipUnchanged;
         builder.suspend = suspend;
@@ -308,15 +302,6 @@ public final class IcebergOptimizeConfig {
     }
 
     /**
-     * The {@code remove_orphan_files_retention} property.
-     *
-     * @return the value, empty when unset or null
-     */
-    public Optional<String> removeOrphanFilesRetention() {
-        return removeOrphanFilesRetention.asOptional();
-    }
-
-    /**
      * The {@code schedule} property.
      *
      * @return the value, never null
@@ -404,7 +389,6 @@ public final class IcebergOptimizeConfig {
                 && Objects.equals(maxDurationMinutes, that.maxDurationMinutes)
                 && Objects.equals(maxParallelTables, that.maxParallelTables)
                 && Objects.equals(removeOrphanFilesEnabled, that.removeOrphanFilesEnabled)
-                && Objects.equals(removeOrphanFilesRetention, that.removeOrphanFilesRetention)
                 && Objects.equals(schedule, that.schedule)
                 && Objects.equals(skipUnchanged, that.skipUnchanged)
                 && Objects.equals(suspend, that.suspend)
@@ -431,7 +415,6 @@ public final class IcebergOptimizeConfig {
                 maxDurationMinutes,
                 maxParallelTables,
                 removeOrphanFilesEnabled,
-                removeOrphanFilesRetention,
                 schedule,
                 skipUnchanged,
                 suspend,
@@ -473,8 +456,6 @@ public final class IcebergOptimizeConfig {
                 + maxParallelTables
                 + ", removeOrphanFilesEnabled="
                 + removeOrphanFilesEnabled
-                + ", removeOrphanFilesRetention="
-                + removeOrphanFilesRetention
                 + ", schedule="
                 + schedule
                 + ", skipUnchanged="
@@ -507,7 +488,6 @@ public final class IcebergOptimizeConfig {
         private JsonField<Integer> maxDurationMinutes = JsonField.missing();
         private Integer maxParallelTables;
         private Boolean removeOrphanFilesEnabled;
-        private JsonField<String> removeOrphanFilesRetention = JsonField.missing();
         private String schedule;
         private Boolean skipUnchanged;
         private Boolean suspend;
@@ -708,17 +688,6 @@ public final class IcebergOptimizeConfig {
          */
         public Builder removeOrphanFilesEnabled(Boolean removeOrphanFilesEnabled) {
             this.removeOrphanFilesEnabled = removeOrphanFilesEnabled;
-            return this;
-        }
-
-        /**
-         * The {@code remove_orphan_files_retention} property.
-         *
-         * @param removeOrphanFilesRetention the value, null to send an explicit {@code null}
-         * @return this builder
-         */
-        public Builder removeOrphanFilesRetention(String removeOrphanFilesRetention) {
-            this.removeOrphanFilesRetention = JsonField.ofNullable(removeOrphanFilesRetention);
             return this;
         }
 

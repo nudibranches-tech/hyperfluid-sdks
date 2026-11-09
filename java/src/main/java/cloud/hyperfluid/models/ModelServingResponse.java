@@ -13,8 +13,10 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -29,6 +31,10 @@ import java.util.Optional;
 public final class ModelServingResponse {
     @JsonProperty("config")
     private ModelConfig config;
+
+    @JsonProperty("decision_surfaces")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<List<DecisionSurface>> decisionSurfaces = JsonField.missing();
 
     @JsonProperty("display_name")
     private String displayName;
@@ -79,6 +85,7 @@ public final class ModelServingResponse {
 
     private ModelServingResponse(Builder builder) {
         this.config = builder.config;
+        this.decisionSurfaces = builder.decisionSurfaces.map(Utils::copyList);
         this.displayName = builder.displayName;
         this.enabled = builder.enabled;
         this.endpoint = builder.endpoint;
@@ -112,6 +119,7 @@ public final class ModelServingResponse {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.config = config;
+        builder.decisionSurfaces = decisionSurfaces.map(Utils::mutableList);
         builder.displayName = displayName;
         builder.enabled = enabled;
         builder.endpoint = endpoint;
@@ -136,6 +144,16 @@ public final class ModelServingResponse {
      */
     public ModelConfig config() {
         return Utils.required(config, "config");
+    }
+
+    /**
+     * The decision surfaces this serving exposes, as published by the operator (decision servings
+     * only; <code>None</code> otherwise).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<List<DecisionSurface>> decisionSurfaces() {
+        return decisionSurfaces.asOptional();
     }
 
     /**
@@ -288,6 +306,7 @@ public final class ModelServingResponse {
         }
         ModelServingResponse that = (ModelServingResponse) o;
         return Objects.equals(config, that.config)
+                && Objects.equals(decisionSurfaces, that.decisionSurfaces)
                 && Objects.equals(displayName, that.displayName)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(endpoint, that.endpoint)
@@ -308,6 +327,7 @@ public final class ModelServingResponse {
     public int hashCode() {
         return Objects.hash(
                 config,
+                decisionSurfaces,
                 displayName,
                 enabled,
                 endpoint,
@@ -329,6 +349,8 @@ public final class ModelServingResponse {
         return "ModelServingResponse{"
                 + "config="
                 + config
+                + ", decisionSurfaces="
+                + decisionSurfaces
                 + ", displayName="
                 + displayName
                 + ", enabled="
@@ -363,6 +385,7 @@ public final class ModelServingResponse {
     /** Builds {@link ModelServingResponse}. */
     public static final class Builder {
         private ModelConfig config;
+        private JsonField<List<DecisionSurface>> decisionSurfaces = JsonField.missing();
         private String displayName;
         private Boolean enabled;
         private JsonField<String> endpoint = JsonField.missing();
@@ -388,6 +411,34 @@ public final class ModelServingResponse {
          */
         public Builder config(ModelConfig config) {
             this.config = config;
+            return this;
+        }
+
+        /**
+         * The decision surfaces this serving exposes, as published by the operator (decision
+         * servings only; <code>None</code> otherwise).
+         *
+         * @param decisionSurfaces the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder decisionSurfaces(List<DecisionSurface> decisionSurfaces) {
+            this.decisionSurfaces = JsonField.ofNullable(Utils.mutableList(decisionSurfaces));
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code decision_surfaces}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addDecisionSurfacesItem(DecisionSurface item) {
+            List<DecisionSurface> items = this.decisionSurfaces.orNull();
+            if (items == null) {
+                items = new ArrayList<>();
+                this.decisionSurfaces = JsonField.ofNullable(items);
+            }
+            items.add(item);
             return this;
         }
 

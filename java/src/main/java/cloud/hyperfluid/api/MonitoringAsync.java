@@ -31,6 +31,8 @@ public final class MonitoringAsync {
 
     private final MonitoringHfKeyValueCachesAsync hfKeyValueCaches;
 
+    private final MonitoringHfRabbitmqsAsync hfRabbitmqs;
+
     private final MonitoringKafkaServicesAsync kafkaServices;
 
     private final MonitoringManagedPostgresqlsAsync managedPostgresqls;
@@ -59,6 +61,8 @@ public final class MonitoringAsync {
         this.harbors = new MonitoringHarborsAsync(sync.harbors());
 
         this.hfKeyValueCaches = new MonitoringHfKeyValueCachesAsync(sync.hfKeyValueCaches());
+
+        this.hfRabbitmqs = new MonitoringHfRabbitmqsAsync(sync.hfRabbitmqs());
 
         this.kafkaServices = new MonitoringKafkaServicesAsync(sync.kafkaServices());
 
@@ -137,6 +141,15 @@ public final class MonitoringAsync {
      */
     public MonitoringHfKeyValueCachesAsync hfKeyValueCaches() {
         return hfKeyValueCaches;
+    }
+
+    /**
+     * The {@code hf_rabbitmqs} operations.
+     *
+     * @return the operations
+     */
+    public MonitoringHfRabbitmqsAsync hfRabbitmqs() {
+        return hfRabbitmqs;
     }
 
     /**
@@ -701,6 +714,15 @@ public final class MonitoringAsync {
          */
         public MonitoringHfKeyValueCachesAsync.WithRawResponse hfKeyValueCaches() {
             return MonitoringAsync.this.hfKeyValueCaches.withRawResponse();
+        }
+
+        /**
+         * The {@code hf_rabbitmqs} operations.
+         *
+         * @return the operations
+         */
+        public MonitoringHfRabbitmqsAsync.WithRawResponse hfRabbitmqs() {
+            return MonitoringAsync.this.hfRabbitmqs.withRawResponse();
         }
 
         /**

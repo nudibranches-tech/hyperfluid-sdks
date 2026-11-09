@@ -12,15 +12,19 @@ import cloud.hyperfluid.models.AddGroupMemberRequestBody;
 import cloud.hyperfluid.models.CreateGrantRequestBody;
 import cloud.hyperfluid.models.CreateGroupRequestBody;
 import cloud.hyperfluid.models.CreateOrganizationPolicyRequestBody;
+import cloud.hyperfluid.models.CreateRoleRequestBody;
 import cloud.hyperfluid.models.Grant;
 import cloud.hyperfluid.models.Group;
 import cloud.hyperfluid.models.GroupMember;
+import cloud.hyperfluid.models.ListRolesResponseData;
 import cloud.hyperfluid.models.OrganizationPolicy;
 import cloud.hyperfluid.models.PermissionCatalogEntry;
 import cloud.hyperfluid.models.ResolvedGrant;
 import cloud.hyperfluid.models.ResourceFamily;
+import cloud.hyperfluid.models.Role;
 import cloud.hyperfluid.models.SetRolePermissionsRequestBody;
 import cloud.hyperfluid.models.UpdateGroupRequestBody;
+import cloud.hyperfluid.models.UpdateRoleRequestBody;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -1925,6 +1929,294 @@ public final class Authorization {
     }
 
     /**
+     * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/roles}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body
+     */
+    public List<Role> listOrganizationUserRoles(final UUID userId, final UUID organizationId) {
+        return listOrganizationUserRoles(userId, organizationId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/roles}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public List<Role> listOrganizationUserRoles(
+            final UUID userId, final UUID organizationId, final RequestOptions requestOptions) {
+        return exchangeListOrganizationUserRoles(userId, organizationId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<List<Role>> exchangeListOrganizationUserRoles(
+            final UUID userId, final UUID organizationId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(userId, "user_id");
+        Objects.requireNonNull(organizationId, "organization_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("users")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "user_id",
+                                        Utils.encodePathParam("user_id", userId, "simple", false)))
+                        .addPathSegments("roles")
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returning(new TypeReference<List<Role>>() {});
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     */
+    public void updateOrganizationUserRole(
+            final UUID userId, final UUID roleId, final UUID organizationId) {
+        updateOrganizationUserRole(
+                userId,
+                roleId,
+                organizationId,
+                AuthorizationUpdateOrganizationUserRoleOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     */
+    public void updateOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final AuthorizationUpdateOrganizationUserRoleOptions options) {
+        updateOrganizationUserRole(userId, roleId, organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void updateOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final RequestOptions requestOptions) {
+        updateOrganizationUserRole(
+                userId,
+                roleId,
+                organizationId,
+                AuthorizationUpdateOrganizationUserRoleOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void updateOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final AuthorizationUpdateOrganizationUserRoleOptions options,
+            final RequestOptions requestOptions) {
+        exchangeUpdateOrganizationUserRole(userId, roleId, organizationId, options, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<Void> exchangeUpdateOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final AuthorizationUpdateOrganizationUserRoleOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(userId, "user_id");
+        Objects.requireNonNull(roleId, "role_id");
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("users")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "user_id",
+                                        Utils.encodePathParam("user_id", userId, "simple", false)))
+                        .addPathSegments("roles")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "role_id",
+                                        Utils.encodePathParam("role_id", roleId, "simple", false)));
+        String value1 = options.scopePath().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("scope_path", value1);
+        }
+        UUID value2 = options.resourceUuid().orElse(null);
+        if (value2 != null) {
+            url.addQueryParameter("resource_uuid", Utils.serializeQueryParam(value2));
+        }
+        String value3 = options.resourceType().orElse(null);
+        if (value3 != null) {
+            url.addQueryParameter("resource_type", value3);
+        }
+        return client.call("POST", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
+                .options(requestOptions)
+                .returningNothing();
+    }
+
+    /**
+     * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     */
+    public void deleteOrganizationUserRole(
+            final UUID userId, final UUID roleId, final UUID organizationId) {
+        deleteOrganizationUserRole(
+                userId,
+                roleId,
+                organizationId,
+                AuthorizationDeleteOrganizationUserRoleOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     */
+    public void deleteOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final AuthorizationDeleteOrganizationUserRoleOptions options) {
+        deleteOrganizationUserRole(userId, roleId, organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void deleteOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final RequestOptions requestOptions) {
+        deleteOrganizationUserRole(
+                userId,
+                roleId,
+                organizationId,
+                AuthorizationDeleteOrganizationUserRoleOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void deleteOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final AuthorizationDeleteOrganizationUserRoleOptions options,
+            final RequestOptions requestOptions) {
+        exchangeDeleteOrganizationUserRole(userId, roleId, organizationId, options, requestOptions)
+                .send();
+    }
+
+    HyperfluidHttpClient.Exchange<Void> exchangeDeleteOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final AuthorizationDeleteOrganizationUserRoleOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(userId, "user_id");
+        Objects.requireNonNull(roleId, "role_id");
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/organizations")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "organization_id",
+                                        Utils.encodePathParam(
+                                                "organization_id",
+                                                organizationId,
+                                                "simple",
+                                                false)))
+                        .addPathSegments("users")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "user_id",
+                                        Utils.encodePathParam("user_id", userId, "simple", false)))
+                        .addPathSegments("roles")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "role_id",
+                                        Utils.encodePathParam("role_id", roleId, "simple", false)));
+        String value1 = options.scopePath().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("scope_path", value1);
+        }
+        return client.call("DELETE", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returningNothing();
+    }
+
+    /**
      * {@code GET /api/v1/permissions}.
      *
      * @return the response body
@@ -1978,6 +2270,236 @@ public final class Authorization {
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403")
                 .options(requestOptions)
                 .returning(new TypeReference<List<ResourceFamily>>() {});
+    }
+
+    /**
+     * {@code GET /api/v1/roles}.
+     *
+     * @param organizationId the {@code organization_id} required parameter
+     * @return the response body
+     */
+    public ListRolesResponseData listRoles(final UUID organizationId) {
+        return listRoles(
+                organizationId, AuthorizationListRolesOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/roles}.
+     *
+     * @param organizationId the {@code organization_id} required parameter
+     * @param options the optional parameters
+     * @return the response body
+     */
+    public ListRolesResponseData listRoles(
+            final UUID organizationId, final AuthorizationListRolesOptions options) {
+        return listRoles(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/roles}.
+     *
+     * @param organizationId the {@code organization_id} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ListRolesResponseData listRoles(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return listRoles(organizationId, AuthorizationListRolesOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/roles}.
+     *
+     * @param organizationId the {@code organization_id} required parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public ListRolesResponseData listRoles(
+            final UUID organizationId,
+            final AuthorizationListRolesOptions options,
+            final RequestOptions requestOptions) {
+        return exchangeListRoles(organizationId, options, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<ListRolesResponseData> exchangeListRoles(
+            final UUID organizationId,
+            final AuthorizationListRolesOptions options,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(organizationId, "organization_id");
+        Objects.requireNonNull(options, "options");
+        HttpUrl.Builder url = client.newUrlBuilder().addPathSegments("api/v1/roles");
+        String value1 = options.name().orElse(null);
+        if (value1 != null) {
+            url.addQueryParameter("name", value1);
+        }
+        url.addQueryParameter("organization_id", Utils.serializeQueryParam(organizationId));
+        return client.call("GET", url.build())
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "500")
+                .options(requestOptions)
+                .returning(ListRolesResponseData.class);
+    }
+
+    /**
+     * {@code POST /api/v1/roles}.
+     *
+     * @param createRoleRequestBody the request body
+     * @return the response body
+     */
+    public Role createRole(final CreateRoleRequestBody createRoleRequestBody) {
+        return createRole(createRoleRequestBody, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/roles}.
+     *
+     * @param createRoleRequestBody the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public Role createRole(
+            final CreateRoleRequestBody createRoleRequestBody,
+            final RequestOptions requestOptions) {
+        return exchangeCreateRole(createRoleRequestBody, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<Role> exchangeCreateRole(
+            final CreateRoleRequestBody createRoleRequestBody,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(createRoleRequestBody, "body");
+        HttpUrl url = client.newUrlBuilder().addPathSegments("api/v1/roles").build();
+        return client.call("POST", url)
+                .json(createRoleRequestBody)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "409", "422", "500")
+                .options(requestOptions)
+                .returning(Role.class);
+    }
+
+    /**
+     * {@code GET /api/v1/roles/{role_id}}.
+     *
+     * @param roleId the {@code role_id} path parameter
+     * @return the response body
+     */
+    public Role retrieveRole(final UUID roleId) {
+        return retrieveRole(roleId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/roles/{role_id}}.
+     *
+     * @param roleId the {@code role_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public Role retrieveRole(final UUID roleId, final RequestOptions requestOptions) {
+        return exchangeRetrieveRole(roleId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<Role> exchangeRetrieveRole(
+            final UUID roleId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(roleId, "role_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/roles")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "role_id",
+                                        Utils.encodePathParam("role_id", roleId, "simple", false)))
+                        .build();
+        return client.call("GET", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returning(Role.class);
+    }
+
+    /**
+     * {@code PUT /api/v1/roles/{role_id}}.
+     *
+     * @param roleId the {@code role_id} path parameter
+     * @param updateRoleRequestBody the request body
+     * @return the response body
+     */
+    public Role updateRole(final UUID roleId, final UpdateRoleRequestBody updateRoleRequestBody) {
+        return updateRole(roleId, updateRoleRequestBody, RequestOptions.none());
+    }
+
+    /**
+     * {@code PUT /api/v1/roles/{role_id}}.
+     *
+     * @param roleId the {@code role_id} path parameter
+     * @param updateRoleRequestBody the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body
+     */
+    public Role updateRole(
+            final UUID roleId,
+            final UpdateRoleRequestBody updateRoleRequestBody,
+            final RequestOptions requestOptions) {
+        return exchangeUpdateRole(roleId, updateRoleRequestBody, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<Role> exchangeUpdateRole(
+            final UUID roleId,
+            final UpdateRoleRequestBody updateRoleRequestBody,
+            final RequestOptions requestOptions) {
+        Objects.requireNonNull(roleId, "role_id");
+        Objects.requireNonNull(updateRoleRequestBody, "body");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/roles")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "role_id",
+                                        Utils.encodePathParam("role_id", roleId, "simple", false)))
+                        .build();
+        return client.call("PUT", url)
+                .json(updateRoleRequestBody)
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "403",
+                        "404",
+                        "409",
+                        "422",
+                        "500")
+                .options(requestOptions)
+                .returning(Role.class);
+    }
+
+    /**
+     * {@code DELETE /api/v1/roles/{role_id}}.
+     *
+     * @param roleId the {@code role_id} path parameter
+     */
+    public void deleteRole(final UUID roleId) {
+        deleteRole(roleId, RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/v1/roles/{role_id}}.
+     *
+     * @param roleId the {@code role_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     */
+    public void deleteRole(final UUID roleId, final RequestOptions requestOptions) {
+        exchangeDeleteRole(roleId, requestOptions).send();
+    }
+
+    HyperfluidHttpClient.Exchange<Void> exchangeDeleteRole(
+            final UUID roleId, final RequestOptions requestOptions) {
+        Objects.requireNonNull(roleId, "role_id");
+        HttpUrl url =
+                client.newUrlBuilder()
+                        .addPathSegments("api/v1/roles")
+                        .addEncodedPathSegment(
+                                Utils.encodedPathSegment(
+                                        "role_id",
+                                        Utils.encodePathParam("role_id", roleId, "simple", false)))
+                        .build();
+        return client.call("DELETE", url)
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
+                .options(requestOptions)
+                .returningNothing();
     }
 
     /**
@@ -3242,6 +3764,193 @@ public final class Authorization {
         }
 
         /**
+         * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/roles}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<Role>> listOrganizationUserRoles(
+                final UUID userId, final UUID organizationId) {
+            return listOrganizationUserRoles(userId, organizationId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/roles}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<List<Role>> listOrganizationUserRoles(
+                final UUID userId, final UUID organizationId, final RequestOptions requestOptions) {
+            return Authorization.this
+                    .exchangeListOrganizationUserRoles(userId, organizationId, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> updateOrganizationUserRole(
+                final UUID userId, final UUID roleId, final UUID organizationId) {
+            return updateOrganizationUserRole(
+                    userId,
+                    roleId,
+                    organizationId,
+                    AuthorizationUpdateOrganizationUserRoleOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> updateOrganizationUserRole(
+                final UUID userId,
+                final UUID roleId,
+                final UUID organizationId,
+                final AuthorizationUpdateOrganizationUserRoleOptions options) {
+            return updateOrganizationUserRole(
+                    userId, roleId, organizationId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> updateOrganizationUserRole(
+                final UUID userId,
+                final UUID roleId,
+                final UUID organizationId,
+                final RequestOptions requestOptions) {
+            return updateOrganizationUserRole(
+                    userId,
+                    roleId,
+                    organizationId,
+                    AuthorizationUpdateOrganizationUserRoleOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> updateOrganizationUserRole(
+                final UUID userId,
+                final UUID roleId,
+                final UUID organizationId,
+                final AuthorizationUpdateOrganizationUserRoleOptions options,
+                final RequestOptions requestOptions) {
+            return Authorization.this
+                    .exchangeUpdateOrganizationUserRole(
+                            userId, roleId, organizationId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteOrganizationUserRole(
+                final UUID userId, final UUID roleId, final UUID organizationId) {
+            return deleteOrganizationUserRole(
+                    userId,
+                    roleId,
+                    organizationId,
+                    AuthorizationDeleteOrganizationUserRoleOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteOrganizationUserRole(
+                final UUID userId,
+                final UUID roleId,
+                final UUID organizationId,
+                final AuthorizationDeleteOrganizationUserRoleOptions options) {
+            return deleteOrganizationUserRole(
+                    userId, roleId, organizationId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteOrganizationUserRole(
+                final UUID userId,
+                final UUID roleId,
+                final UUID organizationId,
+                final RequestOptions requestOptions) {
+            return deleteOrganizationUserRole(
+                    userId,
+                    roleId,
+                    organizationId,
+                    AuthorizationDeleteOrganizationUserRoleOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteOrganizationUserRole(
+                final UUID userId,
+                final UUID roleId,
+                final UUID organizationId,
+                final AuthorizationDeleteOrganizationUserRoleOptions options,
+                final RequestOptions requestOptions) {
+            return Authorization.this
+                    .exchangeDeleteOrganizationUserRole(
+                            userId, roleId, organizationId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
          * {@code GET /api/v1/permissions}.
          *
          * @return the status, headers and body
@@ -3279,6 +3988,156 @@ public final class Authorization {
         public ApiResponse<List<ResourceFamily>> listResourceFamilies(
                 final RequestOptions requestOptions) {
             return Authorization.this.exchangeListResourceFamilies(requestOptions).sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/roles}.
+         *
+         * @param organizationId the {@code organization_id} required parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<ListRolesResponseData> listRoles(final UUID organizationId) {
+            return listRoles(
+                    organizationId, AuthorizationListRolesOptions.none(), RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/roles}.
+         *
+         * @param organizationId the {@code organization_id} required parameter
+         * @param options the optional parameters
+         * @return the status, headers and body
+         */
+        public ApiResponse<ListRolesResponseData> listRoles(
+                final UUID organizationId, final AuthorizationListRolesOptions options) {
+            return listRoles(organizationId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/roles}.
+         *
+         * @param organizationId the {@code organization_id} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ListRolesResponseData> listRoles(
+                final UUID organizationId, final RequestOptions requestOptions) {
+            return listRoles(organizationId, AuthorizationListRolesOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/roles}.
+         *
+         * @param organizationId the {@code organization_id} required parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<ListRolesResponseData> listRoles(
+                final UUID organizationId,
+                final AuthorizationListRolesOptions options,
+                final RequestOptions requestOptions) {
+            return Authorization.this
+                    .exchangeListRoles(organizationId, options, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code POST /api/v1/roles}.
+         *
+         * @param createRoleRequestBody the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<Role> createRole(final CreateRoleRequestBody createRoleRequestBody) {
+            return createRole(createRoleRequestBody, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/roles}.
+         *
+         * @param createRoleRequestBody the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Role> createRole(
+                final CreateRoleRequestBody createRoleRequestBody,
+                final RequestOptions requestOptions) {
+            return Authorization.this
+                    .exchangeCreateRole(createRoleRequestBody, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code GET /api/v1/roles/{role_id}}.
+         *
+         * @param roleId the {@code role_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<Role> retrieveRole(final UUID roleId) {
+            return retrieveRole(roleId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/roles/{role_id}}.
+         *
+         * @param roleId the {@code role_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Role> retrieveRole(
+                final UUID roleId, final RequestOptions requestOptions) {
+            return Authorization.this.exchangeRetrieveRole(roleId, requestOptions).sendRaw();
+        }
+
+        /**
+         * {@code PUT /api/v1/roles/{role_id}}.
+         *
+         * @param roleId the {@code role_id} path parameter
+         * @param updateRoleRequestBody the request body
+         * @return the status, headers and body
+         */
+        public ApiResponse<Role> updateRole(
+                final UUID roleId, final UpdateRoleRequestBody updateRoleRequestBody) {
+            return updateRole(roleId, updateRoleRequestBody, RequestOptions.none());
+        }
+
+        /**
+         * {@code PUT /api/v1/roles/{role_id}}.
+         *
+         * @param roleId the {@code role_id} path parameter
+         * @param updateRoleRequestBody the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Role> updateRole(
+                final UUID roleId,
+                final UpdateRoleRequestBody updateRoleRequestBody,
+                final RequestOptions requestOptions) {
+            return Authorization.this
+                    .exchangeUpdateRole(roleId, updateRoleRequestBody, requestOptions)
+                    .sendRaw();
+        }
+
+        /**
+         * {@code DELETE /api/v1/roles/{role_id}}.
+         *
+         * @param roleId the {@code role_id} path parameter
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteRole(final UUID roleId) {
+            return deleteRole(roleId, RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/v1/roles/{role_id}}.
+         *
+         * @param roleId the {@code role_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body
+         */
+        public ApiResponse<Void> deleteRole(
+                final UUID roleId, final RequestOptions requestOptions) {
+            return Authorization.this.exchangeDeleteRole(roleId, requestOptions).sendRaw();
         }
 
         /**

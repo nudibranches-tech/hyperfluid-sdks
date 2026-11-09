@@ -71,6 +71,10 @@ public final class WorkloadKind implements ToQueryParam {
     public static final WorkloadKind HF_KEY_VALUE_CACHE =
             new WorkloadKind("HfKeyValueCache", Value.HF_KEY_VALUE_CACHE);
 
+    /** The value {@code "HfRabbitMq"}. */
+    public static final WorkloadKind HF_RABBIT_MQ =
+            new WorkloadKind("HfRabbitMq", Value.HF_RABBIT_MQ);
+
     /** The value {@code "Kafka"}. */
     public static final WorkloadKind KAFKA = new WorkloadKind("Kafka", Value.KAFKA);
 
@@ -101,6 +105,7 @@ public final class WorkloadKind implements ToQueryParam {
                     Map.entry("ModelServing", MODEL_SERVING),
                     Map.entry("ManagedPostgreSQL", MANAGED_POSTGRE_SQL),
                     Map.entry("HfKeyValueCache", HF_KEY_VALUE_CACHE),
+                    Map.entry("HfRabbitMq", HF_RABBIT_MQ),
                     Map.entry("Kafka", KAFKA),
                     Map.entry("Trino", TRINO),
                     Map.entry("Registry", REGISTRY),
@@ -218,6 +223,8 @@ public final class WorkloadKind implements ToQueryParam {
         MANAGED_POSTGRE_SQL,
         /** The {@code HF_KEY_VALUE_CACHE} constant. */
         HF_KEY_VALUE_CACHE,
+        /** The {@code HF_RABBIT_MQ} constant. */
+        HF_RABBIT_MQ,
         /** The {@code KAFKA} constant. */
         KAFKA,
         /** The {@code TRINO} constant. */
@@ -258,6 +265,8 @@ public final class WorkloadKind implements ToQueryParam {
         MANAGED_POSTGRE_SQL,
         /** The {@code HF_KEY_VALUE_CACHE} constant. */
         HF_KEY_VALUE_CACHE,
+        /** The {@code HF_RABBIT_MQ} constant. */
+        HF_RABBIT_MQ,
         /** The {@code KAFKA} constant. */
         KAFKA,
         /** The {@code TRINO} constant. */

@@ -35,6 +35,10 @@ public final class CreateTrinoPipelineRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<ClassificationConfig> classification = JsonField.missing();
 
+    @JsonProperty("decision")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<DecideStepConfig> decision = JsonField.missing();
+
     @JsonProperty("metadata_storage")
     private MetadataStorageConfig metadataStorage;
 
@@ -60,6 +64,7 @@ public final class CreateTrinoPipelineRequest {
 
     private CreateTrinoPipelineRequest(Builder builder) {
         this.classification = builder.classification;
+        this.decision = builder.decision;
         this.metadataStorage = builder.metadataStorage;
         this.ocrProvider = builder.ocrProvider;
         this.pipeline = builder.pipeline;
@@ -86,6 +91,7 @@ public final class CreateTrinoPipelineRequest {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.classification = classification;
+        builder.decision = decision;
         builder.metadataStorage = metadataStorage;
         builder.ocrProvider = ocrProvider;
         builder.pipeline = pipeline;
@@ -103,6 +109,15 @@ public final class CreateTrinoPipelineRequest {
      */
     public Optional<ClassificationConfig> classification() {
         return classification.asOptional();
+    }
+
+    /**
+     * The {@code decision} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<DecideStepConfig> decision() {
+        return decision.asOptional();
     }
 
     /**
@@ -189,6 +204,7 @@ public final class CreateTrinoPipelineRequest {
         }
         CreateTrinoPipelineRequest that = (CreateTrinoPipelineRequest) o;
         return Objects.equals(classification, that.classification)
+                && Objects.equals(decision, that.decision)
                 && Objects.equals(metadataStorage, that.metadataStorage)
                 && Objects.equals(ocrProvider, that.ocrProvider)
                 && Objects.equals(pipeline, that.pipeline)
@@ -202,6 +218,7 @@ public final class CreateTrinoPipelineRequest {
     public int hashCode() {
         return Objects.hash(
                 classification,
+                decision,
                 metadataStorage,
                 ocrProvider,
                 pipeline,
@@ -216,6 +233,8 @@ public final class CreateTrinoPipelineRequest {
         return "CreateTrinoPipelineRequest{"
                 + "classification="
                 + classification
+                + ", decision="
+                + decision
                 + ", metadataStorage="
                 + metadataStorage
                 + ", ocrProvider="
@@ -236,6 +255,7 @@ public final class CreateTrinoPipelineRequest {
     /** Builds {@link CreateTrinoPipelineRequest}. */
     public static final class Builder {
         private JsonField<ClassificationConfig> classification = JsonField.missing();
+        private JsonField<DecideStepConfig> decision = JsonField.missing();
         private MetadataStorageConfig metadataStorage;
         private JsonField<OcrProviderConfig> ocrProvider = JsonField.missing();
         private PipelineMetadata pipeline;
@@ -254,6 +274,17 @@ public final class CreateTrinoPipelineRequest {
          */
         public Builder classification(ClassificationConfig classification) {
             this.classification = JsonField.ofNullable(classification);
+            return this;
+        }
+
+        /**
+         * The {@code decision} property.
+         *
+         * @param decision the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder decision(DecideStepConfig decision) {
+            this.decision = JsonField.ofNullable(decision);
             return this;
         }
 
