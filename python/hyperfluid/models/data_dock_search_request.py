@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
@@ -31,6 +32,42 @@ class DataDockSearchRequest(BaseModel):
     """Final number of results (default 20, max 100)."""
 
     max_bytes: int | None | Unset = UNSET
+    """Optional byte budget for the returned records. Whole records are dropped from
+    the tail of the ranking until the set fits, while `total` keeps reporting how
+    many matched — so a caller can tell a bounded set from an exhausted one.
+
+    Why a byte budget as well as `limit`: rows have no fixed size, so a count
+    cannot express "fit in what I can read". A dozen hits are a few kilobytes on a
+    corpus of notes and 60 KB on a corpus of PDFs. The budget belongs to the
+    consumer — how much context it has — rather than to the data (#3234).
+
+    Omit it for the previous behaviour: unbounded, however large the documents are."""
+
+
+class _DataDockSearchRequestParamRequired(t.TypedDict):
+    catalog: str
+    """Catalog containing the table."""
+
+    columns: list[str]
+    """Text columns the index is built over."""
+
+    query: str
+    """Text to search for; used for both keyword (BM25) and semantic legs."""
+
+    schema: str
+    """Schema containing the table."""
+
+    table: str
+    """Table to search."""
+
+
+class DataDockSearchRequestParam(_DataDockSearchRequestParamRequired, total=False):
+    """The JSON of :class:`DataDockSearchRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    limit: int | None
+    """Final number of results (default 20, max 100)."""
+
+    max_bytes: int | None
     """Optional byte budget for the returned records. Whole records are dropped from
     the tail of the ranking until the set fits, while `total` keeps reporting how
     many matched — so a caller can tell a bounded set from an exhausted one.

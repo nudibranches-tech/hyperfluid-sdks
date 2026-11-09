@@ -22,3 +22,23 @@ class CreateContextualRestrictionBody(BaseModel):
     enabled: bool | None | Unset = UNSET
 
     priority: int | None | Unset = UNSET
+
+
+class _CreateContextualRestrictionBodyParamRequired(t.TypedDict):
+    data_selector: t.Any
+
+    name: str
+
+    user_requirement: t.Any
+
+
+class CreateContextualRestrictionBodyParam(
+    _CreateContextualRestrictionBodyParamRequired, total=False
+):
+    """The JSON of :class:`CreateContextualRestrictionBody` as a dict, keyed by its JSON names: methods take either."""
+
+    description: str | None
+
+    enabled: bool | None
+
+    priority: int | None

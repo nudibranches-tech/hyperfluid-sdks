@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 from uuid import UUID
 
 from ..serialization import UNSET, BaseModel, Unset
@@ -22,6 +23,27 @@ class ExecuteRequest(BaseModel):
     the run while it executes. Generated server-side when absent."""
 
     timeout_seconds: int | None | Unset = UNSET
+    """Seconds before the statement is cancelled. Must sit inside the range
+    `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted,
+    the server default applies."""
+
+
+class _ExecuteRequestParamRequired(t.TypedDict):
+    data_dock_id: UUID
+
+    sql: str
+
+
+class ExecuteRequestParam(_ExecuteRequestParamRequired, total=False):
+    """The JSON of :class:`ExecuteRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    limit: int | None
+
+    query_id: UUID | None
+    """Id for the run's history entry, chosen by the caller so it can cancel
+    the run while it executes. Generated server-side when absent."""
+
+    timeout_seconds: int | None
     """Seconds before the statement is cancelled. Must sit inside the range
     `GET /api/v1/harbors/{harbor_id}/tiny-query/limits` returns; omitted,
     the server default applies."""

@@ -25,6 +25,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncLlmCreditsBudgets(ApiBaseAsync):
     """Llm credits budgets API, for asyncio."""
@@ -99,7 +102,7 @@ class AsyncLlmCreditsBudgets(ApiBaseAsync):
                     SetKeyBudgetBody(
                         api_key_id=api_key_id,
                         credits=credits,
-                        window=t.cast("SpendWindow", window),
+                        window=window,
                     ),
                     SetKeyBudgetBody,
                 ),
@@ -236,7 +239,7 @@ class LlmCreditsBudgets(ApiBaseSync):
                     SetKeyBudgetBody(
                         api_key_id=api_key_id,
                         credits=credits,
-                        window=t.cast("SpendWindow", window),
+                        window=window,
                     ),
                     SetKeyBudgetBody,
                 ),

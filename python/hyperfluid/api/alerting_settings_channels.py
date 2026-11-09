@@ -25,6 +25,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncAlertingSettingsChannels(ApiBaseAsync):
     """Alerting settings channels API, for asyncio."""
@@ -96,7 +99,7 @@ class AsyncAlertingSettingsChannels(ApiBaseAsync):
                 json_body=to_json_value(
                     ChannelBody(
                         enabled=enabled,
-                        kind=t.cast("ChannelKind", kind),
+                        kind=kind,
                         name=name,
                         recipients=recipients,
                         url=url,
@@ -149,7 +152,7 @@ class AsyncAlertingSettingsChannels(ApiBaseAsync):
                 json_body=to_json_value(
                     ChannelBody(
                         enabled=enabled,
-                        kind=t.cast("ChannelKind", kind),
+                        kind=kind,
                         name=name,
                         recipients=recipients,
                         url=url,
@@ -320,7 +323,7 @@ class AlertingSettingsChannels(ApiBaseSync):
                 json_body=to_json_value(
                     ChannelBody(
                         enabled=enabled,
-                        kind=t.cast("ChannelKind", kind),
+                        kind=kind,
                         name=name,
                         recipients=recipients,
                         url=url,
@@ -373,7 +376,7 @@ class AlertingSettingsChannels(ApiBaseSync):
                 json_body=to_json_value(
                     ChannelBody(
                         enabled=enabled,
-                        kind=t.cast("ChannelKind", kind),
+                        kind=kind,
                         name=name,
                         recipients=recipients,
                         url=url,

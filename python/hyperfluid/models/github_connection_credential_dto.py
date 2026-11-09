@@ -6,9 +6,11 @@ import typing as t
 from ..serialization import Discriminator, UnknownVariant
 from .github_connection_credential_dto_github_app_variant import (
     GithubConnectionCredentialDtoGithubAppVariant,
+    GithubConnectionCredentialDtoGithubAppVariantParam,
 )
 from .github_connection_credential_dto_pat_variant import (
     GithubConnectionCredentialDtoPatVariant,
+    GithubConnectionCredentialDtoPatVariantParam,
 )
 
 GithubConnectionCredentialDto: t.TypeAlias = t.Annotated[
@@ -34,3 +36,9 @@ PAT or App private key one `{:?}` — an axum rejection log, a `dbg!`, a
 `tracing` field — away from the log pipeline.
 
 Told apart by `kind`; a variant this SDK version does not know is an `UnknownVariant`."""
+
+GithubConnectionCredentialDtoParam: t.TypeAlias = (
+    GithubConnectionCredentialDtoPatVariantParam
+    | GithubConnectionCredentialDtoGithubAppVariantParam
+)
+"""The JSON of a :data:`GithubConnectionCredentialDto` variant as a dict, its `kind` naming it: methods take either."""

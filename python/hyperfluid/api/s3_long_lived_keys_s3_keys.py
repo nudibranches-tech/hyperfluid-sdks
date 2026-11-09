@@ -26,6 +26,9 @@ from .common import (
     serialize_query_params,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncS3LongLivedKeysS3Keys(ApiBaseAsync):
     """S3 long lived keys s3 keys API, for asyncio."""

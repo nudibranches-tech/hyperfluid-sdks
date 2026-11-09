@@ -9,6 +9,8 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
+    BackupPlacement,
+    BackupPlacementLiteral,
     BackupPolicy,
     BackupPolicyLiteral,
     ConfigurationModel,
@@ -32,6 +34,12 @@ from .common import (
     decode_response,
     encode_path_param,
 )
+
+if t.TYPE_CHECKING:
+    from ..models import (
+        PitrRequestParam,
+        RestoreFromBackupParam,
+    )
 
 
 class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
@@ -87,15 +95,19 @@ class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
         *,
         database_name: str,
         name: str,
-        backup_policy: BackupPolicy | BackupPolicyLiteral | None = None,
+        backup_placement: BackupPlacement
+        | BackupPlacementLiteral
+        | None
+        | Unset = UNSET,
+        backup_policy: BackupPolicy | BackupPolicyLiteral | None | Unset = UNSET,
         backup_target_id: UUID | None | Unset = UNSET,
         configuration: ConfigurationModel | ConfigurationModelLiteral | None = None,
         description: str | None | Unset = UNSET,
         engine: Engine | EngineLiteral | None = None,
         expose_to_internet: bool | None = None,
         node_tier: NodeTier | NodeTierLiteral | None = None,
-        pitr: PitrRequest | None | Unset = UNSET,
-        restore: RestoreFromBackup | None | Unset = UNSET,
+        pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET,
+        restore: RestoreFromBackup | RestoreFromBackupParam | None | Unset = UNSET,
         storage_capacity: int | None = None,
         tags: builtins.list[str] | None = None,
         version: str | None = None,
@@ -114,7 +126,7 @@ class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
         :param storage_capacity: Storage capacity in GB (1-30)
         :param tags: User-defined tags
-        :param version: PostgreSQL major version (e.g. "17")"""
+        :param version: PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -129,17 +141,16 @@ class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateManagedPostgresqlCrdRequestBody(
-                        backup_policy=t.cast("BackupPolicy | None", backup_policy),
+                        backup_placement=backup_placement,
+                        backup_policy=backup_policy,
                         backup_target_id=backup_target_id,
-                        configuration=t.cast(
-                            "ConfigurationModel | None", configuration
-                        ),
+                        configuration=configuration,
                         database_name=database_name,
                         description=description,
-                        engine=t.cast("Engine | None", engine),
+                        engine=engine,
                         expose_to_internet=expose_to_internet,
                         name=name,
-                        node_tier=t.cast("NodeTier | None", node_tier),
+                        node_tier=node_tier,
                         pitr=pitr,
                         restore=restore,
                         storage_capacity=storage_capacity,
@@ -224,15 +235,19 @@ class ManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseSync):
         *,
         database_name: str,
         name: str,
-        backup_policy: BackupPolicy | BackupPolicyLiteral | None = None,
+        backup_placement: BackupPlacement
+        | BackupPlacementLiteral
+        | None
+        | Unset = UNSET,
+        backup_policy: BackupPolicy | BackupPolicyLiteral | None | Unset = UNSET,
         backup_target_id: UUID | None | Unset = UNSET,
         configuration: ConfigurationModel | ConfigurationModelLiteral | None = None,
         description: str | None | Unset = UNSET,
         engine: Engine | EngineLiteral | None = None,
         expose_to_internet: bool | None = None,
         node_tier: NodeTier | NodeTierLiteral | None = None,
-        pitr: PitrRequest | None | Unset = UNSET,
-        restore: RestoreFromBackup | None | Unset = UNSET,
+        pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET,
+        restore: RestoreFromBackup | RestoreFromBackupParam | None | Unset = UNSET,
         storage_capacity: int | None = None,
         tags: builtins.list[str] | None = None,
         version: str | None = None,
@@ -251,7 +266,7 @@ class ManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseSync):
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
         :param storage_capacity: Storage capacity in GB (1-30)
         :param tags: User-defined tags
-        :param version: PostgreSQL major version (e.g. "17")"""
+        :param version: PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -266,17 +281,16 @@ class ManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateManagedPostgresqlCrdRequestBody(
-                        backup_policy=t.cast("BackupPolicy | None", backup_policy),
+                        backup_placement=backup_placement,
+                        backup_policy=backup_policy,
                         backup_target_id=backup_target_id,
-                        configuration=t.cast(
-                            "ConfigurationModel | None", configuration
-                        ),
+                        configuration=configuration,
                         database_name=database_name,
                         description=description,
-                        engine=t.cast("Engine | None", engine),
+                        engine=engine,
                         expose_to_internet=expose_to_internet,
                         name=name,
-                        node_tier=t.cast("NodeTier | None", node_tier),
+                        node_tier=node_tier,
                         pitr=pitr,
                         restore=restore,
                         storage_capacity=storage_capacity,

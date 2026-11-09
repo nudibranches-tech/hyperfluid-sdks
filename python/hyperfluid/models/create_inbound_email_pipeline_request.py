@@ -4,9 +4,10 @@ from __future__ import annotations
 import dataclasses
 import typing as t
 
-from ..serialization import UNSET, BaseModel, Unset
+from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .decide_step_config import DecideStepConfig
     from .inbound_email_destination_config import InboundEmailDestinationConfig
     from .inbound_email_extraction_config import InboundEmailExtractionConfig
     from .inbound_email_security_config import InboundEmailSecurityConfig
@@ -31,6 +32,8 @@ class CreateInboundEmailPipelineRequest(BaseModel):
     `From` address matches at least one pattern are processed; all others are
     skipped and marked as seen without uploading attachments."""
 
-    extraction: InboundEmailExtractionConfig | None | Unset = UNSET
+    decision: DecideStepConfig | None = None
+
+    extraction: InboundEmailExtractionConfig | None = None
 
     security: InboundEmailSecurityConfig | None = None

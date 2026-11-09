@@ -32,6 +32,12 @@ from .data_docks_catalog import (
     DataDocksCatalogWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        DataDockKindRequestParam,
+        UpdateDataDockRequestKindParam,
+    )
+
 
 class AsyncDataDocks(ApiBaseAsync):
     """Data docks API, for asyncio."""
@@ -49,7 +55,7 @@ class AsyncDataDocks(ApiBaseAsync):
     async def create_crd(
         self,
         *,
-        connection_kind: DataDockKindRequest,
+        connection_kind: DataDockKindRequest | DataDockKindRequestParam,
         harbor_id: UUID,
         name: str,
         slug: str,
@@ -90,7 +96,10 @@ class AsyncDataDocks(ApiBaseAsync):
         data_dock_id: UUID,
         *,
         description: str | None | Unset = UNSET,
-        kind: UpdateDataDockRequestKind | None | Unset = UNSET,
+        kind: UpdateDataDockRequestKind
+        | UpdateDataDockRequestKindParam
+        | None
+        | Unset = UNSET,
         refresh_interval: int | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -255,7 +264,7 @@ class DataDocks(ApiBaseSync):
     def create_crd(
         self,
         *,
-        connection_kind: DataDockKindRequest,
+        connection_kind: DataDockKindRequest | DataDockKindRequestParam,
         harbor_id: UUID,
         name: str,
         slug: str,
@@ -296,7 +305,10 @@ class DataDocks(ApiBaseSync):
         data_dock_id: UUID,
         *,
         description: str | None | Unset = UNSET,
-        kind: UpdateDataDockRequestKind | None | Unset = UNSET,
+        kind: UpdateDataDockRequestKind
+        | UpdateDataDockRequestKindParam
+        | None
+        | Unset = UNSET,
         refresh_interval: int | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,

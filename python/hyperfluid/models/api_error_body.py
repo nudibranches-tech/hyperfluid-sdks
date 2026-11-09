@@ -11,6 +11,9 @@ from ..serialization import BaseModel
 class ApiErrorBody(BaseModel):
     """The `ApiErrorBody` object."""
 
+    error: t.Any = None
+    """The reason, on a surface that answers `{"error":{"type","message"}}` or `{"error":".."}`"""
+
     errors: t.Any = None
     """Validation detail of a 422: a string or a map of field errors"""
 

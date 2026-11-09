@@ -10,6 +10,7 @@ from uuid import UUID
 from .. import models as _models
 from ..models import (
     CreateModelServingRequest,
+    DecisionServingConfig,
     GpuAvailabilityResponse,
     ModelRuntime,
     ModelRuntimeLiteral,
@@ -28,6 +29,11 @@ from .common import (
     decode_response,
     encode_path_param,
 )
+
+if t.TYPE_CHECKING:
+    from ..models import (
+        DecisionServingConfigParam,
+    )
 
 
 class AsyncModelServing(ApiBaseAsync):
@@ -78,6 +84,10 @@ class AsyncModelServing(ApiBaseAsync):
         model_id: str,
         model_type: ModelType | ModelTypeLiteral,
         runtime: ModelRuntime | ModelRuntimeLiteral,
+        decision: DecisionServingConfig
+        | DecisionServingConfigParam
+        | None
+        | Unset = UNSET,
         gpu: int | None = None,
         max_model_len: int | None | Unset = UNSET,
         memory: str | None = None,
@@ -105,13 +115,14 @@ class AsyncModelServing(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateModelServingRequest(
+                        decision=decision,
                         display_name=display_name,
                         gpu=gpu,
                         max_model_len=max_model_len,
                         memory=memory,
                         model_id=model_id,
-                        model_type=t.cast("ModelType", model_type),
-                        runtime=t.cast("ModelRuntime", runtime),
+                        model_type=model_type,
+                        runtime=runtime,
                     ),
                     CreateModelServingRequest,
                 ),
@@ -341,6 +352,10 @@ class ModelServing(ApiBaseSync):
         model_id: str,
         model_type: ModelType | ModelTypeLiteral,
         runtime: ModelRuntime | ModelRuntimeLiteral,
+        decision: DecisionServingConfig
+        | DecisionServingConfigParam
+        | None
+        | Unset = UNSET,
         gpu: int | None = None,
         max_model_len: int | None | Unset = UNSET,
         memory: str | None = None,
@@ -368,13 +383,14 @@ class ModelServing(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateModelServingRequest(
+                        decision=decision,
                         display_name=display_name,
                         gpu=gpu,
                         max_model_len=max_model_len,
                         memory=memory,
                         model_id=model_id,
-                        model_type=t.cast("ModelType", model_type),
-                        runtime=t.cast("ModelRuntime", runtime),
+                        model_type=model_type,
+                        runtime=runtime,
                     ),
                     CreateModelServingRequest,
                 ),

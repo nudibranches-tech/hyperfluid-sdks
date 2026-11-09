@@ -26,6 +26,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncSecuritySettings(ApiBaseAsync):
     """Security settings API, for asyncio."""
@@ -107,9 +110,7 @@ class AsyncSecuritySettings(ApiBaseAsync):
                     UpdateDataDockSecuritySettingsBody(
                         column_label_matching=column_label_matching,
                         contextual_restrictions_enabled=contextual_restrictions_enabled,
-                        data_access_baseline=t.cast(
-                            "DataAccessBaseline | None | Unset", data_access_baseline
-                        ),
+                        data_access_baseline=data_access_baseline,
                         office_hours_override=office_hours_override,
                         read_only_mode=read_only_mode,
                         rls_enabled_catalogs=rls_enabled_catalogs,
@@ -309,9 +310,7 @@ class SecuritySettings(ApiBaseSync):
                     UpdateDataDockSecuritySettingsBody(
                         column_label_matching=column_label_matching,
                         contextual_restrictions_enabled=contextual_restrictions_enabled,
-                        data_access_baseline=t.cast(
-                            "DataAccessBaseline | None | Unset", data_access_baseline
-                        ),
+                        data_access_baseline=data_access_baseline,
                         office_hours_override=office_hours_override,
                         read_only_mode=read_only_mode,
                         rls_enabled_catalogs=rls_enabled_catalogs,

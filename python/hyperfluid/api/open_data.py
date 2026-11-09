@@ -24,6 +24,11 @@ from .common import (
     decode_response,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        PipelineMetadataParam,
+    )
+
 
 class AsyncOpenData(ApiBaseAsync):
     """Open data API, for asyncio."""
@@ -96,7 +101,7 @@ class AsyncOpenData(ApiBaseAsync):
         connector_slug: str,
         data_container_id: UUID,
         params: dict[str, t.Any],
-        pipeline: PipelineMetadata,
+        pipeline: PipelineMetadata | PipelineMetadataParam,
         schema_name: str,
         table_name: str,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -223,7 +228,7 @@ class OpenData(ApiBaseSync):
         connector_slug: str,
         data_container_id: UUID,
         params: dict[str, t.Any],
-        pipeline: PipelineMetadata,
+        pipeline: PipelineMetadata | PipelineMetadataParam,
         schema_name: str,
         table_name: str,
         extra_headers: t.Mapping[str, str] | None = None,

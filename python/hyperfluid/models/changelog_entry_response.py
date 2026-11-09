@@ -15,6 +15,10 @@ class ChangelogEntryResponse(BaseModel):
     authoring metadata that would only invite the console to display an edit
     date instead of the release date."""
 
+    acknowledged: bool
+    """Whether the calling user has already read this entry, on any browser.
+    Always false for a service account, which has no read state."""
+
     announce: bool
     """False for entries that belong in the history without popping the
     what's-new dialog (a small patch note)."""

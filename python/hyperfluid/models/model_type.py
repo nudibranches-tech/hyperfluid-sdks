@@ -10,7 +10,8 @@ class ModelType(StrEnum):
     GENERATION = "generation"
     EMBEDDING = "embedding"
     OCR = "ocr"
+    DECISION = "decision"
 
 
-ModelTypeLiteral: t.TypeAlias = t.Literal["generation", "embedding", "ocr"]
+ModelTypeLiteral: t.TypeAlias = t.Literal["generation", "embedding", "ocr", "decision"]
 """The values of :class:`ModelType`, which arguments take as plain strings too."""

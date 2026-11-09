@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
@@ -16,3 +17,11 @@ class SetApiKeyRateLimitsRequest(BaseModel):
     max_llm_rpm: int | None | Unset = UNSET
 
     max_llm_tpm: int | None | Unset = UNSET
+
+
+class SetApiKeyRateLimitsRequestParam(t.TypedDict, total=False):
+    """The JSON of :class:`SetApiKeyRateLimitsRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    max_llm_rpm: int | None
+
+    max_llm_tpm: int | None

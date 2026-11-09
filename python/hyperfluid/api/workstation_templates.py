@@ -27,6 +27,11 @@ from .common import (
     decode_response,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        WorkstationToolDtoParam,
+    )
+
 
 class AsyncWorkstationTemplates(ApiBaseAsync):
     """Workstation templates API, for asyncio."""
@@ -77,7 +82,7 @@ class AsyncWorkstationTemplates(ApiBaseAsync):
         language: str | None | Unset = UNSET,
         name: str | None | Unset = UNSET,
         script: str | None | Unset = UNSET,
-        tooling: builtins.list[WorkstationToolDto] | None = None,
+        tooling: t.Sequence[WorkstationToolDto | WorkstationToolDtoParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -109,7 +114,7 @@ class AsyncWorkstationTemplates(ApiBaseAsync):
                         language=language,
                         name=name,
                         organization_id=organization_id,
-                        scope=t.cast("WorkstationTemplateScopeDto", scope),
+                        scope=scope,
                         script=script,
                         tooling=tooling,
                         version=version,
@@ -198,7 +203,9 @@ class AsyncWorkstationTemplates(ApiBaseAsync):
         icon: str | None | Unset = UNSET,
         language: str | None | Unset = UNSET,
         script: str | None | Unset = UNSET,
-        tooling: builtins.list[WorkstationToolDto] | None | Unset = UNSET,
+        tooling: t.Sequence[WorkstationToolDto | WorkstationToolDtoParam]
+        | None
+        | Unset = UNSET,
         version: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -336,7 +343,7 @@ class WorkstationTemplates(ApiBaseSync):
         language: str | None | Unset = UNSET,
         name: str | None | Unset = UNSET,
         script: str | None | Unset = UNSET,
-        tooling: builtins.list[WorkstationToolDto] | None = None,
+        tooling: t.Sequence[WorkstationToolDto | WorkstationToolDtoParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -368,7 +375,7 @@ class WorkstationTemplates(ApiBaseSync):
                         language=language,
                         name=name,
                         organization_id=organization_id,
-                        scope=t.cast("WorkstationTemplateScopeDto", scope),
+                        scope=scope,
                         script=script,
                         tooling=tooling,
                         version=version,
@@ -457,7 +464,9 @@ class WorkstationTemplates(ApiBaseSync):
         icon: str | None | Unset = UNSET,
         language: str | None | Unset = UNSET,
         script: str | None | Unset = UNSET,
-        tooling: builtins.list[WorkstationToolDto] | None | Unset = UNSET,
+        tooling: t.Sequence[WorkstationToolDto | WorkstationToolDtoParam]
+        | None
+        | Unset = UNSET,
         version: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,

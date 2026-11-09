@@ -21,6 +21,9 @@ from .common import (
     decode_response,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncIcebergCreateIcebergDataContainer(ApiBaseAsync):
     """Iceberg create iceberg data container API, for asyncio."""

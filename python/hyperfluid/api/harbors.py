@@ -34,6 +34,9 @@ from .harbors_crd import (
     HarborsCrdWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncHarbors(ApiBaseAsync):
     """Harbors API, for asyncio."""

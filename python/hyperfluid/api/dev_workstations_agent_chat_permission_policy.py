@@ -25,6 +25,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        ToolPermissionParam,
+    )
+
 
 class AsyncDevWorkstationsAgentChatPermissionPolicy(ApiBaseAsync):
     """Dev workstations agent chat permission policy API, for asyncio."""
@@ -71,7 +76,7 @@ class AsyncDevWorkstationsAgentChatPermissionPolicy(ApiBaseAsync):
         id: UUID,
         *,
         preset: PolicyPreset | PolicyPresetLiteral | None | Unset = UNSET,
-        tools: list[ToolPermission] | None | Unset = UNSET,
+        tools: t.Sequence[ToolPermission | ToolPermissionParam] | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -90,7 +95,7 @@ class AsyncDevWorkstationsAgentChatPermissionPolicy(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     UpdatePermissionPolicyRequest(
-                        preset=t.cast("PolicyPreset | None | Unset", preset),
+                        preset=preset,
                         tools=tools,
                     ),
                     UpdatePermissionPolicyRequest,
@@ -191,7 +196,7 @@ class DevWorkstationsAgentChatPermissionPolicy(ApiBaseSync):
         id: UUID,
         *,
         preset: PolicyPreset | PolicyPresetLiteral | None | Unset = UNSET,
-        tools: list[ToolPermission] | None | Unset = UNSET,
+        tools: t.Sequence[ToolPermission | ToolPermissionParam] | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -210,7 +215,7 @@ class DevWorkstationsAgentChatPermissionPolicy(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     UpdatePermissionPolicyRequest(
-                        preset=t.cast("PolicyPreset | None | Unset", preset),
+                        preset=preset,
                         tools=tools,
                     ),
                     UpdatePermissionPolicyRequest,

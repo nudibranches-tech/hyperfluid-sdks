@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
@@ -17,4 +18,15 @@ class UpdateSkillRequest(BaseModel):
     not a skill."""
 
     description: str | None | Unset = UNSET
+    """Empty string clears it."""
+
+
+class UpdateSkillRequestParam(t.TypedDict, total=False):
+    """The JSON of :class:`UpdateSkillRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    content: str | None
+    """Replaces the body when present. Never cleared: a skill with no body is
+    not a skill."""
+
+    description: str | None
     """Empty string clears it."""

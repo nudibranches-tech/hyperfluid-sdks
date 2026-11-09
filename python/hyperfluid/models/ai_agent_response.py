@@ -11,6 +11,7 @@ from ..serialization import BaseModel
 if t.TYPE_CHECKING:
     from .ai_agent_budgets_dto import AiAgentBudgetsDto
     from .ai_agent_data_source_dto import AiAgentDataSourceDto
+    from .ai_agent_decisions_dto import AiAgentDecisionsDto
     from .ai_agent_desired_state_dto import AiAgentDesiredStateDto
     from .ai_agent_inference_dto import AiAgentInferenceDto
     from .ai_agent_mail_dto import AiAgentMailDto
@@ -67,6 +68,8 @@ class AiAgentResponse(BaseModel):
     updated_at: datetime
 
     context: str | None = None
+
+    decisions: AiAgentDecisionsDto | None = None
 
     description: str | None = None
 

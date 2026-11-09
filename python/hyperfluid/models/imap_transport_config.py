@@ -4,7 +4,7 @@ from __future__ import annotations
 import dataclasses
 import typing as t
 
-from ..serialization import UNSET, BaseModel, Unset
+from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .secret_ref import SecretRef
@@ -26,13 +26,13 @@ class ImapTransportConfig(BaseModel):
     username: str
     """IMAP username"""
 
-    ca_cert: str | None | Unset = UNSET
+    ca_cert: str | None = None
     """Optional PEM-encoded CA certificate for TLS verification"""
 
     catch_all: bool | None = None
     """Whether to process all messages (true) or only those with attachments (false)"""
 
-    password: str | None | Unset = UNSET
+    password: str | None = None
     """The mailbox password, as a literal.
 
     Optional since #4237: a caller may send `password_secret` instead, and
@@ -40,7 +40,7 @@ class ImapTransportConfig(BaseModel):
     client written before the secret form keeps working unchanged — and it
     remains the only form an already-created connector has."""
 
-    password_secret: SecretRef | None | Unset = UNSET
+    password_secret: SecretRef | None = None
 
     use_tls: bool | None = None
     """Use TLS (default: true). Set to false for plain IMAP, e.g. local dev without certs."""

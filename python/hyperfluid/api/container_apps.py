@@ -48,6 +48,9 @@ from .container_apps_pods import (
     ContainerAppsPodsWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncContainerApps(ApiBaseAsync):
     """Container apps API, for asyncio."""

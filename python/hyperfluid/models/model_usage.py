@@ -10,6 +10,9 @@ from ..serialization import BaseModel
 class ModelUsage(BaseModel):
     """Token totals grouped by model."""
 
+    decisions: int
+    """Decisions this model answered in the window."""
+
     input_tokens: int
 
     model: str

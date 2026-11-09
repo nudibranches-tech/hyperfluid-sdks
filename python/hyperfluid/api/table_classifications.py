@@ -30,6 +30,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncTableClassifications(ApiBaseAsync):
     """Table classifications API, for asyncio."""
@@ -101,7 +104,7 @@ class AsyncTableClassifications(ApiBaseAsync):
                     CreateTableClassificationBody(
                         compliance_tags=compliance_tags,
                         data_dock_id=data_dock_id,
-                        sensitivity=t.cast("SensitivityLevel", sensitivity),
+                        sensitivity=sensitivity,
                         table_fqdn=table_fqdn,
                     ),
                     CreateTableClassificationBody,
@@ -260,9 +263,7 @@ class AsyncTableClassifications(ApiBaseAsync):
                 json_body=to_json_value(
                     UpdateTableClassificationBody(
                         compliance_tags=compliance_tags,
-                        sensitivity=t.cast(
-                            "SensitivityLevel | None | Unset", sensitivity
-                        ),
+                        sensitivity=sensitivity,
                     ),
                     UpdateTableClassificationBody,
                 ),
@@ -361,7 +362,7 @@ class TableClassifications(ApiBaseSync):
                     CreateTableClassificationBody(
                         compliance_tags=compliance_tags,
                         data_dock_id=data_dock_id,
-                        sensitivity=t.cast("SensitivityLevel", sensitivity),
+                        sensitivity=sensitivity,
                         table_fqdn=table_fqdn,
                     ),
                     CreateTableClassificationBody,
@@ -520,9 +521,7 @@ class TableClassifications(ApiBaseSync):
                 json_body=to_json_value(
                     UpdateTableClassificationBody(
                         compliance_tags=compliance_tags,
-                        sensitivity=t.cast(
-                            "SensitivityLevel | None | Unset", sensitivity
-                        ),
+                        sensitivity=sensitivity,
                     ),
                     UpdateTableClassificationBody,
                 ),

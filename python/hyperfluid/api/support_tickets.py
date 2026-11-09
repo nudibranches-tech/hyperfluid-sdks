@@ -39,6 +39,9 @@ from .support_tickets_messages import (
     SupportTicketsMessagesWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncSupportTickets(ApiBaseAsync):
     """Support tickets API, for asyncio."""
@@ -57,7 +60,7 @@ class AsyncSupportTickets(ApiBaseAsync):
         self,
         organization_id: UUID,
         *,
-        status: TicketStatus | None = None,
+        status: TicketStatus | TicketStatusLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -126,10 +129,10 @@ class AsyncSupportTickets(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateSupportTicketRequest(
                         body_markdown=body_markdown,
-                        category=t.cast("TicketCategory | None | Unset", category),
+                        category=category,
                         harbor_id=harbor_id,
                         hyperfluid_version=hyperfluid_version,
-                        priority=t.cast("TicketPriority | None | Unset", priority),
+                        priority=priority,
                         resource_id=resource_id,
                         resource_kind=resource_kind,
                         subject=subject,
@@ -247,7 +250,7 @@ class AsyncSupportTickets(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     UpdateTicketStatusRequest(
-                        status=t.cast("TicketStatus", status),
+                        status=status,
                     ),
                     UpdateTicketStatusRequest,
                 ),
@@ -298,7 +301,7 @@ class SupportTickets(ApiBaseSync):
         self,
         organization_id: UUID,
         *,
-        status: TicketStatus | None = None,
+        status: TicketStatus | TicketStatusLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -367,10 +370,10 @@ class SupportTickets(ApiBaseSync):
                 json_body=to_json_value(
                     CreateSupportTicketRequest(
                         body_markdown=body_markdown,
-                        category=t.cast("TicketCategory | None | Unset", category),
+                        category=category,
                         harbor_id=harbor_id,
                         hyperfluid_version=hyperfluid_version,
-                        priority=t.cast("TicketPriority | None | Unset", priority),
+                        priority=priority,
                         resource_id=resource_id,
                         resource_kind=resource_kind,
                         subject=subject,
@@ -488,7 +491,7 @@ class SupportTickets(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     UpdateTicketStatusRequest(
-                        status=t.cast("TicketStatus", status),
+                        status=status,
                     ),
                     UpdateTicketStatusRequest,
                 ),

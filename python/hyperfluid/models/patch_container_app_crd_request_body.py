@@ -7,19 +7,22 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .autoscaling_spec import AutoscalingSpec
-    from .container_app_metrics import ContainerAppMetrics
-    from .container_app_port_input import ContainerAppPortInput
-    from .custom_domain_input import CustomDomainInput
-    from .custom_resource_input import CustomResourceInput
-    from .env_var_input import EnvVarInput
-    from .file_mount_input import FileMountInput
-    from .image_source import ImageSource
-    from .init_container_input import InitContainerInput
-    from .persistence_input import PersistenceInput
-    from .resource_mode import ResourceMode
-    from .resource_tier import ResourceTier
-    from .secret_ref_input import SecretRefInput
+    from .autoscaling_spec import AutoscalingSpec, AutoscalingSpecParam
+    from .container_app_metrics import ContainerAppMetrics, ContainerAppMetricsParam
+    from .container_app_port_input import (
+        ContainerAppPortInput,
+        ContainerAppPortInputParam,
+    )
+    from .custom_domain_input import CustomDomainInput, CustomDomainInputParam
+    from .custom_resource_input import CustomResourceInput, CustomResourceInputParam
+    from .env_var_input import EnvVarInput, EnvVarInputParam
+    from .file_mount_input import FileMountInput, FileMountInputParam
+    from .image_source import ImageSource, ImageSourceParam
+    from .init_container_input import InitContainerInput, InitContainerInputParam
+    from .persistence_input import PersistenceInput, PersistenceInputParam
+    from .resource_mode import ResourceMode, ResourceModeLiteral
+    from .resource_tier import ResourceTier, ResourceTierLiteral
+    from .secret_ref_input import SecretRefInput, SecretRefInputParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -35,7 +38,7 @@ class PatchContainerAppCrdRequestBody(BaseModel):
     current value alone; an empty array clears it back to the image's CMD;
     a non-empty array replaces it."""
 
-    autoscaling: AutoscalingSpec | None | Unset = UNSET
+    autoscaling: AutoscalingSpec | AutoscalingSpecParam | None | Unset = UNSET
 
     clear_autoscaling: bool | None | Unset = UNSET
     """When `true`, removes the autoscaling: the app runs `replicas` again.
@@ -63,12 +66,16 @@ class PatchContainerAppCrdRequestBody(BaseModel):
     Without it such a patch is refused with 400. Stopping the app
     (`enabled: false`) keeps every volume and needs no confirmation."""
 
-    custom_domains: list[CustomDomainInput] | None | Unset = UNSET
+    custom_domains: (
+        t.Sequence[CustomDomainInput | CustomDomainInputParam] | None | Unset
+    ) = UNSET
     """Custom domains to expose the app on. PATCH semantics: `null` (omit)
     leaves existing entries alone; an empty array clears them; a non-empty
     array replaces the full list."""
 
-    custom_resources: CustomResourceInput | None | Unset = UNSET
+    custom_resources: CustomResourceInput | CustomResourceInputParam | None | Unset = (
+        UNSET
+    )
 
     enabled: bool | None | Unset = UNSET
     """Stop (`false`) or start (`true`) the application. `false` scales the
@@ -77,14 +84,14 @@ class PatchContainerAppCrdRequestBody(BaseModel):
     restores one replica unless `replicas` is set in the same call. Omit to
     leave the current value unchanged."""
 
-    env: list[EnvVarInput] | None | Unset = UNSET
+    env: t.Sequence[EnvVarInput | EnvVarInputParam] | None | Unset = UNSET
 
     expose_to_internet: bool | None | Unset = UNSET
     """When set, flips internet exposure on or off. `false` removes the platform
     host route and all custom-domain routes while keeping the ClusterIP Service.
     `true` restores them. Omit to leave the current value unchanged."""
 
-    file_mounts: list[FileMountInput] | None | Unset = UNSET
+    file_mounts: t.Sequence[FileMountInput | FileMountInputParam] | None | Unset = UNSET
     """Files to mount into the container. PATCH semantics: `null` (omit) leaves
     existing entries alone; an empty array clears them; a non-empty array
     replaces the full list. Subject to the same per-file and total inline
@@ -100,20 +107,24 @@ class PatchContainerAppCrdRequestBody(BaseModel):
     image_repository: str | None | Unset = UNSET
     """Refused with 409 while a Git source is attached: Git owns the image."""
 
-    image_source: ImageSource | None | Unset = UNSET
+    image_source: ImageSource | ImageSourceParam | None | Unset = UNSET
 
     image_tag: str | None | Unset = UNSET
     """Refused with 409 while a Git source is attached: Git owns the image."""
 
-    init_containers: list[InitContainerInput] | None | Unset = UNSET
+    init_containers: (
+        t.Sequence[InitContainerInput | InitContainerInputParam] | None | Unset
+    ) = UNSET
     """Init containers. PATCH semantics: `null` (omit) leaves existing entries
     alone, which is what protects a template-provisioned init container
     (e.g. Forgejo's `bootstrap-oidc`) from an unrelated edit; an empty
     array clears every entry; a non-empty array replaces the full list."""
 
-    metrics: ContainerAppMetrics | None | Unset = UNSET
+    metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET
 
-    persistence: list[PersistenceInput] | None | Unset = UNSET
+    persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None | Unset = (
+        UNSET
+    )
     """Persistent volumes attached to the container. PATCH semantics: `null`
     (omit) leaves existing entries alone; an empty array removes every
     entry from the spec; a non-empty array replaces the full list.
@@ -134,20 +145,152 @@ class PatchContainerAppCrdRequestBody(BaseModel):
     """**Deprecated — use `ports`.** Ignored by the operator once the spec
     carries a non-empty `ports`."""
 
-    ports: list[ContainerAppPortInput] | None | Unset = UNSET
+    ports: (
+        t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam] | None | Unset
+    ) = UNSET
     """Ports the container listens on. PATCH semantics: `null` (omit) leaves
     existing entries alone; an empty array clears them, falling back to the
     deprecated single `port`; a non-empty array replaces the full list."""
 
     replicas: int | None | Unset = UNSET
 
-    resource_mode: ResourceMode | None | Unset = UNSET
+    resource_mode: ResourceMode | ResourceModeLiteral | None | Unset = UNSET
 
-    resource_tier: ResourceTier | None | Unset = UNSET
+    resource_tier: ResourceTier | ResourceTierLiteral | None | Unset = UNSET
 
     resource_version: str | None | Unset = UNSET
     """If set, the patch will be rejected with 409 Conflict when the live object's
     resourceVersion differs. Recommended for any UI-driven edit to prevent
     silent last-write-wins on concurrent modifications."""
 
-    secret_refs: list[SecretRefInput] | None | Unset = UNSET
+    secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam] | None | Unset = UNSET
+
+
+class PatchContainerAppCrdRequestBodyParam(t.TypedDict, total=False):
+    """The JSON of :class:`PatchContainerAppCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
+
+    alert_on_sync_failure: bool | None
+    """Enable or disable the default "Git sync failed" alert rule of an app
+    with a Git source. Omit to leave it unchanged."""
+
+    args: list[str] | None
+    """Main container arguments. PATCH semantics: `null` (omit) leaves the
+    current value alone; an empty array clears it back to the image's CMD;
+    a non-empty array replaces it."""
+
+    autoscaling: AutoscalingSpec | AutoscalingSpecParam | None
+
+    clear_autoscaling: bool | None
+    """When `true`, removes the autoscaling: the app runs `replicas` again.
+    Mutually exclusive with `autoscaling`."""
+
+    clear_health_check: bool | None
+    """When `true`, removes any existing health check from the spec. Mutually
+    exclusive with `health_check_path` / `health_check_port`: sending both
+    returns a 400 Bad Request."""
+
+    clear_metrics: bool | None
+    """When `true`, removes the metrics declaration. Mutually exclusive with
+    `metrics`."""
+
+    command: list[str] | None
+    """Main container entrypoint. PATCH semantics: `null` (omit) leaves the
+    current value alone; an empty array clears it back to the image's
+    ENTRYPOINT; a non-empty array replaces it."""
+
+    confirm_volume_deletion: bool | None
+    """Must be `true` to lower the replica reservation (`replicas`, or
+    `autoscaling.maxReplicas` for an autoscaled app) of an app with a
+    `perReplica` volume: the volumes of the replicas above the new
+    reservation are deleted once those replicas are gone, with their data.
+    Without it such a patch is refused with 400. Stopping the app
+    (`enabled: false`) keeps every volume and needs no confirmation."""
+
+    custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam] | None
+    """Custom domains to expose the app on. PATCH semantics: `null` (omit)
+    leaves existing entries alone; an empty array clears them; a non-empty
+    array replaces the full list."""
+
+    custom_resources: CustomResourceInput | CustomResourceInputParam | None
+
+    enabled: bool | None
+    """Stop (`false`) or start (`true`) the application. `false` scales the
+    workload to zero while keeping `replicas` in the spec; `true` runs that
+    count again. Starting an app whose `replicas` is 0 (scaled down by hand)
+    restores one replica unless `replicas` is set in the same call. Omit to
+    leave the current value unchanged."""
+
+    env: t.Sequence[EnvVarInput | EnvVarInputParam] | None
+
+    expose_to_internet: bool | None
+    """When set, flips internet exposure on or off. `false` removes the platform
+    host route and all custom-domain routes while keeping the ClusterIP Service.
+    `true` restores them. Omit to leave the current value unchanged."""
+
+    file_mounts: t.Sequence[FileMountInput | FileMountInputParam] | None
+    """Files to mount into the container. PATCH semantics: `null` (omit) leaves
+    existing entries alone; an empty array clears them; a non-empty array
+    replaces the full list. Subject to the same per-file and total inline
+    size caps as `POST`."""
+
+    health_check_path: str | None
+
+    health_check_port: int | None
+
+    image_pull_secrets: list[str] | None
+    """Names of secrets from the secret store to use as image pull secrets. Replaces existing pull secrets when set."""
+
+    image_repository: str | None
+    """Refused with 409 while a Git source is attached: Git owns the image."""
+
+    image_source: ImageSource | ImageSourceParam | None
+
+    image_tag: str | None
+    """Refused with 409 while a Git source is attached: Git owns the image."""
+
+    init_containers: t.Sequence[InitContainerInput | InitContainerInputParam] | None
+    """Init containers. PATCH semantics: `null` (omit) leaves existing entries
+    alone, which is what protects a template-provisioned init container
+    (e.g. Forgejo's `bootstrap-oidc`) from an unrelated edit; an empty
+    array clears every entry; a non-empty array replaces the full list."""
+
+    metrics: ContainerAppMetrics | ContainerAppMetricsParam | None
+
+    persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None
+    """Persistent volumes attached to the container. PATCH semantics: `null`
+    (omit) leaves existing entries alone; an empty array removes every
+    entry from the spec; a non-empty array replaces the full list.
+
+    Note: removing an entry does NOT delete the underlying PVC. The
+    operator surfaces `PersistenceReady=False` (`OrphanPersistenceVolumes`)
+    listing the now-unreferenced PVCs and leaves them intact so data is
+    never lost by accident. The only way to release the volumes is to
+    delete the `ContainerApp` itself, at which point owner-reference GC
+    releases the underlying PVs per the StorageClass `reclaimPolicy`.
+
+    `size` and `storageClass` are immutable per entry —
+    the operator surfaces `PersistenceReady=False` (`ImmutablePersistenceChanged`)
+    and refuses to apply the workload until the change is reverted. Adding
+    or removing entries is allowed (subject to the orphan behavior above)."""
+
+    port: int | None
+    """**Deprecated — use `ports`.** Ignored by the operator once the spec
+    carries a non-empty `ports`."""
+
+    ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam] | None
+    """Ports the container listens on. PATCH semantics: `null` (omit) leaves
+    existing entries alone; an empty array clears them, falling back to the
+    deprecated single `port`; a non-empty array replaces the full list."""
+
+    replicas: int | None
+
+    resource_mode: ResourceMode | ResourceModeLiteral | None
+
+    resource_tier: ResourceTier | ResourceTierLiteral | None
+
+    resource_version: str | None
+    """If set, the patch will be rejected with 409 Conflict when the live object's
+    resourceVersion differs. Recommended for any UI-driven edit to prevent
+    silent last-write-wins on concurrent modifications."""
+
+    secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam] | None

@@ -8,8 +8,8 @@ from uuid import UUID
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .ticket_category import TicketCategory
-    from .ticket_priority import TicketPriority
+    from .ticket_category import TicketCategory, TicketCategoryLiteral
+    from .ticket_priority import TicketPriority, TicketPriorityLiteral
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -21,7 +21,7 @@ class CreateSupportTicketRequest(BaseModel):
 
     subject: str
 
-    category: TicketCategory | None | Unset = UNSET
+    category: TicketCategory | TicketCategoryLiteral | None | Unset = UNSET
 
     harbor_id: UUID | None | Unset = UNSET
     """Context carried from the page the reporter was on. Everything here is
@@ -30,8 +30,35 @@ class CreateSupportTicketRequest(BaseModel):
 
     hyperfluid_version: str | None | Unset = UNSET
 
-    priority: TicketPriority | None | Unset = UNSET
+    priority: TicketPriority | TicketPriorityLiteral | None | Unset = UNSET
 
     resource_id: str | None | Unset = UNSET
 
     resource_kind: str | None | Unset = UNSET
+
+
+class _CreateSupportTicketRequestParamRequired(t.TypedDict):
+    body_markdown: str
+
+    subject: str
+
+
+class CreateSupportTicketRequestParam(
+    _CreateSupportTicketRequestParamRequired, total=False
+):
+    """The JSON of :class:`CreateSupportTicketRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    category: TicketCategory | TicketCategoryLiteral | None
+
+    harbor_id: UUID | None
+    """Context carried from the page the reporter was on. Everything here is
+    shown to them on the form before the ticket is sent — the console
+    collects nothing the customer has not seen."""
+
+    hyperfluid_version: str | None
+
+    priority: TicketPriority | TicketPriorityLiteral | None
+
+    resource_id: str | None
+
+    resource_kind: str | None

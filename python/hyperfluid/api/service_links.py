@@ -26,6 +26,12 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        ServiceLinkPortParam,
+        ServiceRefParam,
+    )
+
 
 class AsyncServiceLinks(ApiBaseAsync):
     """Service links API, for asyncio."""
@@ -112,9 +118,9 @@ class AsyncServiceLinks(ApiBaseAsync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
-        consumer: ServiceRef,
-        target: ServiceRef,
-        target_ports: builtins.list[ServiceLinkPort] | None = None,
+        consumer: ServiceRef | ServiceRefParam,
+        target: ServiceRef | ServiceRefParam,
+        target_ports: t.Sequence[ServiceLinkPort | ServiceLinkPortParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -293,9 +299,9 @@ class ServiceLinks(ApiBaseSync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
-        consumer: ServiceRef,
-        target: ServiceRef,
-        target_ports: builtins.list[ServiceLinkPort] | None = None,
+        consumer: ServiceRef | ServiceRefParam,
+        target: ServiceRef | ServiceRefParam,
+        target_ports: t.Sequence[ServiceLinkPort | ServiceLinkPortParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,

@@ -228,7 +228,7 @@ class PipelinesTest(unittest.TestCase):
             client.pipelines.create,
             body=decode(
                 CreatePipelineRequestV2,
-                '{"type":"file_sorter","classification":{"labels":[{"type":"static","description":"sample","id":"sample"}],"model_name":"sample"},"destination":{},"metadata_storage":{"data_container_id":"00000000-0000-0000-0000-000000000000","schema_name":"sample","table_name":"sample"},"pipeline":{"harbor_id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_slug":"sample"},"routing":{},"source":{"type":"data_container","data_container_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}}',
+                '{"type":"file_sorter","classification":{"labels":[{"type":"static","description":"sample","id":"sample"}],"model_name":"sample"},"destination":{},"metadata_storage":{"data_container_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","schema_name":"sample","table_name":"sample"},"pipeline":{"harbor_id":"00000000-0000-0000-0000-000000000000","name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","organization_slug":"sample"},"routing":{},"source":{"type":"data_container","data_container_id":"00000000-0000-0000-0000-000000000000"}}',
             ),
         )
         self.assertEqual(requests, ["POST /api/v2/pipelines"])

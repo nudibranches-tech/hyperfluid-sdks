@@ -51,6 +51,11 @@ from .ontology_properties import (
     OntologyPropertiesWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        OntologyProposalParam,
+    )
+
 
 class AsyncOntology(ApiBaseAsync):
     """Ontology API, for asyncio."""
@@ -86,7 +91,7 @@ class AsyncOntology(ApiBaseAsync):
         *,
         catalog: str,
         data_dock_id: UUID,
-        proposal: OntologyProposal,
+        proposal: OntologyProposal | OntologyProposalParam,
         schema: str,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -300,7 +305,7 @@ class Ontology(ApiBaseSync):
         *,
         catalog: str,
         data_dock_id: UUID,
-        proposal: OntologyProposal,
+        proposal: OntologyProposal | OntologyProposalParam,
         schema: str,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,

@@ -14,6 +14,9 @@ class PrincipalUsage(BaseModel):
     unknown sentinel or a principal that has since been deleted; `key_prefix` is
     populated for API-key principals only."""
 
+    decisions: int
+    """Decisions this principal asked in the window."""
+
     input_tokens: int
 
     output_tokens: int

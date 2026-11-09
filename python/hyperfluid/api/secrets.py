@@ -41,6 +41,9 @@ from .common import (
     serialize_query_params,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncSecrets(ApiBaseAsync):
     """Secrets API, for asyncio."""
@@ -57,7 +60,7 @@ class AsyncSecrets(ApiBaseAsync):
         name: str | None = None,
         tag: str | None = None,
         prefix: str | None = None,
-        secret_type: SecretType | None = None,
+        secret_type: SecretType | SecretTypeLiteral | None = None,
         limit: int | None = None,
         offset: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -142,8 +145,8 @@ class AsyncSecrets(ApiBaseAsync):
                     CreateSecretRequestBody(
                         description=description,
                         name=name,
-                        scope=t.cast("SecretScope | None | Unset", scope),
-                        secret_type=t.cast("SecretType", secret_type),
+                        scope=scope,
+                        secret_type=secret_type,
                         tags=tags,
                         value=value,
                     ),
@@ -431,7 +434,7 @@ class Secrets(ApiBaseSync):
         name: str | None = None,
         tag: str | None = None,
         prefix: str | None = None,
-        secret_type: SecretType | None = None,
+        secret_type: SecretType | SecretTypeLiteral | None = None,
         limit: int | None = None,
         offset: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -514,8 +517,8 @@ class Secrets(ApiBaseSync):
                     CreateSecretRequestBody(
                         description=description,
                         name=name,
-                        scope=t.cast("SecretScope | None | Unset", scope),
-                        secret_type=t.cast("SecretType", secret_type),
+                        scope=scope,
+                        secret_type=secret_type,
                         tags=tags,
                         value=value,
                     ),

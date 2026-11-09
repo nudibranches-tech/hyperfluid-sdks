@@ -22,3 +22,19 @@ class UpdateContextualRestrictionBody(BaseModel):
     priority: int | None | Unset = UNSET
 
     user_requirement: t.Any = None
+
+
+class UpdateContextualRestrictionBodyParam(t.TypedDict, total=False):
+    """The JSON of :class:`UpdateContextualRestrictionBody` as a dict, keyed by its JSON names: methods take either."""
+
+    data_selector: t.Any
+
+    description: str | None
+
+    enabled: bool | None
+
+    name: str | None
+
+    priority: int | None
+
+    user_requirement: t.Any

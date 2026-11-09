@@ -16,3 +16,12 @@ class GithubRunnerScopeOrgVariant(BaseModel):
 
     login: str
     """GitHub organization login (e.g. `nudibranches-tech`)."""
+
+
+class GithubRunnerScopeOrgVariantParam(t.TypedDict):
+    """The JSON of :class:`GithubRunnerScopeOrgVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    kind: t.Literal["org"]
+
+    login: str
+    """GitHub organization login (e.g. `nudibranches-tech`)."""

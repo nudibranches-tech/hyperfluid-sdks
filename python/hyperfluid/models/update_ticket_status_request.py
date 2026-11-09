@@ -7,7 +7,7 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
-    from .ticket_status import TicketStatus
+    from .ticket_status import TicketStatus, TicketStatusLiteral
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -16,4 +16,10 @@ class UpdateTicketStatusRequest(BaseModel):
     `pending_support`/`pending_customer` are derived from the conversation and
     are rejected here."""
 
-    status: TicketStatus
+    status: TicketStatus | TicketStatusLiteral
+
+
+class UpdateTicketStatusRequestParam(t.TypedDict):
+    """The JSON of :class:`UpdateTicketStatusRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    status: TicketStatus | TicketStatusLiteral

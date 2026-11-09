@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
@@ -25,3 +26,17 @@ class UpdateLinkTypeRequest(BaseModel):
     source_property: str | None | Unset = UNSET
 
     target_property: str | None | Unset = UNSET
+
+
+class UpdateLinkTypeRequestParam(t.TypedDict, total=False):
+    """The JSON of :class:`UpdateLinkTypeRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    cardinality: str | None
+
+    description: str | None
+
+    display_name: str | None
+
+    source_property: str | None
+
+    target_property: str | None

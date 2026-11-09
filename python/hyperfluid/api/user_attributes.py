@@ -25,6 +25,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncUserAttributes(ApiBaseAsync):
     """User attributes API, for asyncio."""

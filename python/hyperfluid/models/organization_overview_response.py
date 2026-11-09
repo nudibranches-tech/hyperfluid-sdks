@@ -43,6 +43,8 @@ class OrganizationOverviewResponse(BaseModel):
 
     pipelines: ResourceOverviewResponse
 
+    rabbitmqs: ResourceOverviewResponse
+
     registry_projects: ResourceOverviewResponse
 
     sql_clusters: ResourceOverviewResponse

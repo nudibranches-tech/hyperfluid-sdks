@@ -36,6 +36,12 @@ from .dev_workstations_terminals import (
     DevWorkstationsTerminalsWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        SkillRegistryRefDtoParam,
+        WorkstationRepositoryInputParam,
+    )
+
 
 class AsyncDevWorkstations(ApiBaseAsync):
     """Dev workstations API, for asyncio."""
@@ -82,7 +88,10 @@ class AsyncDevWorkstations(ApiBaseAsync):
         harbor_id: UUID,
         name: str,
         repo_url: str,
-        additional_repositories: list[WorkstationRepositoryInput] | None = None,
+        additional_repositories: t.Sequence[
+            WorkstationRepositoryInput | WorkstationRepositoryInputParam
+        ]
+        | None = None,
         allowlists: list[str] | None = None,
         egress_profile: str | None | Unset = UNSET,
         extra_fqdns: list[str] | None = None,
@@ -96,7 +105,8 @@ class AsyncDevWorkstations(ApiBaseAsync):
         repo_ref: str | None | Unset = UNSET,
         scm_secret_id: UUID | None | Unset = UNSET,
         service_account_id: UUID | None | Unset = UNSET,
-        skill_registries: list[SkillRegistryRefDto] | None = None,
+        skill_registries: t.Sequence[SkillRegistryRefDto | SkillRegistryRefDtoParam]
+        | None = None,
         template_ref: str | None | Unset = UNSET,
         template_version: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -380,7 +390,7 @@ class AsyncDevWorkstations(ApiBaseAsync):
         self,
         id: UUID,
         *,
-        skill_registries: list[SkillRegistryRefDto],
+        skill_registries: t.Sequence[SkillRegistryRefDto | SkillRegistryRefDtoParam],
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -508,7 +518,10 @@ class DevWorkstations(ApiBaseSync):
         harbor_id: UUID,
         name: str,
         repo_url: str,
-        additional_repositories: list[WorkstationRepositoryInput] | None = None,
+        additional_repositories: t.Sequence[
+            WorkstationRepositoryInput | WorkstationRepositoryInputParam
+        ]
+        | None = None,
         allowlists: list[str] | None = None,
         egress_profile: str | None | Unset = UNSET,
         extra_fqdns: list[str] | None = None,
@@ -522,7 +535,8 @@ class DevWorkstations(ApiBaseSync):
         repo_ref: str | None | Unset = UNSET,
         scm_secret_id: UUID | None | Unset = UNSET,
         service_account_id: UUID | None | Unset = UNSET,
-        skill_registries: list[SkillRegistryRefDto] | None = None,
+        skill_registries: t.Sequence[SkillRegistryRefDto | SkillRegistryRefDtoParam]
+        | None = None,
         template_ref: str | None | Unset = UNSET,
         template_version: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -806,7 +820,7 @@ class DevWorkstations(ApiBaseSync):
         self,
         id: UUID,
         *,
-        skill_registries: list[SkillRegistryRefDto],
+        skill_registries: t.Sequence[SkillRegistryRefDto | SkillRegistryRefDtoParam],
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,

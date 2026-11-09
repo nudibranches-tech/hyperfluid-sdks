@@ -26,6 +26,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        BackupTargetSourceRequestParam,
+    )
+
 
 class AsyncBackupTargets(ApiBaseAsync):
     """Backup targets API, for asyncio."""
@@ -240,7 +245,7 @@ class AsyncBackupTargets(ApiBaseAsync):
         harbor_id: UUID,
         *,
         name: str,
-        source: BackupTargetSourceRequest,
+        source: BackupTargetSourceRequest | BackupTargetSourceRequestParam,
         description: str | None | Unset = UNSET,
         insecure: bool | None = None,
         retention_days: int | None | Unset = UNSET,
@@ -519,7 +524,7 @@ class BackupTargets(ApiBaseSync):
         harbor_id: UUID,
         *,
         name: str,
-        source: BackupTargetSourceRequest,
+        source: BackupTargetSourceRequest | BackupTargetSourceRequestParam,
         description: str | None | Unset = UNSET,
         insecure: bool | None = None,
         retention_days: int | None | Unset = UNSET,

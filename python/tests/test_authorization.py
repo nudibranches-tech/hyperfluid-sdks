@@ -10,6 +10,8 @@ from hyperfluid.models import (
     CreateGrantRequestBody,
     AddGroupMemberRequestBody,
     CreateOrganizationPolicyRequestBody,
+    CreateRoleRequestBody,
+    UpdateRoleRequestBody,
     SetRolePermissionsRequestBody,
 )
 
@@ -21,13 +23,14 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"action":"dashboard:write","allowed":true,"resource_id":"sample"}]',
+            '[{"action":"app_instance:create","allowed":true,"resource_id":"sample"}]',
         )
         call(
             client.authorization.check_access,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
-                AccessCheckRequestBody, '{"checks":[{"action":"label:delete"}]}'
+                AccessCheckRequestBody,
+                '{"checks":[{"action":"sql_engine_table:drop"}]}',
             ),
         )
         self.assertEqual(
@@ -455,6 +458,54 @@ class AuthorizationTest(unittest.TestCase):
             ],
         )
 
+    def test_list_organization_user_roles(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '[{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}]',
+        )
+        call(
+            client.authorization.list_organization_user_roles,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles"
+            ],
+        )
+
+    def test_update_organization_user_role(self) -> None:
+        client, requests = mock(204, None, "")
+        call(
+            client.authorization.update_organization_user_role,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6"
+            ],
+        )
+
+    def test_delete_organization_user_role(self) -> None:
+        client, requests = mock(204, None, "")
+        call(
+            client.authorization.delete_organization_user_role,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests,
+            [
+                "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6"
+            ],
+        )
+
     def test_list_permissions(self) -> None:
         client, requests = mock(
             200,
@@ -468,6 +519,60 @@ class AuthorizationTest(unittest.TestCase):
         client, requests = mock(200, "application/json", '[{"family":"sample"}]')
         call(client.authorization.list_resource_families)
         self.assertEqual(requests, ["GET /api/v1/resource-families"])
+
+    def test_create_role(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}',
+        )
+        call(
+            client.authorization.create_role,
+            body=decode(
+                CreateRoleRequestBody,
+                '{"name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}',
+            ),
+        )
+        self.assertEqual(requests, ["POST /api/v1/roles"])
+
+    def test_retrieve_role(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}',
+        )
+        call(
+            client.authorization.retrieve_role,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests, ["GET /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6"]
+        )
+
+    def test_update_role(self) -> None:
+        client, requests = mock(
+            200,
+            "application/json",
+            '{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}',
+        )
+        call(
+            client.authorization.update_role,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            body=decode(UpdateRoleRequestBody, '{"name":"sample"}'),
+        )
+        self.assertEqual(
+            requests, ["PUT /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6"]
+        )
+
+    def test_delete_role(self) -> None:
+        client, requests = mock(204, None, "")
+        call(
+            client.authorization.delete_role,
+            UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+        )
+        self.assertEqual(
+            requests, ["DELETE /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6"]
+        )
 
     def test_list_role_permissions(self) -> None:
         client, requests = mock(

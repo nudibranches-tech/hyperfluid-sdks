@@ -32,6 +32,11 @@ from .dev_workstations_skill_registries_skills import (
     DevWorkstationsSkillRegistriesSkillsWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        CreateSkillRequestParam,
+    )
+
 
 class AsyncDevWorkstationsSkillRegistries(ApiBaseAsync):
     """Dev workstations skill registries API, for asyncio."""
@@ -98,7 +103,7 @@ class AsyncDevWorkstationsSkillRegistries(ApiBaseAsync):
         description: str | None | Unset = UNSET,
         display_name: str | None | Unset = UNSET,
         root_doc: str | None | Unset = UNSET,
-        skills: list[CreateSkillRequest] | None = None,
+        skills: t.Sequence[CreateSkillRequest | CreateSkillRequestParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -411,7 +416,7 @@ class DevWorkstationsSkillRegistries(ApiBaseSync):
         description: str | None | Unset = UNSET,
         display_name: str | None | Unset = UNSET,
         root_doc: str | None | Unset = UNSET,
-        skills: list[CreateSkillRequest] | None = None,
+        skills: t.Sequence[CreateSkillRequest | CreateSkillRequestParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,

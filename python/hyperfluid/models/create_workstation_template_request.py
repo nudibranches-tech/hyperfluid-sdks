@@ -8,8 +8,11 @@ from uuid import UUID
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .workstation_template_scope_dto import WorkstationTemplateScopeDto
-    from .workstation_tool_dto import WorkstationToolDto
+    from .workstation_template_scope_dto import (
+        WorkstationTemplateScopeDto,
+        WorkstationTemplateScopeDtoLiteral,
+    )
+    from .workstation_tool_dto import WorkstationToolDto, WorkstationToolDtoParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -34,7 +37,7 @@ class CreateWorkstationTemplateRequest(BaseModel):
     """Organization the template is created in. Required for `org` and `user`
     scopes."""
 
-    scope: WorkstationTemplateScopeDto
+    scope: WorkstationTemplateScopeDto | WorkstationTemplateScopeDtoLiteral
 
     version: str
     """Semver string (e.g. `"1.0.0"`)."""
@@ -55,6 +58,51 @@ class CreateWorkstationTemplateRequest(BaseModel):
     """Raw, idempotent bash setup script. When non-empty, takes precedence over
     the `tooling`-generated script."""
 
-    tooling: list[WorkstationToolDto] | None = None
+    tooling: t.Sequence[WorkstationToolDto | WorkstationToolDtoParam] | None = None
+    """High-level tool declarations. Resolved into a setup script by the server
+    when `script` is absent or empty."""
+
+
+class _CreateWorkstationTemplateRequestParamRequired(t.TypedDict):
+    baseImage: str
+    """Fully-qualified base image reference. Must be on the vetted-base
+    allow-list (`DEV_WORKSTATION_VETTED_BASE_IMAGES` env, plus the platform
+    default the Helm chart derives from `global.registry`)."""
+
+    displayName: str
+    """Human-facing catalog name."""
+
+    organizationId: UUID
+    """Organization the template is created in. Required for `org` and `user`
+    scopes."""
+
+    scope: WorkstationTemplateScopeDto | WorkstationTemplateScopeDtoLiteral
+
+    version: str
+    """Semver string (e.g. `"1.0.0"`)."""
+
+
+class CreateWorkstationTemplateRequestParam(
+    _CreateWorkstationTemplateRequestParamRequired, total=False
+):
+    """The JSON of :class:`CreateWorkstationTemplateRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    description: str | None
+
+    icon: str | None
+    """URL of the icon shown on the catalog card."""
+
+    language: str | None
+    """Facet badge for catalog filtering (e.g. `"python"`, `"rust"`)."""
+
+    name: str | None
+    """Desired CRD name (ASCII, slugified by the server). When absent, the
+    server generates a name from `displayName`."""
+
+    script: str | None
+    """Raw, idempotent bash setup script. When non-empty, takes precedence over
+    the `tooling`-generated script."""
+
+    tooling: t.Sequence[WorkstationToolDto | WorkstationToolDtoParam]
     """High-level tool declarations. Resolved into a setup script by the server
     when `script` is absent or empty."""

@@ -35,6 +35,9 @@ from .common import (
     serialize_query_params,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncManagedPostgresqlBackups(ApiBaseAsync):
     """Managed postgresql backups API, for asyncio."""
@@ -245,7 +248,7 @@ class AsyncManagedPostgresqlBackups(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateManagedPostgresqlBackupCrdRequestBody(
-                        target=t.cast("BackupTargetInstance | None", target),
+                        target=target,
                     ),
                     CreateManagedPostgresqlBackupCrdRequestBody,
                 ),
@@ -483,7 +486,7 @@ class ManagedPostgresqlBackups(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateManagedPostgresqlBackupCrdRequestBody(
-                        target=t.cast("BackupTargetInstance | None", target),
+                        target=target,
                     ),
                     CreateManagedPostgresqlBackupCrdRequestBody,
                 ),

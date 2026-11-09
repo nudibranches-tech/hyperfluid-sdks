@@ -57,6 +57,4 @@ class IcebergOptimizeConfig(BaseModel):
     """Wall-clock budget for a run. `None` means unbounded, which is also what
     every pre-existing config has."""
 
-    remove_orphan_files_retention: str | None = None
-
     tables_optimized: int | None = None

@@ -22,6 +22,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        RenameTerminalRequestParam,
+    )
+
 
 class AsyncDevWorkstationsTerminals(ApiBaseAsync):
     """Dev workstations terminals API, for asyncio."""
@@ -96,7 +101,7 @@ class AsyncDevWorkstationsTerminals(ApiBaseAsync):
         self,
         id: UUID,
         name: str,
-        body: RenameTerminalRequest,
+        body: RenameTerminalRequest | RenameTerminalRequestParam,
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -209,7 +214,7 @@ class DevWorkstationsTerminals(ApiBaseSync):
         self,
         id: UUID,
         name: str,
-        body: RenameTerminalRequest,
+        body: RenameTerminalRequest | RenameTerminalRequestParam,
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,

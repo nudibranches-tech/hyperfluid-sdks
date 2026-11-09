@@ -17,17 +17,21 @@ from ..models import (
     CreateGrantRequestBody,
     CreateGroupRequestBody,
     CreateOrganizationPolicyRequestBody,
+    CreateRoleRequestBody,
     Effect,
     EffectLiteral,
     Grant,
     Group,
     GroupMember,
+    ListRolesResponseData,
     OrganizationPolicy,
     PermissionCatalogEntry,
     ResolvedGrant,
     ResourceFamily,
+    Role,
     SetRolePermissionsRequestBody,
     UpdateGroupRequestBody,
+    UpdateRoleRequestBody,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -40,6 +44,12 @@ from .common import (
     encode_path_param,
     serialize_query_params,
 )
+
+if t.TYPE_CHECKING:
+    from ..models import (
+        AccessCheckItemParam,
+        ConditionParam,
+    )
 
 
 class AsyncAuthorization(ApiBaseAsync):
@@ -100,7 +110,7 @@ class AsyncAuthorization(ApiBaseAsync):
         self,
         organization_id: UUID,
         *,
-        checks: list[AccessCheckItem],
+        checks: t.Sequence[AccessCheckItem | AccessCheckItemParam],
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -430,7 +440,7 @@ class AsyncAuthorization(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateGrantRequestBody(
-                        effect=t.cast("Effect | None", effect),
+                        effect=effect,
                         permission_id=permission_id,
                         resource_uuid=resource_uuid,
                         scope_path=scope_path,
@@ -709,7 +719,7 @@ class AsyncAuthorization(ApiBaseAsync):
         action: str,
         resource_id: str,
         description: str | None | Unset = UNSET,
-        requirements: list[Condition] | None = None,
+        requirements: t.Sequence[Condition | ConditionParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -931,7 +941,7 @@ class AsyncAuthorization(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateGrantRequestBody(
-                        effect=t.cast("Effect | None", effect),
+                        effect=effect,
                         permission_id=permission_id,
                         resource_uuid=resource_uuid,
                         scope_path=scope_path,
@@ -1113,7 +1123,7 @@ class AsyncAuthorization(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateGrantRequestBody(
-                        effect=t.cast("Effect | None", effect),
+                        effect=effect,
                         permission_id=permission_id,
                         resource_uuid=resource_uuid,
                         scope_path=scope_path,
@@ -1131,6 +1141,128 @@ class AsyncAuthorization(ApiBaseAsync):
             )
         )
         return decode_response(response, Grant)
+
+    async def list_organization_user_roles(
+        self,
+        user_id: UUID,
+        organization_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> list[Role]:
+        """`GET /api/v1/organizations/{organization_id}/users/{user_id}/roles`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/users/{user_id}/roles",
+                path_params={
+                    "user_id": encode_path_param("user_id", user_id, "simple", False),
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, list[Role])
+
+    async def update_organization_user_role(
+        self,
+        user_id: UUID,
+        role_id: UUID,
+        organization_id: UUID,
+        *,
+        scope_path: str | None = None,
+        resource_uuid: UUID | None = None,
+        resource_type: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}`.
+
+        :param resource_type: Resource family of the bound resource (e.g. `secret`). Filters the role bundle to that family so a scoped role grant ("Editor on this secret") applies only its same-family permissions. Only valid with an exact `scope_path`."""
+        await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}",
+                path_params={
+                    "user_id": encode_path_param("user_id", user_id, "simple", False),
+                    "role_id": encode_path_param("role_id", role_id, "simple", False),
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "scope_path": scope_path,
+                        "resource_uuid": resource_uuid,
+                        "resource_type": resource_type,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    async def delete_organization_user_role(
+        self,
+        user_id: UUID,
+        role_id: UUID,
+        organization_id: UUID,
+        *,
+        scope_path: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}`."""
+        await self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}",
+                path_params={
+                    "user_id": encode_path_param("user_id", user_id, "simple", False),
+                    "role_id": encode_path_param("role_id", role_id, "simple", False),
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "scope_path": scope_path,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
 
     async def list_permissions(
         self,
@@ -1183,6 +1315,183 @@ class AsyncAuthorization(ApiBaseAsync):
             )
         )
         return decode_response(response, list[ResourceFamily])
+
+    async def list_roles(
+        self,
+        *,
+        organization_id: UUID,
+        name: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ListRolesResponseData:
+        """`GET /api/v1/roles`.
+
+        :param name: Case-insensitive substring filter on the role name."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/roles",
+                query_params=serialize_query_params(
+                    {
+                        "name": name,
+                        "organization_id": organization_id,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ListRolesResponseData)
+
+    async def create_role(
+        self,
+        *,
+        name: str,
+        organization_id: UUID,
+        color: str | None | Unset = UNSET,
+        description: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> Role:
+        """`POST /api/v1/roles`.
+
+        :param name: Role name, unique within the organization. System role names are reserved."""
+        response = await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/roles",
+                json_body=to_json_value(
+                    CreateRoleRequestBody(
+                        color=color,
+                        description=description,
+                        name=name,
+                        organization_id=organization_id,
+                    ),
+                    CreateRoleRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, Role)
+
+    async def retrieve_role(
+        self,
+        role_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> Role:
+        """`GET /api/v1/roles/{role_id}`."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/roles/{role_id}",
+                path_params={
+                    "role_id": encode_path_param("role_id", role_id, "simple", False),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, Role)
+
+    async def update_role(
+        self,
+        role_id: UUID,
+        *,
+        name: str,
+        color: str | None | Unset = UNSET,
+        description: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> Role:
+        """`PUT /api/v1/roles/{role_id}`."""
+        response = await self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/roles/{role_id}",
+                path_params={
+                    "role_id": encode_path_param("role_id", role_id, "simple", False),
+                },
+                json_body=to_json_value(
+                    UpdateRoleRequestBody(
+                        color=color,
+                        description=description,
+                        name=name,
+                    ),
+                    UpdateRoleRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, Role)
+
+    async def delete_role(
+        self,
+        role_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`DELETE /api/v1/roles/{role_id}`."""
+        await self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/roles/{role_id}",
+                path_params={
+                    "role_id": encode_path_param("role_id", role_id, "simple", False),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
 
     async def list_role_permissions(
         self,
@@ -1401,10 +1710,24 @@ class AsyncAuthorizationWithRawResponse:
         self.create_organization_user_grant = async_to_raw_response_wrapper(
             resource.create_organization_user_grant
         )
+        self.list_organization_user_roles = async_to_raw_response_wrapper(
+            resource.list_organization_user_roles
+        )
+        self.update_organization_user_role = async_to_raw_response_wrapper(
+            resource.update_organization_user_role
+        )
+        self.delete_organization_user_role = async_to_raw_response_wrapper(
+            resource.delete_organization_user_role
+        )
         self.list_permissions = async_to_raw_response_wrapper(resource.list_permissions)
         self.list_resource_families = async_to_raw_response_wrapper(
             resource.list_resource_families
         )
+        self.list_roles = async_to_raw_response_wrapper(resource.list_roles)
+        self.create_role = async_to_raw_response_wrapper(resource.create_role)
+        self.retrieve_role = async_to_raw_response_wrapper(resource.retrieve_role)
+        self.update_role = async_to_raw_response_wrapper(resource.update_role)
+        self.delete_role = async_to_raw_response_wrapper(resource.delete_role)
         self.list_role_permissions = async_to_raw_response_wrapper(
             resource.list_role_permissions
         )
@@ -1477,7 +1800,7 @@ class Authorization(ApiBaseSync):
         self,
         organization_id: UUID,
         *,
-        checks: list[AccessCheckItem],
+        checks: t.Sequence[AccessCheckItem | AccessCheckItemParam],
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -1807,7 +2130,7 @@ class Authorization(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateGrantRequestBody(
-                        effect=t.cast("Effect | None", effect),
+                        effect=effect,
                         permission_id=permission_id,
                         resource_uuid=resource_uuid,
                         scope_path=scope_path,
@@ -2086,7 +2409,7 @@ class Authorization(ApiBaseSync):
         action: str,
         resource_id: str,
         description: str | None | Unset = UNSET,
-        requirements: list[Condition] | None = None,
+        requirements: t.Sequence[Condition | ConditionParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -2308,7 +2631,7 @@ class Authorization(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateGrantRequestBody(
-                        effect=t.cast("Effect | None", effect),
+                        effect=effect,
                         permission_id=permission_id,
                         resource_uuid=resource_uuid,
                         scope_path=scope_path,
@@ -2490,7 +2813,7 @@ class Authorization(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateGrantRequestBody(
-                        effect=t.cast("Effect | None", effect),
+                        effect=effect,
                         permission_id=permission_id,
                         resource_uuid=resource_uuid,
                         scope_path=scope_path,
@@ -2508,6 +2831,128 @@ class Authorization(ApiBaseSync):
             )
         )
         return decode_response(response, Grant)
+
+    def list_organization_user_roles(
+        self,
+        user_id: UUID,
+        organization_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> list[Role]:
+        """`GET /api/v1/organizations/{organization_id}/users/{user_id}/roles`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/users/{user_id}/roles",
+                path_params={
+                    "user_id": encode_path_param("user_id", user_id, "simple", False),
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, list[Role])
+
+    def update_organization_user_role(
+        self,
+        user_id: UUID,
+        role_id: UUID,
+        organization_id: UUID,
+        *,
+        scope_path: str | None = None,
+        resource_uuid: UUID | None = None,
+        resource_type: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}`.
+
+        :param resource_type: Resource family of the bound resource (e.g. `secret`). Filters the role bundle to that family so a scoped role grant ("Editor on this secret") applies only its same-family permissions. Only valid with an exact `scope_path`."""
+        self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}",
+                path_params={
+                    "user_id": encode_path_param("user_id", user_id, "simple", False),
+                    "role_id": encode_path_param("role_id", role_id, "simple", False),
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "scope_path": scope_path,
+                        "resource_uuid": resource_uuid,
+                        "resource_type": resource_type,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    def delete_organization_user_role(
+        self,
+        user_id: UUID,
+        role_id: UUID,
+        organization_id: UUID,
+        *,
+        scope_path: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}`."""
+        self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}",
+                path_params={
+                    "user_id": encode_path_param("user_id", user_id, "simple", False),
+                    "role_id": encode_path_param("role_id", role_id, "simple", False),
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "scope_path": scope_path,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
 
     def list_permissions(
         self,
@@ -2560,6 +3005,183 @@ class Authorization(ApiBaseSync):
             )
         )
         return decode_response(response, list[ResourceFamily])
+
+    def list_roles(
+        self,
+        *,
+        organization_id: UUID,
+        name: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ListRolesResponseData:
+        """`GET /api/v1/roles`.
+
+        :param name: Case-insensitive substring filter on the role name."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/roles",
+                query_params=serialize_query_params(
+                    {
+                        "name": name,
+                        "organization_id": organization_id,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ListRolesResponseData)
+
+    def create_role(
+        self,
+        *,
+        name: str,
+        organization_id: UUID,
+        color: str | None | Unset = UNSET,
+        description: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> Role:
+        """`POST /api/v1/roles`.
+
+        :param name: Role name, unique within the organization. System role names are reserved."""
+        response = self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/roles",
+                json_body=to_json_value(
+                    CreateRoleRequestBody(
+                        color=color,
+                        description=description,
+                        name=name,
+                        organization_id=organization_id,
+                    ),
+                    CreateRoleRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, Role)
+
+    def retrieve_role(
+        self,
+        role_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> Role:
+        """`GET /api/v1/roles/{role_id}`."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/roles/{role_id}",
+                path_params={
+                    "role_id": encode_path_param("role_id", role_id, "simple", False),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, Role)
+
+    def update_role(
+        self,
+        role_id: UUID,
+        *,
+        name: str,
+        color: str | None | Unset = UNSET,
+        description: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> Role:
+        """`PUT /api/v1/roles/{role_id}`."""
+        response = self._request(
+            ApiRequest(
+                method="put",
+                path="/api/v1/roles/{role_id}",
+                path_params={
+                    "role_id": encode_path_param("role_id", role_id, "simple", False),
+                },
+                json_body=to_json_value(
+                    UpdateRoleRequestBody(
+                        color=color,
+                        description=description,
+                        name=name,
+                    ),
+                    UpdateRoleRequestBody,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, Role)
+
+    def delete_role(
+        self,
+        role_id: UUID,
+        *,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`DELETE /api/v1/roles/{role_id}`."""
+        self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/v1/roles/{role_id}",
+                path_params={
+                    "role_id": encode_path_param("role_id", role_id, "simple", False),
+                },
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
 
     def list_role_permissions(
         self,
@@ -2776,10 +3398,24 @@ class AuthorizationWithRawResponse:
         self.create_organization_user_grant = to_raw_response_wrapper(
             resource.create_organization_user_grant
         )
+        self.list_organization_user_roles = to_raw_response_wrapper(
+            resource.list_organization_user_roles
+        )
+        self.update_organization_user_role = to_raw_response_wrapper(
+            resource.update_organization_user_role
+        )
+        self.delete_organization_user_role = to_raw_response_wrapper(
+            resource.delete_organization_user_role
+        )
         self.list_permissions = to_raw_response_wrapper(resource.list_permissions)
         self.list_resource_families = to_raw_response_wrapper(
             resource.list_resource_families
         )
+        self.list_roles = to_raw_response_wrapper(resource.list_roles)
+        self.create_role = to_raw_response_wrapper(resource.create_role)
+        self.retrieve_role = to_raw_response_wrapper(resource.retrieve_role)
+        self.update_role = to_raw_response_wrapper(resource.update_role)
+        self.delete_role = to_raw_response_wrapper(resource.delete_role)
         self.list_role_permissions = to_raw_response_wrapper(
             resource.list_role_permissions
         )

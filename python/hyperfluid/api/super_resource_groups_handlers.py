@@ -23,6 +23,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        TrinoResourceGroupsParam,
+    )
+
 
 class AsyncSuperResourceGroupsHandlers(ApiBaseAsync):
     """Super resource groups handlers API, for asyncio."""
@@ -68,7 +73,10 @@ class AsyncSuperResourceGroupsHandlers(ApiBaseAsync):
         self,
         data_dock_id: UUID,
         *,
-        resource_groups: TrinoResourceGroups | None | Unset = UNSET,
+        resource_groups: TrinoResourceGroups
+        | TrinoResourceGroupsParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -159,7 +167,10 @@ class SuperResourceGroupsHandlers(ApiBaseSync):
         self,
         data_dock_id: UUID,
         *,
-        resource_groups: TrinoResourceGroups | None | Unset = UNSET,
+        resource_groups: TrinoResourceGroups
+        | TrinoResourceGroupsParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,

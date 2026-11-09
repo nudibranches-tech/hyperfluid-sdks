@@ -7,15 +7,34 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
-    from .create_copy_pipeline_request import CreateCopyPipelineRequest
+    from .copy_destination_config import (
+        CopyDestinationConfig,
+        CopyDestinationConfigParam,
+    )
+    from .copy_source_config import CopySourceConfig, CopySourceConfigParam
+    from .pipeline_metadata import PipelineMetadata, PipelineMetadataParam
 
 
 @dataclasses.dataclass(kw_only=True)
 class CreatePipelineRequestV2CopyVariant(BaseModel):
     """Copy: Import API source → S3 destination"""
 
-    _FLATTENED: t.ClassVar[tuple[str, ...]] = ("create_copy_pipeline_request",)
+    destination: CopyDestinationConfig | CopyDestinationConfigParam
 
-    create_copy_pipeline_request: CreateCopyPipelineRequest
+    pipeline: PipelineMetadata | PipelineMetadataParam
+
+    source: CopySourceConfig | CopySourceConfigParam
 
     type: t.Literal["copy"] = "copy"
+
+
+class CreatePipelineRequestV2CopyVariantParam(t.TypedDict):
+    """The JSON of :class:`CreatePipelineRequestV2CopyVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    destination: CopyDestinationConfig | CopyDestinationConfigParam
+
+    pipeline: PipelineMetadata | PipelineMetadataParam
+
+    source: CopySourceConfig | CopySourceConfigParam
+
+    type: t.Literal["copy"]

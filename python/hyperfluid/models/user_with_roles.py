@@ -3,20 +3,27 @@ from __future__ import annotations
 
 import dataclasses
 import typing as t
+from datetime import datetime
+from uuid import UUID
 
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .role import Role
-    from .user import User
 
 
 @dataclasses.dataclass(kw_only=True)
 class UserWithRoles(BaseModel):
     """The `UserWithRoles` object."""
 
-    _FLATTENED: t.ClassVar[tuple[str, ...]] = ("user",)
+    created_at: datetime
 
-    user: User
+    email: str
+
+    first_name: str
+
+    id: UUID
+
+    last_name: str
 
     roles: list[Role]

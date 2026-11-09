@@ -30,6 +30,11 @@ from .s3_long_lived_keys_s3_keys import (
     S3LongLivedKeysS3KeysWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        ScopedBucketRequestParam,
+    )
+
 
 class AsyncS3LongLivedKeys(ApiBaseAsync):
     """S3 long lived keys API, for asyncio."""
@@ -49,7 +54,7 @@ class AsyncS3LongLivedKeys(ApiBaseAsync):
         harbor_id: UUID,
         *,
         permissions: list[str],
-        scopes: list[ScopedBucketRequest],
+        scopes: t.Sequence[ScopedBucketRequest | ScopedBucketRequestParam],
         label: str | None | Unset = UNSET,
         zone_id: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -144,7 +149,7 @@ class S3LongLivedKeys(ApiBaseSync):
         harbor_id: UUID,
         *,
         permissions: list[str],
-        scopes: list[ScopedBucketRequest],
+        scopes: t.Sequence[ScopedBucketRequest | ScopedBucketRequestParam],
         label: str | None | Unset = UNSET,
         zone_id: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,

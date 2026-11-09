@@ -26,6 +26,9 @@ from .common import (
     serialize_query_params,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncMonitoringContainerAppsCustomMetrics(ApiBaseAsync):
     """Monitoring container apps custom metrics API, for asyncio."""
@@ -42,7 +45,7 @@ class AsyncMonitoringContainerAppsCustomMetrics(ApiBaseAsync):
         organization_id: UUID,
         app_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -115,7 +118,7 @@ class AsyncMonitoringContainerAppsCustomMetrics(ApiBaseAsync):
                 json_body=to_json_value(
                     CustomMetricsQueryRequest(
                         query=query,
-                        range=t.cast("MetricsRange", range),
+                        range=range,
                     ),
                     CustomMetricsQueryRequest,
                 ),
@@ -153,7 +156,7 @@ class MonitoringContainerAppsCustomMetrics(ApiBaseSync):
         organization_id: UUID,
         app_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -226,7 +229,7 @@ class MonitoringContainerAppsCustomMetrics(ApiBaseSync):
                 json_body=to_json_value(
                     CustomMetricsQueryRequest(
                         query=query,
-                        range=t.cast("MetricsRange", range),
+                        range=range,
                     ),
                     CustomMetricsQueryRequest,
                 ),

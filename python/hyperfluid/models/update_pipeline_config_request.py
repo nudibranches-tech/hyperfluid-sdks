@@ -6,9 +6,11 @@ import typing as t
 from ..serialization import Discriminator, UnknownVariant
 from .update_pipeline_config_request_g_drive_variant import (
     UpdatePipelineConfigRequestGDriveVariant,
+    UpdatePipelineConfigRequestGDriveVariantParam,
 )
 from .update_pipeline_config_request_share_point_variant import (
     UpdatePipelineConfigRequestSharePointVariant,
+    UpdatePipelineConfigRequestSharePointVariantParam,
 )
 
 UpdatePipelineConfigRequest: t.TypeAlias = t.Annotated[
@@ -35,3 +37,9 @@ so they arrived together; other pipeline types stay editable only through
 their own editor.
 
 Told apart by `type`; a variant this SDK version does not know is an `UnknownVariant`."""
+
+UpdatePipelineConfigRequestParam: t.TypeAlias = (
+    UpdatePipelineConfigRequestSharePointVariantParam
+    | UpdatePipelineConfigRequestGDriveVariantParam
+)
+"""The JSON of a :data:`UpdatePipelineConfigRequest` variant as a dict, its `type` naming it: methods take either."""

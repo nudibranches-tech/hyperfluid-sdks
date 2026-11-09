@@ -17,7 +17,9 @@ class IcebergOptimizeRunsPage(BaseModel):
     Same pagination contract as `PipelinesPage` (`data`/`total`/`page`/`limit`)."""
 
     data: list[IcebergOptimizeRun]
-    """Newest first."""
+    """Newest first. Each run comes without its heavy fields (`error_details`,
+    `log_output` and `table_results` are `null`); the run's own route
+    returns them."""
 
     limit: int
     """Page size actually served."""

@@ -8,7 +8,7 @@ from uuid import UUID
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
-    from .ontology_proposal import OntologyProposal
+    from .ontology_proposal import OntologyProposal, OntologyProposalParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -21,6 +21,18 @@ class ApplyOntologyProposalRequest(BaseModel):
 
     data_dock_id: UUID
 
-    proposal: OntologyProposal
+    proposal: OntologyProposal | OntologyProposalParam
+
+    schema: str
+
+
+class ApplyOntologyProposalRequestParam(t.TypedDict):
+    """The JSON of :class:`ApplyOntologyProposalRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    catalog: str
+
+    data_dock_id: UUID
+
+    proposal: OntologyProposal | OntologyProposalParam
 
     schema: str

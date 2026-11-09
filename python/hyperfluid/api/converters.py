@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import dataclasses
 import typing as t
 from uuid import UUID
 
@@ -26,50 +25,6 @@ from .common import (
 )
 
 
-@dataclasses.dataclass
-class ConvertersFilePreviewBody:
-    """Multipart form fields of `file_preview`."""
-
-    data_container_id: UUID
-    """The Iceberg data container the file is meant for. Previewing takes
-the same permission as importing."""
-    file: FileInput
-    """The file: CSV, or an `.xlsx`, `.xlsm`, `.xlsb`, `.xls` or `.ods`
-workbook."""
-    header_row: int | None = None
-    """Workbook only: the 1-based header row of `sheet`. Detected when
-omitted — and always detected for the other sheets."""
-    separator: str | None = None
-    """CSV only: the delimiter. Guessed when omitted."""
-    sheet: str | None = None
-    """Workbook only: the sheet `header_row` applies to. Defaults to the
-first worksheet."""
-
-
-@dataclasses.dataclass
-class ConvertersFileToTableBody:
-    """Multipart form fields of `file_to_table`."""
-
-    data_container_id: UUID
-    """The Iceberg data container (catalog) holding the target schema."""
-    file: FileInput
-    """The file: CSV, or an `.xlsx`, `.xlsm`, `.xlsb`, `.xls` or `.ods`
-workbook. The format is told from the content, not the name."""
-    schema_name: str
-    """The target schema."""
-    header_row: int | None = None
-    """Workbook only: the 1-based row number of the header, as the
-spreadsheet shows it. Detected when omitted."""
-    separator: str | None = None
-    """CSV only: the delimiter (a single character, or `\t`). Guessed from
-the content when omitted."""
-    sheet: str | None = None
-    """Workbook only: the sheet to import. Defaults to the first worksheet."""
-    table_name: str | None = None
-    """The target table: created if it does not exist, appended to if it
-does. Defaults to a name derived from the file name."""
-
-
 class AsyncConverters(ApiBaseAsync):
     """Converters API, for asyncio."""
 
@@ -80,8 +35,12 @@ class AsyncConverters(ApiBaseAsync):
 
     async def file_preview(
         self,
-        body: ConvertersFilePreviewBody,
         *,
+        data_container_id: UUID,
+        file: FileInput,
+        header_row: int | None = None,
+        separator: str | None = None,
+        sheet: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -93,17 +52,23 @@ class AsyncConverters(ApiBaseAsync):
         Reads the file without writing anything: its format, its sheets, the
         header row detected on each, the columns and types a table would get,
         and the first rows. Send `sheet` + `header_row` to see the effect of
-        another header row."""
+        another header row.
+
+        :param data_container_id: The Iceberg data container the file is meant for. Previewing takes the same permission as importing.
+        :param file: The file: CSV, or an `.xlsx`, `.xlsm`, `.xlsb`, `.xls` or `.ods` workbook.
+        :param header_row: Workbook only: the 1-based header row of `sheet`. Detected when omitted — and always detected for the other sheets.
+        :param separator: CSV only: the delimiter. Guessed when omitted.
+        :param sheet: Workbook only: the sheet `header_row` applies to. Defaults to the first worksheet."""
         response = await self._request(
             ApiRequest(
                 method="post",
                 path="/api/v1/converters/file-preview",
                 multipart=[
-                    ("data_container_id", body.data_container_id, False, None),
-                    ("file", body.file, True, None),
-                    ("header_row", body.header_row, False, None),
-                    ("separator", body.separator, False, None),
-                    ("sheet", body.sheet, False, None),
+                    ("data_container_id", data_container_id, False, None),
+                    ("file", file, True, None),
+                    ("header_row", header_row, False, None),
+                    ("separator", separator, False, None),
+                    ("sheet", sheet, False, None),
                 ],
                 error_types={
                     "default": _models.ApiErrorBody,
@@ -119,8 +84,14 @@ class AsyncConverters(ApiBaseAsync):
 
     async def file_to_table(
         self,
-        body: ConvertersFileToTableBody,
         *,
+        data_container_id: UUID,
+        file: FileInput,
+        schema_name: str,
+        header_row: int | None = None,
+        separator: str | None = None,
+        sheet: str | None = None,
+        table_name: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -132,19 +103,27 @@ class AsyncConverters(ApiBaseAsync):
         The table is created — with column types inferred from a workbook's
         cells, or all `VARCHAR` for a CSV — or appended to if it exists, each
         column cast to the type the table already has. Either all rows land or
-        none do."""
+        none do.
+
+        :param data_container_id: The Iceberg data container (catalog) holding the target schema.
+        :param file: The file: CSV, or an `.xlsx`, `.xlsm`, `.xlsb`, `.xls` or `.ods` workbook. The format is told from the content, not the name.
+        :param header_row: Workbook only: the 1-based row number of the header, as the spreadsheet shows it. Detected when omitted.
+        :param schema_name: The target schema.
+        :param separator: CSV only: the delimiter (a single character, or `\\t`). Guessed from the content when omitted.
+        :param sheet: Workbook only: the sheet to import. Defaults to the first worksheet.
+        :param table_name: The target table: created if it does not exist, appended to if it does. Defaults to a name derived from the file name."""
         response = await self._request(
             ApiRequest(
                 method="post",
                 path="/api/v1/converters/file-to-table",
                 multipart=[
-                    ("data_container_id", body.data_container_id, False, None),
-                    ("file", body.file, True, None),
-                    ("header_row", body.header_row, False, None),
-                    ("schema_name", body.schema_name, False, None),
-                    ("separator", body.separator, False, None),
-                    ("sheet", body.sheet, False, None),
-                    ("table_name", body.table_name, False, None),
+                    ("data_container_id", data_container_id, False, None),
+                    ("file", file, True, None),
+                    ("header_row", header_row, False, None),
+                    ("schema_name", schema_name, False, None),
+                    ("separator", separator, False, None),
+                    ("sheet", sheet, False, None),
+                    ("table_name", table_name, False, None),
                 ],
                 error_types={
                     "default": _models.ApiErrorBody,
@@ -177,8 +156,12 @@ class Converters(ApiBaseSync):
 
     def file_preview(
         self,
-        body: ConvertersFilePreviewBody,
         *,
+        data_container_id: UUID,
+        file: FileInput,
+        header_row: int | None = None,
+        separator: str | None = None,
+        sheet: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -190,17 +173,23 @@ class Converters(ApiBaseSync):
         Reads the file without writing anything: its format, its sheets, the
         header row detected on each, the columns and types a table would get,
         and the first rows. Send `sheet` + `header_row` to see the effect of
-        another header row."""
+        another header row.
+
+        :param data_container_id: The Iceberg data container the file is meant for. Previewing takes the same permission as importing.
+        :param file: The file: CSV, or an `.xlsx`, `.xlsm`, `.xlsb`, `.xls` or `.ods` workbook.
+        :param header_row: Workbook only: the 1-based header row of `sheet`. Detected when omitted — and always detected for the other sheets.
+        :param separator: CSV only: the delimiter. Guessed when omitted.
+        :param sheet: Workbook only: the sheet `header_row` applies to. Defaults to the first worksheet."""
         response = self._request(
             ApiRequest(
                 method="post",
                 path="/api/v1/converters/file-preview",
                 multipart=[
-                    ("data_container_id", body.data_container_id, False, None),
-                    ("file", body.file, True, None),
-                    ("header_row", body.header_row, False, None),
-                    ("separator", body.separator, False, None),
-                    ("sheet", body.sheet, False, None),
+                    ("data_container_id", data_container_id, False, None),
+                    ("file", file, True, None),
+                    ("header_row", header_row, False, None),
+                    ("separator", separator, False, None),
+                    ("sheet", sheet, False, None),
                 ],
                 error_types={
                     "default": _models.ApiErrorBody,
@@ -216,8 +205,14 @@ class Converters(ApiBaseSync):
 
     def file_to_table(
         self,
-        body: ConvertersFileToTableBody,
         *,
+        data_container_id: UUID,
+        file: FileInput,
+        schema_name: str,
+        header_row: int | None = None,
+        separator: str | None = None,
+        sheet: str | None = None,
+        table_name: str | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -229,19 +224,27 @@ class Converters(ApiBaseSync):
         The table is created — with column types inferred from a workbook's
         cells, or all `VARCHAR` for a CSV — or appended to if it exists, each
         column cast to the type the table already has. Either all rows land or
-        none do."""
+        none do.
+
+        :param data_container_id: The Iceberg data container (catalog) holding the target schema.
+        :param file: The file: CSV, or an `.xlsx`, `.xlsm`, `.xlsb`, `.xls` or `.ods` workbook. The format is told from the content, not the name.
+        :param header_row: Workbook only: the 1-based row number of the header, as the spreadsheet shows it. Detected when omitted.
+        :param schema_name: The target schema.
+        :param separator: CSV only: the delimiter (a single character, or `\\t`). Guessed from the content when omitted.
+        :param sheet: Workbook only: the sheet to import. Defaults to the first worksheet.
+        :param table_name: The target table: created if it does not exist, appended to if it does. Defaults to a name derived from the file name."""
         response = self._request(
             ApiRequest(
                 method="post",
                 path="/api/v1/converters/file-to-table",
                 multipart=[
-                    ("data_container_id", body.data_container_id, False, None),
-                    ("file", body.file, True, None),
-                    ("header_row", body.header_row, False, None),
-                    ("schema_name", body.schema_name, False, None),
-                    ("separator", body.separator, False, None),
-                    ("sheet", body.sheet, False, None),
-                    ("table_name", body.table_name, False, None),
+                    ("data_container_id", data_container_id, False, None),
+                    ("file", file, True, None),
+                    ("header_row", header_row, False, None),
+                    ("schema_name", schema_name, False, None),
+                    ("separator", separator, False, None),
+                    ("sheet", sheet, False, None),
+                    ("table_name", table_name, False, None),
                 ],
                 error_types={
                     "default": _models.ApiErrorBody,

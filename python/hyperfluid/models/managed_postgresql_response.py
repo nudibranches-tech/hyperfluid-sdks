@@ -9,6 +9,7 @@ from uuid import UUID
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .earlier_recovery_window import EarlierRecoveryWindow
     from .resource_origin import ResourceOrigin
 
 
@@ -73,6 +74,10 @@ class ManagedPostgresqlResponse(BaseModel):
 
     description: str | None = None
 
+    earlier_recovery_windows: list[EarlierRecoveryWindow] | None = None
+    """Archives this database wrote before it moved to another backup target,
+    each restorable to a point inside its span until `expires_at`."""
+
     external_endpoint: str | None = None
 
     first_recoverability_point: datetime | None = None
@@ -80,7 +85,8 @@ class ManagedPostgresqlResponse(BaseModel):
     database that archives nowhere; `first_recoverability_point` and
     `last_successful_backup_time` are both `null` on one that archives WAL
     and has never had a base backup — which is not restorable, however
-    healthy its archiver looks."""
+    healthy its archiver looks. Right after a move to another target, the
+    last backup is the earlier archive's until the new one has its own."""
 
     last_failed_backup_time: datetime | None = None
 

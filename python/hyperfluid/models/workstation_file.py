@@ -17,3 +17,9 @@ class WorkstationFile(BaseModel):
 
     path: str
     """Repo-relative path, e.g. `src/main.rs`."""
+
+    is_dir: bool | None = None
+    """True for an EMPTY folder. The tree infers every other folder from the
+    file paths nested under it, so only a folder with nothing inside (just
+    created from the tree, say) needs its own entry. Always false in search
+    results."""

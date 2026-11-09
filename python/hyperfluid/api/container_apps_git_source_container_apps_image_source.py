@@ -35,6 +35,9 @@ from .common import (
     serialize_query_params,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncContainerAppsGitSourceContainerAppsImageSource(ApiBaseAsync):
     """Container apps git source container apps image source API, for asyncio."""

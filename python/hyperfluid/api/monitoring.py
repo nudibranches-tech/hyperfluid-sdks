@@ -10,12 +10,17 @@ from uuid import UUID
 from .. import models as _models
 from ..models import (
     LogLevel,
+    LogLevelLiteral,
     LogStream,
+    LogStreamLiteral,
     MetricsRange,
+    MetricsRangeLiteral,
     NextflowPodRole,
+    NextflowPodRoleLiteral,
     ResourceLogsResponse,
     ResourceMetricsResponse,
     SearchMode,
+    SearchModeLiteral,
 )
 from ..serialization import UNSET, Unset
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -69,6 +74,12 @@ from .monitoring_hf_key_value_caches import (
     AsyncMonitoringHfKeyValueCachesWithRawResponse,
     MonitoringHfKeyValueCaches,
     MonitoringHfKeyValueCachesWithRawResponse,
+)
+from .monitoring_hf_rabbitmqs import (
+    AsyncMonitoringHfRabbitmqs,
+    AsyncMonitoringHfRabbitmqsWithRawResponse,
+    MonitoringHfRabbitmqs,
+    MonitoringHfRabbitmqsWithRawResponse,
 )
 from .monitoring_kafka_services import (
     AsyncMonitoringKafkaServices,
@@ -134,6 +145,11 @@ class AsyncMonitoring(ApiBaseAsync):
         return AsyncMonitoringHfKeyValueCaches(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def hf_rabbitmqs(self) -> AsyncMonitoringHfRabbitmqs:
+        """The hf rabbitmqs API."""
+        return AsyncMonitoringHfRabbitmqs(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def kafka_services(self) -> AsyncMonitoringKafkaServices:
         """The kafka services API."""
         return AsyncMonitoringKafkaServices(self._cfg, self._httpx_client)
@@ -153,7 +169,7 @@ class AsyncMonitoring(ApiBaseAsync):
         organization_id: UUID,
         agent_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -204,13 +220,13 @@ class AsyncMonitoring(ApiBaseAsync):
         organization_id: UUID,
         instance_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         search: str | None = None,
-        search_mode: SearchMode | None = None,
+        search_mode: SearchMode | SearchModeLiteral | None = None,
         pod: str | None = None,
         container: str | None = None,
-        stream: LogStream | None = None,
-        level: LogLevel | None = None,
+        stream: LogStream | LogStreamLiteral | None = None,
+        level: LogLevel | LogLevelLiteral | None = None,
         start: int | None = None,
         end: int | None = None,
         limit: int | None = None,
@@ -275,13 +291,13 @@ class AsyncMonitoring(ApiBaseAsync):
         self,
         organization_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         search: str | None = None,
-        search_mode: SearchMode | None = None,
+        search_mode: SearchMode | SearchModeLiteral | None = None,
         pod: str | None = None,
         container: str | None = None,
-        stream: LogStream | None = None,
-        level: LogLevel | None = None,
+        stream: LogStream | LogStreamLiteral | None = None,
+        level: LogLevel | LogLevelLiteral | None = None,
         start: int | None = None,
         end: int | None = None,
         limit: int | None = None,
@@ -347,17 +363,17 @@ class AsyncMonitoring(ApiBaseAsync):
         nextflow_id: UUID,
         run_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         search: str | None = None,
-        search_mode: SearchMode | None = None,
+        search_mode: SearchMode | SearchModeLiteral | None = None,
         pod: str | None = None,
         container: str | None = None,
-        stream: LogStream | None = None,
-        level: LogLevel | None = None,
+        stream: LogStream | LogStreamLiteral | None = None,
+        level: LogLevel | LogLevelLiteral | None = None,
         start: int | None = None,
         end: int | None = None,
         limit: int | None = None,
-        role: NextflowPodRole | None = None,
+        role: NextflowPodRole | NextflowPodRoleLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -425,7 +441,7 @@ class AsyncMonitoring(ApiBaseAsync):
         self,
         organization_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -464,7 +480,7 @@ class AsyncMonitoring(ApiBaseAsync):
         organization_id: UUID,
         query_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -570,6 +586,11 @@ class AsyncMonitoringWithRawResponse:
         )
 
     @property
+    def hf_rabbitmqs(self) -> AsyncMonitoringHfRabbitmqsWithRawResponse:
+        """The hf rabbitmqs API."""
+        return AsyncMonitoringHfRabbitmqsWithRawResponse(self._resource.hf_rabbitmqs)
+
+    @property
     def kafka_services(self) -> AsyncMonitoringKafkaServicesWithRawResponse:
         """The kafka services API."""
         return AsyncMonitoringKafkaServicesWithRawResponse(
@@ -635,6 +656,11 @@ class Monitoring(ApiBaseSync):
         return MonitoringHfKeyValueCaches(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def hf_rabbitmqs(self) -> MonitoringHfRabbitmqs:
+        """The hf rabbitmqs API."""
+        return MonitoringHfRabbitmqs(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def kafka_services(self) -> MonitoringKafkaServices:
         """The kafka services API."""
         return MonitoringKafkaServices(self._cfg, self._httpx_client)
@@ -654,7 +680,7 @@ class Monitoring(ApiBaseSync):
         organization_id: UUID,
         agent_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -705,13 +731,13 @@ class Monitoring(ApiBaseSync):
         organization_id: UUID,
         instance_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         search: str | None = None,
-        search_mode: SearchMode | None = None,
+        search_mode: SearchMode | SearchModeLiteral | None = None,
         pod: str | None = None,
         container: str | None = None,
-        stream: LogStream | None = None,
-        level: LogLevel | None = None,
+        stream: LogStream | LogStreamLiteral | None = None,
+        level: LogLevel | LogLevelLiteral | None = None,
         start: int | None = None,
         end: int | None = None,
         limit: int | None = None,
@@ -776,13 +802,13 @@ class Monitoring(ApiBaseSync):
         self,
         organization_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         search: str | None = None,
-        search_mode: SearchMode | None = None,
+        search_mode: SearchMode | SearchModeLiteral | None = None,
         pod: str | None = None,
         container: str | None = None,
-        stream: LogStream | None = None,
-        level: LogLevel | None = None,
+        stream: LogStream | LogStreamLiteral | None = None,
+        level: LogLevel | LogLevelLiteral | None = None,
         start: int | None = None,
         end: int | None = None,
         limit: int | None = None,
@@ -848,17 +874,17 @@ class Monitoring(ApiBaseSync):
         nextflow_id: UUID,
         run_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         search: str | None = None,
-        search_mode: SearchMode | None = None,
+        search_mode: SearchMode | SearchModeLiteral | None = None,
         pod: str | None = None,
         container: str | None = None,
-        stream: LogStream | None = None,
-        level: LogLevel | None = None,
+        stream: LogStream | LogStreamLiteral | None = None,
+        level: LogLevel | LogLevelLiteral | None = None,
         start: int | None = None,
         end: int | None = None,
         limit: int | None = None,
-        role: NextflowPodRole | None = None,
+        role: NextflowPodRole | NextflowPodRoleLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -926,7 +952,7 @@ class Monitoring(ApiBaseSync):
         self,
         organization_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -965,7 +991,7 @@ class Monitoring(ApiBaseSync):
         organization_id: UUID,
         query_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -1061,6 +1087,11 @@ class MonitoringWithRawResponse:
         return MonitoringHfKeyValueCachesWithRawResponse(
             self._resource.hf_key_value_caches
         )
+
+    @property
+    def hf_rabbitmqs(self) -> MonitoringHfRabbitmqsWithRawResponse:
+        """The hf rabbitmqs API."""
+        return MonitoringHfRabbitmqsWithRawResponse(self._resource.hf_rabbitmqs)
 
     @property
     def kafka_services(self) -> MonitoringKafkaServicesWithRawResponse:

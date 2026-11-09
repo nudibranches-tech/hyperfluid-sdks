@@ -1,0 +1,290 @@
+# this file is @generated
+"""Monitoring hf rabbitmqs API."""
+
+from __future__ import annotations
+
+import typing as t
+from uuid import UUID
+
+from .. import models as _models
+from ..models import (
+    LogLevel,
+    LogLevelLiteral,
+    LogStream,
+    LogStreamLiteral,
+    MetricsRange,
+    MetricsRangeLiteral,
+    ResourceLogsResponse,
+    ResourceMetricsResponse,
+    SearchMode,
+    SearchModeLiteral,
+)
+from ..serialization import UNSET, Unset
+from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from .common import (
+    ApiBaseAsync,
+    ApiBaseSync,
+    ApiRequest,
+    Timeout,
+    decode_response,
+    encode_path_param,
+    serialize_query_params,
+)
+
+
+class AsyncMonitoringHfRabbitmqs(ApiBaseAsync):
+    """Monitoring hf rabbitmqs API, for asyncio."""
+
+    @property
+    def with_raw_response(self) -> AsyncMonitoringHfRabbitmqsWithRawResponse:
+        """These methods, returning an :class:`APIResponse` with the status and headers."""
+        return AsyncMonitoringHfRabbitmqsWithRawResponse(self)
+
+    async def list_logs(
+        self,
+        organization_id: UUID,
+        rabbitmq_id: UUID,
+        *,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
+        search: str | None = None,
+        search_mode: SearchMode | SearchModeLiteral | None = None,
+        pod: str | None = None,
+        container: str | None = None,
+        stream: LogStream | LogStreamLiteral | None = None,
+        level: LogLevel | LogLevelLiteral | None = None,
+        start: int | None = None,
+        end: int | None = None,
+        limit: int | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ResourceLogsResponse:
+        """Get historical logs for a RabbitMQ broker (HfRabbitMq).
+
+        :param search: Optional free-text search term, matched against the log message. Embedded as an escaped, case-insensitive LogsQL regex filter — never raw query syntax. Interpreted according to `search_mode`.
+        :param search_mode: How to interpret `search`: `text` (default, case-insensitive substring) or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
+        :param pod: Optional exact `kubernetes.pod_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
+        :param container: Optional exact `kubernetes.container_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
+        :param stream: Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact `stream:="…"` LogsQL filter.
+        :param level: Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
+        :param start: Optional custom window start (unix epoch SECONDS). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
+        :param end: Optional custom window end (unix epoch SECONDS). See `start`. May be slightly in the future (client clock slack); it is clamped to "now".
+        :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500)."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/monitoring/hf-rabbitmqs/{rabbitmq_id}/logs",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "rabbitmq_id": encode_path_param(
+                        "rabbitmq_id", rabbitmq_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "range": range,
+                        "search": search,
+                        "search_mode": search_mode,
+                        "pod": pod,
+                        "container": container,
+                        "stream": stream,
+                        "level": level,
+                        "start": start,
+                        "end": end,
+                        "limit": limit,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ResourceLogsResponse)
+
+    async def list_metrics(
+        self,
+        organization_id: UUID,
+        rabbitmq_id: UUID,
+        *,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ResourceMetricsResponse:
+        """Get metrics for a RabbitMQ broker (HfRabbitMq)."""
+        response = await self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/monitoring/hf-rabbitmqs/{rabbitmq_id}/metrics",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "rabbitmq_id": encode_path_param(
+                        "rabbitmq_id", rabbitmq_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "range": range,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ResourceMetricsResponse)
+
+
+class AsyncMonitoringHfRabbitmqsWithRawResponse:
+    """The methods of :class:`AsyncMonitoringHfRabbitmqs`, returning an :class:`APIResponse`."""
+
+    def __init__(self, resource: AsyncMonitoringHfRabbitmqs) -> None:
+        self.list_logs = async_to_raw_response_wrapper(resource.list_logs)
+        self.list_metrics = async_to_raw_response_wrapper(resource.list_metrics)
+
+
+class MonitoringHfRabbitmqs(ApiBaseSync):
+    """Monitoring hf rabbitmqs API."""
+
+    @property
+    def with_raw_response(self) -> MonitoringHfRabbitmqsWithRawResponse:
+        """These methods, returning an :class:`APIResponse` with the status and headers."""
+        return MonitoringHfRabbitmqsWithRawResponse(self)
+
+    def list_logs(
+        self,
+        organization_id: UUID,
+        rabbitmq_id: UUID,
+        *,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
+        search: str | None = None,
+        search_mode: SearchMode | SearchModeLiteral | None = None,
+        pod: str | None = None,
+        container: str | None = None,
+        stream: LogStream | LogStreamLiteral | None = None,
+        level: LogLevel | LogLevelLiteral | None = None,
+        start: int | None = None,
+        end: int | None = None,
+        limit: int | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ResourceLogsResponse:
+        """Get historical logs for a RabbitMQ broker (HfRabbitMq).
+
+        :param search: Optional free-text search term, matched against the log message. Embedded as an escaped, case-insensitive LogsQL regex filter — never raw query syntax. Interpreted according to `search_mode`.
+        :param search_mode: How to interpret `search`: `text` (default, case-insensitive substring) or `regex` (a validated RE2 pattern). Ignored when `search` is empty.
+        :param pod: Optional exact `kubernetes.pod_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
+        :param container: Optional exact `kubernetes.container_name` source filter (one entry from the `sources` facet). Validated as a plausible k8s name and embedded as an exact `:=` filter.
+        :param stream: Optional CRI stream filter (`stdout` | `stderr`). Maps to a static exact `stream:="…"` LogsQL filter.
+        :param level: Optional severity filter. Maps to a static case-insensitive prefix-token LogsQL clause over the unstructured message text (heuristic — see ADR-0020; false positives accepted).
+        :param start: Optional custom window start (unix epoch SECONDS). When BOTH `start` and `end` are provided they define the query window and `range` is ignored; otherwise `range` applies. The effective (possibly org-retention-clamped) window is echoed back in the response `start`/`end` fields.
+        :param end: Optional custom window end (unix epoch SECONDS). See `start`. May be slightly in the future (client clock slack); it is clamped to "now".
+        :param limit: Maximum number of entries to return (clamped to 1..=1000, default 500)."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/monitoring/hf-rabbitmqs/{rabbitmq_id}/logs",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "rabbitmq_id": encode_path_param(
+                        "rabbitmq_id", rabbitmq_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "range": range,
+                        "search": search,
+                        "search_mode": search_mode,
+                        "pod": pod,
+                        "container": container,
+                        "stream": stream,
+                        "level": level,
+                        "start": start,
+                        "end": end,
+                        "limit": limit,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ResourceLogsResponse)
+
+    def list_metrics(
+        self,
+        organization_id: UUID,
+        rabbitmq_id: UUID,
+        *,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> ResourceMetricsResponse:
+        """Get metrics for a RabbitMQ broker (HfRabbitMq)."""
+        response = self._request(
+            ApiRequest(
+                method="get",
+                path="/api/v1/organizations/{organization_id}/monitoring/hf-rabbitmqs/{rabbitmq_id}/metrics",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "rabbitmq_id": encode_path_param(
+                        "rabbitmq_id", rabbitmq_id, "simple", False
+                    ),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "range": range,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, ResourceMetricsResponse)
+
+
+class MonitoringHfRabbitmqsWithRawResponse:
+    """The methods of :class:`MonitoringHfRabbitmqs`, returning an :class:`APIResponse`."""
+
+    def __init__(self, resource: MonitoringHfRabbitmqs) -> None:
+        self.list_logs = to_raw_response_wrapper(resource.list_logs)
+        self.list_metrics = to_raw_response_wrapper(resource.list_metrics)

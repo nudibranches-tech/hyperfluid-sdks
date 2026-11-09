@@ -38,6 +38,9 @@ from .security_settings import (
     SecuritySettingsWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncSecurity(ApiBaseAsync):
     """Security API, for asyncio."""

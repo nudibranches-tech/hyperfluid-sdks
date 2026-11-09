@@ -8,7 +8,7 @@ from uuid import UUID
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
-    from .spend_window import SpendWindow
+    from .spend_window import SpendWindow, SpendWindowLiteral
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -24,4 +24,15 @@ class SetKeyBudgetBody(BaseModel):
     credits: int
     """Whole credits, as a human types them."""
 
-    window: SpendWindow
+    window: SpendWindow | SpendWindowLiteral
+
+
+class SetKeyBudgetBodyParam(t.TypedDict):
+    """The JSON of :class:`SetKeyBudgetBody` as a dict, keyed by its JSON names: methods take either."""
+
+    api_key_id: UUID
+
+    credits: int
+    """Whole credits, as a human types them."""
+
+    window: SpendWindow | SpendWindowLiteral

@@ -21,3 +21,13 @@ class BackupTargetSourceRequestInternalVariant(BaseModel):
     bucket routes and `HFBucket` name it. The bucket must already exist."""
 
     mode: t.Literal["internal"] = "internal"
+
+
+class BackupTargetSourceRequestInternalVariantParam(t.TypedDict):
+    """The JSON of :class:`BackupTargetSourceRequestInternalVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    bucket_name: str
+    """The bucket's object name (e.g. `"my-harbor-backup"`), as the
+    bucket routes and `HFBucket` name it. The bucket must already exist."""
+
+    mode: t.Literal["internal"]

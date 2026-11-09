@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import BaseModel
 
@@ -16,5 +17,16 @@ class NextflowEgressRequest(BaseModel):
     """Names of the harbor's egress allow-lists to attach."""
 
     fqdns: list[str] | None = None
+    """Public FQDNs the head and tasks may reach on 443 (`example.com`,
+    `*.example.org`). No IP literals, no bare wildcards."""
+
+
+class NextflowEgressRequestParam(t.TypedDict, total=False):
+    """The JSON of :class:`NextflowEgressRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    allowlists: list[str]
+    """Names of the harbor's egress allow-lists to attach."""
+
+    fqdns: list[str]
     """Public FQDNs the head and tasks may reach on 443 (`example.com`,
     `*.example.org`). No IP literals, no bare wildcards."""

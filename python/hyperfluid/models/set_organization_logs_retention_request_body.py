@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
@@ -13,3 +14,9 @@ class SetOrganizationLogsRetentionRequestBody(BaseModel):
     value must be within `1..=30` days."""
 
     logs_retention_days: int | None | Unset = UNSET
+
+
+class SetOrganizationLogsRetentionRequestBodyParam(t.TypedDict, total=False):
+    """The JSON of :class:`SetOrganizationLogsRetentionRequestBody` as a dict, keyed by its JSON names: methods take either."""
+
+    logs_retention_days: int | None

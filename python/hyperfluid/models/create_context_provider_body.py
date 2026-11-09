@@ -22,3 +22,23 @@ class CreateContextProviderBody(BaseModel):
     enabled: bool | None | Unset = UNSET
 
     sync_interval_seconds: int | None | Unset = UNSET
+
+
+class _CreateContextProviderBodyParamRequired(t.TypedDict):
+    config: t.Any
+    """Configuration JSON based on provider type"""
+
+    name: str
+
+    provider_type: str
+    """Provider type: "csv" or "http_api" """
+
+
+class CreateContextProviderBodyParam(
+    _CreateContextProviderBodyParamRequired, total=False
+):
+    """The JSON of :class:`CreateContextProviderBody` as a dict, keyed by its JSON names: methods take either."""
+
+    enabled: bool | None
+
+    sync_interval_seconds: int | None

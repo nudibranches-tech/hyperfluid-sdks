@@ -1,0 +1,263 @@
+# this file is @generated
+"""Decisions API."""
+
+from __future__ import annotations
+
+import typing as t
+from uuid import UUID
+
+from .. import models as _models
+from ..models import (
+    DecisionQuestion,
+    DecisionRequest,
+    DecisionResponse,
+)
+from ..serialization import UNSET, Unset, to_json_value
+from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from .common import (
+    ApiBaseAsync,
+    ApiBaseSync,
+    ApiRequest,
+    Timeout,
+    decode_response,
+    encode_path_param,
+)
+
+if t.TYPE_CHECKING:
+    from ..models import (
+        DecisionQuestionParam,
+    )
+
+
+class AsyncDecisions(ApiBaseAsync):
+    """Decisions API, for asyncio."""
+
+    @property
+    def with_raw_response(self) -> AsyncDecisionsWithRawResponse:
+        """These methods, returning an :class:`APIResponse` with the status and headers."""
+        return AsyncDecisionsWithRawResponse(self)
+
+    async def decide_model_serving(
+        self,
+        organization_id: UUID,
+        name: str,
+        *,
+        questions: t.Sequence[DecisionQuestion | DecisionQuestionParam],
+        state: str,
+        model: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> DecisionResponse:
+        """Ask an organization's own decision `ModelServing` one or more closed
+        questions about a state.
+
+        :param model: Org-scoped surface only; ignored on per-model routes."""
+        response = await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/model-servings/{name}/decisions",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "name": name,
+                },
+                json_body=to_json_value(
+                    DecisionRequest(
+                        model=model,
+                        questions=questions,
+                        state=state,
+                    ),
+                    DecisionRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, DecisionResponse)
+
+    async def decide_shared_model(
+        self,
+        organization_id: UUID,
+        name: str,
+        *,
+        questions: t.Sequence[DecisionQuestion | DecisionQuestionParam],
+        state: str,
+        model: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> DecisionResponse:
+        """Ask a platform shared decision model (e.g. `decide-s`) one or more closed
+        questions about a state. Metered and, when priced, debited per decision
+        to the calling organization by the gateway (§7).
+
+        :param model: Org-scoped surface only; ignored on per-model routes."""
+        response = await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/shared-models/{name}/decisions",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "name": name,
+                },
+                json_body=to_json_value(
+                    DecisionRequest(
+                        model=model,
+                        questions=questions,
+                        state=state,
+                    ),
+                    DecisionRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, DecisionResponse)
+
+
+class AsyncDecisionsWithRawResponse:
+    """The methods of :class:`AsyncDecisions`, returning an :class:`APIResponse`."""
+
+    def __init__(self, resource: AsyncDecisions) -> None:
+        self.decide_model_serving = async_to_raw_response_wrapper(
+            resource.decide_model_serving
+        )
+        self.decide_shared_model = async_to_raw_response_wrapper(
+            resource.decide_shared_model
+        )
+
+
+class Decisions(ApiBaseSync):
+    """Decisions API."""
+
+    @property
+    def with_raw_response(self) -> DecisionsWithRawResponse:
+        """These methods, returning an :class:`APIResponse` with the status and headers."""
+        return DecisionsWithRawResponse(self)
+
+    def decide_model_serving(
+        self,
+        organization_id: UUID,
+        name: str,
+        *,
+        questions: t.Sequence[DecisionQuestion | DecisionQuestionParam],
+        state: str,
+        model: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> DecisionResponse:
+        """Ask an organization's own decision `ModelServing` one or more closed
+        questions about a state.
+
+        :param model: Org-scoped surface only; ignored on per-model routes."""
+        response = self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/model-servings/{name}/decisions",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "name": name,
+                },
+                json_body=to_json_value(
+                    DecisionRequest(
+                        model=model,
+                        questions=questions,
+                        state=state,
+                    ),
+                    DecisionRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, DecisionResponse)
+
+    def decide_shared_model(
+        self,
+        organization_id: UUID,
+        name: str,
+        *,
+        questions: t.Sequence[DecisionQuestion | DecisionQuestionParam],
+        state: str,
+        model: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> DecisionResponse:
+        """Ask a platform shared decision model (e.g. `decide-s`) one or more closed
+        questions about a state. Metered and, when priced, debited per decision
+        to the calling organization by the gateway (§7).
+
+        :param model: Org-scoped surface only; ignored on per-model routes."""
+        response = self._request(
+            ApiRequest(
+                method="post",
+                path="/api/v1/organizations/{organization_id}/shared-models/{name}/decisions",
+                path_params={
+                    "organization_id": encode_path_param(
+                        "organization_id", organization_id, "simple", False
+                    ),
+                    "name": name,
+                },
+                json_body=to_json_value(
+                    DecisionRequest(
+                        model=model,
+                        questions=questions,
+                        state=state,
+                    ),
+                    DecisionRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+        return decode_response(response, DecisionResponse)
+
+
+class DecisionsWithRawResponse:
+    """The methods of :class:`Decisions`, returning an :class:`APIResponse`."""
+
+    def __init__(self, resource: Decisions) -> None:
+        self.decide_model_serving = to_raw_response_wrapper(
+            resource.decide_model_serving
+        )
+        self.decide_shared_model = to_raw_response_wrapper(resource.decide_shared_model)

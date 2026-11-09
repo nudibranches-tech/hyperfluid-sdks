@@ -4,7 +4,7 @@ from __future__ import annotations
 import dataclasses
 import typing as t
 
-from ..serialization import UNSET, BaseModel, Unset
+from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .destination_config import DestinationConfig
@@ -23,4 +23,4 @@ class CreateFileRouterPipelineRequest(BaseModel):
 
     source: FileSorterSourceConfig
 
-    default_route: DestinationConfig | None | Unset = UNSET
+    default_route: DestinationConfig | None = None

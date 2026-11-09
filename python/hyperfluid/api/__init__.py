@@ -3,8 +3,11 @@
 
 from __future__ import annotations
 
-import importlib
-import typing as t
+# Importing a submodule (`list.py`, `t.py`) binds its name here, so this module's own names
+# are kept clear of them.
+import builtins as _builtins
+import importlib as _importlib
+import typing as _t
 
 from .._exceptions import (
     APIConnectionError,
@@ -28,8 +31,10 @@ from ._errors import (
 from ._pagination import AsyncPage, AsyncPaginator, SyncPage
 from ._response import APIResponse
 from ._streaming import (
+    AsyncBinaryResponse,
     AsyncEventStream,
     AsyncStream,
+    BinaryResponse,
     EventStream,
     SseEvent,
     Stream,
@@ -37,7 +42,7 @@ from ._streaming import (
 )
 from .client import AsyncHyperfluid, Hyperfluid
 
-if t.TYPE_CHECKING:
+if _t.TYPE_CHECKING:
     from ._pages import (
         AsyncAuditLogsGetAuditLogHandlerPage,
         AsyncAuditLogsGetAuditLogsHandlerPage,
@@ -77,6 +82,8 @@ if t.TYPE_CHECKING:
         VirtualMachineUsersListOrganizationVirtualMachineUsersPage,
     )
     from .accept_invitation import AcceptInvitation, AsyncAcceptInvitation
+    from .account import Account, AsyncAccount
+    from .agent_verdicts import AgentVerdicts, AsyncAgentVerdicts
     from .ai_agents import AiAgents, AsyncAiAgents
     from .ai_agents_sessions import AiAgentsSessions, AsyncAiAgentsSessions
     from .airflow_connections import AirflowConnections, AsyncAirflowConnections
@@ -148,12 +155,7 @@ if t.TYPE_CHECKING:
         ContainerAppsGitSourceHarborsContainerApps,
     )
     from .container_apps_pods import AsyncContainerAppsPods, ContainerAppsPods
-    from .converters import (
-        AsyncConverters,
-        Converters,
-        ConvertersFilePreviewBody,
-        ConvertersFileToTableBody,
-    )
+    from .converters import AsyncConverters, Converters
     from .crate_hf_console_inbound_http_handlers_data_containers_iceberg_clone_table import (
         AsyncCrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable,
         CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable,
@@ -163,11 +165,13 @@ if t.TYPE_CHECKING:
         CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers,
     )
     from .create_invitation import AsyncCreateInvitation, CreateInvitation
+    from .create_invitation_link import AsyncCreateInvitationLink, CreateInvitationLink
     from .create_signup_request import AsyncCreateSignupRequest, CreateSignupRequest
     from .dashboards import AsyncDashboards, Dashboards
     from .dashboards_versions import AsyncDashboardsVersions, DashboardsVersions
     from .data_docks import AsyncDataDocks, DataDocks
     from .data_docks_catalog import AsyncDataDocksCatalog, DataDocksCatalog
+    from .decisions import AsyncDecisions, Decisions
     from .decline_invitation import AsyncDeclineInvitation, DeclineInvitation
     from .dev_workstations import AsyncDevWorkstations, DevWorkstations
     from .dev_workstations_agent_chat import (
@@ -273,6 +277,7 @@ if t.TYPE_CHECKING:
     from .harbors import AsyncHarbors, Harbors
     from .harbors_crd import AsyncHarborsCrd, HarborsCrd
     from .hf_key_value_caches import AsyncHfKeyValueCaches, HfKeyValueCaches
+    from .hf_rabbit_mqs import AsyncHfRabbitMqs, HfRabbitMqs
     from .iceberg_create_iceberg_data_container import (
         AsyncIcebergCreateIcebergDataContainer,
         IcebergCreateIcebergDataContainer,
@@ -359,6 +364,10 @@ if t.TYPE_CHECKING:
     from .monitoring_hf_key_value_caches import (
         AsyncMonitoringHfKeyValueCaches,
         MonitoringHfKeyValueCaches,
+    )
+    from .monitoring_hf_rabbitmqs import (
+        AsyncMonitoringHfRabbitmqs,
+        MonitoringHfRabbitmqs,
     )
     from .monitoring_kafka_services import (
         AsyncMonitoringKafkaServices,
@@ -482,6 +491,14 @@ if t.TYPE_CHECKING:
     from .virtual_machine_users import AsyncVirtualMachineUsers, VirtualMachineUsers
     from .virtual_machines import AsyncVirtualMachines, VirtualMachines
     from .workload_security import AsyncWorkloadSecurity, WorkloadSecurity
+    from .workload_security_cve_policies import (
+        AsyncWorkloadSecurityCvePolicies,
+        WorkloadSecurityCvePolicies,
+    )
+    from .workload_security_cve_policies_rules import (
+        AsyncWorkloadSecurityCvePoliciesRules,
+        WorkloadSecurityCvePoliciesRules,
+    )
     from .workload_security_settings import (
         AsyncWorkloadSecuritySettings,
         WorkloadSecuritySettings,
@@ -493,9 +510,13 @@ if t.TYPE_CHECKING:
     from .workstation_templates import AsyncWorkstationTemplates, WorkstationTemplates
 
 # Each resource's module is imported the first time it is used.
-_MODULES: dict[str, str] = {
+_MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "AsyncAcceptInvitation": "accept_invitation",
     "AcceptInvitation": "accept_invitation",
+    "AsyncAccount": "account",
+    "Account": "account",
+    "AsyncAgentVerdicts": "agent_verdicts",
+    "AgentVerdicts": "agent_verdicts",
     "AsyncAiAgents": "ai_agents",
     "AiAgents": "ai_agents",
     "AsyncAiAgentsSessions": "ai_agents_sessions",
@@ -574,14 +595,14 @@ _MODULES: dict[str, str] = {
     "ContainerAppsGitSourceHarborsContainerApps": "container_apps_git_source_harbors_container_apps",
     "AsyncConverters": "converters",
     "Converters": "converters",
-    "ConvertersFilePreviewBody": "converters",
-    "ConvertersFileToTableBody": "converters",
     "AsyncCrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable": "crate_hf_console_inbound_http_handlers_data_containers_iceberg_clone_table",
     "CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable": "crate_hf_console_inbound_http_handlers_data_containers_iceberg_clone_table",
     "AsyncCrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers": "crate_hf_console_inbound_http_handlers_data_docks_data_containers_handlers",
     "CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers": "crate_hf_console_inbound_http_handlers_data_docks_data_containers_handlers",
     "AsyncCreateInvitation": "create_invitation",
     "CreateInvitation": "create_invitation",
+    "AsyncCreateInvitationLink": "create_invitation_link",
+    "CreateInvitationLink": "create_invitation_link",
     "AsyncCreateSignupRequest": "create_signup_request",
     "CreateSignupRequest": "create_signup_request",
     "AsyncDashboards": "dashboards",
@@ -592,6 +613,8 @@ _MODULES: dict[str, str] = {
     "DataDocks": "data_docks",
     "AsyncDataDocksCatalog": "data_docks_catalog",
     "DataDocksCatalog": "data_docks_catalog",
+    "AsyncDecisions": "decisions",
+    "Decisions": "decisions",
     "AsyncDeclineInvitation": "decline_invitation",
     "DeclineInvitation": "decline_invitation",
     "AsyncDevWorkstations": "dev_workstations",
@@ -682,6 +705,8 @@ _MODULES: dict[str, str] = {
     "HarborsCrd": "harbors_crd",
     "AsyncHfKeyValueCaches": "hf_key_value_caches",
     "HfKeyValueCaches": "hf_key_value_caches",
+    "AsyncHfRabbitMqs": "hf_rabbit_mqs",
+    "HfRabbitMqs": "hf_rabbit_mqs",
     "AsyncIcebergCreateIcebergDataContainer": "iceberg_create_iceberg_data_container",
     "IcebergCreateIcebergDataContainer": "iceberg_create_iceberg_data_container",
     "AsyncIcebergCreateSchema": "iceberg_create_schema",
@@ -760,6 +785,8 @@ _MODULES: dict[str, str] = {
     "MonitoringHarborsGithubRunners": "monitoring_harbors_github_runners",
     "AsyncMonitoringHfKeyValueCaches": "monitoring_hf_key_value_caches",
     "MonitoringHfKeyValueCaches": "monitoring_hf_key_value_caches",
+    "AsyncMonitoringHfRabbitmqs": "monitoring_hf_rabbitmqs",
+    "MonitoringHfRabbitmqs": "monitoring_hf_rabbitmqs",
     "AsyncMonitoringKafkaServices": "monitoring_kafka_services",
     "MonitoringKafkaServices": "monitoring_kafka_services",
     "AsyncMonitoringManagedPostgresqls": "monitoring_managed_postgresqls",
@@ -902,6 +929,10 @@ _MODULES: dict[str, str] = {
     "VirtualMachines": "virtual_machines",
     "AsyncWorkloadSecurity": "workload_security",
     "WorkloadSecurity": "workload_security",
+    "AsyncWorkloadSecurityCvePolicies": "workload_security_cve_policies",
+    "WorkloadSecurityCvePolicies": "workload_security_cve_policies",
+    "AsyncWorkloadSecurityCvePoliciesRules": "workload_security_cve_policies_rules",
+    "WorkloadSecurityCvePoliciesRules": "workload_security_cve_policies_rules",
     "AsyncWorkloadSecuritySettings": "workload_security_settings",
     "WorkloadSecuritySettings": "workload_security_settings",
     "AsyncWorkloadSecurityWorkloads": "workload_security_workloads",
@@ -947,17 +978,17 @@ _MODULES: dict[str, str] = {
 }
 
 
-def __getattr__(name: str) -> t.Any:
+def __getattr__(name: _builtins.str) -> _t.Any:
     module = _MODULES.get(name)
     if module is None:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-    value = getattr(importlib.import_module(f".{module}", __name__), name)
-    globals()[name] = value
+    value = _builtins.getattr(_importlib.import_module(f".{module}", __name__), name)
+    _builtins.globals()[name] = value
     return value
 
 
-def __dir__() -> list[str]:
-    return sorted({*globals(), *_MODULES})
+def __dir__() -> _builtins.list[_builtins.str]:
+    return _builtins.sorted({*_builtins.globals(), *_MODULES})
 
 
 __all__ = [
@@ -967,10 +998,12 @@ __all__ = [
     "APIResponseValidationError",
     "APITimeoutError",
     "AsyncHyperfluid",
+    "AsyncBinaryResponse",
     "AsyncEventStream",
     "AsyncPage",
     "AsyncPaginator",
     "AsyncStream",
+    "BinaryResponse",
     "EventStream",
     "Hyperfluid",
     "HyperfluidError",
@@ -990,6 +1023,10 @@ __all__ = [
     "UnprocessableEntityError",
     "AsyncAcceptInvitation",
     "AcceptInvitation",
+    "AsyncAccount",
+    "Account",
+    "AsyncAgentVerdicts",
+    "AgentVerdicts",
     "AsyncAiAgents",
     "AiAgents",
     "AsyncAiAgentsSessions",
@@ -1068,14 +1105,14 @@ __all__ = [
     "ContainerAppsGitSourceHarborsContainerApps",
     "AsyncConverters",
     "Converters",
-    "ConvertersFilePreviewBody",
-    "ConvertersFileToTableBody",
     "AsyncCrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable",
     "CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable",
     "AsyncCrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers",
     "CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers",
     "AsyncCreateInvitation",
     "CreateInvitation",
+    "AsyncCreateInvitationLink",
+    "CreateInvitationLink",
     "AsyncCreateSignupRequest",
     "CreateSignupRequest",
     "AsyncDashboards",
@@ -1086,6 +1123,8 @@ __all__ = [
     "DataDocks",
     "AsyncDataDocksCatalog",
     "DataDocksCatalog",
+    "AsyncDecisions",
+    "Decisions",
     "AsyncDeclineInvitation",
     "DeclineInvitation",
     "AsyncDevWorkstations",
@@ -1176,6 +1215,8 @@ __all__ = [
     "HarborsCrd",
     "AsyncHfKeyValueCaches",
     "HfKeyValueCaches",
+    "AsyncHfRabbitMqs",
+    "HfRabbitMqs",
     "AsyncIcebergCreateIcebergDataContainer",
     "IcebergCreateIcebergDataContainer",
     "AsyncIcebergCreateSchema",
@@ -1254,6 +1295,8 @@ __all__ = [
     "MonitoringHarborsGithubRunners",
     "AsyncMonitoringHfKeyValueCaches",
     "MonitoringHfKeyValueCaches",
+    "AsyncMonitoringHfRabbitmqs",
+    "MonitoringHfRabbitmqs",
     "AsyncMonitoringKafkaServices",
     "MonitoringKafkaServices",
     "AsyncMonitoringManagedPostgresqls",
@@ -1396,6 +1439,10 @@ __all__ = [
     "VirtualMachines",
     "AsyncWorkloadSecurity",
     "WorkloadSecurity",
+    "AsyncWorkloadSecurityCvePolicies",
+    "WorkloadSecurityCvePolicies",
+    "AsyncWorkloadSecurityCvePoliciesRules",
+    "WorkloadSecurityCvePoliciesRules",
     "AsyncWorkloadSecuritySettings",
     "WorkloadSecuritySettings",
     "AsyncWorkloadSecurityWorkloads",

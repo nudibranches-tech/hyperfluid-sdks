@@ -4,7 +4,7 @@ from __future__ import annotations
 import dataclasses
 import typing as t
 
-from ..serialization import UNSET, BaseModel, Unset
+from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .update_g_drive_source_config import UpdateGDriveSourceConfig
@@ -24,10 +24,10 @@ class UpdateGDrivePipelineRequest(BaseModel):
 
     source: UpdateGDriveSourceConfig
 
-    destination_prefix: str | None | Unset = UNSET
+    destination_prefix: str | None = None
     """Optional prefix path within the destination bucket"""
 
-    schedule: str | None | Unset = UNSET
+    schedule: str | None = None
     """New cron expression or `"one_off"`. Omit to leave the schedule
     unchanged; see [`UpdateSharePointPipelineRequest::schedule`] for why a
     one-off/recurring switch is refused."""

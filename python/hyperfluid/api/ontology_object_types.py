@@ -34,6 +34,9 @@ from .ontology_object_types_instances import (
     OntologyObjectTypesInstancesWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncOntologyObjectTypes(ApiBaseAsync):
     """Ontology object types API, for asyncio."""

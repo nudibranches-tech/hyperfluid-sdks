@@ -8,7 +8,7 @@ from uuid import UUID
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
-    from .pipeline_metadata import PipelineMetadata
+    from .pipeline_metadata import PipelineMetadata, PipelineMetadataParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -29,7 +29,31 @@ class CreateConnectorIngestRequest(BaseModel):
     The shape is described by the connector's `params_schema` field from the
     `/api/v1/opendata/connectors` endpoint."""
 
-    pipeline: PipelineMetadata
+    pipeline: PipelineMetadata | PipelineMetadataParam
+
+    schema_name: str
+    """Trino schema name for the destination table."""
+
+    table_name: str
+    """Trino table name to create (full-refresh each run)."""
+
+
+class CreateConnectorIngestRequestParam(t.TypedDict):
+    """The JSON of :class:`CreateConnectorIngestRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    connector_slug: str
+    """Connector slug, e.g. `"world_bank"` or `"overture_places"`."""
+
+    data_container_id: UUID
+    """Destination Iceberg data container UUID; its Trino catalog receives the
+    table the connector data is loaded into."""
+
+    params: dict[str, t.Any]
+    """Connector-specific parameters as a JSON object.
+    The shape is described by the connector's `params_schema` field from the
+    `/api/v1/opendata/connectors` endpoint."""
+
+    pipeline: PipelineMetadata | PipelineMetadataParam
 
     schema_name: str
     """Trino schema name for the destination table."""

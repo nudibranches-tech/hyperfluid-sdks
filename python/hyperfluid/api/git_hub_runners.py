@@ -33,6 +33,13 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        GithubConnectionCredentialDtoParam,
+        GithubRunnerScopeParam,
+        RunnerFlavorDtoParam,
+    )
+
 
 class AsyncGitHubRunners(ApiBaseAsync):
     """Git hub runners API, for asyncio."""
@@ -78,7 +85,7 @@ class AsyncGitHubRunners(ApiBaseAsync):
         self,
         organization_id: UUID,
         *,
-        credential: GithubConnectionCredentialDto,
+        credential: GithubConnectionCredentialDto | GithubConnectionCredentialDtoParam,
         name: str,
         base_url: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -138,7 +145,7 @@ class AsyncGitHubRunners(ApiBaseAsync):
         organization_id: UUID,
         name: str,
         *,
-        credential: GithubConnectionCredentialDto,
+        credential: GithubConnectionCredentialDto | GithubConnectionCredentialDtoParam,
         base_url: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -328,13 +335,13 @@ class AsyncGitHubRunners(ApiBaseAsync):
         *,
         connection: str,
         name: str,
-        scope: GithubRunnerScope,
+        scope: GithubRunnerScope | GithubRunnerScopeParam,
         egress_mode: GithubRunnerEgressModeDto
         | GithubRunnerEgressModeDtoLiteral
         | None
         | Unset = UNSET,
         extra_egress_fqdns: builtins.list[str] | None | Unset = UNSET,
-        flavor: RunnerFlavorDto | None | Unset = UNSET,
+        flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET,
         max_runners: int | None | Unset = UNSET,
         min_runners: int | None | Unset = UNSET,
         runner_group: str | None | Unset = UNSET,
@@ -375,9 +382,7 @@ class AsyncGitHubRunners(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateGithubRunnerRequest(
                         connection=connection,
-                        egress_mode=t.cast(
-                            "GithubRunnerEgressModeDto | None | Unset", egress_mode
-                        ),
+                        egress_mode=egress_mode,
                         extra_egress_fqdns=extra_egress_fqdns,
                         flavor=flavor,
                         max_runners=max_runners,
@@ -498,13 +503,13 @@ class AsyncGitHubRunners(ApiBaseAsync):
         | None
         | Unset = UNSET,
         extra_egress_fqdns: builtins.list[str] | None | Unset = UNSET,
-        flavor: RunnerFlavorDto | None | Unset = UNSET,
+        flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET,
         max_runners: int | None | Unset = UNSET,
         min_runners: int | None | Unset = UNSET,
         runner_group: str | None | Unset = UNSET,
         runner_image: str | None | Unset = UNSET,
         runs_on: str | None | Unset = UNSET,
-        scope: GithubRunnerScope | None | Unset = UNSET,
+        scope: GithubRunnerScope | GithubRunnerScopeParam | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -571,9 +576,7 @@ class AsyncGitHubRunners(ApiBaseAsync):
                 json_body=to_json_value(
                     UpdateGithubRunnerRequest(
                         connection=connection,
-                        egress_mode=t.cast(
-                            "GithubRunnerEgressModeDto | None | Unset", egress_mode
-                        ),
+                        egress_mode=egress_mode,
                         extra_egress_fqdns=extra_egress_fqdns,
                         flavor=flavor,
                         max_runners=max_runners,
@@ -670,7 +673,7 @@ class GitHubRunners(ApiBaseSync):
         self,
         organization_id: UUID,
         *,
-        credential: GithubConnectionCredentialDto,
+        credential: GithubConnectionCredentialDto | GithubConnectionCredentialDtoParam,
         name: str,
         base_url: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -730,7 +733,7 @@ class GitHubRunners(ApiBaseSync):
         organization_id: UUID,
         name: str,
         *,
-        credential: GithubConnectionCredentialDto,
+        credential: GithubConnectionCredentialDto | GithubConnectionCredentialDtoParam,
         base_url: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -920,13 +923,13 @@ class GitHubRunners(ApiBaseSync):
         *,
         connection: str,
         name: str,
-        scope: GithubRunnerScope,
+        scope: GithubRunnerScope | GithubRunnerScopeParam,
         egress_mode: GithubRunnerEgressModeDto
         | GithubRunnerEgressModeDtoLiteral
         | None
         | Unset = UNSET,
         extra_egress_fqdns: builtins.list[str] | None | Unset = UNSET,
-        flavor: RunnerFlavorDto | None | Unset = UNSET,
+        flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET,
         max_runners: int | None | Unset = UNSET,
         min_runners: int | None | Unset = UNSET,
         runner_group: str | None | Unset = UNSET,
@@ -967,9 +970,7 @@ class GitHubRunners(ApiBaseSync):
                 json_body=to_json_value(
                     CreateGithubRunnerRequest(
                         connection=connection,
-                        egress_mode=t.cast(
-                            "GithubRunnerEgressModeDto | None | Unset", egress_mode
-                        ),
+                        egress_mode=egress_mode,
                         extra_egress_fqdns=extra_egress_fqdns,
                         flavor=flavor,
                         max_runners=max_runners,
@@ -1090,13 +1091,13 @@ class GitHubRunners(ApiBaseSync):
         | None
         | Unset = UNSET,
         extra_egress_fqdns: builtins.list[str] | None | Unset = UNSET,
-        flavor: RunnerFlavorDto | None | Unset = UNSET,
+        flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET,
         max_runners: int | None | Unset = UNSET,
         min_runners: int | None | Unset = UNSET,
         runner_group: str | None | Unset = UNSET,
         runner_image: str | None | Unset = UNSET,
         runs_on: str | None | Unset = UNSET,
-        scope: GithubRunnerScope | None | Unset = UNSET,
+        scope: GithubRunnerScope | GithubRunnerScopeParam | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -1163,9 +1164,7 @@ class GitHubRunners(ApiBaseSync):
                 json_body=to_json_value(
                     UpdateGithubRunnerRequest(
                         connection=connection,
-                        egress_mode=t.cast(
-                            "GithubRunnerEgressModeDto | None | Unset", egress_mode
-                        ),
+                        egress_mode=egress_mode,
                         extra_egress_fqdns=extra_egress_fqdns,
                         flavor=flavor,
                         max_runners=max_runners,

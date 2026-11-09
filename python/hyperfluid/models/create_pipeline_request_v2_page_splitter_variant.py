@@ -7,15 +7,33 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
-    from .create_page_splitter_pipeline_request import CreatePageSplitterPipelineRequest
+    from .metadata_storage_config import (
+        MetadataStorageConfig,
+        MetadataStorageConfigParam,
+    )
+    from .pipeline_metadata import PipelineMetadata, PipelineMetadataParam
 
 
 @dataclasses.dataclass(kw_only=True)
 class CreatePipelineRequestV2PageSplitterVariant(BaseModel):
     """PageSplitter: splits OCR'd documents by page number"""
 
-    _FLATTENED: t.ClassVar[tuple[str, ...]] = ("create_page_splitter_pipeline_request",)
+    destination: MetadataStorageConfig | MetadataStorageConfigParam
 
-    create_page_splitter_pipeline_request: CreatePageSplitterPipelineRequest
+    pipeline: PipelineMetadata | PipelineMetadataParam
+
+    source: MetadataStorageConfig | MetadataStorageConfigParam
 
     type: t.Literal["page_splitter"] = "page_splitter"
+
+
+class CreatePipelineRequestV2PageSplitterVariantParam(t.TypedDict):
+    """The JSON of :class:`CreatePipelineRequestV2PageSplitterVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    destination: MetadataStorageConfig | MetadataStorageConfigParam
+
+    pipeline: PipelineMetadata | PipelineMetadataParam
+
+    source: MetadataStorageConfig | MetadataStorageConfigParam
+
+    type: t.Literal["page_splitter"]

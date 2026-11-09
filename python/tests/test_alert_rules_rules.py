@@ -36,7 +36,7 @@ class AlertRulesRulesTest(unittest.TestCase):
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
                 AlertRuleBody,
-                '{"comparator":"lt","panel_id":"sample","resource_kind":"trino","resource_name":"sample","resource_ref":"sample"}',
+                '{"comparator":"lt","panel_id":"sample","resource_kind":"postgres","resource_name":"sample","resource_ref":"sample"}',
             ),
         )
         self.assertEqual(
@@ -58,7 +58,7 @@ class AlertRulesRulesTest(unittest.TestCase):
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
                 AlertRuleBody,
-                '{"comparator":"lt","panel_id":"sample","resource_kind":"trino","resource_name":"sample","resource_ref":"sample"}',
+                '{"comparator":"lt","panel_id":"sample","resource_kind":"postgres","resource_name":"sample","resource_ref":"sample"}',
             ),
         )
         self.assertEqual(

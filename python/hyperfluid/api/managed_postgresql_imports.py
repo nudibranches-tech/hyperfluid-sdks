@@ -46,6 +46,11 @@ from .common import (
     serialize_query_params,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        CompletedPartInfoParam,
+    )
+
 
 class AsyncManagedPostgresqlImports(ApiBaseAsync):
     """Managed postgresql imports API, for asyncio."""
@@ -284,7 +289,7 @@ class AsyncManagedPostgresqlImports(ApiBaseAsync):
         *,
         bucket_name: str,
         object_key: str,
-        parts: list[CompletedPartInfo],
+        parts: t.Sequence[CompletedPartInfo | CompletedPartInfoParam],
         upload_id: str,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -366,11 +371,8 @@ class AsyncManagedPostgresqlImports(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateManagedPostgresqlImportCrdRequestBody(
                         bucket_name=bucket_name,
-                        compression=t.cast(
-                            "ManagedPostgresqlImportCompression | None | Unset",
-                            compression,
-                        ),
-                        format=t.cast("ManagedPostgresqlImportFormat", format),
+                        compression=compression,
+                        format=format,
                         managed_postgresql_user_id=managed_postgresql_user_id,
                         object_key=object_key,
                     ),
@@ -753,7 +755,7 @@ class ManagedPostgresqlImports(ApiBaseSync):
         *,
         bucket_name: str,
         object_key: str,
-        parts: list[CompletedPartInfo],
+        parts: t.Sequence[CompletedPartInfo | CompletedPartInfoParam],
         upload_id: str,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -835,11 +837,8 @@ class ManagedPostgresqlImports(ApiBaseSync):
                 json_body=to_json_value(
                     CreateManagedPostgresqlImportCrdRequestBody(
                         bucket_name=bucket_name,
-                        compression=t.cast(
-                            "ManagedPostgresqlImportCompression | None | Unset",
-                            compression,
-                        ),
-                        format=t.cast("ManagedPostgresqlImportFormat", format),
+                        compression=compression,
+                        format=format,
                         managed_postgresql_user_id=managed_postgresql_user_id,
                         object_key=object_key,
                     ),

@@ -19,3 +19,13 @@ class ConditionPrincipalAttributeEqualsVariant(BaseModel):
     kind: t.Literal["principal_attribute_equals"] = "principal_attribute_equals"
 
     value: str
+
+
+class ConditionPrincipalAttributeEqualsVariantParam(t.TypedDict):
+    """The JSON of :class:`ConditionPrincipalAttributeEqualsVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    key: str
+
+    kind: t.Literal["principal_attribute_equals"]
+
+    value: str

@@ -15,3 +15,11 @@ class FileMountSourceInputSecretManagerVariant(BaseModel):
     secret_name: str
 
     type: t.Literal["SecretManager"] = "SecretManager"
+
+
+class FileMountSourceInputSecretManagerVariantParam(t.TypedDict):
+    """The JSON of :class:`FileMountSourceInputSecretManagerVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    secret_name: str
+
+    type: t.Literal["SecretManager"]

@@ -32,6 +32,8 @@ class IcebergOptimizeRun(BaseModel):
     """Wall-clock duration measured by the runner."""
 
     error_details: t.Any = None
+    """Errors the runner reported. Always `null` in the history list; read the
+    run itself (`GET …/optimize/runs/{run_id}`) for it."""
 
     finished_reason: str | None = None
     """Set when the terminal status did not come from the runner itself (today:
@@ -42,7 +44,8 @@ class IcebergOptimizeRun(BaseModel):
     log_output: str | None = None
     """Raw log lines the runner reported, newest last. The pod's full output
     lives in the log store and is read through the run's `/logs` route;
-    this is the summary the runner chose to persist."""
+    this is the summary the runner chose to persist. Always `null` in the
+    history list; read the run itself for it."""
 
     metrics: t.Any = None
     """Run-level outcome totals — see [`OptimizeRunMetrics`]."""
@@ -54,7 +57,8 @@ class IcebergOptimizeRun(BaseModel):
     `None` means the run never got far enough to register."""
 
     table_results: t.Any = None
-    """Per-table results — see [`OptimizeTableResult`]."""
+    """Per-table results — see [`OptimizeTableResult`]. Always `null` in the
+    history list; read the run itself for it."""
 
     tables_failed: int | None = None
 

@@ -21,6 +21,9 @@ from .common import (
     decode_response,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncPostgresqlCreatePostgresqlDataContainer(ApiBaseAsync):
     """Postgresql create postgresql data container API, for asyncio."""

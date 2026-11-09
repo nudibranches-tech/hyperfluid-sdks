@@ -7,7 +7,7 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
-    from .git_image_source import GitImageSource
+    from .git_image_source import GitImageSource, GitImageSourceParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -16,3 +16,9 @@ class ImageSource(BaseModel):
     in `spec.image`."""
 
     git: GitImageSource
+
+
+class ImageSourceParam(t.TypedDict):
+    """The JSON of :class:`ImageSource` as a dict, keyed by its JSON names: methods take either."""
+
+    git: GitImageSource | GitImageSourceParam

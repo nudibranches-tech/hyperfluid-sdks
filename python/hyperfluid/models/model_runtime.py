@@ -10,7 +10,8 @@ class ModelRuntime(StrEnum):
     VLLM = "vllm"
     TGI = "tgi"
     EXTERNAL = "external"
+    ENCODER = "encoder"
 
 
-ModelRuntimeLiteral: t.TypeAlias = t.Literal["vllm", "tgi", "external"]
+ModelRuntimeLiteral: t.TypeAlias = t.Literal["vllm", "tgi", "external", "encoder"]
 """The values of :class:`ModelRuntime`, which arguments take as plain strings too."""

@@ -10,13 +10,19 @@ from uuid import UUID
 from .. import models as _models
 from ..models import (
     MetricsRange,
+    MetricsRangeLiteral,
     ModelUsage,
     PrincipalUsage,
     UsageSource,
+    UsageSourceLiteral,
     UsageSummary,
 )
 from ..serialization import UNSET, Unset
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from ._streaming import (
+    AsyncBinaryResponse,
+    BinaryResponse,
+)
 from .common import (
     ApiBaseAsync,
     ApiBaseSync,
@@ -51,8 +57,8 @@ class AsyncTokenUsage(ApiBaseAsync):
         self,
         organization_id: UUID,
         *,
-        range: MetricsRange | None = None,
-        source: UsageSource | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
+        source: UsageSource | UsageSourceLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -91,8 +97,8 @@ class AsyncTokenUsage(ApiBaseAsync):
         self,
         organization_id: UUID,
         *,
-        range: MetricsRange | None = None,
-        source: UsageSource | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
+        source: UsageSource | UsageSourceLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -131,13 +137,13 @@ class AsyncTokenUsage(ApiBaseAsync):
         self,
         organization_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> bytes:
+    ) -> AsyncBinaryResponse:
         """Accounting report as a downloadable PDF (totals + by-model + by-principal
         tables) for the range."""
         response = await self._request(
@@ -154,6 +160,7 @@ class AsyncTokenUsage(ApiBaseAsync):
                         "range": range,
                     },
                 ),
+                binary=True,
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -164,14 +171,14 @@ class AsyncTokenUsage(ApiBaseAsync):
                 max_retries=max_retries,
             )
         )
-        return response.content
+        return AsyncBinaryResponse(response)
 
     async def retrieve_summary(
         self,
         organization_id: UUID,
         *,
-        range: MetricsRange | None = None,
-        source: UsageSource | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
+        source: UsageSource | UsageSourceLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -242,8 +249,8 @@ class TokenUsage(ApiBaseSync):
         self,
         organization_id: UUID,
         *,
-        range: MetricsRange | None = None,
-        source: UsageSource | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
+        source: UsageSource | UsageSourceLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -282,8 +289,8 @@ class TokenUsage(ApiBaseSync):
         self,
         organization_id: UUID,
         *,
-        range: MetricsRange | None = None,
-        source: UsageSource | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
+        source: UsageSource | UsageSourceLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -322,13 +329,13 @@ class TokenUsage(ApiBaseSync):
         self,
         organization_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> bytes:
+    ) -> BinaryResponse:
         """Accounting report as a downloadable PDF (totals + by-model + by-principal
         tables) for the range."""
         response = self._request(
@@ -345,6 +352,7 @@ class TokenUsage(ApiBaseSync):
                         "range": range,
                     },
                 ),
+                binary=True,
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -355,14 +363,14 @@ class TokenUsage(ApiBaseSync):
                 max_retries=max_retries,
             )
         )
-        return response.content
+        return BinaryResponse(response)
 
     def retrieve_summary(
         self,
         organization_id: UUID,
         *,
-        range: MetricsRange | None = None,
-        source: UsageSource | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
+        source: UsageSource | UsageSourceLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,

@@ -23,6 +23,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncDevWorkstationsSkillRegistriesSkills(ApiBaseAsync):
     """Dev workstations skill registries skills API, for asyncio."""

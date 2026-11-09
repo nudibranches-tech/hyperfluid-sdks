@@ -22,6 +22,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncSuperInternetExposureHandlers(ApiBaseAsync):
     """Super internet exposure handlers API, for asyncio."""

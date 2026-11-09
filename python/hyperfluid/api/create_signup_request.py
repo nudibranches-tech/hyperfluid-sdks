@@ -26,6 +26,9 @@ from .common import (
     decode_response,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncCreateSignupRequest(ApiBaseAsync):
     """Create signup request API, for asyncio."""
@@ -63,10 +66,10 @@ class AsyncCreateSignupRequest(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateSignupRequestBody(
                         email=email,
-                        intended_use=t.cast("IntendedUse", intended_use),
+                        intended_use=intended_use,
                         organization_name=organization_name,
-                        requested_size=t.cast("RequestedSize", requested_size),
-                        requester_kind=t.cast("RequesterKind", requester_kind),
+                        requested_size=requested_size,
+                        requester_kind=requester_kind,
                         use_case=use_case,
                     ),
                     CreateSignupRequestBody,
@@ -129,10 +132,10 @@ class CreateSignupRequest(ApiBaseSync):
                 json_body=to_json_value(
                     CreateSignupRequestBody(
                         email=email,
-                        intended_use=t.cast("IntendedUse", intended_use),
+                        intended_use=intended_use,
                         organization_name=organization_name,
-                        requested_size=t.cast("RequestedSize", requested_size),
-                        requester_kind=t.cast("RequesterKind", requester_kind),
+                        requested_size=requested_size,
+                        requester_kind=requester_kind,
                         use_case=use_case,
                     ),
                     CreateSignupRequestBody,

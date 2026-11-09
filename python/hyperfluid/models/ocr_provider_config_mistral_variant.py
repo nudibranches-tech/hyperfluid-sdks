@@ -12,3 +12,9 @@ class OcrProviderConfigMistralVariant(BaseModel):
     """Use Mistral OCR API (api_key from ClassificationConfig.api_key)"""
 
     type: t.Literal["mistral"] = "mistral"
+
+
+class OcrProviderConfigMistralVariantParam(t.TypedDict):
+    """The JSON of :class:`OcrProviderConfigMistralVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    type: t.Literal["mistral"]
