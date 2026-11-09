@@ -13,6 +13,20 @@ namespace Hyperfluid.Models;
 public sealed partial record CreateAppInstanceCrdRequestBody
 {
     /// <summary>
+    /// Custom domains to attach at install time, each to the template's public
+    /// ContainerApp (a <c>ContainerApp</c> component declaring <c>network.host</c>) it
+    /// names. Optional, at most 8.
+    /// </summary>
+    /// <remarks>
+    /// An initial value: the operator adds them once, after which each app's
+    /// Network tab owns its list. Each must be covered by a verified domain
+    /// (Organization → Domains) and not be used by another app, exactly as on
+    /// the Network tab.
+    /// </remarks>
+    [JsonPropertyName("custom_domains")]
+    public IReadOnlyList<AppInstanceCustomDomain>? CustomDomains { get; init; }
+
+    /// <summary>
     /// Concrete parameter values. Keys must match <c>AppTemplate.spec.parameters[*].name</c>.
     /// Validation against the declared parameter schema happens in the operator.
     /// </summary>
@@ -47,6 +61,7 @@ public sealed partial record CreateAppInstanceCrdRequestBody
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(CreateAppInstanceCrdRequestBody? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(CustomDomains, other.CustomDomains)
         && global::Hyperfluid.Equality.Equal(Parameters, other.Parameters)
         && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
         && global::Hyperfluid.Equality.Equal(TemplateName, other.TemplateName)
@@ -57,6 +72,7 @@ public sealed partial record CreateAppInstanceCrdRequestBody
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(CustomDomains));
         hash.Add(global::Hyperfluid.Equality.Hash(Parameters));
         hash.Add(global::Hyperfluid.Equality.Hash(Slug));
         hash.Add(global::Hyperfluid.Equality.Hash(TemplateName));

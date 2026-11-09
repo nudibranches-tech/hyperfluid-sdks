@@ -14,7 +14,7 @@ public class ModelServingTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"config\":{},\"display_name\":\"sample\",\"enabled\":false,\"model_id\":\"sample\",\"model_type\":\"ocr\",\"name\":\"sample\",\"ready_replicas\":2147483647,\"resources\":{},\"runtime\":\"vllm\",\"total_replicas\":-2147483648}]"
+            "[{\"config\":{},\"display_name\":\"sample\",\"enabled\":true,\"model_id\":\"sample\",\"model_type\":\"generation\",\"name\":\"sample\",\"ready_replicas\":-123456789,\"resources\":{},\"runtime\":\"encoder\",\"total_replicas\":-123456789}]"
         );
         await mock.Client.ModelServing.ListAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
         Assert.Equal(
@@ -29,12 +29,12 @@ public class ModelServingTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"config\":{},\"display_name\":\"sample\",\"enabled\":false,\"model_id\":\"sample\",\"model_type\":\"ocr\",\"name\":\"sample\",\"ready_replicas\":2147483647,\"resources\":{},\"runtime\":\"vllm\",\"total_replicas\":-2147483648}"
+            "{\"config\":{},\"display_name\":\"sample\",\"enabled\":true,\"model_id\":\"sample\",\"model_type\":\"generation\",\"name\":\"sample\",\"ready_replicas\":-123456789,\"resources\":{},\"runtime\":\"encoder\",\"total_replicas\":-123456789}"
         );
         await mock.Client.ModelServing.CreateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.CreateModelServingRequest>(
-                "{\"display_name\":\"sample\",\"model_id\":\"sample\",\"model_type\":\"generation\",\"runtime\":\"external\"}"
+                "{\"display_name\":\"sample\",\"model_id\":\"sample\",\"model_type\":\"embedding\",\"runtime\":\"vllm\"}"
             )
         );
         Assert.Equal(
@@ -64,7 +64,7 @@ public class ModelServingTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"config\":{},\"display_name\":\"sample\",\"enabled\":false,\"model_id\":\"sample\",\"model_type\":\"ocr\",\"name\":\"sample\",\"ready_replicas\":2147483647,\"resources\":{},\"runtime\":\"vllm\",\"total_replicas\":-2147483648}"
+            "{\"config\":{},\"display_name\":\"sample\",\"enabled\":true,\"model_id\":\"sample\",\"model_type\":\"generation\",\"name\":\"sample\",\"ready_replicas\":-123456789,\"resources\":{},\"runtime\":\"encoder\",\"total_replicas\":-123456789}"
         );
         await mock.Client.ModelServing.RetrieveAsync(Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "name");
         Assert.Equal(
@@ -90,7 +90,7 @@ public class ModelServingTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"config\":{},\"display_name\":\"sample\",\"enabled\":false,\"model_id\":\"sample\",\"model_type\":\"ocr\",\"name\":\"sample\",\"ready_replicas\":2147483647,\"resources\":{},\"runtime\":\"vllm\",\"total_replicas\":-2147483648}"
+            "{\"config\":{},\"display_name\":\"sample\",\"enabled\":true,\"model_id\":\"sample\",\"model_type\":\"generation\",\"name\":\"sample\",\"ready_replicas\":-123456789,\"resources\":{},\"runtime\":\"encoder\",\"total_replicas\":-123456789}"
         );
         await mock.Client.ModelServing.UpdateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

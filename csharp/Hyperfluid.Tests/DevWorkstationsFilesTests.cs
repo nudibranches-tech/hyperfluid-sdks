@@ -23,4 +23,18 @@ public class DevWorkstationsFilesTests
             mock.Requests
         );
     }
+
+    [Fact]
+    public async Task CreateFolder()
+    {
+        using var mock = new PerseidMock(204, null, "");
+        await mock.Client.DevWorkstationsFiles.CreateFolderAsync(
+            Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+            PerseidMock.Decode<global::Hyperfluid.Models.CreateFolderRequest>("{\"path\":\"sample\"}")
+        );
+        Assert.Equal(
+            new[] { "POST /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/folder" },
+            mock.Requests
+        );
+    }
 }

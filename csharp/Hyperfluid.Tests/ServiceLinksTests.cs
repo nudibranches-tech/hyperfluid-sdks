@@ -14,7 +14,7 @@ public class ServiceLinksTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"links\":[{\"consumer\":{\"kind\":\"Trino\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":123456789,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"Trino\",\"name\":\"sample\"}}],\"services\":[{\"exposed\":false,\"kind\":\"Trino\",\"name\":\"sample\"}]}"
+            "{\"links\":[{\"consumer\":{\"kind\":\"ContainerApp\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":123456789,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"Airflow\",\"name\":\"sample\"}}],\"services\":[{\"exposed\":false,\"kind\":\"ContainerApp\",\"name\":\"sample\"}]}"
         );
         await mock.Client.ServiceLinks.RetrieveOrganizationHarborEnvironmentMapAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -35,7 +35,7 @@ public class ServiceLinksTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "[{\"consumer\":{\"kind\":\"Trino\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"Kafka\",\"name\":\"sample\"}}]"
+            "[{\"consumer\":{\"kind\":\"ContainerApp\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"Trino\",\"name\":\"sample\"}}]"
         );
         await mock.Client.ServiceLinks.ListAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
@@ -56,13 +56,13 @@ public class ServiceLinksTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"consumer\":{\"kind\":\"Trino\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"Kafka\",\"name\":\"sample\"}}"
+            "{\"consumer\":{\"kind\":\"ContainerApp\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"Trino\",\"name\":\"sample\"}}"
         );
         await mock.Client.ServiceLinks.CreateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.CreateServiceLinkRequestBody>(
-                "{\"consumer\":{\"kind\":\"Trino\",\"name\":\"sample\"},\"target\":{\"kind\":\"Airflow\",\"name\":\"sample\"}}"
+                "{\"consumer\":{\"kind\":\"ContainerApp\",\"name\":\"sample\"},\"target\":{\"kind\":\"Trino\",\"name\":\"sample\"}}"
             )
         );
         Assert.Equal(

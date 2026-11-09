@@ -17,6 +17,13 @@ public sealed partial record ModelServingResponse
     public required ModelConfig Config { get; init; }
 
     /// <summary>
+    /// The decision surfaces this serving exposes, as published by the
+    /// operator (decision servings only; <c>None</c> otherwise).
+    /// </summary>
+    [JsonPropertyName("decision_surfaces")]
+    public IReadOnlyList<DecisionSurface>? DecisionSurfaces { get; init; }
+
+    /// <summary>
     /// Human-readable display name
     /// </summary>
     [JsonPropertyName("display_name")]
@@ -100,6 +107,7 @@ public sealed partial record ModelServingResponse
     public bool Equals(ModelServingResponse? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Config, other.Config)
+        && global::Hyperfluid.Equality.Equal(DecisionSurfaces, other.DecisionSurfaces)
         && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(Endpoint, other.Endpoint)
@@ -120,6 +128,7 @@ public sealed partial record ModelServingResponse
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Config));
+        hash.Add(global::Hyperfluid.Equality.Hash(DecisionSurfaces));
         hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(Endpoint));

@@ -33,6 +33,12 @@ public sealed partial record UpdateAiAgentRequest
     [JsonConverter(typeof(MaybeUnsetConverter<IReadOnlyList<AiAgentDataSourceDto>?>))]
     public MaybeUnset<IReadOnlyList<AiAgentDataSourceDto>?> DataSources { get; init; }
 
+    /// <summary>The <c>decisions</c> property.</summary>
+    [JsonPropertyName("decisions")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(MaybeUnsetConverter<AiAgentDecisionsDto?>))]
+    public MaybeUnset<AiAgentDecisionsDto?> Decisions { get; init; }
+
     /// <summary>The <c>description</c> property.</summary>
     [JsonPropertyName("description")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -135,6 +141,7 @@ public sealed partial record UpdateAiAgentRequest
         && global::Hyperfluid.Equality.Equal(Budgets, other.Budgets)
         && global::Hyperfluid.Equality.Equal(Context, other.Context)
         && global::Hyperfluid.Equality.Equal(DataSources, other.DataSources)
+        && global::Hyperfluid.Equality.Equal(Decisions, other.Decisions)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(DesiredState, other.DesiredState)
         && global::Hyperfluid.Equality.Equal(DetachServiceAccount, other.DetachServiceAccount)
@@ -157,6 +164,7 @@ public sealed partial record UpdateAiAgentRequest
         hash.Add(global::Hyperfluid.Equality.Hash(Budgets));
         hash.Add(global::Hyperfluid.Equality.Hash(Context));
         hash.Add(global::Hyperfluid.Equality.Hash(DataSources));
+        hash.Add(global::Hyperfluid.Equality.Hash(Decisions));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(DesiredState));
         hash.Add(global::Hyperfluid.Equality.Hash(DetachServiceAccount));

@@ -20,6 +20,10 @@ public sealed partial record CreatePipelineRequestV2gDriveVariant
     [JsonPropertyName("bucket_name")]
     public required string BucketName { get; init; }
 
+    /// <summary>The <c>decision</c> property.</summary>
+    [JsonPropertyName("decision")]
+    public DecideStepConfig? Decision { get; init; }
+
     /// <summary>
     /// Optional prefix path within the destination bucket
     /// </summary>
@@ -58,6 +62,7 @@ public sealed partial record CreatePipelineRequestV2gDriveVariant
     public bool Equals(CreatePipelineRequestV2gDriveVariant? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(BucketName, other.BucketName)
+        && global::Hyperfluid.Equality.Equal(Decision, other.Decision)
         && global::Hyperfluid.Equality.Equal(DestinationPrefix, other.DestinationPrefix)
         && global::Hyperfluid.Equality.Equal(Extraction, other.Extraction)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
@@ -71,6 +76,7 @@ public sealed partial record CreatePipelineRequestV2gDriveVariant
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(BucketName));
+        hash.Add(global::Hyperfluid.Equality.Hash(Decision));
         hash.Add(global::Hyperfluid.Equality.Hash(DestinationPrefix));
         hash.Add(global::Hyperfluid.Equality.Hash(Extraction));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));

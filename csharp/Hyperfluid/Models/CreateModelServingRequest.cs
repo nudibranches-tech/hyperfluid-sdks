@@ -12,6 +12,10 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>CreateModelServingRequest</c> object.</summary>
 public sealed partial record CreateModelServingRequest
 {
+    /// <summary>The <c>decision</c> property.</summary>
+    [JsonPropertyName("decision")]
+    public DecisionServingConfig? Decision { get; init; }
+
     /// <summary>
     /// Human-readable display name
     /// </summary>
@@ -59,6 +63,7 @@ public sealed partial record CreateModelServingRequest
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(CreateModelServingRequest? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Decision, other.Decision)
         && global::Hyperfluid.Equality.Equal(DisplayName, other.DisplayName)
         && global::Hyperfluid.Equality.Equal(Gpu, other.Gpu)
         && global::Hyperfluid.Equality.Equal(MaxModelLen, other.MaxModelLen)
@@ -72,6 +77,7 @@ public sealed partial record CreateModelServingRequest
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Decision));
         hash.Add(global::Hyperfluid.Equality.Hash(DisplayName));
         hash.Add(global::Hyperfluid.Equality.Hash(Gpu));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxModelLen));

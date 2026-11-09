@@ -20,8 +20,11 @@ public readonly partial record struct ModelRuntime(string Value) : IStringEnum<M
     /// <summary><c>external</c></summary>
     public static ModelRuntime External { get; } = new("external");
 
+    /// <summary><c>encoder</c></summary>
+    public static ModelRuntime Encoder { get; } = new("encoder");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "vllm" or "tgi" or "external";
+    public bool IsKnown => Value is "vllm" or "tgi" or "external" or "encoder";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -34,6 +37,9 @@ public readonly partial record struct ModelRuntime(string Value) : IStringEnum<M
 
         /// <summary><c>external</c></summary>
         public const string External = "external";
+
+        /// <summary><c>encoder</c></summary>
+        public const string Encoder = "encoder";
     }
 
     static ModelRuntime IStringEnum<ModelRuntime>.FromValue(string value) => new(value);

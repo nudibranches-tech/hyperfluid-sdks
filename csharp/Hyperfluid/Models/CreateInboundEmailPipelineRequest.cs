@@ -23,6 +23,10 @@ public sealed partial record CreateInboundEmailPipelineRequest
     [JsonPropertyName("allowed_senders")]
     public IReadOnlyList<SenderPattern>? AllowedSenders { get; init; }
 
+    /// <summary>The <c>decision</c> property.</summary>
+    [JsonPropertyName("decision")]
+    public DecideStepConfig? Decision { get; init; }
+
     /// <summary>The <c>destination</c> property.</summary>
     [JsonPropertyName("destination")]
     public required InboundEmailDestinationConfig Destination { get; init; }
@@ -53,6 +57,7 @@ public sealed partial record CreateInboundEmailPipelineRequest
     public bool Equals(CreateInboundEmailPipelineRequest? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(AllowedSenders, other.AllowedSenders)
+        && global::Hyperfluid.Equality.Equal(Decision, other.Decision)
         && global::Hyperfluid.Equality.Equal(Destination, other.Destination)
         && global::Hyperfluid.Equality.Equal(Extraction, other.Extraction)
         && global::Hyperfluid.Equality.Equal(Pipeline, other.Pipeline)
@@ -65,6 +70,7 @@ public sealed partial record CreateInboundEmailPipelineRequest
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(AllowedSenders));
+        hash.Add(global::Hyperfluid.Equality.Hash(Decision));
         hash.Add(global::Hyperfluid.Equality.Hash(Destination));
         hash.Add(global::Hyperfluid.Equality.Hash(Extraction));
         hash.Add(global::Hyperfluid.Equality.Hash(Pipeline));

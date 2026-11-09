@@ -28,6 +28,9 @@ public readonly partial record struct ServiceLinkKind(string Value) : IStringEnu
     /// <summary><c>HfKeyValueCache</c></summary>
     public static ServiceLinkKind HfKeyValueCache { get; } = new("HfKeyValueCache");
 
+    /// <summary><c>HfRabbitMq</c></summary>
+    public static ServiceLinkKind HfRabbitMq { get; } = new("HfRabbitMq");
+
     /// <summary><c>ManagedPostgreSQL</c></summary>
     public static ServiceLinkKind ManagedPostgreSql { get; } = new("ManagedPostgreSQL");
 
@@ -46,6 +49,7 @@ public readonly partial record struct ServiceLinkKind(string Value) : IStringEnu
             is "Airflow"
                 or "ContainerApp"
                 or "HfKeyValueCache"
+                or "HfRabbitMq"
                 or "ManagedPostgreSQL"
                 or "Trino"
                 or "Kafka"
@@ -62,6 +66,9 @@ public readonly partial record struct ServiceLinkKind(string Value) : IStringEnu
 
         /// <summary><c>HfKeyValueCache</c></summary>
         public const string HfKeyValueCache = "HfKeyValueCache";
+
+        /// <summary><c>HfRabbitMq</c></summary>
+        public const string HfRabbitMq = "HfRabbitMq";
 
         /// <summary><c>ManagedPostgreSQL</c></summary>
         public const string ManagedPostgreSql = "ManagedPostgreSQL";

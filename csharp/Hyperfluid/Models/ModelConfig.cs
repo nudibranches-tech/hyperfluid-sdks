@@ -14,11 +14,23 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record ModelConfig
 {
+    /// <summary>The <c>decision</c> property.</summary>
+    [JsonPropertyName("decision")]
+    public DecisionServingConfig? Decision { get; init; }
+
     /// <summary>
     /// Extra CLI arguments passed to the runtime
     /// </summary>
     [JsonPropertyName("extraArgs")]
     public IReadOnlyList<string>? ExtraArgs { get; init; }
+
+    /// <summary>
+    /// Container image override (decision servings). Absent means the
+    /// platform default, resolved at reconcile time and never written here,
+    /// so an image bump reaches existing servings.
+    /// </summary>
+    [JsonPropertyName("image")]
+    public string? Image { get; init; }
 
     /// <summary>
     /// Maximum model context length (vLLM --max-model-len)
@@ -47,7 +59,9 @@ public sealed partial record ModelConfig
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(ModelConfig? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Decision, other.Decision)
         && global::Hyperfluid.Equality.Equal(ExtraArgs, other.ExtraArgs)
+        && global::Hyperfluid.Equality.Equal(Image, other.Image)
         && global::Hyperfluid.Equality.Equal(MaxModelLen, other.MaxModelLen)
         && global::Hyperfluid.Equality.Equal(ServedModelName, other.ServedModelName)
         && global::Hyperfluid.Equality.Equal(StorageUri, other.StorageUri)
@@ -57,7 +71,9 @@ public sealed partial record ModelConfig
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Decision));
         hash.Add(global::Hyperfluid.Equality.Hash(ExtraArgs));
+        hash.Add(global::Hyperfluid.Equality.Hash(Image));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxModelLen));
         hash.Add(global::Hyperfluid.Equality.Hash(ServedModelName));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageUri));

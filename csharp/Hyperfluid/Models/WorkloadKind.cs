@@ -57,6 +57,9 @@ public readonly partial record struct WorkloadKind(string Value) : IStringEnum<W
     /// <summary><c>HfKeyValueCache</c></summary>
     public static WorkloadKind HfKeyValueCache { get; } = new("HfKeyValueCache");
 
+    /// <summary><c>HfRabbitMq</c></summary>
+    public static WorkloadKind HfRabbitMq { get; } = new("HfRabbitMq");
+
     /// <summary><c>Kafka</c></summary>
     public static WorkloadKind Kafka { get; } = new("Kafka");
 
@@ -88,6 +91,7 @@ public readonly partial record struct WorkloadKind(string Value) : IStringEnum<W
                 or "ModelServing"
                 or "ManagedPostgreSQL"
                 or "HfKeyValueCache"
+                or "HfRabbitMq"
                 or "Kafka"
                 or "Trino"
                 or "Registry"
@@ -135,6 +139,9 @@ public readonly partial record struct WorkloadKind(string Value) : IStringEnum<W
 
         /// <summary><c>HfKeyValueCache</c></summary>
         public const string HfKeyValueCache = "HfKeyValueCache";
+
+        /// <summary><c>HfRabbitMq</c></summary>
+        public const string HfRabbitMq = "HfRabbitMq";
 
         /// <summary><c>Kafka</c></summary>
         public const string Kafka = "Kafka";

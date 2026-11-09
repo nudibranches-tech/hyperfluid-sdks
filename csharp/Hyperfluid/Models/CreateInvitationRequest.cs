@@ -12,6 +12,10 @@ namespace Hyperfluid.Models;
 /// <summary>The <c>CreateInvitationRequest</c> object.</summary>
 public sealed partial record CreateInvitationRequest
 {
+    /// <summary>The <c>delivery</c> property.</summary>
+    [JsonPropertyName("delivery")]
+    public InvitationDelivery? Delivery { get; init; }
+
     /// <summary>The <c>email</c> property.</summary>
     [JsonPropertyName("email")]
     public required string Email { get; init; }
@@ -29,6 +33,7 @@ public sealed partial record CreateInvitationRequest
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(CreateInvitationRequest? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Delivery, other.Delivery)
         && global::Hyperfluid.Equality.Equal(Email, other.Email)
         && global::Hyperfluid.Equality.Equal(RoleId, other.RoleId)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -37,6 +42,7 @@ public sealed partial record CreateInvitationRequest
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Delivery));
         hash.Add(global::Hyperfluid.Equality.Hash(Email));
         hash.Add(global::Hyperfluid.Equality.Hash(RoleId));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

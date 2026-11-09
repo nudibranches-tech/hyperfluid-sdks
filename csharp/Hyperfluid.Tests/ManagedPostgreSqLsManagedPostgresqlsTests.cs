@@ -35,7 +35,7 @@ public class ManagedPostgreSqLsManagedPostgresqlsTests
         using var mock = new PerseidMock(
             200,
             "application/json",
-            "{\"enable_superuser_access\":false,\"engine\":\"sample\",\"expose_to_internet\":false,\"has_backup\":true,\"has_pooler\":false,\"instances\":2147483647,\"storage_size\":\"sample\",\"version\":\"sample\"}"
+            "{\"enable_superuser_access\":false,\"engine\":\"sample\",\"expose_to_internet\":false,\"has_backup\":true,\"has_backup_target\":false,\"has_pooler\":true,\"instances\":-123456789,\"platform_placed\":false,\"storage_size\":\"sample\",\"version\":\"sample\"}"
         );
         await mock.Client.ManagedPostgreSqLs.ManagedPostgresqls.RetrieveCrdAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),

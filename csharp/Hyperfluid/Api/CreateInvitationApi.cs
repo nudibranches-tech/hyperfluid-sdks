@@ -28,7 +28,7 @@ public interface ICreateInvitationApi
     /// <exception cref="NotFoundException">404: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ConflictException">409: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
     /// <exception cref="ServerErrorException">500: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
-    Task<OrganizationInvitation> CreateOrganizationInvitationAsync(
+    Task<IssuedInvitation> CreateOrganizationInvitationAsync(
         Guid organizationId,
         CreateInvitationRequest createInvitationRequest,
         RequestOptions? requestOptions = null,
@@ -44,7 +44,7 @@ public interface ICreateInvitationApiWithRawResponse
     /// <param name="createInvitationRequest">The request body.</param>
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    Task<ApiResponse<OrganizationInvitation>> CreateOrganizationInvitationAsync(
+    Task<ApiResponse<IssuedInvitation>> CreateOrganizationInvitationAsync(
         Guid organizationId,
         CreateInvitationRequest createInvitationRequest,
         RequestOptions? requestOptions = null,
@@ -66,7 +66,7 @@ public sealed partial class CreateInvitationApi : ICreateInvitationApi
     ICreateInvitationApiWithRawResponse ICreateInvitationApi.WithRawResponse => WithRawResponse;
 
     /// <inheritdoc/>
-    public async Task<OrganizationInvitation> CreateOrganizationInvitationAsync(
+    public async Task<IssuedInvitation> CreateOrganizationInvitationAsync(
         Guid organizationId,
         CreateInvitationRequest createInvitationRequest,
         RequestOptions? requestOptions = null,
@@ -96,7 +96,7 @@ public sealed class CreateInvitationApiWithRawResponse : ICreateInvitationApiWit
     }
 
     /// <inheritdoc/>
-    public Task<ApiResponse<OrganizationInvitation>> CreateOrganizationInvitationAsync(
+    public Task<ApiResponse<IssuedInvitation>> CreateOrganizationInvitationAsync(
         Guid organizationId,
         CreateInvitationRequest createInvitationRequest,
         RequestOptions? requestOptions = null,
@@ -128,7 +128,7 @@ public sealed class CreateInvitationApiWithRawResponse : ICreateInvitationApiWit
         request.SetJsonBody(createInvitationRequest, HyperfluidJsonContext.Default.CreateInvitationRequest);
         return _transport.SendJsonAsync(
             request,
-            HyperfluidJsonContext.Default.OrganizationInvitation,
+            HyperfluidJsonContext.Default.IssuedInvitation,
             requestOptions,
             cancellationToken
         );

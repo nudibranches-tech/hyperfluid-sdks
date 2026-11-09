@@ -18,6 +18,10 @@ public sealed partial record CreateTrinoPipelineRequest
     [JsonPropertyName("classification")]
     public ClassificationConfig? Classification { get; init; }
 
+    /// <summary>The <c>decision</c> property.</summary>
+    [JsonPropertyName("decision")]
+    public DecideStepConfig? Decision { get; init; }
+
     /// <summary>The <c>metadata_storage</c> property.</summary>
     [JsonPropertyName("metadata_storage")]
     public required MetadataStorageConfig MetadataStorage { get; init; }
@@ -55,6 +59,7 @@ public sealed partial record CreateTrinoPipelineRequest
     public bool Equals(CreateTrinoPipelineRequest? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Classification, other.Classification)
+        && global::Hyperfluid.Equality.Equal(Decision, other.Decision)
         && global::Hyperfluid.Equality.Equal(MetadataStorage, other.MetadataStorage)
         && global::Hyperfluid.Equality.Equal(OcrProvider, other.OcrProvider)
         && global::Hyperfluid.Equality.Equal(Pipeline, other.Pipeline)
@@ -68,6 +73,7 @@ public sealed partial record CreateTrinoPipelineRequest
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Classification));
+        hash.Add(global::Hyperfluid.Equality.Hash(Decision));
         hash.Add(global::Hyperfluid.Equality.Hash(MetadataStorage));
         hash.Add(global::Hyperfluid.Equality.Hash(OcrProvider));
         hash.Add(global::Hyperfluid.Equality.Hash(Pipeline));

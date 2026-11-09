@@ -38,6 +38,9 @@ public readonly partial record struct RefusalReason(string Value) : IStringEnum<
     /// <summary><c>agent_scope</c></summary>
     public static RefusalReason AgentScope { get; } = new("agent_scope");
 
+    /// <summary><c>agent_verdict</c></summary>
+    public static RefusalReason AgentVerdict { get; } = new("agent_verdict");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -49,7 +52,8 @@ public readonly partial record struct RefusalReason(string Value) : IStringEnum<
                 or "office_hours"
                 or "impersonation"
                 or "maintenance"
-                or "agent_scope";
+                or "agent_scope"
+                or "agent_verdict";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -80,6 +84,9 @@ public readonly partial record struct RefusalReason(string Value) : IStringEnum<
 
         /// <summary><c>agent_scope</c></summary>
         public const string AgentScope = "agent_scope";
+
+        /// <summary><c>agent_verdict</c></summary>
+        public const string AgentVerdict = "agent_verdict";
     }
 
     static RefusalReason IStringEnum<RefusalReason>.FromValue(string value) => new(value);

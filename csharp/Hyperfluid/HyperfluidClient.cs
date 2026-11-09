@@ -18,6 +18,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>account</c> operations.</summary>
     IAccountApi Account { get; }
 
+    /// <summary>The <c>agent_verdicts</c> operations.</summary>
+    IAgentVerdictsApi AgentVerdicts { get; }
+
     /// <summary>The <c>ai_agents</c> operations.</summary>
     IAiAgentsApi AiAgents { get; }
 
@@ -96,6 +99,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>create_invitation</c> operations.</summary>
     ICreateInvitationApi CreateInvitation { get; }
 
+    /// <summary>The <c>create_invitation_link</c> operations.</summary>
+    ICreateInvitationLinkApi CreateInvitationLink { get; }
+
     /// <summary>The <c>create_signup_request</c> operations.</summary>
     ICreateSignupRequestApi CreateSignupRequest { get; }
 
@@ -104,6 +110,9 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>data_docks</c> operations.</summary>
     IDataDocksApi DataDocks { get; }
+
+    /// <summary>The <c>decisions</c> operations.</summary>
+    IDecisionsApi Decisions { get; }
 
     /// <summary>The <c>decline_invitation</c> operations.</summary>
     IDeclineInvitationApi DeclineInvitation { get; }
@@ -215,6 +224,9 @@ public interface IHyperfluidClient : IDisposable
 
     /// <summary>The <c>hf_key_value_caches</c> operations.</summary>
     IHfKeyValueCachesApi HfKeyValueCaches { get; }
+
+    /// <summary>The <c>hf_rabbit_mqs</c> operations.</summary>
+    IHfRabbitMqsApi HfRabbitMqs { get; }
 
     /// <summary>The <c>iceberg_create_iceberg_data_container</c> operations.</summary>
     IIcebergCreateIcebergDataContainerApi IcebergCreateIcebergDataContainer { get; }
@@ -458,6 +470,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         _transport = CreateTransport(token, options ?? new(), http: null);
         AcceptInvitation = new(_transport);
         Account = new(_transport);
+        AgentVerdicts = new(_transport);
         AiAgents = new(_transport);
         AirflowConnections = new(_transport);
         Airflows = new(_transport);
@@ -484,9 +497,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable = new(_transport);
         CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers = new(_transport);
         CreateInvitation = new(_transport);
+        CreateInvitationLink = new(_transport);
         CreateSignupRequest = new(_transport);
         Dashboards = new(_transport);
         DataDocks = new(_transport);
+        Decisions = new(_transport);
         DeclineInvitation = new(_transport);
         DevWorkstations = new(_transport);
         DevWorkstationsAgentChat = new(_transport);
@@ -524,6 +539,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         Handlers = new(_transport);
         Harbors = new(_transport);
         HfKeyValueCaches = new(_transport);
+        HfRabbitMqs = new(_transport);
         IcebergCreateIcebergDataContainer = new(_transport);
         IcebergCreateSchema = new(_transport);
         IcebergCreateTable = new(_transport);
@@ -610,6 +626,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         _transport = CreateTransport(token, options ?? new(), httpClient);
         AcceptInvitation = new(_transport);
         Account = new(_transport);
+        AgentVerdicts = new(_transport);
         AiAgents = new(_transport);
         AirflowConnections = new(_transport);
         Airflows = new(_transport);
@@ -636,9 +653,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable = new(_transport);
         CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers = new(_transport);
         CreateInvitation = new(_transport);
+        CreateInvitationLink = new(_transport);
         CreateSignupRequest = new(_transport);
         Dashboards = new(_transport);
         DataDocks = new(_transport);
+        Decisions = new(_transport);
         DeclineInvitation = new(_transport);
         DevWorkstations = new(_transport);
         DevWorkstationsAgentChat = new(_transport);
@@ -676,6 +695,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         Handlers = new(_transport);
         Harbors = new(_transport);
         HfKeyValueCaches = new(_transport);
+        HfRabbitMqs = new(_transport);
         IcebergCreateIcebergDataContainer = new(_transport);
         IcebergCreateSchema = new(_transport);
         IcebergCreateTable = new(_transport);
@@ -769,6 +789,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public AccountApi Account { get; }
 
     IAccountApi IHyperfluidClient.Account => Account;
+
+    /// <summary>The <c>agent_verdicts</c> operations.</summary>
+    public AgentVerdictsApi AgentVerdicts { get; }
+
+    IAgentVerdictsApi IHyperfluidClient.AgentVerdicts => AgentVerdicts;
 
     /// <summary>The <c>ai_agents</c> operations.</summary>
     public AiAgentsApi AiAgents { get; }
@@ -902,6 +927,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
 
     ICreateInvitationApi IHyperfluidClient.CreateInvitation => CreateInvitation;
 
+    /// <summary>The <c>create_invitation_link</c> operations.</summary>
+    public CreateInvitationLinkApi CreateInvitationLink { get; }
+
+    ICreateInvitationLinkApi IHyperfluidClient.CreateInvitationLink => CreateInvitationLink;
+
     /// <summary>The <c>create_signup_request</c> operations.</summary>
     public CreateSignupRequestApi CreateSignupRequest { get; }
 
@@ -916,6 +946,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public DataDocksApi DataDocks { get; }
 
     IDataDocksApi IHyperfluidClient.DataDocks => DataDocks;
+
+    /// <summary>The <c>decisions</c> operations.</summary>
+    public DecisionsApi Decisions { get; }
+
+    IDecisionsApi IHyperfluidClient.Decisions => Decisions;
 
     /// <summary>The <c>decline_invitation</c> operations.</summary>
     public DeclineInvitationApi DeclineInvitation { get; }
@@ -1103,6 +1138,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public HfKeyValueCachesApi HfKeyValueCaches { get; }
 
     IHfKeyValueCachesApi IHyperfluidClient.HfKeyValueCaches => HfKeyValueCaches;
+
+    /// <summary>The <c>hf_rabbit_mqs</c> operations.</summary>
+    public HfRabbitMqsApi HfRabbitMqs { get; }
+
+    IHfRabbitMqsApi IHyperfluidClient.HfRabbitMqs => HfRabbitMqs;
 
     /// <summary>The <c>iceberg_create_iceberg_data_container</c> operations.</summary>
     public IcebergCreateIcebergDataContainerApi IcebergCreateIcebergDataContainer { get; }

@@ -19,6 +19,12 @@ public sealed partial record ImageScanDetail
     [JsonPropertyName("counts")]
     public required VulnerabilityCounts Counts { get; init; }
 
+    /// <summary>
+    /// Highest CVSS score among the stored findings.
+    /// </summary>
+    [JsonPropertyName("cvss_max")]
+    public double? CvssMax { get; init; }
+
     /// <summary>The <c>digest</c> property.</summary>
     [JsonPropertyName("digest")]
     public required string Digest { get; init; }
@@ -55,6 +61,12 @@ public sealed partial record ImageScanDetail
     [JsonPropertyName("scanned_at")]
     public DateTimeOffset? ScannedAt { get; init; }
 
+    /// <summary>
+    /// <c>trivy</c> | <c>grype</c> — the backend of the last scan (ADR-0055 §4).
+    /// </summary>
+    [JsonPropertyName("scanner")]
+    public string? Scanner { get; init; }
+
     /// <summary>The <c>scanner_version</c> property.</summary>
     [JsonPropertyName("scanner_version")]
     public string? ScannerVersion { get; init; }
@@ -89,6 +101,7 @@ public sealed partial record ImageScanDetail
     public bool Equals(ImageScanDetail? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(Counts, other.Counts)
+        && global::Hyperfluid.Equality.Equal(CvssMax, other.CvssMax)
         && global::Hyperfluid.Equality.Equal(Digest, other.Digest)
         && global::Hyperfluid.Equality.Equal(Error, other.Error)
         && global::Hyperfluid.Equality.Equal(Findings, other.Findings)
@@ -98,6 +111,7 @@ public sealed partial record ImageScanDetail
         && global::Hyperfluid.Equality.Equal(RunningIn, other.RunningIn)
         && global::Hyperfluid.Equality.Equal(ScanState, other.ScanState)
         && global::Hyperfluid.Equality.Equal(ScannedAt, other.ScannedAt)
+        && global::Hyperfluid.Equality.Equal(Scanner, other.Scanner)
         && global::Hyperfluid.Equality.Equal(ScannerVersion, other.ScannerVersion)
         && global::Hyperfluid.Equality.Equal(SeverityMax, other.SeverityMax)
         && global::Hyperfluid.Equality.Equal(SharedFromRegistryScan, other.SharedFromRegistryScan)
@@ -111,6 +125,7 @@ public sealed partial record ImageScanDetail
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Counts));
+        hash.Add(global::Hyperfluid.Equality.Hash(CvssMax));
         hash.Add(global::Hyperfluid.Equality.Hash(Digest));
         hash.Add(global::Hyperfluid.Equality.Hash(Error));
         hash.Add(global::Hyperfluid.Equality.Hash(Findings));
@@ -120,6 +135,7 @@ public sealed partial record ImageScanDetail
         hash.Add(global::Hyperfluid.Equality.Hash(RunningIn));
         hash.Add(global::Hyperfluid.Equality.Hash(ScanState));
         hash.Add(global::Hyperfluid.Equality.Hash(ScannedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(Scanner));
         hash.Add(global::Hyperfluid.Equality.Hash(ScannerVersion));
         hash.Add(global::Hyperfluid.Equality.Hash(SeverityMax));
         hash.Add(global::Hyperfluid.Equality.Hash(SharedFromRegistryScan));

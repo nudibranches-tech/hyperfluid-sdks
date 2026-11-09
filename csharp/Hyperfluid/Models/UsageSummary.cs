@@ -14,6 +14,13 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record UsageSummary
 {
+    /// <summary>
+    /// Decisions answered in the window: one per question of a successful
+    /// decision request.
+    /// </summary>
+    [JsonPropertyName("decisions")]
+    public required long Decisions { get; init; }
+
     /// <summary>The <c>input_tokens</c> property.</summary>
     [JsonPropertyName("input_tokens")]
     public required long InputTokens { get; init; }
@@ -39,6 +46,7 @@ public sealed partial record UsageSummary
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(UsageSummary? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Decisions, other.Decisions)
         && global::Hyperfluid.Equality.Equal(InputTokens, other.InputTokens)
         && global::Hyperfluid.Equality.Equal(OutputTokens, other.OutputTokens)
         && global::Hyperfluid.Equality.Equal(RequestCount, other.RequestCount)
@@ -49,6 +57,7 @@ public sealed partial record UsageSummary
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Decisions));
         hash.Add(global::Hyperfluid.Equality.Hash(InputTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(OutputTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(RequestCount));

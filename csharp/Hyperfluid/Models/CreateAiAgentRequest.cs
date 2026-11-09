@@ -28,6 +28,10 @@ public sealed partial record CreateAiAgentRequest
     [JsonPropertyName("data_sources")]
     public IReadOnlyList<AiAgentDataSourceDto>? DataSources { get; init; }
 
+    /// <summary>The <c>decisions</c> property.</summary>
+    [JsonPropertyName("decisions")]
+    public AiAgentDecisionsDto? Decisions { get; init; }
+
     /// <summary>The <c>description</c> property.</summary>
     [JsonPropertyName("description")]
     public string? Description { get; init; }
@@ -142,6 +146,7 @@ public sealed partial record CreateAiAgentRequest
         && global::Hyperfluid.Equality.Equal(Budgets, other.Budgets)
         && global::Hyperfluid.Equality.Equal(Context, other.Context)
         && global::Hyperfluid.Equality.Equal(DataSources, other.DataSources)
+        && global::Hyperfluid.Equality.Equal(Decisions, other.Decisions)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
         && global::Hyperfluid.Equality.Equal(DesiredState, other.DesiredState)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
@@ -165,6 +170,7 @@ public sealed partial record CreateAiAgentRequest
         hash.Add(global::Hyperfluid.Equality.Hash(Budgets));
         hash.Add(global::Hyperfluid.Equality.Hash(Context));
         hash.Add(global::Hyperfluid.Equality.Hash(DataSources));
+        hash.Add(global::Hyperfluid.Equality.Hash(Decisions));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
         hash.Add(global::Hyperfluid.Equality.Hash(DesiredState));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));

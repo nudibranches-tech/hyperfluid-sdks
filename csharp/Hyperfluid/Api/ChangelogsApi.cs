@@ -33,6 +33,25 @@ public interface IChangelogsApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// Marks release notes as read for the calling user.
+    /// </summary>
+    /// <remarks>
+    /// Idempotent. Ids that are not published entries (drafts, deleted rows,
+    /// invented ids) are ignored rather than rejected, so a stale console cannot
+    /// make the call fail.
+    /// </remarks>
+    /// <param name="acknowledgeChangelogsRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    /// <exception cref="BadRequestException">400: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    /// <exception cref="ForbiddenException">403: <c>Error</c> is the <see cref="Models.ApiErrorBody"/> body.</exception>
+    Task CreateAcknowledgementAsync(
+        AcknowledgeChangelogsRequest acknowledgeChangelogsRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>The <c>changelogs</c> operations, returning the status and headers of the response with its body.</summary>
@@ -42,6 +61,16 @@ public interface IChangelogsApiWithRawResponse
     /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     Task<ApiResponse<ListChangelogsResponse>> ListAsync(
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary><see cref="IChangelogsApi.CreateAcknowledgementAsync"/>, with the status and headers of the response.</summary>
+    /// <param name="acknowledgeChangelogsRequest">The request body.</param>
+    /// <param name="requestOptions">Headers, timeout, retries or idempotency key of this call.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    Task<ApiResponse> CreateAcknowledgementAsync(
+        AcknowledgeChangelogsRequest acknowledgeChangelogsRequest,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default
     );
@@ -69,6 +98,13 @@ public sealed partial class ChangelogsApi : IChangelogsApi
         var response = await WithRawResponse.ListAsync(requestOptions, cancellationToken).ConfigureAwait(false);
         return response.Value;
     }
+
+    /// <inheritdoc/>
+    public Task CreateAcknowledgementAsync(
+        AcknowledgeChangelogsRequest acknowledgeChangelogsRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    ) => WithRawResponse.CreateAcknowledgementAsync(acknowledgeChangelogsRequest, requestOptions, cancellationToken);
 }
 
 /// <summary>The <c>changelogs</c> operations, returning the status and headers of the response with its body.</summary>
@@ -98,5 +134,28 @@ public sealed class ChangelogsApiWithRawResponse : IChangelogsApiWithRawResponse
             requestOptions,
             cancellationToken
         );
+    }
+
+    /// <inheritdoc/>
+    public Task<ApiResponse> CreateAcknowledgementAsync(
+        AcknowledgeChangelogsRequest acknowledgeChangelogsRequest,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        ArgumentNullException.ThrowIfNull(acknowledgeChangelogsRequest);
+
+        var request = new ApiRequest(
+            HttpMethod.Post,
+            "/api/v1/changelogs/acknowledgements",
+            "changelogs.create_acknowledgement"
+        );
+        request.ErrorTypes = new KeyValuePair<string, JsonTypeInfo>[]
+        {
+            new("400", HyperfluidJsonContext.Default.ApiErrorBody),
+            new("403", HyperfluidJsonContext.Default.ApiErrorBody),
+        };
+        request.SetJsonBody(acknowledgeChangelogsRequest, HyperfluidJsonContext.Default.AcknowledgeChangelogsRequest);
+        return _transport.SendAsync(request, requestOptions, cancellationToken);
     }
 }

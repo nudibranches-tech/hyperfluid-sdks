@@ -17,6 +17,15 @@ namespace Hyperfluid.Models;
 public sealed partial record WorkstationFile
 {
     /// <summary>
+    /// True for an EMPTY folder. The tree infers every other folder from the
+    /// file paths nested under it, so only a folder with nothing inside (just
+    /// created from the tree, say) needs its own entry. Always false in search
+    /// results.
+    /// </summary>
+    [JsonPropertyName("is_dir")]
+    public bool? IsDir { get; init; }
+
+    /// <summary>
     /// Basename, e.g. <c>main.rs</c>.
     /// </summary>
     [JsonPropertyName("name")]
@@ -37,6 +46,7 @@ public sealed partial record WorkstationFile
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(WorkstationFile? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(IsDir, other.IsDir)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Path, other.Path)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -45,6 +55,7 @@ public sealed partial record WorkstationFile
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(IsDir));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Path));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

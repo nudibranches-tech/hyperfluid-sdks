@@ -39,6 +39,9 @@ public interface IMonitoringApi
     /// <summary>The <c>hf_key_value_caches</c> operations.</summary>
     IMonitoringHfKeyValueCachesApi HfKeyValueCaches { get; }
 
+    /// <summary>The <c>hf_rabbitmqs</c> operations.</summary>
+    IMonitoringHfRabbitmqsApi HfRabbitmqs { get; }
+
     /// <summary>The <c>kafka_services</c> operations.</summary>
     IMonitoringKafkaServicesApi KafkaServices { get; }
 
@@ -218,6 +221,9 @@ public interface IMonitoringApiWithRawResponse
     /// <summary>The <c>hf_key_value_caches</c> operations, returning the status and headers of the response with its body.</summary>
     IMonitoringHfKeyValueCachesApiWithRawResponse HfKeyValueCaches { get; }
 
+    /// <summary>The <c>hf_rabbitmqs</c> operations, returning the status and headers of the response with its body.</summary>
+    IMonitoringHfRabbitmqsApiWithRawResponse HfRabbitmqs { get; }
+
     /// <summary>The <c>kafka_services</c> operations, returning the status and headers of the response with its body.</summary>
     IMonitoringKafkaServicesApiWithRawResponse KafkaServices { get; }
 
@@ -323,6 +329,7 @@ public sealed partial class MonitoringApi : IMonitoringApi
         DevWorkstations = new(transport);
         Harbors = new(transport);
         HfKeyValueCaches = new(transport);
+        HfRabbitmqs = new(transport);
         KafkaServices = new(transport);
         ManagedPostgresqls = new(transport);
         ModelServings = new(transport);
@@ -367,6 +374,11 @@ public sealed partial class MonitoringApi : IMonitoringApi
     public MonitoringHfKeyValueCachesApi HfKeyValueCaches { get; }
 
     IMonitoringHfKeyValueCachesApi IMonitoringApi.HfKeyValueCaches => HfKeyValueCaches;
+
+    /// <inheritdoc cref="IMonitoringApi.HfRabbitmqs"/>
+    public MonitoringHfRabbitmqsApi HfRabbitmqs { get; }
+
+    IMonitoringHfRabbitmqsApi IMonitoringApi.HfRabbitmqs => HfRabbitmqs;
 
     /// <inheritdoc cref="IMonitoringApi.KafkaServices"/>
     public MonitoringKafkaServicesApi KafkaServices { get; }
@@ -488,6 +500,7 @@ public sealed class MonitoringApiWithRawResponse : IMonitoringApiWithRawResponse
         DevWorkstations = new(transport);
         Harbors = new(transport);
         HfKeyValueCaches = new(transport);
+        HfRabbitmqs = new(transport);
         KafkaServices = new(transport);
         ManagedPostgresqls = new(transport);
         ModelServings = new(transport);
@@ -527,6 +540,11 @@ public sealed class MonitoringApiWithRawResponse : IMonitoringApiWithRawResponse
     public MonitoringHfKeyValueCachesApiWithRawResponse HfKeyValueCaches { get; }
 
     IMonitoringHfKeyValueCachesApiWithRawResponse IMonitoringApiWithRawResponse.HfKeyValueCaches => HfKeyValueCaches;
+
+    /// <inheritdoc cref="IMonitoringApiWithRawResponse.HfRabbitmqs"/>
+    public MonitoringHfRabbitmqsApiWithRawResponse HfRabbitmqs { get; }
+
+    IMonitoringHfRabbitmqsApiWithRawResponse IMonitoringApiWithRawResponse.HfRabbitmqs => HfRabbitmqs;
 
     /// <inheritdoc cref="IMonitoringApiWithRawResponse.KafkaServices"/>
     public MonitoringKafkaServicesApiWithRawResponse KafkaServices { get; }
