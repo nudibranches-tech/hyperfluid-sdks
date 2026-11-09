@@ -51,7 +51,7 @@ impl TableClassifications {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/table-classifications",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -72,7 +72,7 @@ impl TableClassifications {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/table-classifications",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_table_classification_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -94,7 +94,7 @@ impl TableClassifications {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/table-classifications/ai-classify",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(ai_classify_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -115,7 +115,7 @@ impl TableClassifications {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/table-classifications/stats",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -136,8 +136,8 @@ impl TableClassifications {
             http::Method::DELETE,
             "/api/v1/orgs/{organization_id}/table-classifications/{classification_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("classification_id", &classification_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("classification_id", classification_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -159,8 +159,8 @@ impl TableClassifications {
             http::Method::PATCH,
             "/api/v1/orgs/{organization_id}/table-classifications/{classification_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("classification_id", &classification_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("classification_id", classification_id, "simple", false)
         .with_body_param(update_table_classification_body)
         .with_options(&self.options)
         .json(&self.cfg)

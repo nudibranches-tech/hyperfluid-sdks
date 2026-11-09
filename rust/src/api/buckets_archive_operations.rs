@@ -133,7 +133,7 @@ impl BucketsArchiveOperations {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("offset", offset)
@@ -156,9 +156,9 @@ impl BucketsArchiveOperations {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
-        .with_styled_path_param("operation_id", &operation_id, "simple", false)
+        .with_styled_path_param("operation_id", operation_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -180,9 +180,9 @@ impl BucketsArchiveOperations {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-operations/{operation_id}/download")
 
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_path_param("bucket_name", bucket_name)
-            .with_styled_path_param("operation_id", &operation_id, "simple", false)
+            .with_styled_path_param("operation_id", operation_id, "simple", false)
             .with_optional_query_param("expires_in", expires_in)
             .with_options(&self.options)
         .json(&self.cfg)

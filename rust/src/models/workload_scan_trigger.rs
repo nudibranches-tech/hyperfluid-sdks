@@ -16,6 +16,7 @@ pub enum WorkloadScanTrigger {
     FirstSight,
     Scheduled,
     Manual,
+    DbUpdate,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -28,6 +29,7 @@ impl WorkloadScanTrigger {
             Self::FirstSight => "first_sight",
             Self::Scheduled => "scheduled",
             Self::Manual => "manual",
+            Self::DbUpdate => "db_update",
             Self::Unknown(value) => value,
         }
     }
@@ -39,8 +41,23 @@ impl From<&str> for WorkloadScanTrigger {
             "first_sight" => Self::FirstSight,
             "scheduled" => Self::Scheduled,
             "manual" => Self::Manual,
+            "db_update" => Self::DbUpdate,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+impl From<String> for WorkloadScanTrigger {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl std::str::FromStr for WorkloadScanTrigger {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
     }
 }
 

@@ -50,8 +50,8 @@ impl BackupTargets {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("backup_target_id", &backup_target_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("backup_target_id", backup_target_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -70,8 +70,8 @@ impl BackupTargets {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("backup_target_id", &backup_target_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("backup_target_id", backup_target_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -90,8 +90,8 @@ impl BackupTargets {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("backup_target_id", &backup_target_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("backup_target_id", backup_target_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -111,8 +111,8 @@ impl BackupTargets {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/backup-targets/{backup_target_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("backup_target_id", &backup_target_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("backup_target_id", backup_target_id, "simple", false)
         .with_body_param(patch_backup_target_crd_request_body)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -132,8 +132,8 @@ impl BackupTargets {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -153,8 +153,8 @@ impl BackupTargets {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/backup-targets/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_backup_target_crd_request_body)
         .with_options(&self.options)
         .json(&self.cfg)

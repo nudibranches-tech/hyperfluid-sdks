@@ -51,7 +51,7 @@ impl DataDocksCatalog {
             http::Method::GET,
             "/api/v1/data-docks/{data_dock_id}/catalog",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -66,7 +66,7 @@ impl DataDocksCatalog {
             http::Method::POST,
             "/api/v1/data-docks/{data_dock_id}/catalog/refresh",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

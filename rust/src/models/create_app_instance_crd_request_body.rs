@@ -1,11 +1,20 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
+use super::app_instance_custom_domain::AppInstanceCustomDomain;
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct CreateAppInstanceCrdRequestBody {
+    /// Custom domains to attach at install time, each to the template's public
+    /// ContainerApp (a `ContainerApp` component declaring `network.host`) it
+    /// names. Optional, at most 8.
+    ///
+    /// An initial value: the operator adds them once, after which each app's
+    /// Network tab owns its list. Each must be covered by a verified domain
+    /// (Organization → Domains) and not be used by another app, exactly as on
+    /// the Network tab.
+    pub custom_domains: Option<Vec<AppInstanceCustomDomain>>,
+
     /// Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`.
     /// Validation against the declared parameter schema happens in the operator.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub parameters: Option<serde_json::Value>,
 
     /// DNS-1123 slug — also the CRD object name in the org namespace, and the
@@ -19,7 +28,6 @@ pub struct CreateAppInstanceCrdRequestBody {
     pub template_version: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -32,6 +40,7 @@ impl CreateAppInstanceCrdRequestBody {
         template_version: impl Into<String>,
     ) -> Self {
         Self {
+            custom_domains: None,
             parameters: None,
             slug: slug.into(),
             template_name: template_name.into(),
@@ -40,10 +49,66 @@ impl CreateAppInstanceCrdRequestBody {
         }
     }
 
+    /// Sets `custom_domains`.
+    #[must_use]
+    pub fn custom_domains(
+        mut self,
+        custom_domains: impl Into<Vec<AppInstanceCustomDomain>>,
+    ) -> Self {
+        self.custom_domains = Some(custom_domains.into());
+        self
+    }
+
     /// Sets `parameters`.
     #[must_use]
     pub fn parameters(mut self, parameters: impl Into<serde_json::Value>) -> Self {
         self.parameters = Some(parameters.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for CreateAppInstanceCrdRequestBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("custom_domains")?;
+        let field_1 = fields.optional("parameters")?;
+        let field_2 = fields.required("slug")?;
+        let field_3 = fields.required("template_name")?;
+        let field_4 = fields.required("template_version")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            custom_domains: field_0,
+            parameters: field_1,
+            slug: field_2,
+            template_name: field_3,
+            template_version: field_4,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for CreateAppInstanceCrdRequestBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "custom_domains", &self.custom_domains)?;
+        crate::models::codec::put_some(out, "parameters", &self.parameters)?;
+        out.put("slug", &self.slug)?;
+        out.put("template_name", &self.template_name)?;
+        out.put("template_version", &self.template_version)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for CreateAppInstanceCrdRequestBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for CreateAppInstanceCrdRequestBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

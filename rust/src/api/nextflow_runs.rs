@@ -86,8 +86,8 @@ impl NextflowRuns {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -107,8 +107,8 @@ impl NextflowRuns {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
         .with_body_param(launch_nextflow_run_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -129,9 +129,9 @@ impl NextflowRuns {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
-        .with_styled_path_param("run_id", &run_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
+        .with_styled_path_param("run_id", run_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -151,9 +151,9 @@ impl NextflowRuns {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
-        .with_styled_path_param("run_id", &run_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
+        .with_styled_path_param("run_id", run_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -173,9 +173,9 @@ impl NextflowRuns {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/cancel",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
-        .with_styled_path_param("run_id", &run_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
+        .with_styled_path_param("run_id", run_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -198,9 +198,9 @@ impl NextflowRuns {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/logs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
-        .with_styled_path_param("run_id", &run_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
+        .with_styled_path_param("run_id", run_id, "simple", false)
         .with_optional_query_param("tail_lines", tail_lines)
         .with_options(&self.options)
         .events(&self.cfg)

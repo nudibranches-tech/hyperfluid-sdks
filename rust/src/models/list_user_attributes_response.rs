@@ -1,15 +1,13 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Response containing a list of user attributes.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ListUserAttributesResponse {
     /// List of attributes in `namespace::value` format.
     pub attributes: Vec<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -21,5 +19,39 @@ impl ListUserAttributesResponse {
             attributes,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for ListUserAttributesResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("attributes")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            attributes: field_0,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ListUserAttributesResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("attributes", &self.attributes)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ListUserAttributesResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ListUserAttributesResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

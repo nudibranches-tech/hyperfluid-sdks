@@ -1,0 +1,75 @@
+// this file is @generated
+
+#[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
+pub struct AccountIdentityProvider {
+    /// Alias in the organization's realm, the argument of Keycloak's `idp_link` action.
+    pub alias: String,
+
+    pub display_name: String,
+
+    pub linked: bool,
+
+    /// The account's username at that provider, when linked.
+    pub username: Option<String>,
+
+    /// Properties this version of the SDK does not know, sent back as received.
+    pub extra: serde_json::Map<String, serde_json::Value>,
+}
+
+impl AccountIdentityProvider {
+    /// Creates a value from its required fields.
+    #[must_use]
+    pub fn new(alias: impl Into<String>, display_name: impl Into<String>, linked: bool) -> Self {
+        Self {
+            alias: alias.into(),
+            display_name: display_name.into(),
+            linked,
+            username: None,
+            extra: serde_json::Map::new(),
+        }
+    }
+}
+
+impl crate::models::codec::Decode for AccountIdentityProvider {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("alias")?;
+        let field_1 = fields.required("display_name")?;
+        let field_2 = fields.required("linked")?;
+        let field_3 = fields.optional("username")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            alias: field_0,
+            display_name: field_1,
+            linked: field_2,
+            username: field_3,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for AccountIdentityProvider {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("alias", &self.alias)?;
+        out.put("display_name", &self.display_name)?;
+        out.put("linked", &self.linked)?;
+        crate::models::codec::put_some(out, "username", &self.username)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for AccountIdentityProvider {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for AccountIdentityProvider {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
+    }
+}

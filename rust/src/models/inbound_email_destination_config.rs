@@ -38,6 +38,18 @@ impl InboundEmailDestinationConfig {
     }
 }
 
+impl From<InboundEmailDestinationConfigDataContainerVariant> for InboundEmailDestinationConfig {
+    fn from(value: InboundEmailDestinationConfigDataContainerVariant) -> Self {
+        Self::DataContainer(value)
+    }
+}
+
+impl From<InboundEmailDestinationConfigHarborBucketVariant> for InboundEmailDestinationConfig {
+    fn from(value: InboundEmailDestinationConfigHarborBucketVariant) -> Self {
+        Self::HarborBucket(value)
+    }
+}
+
 impl Serialize for InboundEmailDestinationConfig {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

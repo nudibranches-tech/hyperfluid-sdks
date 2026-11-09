@@ -50,7 +50,7 @@ impl CheckNameAvailability {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{name}/available",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .json(&self.cfg)

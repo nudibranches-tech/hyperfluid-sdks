@@ -68,7 +68,7 @@ impl DataDocks {
         update_data_dock_request: crate::models::UpdateDataDockRequest,
     ) -> crate::api::Call<crate::models::DataDockExternalResponseData> {
         crate::request::Request::new(http::Method::PATCH, "/api/v1/data-docks/{data_dock_id}")
-            .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+            .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
             .with_body_param(update_data_dock_request)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -84,7 +84,7 @@ impl DataDocks {
             http::Method::DELETE,
             "/api/v1/data-docks/{data_dock_id}/crd",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -99,7 +99,7 @@ impl DataDocks {
             http::Method::POST,
             "/api/v1/data-docks/{data_dock_id}/sleep",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -114,7 +114,7 @@ impl DataDocks {
             http::Method::POST,
             "/api/v1/data-docks/{data_dock_id}/wake-up",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

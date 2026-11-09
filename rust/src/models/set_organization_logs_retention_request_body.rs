@@ -1,20 +1,13 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Body to set an org's per-org logs retention (ADR-0020 query-time visibility
 /// clamp). `null` clears the clamp (the org sees the full global window); a
 /// value must be within `1..=30` days.
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct SetOrganizationLogsRetentionRequestBody {
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub logs_retention_days: Option<Option<i32>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -40,5 +33,39 @@ impl SetOrganizationLogsRetentionRequestBody {
     pub fn clear_logs_retention_days(mut self) -> Self {
         self.logs_retention_days = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for SetOrganizationLogsRetentionRequestBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("logs_retention_days")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            logs_retention_days: field_0,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for SetOrganizationLogsRetentionRequestBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "logs_retention_days", &self.logs_retention_days)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for SetOrganizationLogsRetentionRequestBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for SetOrganizationLogsRetentionRequestBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

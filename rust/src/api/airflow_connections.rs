@@ -50,8 +50,8 @@ impl AirflowConnections {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/airflows/{instance_id}/connections",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -71,8 +71,8 @@ impl AirflowConnections {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/airflows/{instance_id}/connections",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_body_param(create_airflow_connection_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -91,8 +91,8 @@ impl AirflowConnections {
     ) -> crate::api::Call<crate::models::AirflowConnectionResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/airflows/{instance_id}/connections/{connection_name}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("instance_id", instance_id, "simple", false)
             .with_path_param("connection_name", connection_name)
             .with_options(&self.options)
         .json(&self.cfg)
@@ -111,8 +111,8 @@ impl AirflowConnections {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::DELETE, "/api/v1/organizations/{organization_id}/airflows/{instance_id}/connections/{connection_name}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("instance_id", instance_id, "simple", false)
             .with_path_param("connection_name", connection_name)
             .with_options(&self.options)
         .empty(&self.cfg)
@@ -132,8 +132,8 @@ impl AirflowConnections {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::PATCH, "/api/v1/organizations/{organization_id}/airflows/{instance_id}/connections/{connection_name}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("instance_id", instance_id, "simple", false)
             .with_path_param("connection_name", connection_name)
             .with_body_param(patch_airflow_connection_request)
             .with_options(&self.options)
@@ -177,8 +177,8 @@ impl AirflowConnections {
     ) -> crate::api::Call<crate::models::AirflowConnectionS3Session> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/airflows/{instance_id}/connections/{connection_name}/s3-session")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("instance_id", instance_id, "simple", false)
             .with_path_param("connection_name", connection_name)
             .with_options(&self.options)
         .json(&self.cfg)

@@ -100,8 +100,8 @@ impl AtlasEntries {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/docs/entries/{entry_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("entry_id", &entry_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("entry_id", entry_id, "simple", false)
         .with_body_param(atlas_save_entry)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -124,8 +124,8 @@ impl AtlasEntries {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/docs/entries/{entry_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("entry_id", &entry_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("entry_id", entry_id, "simple", false)
         .with_query_param("revision", &revision)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -148,8 +148,8 @@ impl AtlasEntries {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/docs/entries/{entry_id}/history",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("entry_id", &entry_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("entry_id", entry_id, "simple", false)
         .with_optional_query_param("before", before)
         .with_options(&self.options)
         .json(&self.cfg)

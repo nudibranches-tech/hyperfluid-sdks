@@ -49,8 +49,8 @@ impl ContainerAppsGitSourceHarborsContainerApps {
     ) -> crate::api::Call<crate::models::LinkForgejoCredentialResponse> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/forgejo-credential")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_body_param(link_forgejo_credential_request)
             .with_options(&self.options)
         .json(&self.cfg)
@@ -69,8 +69,8 @@ impl ContainerAppsGitSourceHarborsContainerApps {
     ) -> crate::api::Call<crate::models::PreviewImageSourceResponse> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/preview")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_body_param(preview_image_source_request)
             .with_options(&self.options)
         .json(&self.cfg)
@@ -89,8 +89,8 @@ impl ContainerAppsGitSourceHarborsContainerApps {
     ) -> crate::api::Call<crate::models::TestGitCredentialResponse> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/image-source/test-credential")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_body_param(test_git_credential_request)
             .with_options(&self.options)
         .json(&self.cfg)

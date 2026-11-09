@@ -35,6 +35,24 @@ impl SecurityPolicyValue {
     }
 }
 
+impl From<SecurityPolicyValueBoolVariant> for SecurityPolicyValue {
+    fn from(value: SecurityPolicyValueBoolVariant) -> Self {
+        Self::Bool(value)
+    }
+}
+
+impl From<SecurityPolicyValueChoiceVariant> for SecurityPolicyValue {
+    fn from(value: SecurityPolicyValueChoiceVariant) -> Self {
+        Self::Choice(value)
+    }
+}
+
+impl From<SecurityPolicyValueStringListVariant> for SecurityPolicyValue {
+    fn from(value: SecurityPolicyValueStringListVariant) -> Self {
+        Self::StringList(value)
+    }
+}
+
 impl Serialize for SecurityPolicyValue {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

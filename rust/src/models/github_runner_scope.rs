@@ -31,6 +31,18 @@ impl GithubRunnerScope {
     }
 }
 
+impl From<GithubRunnerScopeOrgVariant> for GithubRunnerScope {
+    fn from(value: GithubRunnerScopeOrgVariant) -> Self {
+        Self::Org(value)
+    }
+}
+
+impl From<GithubRunnerScopeRepoVariant> for GithubRunnerScope {
+    fn from(value: GithubRunnerScopeRepoVariant) -> Self {
+        Self::Repo(value)
+    }
+}
+
 impl Serialize for GithubRunnerScope {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

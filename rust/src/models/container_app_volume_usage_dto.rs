@@ -1,13 +1,11 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// One persistent volume of a container app with its current fill.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ContainerAppVolumeUsageDto {
     /// The filesystem's capacity in bytes — a little under `size`, the
     /// filesystem keeps its own overhead. `null` without a recent sample.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub capacity_bytes: Option<i64>,
 
     /// The `PersistentVolumeClaim` backing it (`<app>-<name>`).
@@ -24,20 +22,16 @@ pub struct ContainerAppVolumeUsageDto {
 
     /// StorageClass the claim was provisioned from; `null` when the cluster
     /// default applies.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub storage_class: Option<String>,
 
     /// `used / capacity` in percent; `null` when either side is unknown.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub usage_percent: Option<f64>,
 
     /// Bytes in use on the volume's filesystem. `null` without a recent
     /// sample — the kubelet only reports a volume while a pod has it mounted.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub used_bytes: Option<i64>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -61,5 +55,60 @@ impl ContainerAppVolumeUsageDto {
             used_bytes: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for ContainerAppVolumeUsageDto {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("capacity_bytes")?;
+        let field_1 = fields.required("claim_name")?;
+        let field_2 = fields.required("mount_path")?;
+        let field_3 = fields.required("name")?;
+        let field_4 = fields.required("size")?;
+        let field_5 = fields.optional("storage_class")?;
+        let field_6 = fields.optional("usage_percent")?;
+        let field_7 = fields.optional("used_bytes")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            capacity_bytes: field_0,
+            claim_name: field_1,
+            mount_path: field_2,
+            name: field_3,
+            size: field_4,
+            storage_class: field_5,
+            usage_percent: field_6,
+            used_bytes: field_7,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ContainerAppVolumeUsageDto {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "capacity_bytes", &self.capacity_bytes)?;
+        out.put("claim_name", &self.claim_name)?;
+        out.put("mount_path", &self.mount_path)?;
+        out.put("name", &self.name)?;
+        out.put("size", &self.size)?;
+        crate::models::codec::put_some(out, "storage_class", &self.storage_class)?;
+        crate::models::codec::put_some(out, "usage_percent", &self.usage_percent)?;
+        crate::models::codec::put_some(out, "used_bytes", &self.used_bytes)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ContainerAppVolumeUsageDto {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ContainerAppVolumeUsageDto {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -46,7 +46,7 @@ impl Handlers {
             http::Method::DELETE,
             "/api/v1/data-containers/{data_container_id}",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -65,7 +65,7 @@ impl Handlers {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/users",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(add_user)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -85,8 +85,8 @@ impl Handlers {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/users/{user_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("user_id", user_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

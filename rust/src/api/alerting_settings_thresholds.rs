@@ -49,7 +49,7 @@ impl AlertingSettingsThresholds {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/alerting/thresholds",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -69,7 +69,7 @@ impl AlertingSettingsThresholds {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/alerting/thresholds/{signal}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("signal", signal)
         .with_body_param(set_thresholds_body)
         .with_options(&self.options)
@@ -90,7 +90,7 @@ impl AlertingSettingsThresholds {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/alerting/thresholds/{signal}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("signal", signal)
         .with_options(&self.options)
         .json(&self.cfg)

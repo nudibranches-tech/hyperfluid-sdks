@@ -46,7 +46,7 @@ impl DevWorkstationsPreviewPorts {
         id: uuid::Uuid,
     ) -> crate::api::Call<crate::models::PreviewPortsResponse> {
         crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/ports")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }

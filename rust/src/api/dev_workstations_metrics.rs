@@ -46,7 +46,7 @@ impl DevWorkstationsMetrics {
         id: uuid::Uuid,
     ) -> crate::api::Call<crate::models::DevWorkstationMetrics> {
         crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/metrics")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }

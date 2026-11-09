@@ -23,6 +23,7 @@ pub enum ResourceKind {
     Trino,
     Kafka,
     HfKeyValueCache,
+    HfRabbitmq,
     DevWorkstation,
     GithubRunnerPool,
     ScheduledQuery,
@@ -41,6 +42,7 @@ impl ResourceKind {
             Self::Trino => "trino",
             Self::Kafka => "kafka",
             Self::HfKeyValueCache => "hf_key_value_cache",
+            Self::HfRabbitmq => "hf_rabbitmq",
             Self::DevWorkstation => "dev_workstation",
             Self::GithubRunnerPool => "github_runner_pool",
             Self::ScheduledQuery => "scheduled_query",
@@ -58,11 +60,26 @@ impl From<&str> for ResourceKind {
             "trino" => Self::Trino,
             "kafka" => Self::Kafka,
             "hf_key_value_cache" => Self::HfKeyValueCache,
+            "hf_rabbitmq" => Self::HfRabbitmq,
             "dev_workstation" => Self::DevWorkstation,
             "github_runner_pool" => Self::GithubRunnerPool,
             "scheduled_query" => Self::ScheduledQuery,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+impl From<String> for ResourceKind {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl std::str::FromStr for ResourceKind {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
     }
 }
 

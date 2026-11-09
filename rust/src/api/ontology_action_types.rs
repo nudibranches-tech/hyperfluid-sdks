@@ -49,7 +49,7 @@ impl OntologyActionTypes {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/ontology/action-types",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -68,7 +68,7 @@ impl OntologyActionTypes {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/ontology/action-types",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_action_type_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -88,8 +88,8 @@ impl OntologyActionTypes {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("action_type_id", &action_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("action_type_id", action_type_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -108,8 +108,8 @@ impl OntologyActionTypes {
             http::Method::DELETE,
             "/api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("action_type_id", &action_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("action_type_id", action_type_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -129,8 +129,8 @@ impl OntologyActionTypes {
             http::Method::PATCH,
             "/api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("action_type_id", &action_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("action_type_id", action_type_id, "simple", false)
         .with_body_param(update_action_type_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -154,8 +154,8 @@ impl OntologyActionTypes {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/ontology/action-types/{action_type_id}/execute",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("action_type_id", &action_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("action_type_id", action_type_id, "simple", false)
         .with_body_param(execute_action_request)
         .with_options(&self.options)
         .json(&self.cfg)

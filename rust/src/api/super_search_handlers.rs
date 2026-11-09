@@ -50,7 +50,7 @@ impl SuperSearchHandlers {
             http::Method::POST,
             "/api/v1/data-docks/{data_dock_id}/search",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_body_param(data_dock_search_request)
         .with_options(&self.options)
         .json(&self.cfg)

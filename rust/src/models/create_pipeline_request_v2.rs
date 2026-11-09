@@ -4,6 +4,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use super::{
     create_pipeline_request_v2_context_enricher_variant::CreatePipelineRequestV2ContextEnricherVariant,
     create_pipeline_request_v2_copy_variant::CreatePipelineRequestV2CopyVariant,
+    create_pipeline_request_v2_decision_scan_variant::CreatePipelineRequestV2DecisionScanVariant,
     create_pipeline_request_v2_file_router_variant::CreatePipelineRequestV2FileRouterVariant,
     create_pipeline_request_v2_file_sorter_variant::CreatePipelineRequestV2FileSorterVariant,
     create_pipeline_request_v2_inbound_email_variant::CreatePipelineRequestV2InboundEmailVariant,
@@ -33,6 +34,7 @@ pub enum CreatePipelineRequestV2 {
     InboundEmail(CreatePipelineRequestV2InboundEmailVariant),
     OpenData(CreatePipelineRequestV2OpenDataVariant),
     SharePoint(CreatePipelineRequestV2SharePointVariant),
+    DecisionScan(CreatePipelineRequestV2DecisionScanVariant),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -53,8 +55,81 @@ impl CreatePipelineRequestV2 {
             Self::InboundEmail(_) => Some("inbound_email"),
             Self::OpenData(_) => Some("open_data"),
             Self::SharePoint(_) => Some("share_point"),
+            Self::DecisionScan(_) => Some("decision_scan"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
+    }
+}
+
+impl From<CreatePipelineRequestV2FileSorterVariant> for CreatePipelineRequestV2 {
+    fn from(value: CreatePipelineRequestV2FileSorterVariant) -> Self {
+        Self::FileSorter(value)
+    }
+}
+
+impl From<CreatePipelineRequestV2TrinoVariant> for CreatePipelineRequestV2 {
+    fn from(value: CreatePipelineRequestV2TrinoVariant) -> Self {
+        Self::Trino(value)
+    }
+}
+
+impl From<CreatePipelineRequestV2FileRouterVariant> for CreatePipelineRequestV2 {
+    fn from(value: CreatePipelineRequestV2FileRouterVariant) -> Self {
+        Self::FileRouter(value)
+    }
+}
+
+impl From<CreatePipelineRequestV2CopyVariant> for CreatePipelineRequestV2 {
+    fn from(value: CreatePipelineRequestV2CopyVariant) -> Self {
+        Self::Copy(value)
+    }
+}
+
+impl From<CreatePipelineRequestV2s3CopyVariant> for CreatePipelineRequestV2 {
+    fn from(value: CreatePipelineRequestV2s3CopyVariant) -> Self {
+        Self::S3Copy(value)
+    }
+}
+
+impl From<CreatePipelineRequestV2PageSplitterVariant> for CreatePipelineRequestV2 {
+    fn from(value: CreatePipelineRequestV2PageSplitterVariant) -> Self {
+        Self::PageSplitter(value)
+    }
+}
+
+impl From<CreatePipelineRequestV2ContextEnricherVariant> for CreatePipelineRequestV2 {
+    fn from(value: CreatePipelineRequestV2ContextEnricherVariant) -> Self {
+        Self::ContextEnricher(value)
+    }
+}
+
+impl From<CreatePipelineRequestV2gDriveVariant> for CreatePipelineRequestV2 {
+    fn from(value: CreatePipelineRequestV2gDriveVariant) -> Self {
+        Self::GDrive(value)
+    }
+}
+
+impl From<CreatePipelineRequestV2InboundEmailVariant> for CreatePipelineRequestV2 {
+    fn from(value: CreatePipelineRequestV2InboundEmailVariant) -> Self {
+        Self::InboundEmail(value)
+    }
+}
+
+impl From<CreatePipelineRequestV2OpenDataVariant> for CreatePipelineRequestV2 {
+    fn from(value: CreatePipelineRequestV2OpenDataVariant) -> Self {
+        Self::OpenData(value)
+    }
+}
+
+impl From<CreatePipelineRequestV2SharePointVariant> for CreatePipelineRequestV2 {
+    fn from(value: CreatePipelineRequestV2SharePointVariant) -> Self {
+        Self::SharePoint(value)
+    }
+}
+
+impl From<CreatePipelineRequestV2DecisionScanVariant> for CreatePipelineRequestV2 {
+    fn from(value: CreatePipelineRequestV2DecisionScanVariant) -> Self {
+        Self::DecisionScan(value)
     }
 }
 
@@ -86,6 +161,9 @@ impl Serialize for CreatePipelineRequestV2 {
             Self::SharePoint(value) => {
                 codec::internally_tagged(serializer, "type", "share_point", value)
             }
+            Self::DecisionScan(value) => {
+                codec::internally_tagged(serializer, "type", "decision_scan", value)
+            }
             Self::Unknown(value) => value.serialize(serializer),
         }
     }
@@ -106,6 +184,7 @@ impl<'de> Deserialize<'de> for CreatePipelineRequestV2 {
             "inbound_email" => Self::InboundEmail(codec::from_value(value)?),
             "open_data" => Self::OpenData(codec::from_value(value)?),
             "share_point" => Self::SharePoint(codec::from_value(value)?),
+            "decision_scan" => Self::DecisionScan(codec::from_value(value)?),
             _ => Self::Unknown(value),
         })
     }

@@ -43,6 +43,18 @@ impl CopyDestinationConfig {
     }
 }
 
+impl From<CopyDestinationConfigDataContainerVariant> for CopyDestinationConfig {
+    fn from(value: CopyDestinationConfigDataContainerVariant) -> Self {
+        Self::DataContainer(value)
+    }
+}
+
+impl From<CopyDestinationConfigHarborBucketVariant> for CopyDestinationConfig {
+    fn from(value: CopyDestinationConfigHarborBucketVariant) -> Self {
+        Self::HarborBucket(value)
+    }
+}
+
 impl Serialize for CopyDestinationConfig {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

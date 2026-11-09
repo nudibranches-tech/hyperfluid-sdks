@@ -193,7 +193,7 @@ impl BucketsObjects {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_optional_query_param("prefix", prefix)
         .with_optional_query_param("delimiter", delimiter)
@@ -219,7 +219,7 @@ impl BucketsObjects {
             http::Method::DELETE,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_query_param("key", &key)
         .with_options(&self.options)
@@ -236,14 +236,14 @@ impl BucketsObjects {
         harbor_id: uuid::Uuid,
         bucket_name: &str,
         options: BucketsObjectsDownloadOptions,
-    ) -> crate::api::Call<bytes::Bytes> {
+    ) -> crate::api::Call<crate::api::BinaryResponse> {
         let BucketsObjectsDownloadOptions { key } = options;
 
         crate::request::Request::new(
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_query_param("key", &key)
         .with_options(&self.options)
@@ -267,7 +267,7 @@ impl BucketsObjects {
             http::Method::DELETE,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/prefix",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_query_param("prefix", &prefix)
         .with_options(&self.options)
@@ -292,7 +292,7 @@ impl BucketsObjects {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/upload",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_query_param("key", &key)
         .with_upload_body(Some(body), "application/octet-stream")

@@ -48,8 +48,8 @@ impl WorkloadSecurityWorkloads {
     ) -> crate::api::Call<Vec<crate::models::WorkloadRow>> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -69,10 +69,10 @@ impl WorkloadSecurityWorkloads {
     ) -> crate::api::Call<crate::models::WorkloadDetail> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/workloads/{namespace}/{kind}/{name}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_path_param("namespace", namespace)
-            .with_styled_path_param("kind", &kind, "simple", false)
+            .with_styled_path_param("kind", kind, "simple", false)
             .with_path_param("name", name)
             .with_options(&self.options)
         .json(&self.cfg)

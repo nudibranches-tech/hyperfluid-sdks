@@ -46,7 +46,7 @@ impl DevWorkstationsAgentChatQuestions {
             http::Method::GET,
             "/api/dev/workstations/{id}/agent/questions",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -61,7 +61,7 @@ impl DevWorkstationsAgentChatQuestions {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/questions/{rid}/reject",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_path_param("rid", rid)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -82,7 +82,7 @@ impl DevWorkstationsAgentChatQuestions {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/questions/{rid}/reply",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_path_param("rid", rid)
         .with_body_param(question_reply_request)
         .with_options(&self.options)

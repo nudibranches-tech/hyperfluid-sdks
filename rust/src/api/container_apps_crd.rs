@@ -50,8 +50,8 @@ impl ContainerAppsCrd {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -66,8 +66,8 @@ impl ContainerAppsCrd {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -87,8 +87,8 @@ impl ContainerAppsCrd {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_body_param(patch_container_app_crd_request_body)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -104,8 +104,8 @@ impl ContainerAppsCrd {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/container-apps/{app_id}/crd/restart",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -125,8 +125,8 @@ impl ContainerAppsCrd {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_container_app_crd_request_body)
         .with_options(&self.options)
         .empty(&self.cfg)

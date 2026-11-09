@@ -1,53 +1,35 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpsertOptimizeConfigRequest {
     /// Collect table statistics with `ANALYZE` on every run. Off by default.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub analyze_statistics_enabled: Option<bool>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub compact_files_enabled: Option<bool>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub compact_files_size_threshold: Option<String>,
+    pub compact_files_size_threshold: Option<Option<String>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude_patterns: Option<Vec<String>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub expire_snapshots_enabled: Option<bool>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub expire_snapshots_retention: Option<String>,
+    pub expire_snapshots_retention: Option<Option<String>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub include_patterns: Option<Vec<String>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub max_duration_minutes: Option<i32>,
+    pub max_duration_minutes: Option<Option<i32>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub max_parallel_tables: Option<i32>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub remove_orphan_files_enabled: Option<bool>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub remove_orphan_files_retention: Option<String>,
-
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub schedule: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub skip_unchanged: Option<bool>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub suspend: Option<bool>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -66,7 +48,6 @@ impl UpsertOptimizeConfigRequest {
             max_duration_minutes: None,
             max_parallel_tables: None,
             remove_orphan_files_enabled: None,
-            remove_orphan_files_retention: None,
             schedule: None,
             skip_unchanged: None,
             suspend: None,
@@ -97,7 +78,14 @@ impl UpsertOptimizeConfigRequest {
         mut self,
         compact_files_size_threshold: impl Into<String>,
     ) -> Self {
-        self.compact_files_size_threshold = Some(compact_files_size_threshold.into());
+        self.compact_files_size_threshold = Some(Some(compact_files_size_threshold.into()));
+        self
+    }
+
+    /// Sends `compact_files_size_threshold` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_compact_files_size_threshold(mut self) -> Self {
+        self.compact_files_size_threshold = Some(None);
         self
     }
 
@@ -121,7 +109,14 @@ impl UpsertOptimizeConfigRequest {
         mut self,
         expire_snapshots_retention: impl Into<String>,
     ) -> Self {
-        self.expire_snapshots_retention = Some(expire_snapshots_retention.into());
+        self.expire_snapshots_retention = Some(Some(expire_snapshots_retention.into()));
+        self
+    }
+
+    /// Sends `expire_snapshots_retention` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_expire_snapshots_retention(mut self) -> Self {
+        self.expire_snapshots_retention = Some(None);
         self
     }
 
@@ -135,7 +130,14 @@ impl UpsertOptimizeConfigRequest {
     /// Sets `max_duration_minutes`.
     #[must_use]
     pub fn max_duration_minutes(mut self, max_duration_minutes: impl Into<i32>) -> Self {
-        self.max_duration_minutes = Some(max_duration_minutes.into());
+        self.max_duration_minutes = Some(Some(max_duration_minutes.into()));
+        self
+    }
+
+    /// Sends `max_duration_minutes` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_max_duration_minutes(mut self) -> Self {
+        self.max_duration_minutes = Some(None);
         self
     }
 
@@ -153,16 +155,6 @@ impl UpsertOptimizeConfigRequest {
         remove_orphan_files_enabled: impl Into<bool>,
     ) -> Self {
         self.remove_orphan_files_enabled = Some(remove_orphan_files_enabled.into());
-        self
-    }
-
-    /// Sets `remove_orphan_files_retention`.
-    #[must_use]
-    pub fn remove_orphan_files_retention(
-        mut self,
-        remove_orphan_files_retention: impl Into<String>,
-    ) -> Self {
-        self.remove_orphan_files_retention = Some(remove_orphan_files_retention.into());
         self
     }
 
@@ -185,5 +177,95 @@ impl UpsertOptimizeConfigRequest {
     pub fn suspend(mut self, suspend: impl Into<bool>) -> Self {
         self.suspend = Some(suspend.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for UpsertOptimizeConfigRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("analyze_statistics_enabled")?;
+        let field_1 = fields.optional("compact_files_enabled")?;
+        let field_2 = fields.nullable("compact_files_size_threshold")?;
+        let field_3 = fields.optional("exclude_patterns")?;
+        let field_4 = fields.optional("expire_snapshots_enabled")?;
+        let field_5 = fields.nullable("expire_snapshots_retention")?;
+        let field_6 = fields.optional("include_patterns")?;
+        let field_7 = fields.nullable("max_duration_minutes")?;
+        let field_8 = fields.optional("max_parallel_tables")?;
+        let field_9 = fields.optional("remove_orphan_files_enabled")?;
+        let field_10 = fields.optional("schedule")?;
+        let field_11 = fields.optional("skip_unchanged")?;
+        let field_12 = fields.optional("suspend")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            analyze_statistics_enabled: field_0,
+            compact_files_enabled: field_1,
+            compact_files_size_threshold: field_2,
+            exclude_patterns: field_3,
+            expire_snapshots_enabled: field_4,
+            expire_snapshots_retention: field_5,
+            include_patterns: field_6,
+            max_duration_minutes: field_7,
+            max_parallel_tables: field_8,
+            remove_orphan_files_enabled: field_9,
+            schedule: field_10,
+            skip_unchanged: field_11,
+            suspend: field_12,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for UpsertOptimizeConfigRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(
+            out,
+            "analyze_statistics_enabled",
+            &self.analyze_statistics_enabled,
+        )?;
+        crate::models::codec::put_some(out, "compact_files_enabled", &self.compact_files_enabled)?;
+        crate::models::codec::put_some(
+            out,
+            "compact_files_size_threshold",
+            &self.compact_files_size_threshold,
+        )?;
+        crate::models::codec::put_some(out, "exclude_patterns", &self.exclude_patterns)?;
+        crate::models::codec::put_some(
+            out,
+            "expire_snapshots_enabled",
+            &self.expire_snapshots_enabled,
+        )?;
+        crate::models::codec::put_some(
+            out,
+            "expire_snapshots_retention",
+            &self.expire_snapshots_retention,
+        )?;
+        crate::models::codec::put_some(out, "include_patterns", &self.include_patterns)?;
+        crate::models::codec::put_some(out, "max_duration_minutes", &self.max_duration_minutes)?;
+        crate::models::codec::put_some(out, "max_parallel_tables", &self.max_parallel_tables)?;
+        crate::models::codec::put_some(
+            out,
+            "remove_orphan_files_enabled",
+            &self.remove_orphan_files_enabled,
+        )?;
+        crate::models::codec::put_some(out, "schedule", &self.schedule)?;
+        crate::models::codec::put_some(out, "skip_unchanged", &self.skip_unchanged)?;
+        crate::models::codec::put_some(out, "suspend", &self.suspend)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for UpsertOptimizeConfigRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for UpsertOptimizeConfigRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

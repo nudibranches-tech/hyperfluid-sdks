@@ -8,7 +8,7 @@ use crate::models::codec;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub enum DataDockKindExternalResponse {
-    TrinoInternal(DataDockKindExternalResponseTrinoInternalVariant),
+    TrinoInternal(Box<DataDockKindExternalResponseTrinoInternalVariant>),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -21,6 +21,12 @@ impl DataDockKindExternalResponse {
             Self::TrinoInternal(_) => Some("TrinoInternal"),
             Self::Unknown(value) => value.get("type")?.as_str(),
         }
+    }
+}
+
+impl From<DataDockKindExternalResponseTrinoInternalVariant> for DataDockKindExternalResponse {
+    fn from(value: DataDockKindExternalResponseTrinoInternalVariant) -> Self {
+        Self::TrinoInternal(Box::new(value))
     }
 }
 

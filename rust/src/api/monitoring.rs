@@ -786,6 +786,12 @@ impl Monitoring {
         super::MonitoringHfKeyValueCaches::new(self.cfg.clone()).with_options(self.options.clone())
     }
 
+    /// The hf rabbitmqs API, with the options of this one.
+    #[must_use]
+    pub fn hf_rabbitmqs(&self) -> super::MonitoringHfRabbitmqs {
+        super::MonitoringHfRabbitmqs::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// The kafka services API, with the options of this one.
     #[must_use]
     pub fn kafka_services(&self) -> super::MonitoringKafkaServices {
@@ -833,8 +839,8 @@ impl Monitoring {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/ai-agents/{agent_id}/metrics",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("agent_id", &agent_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("agent_id", agent_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -872,8 +878,8 @@ impl Monitoring {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/airflows/{instance_id}/logs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_optional_query_param("search", search)
         .with_optional_query_param("search_mode", search_mode)
@@ -921,7 +927,7 @@ impl Monitoring {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/logs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_optional_query_param("search", search)
         .with_optional_query_param("search_mode", search_mode)
@@ -971,9 +977,9 @@ impl Monitoring {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/nextflows/{nextflow_id}/runs/{run_id}/logs")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
-            .with_styled_path_param("run_id", &run_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
+            .with_styled_path_param("run_id", run_id, "simple", false)
             .with_optional_query_param("range", range)
             .with_optional_query_param("search", search)
             .with_optional_query_param("search_mode", search_mode)
@@ -1007,7 +1013,7 @@ impl Monitoring {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/overview",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -1035,8 +1041,8 @@ impl Monitoring {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/scheduled-queries/{query_id}/metrics")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("query_id", &query_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("query_id", query_id, "simple", false)
             .with_optional_query_param("range", range)
             .with_options(&self.options)
         .json(&self.cfg)

@@ -147,8 +147,8 @@ impl OntologyObjectTypesInstances {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("object_type_id", &object_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("object_type_id", object_type_id, "simple", false)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("offset", offset)
         .with_options(&self.options)
@@ -203,8 +203,8 @@ impl OntologyObjectTypesInstances {
     ) -> crate::api::Call<crate::models::ObjectInstance> {
         crate::request::Request::new(http::Method::GET, "/api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("object_type_id", &object_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("object_type_id", object_type_id, "simple", false)
             .with_path_param("primary_key", primary_key)
             .with_options(&self.options)
         .json(&self.cfg)
@@ -223,10 +223,10 @@ impl OntologyObjectTypesInstances {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/instances/{primary_key}/links/{link_type_id}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("object_type_id", &object_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("object_type_id", object_type_id, "simple", false)
             .with_path_param("primary_key", primary_key)
-            .with_styled_path_param("link_type_id", &link_type_id, "simple", false)
+            .with_styled_path_param("link_type_id", link_type_id, "simple", false)
             .with_optional_query_param("limit", limit)
             .with_optional_query_param("offset", offset)
             .with_options(&self.options)

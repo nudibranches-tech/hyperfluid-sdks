@@ -1,5 +1,7 @@
 // this file is @generated
 //! The [`Hyperfluid`] client, its resources and what their calls take and return.
+#[path = "../binary_response.rs"]
+mod binary_response;
 #[path = "../call.rs"]
 mod call;
 pub mod client;
@@ -10,6 +12,7 @@ pub mod middleware;
 #[path = "../upload.rs"]
 pub mod upload;
 pub use crate::connector::{http_client, HttpClient};
+pub use binary_response::BinaryResponse;
 pub use call::{ApiResponse, Call};
 pub use event_stream::{EventStream, SseEvent};
 pub use upload::{RequestBody, Upload};
@@ -31,6 +34,8 @@ pub use bytes::Bytes;
 pub type ErrorBody = crate::models::ApiErrorBody;
 
 mod accept_invitation;
+mod account;
+mod agent_verdicts;
 mod ai_agents;
 mod ai_agents_sessions;
 mod airflow_connections;
@@ -73,11 +78,13 @@ mod converters;
 mod crate_hf_console_inbound_http_handlers_data_containers_iceberg_clone_table;
 mod crate_hf_console_inbound_http_handlers_data_docks_data_containers_handlers;
 mod create_invitation;
+mod create_invitation_link;
 mod create_signup_request;
 mod dashboards;
 mod dashboards_versions;
 mod data_docks;
 mod data_docks_catalog;
+mod decisions;
 mod decline_invitation;
 mod dev_workstations;
 mod dev_workstations_agent_chat;
@@ -123,6 +130,7 @@ mod handlers;
 mod harbors;
 mod harbors_crd;
 mod hf_key_value_caches;
+mod hf_rabbit_mqs;
 mod iceberg_create_iceberg_data_container;
 mod iceberg_create_schema;
 mod iceberg_create_table;
@@ -162,6 +170,7 @@ mod monitoring_dev_workstations;
 mod monitoring_harbors;
 mod monitoring_harbors_github_runners;
 mod monitoring_hf_key_value_caches;
+mod monitoring_hf_rabbitmqs;
 mod monitoring_kafka_services;
 mod monitoring_managed_postgresqls;
 mod monitoring_model_servings;
@@ -233,12 +242,16 @@ mod verify_signup_request;
 mod virtual_machine_users;
 mod virtual_machines;
 mod workload_security;
+mod workload_security_cve_policies;
+mod workload_security_cve_policies_rules;
 mod workload_security_settings;
 mod workload_security_workloads;
 mod workstation_templates;
 
 pub use self::{
     accept_invitation::AcceptInvitation,
+    account::Account,
+    agent_verdicts::AgentVerdicts,
     ai_agents::AiAgents,
     ai_agents_sessions::AiAgentsSessions,
     airflow_connections::AirflowConnections,
@@ -269,9 +282,10 @@ pub use self::{
     authorization::{
         Authorization, AuthorizationDeleteOrganizationGroupRoleOptions,
         AuthorizationDeleteOrganizationServiceAccountRoleOptions,
-        AuthorizationListOrganizationAccessOptions,
-        AuthorizationUpdateOrganizationGroupRoleOptions,
+        AuthorizationDeleteOrganizationUserRoleOptions, AuthorizationListOrganizationAccessOptions,
+        AuthorizationListRolesOptions, AuthorizationUpdateOrganizationGroupRoleOptions,
         AuthorizationUpdateOrganizationServiceAccountRoleOptions,
+        AuthorizationUpdateOrganizationUserRoleOptions,
     },
     backup_targets::BackupTargets,
     bifrost::Bifrost,
@@ -312,11 +326,13 @@ pub use self::{
         CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlersListDataDockDataContainersOptions,
     },
     create_invitation::CreateInvitation,
+    create_invitation_link::CreateInvitationLink,
     create_signup_request::CreateSignupRequest,
     dashboards::{Dashboards, DashboardsListOptions},
     dashboards_versions::DashboardsVersions,
     data_docks::DataDocks,
     data_docks_catalog::DataDocksCatalog,
+    decisions::Decisions,
     decline_invitation::DeclineInvitation,
     dev_workstations::DevWorkstations,
     dev_workstations_agent_chat::{
@@ -338,7 +354,8 @@ pub use self::{
         DevWorkstationsEgressFlows, DevWorkstationsEgressFlowsListDevWorkstationEgressFlowsOptions,
     },
     dev_workstations_files::{
-        DevWorkstationsFiles, DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions,
+        DevWorkstationsFiles, DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions,
+        DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions,
     },
     dev_workstations_forgejo::{
         DevWorkstationsForgejo, DevWorkstationsForgejoListDevForgejoRepositoriesOptions,
@@ -386,6 +403,7 @@ pub use self::{
     harbors::{Harbors, HarborsListDataDocksOptions, HarborsListOptions},
     harbors_crd::HarborsCrd,
     hf_key_value_caches::HfKeyValueCaches,
+    hf_rabbit_mqs::HfRabbitMqs,
     iceberg_create_iceberg_data_container::IcebergCreateIcebergDataContainer,
     iceberg_create_schema::IcebergCreateSchema,
     iceberg_create_table::IcebergCreateTable,
@@ -462,6 +480,10 @@ pub use self::{
     monitoring_hf_key_value_caches::{
         MonitoringHfKeyValueCaches, MonitoringHfKeyValueCachesListLogsOptions,
         MonitoringHfKeyValueCachesListMetricsOptions,
+    },
+    monitoring_hf_rabbitmqs::{
+        MonitoringHfRabbitmqs, MonitoringHfRabbitmqsListLogsOptions,
+        MonitoringHfRabbitmqsListMetricsOptions,
     },
     monitoring_kafka_services::{
         MonitoringKafkaServices, MonitoringKafkaServicesListLogsOptions,
@@ -578,6 +600,10 @@ pub use self::{
     },
     virtual_machines::{VirtualMachines, VirtualMachinesListOptions},
     workload_security::{WorkloadSecurity, WorkloadSecurityListRestartsOptions},
+    workload_security_cve_policies::{
+        WorkloadSecurityCvePolicies, WorkloadSecurityCvePoliciesListEnforcementsOptions,
+    },
+    workload_security_cve_policies_rules::WorkloadSecurityCvePoliciesRules,
     workload_security_settings::WorkloadSecuritySettings,
     workload_security_workloads::WorkloadSecurityWorkloads,
     workstation_templates::WorkstationTemplates,

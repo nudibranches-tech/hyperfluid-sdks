@@ -45,12 +45,12 @@ impl CreateInvitation {
         &self,
         organization_id: uuid::Uuid,
         create_invitation_request: crate::models::CreateInvitationRequest,
-    ) -> crate::api::Call<crate::models::OrganizationInvitation> {
+    ) -> crate::api::Call<crate::models::IssuedInvitation> {
         crate::request::Request::new(
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/invitations",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_invitation_request)
         .with_options(&self.options)
         .json(&self.cfg)

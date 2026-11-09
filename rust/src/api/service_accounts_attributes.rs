@@ -48,8 +48,8 @@ impl ServiceAccountsAttributes {
     ) -> crate::api::Call<crate::models::ServiceAccountAttributesResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("service_account_id", &service_account_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("service_account_id", service_account_id, "simple", false)
             .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -67,8 +67,8 @@ impl ServiceAccountsAttributes {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::PUT, "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("service_account_id", &service_account_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("service_account_id", service_account_id, "simple", false)
             .with_body_param(set_service_account_attributes_request)
             .with_options(&self.options)
         .empty(&self.cfg)
@@ -87,8 +87,8 @@ impl ServiceAccountsAttributes {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("service_account_id", &service_account_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("service_account_id", service_account_id, "simple", false)
             .with_body_param(add_service_account_attribute_request)
             .with_options(&self.options)
         .empty(&self.cfg)
@@ -107,8 +107,8 @@ impl ServiceAccountsAttributes {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::DELETE, "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/attributes/{attribute}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("service_account_id", &service_account_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("service_account_id", service_account_id, "simple", false)
             .with_path_param("attribute", attribute)
             .with_options(&self.options)
         .empty(&self.cfg)

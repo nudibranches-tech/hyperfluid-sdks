@@ -1,12 +1,10 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Model reasoning / thinking trace.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct MessagePartReasoningVariant {
     /// opencode part id (`prt_...`); see `Text::id`.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
 
     pub kind: String,
@@ -14,7 +12,6 @@ pub struct MessagePartReasoningVariant {
     pub text: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -28,5 +25,45 @@ impl MessagePartReasoningVariant {
             text: text.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for MessagePartReasoningVariant {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("id")?;
+        let field_1 = fields.required("kind")?;
+        let field_2 = fields.required("text")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            id: field_0,
+            kind: field_1,
+            text: field_2,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for MessagePartReasoningVariant {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "id", &self.id)?;
+        out.put("kind", &self.kind)?;
+        out.put("text", &self.text)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for MessagePartReasoningVariant {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for MessagePartReasoningVariant {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

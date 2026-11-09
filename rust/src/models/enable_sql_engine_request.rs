@@ -1,5 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Request body for `POST /api/v1/harbors/{harbor_id}/sql-engine/enable`.
 ///
@@ -7,17 +6,15 @@ use serde::{Deserialize, Serialize};
 /// catalog + backing HFBucket in one declarative shot. Returns immediately;
 /// the operator reconciles all three CRDs in dependency order without any
 /// synchronous wait from the console.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct EnableSqlEngineRequest {
     /// Name of the HFBucket to create/reuse for the Iceberg warehouse
     /// (only used when `seed_demo_catalog = true`). Defaults to
     /// `"demo-iceberg"`.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub bucket_name: Option<String>,
 
     /// Name of the Iceberg catalog to create (only used when
     /// `seed_demo_catalog = true`). Defaults to `"demo_iceberg"`.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub catalog_name: Option<String>,
 
     /// Whether the operator publishes an internet-facing Ingress in front of
@@ -31,8 +28,7 @@ pub struct EnableSqlEngineRequest {
     /// public route ever published, which is why this belongs on the create
     /// call rather than a follow-up `PUT .../internet-exposure` that would race
     /// the first reconcile. Flippable afterwards from that same endpoint.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub expose_to_internet: Option<bool>,
+    pub expose_to_internet: Option<Option<bool>>,
 
     /// Display name for the Trino cluster.
     pub name: String,
@@ -40,7 +36,6 @@ pub struct EnableSqlEngineRequest {
     /// When true, also creates a demo HFBucket and an Iceberg TrinoCatalog
     /// with medallion scaffold enabled. Both are idempotent (409 = already
     /// exists is treated as success). Defaults to false.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub seed_demo_catalog: Option<bool>,
 
     /// K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock
@@ -48,11 +43,9 @@ pub struct EnableSqlEngineRequest {
     pub slug: String,
 
     /// Number of Trino worker replicas. Clamped to ≥1. Defaults to 2.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub worker_replicas: Option<i32>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -89,7 +82,14 @@ impl EnableSqlEngineRequest {
     /// Sets `expose_to_internet`.
     #[must_use]
     pub fn expose_to_internet(mut self, expose_to_internet: impl Into<bool>) -> Self {
-        self.expose_to_internet = Some(expose_to_internet.into());
+        self.expose_to_internet = Some(Some(expose_to_internet.into()));
+        self
+    }
+
+    /// Sends `expose_to_internet` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_expose_to_internet(mut self) -> Self {
+        self.expose_to_internet = Some(None);
         self
     }
 
@@ -105,5 +105,57 @@ impl EnableSqlEngineRequest {
     pub fn worker_replicas(mut self, worker_replicas: impl Into<i32>) -> Self {
         self.worker_replicas = Some(worker_replicas.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for EnableSqlEngineRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("bucket_name")?;
+        let field_1 = fields.optional("catalog_name")?;
+        let field_2 = fields.nullable("expose_to_internet")?;
+        let field_3 = fields.required("name")?;
+        let field_4 = fields.optional("seed_demo_catalog")?;
+        let field_5 = fields.required("slug")?;
+        let field_6 = fields.optional("worker_replicas")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            bucket_name: field_0,
+            catalog_name: field_1,
+            expose_to_internet: field_2,
+            name: field_3,
+            seed_demo_catalog: field_4,
+            slug: field_5,
+            worker_replicas: field_6,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for EnableSqlEngineRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "bucket_name", &self.bucket_name)?;
+        crate::models::codec::put_some(out, "catalog_name", &self.catalog_name)?;
+        crate::models::codec::put_some(out, "expose_to_internet", &self.expose_to_internet)?;
+        out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "seed_demo_catalog", &self.seed_demo_catalog)?;
+        out.put("slug", &self.slug)?;
+        crate::models::codec::put_some(out, "worker_replicas", &self.worker_replicas)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for EnableSqlEngineRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for EnableSqlEngineRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -1,58 +1,46 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct KafkaHfServiceResponse {
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub bootstrap_servers: Option<String>,
 
     pub broker_replicas: i32,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub cpu_limit: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub cpu_request: Option<String>,
 
     pub created_at: chrono::DateTime<chrono::Utc>,
 
     pub description: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub external_bootstrap_servers: Option<String>,
 
     pub harbor_id: uuid::Uuid,
 
     pub id: uuid::Uuid,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub internal_bootstrap_servers: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub keycloak_client_id: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub memory_limit: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub memory_request: Option<String>,
 
     pub min_insync_replicas: i32,
 
     pub name: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub opa_uri: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub refreshed_at: Option<chrono::DateTime<chrono::Utc>>,
 
     pub replication_factor: i32,
 
     pub schema_registry_enabled: bool,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub schema_registry_url: Option<String>,
 
     pub slug: String,
@@ -61,13 +49,11 @@ pub struct KafkaHfServiceResponse {
 
     pub storage_size_gb: i32,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub token_issuer_endpoint: Option<String>,
 
     pub updated_at: chrono::DateTime<chrono::Utc>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -117,5 +103,119 @@ impl KafkaHfServiceResponse {
             updated_at,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for KafkaHfServiceResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("bootstrap_servers")?;
+        let field_1 = fields.required("broker_replicas")?;
+        let field_2 = fields.optional("cpu_limit")?;
+        let field_3 = fields.optional("cpu_request")?;
+        let field_4 = fields.required("created_at")?;
+        let field_5 = fields.required("description")?;
+        let field_6 = fields.optional("external_bootstrap_servers")?;
+        let field_7 = fields.required("harbor_id")?;
+        let field_8 = fields.required("id")?;
+        let field_9 = fields.optional("internal_bootstrap_servers")?;
+        let field_10 = fields.optional("keycloak_client_id")?;
+        let field_11 = fields.optional("memory_limit")?;
+        let field_12 = fields.optional("memory_request")?;
+        let field_13 = fields.required("min_insync_replicas")?;
+        let field_14 = fields.required("name")?;
+        let field_15 = fields.optional("opa_uri")?;
+        let field_16 = fields.optional("refreshed_at")?;
+        let field_17 = fields.required("replication_factor")?;
+        let field_18 = fields.required("schema_registry_enabled")?;
+        let field_19 = fields.optional("schema_registry_url")?;
+        let field_20 = fields.required("slug")?;
+        let field_21 = fields.required("status")?;
+        let field_22 = fields.required("storage_size_gb")?;
+        let field_23 = fields.optional("token_issuer_endpoint")?;
+        let field_24 = fields.required("updated_at")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            bootstrap_servers: field_0,
+            broker_replicas: field_1,
+            cpu_limit: field_2,
+            cpu_request: field_3,
+            created_at: field_4,
+            description: field_5,
+            external_bootstrap_servers: field_6,
+            harbor_id: field_7,
+            id: field_8,
+            internal_bootstrap_servers: field_9,
+            keycloak_client_id: field_10,
+            memory_limit: field_11,
+            memory_request: field_12,
+            min_insync_replicas: field_13,
+            name: field_14,
+            opa_uri: field_15,
+            refreshed_at: field_16,
+            replication_factor: field_17,
+            schema_registry_enabled: field_18,
+            schema_registry_url: field_19,
+            slug: field_20,
+            status: field_21,
+            storage_size_gb: field_22,
+            token_issuer_endpoint: field_23,
+            updated_at: field_24,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for KafkaHfServiceResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "bootstrap_servers", &self.bootstrap_servers)?;
+        out.put("broker_replicas", &self.broker_replicas)?;
+        crate::models::codec::put_some(out, "cpu_limit", &self.cpu_limit)?;
+        crate::models::codec::put_some(out, "cpu_request", &self.cpu_request)?;
+        out.put("created_at", &self.created_at)?;
+        out.put("description", &self.description)?;
+        crate::models::codec::put_some(
+            out,
+            "external_bootstrap_servers",
+            &self.external_bootstrap_servers,
+        )?;
+        out.put("harbor_id", &self.harbor_id)?;
+        out.put("id", &self.id)?;
+        crate::models::codec::put_some(
+            out,
+            "internal_bootstrap_servers",
+            &self.internal_bootstrap_servers,
+        )?;
+        crate::models::codec::put_some(out, "keycloak_client_id", &self.keycloak_client_id)?;
+        crate::models::codec::put_some(out, "memory_limit", &self.memory_limit)?;
+        crate::models::codec::put_some(out, "memory_request", &self.memory_request)?;
+        out.put("min_insync_replicas", &self.min_insync_replicas)?;
+        out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "opa_uri", &self.opa_uri)?;
+        crate::models::codec::put_some(out, "refreshed_at", &self.refreshed_at)?;
+        out.put("replication_factor", &self.replication_factor)?;
+        out.put("schema_registry_enabled", &self.schema_registry_enabled)?;
+        crate::models::codec::put_some(out, "schema_registry_url", &self.schema_registry_url)?;
+        out.put("slug", &self.slug)?;
+        out.put("status", &self.status)?;
+        out.put("storage_size_gb", &self.storage_size_gb)?;
+        crate::models::codec::put_some(out, "token_issuer_endpoint", &self.token_issuer_endpoint)?;
+        out.put("updated_at", &self.updated_at)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for KafkaHfServiceResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for KafkaHfServiceResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

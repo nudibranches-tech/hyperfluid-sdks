@@ -6,7 +6,7 @@ async fn list() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"config":{},"display_name":"sample","enabled":false,"model_id":"sample","model_type":"ocr","name":"sample","ready_replicas":2147483647,"resources":{},"runtime":"vllm","total_replicas":-2147483648}]"#,
+        r#"[{"config":{},"display_name":"sample","enabled":true,"model_id":"sample","model_type":"generation","name":"sample","ready_replicas":-123456789,"resources":{},"runtime":"encoder","total_replicas":-123456789}]"#,
     );
     client
         .model_serving()
@@ -24,9 +24,9 @@ async fn create() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"config":{},"display_name":"sample","enabled":false,"model_id":"sample","model_type":"ocr","name":"sample","ready_replicas":2147483647,"resources":{},"runtime":"vllm","total_replicas":-2147483648}"#,
+        r#"{"config":{},"display_name":"sample","enabled":true,"model_id":"sample","model_type":"generation","name":"sample","ready_replicas":-123456789,"resources":{},"runtime":"encoder","total_replicas":-123456789}"#,
     );
-    client.model_serving().create("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(), decode::<hyperfluid::models::CreateModelServingRequest>(r#"{"display_name":"sample","model_id":"sample","model_type":"generation","runtime":"external"}"#)).await.unwrap();
+    client.model_serving().create("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(), decode::<hyperfluid::models::CreateModelServingRequest>(r#"{"display_name":"sample","model_id":"sample","model_type":"embedding","runtime":"vllm"}"#)).await.unwrap();
     assert_eq!(
         *requests.lock().unwrap(),
         ["POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/model-servings"]
@@ -53,7 +53,7 @@ async fn retrieve() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"config":{},"display_name":"sample","enabled":false,"model_id":"sample","model_type":"ocr","name":"sample","ready_replicas":2147483647,"resources":{},"runtime":"vllm","total_replicas":-2147483648}"#,
+        r#"{"config":{},"display_name":"sample","enabled":true,"model_id":"sample","model_type":"generation","name":"sample","ready_replicas":-123456789,"resources":{},"runtime":"encoder","total_replicas":-123456789}"#,
     );
     client
         .model_serving()
@@ -91,7 +91,7 @@ async fn update() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"{"config":{},"display_name":"sample","enabled":false,"model_id":"sample","model_type":"ocr","name":"sample","ready_replicas":2147483647,"resources":{},"runtime":"vllm","total_replicas":-2147483648}"#,
+        r#"{"config":{},"display_name":"sample","enabled":true,"model_id":"sample","model_type":"generation","name":"sample","ready_replicas":-123456789,"resources":{},"runtime":"encoder","total_replicas":-123456789}"#,
     );
     client
         .model_serving()

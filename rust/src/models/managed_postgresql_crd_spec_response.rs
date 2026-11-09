@@ -1,19 +1,14 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ManagedPostgresqlCrdSpecResponse {
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub backup_retention: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub backup_schedule: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub cpu_limit: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub cpu_request: Option<String>,
 
     pub enable_superuser_access: bool,
@@ -24,17 +19,22 @@ pub struct ManagedPostgresqlCrdSpecResponse {
 
     pub has_backup: bool,
 
+    /// Whether the database archives somewhere: its `spec.backupTarget`, or
+    /// the target the platform placed it on. Without one, no backup can run.
+    pub has_backup_target: bool,
+
     pub has_pooler: bool,
 
     pub instances: i32,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub memory_limit: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub memory_request: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
+    /// The platform chooses its backup target (`spec.backupPlacement:
+    /// platform`), whether or not it has placed it on one yet.
+    pub platform_placed: bool,
+
     pub storage_class: Option<String>,
 
     pub storage_size: String,
@@ -42,7 +42,6 @@ pub struct ManagedPostgresqlCrdSpecResponse {
     pub version: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -54,8 +53,10 @@ impl ManagedPostgresqlCrdSpecResponse {
         engine: impl Into<String>,
         expose_to_internet: bool,
         has_backup: bool,
+        has_backup_target: bool,
         has_pooler: bool,
         instances: i32,
+        platform_placed: bool,
         storage_size: impl Into<String>,
         version: impl Into<String>,
     ) -> Self {
@@ -68,14 +69,98 @@ impl ManagedPostgresqlCrdSpecResponse {
             engine: engine.into(),
             expose_to_internet,
             has_backup,
+            has_backup_target,
             has_pooler,
             instances,
             memory_limit: None,
             memory_request: None,
+            platform_placed,
             storage_class: None,
             storage_size: storage_size.into(),
             version: version.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for ManagedPostgresqlCrdSpecResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("backup_retention")?;
+        let field_1 = fields.optional("backup_schedule")?;
+        let field_2 = fields.optional("cpu_limit")?;
+        let field_3 = fields.optional("cpu_request")?;
+        let field_4 = fields.required("enable_superuser_access")?;
+        let field_5 = fields.required("engine")?;
+        let field_6 = fields.required("expose_to_internet")?;
+        let field_7 = fields.required("has_backup")?;
+        let field_8 = fields.required("has_backup_target")?;
+        let field_9 = fields.required("has_pooler")?;
+        let field_10 = fields.required("instances")?;
+        let field_11 = fields.optional("memory_limit")?;
+        let field_12 = fields.optional("memory_request")?;
+        let field_13 = fields.required("platform_placed")?;
+        let field_14 = fields.optional("storage_class")?;
+        let field_15 = fields.required("storage_size")?;
+        let field_16 = fields.required("version")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            backup_retention: field_0,
+            backup_schedule: field_1,
+            cpu_limit: field_2,
+            cpu_request: field_3,
+            enable_superuser_access: field_4,
+            engine: field_5,
+            expose_to_internet: field_6,
+            has_backup: field_7,
+            has_backup_target: field_8,
+            has_pooler: field_9,
+            instances: field_10,
+            memory_limit: field_11,
+            memory_request: field_12,
+            platform_placed: field_13,
+            storage_class: field_14,
+            storage_size: field_15,
+            version: field_16,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ManagedPostgresqlCrdSpecResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "backup_retention", &self.backup_retention)?;
+        crate::models::codec::put_some(out, "backup_schedule", &self.backup_schedule)?;
+        crate::models::codec::put_some(out, "cpu_limit", &self.cpu_limit)?;
+        crate::models::codec::put_some(out, "cpu_request", &self.cpu_request)?;
+        out.put("enable_superuser_access", &self.enable_superuser_access)?;
+        out.put("engine", &self.engine)?;
+        out.put("expose_to_internet", &self.expose_to_internet)?;
+        out.put("has_backup", &self.has_backup)?;
+        out.put("has_backup_target", &self.has_backup_target)?;
+        out.put("has_pooler", &self.has_pooler)?;
+        out.put("instances", &self.instances)?;
+        crate::models::codec::put_some(out, "memory_limit", &self.memory_limit)?;
+        crate::models::codec::put_some(out, "memory_request", &self.memory_request)?;
+        out.put("platform_placed", &self.platform_placed)?;
+        crate::models::codec::put_some(out, "storage_class", &self.storage_class)?;
+        out.put("storage_size", &self.storage_size)?;
+        out.put("version", &self.version)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ManagedPostgresqlCrdSpecResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ManagedPostgresqlCrdSpecResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

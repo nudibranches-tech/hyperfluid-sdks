@@ -1,13 +1,11 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
     ceph_zone_response::CephZoneResponse, console_config_feature_flag::ConsoleConfigFeatureFlag,
     custom_domain_target_response::CustomDomainTargetResponse,
     managed_mail_config_response::ManagedMailConfigResponse,
 };
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct GetConsoleConfigResponse {
     pub app_version: String,
@@ -21,7 +19,6 @@ pub struct GetConsoleConfigResponse {
     /// with the org and harbor per a platform-wide host naming mode the client
     /// never sees. The serving URL is `ContainerApp.status.endpoint`, or
     /// `status.customDomains[]` for a bring-your-own domain.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub apps_base_domain: Option<String>,
 
     pub bifrost_api_url: String,
@@ -41,7 +38,6 @@ pub struct GetConsoleConfigResponse {
 
     pub console_service_account_client_id: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub custom_domain_target: Option<CustomDomainTargetResponse>,
 
     pub feature_flags: Vec<ConsoleConfigFeatureFlag>,
@@ -63,13 +59,11 @@ pub struct GetConsoleConfigResponse {
     /// label under the console host the browser is on, which is what a
     /// single-host console uses; the frontend falls back to
     /// `window.location.host` there.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub preview_host_suffix: Option<String>,
 
     pub sapience_api_url: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -110,5 +104,87 @@ impl GetConsoleConfigResponse {
             sapience_api_url: sapience_api_url.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for GetConsoleConfigResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("app_version")?;
+        let field_1 = fields.optional("apps_base_domain")?;
+        let field_2 = fields.required("bifrost_api_url")?;
+        let field_3 = fields.required("bifrost_sql_endpoint")?;
+        let field_4 = fields.required("ceph_zones")?;
+        let field_5 = fields.required("console_base_domain")?;
+        let field_6 = fields.required("console_public_url")?;
+        let field_7 = fields.required("console_service_account_client_id")?;
+        let field_8 = fields.optional("custom_domain_target")?;
+        let field_9 = fields.required("feature_flags")?;
+        let field_10 = fields.required("llm_gateway_public_url")?;
+        let field_11 = fields.required("managed_mail")?;
+        let field_12 = fields.required("oidc_base_url")?;
+        let field_13 = fields.required("oidc_expected_audiences")?;
+        let field_14 = fields.optional("preview_host_suffix")?;
+        let field_15 = fields.required("sapience_api_url")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            app_version: field_0,
+            apps_base_domain: field_1,
+            bifrost_api_url: field_2,
+            bifrost_sql_endpoint: field_3,
+            ceph_zones: field_4,
+            console_base_domain: field_5,
+            console_public_url: field_6,
+            console_service_account_client_id: field_7,
+            custom_domain_target: field_8,
+            feature_flags: field_9,
+            llm_gateway_public_url: field_10,
+            managed_mail: field_11,
+            oidc_base_url: field_12,
+            oidc_expected_audiences: field_13,
+            preview_host_suffix: field_14,
+            sapience_api_url: field_15,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for GetConsoleConfigResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("app_version", &self.app_version)?;
+        crate::models::codec::put_some(out, "apps_base_domain", &self.apps_base_domain)?;
+        out.put("bifrost_api_url", &self.bifrost_api_url)?;
+        out.put("bifrost_sql_endpoint", &self.bifrost_sql_endpoint)?;
+        out.put("ceph_zones", &self.ceph_zones)?;
+        out.put("console_base_domain", &self.console_base_domain)?;
+        out.put("console_public_url", &self.console_public_url)?;
+        out.put(
+            "console_service_account_client_id",
+            &self.console_service_account_client_id,
+        )?;
+        crate::models::codec::put_some(out, "custom_domain_target", &self.custom_domain_target)?;
+        out.put("feature_flags", &self.feature_flags)?;
+        out.put("llm_gateway_public_url", &self.llm_gateway_public_url)?;
+        out.put("managed_mail", &self.managed_mail)?;
+        out.put("oidc_base_url", &self.oidc_base_url)?;
+        out.put("oidc_expected_audiences", &self.oidc_expected_audiences)?;
+        crate::models::codec::put_some(out, "preview_host_suffix", &self.preview_host_suffix)?;
+        out.put("sapience_api_url", &self.sapience_api_url)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for GetConsoleConfigResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for GetConsoleConfigResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

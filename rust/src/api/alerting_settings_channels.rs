@@ -49,7 +49,7 @@ impl AlertingSettingsChannels {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/alerting/channels",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -68,7 +68,7 @@ impl AlertingSettingsChannels {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/alerting/channels",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(channel_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -89,8 +89,8 @@ impl AlertingSettingsChannels {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/alerting/channels/{channel_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("channel_id", &channel_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("channel_id", channel_id, "simple", false)
         .with_body_param(channel_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -110,8 +110,8 @@ impl AlertingSettingsChannels {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/alerting/channels/{channel_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("channel_id", &channel_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("channel_id", channel_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -130,8 +130,8 @@ impl AlertingSettingsChannels {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/alerting/channels/{channel_id}/test",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("channel_id", &channel_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("channel_id", channel_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

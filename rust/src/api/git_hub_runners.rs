@@ -51,7 +51,7 @@ impl GitHubRunners {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/github-connections",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -85,7 +85,7 @@ impl GitHubRunners {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/github-connections",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_github_connection_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -126,7 +126,7 @@ impl GitHubRunners {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/github-connections/{name}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("name", name)
         .with_body_param(update_github_connection_request)
         .with_options(&self.options)
@@ -153,7 +153,7 @@ impl GitHubRunners {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/github-connections/{name}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -193,7 +193,7 @@ impl GitHubRunners {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/github-connections/{name}/targets",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -215,8 +215,8 @@ impl GitHubRunners {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/github-runners",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -242,8 +242,8 @@ impl GitHubRunners {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/github-runners",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_github_runner_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -266,8 +266,8 @@ impl GitHubRunners {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/github-runners/{name}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -299,8 +299,8 @@ impl GitHubRunners {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/github-runners/{name}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -359,8 +359,8 @@ impl GitHubRunners {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/github-runners/{name}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("name", name)
         .with_body_param(update_github_runner_request)
         .with_options(&self.options)

@@ -50,7 +50,7 @@ impl IcebergDeleteSchema {
             http::Method::DELETE,
             "/api/v1/data-containers/iceberg/{data_container_id}/schemas/{schema_name}",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_path_param("schema_name", schema_name)
         .with_options(&self.options)
         .empty(&self.cfg)

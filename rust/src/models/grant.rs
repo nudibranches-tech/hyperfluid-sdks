@@ -1,15 +1,13 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// A persisted authorization grant. Exactly one of `role_id` / `permission_id`
 /// is set (role-bundle grant vs fine-grained grant). The resource *type* is not
 /// stored: it is derived from each permission's family at projection time, so a
 /// grant can't drift from the permission it gates.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct Grant {
     /// Optional principal-attribute condition (JSONB), echoed verbatim.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub condition: Option<serde_json::Value>,
 
     /// `"allow"` | `"deny"`.
@@ -19,7 +17,6 @@ pub struct Grant {
 
     pub organization_id: uuid::Uuid,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub permission_id: Option<uuid::Uuid>,
 
     pub principal_id: uuid::Uuid,
@@ -32,20 +29,16 @@ pub struct Grant {
     /// exact uuid match on that resource's delete (and `scope_path` is that
     /// resource's exact path, never a wildcard). `None` = PATTERN tier: keyed
     /// only by `scope_path`. Never enters the OPA projection — GC/identity only.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub resource_uuid: Option<uuid::Uuid>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub role_id: Option<uuid::Uuid>,
 
     /// A path in the org's resource tree the grant is scoped to: exact, an
     /// ancestor folder (matches descendants), or a `*`-suffixed wildcard. `None`
     /// = org-wide. The enforcement key the OPA projection composes into an HRN.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub scope_path: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -72,5 +65,66 @@ impl Grant {
             scope_path: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for Grant {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("condition")?;
+        let field_1 = fields.required("effect")?;
+        let field_2 = fields.required("id")?;
+        let field_3 = fields.required("organization_id")?;
+        let field_4 = fields.optional("permission_id")?;
+        let field_5 = fields.required("principal_id")?;
+        let field_6 = fields.required("principal_type")?;
+        let field_7 = fields.optional("resource_uuid")?;
+        let field_8 = fields.optional("role_id")?;
+        let field_9 = fields.optional("scope_path")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            condition: field_0,
+            effect: field_1,
+            id: field_2,
+            organization_id: field_3,
+            permission_id: field_4,
+            principal_id: field_5,
+            principal_type: field_6,
+            resource_uuid: field_7,
+            role_id: field_8,
+            scope_path: field_9,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for Grant {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "condition", &self.condition)?;
+        out.put("effect", &self.effect)?;
+        out.put("id", &self.id)?;
+        out.put("organization_id", &self.organization_id)?;
+        crate::models::codec::put_some(out, "permission_id", &self.permission_id)?;
+        out.put("principal_id", &self.principal_id)?;
+        out.put("principal_type", &self.principal_type)?;
+        crate::models::codec::put_some(out, "resource_uuid", &self.resource_uuid)?;
+        crate::models::codec::put_some(out, "role_id", &self.role_id)?;
+        crate::models::codec::put_some(out, "scope_path", &self.scope_path)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for Grant {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for Grant {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

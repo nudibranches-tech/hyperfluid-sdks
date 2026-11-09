@@ -88,8 +88,8 @@ impl SuperDataAccessHandlers {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/data-docks/{data_dock_id}/data-access/effective",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_query_param("catalog", &catalog)
         .with_query_param("schema", &schema)
         .with_query_param("table", &table)

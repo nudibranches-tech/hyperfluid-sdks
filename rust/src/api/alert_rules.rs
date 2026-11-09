@@ -55,7 +55,7 @@ impl AlertRules {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/alerting/alertable-panels",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

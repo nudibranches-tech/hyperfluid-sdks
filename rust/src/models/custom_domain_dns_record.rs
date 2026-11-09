@@ -1,7 +1,6 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CustomDomainDnsRecord {
     /// Record name to create — the FQDN itself.
@@ -14,7 +13,6 @@ pub struct CustomDomainDnsRecord {
     pub value: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -32,5 +30,45 @@ impl CustomDomainDnsRecord {
             value: value.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for CustomDomainDnsRecord {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("name")?;
+        let field_1 = fields.required("record_type")?;
+        let field_2 = fields.required("value")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            name: field_0,
+            record_type: field_1,
+            value: field_2,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for CustomDomainDnsRecord {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("name", &self.name)?;
+        out.put("record_type", &self.record_type)?;
+        out.put("value", &self.value)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for CustomDomainDnsRecord {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for CustomDomainDnsRecord {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -1,10 +1,9 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// One proposed [`LinkType`], with its endpoints named by `api_name` (not
 /// `Uuid` — those don't exist yet) so it can only ever reference an object
 /// type present in the same proposal.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct ProposedLinkType {
     pub api_name: String,
 
@@ -13,23 +12,19 @@ pub struct ProposedLinkType {
     /// value is dropped, never trusted as-is.
     pub cardinality: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
 
     pub display_name: String,
 
     pub source_object_type: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub source_property: Option<String>,
 
     pub target_object_type: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub target_property: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -75,5 +70,60 @@ impl ProposedLinkType {
     pub fn target_property(mut self, target_property: impl Into<String>) -> Self {
         self.target_property = Some(target_property.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for ProposedLinkType {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("api_name")?;
+        let field_1 = fields.required("cardinality")?;
+        let field_2 = fields.optional("description")?;
+        let field_3 = fields.required("display_name")?;
+        let field_4 = fields.required("source_object_type")?;
+        let field_5 = fields.optional("source_property")?;
+        let field_6 = fields.required("target_object_type")?;
+        let field_7 = fields.optional("target_property")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            api_name: field_0,
+            cardinality: field_1,
+            description: field_2,
+            display_name: field_3,
+            source_object_type: field_4,
+            source_property: field_5,
+            target_object_type: field_6,
+            target_property: field_7,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ProposedLinkType {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("api_name", &self.api_name)?;
+        out.put("cardinality", &self.cardinality)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        out.put("display_name", &self.display_name)?;
+        out.put("source_object_type", &self.source_object_type)?;
+        crate::models::codec::put_some(out, "source_property", &self.source_property)?;
+        out.put("target_object_type", &self.target_object_type)?;
+        crate::models::codec::put_some(out, "target_property", &self.target_property)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ProposedLinkType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ProposedLinkType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -31,6 +31,18 @@ impl OcrProviderConfig {
     }
 }
 
+impl From<OcrProviderConfigMistralVariant> for OcrProviderConfig {
+    fn from(value: OcrProviderConfigMistralVariant) -> Self {
+        Self::Mistral(value)
+    }
+}
+
+impl From<OcrProviderConfigLocalVariant> for OcrProviderConfig {
+    fn from(value: OcrProviderConfigLocalVariant) -> Self {
+        Self::Local(value)
+    }
+}
+
 impl Serialize for OcrProviderConfig {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

@@ -250,8 +250,8 @@ impl IcebergOptimizeRuns {
             http::Method::GET,
             "/api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
-        .with_styled_path_param("run_id", &run_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
+        .with_styled_path_param("run_id", run_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -295,8 +295,8 @@ impl IcebergOptimizeRuns {
             http::Method::GET,
             "/api/v1/data-containers/{data_container_id}/optimize/runs/{run_id}/logs",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
-        .with_styled_path_param("run_id", &run_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
+        .with_styled_path_param("run_id", run_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_optional_query_param("search", search)
         .with_optional_query_param("search_mode", search_mode)

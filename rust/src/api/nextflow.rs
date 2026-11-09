@@ -56,8 +56,8 @@ impl Nextflow {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -77,8 +77,8 @@ impl Nextflow {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_nextflow_crd_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -98,8 +98,8 @@ impl Nextflow {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/nextflows/defaults",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -118,8 +118,8 @@ impl Nextflow {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -138,8 +138,8 @@ impl Nextflow {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -158,8 +158,8 @@ impl Nextflow {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -179,8 +179,8 @@ impl Nextflow {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
         .with_body_param(patch_nextflow_crd_request_body)
         .with_options(&self.options)
         .empty(&self.cfg)

@@ -40,6 +40,18 @@ impl UpdatePipelineConfigRequest {
     }
 }
 
+impl From<UpdatePipelineConfigRequestSharePointVariant> for UpdatePipelineConfigRequest {
+    fn from(value: UpdatePipelineConfigRequestSharePointVariant) -> Self {
+        Self::SharePoint(value)
+    }
+}
+
+impl From<UpdatePipelineConfigRequestGDriveVariant> for UpdatePipelineConfigRequest {
+    fn from(value: UpdatePipelineConfigRequestGDriveVariant) -> Self {
+        Self::GDrive(value)
+    }
+}
+
 impl Serialize for UpdatePipelineConfigRequest {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

@@ -39,6 +39,18 @@ impl GithubConnectionCredentialDto {
     }
 }
 
+impl From<GithubConnectionCredentialDtoPatVariant> for GithubConnectionCredentialDto {
+    fn from(value: GithubConnectionCredentialDtoPatVariant) -> Self {
+        Self::Pat(value)
+    }
+}
+
+impl From<GithubConnectionCredentialDtoGithubAppVariant> for GithubConnectionCredentialDto {
+    fn from(value: GithubConnectionCredentialDtoGithubAppVariant) -> Self {
+        Self::GithubApp(value)
+    }
+}
+
 impl Serialize for GithubConnectionCredentialDto {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

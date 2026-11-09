@@ -1,32 +1,26 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
     skill_registry_ref_dto::SkillRegistryRefDto,
     workstation_repository_input::WorkstationRepositoryInput,
 };
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct CreateDevWorkstationRequest {
     /// Repositories cloned alongside the primary one, each into its own directory
     /// under `/workspace`. Every entry must use the same `repo_provider` as the
     /// primary: one SCM credential covers the whole workstation.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub additional_repositories: Option<Vec<WorkstationRepositoryInput>>,
 
     /// Names of `EgressAllowlist` CRs (created via the harbor-scoped
     /// egress-allowlists API) this workstation may reach on top of
     /// `extra_fqdns`. Each must already exist in the harbor's workstation
     /// namespace.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub allowlists: Option<Vec<String>>,
 
     /// Egress allow-list profile: `default` | `restricted` | `extended`.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub egress_profile: Option<String>,
+    pub egress_profile: Option<Option<String>>,
 
     /// Extra FQDNs this workstation may reach, on top of the profile.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub extra_fqdns: Option<Vec<String>>,
 
     pub harbor_id: uuid::Uuid,
@@ -34,19 +28,16 @@ pub struct CreateDevWorkstationRequest {
     /// Provider-qualified opencode model id the agent defaults to, e.g.
     /// `<provider>/<model>`. When omitted,
     /// the workstation entrypoint's curated default for the provider applies.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub inference_model: Option<String>,
+    pub inference_model: Option<Option<String>>,
 
     /// Inference provider for the agent: `sapience` (in-cluster LLMaaS, default),
     /// `openrouter` (external), or `claude` (Claude Code as the workstation
     /// agent, Anthropic API). Omitted/empty falls back to `sapience`.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub inference_provider: Option<String>,
+    pub inference_provider: Option<Option<String>>,
 
     /// Managed external LLM providers the agent may reach (openrouter,
     /// anthropic, openai, gemini). Defaults to [openrouter] when omitted.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub llm_providers: Option<Vec<String>>,
+    pub llm_providers: Option<Option<Vec<String>>>,
 
     pub name: String,
 
@@ -59,30 +50,25 @@ pub struct CreateDevWorkstationRequest {
     /// under Kata (ADR-0019 amendment 2) — pass `false` to opt this workstation
     /// out. A template that declares it needs the runtime turns containers on
     /// regardless, since its image and setup script assume an engine.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub oci_enabled: Option<bool>,
+    pub oci_enabled: Option<Option<bool>>,
 
     /// Optional size of the Block PVC for the OCI store (e.g. "20Gi"). Defaults to
     /// "20Gi" when oci_enabled is true and size is unset. Only used when enabled.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub oci_store_size: Option<String>,
+    pub oci_store_size: Option<Option<String>>,
 
     /// Id of a Passe Partout secret of type `plaintext` holding the external
     /// provider API key (`sk-or-...` for OpenRouter, `sk-ant-...` for Claude).
     /// Required when `inference_provider` is `openrouter`; optional for
     /// `claude` (without it the user signs in interactively in the TUI).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub openrouter_key_secret_id: Option<uuid::Uuid>,
+    pub openrouter_key_secret_id: Option<Option<uuid::Uuid>>,
 
     /// SCM provider: `github` (external, default), `gitlab` (external) or
     /// `forgejo` (in-cluster forge). `gitlab` covers gitlab.com and a
     /// self-managed instance alike; which one is decided by the instance URL on
     /// the `scm_secret_id` credential, not here.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub repo_provider: Option<String>,
+    pub repo_provider: Option<Option<String>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub repo_ref: Option<String>,
+    pub repo_ref: Option<Option<String>>,
 
     pub repo_url: String,
 
@@ -91,14 +77,12 @@ pub struct CreateDevWorkstationRequest {
     /// that identifies a self-managed GitLab; omit for an in-cluster `forgejo`
     /// workstation — the operator mints a token from the owner's OIDC identity
     /// (ADR-0016 phase 2).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub scm_secret_id: Option<uuid::Uuid>,
+    pub scm_secret_id: Option<Option<uuid::Uuid>>,
 
     /// Id of a Hyperfluid Service-Account to authenticate hfctl with inside the
     /// workstation pod. When set, the operator resolves the SA credentials and
     /// mounts them at /run/secrets/hfctl/sa.json. Optional.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub service_account_id: Option<uuid::Uuid>,
+    pub service_account_id: Option<Option<uuid::Uuid>>,
 
     /// Skill registries to attach (ADR-0039), by name + scope. Harbor-scoped
     /// entries must already exist in this harbor; platform ones are the stock
@@ -108,24 +92,20 @@ pub struct CreateDevWorkstationRequest {
     /// platform essentials registry and any `auto_attach` harbor registry) is
     /// console policy applied by the caller, never a default filled in here.
     /// Capped at `MAX_SKILL_REGISTRIES_PER_WORKSTATION`.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub skill_registries: Option<Vec<SkillRegistryRefDto>>,
 
     /// CRD name of a [`WorkstationTemplate`] to resolve as the workstation's
     /// environment (ADR-0015). When set, the template is resolved at create time
     /// and the resulting base image + setup script are embedded in the CR spec.
     /// When absent, the workstation uses the platform default base, no extra setup.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub template_ref: Option<String>,
+    pub template_ref: Option<Option<String>>,
 
     /// Template version to pin. When set alongside `template_ref`, the resolve
     /// step checks that the template's version matches this value. When absent,
     /// the current version is used and recorded.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub template_version: Option<String>,
+    pub template_version: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -182,7 +162,14 @@ impl CreateDevWorkstationRequest {
     /// Sets `egress_profile`.
     #[must_use]
     pub fn egress_profile(mut self, egress_profile: impl Into<String>) -> Self {
-        self.egress_profile = Some(egress_profile.into());
+        self.egress_profile = Some(Some(egress_profile.into()));
+        self
+    }
+
+    /// Sends `egress_profile` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_egress_profile(mut self) -> Self {
+        self.egress_profile = Some(None);
         self
     }
 
@@ -196,35 +183,70 @@ impl CreateDevWorkstationRequest {
     /// Sets `inference_model`.
     #[must_use]
     pub fn inference_model(mut self, inference_model: impl Into<String>) -> Self {
-        self.inference_model = Some(inference_model.into());
+        self.inference_model = Some(Some(inference_model.into()));
+        self
+    }
+
+    /// Sends `inference_model` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_inference_model(mut self) -> Self {
+        self.inference_model = Some(None);
         self
     }
 
     /// Sets `inference_provider`.
     #[must_use]
     pub fn inference_provider(mut self, inference_provider: impl Into<String>) -> Self {
-        self.inference_provider = Some(inference_provider.into());
+        self.inference_provider = Some(Some(inference_provider.into()));
+        self
+    }
+
+    /// Sends `inference_provider` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_inference_provider(mut self) -> Self {
+        self.inference_provider = Some(None);
         self
     }
 
     /// Sets `llm_providers`.
     #[must_use]
     pub fn llm_providers(mut self, llm_providers: impl Into<Vec<String>>) -> Self {
-        self.llm_providers = Some(llm_providers.into());
+        self.llm_providers = Some(Some(llm_providers.into()));
+        self
+    }
+
+    /// Sends `llm_providers` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_llm_providers(mut self) -> Self {
+        self.llm_providers = Some(None);
         self
     }
 
     /// Sets `oci_enabled`.
     #[must_use]
     pub fn oci_enabled(mut self, oci_enabled: impl Into<bool>) -> Self {
-        self.oci_enabled = Some(oci_enabled.into());
+        self.oci_enabled = Some(Some(oci_enabled.into()));
+        self
+    }
+
+    /// Sends `oci_enabled` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_oci_enabled(mut self) -> Self {
+        self.oci_enabled = Some(None);
         self
     }
 
     /// Sets `oci_store_size`.
     #[must_use]
     pub fn oci_store_size(mut self, oci_store_size: impl Into<String>) -> Self {
-        self.oci_store_size = Some(oci_store_size.into());
+        self.oci_store_size = Some(Some(oci_store_size.into()));
+        self
+    }
+
+    /// Sends `oci_store_size` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_oci_store_size(mut self) -> Self {
+        self.oci_store_size = Some(None);
         self
     }
 
@@ -234,35 +256,70 @@ impl CreateDevWorkstationRequest {
         mut self,
         openrouter_key_secret_id: impl Into<uuid::Uuid>,
     ) -> Self {
-        self.openrouter_key_secret_id = Some(openrouter_key_secret_id.into());
+        self.openrouter_key_secret_id = Some(Some(openrouter_key_secret_id.into()));
+        self
+    }
+
+    /// Sends `openrouter_key_secret_id` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_openrouter_key_secret_id(mut self) -> Self {
+        self.openrouter_key_secret_id = Some(None);
         self
     }
 
     /// Sets `repo_provider`.
     #[must_use]
     pub fn repo_provider(mut self, repo_provider: impl Into<String>) -> Self {
-        self.repo_provider = Some(repo_provider.into());
+        self.repo_provider = Some(Some(repo_provider.into()));
+        self
+    }
+
+    /// Sends `repo_provider` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_repo_provider(mut self) -> Self {
+        self.repo_provider = Some(None);
         self
     }
 
     /// Sets `repo_ref`.
     #[must_use]
     pub fn repo_ref(mut self, repo_ref: impl Into<String>) -> Self {
-        self.repo_ref = Some(repo_ref.into());
+        self.repo_ref = Some(Some(repo_ref.into()));
+        self
+    }
+
+    /// Sends `repo_ref` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_repo_ref(mut self) -> Self {
+        self.repo_ref = Some(None);
         self
     }
 
     /// Sets `scm_secret_id`.
     #[must_use]
     pub fn scm_secret_id(mut self, scm_secret_id: impl Into<uuid::Uuid>) -> Self {
-        self.scm_secret_id = Some(scm_secret_id.into());
+        self.scm_secret_id = Some(Some(scm_secret_id.into()));
+        self
+    }
+
+    /// Sends `scm_secret_id` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_scm_secret_id(mut self) -> Self {
+        self.scm_secret_id = Some(None);
         self
     }
 
     /// Sets `service_account_id`.
     #[must_use]
     pub fn service_account_id(mut self, service_account_id: impl Into<uuid::Uuid>) -> Self {
-        self.service_account_id = Some(service_account_id.into());
+        self.service_account_id = Some(Some(service_account_id.into()));
+        self
+    }
+
+    /// Sends `service_account_id` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_service_account_id(mut self) -> Self {
+        self.service_account_id = Some(None);
         self
     }
 
@@ -279,14 +336,127 @@ impl CreateDevWorkstationRequest {
     /// Sets `template_ref`.
     #[must_use]
     pub fn template_ref(mut self, template_ref: impl Into<String>) -> Self {
-        self.template_ref = Some(template_ref.into());
+        self.template_ref = Some(Some(template_ref.into()));
+        self
+    }
+
+    /// Sends `template_ref` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_template_ref(mut self) -> Self {
+        self.template_ref = Some(None);
         self
     }
 
     /// Sets `template_version`.
     #[must_use]
     pub fn template_version(mut self, template_version: impl Into<String>) -> Self {
-        self.template_version = Some(template_version.into());
+        self.template_version = Some(Some(template_version.into()));
         self
+    }
+
+    /// Sends `template_version` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_template_version(mut self) -> Self {
+        self.template_version = Some(None);
+        self
+    }
+}
+
+impl crate::models::codec::Decode for CreateDevWorkstationRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("additional_repositories")?;
+        let field_1 = fields.optional("allowlists")?;
+        let field_2 = fields.nullable("egress_profile")?;
+        let field_3 = fields.optional("extra_fqdns")?;
+        let field_4 = fields.required("harbor_id")?;
+        let field_5 = fields.nullable("inference_model")?;
+        let field_6 = fields.nullable("inference_provider")?;
+        let field_7 = fields.nullable("llm_providers")?;
+        let field_8 = fields.required("name")?;
+        let field_9 = fields.nullable("oci_enabled")?;
+        let field_10 = fields.nullable("oci_store_size")?;
+        let field_11 = fields.nullable("openrouter_key_secret_id")?;
+        let field_12 = fields.nullable("repo_provider")?;
+        let field_13 = fields.nullable("repo_ref")?;
+        let field_14 = fields.required("repo_url")?;
+        let field_15 = fields.nullable("scm_secret_id")?;
+        let field_16 = fields.nullable("service_account_id")?;
+        let field_17 = fields.optional("skill_registries")?;
+        let field_18 = fields.nullable("template_ref")?;
+        let field_19 = fields.nullable("template_version")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            additional_repositories: field_0,
+            allowlists: field_1,
+            egress_profile: field_2,
+            extra_fqdns: field_3,
+            harbor_id: field_4,
+            inference_model: field_5,
+            inference_provider: field_6,
+            llm_providers: field_7,
+            name: field_8,
+            oci_enabled: field_9,
+            oci_store_size: field_10,
+            openrouter_key_secret_id: field_11,
+            repo_provider: field_12,
+            repo_ref: field_13,
+            repo_url: field_14,
+            scm_secret_id: field_15,
+            service_account_id: field_16,
+            skill_registries: field_17,
+            template_ref: field_18,
+            template_version: field_19,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for CreateDevWorkstationRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(
+            out,
+            "additional_repositories",
+            &self.additional_repositories,
+        )?;
+        crate::models::codec::put_some(out, "allowlists", &self.allowlists)?;
+        crate::models::codec::put_some(out, "egress_profile", &self.egress_profile)?;
+        crate::models::codec::put_some(out, "extra_fqdns", &self.extra_fqdns)?;
+        out.put("harbor_id", &self.harbor_id)?;
+        crate::models::codec::put_some(out, "inference_model", &self.inference_model)?;
+        crate::models::codec::put_some(out, "inference_provider", &self.inference_provider)?;
+        crate::models::codec::put_some(out, "llm_providers", &self.llm_providers)?;
+        out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "oci_enabled", &self.oci_enabled)?;
+        crate::models::codec::put_some(out, "oci_store_size", &self.oci_store_size)?;
+        crate::models::codec::put_some(
+            out,
+            "openrouter_key_secret_id",
+            &self.openrouter_key_secret_id,
+        )?;
+        crate::models::codec::put_some(out, "repo_provider", &self.repo_provider)?;
+        crate::models::codec::put_some(out, "repo_ref", &self.repo_ref)?;
+        out.put("repo_url", &self.repo_url)?;
+        crate::models::codec::put_some(out, "scm_secret_id", &self.scm_secret_id)?;
+        crate::models::codec::put_some(out, "service_account_id", &self.service_account_id)?;
+        crate::models::codec::put_some(out, "skill_registries", &self.skill_registries)?;
+        crate::models::codec::put_some(out, "template_ref", &self.template_ref)?;
+        crate::models::codec::put_some(out, "template_version", &self.template_version)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for CreateDevWorkstationRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for CreateDevWorkstationRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

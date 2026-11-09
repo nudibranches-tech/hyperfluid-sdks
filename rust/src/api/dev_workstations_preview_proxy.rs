@@ -50,8 +50,8 @@ impl DevWorkstationsPreviewProxy {
             http::Method::POST,
             "/api/dev/workstations/{id}/preview-authorize/{port}",
         )
-        .with_styled_path_param("id", &id, "simple", false)
-        .with_styled_path_param("port", &port, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
+        .with_styled_path_param("port", port, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

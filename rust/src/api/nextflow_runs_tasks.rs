@@ -81,9 +81,9 @@ impl NextflowRunsTasks {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
-        .with_styled_path_param("run_id", &run_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
+        .with_styled_path_param("run_id", run_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -105,9 +105,9 @@ impl NextflowRunsTasks {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/nextflows/{nextflow_id}/runs/{run_id}/tasks/{pod_name}/logs")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("nextflow_id", &nextflow_id, "simple", false)
-            .with_styled_path_param("run_id", &run_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("nextflow_id", nextflow_id, "simple", false)
+            .with_styled_path_param("run_id", run_id, "simple", false)
             .with_path_param("pod_name", pod_name)
             .with_optional_query_param("tail_lines", tail_lines)
             .with_options(&self.options)

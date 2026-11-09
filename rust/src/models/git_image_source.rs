@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
     git_provider::GitProvider, git_ref::GitRef, secret_manager_ref::SecretManagerRef,
     sync_policy::SyncPolicy,
@@ -10,43 +8,36 @@ use super::{
 ///
 /// Every optional field is a platform default when absent, resolved at
 /// reconcile and never written into the spec.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct GitImageSource {
     /// API base URL of a self-hosted provider (GitHub Enterprise, self-managed
     /// GitLab, external Forgejo). Absent means the provider's public host, or
     /// the organization's own Forgejo.
-    #[serde(rename = "baseUrl", skip_serializing_if = "Option::is_none")]
     pub base_url: Option<String>,
 
     /// Key of the `[containers.<key>]` entry this app reads. Absent means the
     /// ContainerApp's name.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub container: Option<String>,
 
     pub credential: SecretManagerRef,
 
     /// Seconds between two checks, at least 300. Absent means 300.
-    #[serde(rename = "intervalSeconds", skip_serializing_if = "Option::is_none")]
     pub interval_seconds: Option<i32>,
 
     /// Path of the file in the repository. Absent means `hyperfluid.toml`.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
 
     pub provider: GitProvider,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub r#ref: Option<GitRef>,
 
     /// Repository path on the provider, e.g. `acme/orders-api` (GitLab: the
     /// full group path).
     pub repository: String,
 
-    #[serde(rename = "syncPolicy", skip_serializing_if = "Option::is_none")]
     pub sync_policy: Option<SyncPolicy>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -55,7 +46,7 @@ impl GitImageSource {
     #[must_use]
     pub fn new(
         credential: SecretManagerRef,
-        provider: GitProvider,
+        provider: impl Into<GitProvider>,
         repository: impl Into<String>,
     ) -> Self {
         Self {
@@ -64,7 +55,7 @@ impl GitImageSource {
             credential,
             interval_seconds: None,
             path: None,
-            provider,
+            provider: provider.into(),
             r#ref: None,
             repository: repository.into(),
             sync_policy: None,
@@ -112,5 +103,63 @@ impl GitImageSource {
     pub fn sync_policy(mut self, sync_policy: impl Into<SyncPolicy>) -> Self {
         self.sync_policy = Some(sync_policy.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for GitImageSource {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("baseUrl")?;
+        let field_1 = fields.optional("container")?;
+        let field_2 = fields.required("credential")?;
+        let field_3 = fields.optional("intervalSeconds")?;
+        let field_4 = fields.optional("path")?;
+        let field_5 = fields.required("provider")?;
+        let field_6 = fields.optional("ref")?;
+        let field_7 = fields.required("repository")?;
+        let field_8 = fields.optional("syncPolicy")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            base_url: field_0,
+            container: field_1,
+            credential: field_2,
+            interval_seconds: field_3,
+            path: field_4,
+            provider: field_5,
+            r#ref: field_6,
+            repository: field_7,
+            sync_policy: field_8,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for GitImageSource {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "baseUrl", &self.base_url)?;
+        crate::models::codec::put_some(out, "container", &self.container)?;
+        out.put("credential", &self.credential)?;
+        crate::models::codec::put_some(out, "intervalSeconds", &self.interval_seconds)?;
+        crate::models::codec::put_some(out, "path", &self.path)?;
+        out.put("provider", &self.provider)?;
+        crate::models::codec::put_some(out, "ref", &self.r#ref)?;
+        out.put("repository", &self.repository)?;
+        crate::models::codec::put_some(out, "syncPolicy", &self.sync_policy)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for GitImageSource {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for GitImageSource {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

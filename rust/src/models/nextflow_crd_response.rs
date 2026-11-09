@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
     nextflow_crd_status_response::NextflowCrdStatusResponse,
     nextflow_egress_request::NextflowEgressRequest, nextflow_head_request::NextflowHeadRequest,
@@ -10,7 +8,7 @@ use super::{
 
 /// The live `Nextflow` CRD spec (source of truth in K8s) plus the
 /// operator-owned `status`.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct NextflowCrdResponse {
     pub buckets: Vec<String>,
@@ -18,28 +16,21 @@ pub struct NextflowCrdResponse {
     /// Nextflow config text applied to every run; empty = none set.
     pub config: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub egress: Option<NextflowEgressRequest>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub head: Option<NextflowHeadRequest>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub runtime_image: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub scm: Option<NextflowScmRequest>,
 
     pub status: NextflowCrdStatusResponse,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub storage: Option<NextflowStorageRequest>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub task_quota: Option<NextflowTaskQuotaRequest>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -63,5 +54,63 @@ impl NextflowCrdResponse {
             task_quota: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for NextflowCrdResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("buckets")?;
+        let field_1 = fields.required("config")?;
+        let field_2 = fields.optional("egress")?;
+        let field_3 = fields.optional("head")?;
+        let field_4 = fields.optional("runtime_image")?;
+        let field_5 = fields.optional("scm")?;
+        let field_6 = fields.required("status")?;
+        let field_7 = fields.optional("storage")?;
+        let field_8 = fields.optional("task_quota")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            buckets: field_0,
+            config: field_1,
+            egress: field_2,
+            head: field_3,
+            runtime_image: field_4,
+            scm: field_5,
+            status: field_6,
+            storage: field_7,
+            task_quota: field_8,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for NextflowCrdResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("buckets", &self.buckets)?;
+        out.put("config", &self.config)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
+        crate::models::codec::put_some(out, "head", &self.head)?;
+        crate::models::codec::put_some(out, "runtime_image", &self.runtime_image)?;
+        crate::models::codec::put_some(out, "scm", &self.scm)?;
+        out.put("status", &self.status)?;
+        crate::models::codec::put_some(out, "storage", &self.storage)?;
+        crate::models::codec::put_some(out, "task_quota", &self.task_quota)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for NextflowCrdResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for NextflowCrdResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

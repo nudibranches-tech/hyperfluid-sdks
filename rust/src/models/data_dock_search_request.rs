@@ -1,10 +1,9 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Curated request: the Bifrost hybrid-search knobs (fusion strategy,
 /// per-leg candidate limits, precomputed vectors, column weights) stay behind
 /// server-side defaults; callers say what to search, where, and how much.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct DataDockSearchRequest {
     /// Catalog containing the table.
     pub catalog: String,
@@ -13,8 +12,7 @@ pub struct DataDockSearchRequest {
     pub columns: Vec<String>,
 
     /// Final number of results (default 20, max 100).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub limit: Option<i32>,
+    pub limit: Option<Option<i32>>,
 
     /// Optional byte budget for the returned records. Whole records are dropped from
     /// the tail of the ranking until the set fits, while `total` keeps reporting how
@@ -26,8 +24,7 @@ pub struct DataDockSearchRequest {
     /// consumer — how much context it has — rather than to the data (#3234).
     ///
     /// Omit it for the previous behaviour: unbounded, however large the documents are.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub max_bytes: Option<i64>,
+    pub max_bytes: Option<Option<i64>>,
 
     /// Text to search for; used for both keyword (BM25) and semantic legs.
     pub query: String,
@@ -39,7 +36,6 @@ pub struct DataDockSearchRequest {
     pub table: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -68,14 +64,80 @@ impl DataDockSearchRequest {
     /// Sets `limit`.
     #[must_use]
     pub fn limit(mut self, limit: impl Into<i32>) -> Self {
-        self.limit = Some(limit.into());
+        self.limit = Some(Some(limit.into()));
+        self
+    }
+
+    /// Sends `limit` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_limit(mut self) -> Self {
+        self.limit = Some(None);
         self
     }
 
     /// Sets `max_bytes`.
     #[must_use]
     pub fn max_bytes(mut self, max_bytes: impl Into<i64>) -> Self {
-        self.max_bytes = Some(max_bytes.into());
+        self.max_bytes = Some(Some(max_bytes.into()));
         self
+    }
+
+    /// Sends `max_bytes` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_max_bytes(mut self) -> Self {
+        self.max_bytes = Some(None);
+        self
+    }
+}
+
+impl crate::models::codec::Decode for DataDockSearchRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("catalog")?;
+        let field_1 = fields.required("columns")?;
+        let field_2 = fields.nullable("limit")?;
+        let field_3 = fields.nullable("max_bytes")?;
+        let field_4 = fields.required("query")?;
+        let field_5 = fields.required("schema")?;
+        let field_6 = fields.required("table")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            catalog: field_0,
+            columns: field_1,
+            limit: field_2,
+            max_bytes: field_3,
+            query: field_4,
+            schema: field_5,
+            table: field_6,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for DataDockSearchRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("catalog", &self.catalog)?;
+        out.put("columns", &self.columns)?;
+        crate::models::codec::put_some(out, "limit", &self.limit)?;
+        crate::models::codec::put_some(out, "max_bytes", &self.max_bytes)?;
+        out.put("query", &self.query)?;
+        out.put("schema", &self.schema)?;
+        out.put("table", &self.table)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for DataDockSearchRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for DataDockSearchRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

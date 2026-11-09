@@ -1,17 +1,13 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Head pod sizing. `None` fields resolve to the platform default.
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct NextflowHeadRequest {
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub cpu: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub memory: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -38,5 +34,42 @@ impl NextflowHeadRequest {
     pub fn memory(mut self, memory: impl Into<String>) -> Self {
         self.memory = Some(memory.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for NextflowHeadRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("cpu")?;
+        let field_1 = fields.optional("memory")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            cpu: field_0,
+            memory: field_1,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for NextflowHeadRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "cpu", &self.cpu)?;
+        crate::models::codec::put_some(out, "memory", &self.memory)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for NextflowHeadRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for NextflowHeadRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

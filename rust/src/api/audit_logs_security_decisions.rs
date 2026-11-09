@@ -229,7 +229,7 @@ impl AuditLogsSecurityDecisions {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/audit-logs/security-decisions",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("user_id", user_id)
         .with_optional_query_param("data_dock_id", data_dock_id)
         .with_optional_query_param("resource_path", resource_path)
@@ -295,7 +295,7 @@ impl AuditLogsSecurityDecisions {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/audit-logs/security-decisions/summary",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_query_param("from", &from)
         .with_query_param("to", &to)
         .with_options(&self.options)

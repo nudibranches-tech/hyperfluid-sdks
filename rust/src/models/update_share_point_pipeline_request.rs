@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::update_share_point_source_config::UpdateSharePointSourceConfig;
 
 /// Update a SharePoint connector's settings without recreating the pipeline.
@@ -20,7 +18,7 @@ use super::update_share_point_source_config::UpdateSharePointSourceConfig;
 /// namespace, which is not a field update. Extraction is a structural change
 /// (new steps, new Trino connections), not a value swap, so it stays
 /// read-only from this endpoint too.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct UpdateSharePointPipelineRequest {
     /// HFBucket CRD name (must be Ready). The destination is resolved in the
@@ -28,7 +26,6 @@ pub struct UpdateSharePointPipelineRequest {
     pub bucket_name: String,
 
     /// Optional prefix path within the destination bucket
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub destination_prefix: Option<String>,
 
     /// New cron expression or `"one_off"`. Omit to leave the schedule
@@ -38,13 +35,11 @@ pub struct UpdateSharePointPipelineRequest {
     /// Kubernetes `Job` for a `CronJob` (or back), which the operator does
     /// not do to a live pipeline. Delete and recreate the connector to change
     /// that.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub schedule: Option<String>,
 
     pub source: UpdateSharePointSourceConfig,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -59,5 +54,48 @@ impl UpdateSharePointPipelineRequest {
             source,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for UpdateSharePointPipelineRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("bucket_name")?;
+        let field_1 = fields.optional("destination_prefix")?;
+        let field_2 = fields.optional("schedule")?;
+        let field_3 = fields.required("source")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            bucket_name: field_0,
+            destination_prefix: field_1,
+            schedule: field_2,
+            source: field_3,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for UpdateSharePointPipelineRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("bucket_name", &self.bucket_name)?;
+        crate::models::codec::put_some(out, "destination_prefix", &self.destination_prefix)?;
+        crate::models::codec::put_some(out, "schedule", &self.schedule)?;
+        out.put("source", &self.source)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for UpdateSharePointPipelineRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for UpdateSharePointPipelineRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

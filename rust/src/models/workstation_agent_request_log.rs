@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::agent_request_kind::AgentRequestKind;
 
 /// Audit payload for a request made of the agent inside a dev workstation.
@@ -9,11 +7,10 @@ use super::agent_request_kind::AgentRequestKind;
 /// correlate and no password prompt to protect against: this text was typed
 /// into a chat box and sent to a third-party model, so recording it discloses
 /// nothing to the organization that the model provider was not already given.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct WorkstationAgentRequestLog {
     /// opencode agent/mode the turn ran under (`build`, `plan`…).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub agent: Option<String>,
 
     /// Images attached to the turn. The count is audit signal; the bytes are
@@ -29,7 +26,6 @@ pub struct WorkstationAgentRequestLog {
     pub kind: AgentRequestKind,
 
     /// `providerID/modelID` the turn was sent to.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
 
     /// Also `resource_id`, so the audit-log API's existing
@@ -38,7 +34,6 @@ pub struct WorkstationAgentRequestLog {
 
     /// opencode session the turn belongs to. `None` for a request that is not
     /// session-scoped.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub session_id: Option<String>,
 
     pub workstation_id: uuid::Uuid,
@@ -46,7 +41,6 @@ pub struct WorkstationAgentRequestLog {
     pub workstation_name: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -57,7 +51,7 @@ impl WorkstationAgentRequestLog {
         attachment_count: i32,
         content: impl Into<String>,
         content_truncated: bool,
-        kind: AgentRequestKind,
+        kind: impl Into<AgentRequestKind>,
         resource_id: impl Into<String>,
         workstation_id: uuid::Uuid,
         workstation_name: impl Into<String>,
@@ -67,7 +61,7 @@ impl WorkstationAgentRequestLog {
             attachment_count,
             content: content.into(),
             content_truncated,
-            kind,
+            kind: kind.into(),
             model: None,
             resource_id: resource_id.into(),
             session_id: None,
@@ -75,5 +69,66 @@ impl WorkstationAgentRequestLog {
             workstation_name: workstation_name.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for WorkstationAgentRequestLog {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("agent")?;
+        let field_1 = fields.required("attachment_count")?;
+        let field_2 = fields.required("content")?;
+        let field_3 = fields.required("content_truncated")?;
+        let field_4 = fields.required("kind")?;
+        let field_5 = fields.optional("model")?;
+        let field_6 = fields.required("resource_id")?;
+        let field_7 = fields.optional("session_id")?;
+        let field_8 = fields.required("workstation_id")?;
+        let field_9 = fields.required("workstation_name")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            agent: field_0,
+            attachment_count: field_1,
+            content: field_2,
+            content_truncated: field_3,
+            kind: field_4,
+            model: field_5,
+            resource_id: field_6,
+            session_id: field_7,
+            workstation_id: field_8,
+            workstation_name: field_9,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for WorkstationAgentRequestLog {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "agent", &self.agent)?;
+        out.put("attachment_count", &self.attachment_count)?;
+        out.put("content", &self.content)?;
+        out.put("content_truncated", &self.content_truncated)?;
+        out.put("kind", &self.kind)?;
+        crate::models::codec::put_some(out, "model", &self.model)?;
+        out.put("resource_id", &self.resource_id)?;
+        crate::models::codec::put_some(out, "session_id", &self.session_id)?;
+        out.put("workstation_id", &self.workstation_id)?;
+        out.put("workstation_name", &self.workstation_name)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for WorkstationAgentRequestLog {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for WorkstationAgentRequestLog {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

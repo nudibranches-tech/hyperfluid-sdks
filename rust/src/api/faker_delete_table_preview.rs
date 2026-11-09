@@ -50,8 +50,8 @@ impl FakerDeleteTablePreview {
             http::Method::GET,
             "/api/v1/data-containers/faker/{data_container_id}/tables/{table_id}/delete-preview",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
-        .with_styled_path_param("table_id", &table_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
+        .with_styled_path_param("table_id", table_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

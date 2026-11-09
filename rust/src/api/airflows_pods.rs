@@ -116,8 +116,8 @@ impl AirflowsPods {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/airflows/{instance_id}/pods",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -144,8 +144,8 @@ impl AirflowsPods {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/airflows/{instance_id}/pods/{pod_name}/logs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_path_param("pod_name", pod_name)
         .with_optional_query_param("tail_lines", tail_lines)
         .with_optional_query_param("previous", previous)

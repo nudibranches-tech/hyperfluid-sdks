@@ -65,7 +65,7 @@ impl IcebergHealthScanApi {
             http::Method::POST,
             "/api/v1/data-containers/{data_container_id}/health/scan",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -85,7 +85,7 @@ impl IcebergHealthScanApi {
             http::Method::GET,
             "/api/v1/data-containers/{data_container_id}/health/scan/latest",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_options(&self.options)
         .json_or_none(&self.cfg)
     }

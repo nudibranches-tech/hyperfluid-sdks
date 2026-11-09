@@ -87,7 +87,7 @@ impl Dashboards {
         let DashboardsListOptions { container_app_id } = options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/harbors/{harbor_id}/dashboards")
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_optional_query_param("container_app_id", container_app_id)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -104,7 +104,7 @@ impl Dashboards {
         create_dashboard_request: crate::models::CreateDashboardRequest,
     ) -> crate::api::Call<crate::models::Dashboard> {
         crate::request::Request::new(http::Method::POST, "/api/v1/harbors/{harbor_id}/dashboards")
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_body_param(create_dashboard_request)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -128,7 +128,7 @@ impl Dashboards {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/dashboards/copilot",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(copilot_generate_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -147,7 +147,7 @@ impl Dashboards {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/dashboards/trash",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -166,8 +166,8 @@ impl Dashboards {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("dashboard_id", &dashboard_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("dashboard_id", dashboard_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -187,8 +187,8 @@ impl Dashboards {
             http::Method::PUT,
             "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("dashboard_id", &dashboard_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("dashboard_id", dashboard_id, "simple", false)
         .with_body_param(update_dashboard_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -204,8 +204,8 @@ impl Dashboards {
             http::Method::DELETE,
             "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("dashboard_id", &dashboard_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("dashboard_id", dashboard_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -225,8 +225,8 @@ impl Dashboards {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/duplicate",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("dashboard_id", &dashboard_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("dashboard_id", dashboard_id, "simple", false)
         .with_body_param(duplicate_dashboard_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -246,8 +246,8 @@ impl Dashboards {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/health",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("dashboard_id", &dashboard_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("dashboard_id", dashboard_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -266,8 +266,8 @@ impl Dashboards {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/restore",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("dashboard_id", &dashboard_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("dashboard_id", dashboard_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -287,8 +287,8 @@ impl Dashboards {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/transfer",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("dashboard_id", &dashboard_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("dashboard_id", dashboard_id, "simple", false)
         .with_body_param(transfer_dashboard_request)
         .with_options(&self.options)
         .json(&self.cfg)

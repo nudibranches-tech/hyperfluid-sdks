@@ -46,7 +46,7 @@ impl DevWorkstationsRepositories {
         id: uuid::Uuid,
     ) -> crate::api::Call<Vec<crate::models::WorkstationRepositoryResponse>> {
         crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/repositories")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -65,7 +65,7 @@ impl DevWorkstationsRepositories {
             http::Method::POST,
             "/api/dev/workstations/{id}/repositories",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_body_param(workstation_repository_input)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -85,8 +85,8 @@ impl DevWorkstationsRepositories {
             http::Method::DELETE,
             "/api/dev/workstations/{id}/repositories/{repo_id}",
         )
-        .with_styled_path_param("id", &id, "simple", false)
-        .with_styled_path_param("repo_id", &repo_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
+        .with_styled_path_param("repo_id", repo_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

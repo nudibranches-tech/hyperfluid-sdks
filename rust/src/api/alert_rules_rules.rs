@@ -49,7 +49,7 @@ impl AlertRulesRules {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/alerting/rules",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -68,7 +68,7 @@ impl AlertRulesRules {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/alerting/rules",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(alert_rule_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -89,8 +89,8 @@ impl AlertRulesRules {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/alerting/rules/{rule_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("rule_id", &rule_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("rule_id", rule_id, "simple", false)
         .with_body_param(alert_rule_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -106,8 +106,8 @@ impl AlertRulesRules {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/alerting/rules/{rule_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("rule_id", &rule_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("rule_id", rule_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

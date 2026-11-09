@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
     autoscaling_spec::AutoscalingSpec, bucket_ref_spec_response::BucketRefSpecResponse,
     container_app_metrics::ContainerAppMetrics,
@@ -13,19 +11,16 @@ use super::{
     secret_ref_spec_response::SecretRefSpecResponse,
 };
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ContainerAppCrdSpecResponse {
     /// With `image_source`: whether the default "Git sync failed" alert rule
     /// is wanted.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub alert_on_sync_failure: Option<bool>,
 
     /// Main container arguments override. Empty = the image's CMD.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub args: Option<Vec<String>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub autoscaling: Option<AutoscalingSpec>,
 
     /// The free burst above the sold envelope, in millicores
@@ -34,19 +29,15 @@ pub struct ContainerAppCrdSpecResponse {
     /// would be undefined for a `resource_tier: null` app. `None` when the spec
     /// renders no explicit CPU limit (nothing to compute a ceiling from) or failed
     /// to parse.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub bonus_cpu_millis: Option<i64>,
 
     pub bucket_refs: Vec<BucketRefSpecResponse>,
 
     /// Main container entrypoint override. Empty = the image's ENTRYPOINT.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub command: Option<Vec<String>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub cpu_limit: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub cpu_request: Option<String>,
 
     pub custom_domains: Vec<CustomDomainResponse>,
@@ -60,7 +51,6 @@ pub struct ContainerAppCrdSpecResponse {
     /// doesn't match any tier on the table exactly) — self-sufficient for the detail
     /// screen so it never has to invent a sold number from the catalog (#3631).
     /// `None` only when the live spec itself failed to parse.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub entitlement_cpu_millis: Option<i64>,
 
     pub env: Vec<EnvVarSpecResponse>,
@@ -71,24 +61,19 @@ pub struct ContainerAppCrdSpecResponse {
 
     pub file_mounts: Vec<FileMountResponse>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub health_check_path: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub health_check_port: Option<i32>,
 
     /// Digest the main image is pinned to, when there is one.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub image_digest: Option<String>,
 
     pub image_pull_secrets: Vec<String>,
 
     pub image_repository: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub image_source: Option<ImageSource>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub image_source_status: Option<ImageSourceStatus>,
 
     pub image_tag: String,
@@ -97,10 +82,8 @@ pub struct ContainerAppCrdSpecResponse {
     /// container starts. Defaults to empty so a newer hfctl (or any other
     /// generated client) talking to a server that predates this field does
     /// not fail to deserialize the response.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub init_containers: Option<Vec<InitContainerResponse>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub memory_limit: Option<String>,
 
     /// `memory_limit` as exact bytes — the ceiling a replica is killed at.
@@ -109,10 +92,8 @@ pub struct ContainerAppCrdSpecResponse {
     /// would only make the pod evictable under pressure); reported separately
     /// so a spec where the two do differ is shown as it is. `None` when the
     /// spec declares no memory limit or the quantity failed to parse.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub memory_limit_bytes: Option<i64>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub memory_request: Option<String>,
 
     /// `memory_request` as exact bytes — what this replica is guaranteed, and
@@ -122,10 +103,8 @@ pub struct ContainerAppCrdSpecResponse {
     /// the metric's own unit instead of as a `"256Mi"` string the frontend
     /// would have to parse. `None` when the spec declares no memory request
     /// or the quantity failed to parse.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub memory_request_bytes: Option<i64>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub metrics: Option<ContainerAppMetrics>,
 
     pub persistence: Vec<PersistenceResponse>,
@@ -133,7 +112,6 @@ pub struct ContainerAppCrdSpecResponse {
     /// **Deprecated — read `ports`.** The primary port, or the raw
     /// `network.port` for an app that predates `ports`. `null` once neither
     /// exists — a raw TCP/UDP app has no port to single out.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub port: Option<i32>,
 
     /// Every port the app publishes, with the deprecated single-`port` form
@@ -145,7 +123,6 @@ pub struct ContainerAppCrdSpecResponse {
 
     pub resource_mode: ResourceMode,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub resource_tier: Option<ResourceTier>,
 
     /// Opaque concurrency token for this object's **spec**, to be round-tripped
@@ -164,7 +141,6 @@ pub struct ContainerAppCrdSpecResponse {
     /// value as opaque.
     pub resource_version: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub rightsizing: Option<RightsizingSuggestionResponse>,
 
     pub secret_refs: Vec<SecretRefSpecResponse>,
@@ -178,7 +154,6 @@ pub struct ContainerAppCrdSpecResponse {
     pub tag_is_floating: bool,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -198,7 +173,7 @@ impl ContainerAppCrdSpecResponse {
         persistence: Vec<PersistenceResponse>,
         ports: Vec<ContainerAppPortResponse>,
         replicas: i32,
-        resource_mode: ResourceMode,
+        resource_mode: impl Into<ResourceMode>,
         resource_version: impl Into<String>,
         secret_refs: Vec<SecretRefSpecResponse>,
         tag_is_floating: bool,
@@ -236,7 +211,7 @@ impl ContainerAppCrdSpecResponse {
             port: None,
             ports,
             replicas,
-            resource_mode,
+            resource_mode: resource_mode.into(),
             resource_tier: None,
             resource_version: resource_version.into(),
             rightsizing: None,
@@ -244,5 +219,154 @@ impl ContainerAppCrdSpecResponse {
             tag_is_floating,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for ContainerAppCrdSpecResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("alert_on_sync_failure")?;
+        let field_1 = fields.optional("args")?;
+        let field_2 = fields.optional("autoscaling")?;
+        let field_3 = fields.optional("bonus_cpu_millis")?;
+        let field_4 = fields.required("bucket_refs")?;
+        let field_5 = fields.optional("command")?;
+        let field_6 = fields.optional("cpu_limit")?;
+        let field_7 = fields.optional("cpu_request")?;
+        let field_8 = fields.required("custom_domains")?;
+        let field_9 = fields.required("enabled")?;
+        let field_10 = fields.optional("entitlement_cpu_millis")?;
+        let field_11 = fields.required("env")?;
+        let field_12 = fields.required("expose_to_internet")?;
+        let field_13 = fields.required("file_mounts")?;
+        let field_14 = fields.optional("health_check_path")?;
+        let field_15 = fields.optional("health_check_port")?;
+        let field_16 = fields.optional("image_digest")?;
+        let field_17 = fields.required("image_pull_secrets")?;
+        let field_18 = fields.required("image_repository")?;
+        let field_19 = fields.optional("image_source")?;
+        let field_20 = fields.optional("image_source_status")?;
+        let field_21 = fields.required("image_tag")?;
+        let field_22 = fields.optional("init_containers")?;
+        let field_23 = fields.optional("memory_limit")?;
+        let field_24 = fields.optional("memory_limit_bytes")?;
+        let field_25 = fields.optional("memory_request")?;
+        let field_26 = fields.optional("memory_request_bytes")?;
+        let field_27 = fields.optional("metrics")?;
+        let field_28 = fields.required("persistence")?;
+        let field_29 = fields.optional("port")?;
+        let field_30 = fields.required("ports")?;
+        let field_31 = fields.required("replicas")?;
+        let field_32 = fields.required("resource_mode")?;
+        let field_33 = fields.optional("resource_tier")?;
+        let field_34 = fields.required("resource_version")?;
+        let field_35 = fields.optional("rightsizing")?;
+        let field_36 = fields.required("secret_refs")?;
+        let field_37 = fields.required("tag_is_floating")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            alert_on_sync_failure: field_0,
+            args: field_1,
+            autoscaling: field_2,
+            bonus_cpu_millis: field_3,
+            bucket_refs: field_4,
+            command: field_5,
+            cpu_limit: field_6,
+            cpu_request: field_7,
+            custom_domains: field_8,
+            enabled: field_9,
+            entitlement_cpu_millis: field_10,
+            env: field_11,
+            expose_to_internet: field_12,
+            file_mounts: field_13,
+            health_check_path: field_14,
+            health_check_port: field_15,
+            image_digest: field_16,
+            image_pull_secrets: field_17,
+            image_repository: field_18,
+            image_source: field_19,
+            image_source_status: field_20,
+            image_tag: field_21,
+            init_containers: field_22,
+            memory_limit: field_23,
+            memory_limit_bytes: field_24,
+            memory_request: field_25,
+            memory_request_bytes: field_26,
+            metrics: field_27,
+            persistence: field_28,
+            port: field_29,
+            ports: field_30,
+            replicas: field_31,
+            resource_mode: field_32,
+            resource_tier: field_33,
+            resource_version: field_34,
+            rightsizing: field_35,
+            secret_refs: field_36,
+            tag_is_floating: field_37,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ContainerAppCrdSpecResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "alert_on_sync_failure", &self.alert_on_sync_failure)?;
+        crate::models::codec::put_some(out, "args", &self.args)?;
+        crate::models::codec::put_some(out, "autoscaling", &self.autoscaling)?;
+        crate::models::codec::put_some(out, "bonus_cpu_millis", &self.bonus_cpu_millis)?;
+        out.put("bucket_refs", &self.bucket_refs)?;
+        crate::models::codec::put_some(out, "command", &self.command)?;
+        crate::models::codec::put_some(out, "cpu_limit", &self.cpu_limit)?;
+        crate::models::codec::put_some(out, "cpu_request", &self.cpu_request)?;
+        out.put("custom_domains", &self.custom_domains)?;
+        out.put("enabled", &self.enabled)?;
+        crate::models::codec::put_some(
+            out,
+            "entitlement_cpu_millis",
+            &self.entitlement_cpu_millis,
+        )?;
+        out.put("env", &self.env)?;
+        out.put("expose_to_internet", &self.expose_to_internet)?;
+        out.put("file_mounts", &self.file_mounts)?;
+        crate::models::codec::put_some(out, "health_check_path", &self.health_check_path)?;
+        crate::models::codec::put_some(out, "health_check_port", &self.health_check_port)?;
+        crate::models::codec::put_some(out, "image_digest", &self.image_digest)?;
+        out.put("image_pull_secrets", &self.image_pull_secrets)?;
+        out.put("image_repository", &self.image_repository)?;
+        crate::models::codec::put_some(out, "image_source", &self.image_source)?;
+        crate::models::codec::put_some(out, "image_source_status", &self.image_source_status)?;
+        out.put("image_tag", &self.image_tag)?;
+        crate::models::codec::put_some(out, "init_containers", &self.init_containers)?;
+        crate::models::codec::put_some(out, "memory_limit", &self.memory_limit)?;
+        crate::models::codec::put_some(out, "memory_limit_bytes", &self.memory_limit_bytes)?;
+        crate::models::codec::put_some(out, "memory_request", &self.memory_request)?;
+        crate::models::codec::put_some(out, "memory_request_bytes", &self.memory_request_bytes)?;
+        crate::models::codec::put_some(out, "metrics", &self.metrics)?;
+        out.put("persistence", &self.persistence)?;
+        crate::models::codec::put_some(out, "port", &self.port)?;
+        out.put("ports", &self.ports)?;
+        out.put("replicas", &self.replicas)?;
+        out.put("resource_mode", &self.resource_mode)?;
+        crate::models::codec::put_some(out, "resource_tier", &self.resource_tier)?;
+        out.put("resource_version", &self.resource_version)?;
+        crate::models::codec::put_some(out, "rightsizing", &self.rightsizing)?;
+        out.put("secret_refs", &self.secret_refs)?;
+        out.put("tag_is_floating", &self.tag_is_floating)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ContainerAppCrdSpecResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ContainerAppCrdSpecResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -117,9 +117,9 @@ impl RegistryViewsProjectsImages {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::DELETE, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-            .with_styled_path_param("project_id", &project_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("project_id", project_id, "simple", false)
             .with_path_param("image", image)
             .with_options(&self.options)
         .empty(&self.cfg)
@@ -143,9 +143,9 @@ impl RegistryViewsProjectsImages {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::DELETE, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/manifests/{digest}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-            .with_styled_path_param("project_id", &project_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("project_id", project_id, "simple", false)
             .with_path_param("image", image)
             .with_path_param("digest", digest)
             .with_options(&self.options)
@@ -173,9 +173,9 @@ impl RegistryViewsProjectsImages {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-            .with_styled_path_param("project_id", &project_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("project_id", project_id, "simple", false)
             .with_path_param("image", image)
             .with_optional_query_param("reference", reference)
             .with_options(&self.options)
@@ -205,9 +205,9 @@ impl RegistryViewsProjectsImages {
 
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/scan")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-            .with_styled_path_param("project_id", &project_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("project_id", project_id, "simple", false)
             .with_path_param("image", image)
             .with_optional_query_param("reference", reference)
             .with_options(&self.options)
@@ -236,9 +236,9 @@ impl RegistryViewsProjectsImages {
     ) -> crate::api::Call<crate::models::TagsResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}/images/{image}/tags")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-            .with_styled_path_param("project_id", &project_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("project_id", project_id, "simple", false)
             .with_path_param("image", image)
             .with_options(&self.options)
         .json(&self.cfg)

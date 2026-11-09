@@ -165,7 +165,7 @@ impl DevWorkstationsScm {
         let DevWorkstationsScmListDevScmBranchesOptions { repo } = options;
 
         crate::request::Request::new(http::Method::GET, "/api/dev/scm/{secret_id}/branches")
-            .with_styled_path_param("secret_id", &secret_id, "simple", false)
+            .with_styled_path_param("secret_id", secret_id, "simple", false)
             .with_query_param("repo", &repo)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -185,7 +185,7 @@ impl DevWorkstationsScm {
             options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/dev/scm/{secret_id}/repositories")
-            .with_styled_path_param("secret_id", &secret_id, "simple", false)
+            .with_styled_path_param("secret_id", secret_id, "simple", false)
             .with_optional_query_param("q", q)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -204,7 +204,7 @@ impl DevWorkstationsScm {
         let DevWorkstationsScmListScmBranchesOptions { repo } = options;
 
         crate::request::Request::new(http::Method::GET, "/api/v1/scm/{secret_id}/branches")
-            .with_styled_path_param("secret_id", &secret_id, "simple", false)
+            .with_styled_path_param("secret_id", secret_id, "simple", false)
             .with_query_param("repo", &repo)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -223,7 +223,7 @@ impl DevWorkstationsScm {
         let DevWorkstationsScmListScmRepositoriesOptions { q } = options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/scm/{secret_id}/repositories")
-            .with_styled_path_param("secret_id", &secret_id, "simple", false)
+            .with_styled_path_param("secret_id", secret_id, "simple", false)
             .with_optional_query_param("q", q)
             .with_options(&self.options)
             .json(&self.cfg)

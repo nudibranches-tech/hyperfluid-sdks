@@ -39,6 +39,18 @@ impl CopyS3SourceConfig {
     }
 }
 
+impl From<CopyS3SourceConfigDataContainerVariant> for CopyS3SourceConfig {
+    fn from(value: CopyS3SourceConfigDataContainerVariant) -> Self {
+        Self::DataContainer(value)
+    }
+}
+
+impl From<CopyS3SourceConfigHarborBucketVariant> for CopyS3SourceConfig {
+    fn from(value: CopyS3SourceConfigHarborBucketVariant) -> Self {
+        Self::HarborBucket(value)
+    }
+}
+
 impl Serialize for CopyS3SourceConfig {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

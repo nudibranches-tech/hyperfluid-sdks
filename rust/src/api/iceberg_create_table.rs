@@ -50,7 +50,7 @@ impl IcebergCreateTable {
             http::Method::POST,
             "/api/v1/data-containers/iceberg/{data_container_id}/tables",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_body_param(create_iceberg_table_metadata_request)
         .with_options(&self.options)
         .json(&self.cfg)

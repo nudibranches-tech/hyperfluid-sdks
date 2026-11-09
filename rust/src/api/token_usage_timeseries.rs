@@ -154,7 +154,7 @@ impl TokenUsageTimeseries {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-model",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_optional_query_param("source", source)
         .with_options(&self.options)
@@ -181,7 +181,7 @@ impl TokenUsageTimeseries {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/sapience/token-usage/timeseries/by-principal",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_optional_query_param("source", source)
         .with_options(&self.options)

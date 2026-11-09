@@ -49,8 +49,8 @@ impl FakerCreateTableStructured {
     ) -> crate::api::Call<crate::models::FakerTableOverview> {
         crate::request::Request::new(http::Method::POST, "/api/v1/data-containers/faker/{data_container_id}/schemas/{schema_id}/tables/structured")
 
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
-            .with_styled_path_param("schema_id", &schema_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
+            .with_styled_path_param("schema_id", schema_id, "simple", false)
             .with_body_param(create_faker_table_structured_request)
             .with_options(&self.options)
         .json(&self.cfg)

@@ -50,7 +50,7 @@ impl FakerCreateSchema {
             http::Method::POST,
             "/api/v1/data-containers/faker/{data_container_id}/schemas",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_body_param(create_faker_schema_request)
         .with_options(&self.options)
         .json(&self.cfg)

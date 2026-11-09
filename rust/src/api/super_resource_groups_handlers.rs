@@ -49,7 +49,7 @@ impl SuperResourceGroupsHandlers {
             http::Method::GET,
             "/api/v1/data-docks/{data_dock_id}/resource-groups",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -68,7 +68,7 @@ impl SuperResourceGroupsHandlers {
             http::Method::PUT,
             "/api/v1/data-docks/{data_dock_id}/resource-groups",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_body_param(update_data_dock_resource_groups_request_body)
         .with_options(&self.options)
         .empty(&self.cfg)

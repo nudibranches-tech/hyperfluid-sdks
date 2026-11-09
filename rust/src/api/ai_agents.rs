@@ -55,7 +55,7 @@ impl AiAgents {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/ai-agents",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -82,7 +82,7 @@ impl AiAgents {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/ai-agents",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_ai_agent_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -101,7 +101,7 @@ impl AiAgents {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/ai-agents/capabilities",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -120,8 +120,8 @@ impl AiAgents {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/ai-agents/{id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -136,8 +136,8 @@ impl AiAgents {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/ai-agents/{id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -157,8 +157,8 @@ impl AiAgents {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/ai-agents/{id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_body_param(update_ai_agent_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -179,8 +179,8 @@ impl AiAgents {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/ai-agents/{id}/ask",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_body_param(ask_ai_agent_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -200,8 +200,8 @@ impl AiAgents {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/ai-agents/{id}/mail-stats",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -220,8 +220,8 @@ impl AiAgents {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/ai-agents/{id}/memory",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

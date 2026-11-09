@@ -49,7 +49,7 @@ impl OrgStorageZones {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/storage/zones",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -68,7 +68,7 @@ impl OrgStorageZones {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/storage/zones/{zone_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("zone_id", zone_id)
         .with_options(&self.options)
         .json(&self.cfg)

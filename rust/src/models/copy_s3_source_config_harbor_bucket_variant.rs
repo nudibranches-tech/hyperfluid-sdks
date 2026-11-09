@@ -1,8 +1,7 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// ADR-0008 path: resolve via Harbor-scoped HFBucket CRD.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct CopyS3SourceConfigHarborBucketVariant {
     /// HFBucket CRD name (must be Ready)
     pub bucket_name: String,
@@ -11,13 +10,11 @@ pub struct CopyS3SourceConfigHarborBucketVariant {
     pub harbor_id: uuid::Uuid,
 
     /// Optional prefix to filter source files (stripped during copy)
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub source_prefix: Option<String>,
 
     pub r#type: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -39,5 +36,48 @@ impl CopyS3SourceConfigHarborBucketVariant {
     pub fn source_prefix(mut self, source_prefix: impl Into<String>) -> Self {
         self.source_prefix = Some(source_prefix.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for CopyS3SourceConfigHarborBucketVariant {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("bucket_name")?;
+        let field_1 = fields.required("harbor_id")?;
+        let field_2 = fields.optional("source_prefix")?;
+        let field_3 = fields.required("type")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            bucket_name: field_0,
+            harbor_id: field_1,
+            source_prefix: field_2,
+            r#type: field_3,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for CopyS3SourceConfigHarborBucketVariant {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("bucket_name", &self.bucket_name)?;
+        out.put("harbor_id", &self.harbor_id)?;
+        crate::models::codec::put_some(out, "source_prefix", &self.source_prefix)?;
+        out.put("type", &self.r#type)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for CopyS3SourceConfigHarborBucketVariant {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for CopyS3SourceConfigHarborBucketVariant {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

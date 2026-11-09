@@ -43,6 +43,18 @@ impl FileSorterSourceConfig {
     }
 }
 
+impl From<FileSorterSourceConfigDataContainerVariant> for FileSorterSourceConfig {
+    fn from(value: FileSorterSourceConfigDataContainerVariant) -> Self {
+        Self::DataContainer(value)
+    }
+}
+
+impl From<FileSorterSourceConfigHarborBucketVariant> for FileSorterSourceConfig {
+    fn from(value: FileSorterSourceConfigHarborBucketVariant) -> Self {
+        Self::HarborBucket(value)
+    }
+}
+
 impl Serialize for FileSorterSourceConfig {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

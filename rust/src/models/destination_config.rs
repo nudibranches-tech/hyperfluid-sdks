@@ -1,9 +1,8 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Configuration for a FileRouter destination
 /// Allows routing to different Data Docks with specific prefixes
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct DestinationConfig {
     /// UUID of the bucket Data Container within the destination data dock
     pub bucket_id: uuid::Uuid,
@@ -15,7 +14,6 @@ pub struct DestinationConfig {
     pub prefix: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -29,5 +27,45 @@ impl DestinationConfig {
             prefix: prefix.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for DestinationConfig {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("bucket_id")?;
+        let field_1 = fields.required("data_dock_id")?;
+        let field_2 = fields.required("prefix")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            bucket_id: field_0,
+            data_dock_id: field_1,
+            prefix: field_2,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for DestinationConfig {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("bucket_id", &self.bucket_id)?;
+        out.put("data_dock_id", &self.data_dock_id)?;
+        out.put("prefix", &self.prefix)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for DestinationConfig {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for DestinationConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

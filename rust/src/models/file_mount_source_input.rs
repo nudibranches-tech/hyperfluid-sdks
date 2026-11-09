@@ -34,6 +34,18 @@ impl FileMountSourceInput {
     }
 }
 
+impl From<FileMountSourceInputInlineVariant> for FileMountSourceInput {
+    fn from(value: FileMountSourceInputInlineVariant) -> Self {
+        Self::Inline(value)
+    }
+}
+
+impl From<FileMountSourceInputSecretManagerVariant> for FileMountSourceInput {
+    fn from(value: FileMountSourceInputSecretManagerVariant) -> Self {
+        Self::SecretManager(value)
+    }
+}
+
 impl Serialize for FileMountSourceInput {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

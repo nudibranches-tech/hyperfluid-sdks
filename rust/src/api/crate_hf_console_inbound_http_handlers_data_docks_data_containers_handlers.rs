@@ -90,7 +90,7 @@ impl CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers {
             http::Method::GET,
             "/api/v1/data-docks/{data_dock_id}/data-containers",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_optional_query_param("name", name)
         .with_options(&self.options)
         .json(&self.cfg)

@@ -130,7 +130,7 @@ impl ContainerApps {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/container-apps/test-oci-login",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(test_oci_login_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -150,8 +150,8 @@ impl ContainerApps {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/container-apps/{app_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -171,8 +171,8 @@ impl ContainerApps {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/container-apps/{app_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_body_param(patch_container_app_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -192,8 +192,8 @@ impl ContainerApps {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/container-apps/{app_id}/logs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_options(&self.options)
         .events(&self.cfg)
     }
@@ -214,7 +214,7 @@ impl ContainerApps {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/custom-domains/availability",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_query_param("fqdn", &fqdn)
         .with_optional_query_param("app_id", app_id)
         .with_options(&self.options)
@@ -235,8 +235,8 @@ impl ContainerApps {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -256,8 +256,8 @@ impl ContainerApps {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/platform-url")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_query_param("name", &name)
             .with_options(&self.options)
         .json(&self.cfg)
@@ -276,8 +276,8 @@ impl ContainerApps {
     ) -> crate::api::Call<crate::models::TestImagePullResponse> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/container-apps/test-image-pull")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_body_param(test_image_pull_request_body)
             .with_options(&self.options)
         .json(&self.cfg)

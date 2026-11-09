@@ -51,7 +51,7 @@ impl SecurityPolicies {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/security-policies",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

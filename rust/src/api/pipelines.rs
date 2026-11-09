@@ -479,7 +479,7 @@ impl Pipelines {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/pipelines",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("page", page)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("search", search)
@@ -535,7 +535,7 @@ impl Pipelines {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/pipelines/test-imap-connection",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(test_imap_connection_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -555,8 +555,8 @@ impl Pipelines {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -575,8 +575,8 @@ impl Pipelines {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -596,8 +596,8 @@ impl Pipelines {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
         .with_body_param(update_pipeline_request)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -623,8 +623,8 @@ impl Pipelines {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/config",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
         .with_body_param(update_pipeline_config_request)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -658,8 +658,8 @@ impl Pipelines {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refresh-credentials",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -687,8 +687,8 @@ impl Pipelines {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/refs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
         .with_optional_query_param("status", status)
         .with_optional_query_param("key", key)
         .with_optional_query_param("locked", locked)
@@ -712,8 +712,8 @@ impl Pipelines {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/resume",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -732,8 +732,8 @@ impl Pipelines {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/suspend",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -752,8 +752,8 @@ impl Pipelines {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/trigger",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

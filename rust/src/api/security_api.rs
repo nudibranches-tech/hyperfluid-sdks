@@ -114,7 +114,7 @@ impl SecurityApi {
         provider_id: uuid::Uuid,
     ) -> crate::api::Call<crate::models::ContextProviderResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/context-providers/{provider_id}")
-            .with_styled_path_param("provider_id", &provider_id, "simple", false)
+            .with_styled_path_param("provider_id", provider_id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -132,7 +132,7 @@ impl SecurityApi {
         update_context_provider_body: crate::models::UpdateContextProviderBody,
     ) -> crate::api::Call<crate::models::ContextProviderResponse> {
         crate::request::Request::new(http::Method::PUT, "/api/v1/context-providers/{provider_id}")
-            .with_styled_path_param("provider_id", &provider_id, "simple", false)
+            .with_styled_path_param("provider_id", provider_id, "simple", false)
             .with_body_param(update_context_provider_body)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -150,7 +150,7 @@ impl SecurityApi {
             http::Method::DELETE,
             "/api/v1/context-providers/{provider_id}",
         )
-        .with_styled_path_param("provider_id", &provider_id, "simple", false)
+        .with_styled_path_param("provider_id", provider_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -167,7 +167,7 @@ impl SecurityApi {
             http::Method::POST,
             "/api/v1/context-providers/{provider_id}/sync",
         )
-        .with_styled_path_param("provider_id", &provider_id, "simple", false)
+        .with_styled_path_param("provider_id", provider_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -187,7 +187,7 @@ impl SecurityApi {
             http::Method::GET,
             "/api/v1/contextual-restrictions/{restriction_id}",
         )
-        .with_styled_path_param("restriction_id", &restriction_id, "simple", false)
+        .with_styled_path_param("restriction_id", restriction_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -208,7 +208,7 @@ impl SecurityApi {
             http::Method::PUT,
             "/api/v1/contextual-restrictions/{restriction_id}",
         )
-        .with_styled_path_param("restriction_id", &restriction_id, "simple", false)
+        .with_styled_path_param("restriction_id", restriction_id, "simple", false)
         .with_body_param(update_contextual_restriction_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -229,7 +229,7 @@ impl SecurityApi {
             http::Method::DELETE,
             "/api/v1/contextual-restrictions/{restriction_id}",
         )
-        .with_styled_path_param("restriction_id", &restriction_id, "simple", false)
+        .with_styled_path_param("restriction_id", restriction_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -249,7 +249,7 @@ impl SecurityApi {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/context-providers",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -270,7 +270,7 @@ impl SecurityApi {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/context-providers",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_context_provider_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -295,7 +295,7 @@ impl SecurityApi {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/contextual-restrictions",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("data_dock_id", data_dock_id)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -321,7 +321,7 @@ impl SecurityApi {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/contextual-restrictions",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("data_dock_id", data_dock_id)
         .with_body_param(create_contextual_restriction_body)
         .with_options(&self.options)
@@ -344,8 +344,8 @@ impl SecurityApi {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/data-docks/{data_dock_id}/security/effective",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -366,7 +366,7 @@ impl SecurityApi {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/users/{user_id}/context",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("user_id", user_id)
         .with_options(&self.options)
         .json(&self.cfg)

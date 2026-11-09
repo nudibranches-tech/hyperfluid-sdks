@@ -54,8 +54,8 @@ impl Registries {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registries",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -92,8 +92,8 @@ impl Registries {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registries/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -117,8 +117,8 @@ impl Registries {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registries/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -141,8 +141,8 @@ impl Registries {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

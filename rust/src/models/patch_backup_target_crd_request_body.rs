@@ -1,60 +1,23 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchBackupTargetCrdRequestBody {
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub access_key_secret_name: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub destination_path: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub endpoint_url: Option<Option<String>>,
 
     /// Days of backups and WAL archives to keep before expiring them, 1..=35.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub retention_days: Option<Option<i32>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub secret_access_key_secret_name: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub tags: Option<Option<Vec<String>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -173,5 +136,65 @@ impl PatchBackupTargetCrdRequestBody {
     pub fn clear_tags(mut self) -> Self {
         self.tags = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for PatchBackupTargetCrdRequestBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("access_key_secret_name")?;
+        let field_1 = fields.nullable("description")?;
+        let field_2 = fields.nullable("destination_path")?;
+        let field_3 = fields.nullable("endpoint_url")?;
+        let field_4 = fields.nullable("retention_days")?;
+        let field_5 = fields.nullable("secret_access_key_secret_name")?;
+        let field_6 = fields.nullable("tags")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            access_key_secret_name: field_0,
+            description: field_1,
+            destination_path: field_2,
+            endpoint_url: field_3,
+            retention_days: field_4,
+            secret_access_key_secret_name: field_5,
+            tags: field_6,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PatchBackupTargetCrdRequestBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(
+            out,
+            "access_key_secret_name",
+            &self.access_key_secret_name,
+        )?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "destination_path", &self.destination_path)?;
+        crate::models::codec::put_some(out, "endpoint_url", &self.endpoint_url)?;
+        crate::models::codec::put_some(out, "retention_days", &self.retention_days)?;
+        crate::models::codec::put_some(
+            out,
+            "secret_access_key_secret_name",
+            &self.secret_access_key_secret_name,
+        )?;
+        crate::models::codec::put_some(out, "tags", &self.tags)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PatchBackupTargetCrdRequestBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PatchBackupTargetCrdRequestBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

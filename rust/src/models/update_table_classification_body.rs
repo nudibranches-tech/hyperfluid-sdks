@@ -1,27 +1,14 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::sensitivity_level::SensitivityLevel;
 
 /// Request to update a table classification.
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateTableClassificationBody {
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub compliance_tags: Option<Option<Vec<String>>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub sensitivity: Option<Option<SensitivityLevel>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -62,5 +49,42 @@ impl UpdateTableClassificationBody {
     pub fn clear_sensitivity(mut self) -> Self {
         self.sensitivity = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for UpdateTableClassificationBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("compliance_tags")?;
+        let field_1 = fields.nullable("sensitivity")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            compliance_tags: field_0,
+            sensitivity: field_1,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for UpdateTableClassificationBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "compliance_tags", &self.compliance_tags)?;
+        crate::models::codec::put_some(out, "sensitivity", &self.sensitivity)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for UpdateTableClassificationBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for UpdateTableClassificationBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

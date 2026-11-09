@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::action_parameter::ActionParameter;
 
 /// `api_name` and `object_type_id` are deliberately absent — like
@@ -10,39 +8,18 @@ use super::action_parameter::ActionParameter;
 /// PATCH semantics are COALESCE-based: an absent/`null` field is left
 /// unchanged, and the nullable `description` cannot be cleared back to
 /// `NULL` via PATCH (`parameters` is not nullable — send `[]` to empty it).
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateActionTypeRequest {
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub display_name: Option<Option<String>>,
 
     /// One of [`ACTION_OPERATIONS`] when present (validated by the service).
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub operation: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub parameters: Option<Option<Vec<ActionParameter>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -113,5 +90,48 @@ impl UpdateActionTypeRequest {
     pub fn clear_parameters(mut self) -> Self {
         self.parameters = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for UpdateActionTypeRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("description")?;
+        let field_1 = fields.nullable("display_name")?;
+        let field_2 = fields.nullable("operation")?;
+        let field_3 = fields.nullable("parameters")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            description: field_0,
+            display_name: field_1,
+            operation: field_2,
+            parameters: field_3,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for UpdateActionTypeRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "display_name", &self.display_name)?;
+        crate::models::codec::put_some(out, "operation", &self.operation)?;
+        crate::models::codec::put_some(out, "parameters", &self.parameters)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for UpdateActionTypeRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for UpdateActionTypeRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

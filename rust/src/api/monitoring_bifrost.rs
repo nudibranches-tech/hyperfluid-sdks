@@ -276,7 +276,7 @@ impl MonitoringBifrost {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/bifrost/events",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_optional_query_param("search", search)
         .with_optional_query_param("protocol", protocol)
@@ -341,7 +341,7 @@ impl MonitoringBifrost {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/bifrost/overview",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -365,7 +365,7 @@ impl MonitoringBifrost {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/bifrost/timeseries",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_query_param("metric", &metric)
         .with_options(&self.options)
@@ -397,7 +397,7 @@ impl MonitoringBifrost {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/bifrost/top",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_query_param("dimension", &dimension)
         .with_options(&self.options)

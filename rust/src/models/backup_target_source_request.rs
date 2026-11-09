@@ -31,6 +31,18 @@ impl BackupTargetSourceRequest {
     }
 }
 
+impl From<BackupTargetSourceRequestInternalVariant> for BackupTargetSourceRequest {
+    fn from(value: BackupTargetSourceRequestInternalVariant) -> Self {
+        Self::Internal(value)
+    }
+}
+
+impl From<BackupTargetSourceRequestExternalVariant> for BackupTargetSourceRequest {
+    fn from(value: BackupTargetSourceRequestExternalVariant) -> Self {
+        Self::External(value)
+    }
+}
+
 impl Serialize for BackupTargetSourceRequest {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

@@ -109,7 +109,7 @@ impl S3LongLivedKeysS3Keys {
         let S3LongLivedKeysS3KeysListOptions { zone_id } = options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/harbors/{harbor_id}/s3-keys")
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_optional_query_param("zone_id", zone_id)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -126,7 +126,7 @@ impl S3LongLivedKeysS3Keys {
         issue_s3_key_request: crate::models::IssueS3KeyRequest,
     ) -> crate::api::Call<crate::models::IssuedS3Key> {
         crate::request::Request::new(http::Method::POST, "/api/v1/harbors/{harbor_id}/s3-keys")
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_body_param(issue_s3_key_request)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -149,8 +149,8 @@ impl S3LongLivedKeysS3Keys {
             http::Method::DELETE,
             "/api/v1/harbors/{harbor_id}/s3-keys/{key_id}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("key_id", &key_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("key_id", key_id, "simple", false)
         .with_optional_query_param("zone_id", zone_id)
         .with_options(&self.options)
         .json(&self.cfg)

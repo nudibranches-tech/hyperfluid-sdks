@@ -51,7 +51,7 @@ impl DevWorkstationsEgressAllowlists {
             http::Method::GET,
             "/api/dev/harbors/{harbor_id}/egress-allowlists",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -72,7 +72,7 @@ impl DevWorkstationsEgressAllowlists {
             http::Method::POST,
             "/api/dev/harbors/{harbor_id}/egress-allowlists",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_or_update_egress_allowlist_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -94,7 +94,7 @@ impl DevWorkstationsEgressAllowlists {
             http::Method::GET,
             "/api/dev/harbors/{harbor_id}/egress-allowlists/{name}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -118,7 +118,7 @@ impl DevWorkstationsEgressAllowlists {
             http::Method::PUT,
             "/api/dev/harbors/{harbor_id}/egress-allowlists/{name}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("name", name)
         .with_body_param(create_or_update_egress_allowlist_request)
         .with_options(&self.options)
@@ -151,7 +151,7 @@ impl DevWorkstationsEgressAllowlists {
             http::Method::DELETE,
             "/api/dev/harbors/{harbor_id}/egress-allowlists/{name}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .empty(&self.cfg)

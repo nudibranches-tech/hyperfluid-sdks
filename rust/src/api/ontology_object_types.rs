@@ -56,7 +56,7 @@ impl OntologyObjectTypes {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/ontology/object-types",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -75,7 +75,7 @@ impl OntologyObjectTypes {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/ontology/object-types",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_object_type_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -95,8 +95,8 @@ impl OntologyObjectTypes {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("object_type_id", &object_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("object_type_id", object_type_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -115,8 +115,8 @@ impl OntologyObjectTypes {
             http::Method::DELETE,
             "/api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("object_type_id", &object_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("object_type_id", object_type_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -136,8 +136,8 @@ impl OntologyObjectTypes {
             http::Method::PATCH,
             "/api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("object_type_id", &object_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("object_type_id", object_type_id, "simple", false)
         .with_body_param(update_object_type_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -158,8 +158,8 @@ impl OntologyObjectTypes {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/ontology/object-types/{object_type_id}/properties",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("object_type_id", &object_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("object_type_id", object_type_id, "simple", false)
         .with_body_param(create_property_definition_request)
         .with_options(&self.options)
         .json(&self.cfg)

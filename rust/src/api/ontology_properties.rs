@@ -50,8 +50,8 @@ impl OntologyProperties {
             http::Method::DELETE,
             "/api/v1/orgs/{organization_id}/ontology/properties/{property_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("property_id", &property_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("property_id", property_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -71,8 +71,8 @@ impl OntologyProperties {
             http::Method::PATCH,
             "/api/v1/orgs/{organization_id}/ontology/properties/{property_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("property_id", &property_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("property_id", property_id, "simple", false)
         .with_body_param(update_property_definition_request)
         .with_options(&self.options)
         .json(&self.cfg)

@@ -14,6 +14,8 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 #[non_exhaustive]
 pub enum SecurityPolicy {
     ContainerAppsGitAutoSync,
+    ContainerAppsCommandOverride,
+    InvitationLinks,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -24,6 +26,8 @@ impl SecurityPolicy {
     pub fn as_str(&self) -> &str {
         match self {
             Self::ContainerAppsGitAutoSync => "container_apps_git_auto_sync",
+            Self::ContainerAppsCommandOverride => "container_apps_command_override",
+            Self::InvitationLinks => "invitation_links",
             Self::Unknown(value) => value,
         }
     }
@@ -33,8 +37,24 @@ impl From<&str> for SecurityPolicy {
     fn from(value: &str) -> Self {
         match value {
             "container_apps_git_auto_sync" => Self::ContainerAppsGitAutoSync,
+            "container_apps_command_override" => Self::ContainerAppsCommandOverride,
+            "invitation_links" => Self::InvitationLinks,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+impl From<String> for SecurityPolicy {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl std::str::FromStr for SecurityPolicy {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
     }
 }
 

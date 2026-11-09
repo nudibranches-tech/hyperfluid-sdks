@@ -88,7 +88,7 @@ impl SupportTickets {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/support/tickets",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("status", status)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -108,7 +108,7 @@ impl SupportTickets {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/support/tickets",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_support_ticket_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -128,8 +128,8 @@ impl SupportTickets {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/support/tickets/{ticket_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("ticket_id", &ticket_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("ticket_id", ticket_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -148,8 +148,8 @@ impl SupportTickets {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/events",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("ticket_id", &ticket_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("ticket_id", ticket_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -169,8 +169,8 @@ impl SupportTickets {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/status",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("ticket_id", &ticket_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("ticket_id", ticket_id, "simple", false)
         .with_body_param(update_ticket_status_request)
         .with_options(&self.options)
         .json(&self.cfg)

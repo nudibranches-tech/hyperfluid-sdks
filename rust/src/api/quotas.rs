@@ -48,7 +48,7 @@ impl Quotas {
         organization_id: uuid::Uuid,
     ) -> crate::api::Call<crate::models::OrganizationQuotaResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/orgs/{organization_id}/quotas")
-            .with_styled_path_param("organization_id", &organization_id, "simple", false)
+            .with_styled_path_param("organization_id", organization_id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }

@@ -1,42 +1,33 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// A compute partition (one Slinky NodeSet + Slurm partition).
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct PartitionInput {
     /// CPU per compute node (e.g. `"2"`).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub cpu: Option<String>,
 
     /// Whether this is the cluster's default partition.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub default: Option<bool>,
 
     /// GPUs per compute node. Omit for CPU-only partitions.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub gpu: Option<i32>,
+    pub gpu: Option<Option<i32>>,
 
     /// Memory per compute node (e.g. `"4Gi"`).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub memory: Option<String>,
 
     /// Partition name (DNS-1123 label, unique within the dock).
     pub name: String,
 
     /// Maximum compute nodes (also the partition `MaxNodes` cap).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub node_max: Option<i32>,
 
     /// Minimum running compute nodes (`0` = scale-to-zero).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub node_min: Option<i32>,
 
     /// Maximum wall-clock time for a job (Slurm `MaxTime`, e.g. `"04:00:00"`).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub walltime_max: Option<String>,
+    pub walltime_max: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -74,7 +65,14 @@ impl PartitionInput {
     /// Sets `gpu`.
     #[must_use]
     pub fn gpu(mut self, gpu: impl Into<i32>) -> Self {
-        self.gpu = Some(gpu.into());
+        self.gpu = Some(Some(gpu.into()));
+        self
+    }
+
+    /// Sends `gpu` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_gpu(mut self) -> Self {
+        self.gpu = Some(None);
         self
     }
 
@@ -102,7 +100,69 @@ impl PartitionInput {
     /// Sets `walltime_max`.
     #[must_use]
     pub fn walltime_max(mut self, walltime_max: impl Into<String>) -> Self {
-        self.walltime_max = Some(walltime_max.into());
+        self.walltime_max = Some(Some(walltime_max.into()));
         self
+    }
+
+    /// Sends `walltime_max` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_walltime_max(mut self) -> Self {
+        self.walltime_max = Some(None);
+        self
+    }
+}
+
+impl crate::models::codec::Decode for PartitionInput {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("cpu")?;
+        let field_1 = fields.optional("default")?;
+        let field_2 = fields.nullable("gpu")?;
+        let field_3 = fields.optional("memory")?;
+        let field_4 = fields.required("name")?;
+        let field_5 = fields.optional("node_max")?;
+        let field_6 = fields.optional("node_min")?;
+        let field_7 = fields.nullable("walltime_max")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            cpu: field_0,
+            default: field_1,
+            gpu: field_2,
+            memory: field_3,
+            name: field_4,
+            node_max: field_5,
+            node_min: field_6,
+            walltime_max: field_7,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PartitionInput {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "cpu", &self.cpu)?;
+        crate::models::codec::put_some(out, "default", &self.default)?;
+        crate::models::codec::put_some(out, "gpu", &self.gpu)?;
+        crate::models::codec::put_some(out, "memory", &self.memory)?;
+        out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "node_max", &self.node_max)?;
+        crate::models::codec::put_some(out, "node_min", &self.node_min)?;
+        crate::models::codec::put_some(out, "walltime_max", &self.walltime_max)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PartitionInput {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PartitionInput {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -88,8 +88,8 @@ impl MonitoringContainerAppsCustomMetrics {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/names")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("app_id", app_id, "simple", false)
             .with_optional_query_param("range", range)
             .with_options(&self.options)
         .json(&self.cfg)
@@ -115,8 +115,8 @@ impl MonitoringContainerAppsCustomMetrics {
     ) -> crate::api::Call<crate::models::CustomMetricsQueryResponse> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/custom-metrics/query")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("app_id", app_id, "simple", false)
             .with_body_param(custom_metrics_query_request)
             .with_options(&self.options)
         .json(&self.cfg)

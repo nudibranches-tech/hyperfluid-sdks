@@ -41,17 +41,23 @@ async fn create() {
 #[tokio::test]
 async fn retrieve_part_content() {
     let (client, requests) = mock(200, Some("application/octet-stream"), r#"sample"#);
-    client
-        .dev_workstations_agent_chat()
-        .sessions()
-        .messages()
-        .retrieve_part_content(
-            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
-            "sid",
-            "mid",
-            "pid",
-        )
-        .await
-        .unwrap();
+    assert_eq!(
+        &client
+            .dev_workstations_agent_chat()
+            .sessions()
+            .messages()
+            .retrieve_part_content(
+                "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+                "sid",
+                "mid",
+                "pid"
+            )
+            .await
+            .unwrap()
+            .bytes()
+            .await
+            .unwrap()[..],
+        r#"sample"#.as_bytes()
+    );
     assert_eq!(*requests.lock().unwrap(), ["GET /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/sessions/sid/messages/mid/parts/pid/content"]);
 }

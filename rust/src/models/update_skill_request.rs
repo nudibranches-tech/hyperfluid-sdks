@@ -1,30 +1,18 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Patch a skill. `name` is absent by design — it is immutable (it is the
 /// ConfigMap key and half of the `<registry>--<skill>` identity agents resolve
 /// skills by).
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateSkillRequest {
     /// Replaces the body when present. Never cleared: a skill with no body is
     /// not a skill.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub content: Option<Option<String>>,
 
     /// Empty string clears it.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -65,5 +53,42 @@ impl UpdateSkillRequest {
     pub fn clear_description(mut self) -> Self {
         self.description = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for UpdateSkillRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("content")?;
+        let field_1 = fields.nullable("description")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            content: field_0,
+            description: field_1,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for UpdateSkillRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "content", &self.content)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for UpdateSkillRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for UpdateSkillRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

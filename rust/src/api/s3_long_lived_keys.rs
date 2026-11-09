@@ -76,7 +76,7 @@ impl S3LongLivedKeys {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/scoped-s3-keys",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(issue_scoped_s3_key_request)
         .with_options(&self.options)
         .json(&self.cfg)

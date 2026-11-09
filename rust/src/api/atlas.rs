@@ -120,7 +120,7 @@ impl Atlas {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/docs/articles/{doc_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("doc_id", doc_id)
         .with_optional_query_param("locale", locale)
         .with_options(&self.options)
@@ -136,12 +136,12 @@ impl Atlas {
         &self,
         organization_id: uuid::Uuid,
         asset_id: &str,
-    ) -> crate::api::Call<bytes::Bytes> {
+    ) -> crate::api::Call<crate::api::BinaryResponse> {
         crate::request::Request::new(
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/docs/assets/{asset_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("asset_id", asset_id)
         .with_options(&self.options)
         .binary(&self.cfg)
@@ -161,7 +161,7 @@ impl Atlas {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/docs/assistant",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(atlas_assistant_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -184,7 +184,7 @@ impl Atlas {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/docs/manifest",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("locale", locale)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -203,7 +203,7 @@ impl Atlas {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/docs/me",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -222,7 +222,7 @@ impl Atlas {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/docs/search",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(atlas_search_request)
         .with_options(&self.options)
         .json(&self.cfg)

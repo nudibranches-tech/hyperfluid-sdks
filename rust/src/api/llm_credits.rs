@@ -109,7 +109,7 @@ impl LlmCredits {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/sapience/credits",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -129,7 +129,7 @@ impl LlmCredits {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/sapience/credits/by-model",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -146,7 +146,7 @@ impl LlmCredits {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/sapience/credits/ledger",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("offset", offset)
         .with_options(&self.options)

@@ -6,7 +6,7 @@ async fn list_organization_invitations() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"created_at":"2023-12-31T23:59:59.999-05:30","email":"alice@example.com","expires_at":"2023-12-31T23:59:59.999-05:30","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","status":"sample"}]"#,
+        r#"[{"created_at":"2023-12-31T23:59:59.999-05:30","email":"alice@example.com","expires_at":"2024-03-15T10:30:45.123+02:00","id":"00000000-0000-0000-0000-000000000000","organization_id":"00000000-0000-0000-0000-000000000000","status":"sample"}]"#,
     );
     client
         .list_invitations()

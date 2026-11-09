@@ -10,6 +10,7 @@ pub enum ModelType {
     Generation,
     Embedding,
     Ocr,
+    Decision,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -22,6 +23,7 @@ impl ModelType {
             Self::Generation => "generation",
             Self::Embedding => "embedding",
             Self::Ocr => "ocr",
+            Self::Decision => "decision",
             Self::Unknown(value) => value,
         }
     }
@@ -33,8 +35,23 @@ impl From<&str> for ModelType {
             "generation" => Self::Generation,
             "embedding" => Self::Embedding,
             "ocr" => Self::Ocr,
+            "decision" => Self::Decision,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+impl From<String> for ModelType {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl std::str::FromStr for ModelType {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
     }
 }
 

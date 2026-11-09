@@ -1,7 +1,6 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct KafkaConsumerGroup {
     pub group_id: String,
@@ -10,11 +9,9 @@ pub struct KafkaConsumerGroup {
 
     pub state: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub topics: Option<Vec<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -29,5 +26,48 @@ impl KafkaConsumerGroup {
             topics: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for KafkaConsumerGroup {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("group_id")?;
+        let field_1 = fields.required("members")?;
+        let field_2 = fields.required("state")?;
+        let field_3 = fields.optional("topics")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            group_id: field_0,
+            members: field_1,
+            state: field_2,
+            topics: field_3,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for KafkaConsumerGroup {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("group_id", &self.group_id)?;
+        out.put("members", &self.members)?;
+        out.put("state", &self.state)?;
+        crate::models::codec::put_some(out, "topics", &self.topics)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for KafkaConsumerGroup {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for KafkaConsumerGroup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

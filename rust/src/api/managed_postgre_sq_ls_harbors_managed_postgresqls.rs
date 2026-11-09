@@ -50,8 +50,8 @@ impl ManagedPostgreSqLsHarborsManagedPostgresqls {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -71,8 +71,8 @@ impl ManagedPostgreSqLsHarborsManagedPostgresqls {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/managed-postgresqls/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_managed_postgresql_crd_request_body)
         .with_options(&self.options)
         .json(&self.cfg)

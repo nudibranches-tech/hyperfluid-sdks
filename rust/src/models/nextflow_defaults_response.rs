@@ -1,11 +1,10 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Platform defaults an absent environment/run field resolves to at reconcile
 /// (ADR-0050 §5) - read straight off `hf_lib_domain_nextflow`'s constants, so
 /// this is the single source of truth the frontend's placeholders follow
 /// instead of a hand-copied TypeScript duplicate that can drift.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct NextflowDefaultsResponse {
     /// Default head CPU (request and limit).
@@ -45,7 +44,6 @@ pub struct NextflowDefaultsResponse {
     pub work_volume_size: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -81,5 +79,72 @@ impl NextflowDefaultsResponse {
             work_volume_size: work_volume_size.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for NextflowDefaultsResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("head_cpu")?;
+        let field_1 = fields.required("head_memory")?;
+        let field_2 = fields.required("max_buckets")?;
+        let field_3 = fields.required("max_config_bytes")?;
+        let field_4 = fields.required("max_params_bytes")?;
+        let field_5 = fields.required("max_run_name_len")?;
+        let field_6 = fields.required("nextflow_version")?;
+        let field_7 = fields.required("run_timeout_minutes")?;
+        let field_8 = fields.required("task_cpu")?;
+        let field_9 = fields.required("task_max_pods")?;
+        let field_10 = fields.required("task_memory")?;
+        let field_11 = fields.required("work_volume_size")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            head_cpu: field_0,
+            head_memory: field_1,
+            max_buckets: field_2,
+            max_config_bytes: field_3,
+            max_params_bytes: field_4,
+            max_run_name_len: field_5,
+            nextflow_version: field_6,
+            run_timeout_minutes: field_7,
+            task_cpu: field_8,
+            task_max_pods: field_9,
+            task_memory: field_10,
+            work_volume_size: field_11,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for NextflowDefaultsResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("head_cpu", &self.head_cpu)?;
+        out.put("head_memory", &self.head_memory)?;
+        out.put("max_buckets", &self.max_buckets)?;
+        out.put("max_config_bytes", &self.max_config_bytes)?;
+        out.put("max_params_bytes", &self.max_params_bytes)?;
+        out.put("max_run_name_len", &self.max_run_name_len)?;
+        out.put("nextflow_version", &self.nextflow_version)?;
+        out.put("run_timeout_minutes", &self.run_timeout_minutes)?;
+        out.put("task_cpu", &self.task_cpu)?;
+        out.put("task_max_pods", &self.task_max_pods)?;
+        out.put("task_memory", &self.task_memory)?;
+        out.put("work_volume_size", &self.work_volume_size)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for NextflowDefaultsResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for NextflowDefaultsResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

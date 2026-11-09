@@ -39,6 +39,18 @@ impl Condition {
     }
 }
 
+impl From<ConditionPrincipalAttributeEqualsVariant> for Condition {
+    fn from(value: ConditionPrincipalAttributeEqualsVariant) -> Self {
+        Self::PrincipalAttributeEquals(value)
+    }
+}
+
+impl From<ConditionRequestAttributeEqualsVariant> for Condition {
+    fn from(value: ConditionRequestAttributeEqualsVariant) -> Self {
+        Self::RequestAttributeEquals(value)
+    }
+}
+
 impl Serialize for Condition {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

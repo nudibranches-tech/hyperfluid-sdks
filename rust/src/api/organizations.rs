@@ -200,7 +200,7 @@ impl Organizations {
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
     pub fn retrieve(&self, organization_id: uuid::Uuid) -> crate::api::Call<crate::models::Org> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}")
-            .with_styled_path_param("organization_id", &organization_id, "simple", false)
+            .with_styled_path_param("organization_id", organization_id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -215,7 +215,7 @@ impl Organizations {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -245,7 +245,7 @@ impl Organizations {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/logs-retention",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(set_organization_logs_retention_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -264,7 +264,7 @@ impl Organizations {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/overview",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

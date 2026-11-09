@@ -52,4 +52,25 @@ impl Changelogs {
             .with_options(&self.options)
             .json(&self.cfg)
     }
+
+    /// Marks release notes as read for the calling user.
+    ///
+    /// Idempotent. Ids that are not published entries (drafts, deleted rows,
+    /// invented ids) are ignored rather than rejected, so a stale console cannot
+    /// make the call fail.
+    ///
+    /// `POST /api/v1/changelogs/acknowledgements`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403).
+    pub fn create_acknowledgement(
+        &self,
+        acknowledge_changelogs_request: crate::models::AcknowledgeChangelogsRequest,
+    ) -> crate::api::Call<()> {
+        crate::request::Request::new(http::Method::POST, "/api/v1/changelogs/acknowledgements")
+            .with_body_param(acknowledge_changelogs_request)
+            .with_options(&self.options)
+            .empty(&self.cfg)
+    }
 }

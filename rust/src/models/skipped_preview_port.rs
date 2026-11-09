@@ -1,9 +1,8 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// A listening port the daemon deliberately did not offer. Diagnostics for the
 /// UI ("bound to 127.0.0.1 only" / "does not speak HTTP"); never previewable.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct SkippedPreviewPort {
     pub port: i32,
@@ -14,7 +13,6 @@ pub struct SkippedPreviewPort {
     pub reason: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -27,5 +25,42 @@ impl SkippedPreviewPort {
             reason: reason.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for SkippedPreviewPort {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("port")?;
+        let field_1 = fields.required("reason")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            port: field_0,
+            reason: field_1,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for SkippedPreviewPort {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("port", &self.port)?;
+        out.put("reason", &self.reason)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for SkippedPreviewPort {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for SkippedPreviewPort {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

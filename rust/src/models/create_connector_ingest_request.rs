@@ -1,12 +1,10 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::pipeline_metadata::PipelineMetadata;
 
 /// Connector-based ingest pipeline request: run an opendata connector and load
 /// the result into an Iceberg table in the Trino catalog of the destination
 /// data container (`data_container_id`).
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct CreateConnectorIngestRequest {
     /// Connector slug, e.g. `"world_bank"` or `"overture_places"`.
     pub connector_slug: String,
@@ -29,7 +27,6 @@ pub struct CreateConnectorIngestRequest {
     pub table_name: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -53,5 +50,54 @@ impl CreateConnectorIngestRequest {
             table_name: table_name.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for CreateConnectorIngestRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("connector_slug")?;
+        let field_1 = fields.required("data_container_id")?;
+        let field_2 = fields.required("params")?;
+        let field_3 = fields.required("pipeline")?;
+        let field_4 = fields.required("schema_name")?;
+        let field_5 = fields.required("table_name")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            connector_slug: field_0,
+            data_container_id: field_1,
+            params: field_2,
+            pipeline: field_3,
+            schema_name: field_4,
+            table_name: field_5,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for CreateConnectorIngestRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("connector_slug", &self.connector_slug)?;
+        out.put("data_container_id", &self.data_container_id)?;
+        out.put("params", &self.params)?;
+        out.put("pipeline", &self.pipeline)?;
+        out.put("schema_name", &self.schema_name)?;
+        out.put("table_name", &self.table_name)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for CreateConnectorIngestRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for CreateConnectorIngestRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

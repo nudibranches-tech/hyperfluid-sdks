@@ -57,11 +57,17 @@ async fn update() {
 #[tokio::test]
 async fn retrieve_last_bundle() {
     let (client, requests) = mock(200, Some("application/octet-stream"), r#"sample"#);
-    client
-        .kafka_services()
-        .retrieve_last_bundle("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
-        .await
-        .unwrap();
+    assert_eq!(
+        &client
+            .kafka_services()
+            .retrieve_last_bundle("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
+            .await
+            .unwrap()
+            .bytes()
+            .await
+            .unwrap()[..],
+        r#"sample"#.as_bytes()
+    );
     assert_eq!(
         *requests.lock().unwrap(),
         ["GET /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6/last-bundle"]

@@ -56,8 +56,8 @@ impl ForgejoRunners {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -109,8 +109,8 @@ impl ForgejoRunners {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_forgejo_runner_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -135,8 +135,8 @@ impl ForgejoRunners {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners/{name}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -163,8 +163,8 @@ impl ForgejoRunners {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners/{name}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -193,8 +193,8 @@ impl ForgejoRunners {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/forgejo-runners/{name}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("name", name)
         .with_body_param(update_forgejo_runner_request)
         .with_options(&self.options)

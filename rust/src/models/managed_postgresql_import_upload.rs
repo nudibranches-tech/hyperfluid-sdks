@@ -31,6 +31,18 @@ impl ManagedPostgresqlImportUpload {
     }
 }
 
+impl From<ManagedPostgresqlImportUploadSimpleVariant> for ManagedPostgresqlImportUpload {
+    fn from(value: ManagedPostgresqlImportUploadSimpleVariant) -> Self {
+        Self::Simple(value)
+    }
+}
+
+impl From<ManagedPostgresqlImportUploadMultipartVariant> for ManagedPostgresqlImportUpload {
+    fn from(value: ManagedPostgresqlImportUploadMultipartVariant) -> Self {
+        Self::Multipart(value)
+    }
+}
+
 impl Serialize for ManagedPostgresqlImportUpload {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

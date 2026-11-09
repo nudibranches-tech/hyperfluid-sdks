@@ -1,33 +1,26 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ApiKeyResponse {
     pub created_at: chrono::DateTime<chrono::Utc>,
 
     /// What the gateway enforces: the tighter of the two above, per axis.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub effective_max_llm_rpm: Option<i32>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub effective_max_llm_tpm: Option<i64>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub expires_at: Option<chrono::DateTime<chrono::Utc>>,
 
     pub id: uuid::Uuid,
 
     pub key_prefix: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub last_used_at: Option<chrono::DateTime<chrono::Utc>>,
 
     /// This organization's own ceilings for this key (ADR-0040), editable here.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub max_llm_rpm: Option<i32>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub max_llm_tpm: Option<i64>,
 
     pub name: String,
@@ -35,16 +28,13 @@ pub struct ApiKeyResponse {
     /// The platform admin's cap on this key. Read-only for the tenant, and
     /// shown rather than hidden: a key silently capped below what its owner
     /// set would produce refusals nobody in the org could explain.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub platform_max_llm_rpm: Option<i32>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub platform_max_llm_tpm: Option<i64>,
 
     pub scopes: Vec<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -74,5 +64,75 @@ impl ApiKeyResponse {
             scopes,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for ApiKeyResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("created_at")?;
+        let field_1 = fields.optional("effective_max_llm_rpm")?;
+        let field_2 = fields.optional("effective_max_llm_tpm")?;
+        let field_3 = fields.optional("expires_at")?;
+        let field_4 = fields.required("id")?;
+        let field_5 = fields.required("key_prefix")?;
+        let field_6 = fields.optional("last_used_at")?;
+        let field_7 = fields.optional("max_llm_rpm")?;
+        let field_8 = fields.optional("max_llm_tpm")?;
+        let field_9 = fields.required("name")?;
+        let field_10 = fields.optional("platform_max_llm_rpm")?;
+        let field_11 = fields.optional("platform_max_llm_tpm")?;
+        let field_12 = fields.required("scopes")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            created_at: field_0,
+            effective_max_llm_rpm: field_1,
+            effective_max_llm_tpm: field_2,
+            expires_at: field_3,
+            id: field_4,
+            key_prefix: field_5,
+            last_used_at: field_6,
+            max_llm_rpm: field_7,
+            max_llm_tpm: field_8,
+            name: field_9,
+            platform_max_llm_rpm: field_10,
+            platform_max_llm_tpm: field_11,
+            scopes: field_12,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ApiKeyResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("created_at", &self.created_at)?;
+        crate::models::codec::put_some(out, "effective_max_llm_rpm", &self.effective_max_llm_rpm)?;
+        crate::models::codec::put_some(out, "effective_max_llm_tpm", &self.effective_max_llm_tpm)?;
+        crate::models::codec::put_some(out, "expires_at", &self.expires_at)?;
+        out.put("id", &self.id)?;
+        out.put("key_prefix", &self.key_prefix)?;
+        crate::models::codec::put_some(out, "last_used_at", &self.last_used_at)?;
+        crate::models::codec::put_some(out, "max_llm_rpm", &self.max_llm_rpm)?;
+        crate::models::codec::put_some(out, "max_llm_tpm", &self.max_llm_tpm)?;
+        out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "platform_max_llm_rpm", &self.platform_max_llm_rpm)?;
+        crate::models::codec::put_some(out, "platform_max_llm_tpm", &self.platform_max_llm_tpm)?;
+        out.put("scopes", &self.scopes)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ApiKeyResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ApiKeyResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

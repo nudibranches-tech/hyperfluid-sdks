@@ -1,9 +1,7 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{instance_usage_dto::InstanceUsageDto, metric_point_dto::MetricPointDto};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ContainerAppUsageDto {
     pub app_id: uuid::Uuid,
@@ -34,7 +32,6 @@ pub struct ContainerAppUsageDto {
     pub restarts: i64,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -60,5 +57,57 @@ impl ContainerAppUsageDto {
             restarts,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for ContainerAppUsageDto {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("app_id")?;
+        let field_1 = fields.required("cpu_allocation_millicores")?;
+        let field_2 = fields.required("cpu_millicores")?;
+        let field_3 = fields.required("instances")?;
+        let field_4 = fields.required("memory_limit_mib")?;
+        let field_5 = fields.required("memory_mib")?;
+        let field_6 = fields.required("restarts")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            app_id: field_0,
+            cpu_allocation_millicores: field_1,
+            cpu_millicores: field_2,
+            instances: field_3,
+            memory_limit_mib: field_4,
+            memory_mib: field_5,
+            restarts: field_6,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ContainerAppUsageDto {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("app_id", &self.app_id)?;
+        out.put("cpu_allocation_millicores", &self.cpu_allocation_millicores)?;
+        out.put("cpu_millicores", &self.cpu_millicores)?;
+        out.put("instances", &self.instances)?;
+        out.put("memory_limit_mib", &self.memory_limit_mib)?;
+        out.put("memory_mib", &self.memory_mib)?;
+        out.put("restarts", &self.restarts)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ContainerAppUsageDto {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ContainerAppUsageDto {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

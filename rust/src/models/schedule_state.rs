@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::scheduled_run_status::ScheduledRunStatus;
 
 /// A saved query's cron schedule and everything about its scheduled
@@ -9,7 +7,7 @@ use super::scheduled_run_status::ScheduledRunStatus;
 /// columns that are only ever meaningful together. `None` on
 /// `SavedQuery.schedule` means on-demand execution only; every field here is
 /// otherwise only ever read once that's `Some`.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ScheduleState {
     /// Whether the query has its default "keeps failing" alert rule. The
@@ -37,13 +35,10 @@ pub struct ScheduleState {
     /// name catalogs, schemas, tables and columns, and any org member can read
     /// any saved query today, so a raw passthrough would route Trino's error
     /// text around the dock's OPA column policy.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub last_error: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub last_run_at: Option<chrono::DateTime<chrono::Utc>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub last_status: Option<ScheduledRunStatus>,
 
     /// When this schedule last completed successfully, distinct from
@@ -51,7 +46,6 @@ pub struct ScheduleState {
     /// `None` if it has never succeeded. Measures staleness in wall-clock
     /// time — `consecutive_failures` alone can't tell a 5-minute schedule
     /// apart from a daily one that's failed the same number of times.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub last_success_at: Option<chrono::DateTime<chrono::Utc>>,
 
     /// When the next run is due.
@@ -63,7 +57,6 @@ pub struct ScheduleState {
     /// first run: `scheduled_query_runner_job` is the only writer, advancing it
     /// via `next_occurrence` after each attempt. A UI must therefore read
     /// `None` as "imminent", never as "not scheduled".
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub next_run_at: Option<chrono::DateTime<chrono::Utc>>,
 
     /// The service account this schedule runs as. Its token is what reaches
@@ -75,7 +68,6 @@ pub struct ScheduleState {
     /// assignment, or one whose account was removed. The DB mirrors exactly
     /// that (`saved_queries_active_schedule_needs_service_account`), and
     /// `claim_due` skips such rows, so an active schedule always has one.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub service_account_id: Option<uuid::Uuid>,
 
     /// While `true`, the poller's `claim_due` never claims this row, even
@@ -84,7 +76,6 @@ pub struct ScheduleState {
     pub suspended: bool,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -110,5 +101,66 @@ impl ScheduleState {
             suspended,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for ScheduleState {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("alert_on_failure")?;
+        let field_1 = fields.required("consecutive_failures")?;
+        let field_2 = fields.required("cron")?;
+        let field_3 = fields.optional("last_error")?;
+        let field_4 = fields.optional("last_run_at")?;
+        let field_5 = fields.optional("last_status")?;
+        let field_6 = fields.optional("last_success_at")?;
+        let field_7 = fields.optional("next_run_at")?;
+        let field_8 = fields.optional("service_account_id")?;
+        let field_9 = fields.required("suspended")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            alert_on_failure: field_0,
+            consecutive_failures: field_1,
+            cron: field_2,
+            last_error: field_3,
+            last_run_at: field_4,
+            last_status: field_5,
+            last_success_at: field_6,
+            next_run_at: field_7,
+            service_account_id: field_8,
+            suspended: field_9,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ScheduleState {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("alert_on_failure", &self.alert_on_failure)?;
+        out.put("consecutive_failures", &self.consecutive_failures)?;
+        out.put("cron", &self.cron)?;
+        crate::models::codec::put_some(out, "last_error", &self.last_error)?;
+        crate::models::codec::put_some(out, "last_run_at", &self.last_run_at)?;
+        crate::models::codec::put_some(out, "last_status", &self.last_status)?;
+        crate::models::codec::put_some(out, "last_success_at", &self.last_success_at)?;
+        crate::models::codec::put_some(out, "next_run_at", &self.next_run_at)?;
+        crate::models::codec::put_some(out, "service_account_id", &self.service_account_id)?;
+        out.put("suspended", &self.suspended)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ScheduleState {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ScheduleState {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

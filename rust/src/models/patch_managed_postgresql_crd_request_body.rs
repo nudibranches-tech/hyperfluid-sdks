@@ -1,85 +1,41 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
-    backup_policy::BackupPolicy, configuration_model::ConfigurationModel, node_tier::NodeTier,
-    pitr_request::PitrRequest,
+    backup_placement::BackupPlacement, backup_policy::BackupPolicy,
+    configuration_model::ConfigurationModel, node_tier::NodeTier, pitr_request::PitrRequest,
 };
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchManagedPostgresqlCrdRequestBody {
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
+    pub backup_placement: Option<Option<BackupPlacement>>,
+
     pub backup_policy: Option<Option<BackupPolicy>>,
 
-    /// Attach or change the backup target (by id). Enables on-demand backups on a
-    /// previously target-less database. `None` leaves the current target unchanged.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
+    /// Attach a backup target (by id) to a database that has none yet, which
+    /// enables its backups. Refused with 409 once it archives somewhere: moving
+    /// it would strand its backups on the old target. Re-sending the current
+    /// target is a no-op. `None` leaves the current target unchanged.
     pub backup_target_id: Option<Option<uuid::Uuid>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub configuration: Option<Option<ConfigurationModel>>,
 
     /// Optional description (DB-only, not stored in CRD)
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
     /// When false, no external NodePort Service is created and no public endpoint
     /// is published. Flippable after creation.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub expose_to_internet: Option<Option<bool>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub node_tier: Option<Option<NodeTier>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub pitr: Option<Option<PitrRequest>>,
 
     /// Storage capacity in GB (1-30)
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub storage_capacity: Option<Option<i32>>,
 
     /// User-defined tags (DB-only, not stored in CRD)
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub tags: Option<Option<Vec<String>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -88,6 +44,7 @@ impl PatchManagedPostgresqlCrdRequestBody {
     #[must_use]
     pub fn new() -> Self {
         Self {
+            backup_placement: None,
             backup_policy: None,
             backup_target_id: None,
             configuration: None,
@@ -99,6 +56,20 @@ impl PatchManagedPostgresqlCrdRequestBody {
             tags: None,
             extra: serde_json::Map::new(),
         }
+    }
+
+    /// Sets `backup_placement`.
+    #[must_use]
+    pub fn backup_placement(mut self, backup_placement: impl Into<BackupPlacement>) -> Self {
+        self.backup_placement = Some(Some(backup_placement.into()));
+        self
+    }
+
+    /// Sends `backup_placement` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_backup_placement(mut self) -> Self {
+        self.backup_placement = Some(None);
+        self
     }
 
     /// Sets `backup_policy`.
@@ -225,5 +196,66 @@ impl PatchManagedPostgresqlCrdRequestBody {
     pub fn clear_tags(mut self) -> Self {
         self.tags = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for PatchManagedPostgresqlCrdRequestBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("backup_placement")?;
+        let field_1 = fields.nullable("backup_policy")?;
+        let field_2 = fields.nullable("backup_target_id")?;
+        let field_3 = fields.nullable("configuration")?;
+        let field_4 = fields.nullable("description")?;
+        let field_5 = fields.nullable("expose_to_internet")?;
+        let field_6 = fields.nullable("node_tier")?;
+        let field_7 = fields.nullable("pitr")?;
+        let field_8 = fields.nullable("storage_capacity")?;
+        let field_9 = fields.nullable("tags")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            backup_placement: field_0,
+            backup_policy: field_1,
+            backup_target_id: field_2,
+            configuration: field_3,
+            description: field_4,
+            expose_to_internet: field_5,
+            node_tier: field_6,
+            pitr: field_7,
+            storage_capacity: field_8,
+            tags: field_9,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PatchManagedPostgresqlCrdRequestBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "backup_placement", &self.backup_placement)?;
+        crate::models::codec::put_some(out, "backup_policy", &self.backup_policy)?;
+        crate::models::codec::put_some(out, "backup_target_id", &self.backup_target_id)?;
+        crate::models::codec::put_some(out, "configuration", &self.configuration)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "expose_to_internet", &self.expose_to_internet)?;
+        crate::models::codec::put_some(out, "node_tier", &self.node_tier)?;
+        crate::models::codec::put_some(out, "pitr", &self.pitr)?;
+        crate::models::codec::put_some(out, "storage_capacity", &self.storage_capacity)?;
+        crate::models::codec::put_some(out, "tags", &self.tags)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PatchManagedPostgresqlCrdRequestBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PatchManagedPostgresqlCrdRequestBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

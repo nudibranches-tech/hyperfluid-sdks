@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::action_parameter::ActionParameter;
 
 /// A governed, parameterized write-back to an object type's backing Iceberg
@@ -8,7 +6,7 @@ use super::action_parameter::ActionParameter;
 /// operation, parameter shape); executing it builds ONE constrained DML
 /// statement run through the caller's JWT (Vauban/OPA + Trino authorize the
 /// actual write, and it is recorded in query history). Never arbitrary DML.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ActionType {
     /// Stable machine name, unique per org. Immutable after creation (same
@@ -19,7 +17,6 @@ pub struct ActionType {
 
     pub creator_id: uuid::Uuid,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
 
     pub display_name: String,
@@ -39,7 +36,6 @@ pub struct ActionType {
     pub updated_at: chrono::DateTime<chrono::Utc>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -72,5 +68,69 @@ impl ActionType {
             updated_at,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for ActionType {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("api_name")?;
+        let field_1 = fields.required("created_at")?;
+        let field_2 = fields.required("creator_id")?;
+        let field_3 = fields.optional("description")?;
+        let field_4 = fields.required("display_name")?;
+        let field_5 = fields.required("id")?;
+        let field_6 = fields.required("object_type_id")?;
+        let field_7 = fields.required("operation")?;
+        let field_8 = fields.required("organization_id")?;
+        let field_9 = fields.required("parameters")?;
+        let field_10 = fields.required("updated_at")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            api_name: field_0,
+            created_at: field_1,
+            creator_id: field_2,
+            description: field_3,
+            display_name: field_4,
+            id: field_5,
+            object_type_id: field_6,
+            operation: field_7,
+            organization_id: field_8,
+            parameters: field_9,
+            updated_at: field_10,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ActionType {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("api_name", &self.api_name)?;
+        out.put("created_at", &self.created_at)?;
+        out.put("creator_id", &self.creator_id)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        out.put("display_name", &self.display_name)?;
+        out.put("id", &self.id)?;
+        out.put("object_type_id", &self.object_type_id)?;
+        out.put("operation", &self.operation)?;
+        out.put("organization_id", &self.organization_id)?;
+        out.put("parameters", &self.parameters)?;
+        out.put("updated_at", &self.updated_at)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ActionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ActionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

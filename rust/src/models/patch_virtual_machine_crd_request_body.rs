@@ -1,43 +1,21 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchVirtualMachineCrdRequestBody {
     /// Optional description (DB-only, not stored in CRD).
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
     /// Set to `true` to detach the installation media of a VM installed from
     /// an installer image. Takes effect at the next restart.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub remove_install_media: Option<Option<bool>>,
 
     /// Set to `true` to start the VM, `false` to stop it.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub running: Option<Option<bool>>,
 
     /// User-defined tags (DB-only, not stored in CRD).
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub tags: Option<Option<Vec<String>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -108,5 +86,48 @@ impl PatchVirtualMachineCrdRequestBody {
     pub fn clear_tags(mut self) -> Self {
         self.tags = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for PatchVirtualMachineCrdRequestBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("description")?;
+        let field_1 = fields.nullable("remove_install_media")?;
+        let field_2 = fields.nullable("running")?;
+        let field_3 = fields.nullable("tags")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            description: field_0,
+            remove_install_media: field_1,
+            running: field_2,
+            tags: field_3,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PatchVirtualMachineCrdRequestBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "remove_install_media", &self.remove_install_media)?;
+        crate::models::codec::put_some(out, "running", &self.running)?;
+        crate::models::codec::put_some(out, "tags", &self.tags)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PatchVirtualMachineCrdRequestBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PatchVirtualMachineCrdRequestBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

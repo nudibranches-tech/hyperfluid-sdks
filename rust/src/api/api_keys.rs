@@ -49,7 +49,7 @@ impl ApiKeys {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/api-keys",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -68,7 +68,7 @@ impl ApiKeys {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/api-keys",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_api_key_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -84,8 +84,8 @@ impl ApiKeys {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/api-keys/{key_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("key_id", &key_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("key_id", key_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -105,8 +105,8 @@ impl ApiKeys {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/api-keys/{key_id}/rate-limits",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("key_id", &key_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("key_id", key_id, "simple", false)
         .with_body_param(set_api_key_rate_limits_request)
         .with_options(&self.options)
         .json(&self.cfg)

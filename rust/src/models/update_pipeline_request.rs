@@ -1,8 +1,7 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Request body for PATCH /organizations/{org_id}/pipelines/{pipeline_id}
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct UpdatePipelineRequest {
     /// Wall-clock budget for one run, in minutes (1..=1440), or `null` to hand
     /// the budget back to the schedule — three times its interval, clamped into
@@ -12,18 +11,12 @@ pub struct UpdatePipelineRequest {
     /// is the value the pipeline should end up with. An omitted field therefore
     /// means "automatic", which is what every pipeline had before the column
     /// existed, so a caller written against the older shape is unaffected.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub max_duration_minutes: Option<Option<i32>>,
 
     /// When true the underlying CronJob is suspended (no new runs will be scheduled).
     pub suspend: bool,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -50,5 +43,42 @@ impl UpdatePipelineRequest {
     pub fn clear_max_duration_minutes(mut self) -> Self {
         self.max_duration_minutes = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for UpdatePipelineRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("max_duration_minutes")?;
+        let field_1 = fields.required("suspend")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            max_duration_minutes: field_0,
+            suspend: field_1,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for UpdatePipelineRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "max_duration_minutes", &self.max_duration_minutes)?;
+        out.put("suspend", &self.suspend)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for UpdatePipelineRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for UpdatePipelineRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

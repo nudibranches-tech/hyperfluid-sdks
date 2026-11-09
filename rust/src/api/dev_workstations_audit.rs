@@ -146,7 +146,7 @@ impl DevWorkstationsAudit {
         id: uuid::Uuid,
     ) -> crate::api::Call<crate::models::DevWorkstationAuditStatus> {
         crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/audit")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -173,7 +173,7 @@ impl DevWorkstationsAudit {
             http::Method::GET,
             "/api/dev/workstations/{id}/audit/transcript",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_optional_query_param("actor", actor)
         .with_optional_query_param("start_date", start_date)
         .with_optional_query_param("end_date", end_date)

@@ -1,5 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// `api_name` is deliberately absent — see [`ObjectType::api_name`].
 ///
@@ -8,80 +7,29 @@ use serde::{Deserialize, Serialize};
 /// NOT be cleared back to `NULL` via PATCH — grounding
 /// (`data_dock_id`/`backing_*`/`primary_key_column`) is effectively one-way
 /// for now (ungrounding would be delete+recreate).
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateObjectTypeRequest {
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub backing_catalog: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub backing_schema: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub backing_table: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub color: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub data_dock_id: Option<Option<uuid::Uuid>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub display_name: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub icon: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub plural_display_name: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub primary_key_column: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -242,5 +190,66 @@ impl UpdateObjectTypeRequest {
     pub fn clear_primary_key_column(mut self) -> Self {
         self.primary_key_column = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for UpdateObjectTypeRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("backing_catalog")?;
+        let field_1 = fields.nullable("backing_schema")?;
+        let field_2 = fields.nullable("backing_table")?;
+        let field_3 = fields.nullable("color")?;
+        let field_4 = fields.nullable("data_dock_id")?;
+        let field_5 = fields.nullable("description")?;
+        let field_6 = fields.nullable("display_name")?;
+        let field_7 = fields.nullable("icon")?;
+        let field_8 = fields.nullable("plural_display_name")?;
+        let field_9 = fields.nullable("primary_key_column")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            backing_catalog: field_0,
+            backing_schema: field_1,
+            backing_table: field_2,
+            color: field_3,
+            data_dock_id: field_4,
+            description: field_5,
+            display_name: field_6,
+            icon: field_7,
+            plural_display_name: field_8,
+            primary_key_column: field_9,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for UpdateObjectTypeRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "backing_catalog", &self.backing_catalog)?;
+        crate::models::codec::put_some(out, "backing_schema", &self.backing_schema)?;
+        crate::models::codec::put_some(out, "backing_table", &self.backing_table)?;
+        crate::models::codec::put_some(out, "color", &self.color)?;
+        crate::models::codec::put_some(out, "data_dock_id", &self.data_dock_id)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "display_name", &self.display_name)?;
+        crate::models::codec::put_some(out, "icon", &self.icon)?;
+        crate::models::codec::put_some(out, "plural_display_name", &self.plural_display_name)?;
+        crate::models::codec::put_some(out, "primary_key_column", &self.primary_key_column)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for UpdateObjectTypeRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for UpdateObjectTypeRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

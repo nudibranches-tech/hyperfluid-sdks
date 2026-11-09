@@ -1,5 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Opt in to point-in-time recovery, and choose how tight it is.
 ///
@@ -8,7 +7,7 @@ use serde::{Deserialize, Serialize};
 /// a switch. The interval is therefore the worst-case recovery point objective
 /// for an *idle* database — a busy one fills segments and ships faster on its
 /// own.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct PitrRequest {
     /// Seconds between forced WAL segment switches. Absent takes the platform's
     /// recommended interval, resolved when the cluster is reconciled rather
@@ -19,8 +18,7 @@ pub struct PitrRequest {
     /// more than the segments. One minute is the hard floor, because below it
     /// the cost of near-empty segments lands on the shared object store rather
     /// than on the database that chose it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub archive_interval_seconds: Option<i32>,
+    pub archive_interval_seconds: Option<Option<i32>>,
 
     /// Keep a bounded recovery point objective.
     ///
@@ -33,7 +31,6 @@ pub struct PitrRequest {
     pub enabled: bool,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -51,7 +48,55 @@ impl PitrRequest {
     /// Sets `archive_interval_seconds`.
     #[must_use]
     pub fn archive_interval_seconds(mut self, archive_interval_seconds: impl Into<i32>) -> Self {
-        self.archive_interval_seconds = Some(archive_interval_seconds.into());
+        self.archive_interval_seconds = Some(Some(archive_interval_seconds.into()));
         self
+    }
+
+    /// Sends `archive_interval_seconds` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_archive_interval_seconds(mut self) -> Self {
+        self.archive_interval_seconds = Some(None);
+        self
+    }
+}
+
+impl crate::models::codec::Decode for PitrRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("archive_interval_seconds")?;
+        let field_1 = fields.required("enabled")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            archive_interval_seconds: field_0,
+            enabled: field_1,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PitrRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(
+            out,
+            "archive_interval_seconds",
+            &self.archive_interval_seconds,
+        )?;
+        out.put("enabled", &self.enabled)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PitrRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PitrRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

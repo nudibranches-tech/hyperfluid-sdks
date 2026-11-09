@@ -89,6 +89,15 @@ pub enum PermissionKey {
     AirflowRead,
     AirflowUpdate,
     AirflowDelete,
+    AirflowOperate,
+    AirflowDagsWrite,
+    AirflowConnectionsManage,
+    AirflowEnvironmentLogsRead,
+    AirflowRunLogsRead,
+    AirflowUiAccess,
+    AirflowDagRun,
+    AirflowUiOperate,
+    AirflowUiAdmin,
     ContainerAppCreate,
     ContainerAppRead,
     ContainerAppUpdate,
@@ -119,6 +128,8 @@ pub enum PermissionKey {
     DevWorkstationUpdate,
     DevWorkstationDelete,
     DevWorkstationAuditRead,
+    AgentVerdictsRead,
+    AgentVerdictsLift,
     AiAgentCreate,
     AiAgentRead,
     AiAgentUpdate,
@@ -179,6 +190,8 @@ pub enum PermissionKey {
     ForgejoRunnerManage,
     HfKeyValueCacheRead,
     HfKeyValueCacheManage,
+    HfRabbitmqRead,
+    HfRabbitmqManage,
     ServiceLinkRead,
     ServiceLinkManage,
     DashboardRead,
@@ -290,6 +303,15 @@ impl PermissionKey {
             Self::AirflowRead => "airflow:read",
             Self::AirflowUpdate => "airflow:update",
             Self::AirflowDelete => "airflow:delete",
+            Self::AirflowOperate => "airflow:operate",
+            Self::AirflowDagsWrite => "airflow:dags_write",
+            Self::AirflowConnectionsManage => "airflow:connections_manage",
+            Self::AirflowEnvironmentLogsRead => "airflow:environment_logs_read",
+            Self::AirflowRunLogsRead => "airflow:run_logs_read",
+            Self::AirflowUiAccess => "airflow:ui_access",
+            Self::AirflowDagRun => "airflow:dag_run",
+            Self::AirflowUiOperate => "airflow:ui_operate",
+            Self::AirflowUiAdmin => "airflow:ui_admin",
             Self::ContainerAppCreate => "container_app:create",
             Self::ContainerAppRead => "container_app:read",
             Self::ContainerAppUpdate => "container_app:update",
@@ -320,6 +342,8 @@ impl PermissionKey {
             Self::DevWorkstationUpdate => "dev_workstation:update",
             Self::DevWorkstationDelete => "dev_workstation:delete",
             Self::DevWorkstationAuditRead => "dev_workstation:audit_read",
+            Self::AgentVerdictsRead => "agent_verdicts:read",
+            Self::AgentVerdictsLift => "agent_verdicts:lift",
             Self::AiAgentCreate => "ai_agent:create",
             Self::AiAgentRead => "ai_agent:read",
             Self::AiAgentUpdate => "ai_agent:update",
@@ -380,6 +404,8 @@ impl PermissionKey {
             Self::ForgejoRunnerManage => "forgejo_runner:manage",
             Self::HfKeyValueCacheRead => "hf_key_value_cache:read",
             Self::HfKeyValueCacheManage => "hf_key_value_cache:manage",
+            Self::HfRabbitmqRead => "hf_rabbitmq:read",
+            Self::HfRabbitmqManage => "hf_rabbitmq:manage",
             Self::ServiceLinkRead => "service_link:read",
             Self::ServiceLinkManage => "service_link:manage",
             Self::DashboardRead => "dashboard:read",
@@ -490,6 +516,15 @@ impl From<&str> for PermissionKey {
             "airflow:read" => Self::AirflowRead,
             "airflow:update" => Self::AirflowUpdate,
             "airflow:delete" => Self::AirflowDelete,
+            "airflow:operate" => Self::AirflowOperate,
+            "airflow:dags_write" => Self::AirflowDagsWrite,
+            "airflow:connections_manage" => Self::AirflowConnectionsManage,
+            "airflow:environment_logs_read" => Self::AirflowEnvironmentLogsRead,
+            "airflow:run_logs_read" => Self::AirflowRunLogsRead,
+            "airflow:ui_access" => Self::AirflowUiAccess,
+            "airflow:dag_run" => Self::AirflowDagRun,
+            "airflow:ui_operate" => Self::AirflowUiOperate,
+            "airflow:ui_admin" => Self::AirflowUiAdmin,
             "container_app:create" => Self::ContainerAppCreate,
             "container_app:read" => Self::ContainerAppRead,
             "container_app:update" => Self::ContainerAppUpdate,
@@ -520,6 +555,8 @@ impl From<&str> for PermissionKey {
             "dev_workstation:update" => Self::DevWorkstationUpdate,
             "dev_workstation:delete" => Self::DevWorkstationDelete,
             "dev_workstation:audit_read" => Self::DevWorkstationAuditRead,
+            "agent_verdicts:read" => Self::AgentVerdictsRead,
+            "agent_verdicts:lift" => Self::AgentVerdictsLift,
             "ai_agent:create" => Self::AiAgentCreate,
             "ai_agent:read" => Self::AiAgentRead,
             "ai_agent:update" => Self::AiAgentUpdate,
@@ -580,6 +617,8 @@ impl From<&str> for PermissionKey {
             "forgejo_runner:manage" => Self::ForgejoRunnerManage,
             "hf_key_value_cache:read" => Self::HfKeyValueCacheRead,
             "hf_key_value_cache:manage" => Self::HfKeyValueCacheManage,
+            "hf_rabbitmq:read" => Self::HfRabbitmqRead,
+            "hf_rabbitmq:manage" => Self::HfRabbitmqManage,
             "service_link:read" => Self::ServiceLinkRead,
             "service_link:manage" => Self::ServiceLinkManage,
             "dashboard:read" => Self::DashboardRead,
@@ -602,6 +641,20 @@ impl From<&str> for PermissionKey {
             "sql_engine_table:drop" => Self::SqlEngineTableDrop,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+impl From<String> for PermissionKey {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl std::str::FromStr for PermissionKey {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
     }
 }
 

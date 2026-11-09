@@ -1,11 +1,10 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Audit payload for one usage sweep over one organization's buckets on one
 /// backend. It names who read (the collector's principal), where (the
 /// backend and its driver), how much (buckets read, and those whose read
 /// failed) and when; never a bucket's content, key or credential.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ObjectStorageUsageCollectedLog {
     /// The `ObjectStorageBackend` (the zone id) the buckets live on.
@@ -28,7 +27,6 @@ pub struct ObjectStorageUsageCollectedLog {
     pub started_at: chrono::DateTime<chrono::Utc>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -54,5 +52,57 @@ impl ObjectStorageUsageCollectedLog {
             started_at,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for ObjectStorageUsageCollectedLog {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("backend")?;
+        let field_1 = fields.required("buckets_failed")?;
+        let field_2 = fields.required("buckets_read")?;
+        let field_3 = fields.required("driver")?;
+        let field_4 = fields.required("finished_at")?;
+        let field_5 = fields.required("principal")?;
+        let field_6 = fields.required("started_at")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            backend: field_0,
+            buckets_failed: field_1,
+            buckets_read: field_2,
+            driver: field_3,
+            finished_at: field_4,
+            principal: field_5,
+            started_at: field_6,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ObjectStorageUsageCollectedLog {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("backend", &self.backend)?;
+        out.put("buckets_failed", &self.buckets_failed)?;
+        out.put("buckets_read", &self.buckets_read)?;
+        out.put("driver", &self.driver)?;
+        out.put("finished_at", &self.finished_at)?;
+        out.put("principal", &self.principal)?;
+        out.put("started_at", &self.started_at)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ObjectStorageUsageCollectedLog {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ObjectStorageUsageCollectedLog {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

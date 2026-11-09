@@ -47,6 +47,30 @@ impl PipelineFieldReference {
     }
 }
 
+impl From<PipelineFieldReferenceBucketVariant> for PipelineFieldReference {
+    fn from(value: PipelineFieldReferenceBucketVariant) -> Self {
+        Self::Bucket(value)
+    }
+}
+
+impl From<PipelineFieldReferenceSharedModelVariant> for PipelineFieldReference {
+    fn from(value: PipelineFieldReferenceSharedModelVariant) -> Self {
+        Self::SharedModel(value)
+    }
+}
+
+impl From<PipelineFieldReferenceTableVariant> for PipelineFieldReference {
+    fn from(value: PipelineFieldReferenceTableVariant) -> Self {
+        Self::Table(value)
+    }
+}
+
+impl From<PipelineFieldReferenceCredentialVariant> for PipelineFieldReference {
+    fn from(value: PipelineFieldReferenceCredentialVariant) -> Self {
+        Self::Credential(value)
+    }
+}
+
 impl Serialize for PipelineFieldReference {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

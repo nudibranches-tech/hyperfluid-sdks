@@ -94,7 +94,7 @@ impl ServiceAccounts {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/service-accounts",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("name", name)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -114,8 +114,8 @@ impl ServiceAccounts {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/service-accounts/{service_account_id}/download",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("service_account_id", &service_account_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("service_account_id", service_account_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

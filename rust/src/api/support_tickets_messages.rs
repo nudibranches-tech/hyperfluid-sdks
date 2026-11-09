@@ -50,8 +50,8 @@ impl SupportTicketsMessages {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("ticket_id", &ticket_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("ticket_id", ticket_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -71,8 +71,8 @@ impl SupportTicketsMessages {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/support/tickets/{ticket_id}/messages",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("ticket_id", &ticket_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("ticket_id", ticket_id, "simple", false)
         .with_body_param(create_support_message_request)
         .with_options(&self.options)
         .json(&self.cfg)

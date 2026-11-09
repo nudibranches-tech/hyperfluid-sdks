@@ -270,7 +270,7 @@ impl DevWorkstationsGitOps {
             http::Method::GET,
             "/api/dev/workstations/{id}/agent/git/branches",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_optional_query_param("repo", repo)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -294,7 +294,7 @@ impl DevWorkstationsGitOps {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/git/checkout",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_optional_query_param("repo", repo)
         .with_body_param(checkout_request)
         .with_options(&self.options)
@@ -319,7 +319,7 @@ impl DevWorkstationsGitOps {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/git/commit",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_optional_query_param("repo", repo)
         .with_body_param(commit_request)
         .with_options(&self.options)
@@ -343,7 +343,7 @@ impl DevWorkstationsGitOps {
             http::Method::GET,
             "/api/dev/workstations/{id}/agent/git/diff",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_optional_query_param("repo", repo)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -367,7 +367,7 @@ impl DevWorkstationsGitOps {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/git/discard",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_optional_query_param("repo", repo)
         .with_body_param(discard_request)
         .with_options(&self.options)
@@ -392,7 +392,7 @@ impl DevWorkstationsGitOps {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/git/pr",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_optional_query_param("repo", repo)
         .with_body_param(pr_request)
         .with_options(&self.options)
@@ -416,7 +416,7 @@ impl DevWorkstationsGitOps {
             http::Method::GET,
             "/api/dev/workstations/{id}/agent/git/prs",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_optional_query_param("repo", repo)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -435,7 +435,7 @@ impl DevWorkstationsGitOps {
             http::Method::GET,
             "/api/dev/workstations/{id}/agent/git/repos",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

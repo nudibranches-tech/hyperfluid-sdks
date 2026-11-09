@@ -29,6 +29,18 @@ impl PrepareArchiveImportResponse {
     }
 }
 
+impl From<PrepareArchiveImportResponseSimpleVariant> for PrepareArchiveImportResponse {
+    fn from(value: PrepareArchiveImportResponseSimpleVariant) -> Self {
+        Self::Simple(value)
+    }
+}
+
+impl From<PrepareArchiveImportResponseMultipartVariant> for PrepareArchiveImportResponse {
+    fn from(value: PrepareArchiveImportResponseMultipartVariant) -> Self {
+        Self::Multipart(value)
+    }
+}
+
 impl Serialize for PrepareArchiveImportResponse {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

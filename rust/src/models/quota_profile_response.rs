@@ -1,10 +1,8 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct QuotaProfileResponse {
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
 
     pub id: uuid::Uuid,
@@ -55,7 +53,6 @@ pub struct QuotaProfileResponse {
     pub slug: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -110,5 +107,102 @@ impl QuotaProfileResponse {
             slug: slug.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for QuotaProfileResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("description")?;
+        let field_1 = fields.required("id")?;
+        let field_2 = fields.required("max_api_calls_daily")?;
+        let field_3 = fields.required("max_api_keys")?;
+        let field_4 = fields.required("max_data_docks")?;
+        let field_5 = fields.required("max_gpus")?;
+        let field_6 = fields.required("max_harbors")?;
+        let field_7 = fields.required("max_kafka_services")?;
+        let field_8 = fields.required("max_llm_rpm")?;
+        let field_9 = fields.required("max_llm_tokens_monthly")?;
+        let field_10 = fields.required("max_llm_tpm")?;
+        let field_11 = fields.required("max_model_servings")?;
+        let field_12 = fields.required("max_nextflow_environments")?;
+        let field_13 = fields.required("max_pipeline_runs_monthly")?;
+        let field_14 = fields.required("max_pipelines")?;
+        let field_15 = fields.required("max_ram_gb")?;
+        let field_16 = fields.required("max_service_accounts")?;
+        let field_17 = fields.required("max_storage_gb")?;
+        let field_18 = fields.required("max_users")?;
+        let field_19 = fields.required("max_vcpu")?;
+        let field_20 = fields.required("name")?;
+        let field_21 = fields.required("slug")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            description: field_0,
+            id: field_1,
+            max_api_calls_daily: field_2,
+            max_api_keys: field_3,
+            max_data_docks: field_4,
+            max_gpus: field_5,
+            max_harbors: field_6,
+            max_kafka_services: field_7,
+            max_llm_rpm: field_8,
+            max_llm_tokens_monthly: field_9,
+            max_llm_tpm: field_10,
+            max_model_servings: field_11,
+            max_nextflow_environments: field_12,
+            max_pipeline_runs_monthly: field_13,
+            max_pipelines: field_14,
+            max_ram_gb: field_15,
+            max_service_accounts: field_16,
+            max_storage_gb: field_17,
+            max_users: field_18,
+            max_vcpu: field_19,
+            name: field_20,
+            slug: field_21,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for QuotaProfileResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        out.put("id", &self.id)?;
+        out.put("max_api_calls_daily", &self.max_api_calls_daily)?;
+        out.put("max_api_keys", &self.max_api_keys)?;
+        out.put("max_data_docks", &self.max_data_docks)?;
+        out.put("max_gpus", &self.max_gpus)?;
+        out.put("max_harbors", &self.max_harbors)?;
+        out.put("max_kafka_services", &self.max_kafka_services)?;
+        out.put("max_llm_rpm", &self.max_llm_rpm)?;
+        out.put("max_llm_tokens_monthly", &self.max_llm_tokens_monthly)?;
+        out.put("max_llm_tpm", &self.max_llm_tpm)?;
+        out.put("max_model_servings", &self.max_model_servings)?;
+        out.put("max_nextflow_environments", &self.max_nextflow_environments)?;
+        out.put("max_pipeline_runs_monthly", &self.max_pipeline_runs_monthly)?;
+        out.put("max_pipelines", &self.max_pipelines)?;
+        out.put("max_ram_gb", &self.max_ram_gb)?;
+        out.put("max_service_accounts", &self.max_service_accounts)?;
+        out.put("max_storage_gb", &self.max_storage_gb)?;
+        out.put("max_users", &self.max_users)?;
+        out.put("max_vcpu", &self.max_vcpu)?;
+        out.put("name", &self.name)?;
+        out.put("slug", &self.slug)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for QuotaProfileResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for QuotaProfileResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

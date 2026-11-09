@@ -79,7 +79,7 @@ impl Ontology {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/ontology/apply",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(apply_ontology_proposal_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -105,7 +105,7 @@ impl Ontology {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/ontology/assistant",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(assistant_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -131,7 +131,7 @@ impl Ontology {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/ontology/generate",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(generate_ontology_request)
         .with_options(&self.options)
         .json(&self.cfg)

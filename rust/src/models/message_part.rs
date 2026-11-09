@@ -43,6 +43,36 @@ impl MessagePart {
     }
 }
 
+impl From<MessagePartTextVariant> for MessagePart {
+    fn from(value: MessagePartTextVariant) -> Self {
+        Self::Text(value)
+    }
+}
+
+impl From<MessagePartReasoningVariant> for MessagePart {
+    fn from(value: MessagePartReasoningVariant) -> Self {
+        Self::Reasoning(value)
+    }
+}
+
+impl From<MessagePartToolVariant> for MessagePart {
+    fn from(value: MessagePartToolVariant) -> Self {
+        Self::Tool(value)
+    }
+}
+
+impl From<MessagePartPatchVariant> for MessagePart {
+    fn from(value: MessagePartPatchVariant) -> Self {
+        Self::Patch(value)
+    }
+}
+
+impl From<MessagePartFileVariant> for MessagePart {
+    fn from(value: MessagePartFileVariant) -> Self {
+        Self::File(value)
+    }
+}
+
 impl Serialize for MessagePart {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

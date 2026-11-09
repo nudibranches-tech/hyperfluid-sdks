@@ -1,7 +1,6 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct CreateIcebergDataContainerRequestBody {
     pub data_dock_id: uuid::Uuid,
 
@@ -13,7 +12,6 @@ pub struct CreateIcebergDataContainerRequestBody {
     pub s3_bucket: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -31,5 +29,45 @@ impl CreateIcebergDataContainerRequestBody {
             s3_bucket: s3_bucket.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for CreateIcebergDataContainerRequestBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("data_dock_id")?;
+        let field_1 = fields.required("name")?;
+        let field_2 = fields.required("s3_bucket")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            data_dock_id: field_0,
+            name: field_1,
+            s3_bucket: field_2,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for CreateIcebergDataContainerRequestBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("data_dock_id", &self.data_dock_id)?;
+        out.put("name", &self.name)?;
+        out.put("s3_bucket", &self.s3_bucket)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for CreateIcebergDataContainerRequestBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for CreateIcebergDataContainerRequestBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -1,10 +1,9 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Live node counts for one partition, mirrored from the CRD status by the
 /// operator. Deliberately typed rather than passed through as raw JSON: this is
 /// the only per-partition readiness signal the console and `hfctl` have.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ComputeDockPartitionStatus {
     /// Partition name, matching the dock's CRD spec.
@@ -22,7 +21,6 @@ pub struct ComputeDockPartitionStatus {
     pub total_nodes: i32,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -36,5 +34,45 @@ impl ComputeDockPartitionStatus {
             total_nodes,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for ComputeDockPartitionStatus {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("name")?;
+        let field_1 = fields.required("ready_nodes")?;
+        let field_2 = fields.required("total_nodes")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            name: field_0,
+            ready_nodes: field_1,
+            total_nodes: field_2,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ComputeDockPartitionStatus {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("name", &self.name)?;
+        out.put("ready_nodes", &self.ready_nodes)?;
+        out.put("total_nodes", &self.total_nodes)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ComputeDockPartitionStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ComputeDockPartitionStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }
