@@ -80,12 +80,12 @@ func (u OcrProviderConfig) MarshalJSON() ([]byte, error) {
 		if u.Mistral == nil {
 			return nil, &UnionError{Union: "OcrProviderConfig", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.Mistral)
+		return marshalUnionVariant("type", "mistral", u.Mistral)
 	case OcrProviderConfigLocal:
 		if u.Local == nil {
 			return nil, &UnionError{Union: "OcrProviderConfig", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.Local)
+		return marshalUnionVariant("type", "local", u.Local)
 	}
 
 	if len(u.raw) > 0 {

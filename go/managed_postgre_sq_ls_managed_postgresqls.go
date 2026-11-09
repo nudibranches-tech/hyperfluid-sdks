@@ -66,6 +66,7 @@ func (a *ManagedPostgreSqLsManagedPostgresqls) DeleteCrd(ctx context.Context, or
 	req.errors = errorSchemas{
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	return a.client.execute(ctx, req, nil)
@@ -80,6 +81,7 @@ func (a *ManagedPostgreSqLsManagedPostgresqls) UpdateCrd(ctx context.Context, or
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(patchManagedPostgresqlCrdRequestBody)

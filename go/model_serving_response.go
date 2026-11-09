@@ -8,6 +8,10 @@ import "encoding/json"
 type ModelServingResponse struct {
 	Config ModelConfig `json:"config"`
 
+	// The decision surfaces this serving exposes, as published by the
+	// operator (decision servings only; `None` otherwise).
+	DecisionSurfaces []DecisionSurface `json:"decision_surfaces,omitempty"`
+
 	// Human-readable display name
 	DisplayName string `json:"display_name"`
 
@@ -62,7 +66,7 @@ func (v *ModelServingResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "config", "display_name", "enabled", "endpoint", "message", "model_id", "model_type", "name", "phase", "ready_replicas", "reason", "resources", "runtime", "total_replicas")
+	v.ExtraFields = extraFields(fields, "config", "decision_surfaces", "display_name", "enabled", "endpoint", "message", "model_id", "model_type", "name", "phase", "ready_replicas", "reason", "resources", "runtime", "total_replicas")
 	return nil
 }
 

@@ -139,47 +139,47 @@ func (u RunnerFlavorDto) MarshalJSON() ([]byte, error) {
 		if u.S == nil {
 			return nil, &UnionError{Union: "RunnerFlavorDto", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.S)
+		return marshalUnionVariant("kind", "s", u.S)
 	case RunnerFlavorDtoM:
 		if u.M == nil {
 			return nil, &UnionError{Union: "RunnerFlavorDto", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.M)
+		return marshalUnionVariant("kind", "m", u.M)
 	case RunnerFlavorDtoL:
 		if u.L == nil {
 			return nil, &UnionError{Union: "RunnerFlavorDto", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.L)
+		return marshalUnionVariant("kind", "l", u.L)
 	case RunnerFlavorDtoXl:
 		if u.Xl == nil {
 			return nil, &UnionError{Union: "RunnerFlavorDto", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Xl)
+		return marshalUnionVariant("kind", "xl", u.Xl)
 	case RunnerFlavorDtoC2:
 		if u.C2 == nil {
 			return nil, &UnionError{Union: "RunnerFlavorDto", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.C2)
+		return marshalUnionVariant("kind", "c2", u.C2)
 	case RunnerFlavorDtoC3:
 		if u.C3 == nil {
 			return nil, &UnionError{Union: "RunnerFlavorDto", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.C3)
+		return marshalUnionVariant("kind", "c3", u.C3)
 	case RunnerFlavorDtoC4:
 		if u.C4 == nil {
 			return nil, &UnionError{Union: "RunnerFlavorDto", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.C4)
+		return marshalUnionVariant("kind", "c4", u.C4)
 	case RunnerFlavorDtoC8:
 		if u.C8 == nil {
 			return nil, &UnionError{Union: "RunnerFlavorDto", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.C8)
+		return marshalUnionVariant("kind", "c8", u.C8)
 	case RunnerFlavorDtoCustom:
 		if u.Custom == nil {
 			return nil, &UnionError{Union: "RunnerFlavorDto", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Custom)
+		return marshalUnionVariant("kind", "custom", u.Custom)
 	}
 
 	if len(u.raw) > 0 {

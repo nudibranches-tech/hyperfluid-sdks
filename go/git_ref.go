@@ -85,12 +85,12 @@ func (u GitRef) MarshalJSON() ([]byte, error) {
 		if u.Branch == nil {
 			return nil, &UnionError{Union: "GitRef", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.Branch)
+		return marshalUnionVariant("type", "Branch", u.Branch)
 	case GitRefTag:
 		if u.Tag == nil {
 			return nil, &UnionError{Union: "GitRef", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.Tag)
+		return marshalUnionVariant("type", "Tag", u.Tag)
 	}
 
 	if len(u.raw) > 0 {

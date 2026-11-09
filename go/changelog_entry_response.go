@@ -16,6 +16,10 @@ import (
 // authoring metadata that would only invite the console to display an edit
 // date instead of the release date.
 type ChangelogEntryResponse struct {
+	// Whether the calling user has already read this entry, on any browser.
+	// Always false for a service account, which has no read state.
+	Acknowledged bool `json:"acknowledged"`
+
 	// False for entries that belong in the history without popping the
 	// what's-new dialog (a small patch note).
 	Announce bool `json:"announce"`
@@ -44,11 +48,11 @@ func (v *ChangelogEntryResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "ChangelogEntryResponse", "announce", "body_markdown", "id", "published_at", "title", "version")
+	fields, err := objectFields(data, "ChangelogEntryResponse", "acknowledged", "announce", "body_markdown", "id", "published_at", "title", "version")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "announce", "body_markdown", "id", "published_at", "title", "version")
+	v.ExtraFields = extraFields(fields, "acknowledged", "announce", "body_markdown", "id", "published_at", "title", "version")
 	return nil
 }
 

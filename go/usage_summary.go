@@ -8,6 +8,10 @@ import "encoding/json"
 //
 // Aggregate token totals for a query window.
 type UsageSummary struct {
+	// Decisions answered in the window: one per question of a successful
+	// decision request.
+	Decisions int64 `json:"decisions"`
+
 	InputTokens int64 `json:"input_tokens"`
 
 	OutputTokens int64 `json:"output_tokens"`
@@ -27,11 +31,11 @@ func (v *UsageSummary) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "UsageSummary", "input_tokens", "output_tokens", "request_count", "total_tokens")
+	fields, err := objectFields(data, "UsageSummary", "decisions", "input_tokens", "output_tokens", "request_count", "total_tokens")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "input_tokens", "output_tokens", "request_count", "total_tokens")
+	v.ExtraFields = extraFields(fields, "decisions", "input_tokens", "output_tokens", "request_count", "total_tokens")
 	return nil
 }
 

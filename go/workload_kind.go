@@ -32,6 +32,7 @@ const (
 	WorkloadKindModelServing      WorkloadKind = "ModelServing"
 	WorkloadKindManagedPostgreSQL WorkloadKind = "ManagedPostgreSQL"
 	WorkloadKindHfKeyValueCache   WorkloadKind = "HfKeyValueCache"
+	WorkloadKindHfRabbitMq        WorkloadKind = "HfRabbitMq"
 	WorkloadKindKafka             WorkloadKind = "Kafka"
 	WorkloadKindTrino             WorkloadKind = "Trino"
 	WorkloadKindRegistry          WorkloadKind = "Registry"
@@ -54,6 +55,7 @@ var AllWorkloadKindValues = []WorkloadKind{
 	WorkloadKindModelServing,
 	WorkloadKindManagedPostgreSQL,
 	WorkloadKindHfKeyValueCache,
+	WorkloadKindHfRabbitMq,
 	WorkloadKindKafka,
 	WorkloadKindTrino,
 	WorkloadKindRegistry,

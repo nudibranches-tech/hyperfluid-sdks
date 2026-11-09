@@ -88,12 +88,12 @@ func (u Condition) MarshalJSON() ([]byte, error) {
 		if u.PrincipalAttributeEquals == nil {
 			return nil, &UnionError{Union: "Condition", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.PrincipalAttributeEquals)
+		return marshalUnionVariant("kind", "principal_attribute_equals", u.PrincipalAttributeEquals)
 	case ConditionRequestAttributeEquals:
 		if u.RequestAttributeEquals == nil {
 			return nil, &UnionError{Union: "Condition", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.RequestAttributeEquals)
+		return marshalUnionVariant("kind", "request_attribute_equals", u.RequestAttributeEquals)
 	}
 
 	if len(u.raw) > 0 {

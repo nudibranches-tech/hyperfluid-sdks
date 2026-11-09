@@ -14,3 +14,9 @@ func TestDevWorkstationsFiles_UpdateDevWorkstationAgentFile(t *testing.T) {
 	call(t, client.DevWorkstationsFiles().UpdateDevWorkstationAgentFile, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.WriteFileRequest](t, `{"content":"sample","path":"sample"}`))
 	expect(t, requests, "PUT /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/file")
 }
+
+func TestDevWorkstationsFiles_CreateFolder(t *testing.T) {
+	client, requests := mock(204, "", ``)
+	call(t, client.DevWorkstationsFiles().CreateFolder, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateFolderRequest](t, `{"path":"sample"}`))
+	expect(t, requests, "POST /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/folder")
+}

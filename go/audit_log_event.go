@@ -214,97 +214,97 @@ func (u AuditLogEvent) MarshalJSON() ([]byte, error) {
 		if u.DataDockOpaEvaluation == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.DataDockOpaEvaluation)
+		return marshalUnionVariant("type", "data_dock_opa_evaluation", u.DataDockOpaEvaluation)
 	case AuditLogEventSecurityDecision:
 		if u.SecurityDecision == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.SecurityDecision)
+		return marshalUnionVariant("type", "security_decision", u.SecurityDecision)
 	case AuditLogEventConsoleAuthzDecision:
 		if u.ConsoleAuthzDecision == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.ConsoleAuthzDecision)
+		return marshalUnionVariant("type", "console_authz_decision", u.ConsoleAuthzDecision)
 	case AuditLogEventS3GatewayDecision:
 		if u.S3GatewayDecision == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.S3GatewayDecision)
+		return marshalUnionVariant("type", "s3_gateway_decision", u.S3GatewayDecision)
 	case AuditLogEventS3GatewaySessionIssued:
 		if u.S3GatewaySessionIssued == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.S3GatewaySessionIssued)
+		return marshalUnionVariant("type", "s3_gateway_session_issued", u.S3GatewaySessionIssued)
 	case AuditLogEventS3GatewayGateDenied:
 		if u.S3GatewayGateDenied == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.S3GatewayGateDenied)
+		return marshalUnionVariant("type", "s3_gateway_gate_denied", u.S3GatewayGateDenied)
 	case AuditLogEventAuthzOrganizationPolicyRevoked:
 		if u.AuthzOrganizationPolicyRevoked == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.AuthzOrganizationPolicyRevoked)
+		return marshalUnionVariant("type", "authz_organization_policy_revoked", u.AuthzOrganizationPolicyRevoked)
 	case AuditLogEventAuthzBreakGlassUsed:
 		if u.AuthzBreakGlassUsed == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.AuthzBreakGlassUsed)
+		return marshalUnionVariant("type", "authz_break_glass_used", u.AuthzBreakGlassUsed)
 	case AuditLogEventPlatformAdminAction:
 		if u.PlatformAdminAction == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.PlatformAdminAction)
+		return marshalUnionVariant("type", "platform_admin_action", u.PlatformAdminAction)
 	case AuditLogEventRuntimeSecurityAlert:
 		if u.RuntimeSecurityAlert == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.RuntimeSecurityAlert)
+		return marshalUnionVariant("type", "runtime_security_alert", u.RuntimeSecurityAlert)
 	case AuditLogEventTrinoQueryCompleted:
 		if u.TrinoQueryCompleted == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.TrinoQueryCompleted)
+		return marshalUnionVariant("type", "trino_query_completed", u.TrinoQueryCompleted)
 	case AuditLogEventWorkstationAgentRequest:
 		if u.WorkstationAgentRequest == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.WorkstationAgentRequest)
+		return marshalUnionVariant("type", "workstation_agent_request", u.WorkstationAgentRequest)
 	case AuditLogEventWorkstationTerminalCommand:
 		if u.WorkstationTerminalCommand == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.WorkstationTerminalCommand)
+		return marshalUnionVariant("type", "workstation_terminal_command", u.WorkstationTerminalCommand)
 	case AuditLogEventWorkstationPreviewSession:
 		if u.WorkstationPreviewSession == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.WorkstationPreviewSession)
+		return marshalUnionVariant("type", "workstation_preview_session", u.WorkstationPreviewSession)
 	case AuditLogEventManagedPostgresqlImportCreated:
 		if u.ManagedPostgresqlImportCreated == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.ManagedPostgresqlImportCreated)
+		return marshalUnionVariant("type", "managed_postgresql_import_created", u.ManagedPostgresqlImportCreated)
 	case AuditLogEventVirtualMachineConsoleSession:
 		if u.VirtualMachineConsoleSession == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.VirtualMachineConsoleSession)
+		return marshalUnionVariant("type", "virtual_machine_console_session", u.VirtualMachineConsoleSession)
 	case AuditLogEventContainerAppImageSynced:
 		if u.ContainerAppImageSynced == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.ContainerAppImageSynced)
+		return marshalUnionVariant("type", "container_app_image_synced", u.ContainerAppImageSynced)
 	case AuditLogEventObjectStorageOwnerKeyRevealed:
 		if u.ObjectStorageOwnerKeyRevealed == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.ObjectStorageOwnerKeyRevealed)
+		return marshalUnionVariant("type", "object_storage_owner_key_revealed", u.ObjectStorageOwnerKeyRevealed)
 	case AuditLogEventObjectStorageUsageCollected:
 		if u.ObjectStorageUsageCollected == nil {
 			return nil, &UnionError{Union: "AuditLogEvent", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.ObjectStorageUsageCollected)
+		return marshalUnionVariant("type", "object_storage_usage_collected", u.ObjectStorageUsageCollected)
 	}
 
 	if len(u.raw) > 0 {

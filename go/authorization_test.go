@@ -10,8 +10,8 @@ import (
 import "github.com/google/uuid"
 
 func TestAuthorization_CheckAccess(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"action":"dashboard:write","allowed":true,"resource_id":"sample"}]`)
-	call(t, client.Authorization().CheckAccess, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.AccessCheckRequestBody](t, `{"checks":[{"action":"label:delete"}]}`))
+	client, requests := mock(200, "application/json", `[{"action":"app_instance:create","allowed":true,"resource_id":"sample"}]`)
+	call(t, client.Authorization().CheckAccess, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.AccessCheckRequestBody](t, `{"checks":[{"action":"sql_engine_table:drop"}]}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/access/check")
 }
 
@@ -159,6 +159,24 @@ func TestAuthorization_CreateOrganizationUserGrant(t *testing.T) {
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/grants")
 }
 
+func TestAuthorization_ListOrganizationUserRoles(t *testing.T) {
+	client, requests := mock(200, "application/json", `[{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}]`)
+	call(t, client.Authorization().ListOrganizationUserRoles, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles")
+}
+
+func TestAuthorization_UpdateOrganizationUserRole(t *testing.T) {
+	client, requests := mock(204, "", ``)
+	call(t, client.Authorization().UpdateOrganizationUserRole, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
+	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6")
+}
+
+func TestAuthorization_DeleteOrganizationUserRole(t *testing.T) {
+	client, requests := mock(204, "", ``)
+	call(t, client.Authorization().DeleteOrganizationUserRole, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
+	expect(t, requests, "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6")
+}
+
 func TestAuthorization_ListPermissions(t *testing.T) {
 	client, requests := mock(200, "application/json", `[{"action":"sample","id":"00000000-0000-0000-0000-000000000000","key":"sample","resource_type":"sample"}]`)
 	call(t, client.Authorization().ListPermissions)
@@ -169,6 +187,30 @@ func TestAuthorization_ListResourceFamilies(t *testing.T) {
 	client, requests := mock(200, "application/json", `[{"family":"sample"}]`)
 	call(t, client.Authorization().ListResourceFamilies)
 	expect(t, requests, "GET /api/v1/resource-families")
+}
+
+func TestAuthorization_CreateRole(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}`)
+	call(t, client.Authorization().CreateRole, decode[hyperfluid.CreateRoleRequestBody](t, `{"name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}`))
+	expect(t, requests, "POST /api/v1/roles")
+}
+
+func TestAuthorization_RetrieveRole(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}`)
+	call(t, client.Authorization().RetrieveRole, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "GET /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6")
+}
+
+func TestAuthorization_UpdateRole(t *testing.T) {
+	client, requests := mock(200, "application/json", `{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}`)
+	call(t, client.Authorization().UpdateRole, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateRoleRequestBody](t, `{"name":"sample"}`))
+	expect(t, requests, "PUT /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6")
+}
+
+func TestAuthorization_DeleteRole(t *testing.T) {
+	client, requests := mock(204, "", ``)
+	call(t, client.Authorization().DeleteRole, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
+	expect(t, requests, "DELETE /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
 
 func TestAuthorization_ListRolePermissions(t *testing.T) {

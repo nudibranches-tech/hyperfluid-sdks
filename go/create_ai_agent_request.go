@@ -18,6 +18,8 @@ type CreateAiAgentRequest struct {
 	// Data docks the agent may read.
 	DataSources []AiAgentDataSourceDto `json:"data_sources,omitempty"`
 
+	Decisions *AiAgentDecisionsDto `json:"decisions,omitempty"`
+
 	Description *string `json:"description,omitempty"`
 
 	DesiredState *AiAgentDesiredStateDto `json:"desired_state,omitempty"`
@@ -94,7 +96,7 @@ func (v *CreateAiAgentRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "budgets", "context", "data_sources", "description", "desired_state", "harbor_id", "inference", "interfaces", "mail", "mission", "name", "question_set", "service_account_id", "speciality", "subagent_of", "system_prompt", "tools")
+	v.ExtraFields = extraFields(fields, "budgets", "context", "data_sources", "decisions", "description", "desired_state", "harbor_id", "inference", "interfaces", "mail", "mission", "name", "question_set", "service_account_id", "speciality", "subagent_of", "system_prompt", "tools")
 	return nil
 }
 

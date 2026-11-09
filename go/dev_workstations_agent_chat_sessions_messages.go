@@ -45,7 +45,10 @@ func (a *DevWorkstationsAgentChatSessionsMessages) Create(ctx context.Context, i
 }
 
 // RetrievePartContent sends GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages/{mid}/parts/{pid}/content.
-func (a *DevWorkstationsAgentChatSessionsMessages) RetrievePartContent(ctx context.Context, id uuid.UUID, sid string, mid string, pid string, opts ...RequestOption) ([]byte, error) {
+//
+// It returns once the headers arrive: read the body as it streams in, or whole with Bytes,
+// and close it.
+func (a *DevWorkstationsAgentChatSessionsMessages) RetrievePartContent(ctx context.Context, id uuid.UUID, sid string, mid string, pid string, opts ...RequestOption) (*BinaryResponse, error) {
 	req := newRequest(http.MethodGet, "/api/dev/workstations/{id}/agent/sessions/{sid}/messages/{mid}/parts/{pid}/content", opts)
 	req.SetStyledPathParam("id", id, "simple", false)
 	req.SetPathParam("sid", sid)

@@ -70,7 +70,7 @@ func (u DataDockKindExternalResponse) MarshalJSON() ([]byte, error) {
 		if u.TrinoInternal == nil {
 			return nil, &UnionError{Union: "DataDockKindExternalResponse", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.TrinoInternal)
+		return marshalUnionVariant("type", "TrinoInternal", u.TrinoInternal)
 	}
 
 	if len(u.raw) > 0 {

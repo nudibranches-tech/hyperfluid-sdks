@@ -10,10 +10,14 @@ import (
 
 // PatchManagedPostgresqlCrdRequestBody is the PatchManagedPostgresqlCrdRequestBody object of the Hyperfluid API.
 type PatchManagedPostgresqlCrdRequestBody struct {
+	BackupPlacement *Nullable[BackupPlacement] `json:"backup_placement,omitempty"`
+
 	BackupPolicy *Nullable[BackupPolicy] `json:"backup_policy,omitempty"`
 
-	// Attach or change the backup target (by id). Enables on-demand backups on a
-	// previously target-less database. `None` leaves the current target unchanged.
+	// Attach a backup target (by id) to a database that has none yet, which
+	// enables its backups. Refused with 409 once it archives somewhere: moving
+	// it would strand its backups on the old target. Re-sending the current
+	// target is a no-op. `None` leaves the current target unchanged.
 	BackupTargetID *Nullable[uuid.UUID] `json:"backup_target_id,omitempty"`
 
 	Configuration *Nullable[Configuration] `json:"configuration,omitempty"`
@@ -50,7 +54,7 @@ func (v *PatchManagedPostgresqlCrdRequestBody) UnmarshalJSON(data []byte) error 
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "backup_policy", "backup_target_id", "configuration", "description", "expose_to_internet", "node_tier", "pitr", "storage_capacity", "tags")
+	v.ExtraFields = extraFields(fields, "backup_placement", "backup_policy", "backup_target_id", "configuration", "description", "expose_to_internet", "node_tier", "pitr", "storage_capacity", "tags")
 	return nil
 }
 

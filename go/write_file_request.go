@@ -12,6 +12,11 @@ type WriteFileRequest struct {
 
 	Content string `json:"content"`
 
+	// Create a NEW file: the write is rejected with 409 when anything already
+	// exists at `path`, so "new file" in the tree can never clobber a file the
+	// listing does not show (an ignored `.env`, say).
+	CreateOnly *bool `json:"create_only,omitempty"`
+
 	Path string `json:"path"`
 
 	// Clone directory of the repository `path` is relative to. Absent = the
@@ -33,7 +38,7 @@ func (v *WriteFileRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "base_hash", "content", "path", "repo")
+	v.ExtraFields = extraFields(fields, "base_hash", "content", "create_only", "path", "repo")
 	return nil
 }
 

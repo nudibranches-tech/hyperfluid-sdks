@@ -10,6 +10,12 @@ import "encoding/json"
 // (the shape opencode's `/find/file` returns); `name` is the basename, derived
 // here so the frontend doesn't have to split paths.
 type WorkstationFile struct {
+	// True for an EMPTY folder. The tree infers every other folder from the
+	// file paths nested under it, so only a folder with nothing inside (just
+	// created from the tree, say) needs its own entry. Always false in search
+	// results.
+	IsDir *bool `json:"is_dir,omitempty"`
+
 	// Basename, e.g. `main.rs`.
 	Name string `json:"name"`
 
@@ -31,7 +37,7 @@ func (v *WorkstationFile) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "name", "path")
+	v.ExtraFields = extraFields(fields, "is_dir", "name", "path")
 	return nil
 }
 

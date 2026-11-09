@@ -41,6 +41,8 @@ type CreatePipelineRequestV2 struct {
 	OpenData *CreatePipelineRequestV2OpenDataVariant `json:"-"`
 	// SharePoint is set when Type is CreatePipelineRequestV2SharePoint.
 	SharePoint *CreatePipelineRequestV2SharePointVariant `json:"-"`
+	// DecisionScan is set when Type is CreatePipelineRequestV2DecisionScan.
+	DecisionScan *CreatePipelineRequestV2DecisionScanVariant `json:"-"`
 
 	// raw keeps the payload of a variant this SDK version does not know about, so
 	// that decoding and re-encoding an unknown variant preserves every field and
@@ -66,6 +68,7 @@ const (
 	CreatePipelineRequestV2InboundEmail    CreatePipelineRequestV2Type = "inbound_email"
 	CreatePipelineRequestV2OpenData        CreatePipelineRequestV2Type = "open_data"
 	CreatePipelineRequestV2SharePoint      CreatePipelineRequestV2Type = "share_point"
+	CreatePipelineRequestV2DecisionScan    CreatePipelineRequestV2Type = "decision_scan"
 )
 
 // NewCreatePipelineRequestV2FileSorter builds a CreatePipelineRequestV2 holding the file_sorter variant.
@@ -123,13 +126,18 @@ func NewCreatePipelineRequestV2SharePoint(value CreatePipelineRequestV2SharePoin
 	return CreatePipelineRequestV2{Type: CreatePipelineRequestV2SharePoint, SharePoint: &value}
 }
 
+// NewCreatePipelineRequestV2DecisionScan builds a CreatePipelineRequestV2 holding the decision_scan variant.
+func NewCreatePipelineRequestV2DecisionScan(value CreatePipelineRequestV2DecisionScanVariant) CreatePipelineRequestV2 {
+	return CreatePipelineRequestV2{Type: CreatePipelineRequestV2DecisionScan, DecisionScan: &value}
+}
+
 // IsKnown reports whether Type is one of the variants this SDK version
 // knows about, i.e. one of the CreatePipelineRequestV2* constants. It is false for a
 // variant added to the API later, whose payload is then only available from
 // [CreatePipelineRequestV2.Raw].
 func (u CreatePipelineRequestV2) IsKnown() bool {
 	switch u.Type {
-	case CreatePipelineRequestV2FileSorter, CreatePipelineRequestV2Trino, CreatePipelineRequestV2FileRouter, CreatePipelineRequestV2Copy, CreatePipelineRequestV2S3Copy, CreatePipelineRequestV2PageSplitter, CreatePipelineRequestV2ContextEnricher, CreatePipelineRequestV2GDrive, CreatePipelineRequestV2InboundEmail, CreatePipelineRequestV2OpenData, CreatePipelineRequestV2SharePoint:
+	case CreatePipelineRequestV2FileSorter, CreatePipelineRequestV2Trino, CreatePipelineRequestV2FileRouter, CreatePipelineRequestV2Copy, CreatePipelineRequestV2S3Copy, CreatePipelineRequestV2PageSplitter, CreatePipelineRequestV2ContextEnricher, CreatePipelineRequestV2GDrive, CreatePipelineRequestV2InboundEmail, CreatePipelineRequestV2OpenData, CreatePipelineRequestV2SharePoint, CreatePipelineRequestV2DecisionScan:
 		return true
 	}
 	return false
@@ -152,57 +160,62 @@ func (u CreatePipelineRequestV2) MarshalJSON() ([]byte, error) {
 		if u.FileSorter == nil {
 			return nil, &UnionError{Union: "CreatePipelineRequestV2", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.FileSorter)
+		return marshalUnionVariant("type", "file_sorter", u.FileSorter)
 	case CreatePipelineRequestV2Trino:
 		if u.Trino == nil {
 			return nil, &UnionError{Union: "CreatePipelineRequestV2", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.Trino)
+		return marshalUnionVariant("type", "trino", u.Trino)
 	case CreatePipelineRequestV2FileRouter:
 		if u.FileRouter == nil {
 			return nil, &UnionError{Union: "CreatePipelineRequestV2", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.FileRouter)
+		return marshalUnionVariant("type", "file_router", u.FileRouter)
 	case CreatePipelineRequestV2Copy:
 		if u.Copy == nil {
 			return nil, &UnionError{Union: "CreatePipelineRequestV2", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.Copy)
+		return marshalUnionVariant("type", "copy", u.Copy)
 	case CreatePipelineRequestV2S3Copy:
 		if u.S3Copy == nil {
 			return nil, &UnionError{Union: "CreatePipelineRequestV2", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.S3Copy)
+		return marshalUnionVariant("type", "s3_copy", u.S3Copy)
 	case CreatePipelineRequestV2PageSplitter:
 		if u.PageSplitter == nil {
 			return nil, &UnionError{Union: "CreatePipelineRequestV2", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.PageSplitter)
+		return marshalUnionVariant("type", "page_splitter", u.PageSplitter)
 	case CreatePipelineRequestV2ContextEnricher:
 		if u.ContextEnricher == nil {
 			return nil, &UnionError{Union: "CreatePipelineRequestV2", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.ContextEnricher)
+		return marshalUnionVariant("type", "context_enricher", u.ContextEnricher)
 	case CreatePipelineRequestV2GDrive:
 		if u.GDrive == nil {
 			return nil, &UnionError{Union: "CreatePipelineRequestV2", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.GDrive)
+		return marshalUnionVariant("type", "g_drive", u.GDrive)
 	case CreatePipelineRequestV2InboundEmail:
 		if u.InboundEmail == nil {
 			return nil, &UnionError{Union: "CreatePipelineRequestV2", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.InboundEmail)
+		return marshalUnionVariant("type", "inbound_email", u.InboundEmail)
 	case CreatePipelineRequestV2OpenData:
 		if u.OpenData == nil {
 			return nil, &UnionError{Union: "CreatePipelineRequestV2", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.OpenData)
+		return marshalUnionVariant("type", "open_data", u.OpenData)
 	case CreatePipelineRequestV2SharePoint:
 		if u.SharePoint == nil {
 			return nil, &UnionError{Union: "CreatePipelineRequestV2", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.SharePoint)
+		return marshalUnionVariant("type", "share_point", u.SharePoint)
+	case CreatePipelineRequestV2DecisionScan:
+		if u.DecisionScan == nil {
+			return nil, &UnionError{Union: "CreatePipelineRequestV2", Discriminator: string(u.Type), Reason: "variant payload is nil"}
+		}
+		return marshalUnionVariant("type", "decision_scan", u.DecisionScan)
 	}
 
 	if len(u.raw) > 0 {
@@ -263,6 +276,9 @@ func (u *CreatePipelineRequestV2) UnmarshalJSON(data []byte) error {
 	case CreatePipelineRequestV2SharePoint:
 		u.SharePoint = new(CreatePipelineRequestV2SharePointVariant)
 		return json.Unmarshal(data, u.SharePoint)
+	case CreatePipelineRequestV2DecisionScan:
+		u.DecisionScan = new(CreatePipelineRequestV2DecisionScanVariant)
+		return json.Unmarshal(data, u.DecisionScan)
 	default:
 		u.raw = append(json.RawMessage(nil), data...)
 		return nil

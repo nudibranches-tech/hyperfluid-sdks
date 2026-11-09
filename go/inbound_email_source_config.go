@@ -73,7 +73,7 @@ func (u InboundEmailSourceConfig) MarshalJSON() ([]byte, error) {
 		if u.Imap == nil {
 			return nil, &UnionError{Union: "InboundEmailSourceConfig", Discriminator: string(u.Transport), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("transport", string(u.Transport), u.Imap)
+		return marshalUnionVariant("transport", "imap", u.Imap)
 	}
 
 	if len(u.raw) > 0 {

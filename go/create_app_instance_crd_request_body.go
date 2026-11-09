@@ -6,6 +6,16 @@ import "encoding/json"
 
 // CreateAppInstanceCrdRequestBody is the CreateAppInstanceCrdRequestBody object of the Hyperfluid API.
 type CreateAppInstanceCrdRequestBody struct {
+	// Custom domains to attach at install time, each to the template's public
+	// ContainerApp (a `ContainerApp` component declaring `network.host`) it
+	// names. Optional, at most 8.
+	//
+	// An initial value: the operator adds them once, after which each app's
+	// Network tab owns its list. Each must be covered by a verified domain
+	// (Organization → Domains) and not be used by another app, exactly as on
+	// the Network tab.
+	CustomDomains []AppInstanceCustomDomain `json:"custom_domains,omitempty"`
+
 	// Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`.
 	// Validation against the declared parameter schema happens in the operator.
 	Parameters json.RawMessage `json:"parameters,omitempty"`
@@ -35,7 +45,7 @@ func (v *CreateAppInstanceCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "parameters", "slug", "template_name", "template_version")
+	v.ExtraFields = extraFields(fields, "custom_domains", "parameters", "slug", "template_name", "template_version")
 	return nil
 }
 

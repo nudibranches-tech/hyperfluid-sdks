@@ -87,12 +87,12 @@ func (u InboundEmailDestinationConfig) MarshalJSON() ([]byte, error) {
 		if u.DataContainer == nil {
 			return nil, &UnionError{Union: "InboundEmailDestinationConfig", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.DataContainer)
+		return marshalUnionVariant("type", "data_container", u.DataContainer)
 	case InboundEmailDestinationConfigHarborBucket:
 		if u.HarborBucket == nil {
 			return nil, &UnionError{Union: "InboundEmailDestinationConfig", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.HarborBucket)
+		return marshalUnionVariant("type", "harbor_bucket", u.HarborBucket)
 	}
 
 	if len(u.raw) > 0 {

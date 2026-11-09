@@ -48,8 +48,6 @@ type IcebergOptimizeConfig struct {
 
 	RemoveOrphanFilesEnabled bool `json:"remove_orphan_files_enabled"`
 
-	RemoveOrphanFilesRetention *string `json:"remove_orphan_files_retention,omitempty"`
-
 	Schedule string `json:"schedule"`
 
 	// Skip a table whose current snapshot is the one a previous run already
@@ -78,7 +76,7 @@ func (v *IcebergOptimizeConfig) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "analyze_statistics_enabled", "compact_files_enabled", "compact_files_size_threshold", "created_at", "data_container_id", "exclude_patterns", "expire_snapshots_enabled", "expire_snapshots_retention", "id", "include_patterns", "last_run_at", "last_run_status", "max_duration_minutes", "max_parallel_tables", "remove_orphan_files_enabled", "remove_orphan_files_retention", "schedule", "skip_unchanged", "suspend", "tables_optimized", "updated_at")
+	v.ExtraFields = extraFields(fields, "analyze_statistics_enabled", "compact_files_enabled", "compact_files_size_threshold", "created_at", "data_container_id", "exclude_patterns", "expire_snapshots_enabled", "expire_snapshots_retention", "id", "include_patterns", "last_run_at", "last_run_status", "max_duration_minutes", "max_parallel_tables", "remove_orphan_files_enabled", "schedule", "skip_unchanged", "suspend", "tables_optimized", "updated_at")
 	return nil
 }
 

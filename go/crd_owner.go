@@ -98,22 +98,22 @@ func (u CrdOwner) MarshalJSON() ([]byte, error) {
 		if u.UI == nil {
 			return nil, &UnionError{Union: "CrdOwner", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.UI)
+		return marshalUnionVariant("kind", "ui", u.UI)
 	case CrdOwnerPipeline:
 		if u.Pipeline == nil {
 			return nil, &UnionError{Union: "CrdOwner", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Pipeline)
+		return marshalUnionVariant("kind", "pipeline", u.Pipeline)
 	case CrdOwnerGitops:
 		if u.Gitops == nil {
 			return nil, &UnionError{Union: "CrdOwner", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Gitops)
+		return marshalUnionVariant("kind", "gitops", u.Gitops)
 	case CrdOwnerUnknown:
 		if u.Unknown == nil {
 			return nil, &UnionError{Union: "CrdOwner", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Unknown)
+		return marshalUnionVariant("kind", "unknown", u.Unknown)
 	}
 
 	if len(u.raw) > 0 {

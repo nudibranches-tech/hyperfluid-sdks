@@ -23,6 +23,8 @@ type CreateSharePointPipelineRequest struct {
 	// HFBucket CRD name (must be Ready)
 	BucketName string `json:"bucket_name"`
 
+	Decision *DecideStepConfig `json:"decision,omitempty"`
+
 	// Optional prefix path within the destination bucket
 	DestinationPrefix *string `json:"destination_prefix,omitempty"`
 
@@ -50,7 +52,7 @@ func (v *CreateSharePointPipelineRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bucket_name", "destination_prefix", "extraction", "harbor_id", "pipeline", "source")
+	v.ExtraFields = extraFields(fields, "bucket_name", "decision", "destination_prefix", "extraction", "harbor_id", "pipeline", "source")
 	return nil
 }
 

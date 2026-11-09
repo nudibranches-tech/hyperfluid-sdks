@@ -70,7 +70,10 @@ func (a *KafkaServices) Update(ctx context.Context, kafkaServiceID uuid.UUID, up
 }
 
 // RetrieveLastBundle sends GET /api/v1/kafka-services/{kafka_service_id}/last-bundle.
-func (a *KafkaServices) RetrieveLastBundle(ctx context.Context, kafkaServiceID uuid.UUID, opts ...RequestOption) ([]byte, error) {
+//
+// It returns once the headers arrive: read the body as it streams in, or whole with Bytes,
+// and close it.
+func (a *KafkaServices) RetrieveLastBundle(ctx context.Context, kafkaServiceID uuid.UUID, opts ...RequestOption) (*BinaryResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/kafka-services/{kafka_service_id}/last-bundle", opts)
 	req.SetStyledPathParam("kafka_service_id", kafkaServiceID, "simple", false)
 	req.errors = errorSchemas{

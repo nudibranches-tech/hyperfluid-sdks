@@ -6,6 +6,8 @@ import "encoding/json"
 
 // CreateModelServingRequest is the CreateModelServingRequest object of the Hyperfluid API.
 type CreateModelServingRequest struct {
+	Decision *DecisionServingConfig `json:"decision,omitempty"`
+
 	// Human-readable display name
 	DisplayName string `json:"display_name"`
 
@@ -40,7 +42,7 @@ func (v *CreateModelServingRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "display_name", "gpu", "max_model_len", "memory", "model_id", "model_type", "runtime")
+	v.ExtraFields = extraFields(fields, "decision", "display_name", "gpu", "max_model_len", "memory", "model_id", "model_type", "runtime")
 	return nil
 }
 

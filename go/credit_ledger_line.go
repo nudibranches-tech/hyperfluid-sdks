@@ -26,6 +26,10 @@ type CreditLedgerLine struct {
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
 
+	// Decisions a decision-model debit paid for (decision-models.md
+	// section 7). `None` on every other line.
+	Decisions *int64 `json:"decisions,omitempty"`
+
 	ID uuid.UUID `json:"id"`
 
 	Kind string `json:"kind"`
@@ -55,7 +59,7 @@ func (v *CreditLedgerLine) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "actor", "amount_micro_credits", "balance_after_micro_credits", "completion_tokens", "created_at", "id", "kind", "model_id", "note", "principal_id", "principal_type", "prompt_tokens")
+	v.ExtraFields = extraFields(fields, "actor", "amount_micro_credits", "balance_after_micro_credits", "completion_tokens", "created_at", "decisions", "id", "kind", "model_id", "note", "principal_id", "principal_type", "prompt_tokens")
 	return nil
 }
 

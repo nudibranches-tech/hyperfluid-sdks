@@ -14,6 +14,9 @@ import (
 type ImageScanDetail struct {
 	Counts VulnerabilityCounts `json:"counts"`
 
+	// Highest CVSS score among the stored findings.
+	CvssMax *float64 `json:"cvss_max,omitempty"`
+
 	Digest string `json:"digest"`
 
 	Error *string `json:"error,omitempty"`
@@ -32,6 +35,9 @@ type ImageScanDetail struct {
 
 	// RFC 3339 timestamp.
 	ScannedAt *time.Time `json:"scanned_at,omitempty"`
+
+	// `trivy` | `grype` — the backend of the last scan (ADR-0055 §4).
+	Scanner *string `json:"scanner,omitempty"`
 
 	ScannerVersion *string `json:"scanner_version,omitempty"`
 
@@ -61,7 +67,7 @@ func (v *ImageScanDetail) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "counts", "digest", "error", "findings", "findings_truncated", "fixable", "image_ref", "running_in", "scan_state", "scanned_at", "scanner_version", "severity_max", "shared_from_registry_scan", "status", "trigger", "vuln_db_updated_at")
+	v.ExtraFields = extraFields(fields, "counts", "cvss_max", "digest", "error", "findings", "findings_truncated", "fixable", "image_ref", "running_in", "scan_state", "scanned_at", "scanner", "scanner_version", "severity_max", "shared_from_registry_scan", "status", "trigger", "vuln_db_updated_at")
 	return nil
 }
 
