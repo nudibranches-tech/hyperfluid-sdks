@@ -1,12 +1,23 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeBoolean, decodeInteger, decodeObject, decodeString } from "../decode.js";
+import {
+  decodeBoolean,
+  decodeInteger,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
+  type EffectiveVolumeBackend,
+  EffectiveVolumeBackendSerializer,
+} from "./effectiveVolumeBackend.js";
 
 export interface ManagedPostgresqlCrdSpecResponse {
   backupRetention?: string | null | undefined;
   backupSchedule?: string | null | undefined;
   cpuLimit?: string | null | undefined;
   cpuRequest?: string | null | undefined;
+  effectiveVolumeBackend?: EffectiveVolumeBackend | null | undefined;
   enableSuperuserAccess: boolean;
   engine: string;
   exposeToInternet: boolean;
@@ -40,6 +51,7 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
         "backup_schedule",
         "cpu_limit",
         "cpu_request",
+        "effective_volume_backend",
         "enable_superuser_access",
         "engine",
         "expose_to_internet",
@@ -70,6 +82,13 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
         json["cpu_request"] != null
           ? decodeString(json["cpu_request"], path, "cpu_request")
           : json["cpu_request"],
+      effectiveVolumeBackend:
+        json["effective_volume_backend"] != null
+          ? EffectiveVolumeBackendSerializer.parse(
+              json["effective_volume_backend"],
+              decodePath(path, "effective_volume_backend")
+            )
+          : json["effective_volume_backend"],
       enableSuperuserAccess: decodeBoolean(
         json["enable_superuser_access"],
         path,
@@ -114,6 +133,7 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
         "backupSchedule",
         "cpuLimit",
         "cpuRequest",
+        "effectiveVolumeBackend",
         "enableSuperuserAccess",
         "engine",
         "exposeToInternet",
@@ -132,6 +152,10 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
       backup_schedule: value.backupSchedule,
       cpu_limit: value.cpuLimit,
       cpu_request: value.cpuRequest,
+      effective_volume_backend:
+        value.effectiveVolumeBackend != null
+          ? EffectiveVolumeBackendSerializer.serialize(value.effectiveVolumeBackend)
+          : value.effectiveVolumeBackend,
       enable_superuser_access: value.enableSuperuserAccess,
       engine: value.engine,
       expose_to_internet: value.exposeToInternet,

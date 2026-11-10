@@ -24,6 +24,8 @@ type KafkaHfServiceResponse struct {
 
 	Description string `json:"description"`
 
+	EffectiveVolumeBackend *EffectiveVolumeBackend `json:"effective_volume_backend,omitempty"`
+
 	ExternalBootstrapServers *string `json:"external_bootstrap_servers,omitempty"`
 
 	HarborID uuid.UUID `json:"harbor_id"`
@@ -79,7 +81,7 @@ func (v *KafkaHfServiceResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bootstrap_servers", "broker_replicas", "cpu_limit", "cpu_request", "created_at", "description", "external_bootstrap_servers", "harbor_id", "id", "internal_bootstrap_servers", "keycloak_client_id", "memory_limit", "memory_request", "min_insync_replicas", "name", "opa_uri", "refreshed_at", "replication_factor", "schema_registry_enabled", "schema_registry_url", "slug", "status", "storage_size_gb", "token_issuer_endpoint", "updated_at")
+	v.ExtraFields = extraFields(fields, "bootstrap_servers", "broker_replicas", "cpu_limit", "cpu_request", "created_at", "description", "effective_volume_backend", "external_bootstrap_servers", "harbor_id", "id", "internal_bootstrap_servers", "keycloak_client_id", "memory_limit", "memory_request", "min_insync_replicas", "name", "opa_uri", "refreshed_at", "replication_factor", "schema_registry_enabled", "schema_registry_url", "slug", "status", "storage_size_gb", "token_issuer_endpoint", "updated_at")
 	return nil
 }
 

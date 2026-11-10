@@ -45,10 +45,24 @@ public sealed partial record PersistenceInput
     public required string Size { get; init; }
 
     /// <summary>
-    /// StorageClass name. When omitted, the cluster default is used.
+    /// StorageClass name. When omitted, the cluster default is used. Under
+    /// the <c>Enforced</c> volume catalogue the class must belong to a backend
+    /// granted to the environment (else 422); prefer <c>volume_backend</c>.
+    /// Mutually exclusive with <c>volume_backend</c>.
     /// </summary>
     [JsonPropertyName("storage_class")]
     public string? StorageClass { get; init; }
+
+    /// <summary>
+    /// Volume backend (a <c>VolumeBackend</c> id, from
+    /// <c>GET /organizations/{id}/volume-backends</c>) to place the volume on.
+    /// Omitted, the platform resolves the default at reconcile time and
+    /// nothing is stored. Mutually exclusive with <c>storage_class</c>; <c>403</c> when
+    /// the backend is not granted to the environment, <c>422</c> when it is not
+    /// ready or does not serve this volume's access mode.
+    /// </summary>
+    [JsonPropertyName("volume_backend")]
+    public string? VolumeBackend { get; init; }
 
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
@@ -64,6 +78,7 @@ public sealed partial record PersistenceInput
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Size, other.Size)
         && global::Hyperfluid.Equality.Equal(StorageClass, other.StorageClass)
+        && global::Hyperfluid.Equality.Equal(VolumeBackend, other.VolumeBackend)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -75,6 +90,7 @@ public sealed partial record PersistenceInput
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Size));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageClass));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

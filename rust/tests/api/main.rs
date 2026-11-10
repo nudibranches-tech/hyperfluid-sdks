@@ -199,6 +199,7 @@ mod user_attributes;
 mod verify_signup_request;
 mod virtual_machine_users;
 mod virtual_machines;
+mod volume_backends;
 mod workload_security;
 mod workload_security_cve_policies;
 mod workload_security_cve_policies_rules;

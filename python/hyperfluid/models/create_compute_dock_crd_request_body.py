@@ -42,7 +42,10 @@ class CreateComputeDockCrdRequestBody(BaseModel):
     """Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`)."""
 
     home_storage_class: str | None | Unset = UNSET
-    """RWX StorageClass for `/home`. Falls back to the operator default."""
+    """RWX StorageClass for `/home`. Falls back to the operator default.
+    Under the `Enforced` volume catalogue the class must belong to a
+    backend granted to the environment (else 422); prefer `volume_backend`.
+    Mutually exclusive with `volume_backend`."""
 
     login_enabled: bool | None = None
     """Whether to run an SSH login node. Defaults to true."""
@@ -66,6 +69,15 @@ class CreateComputeDockCrdRequestBody(BaseModel):
     version: str | None | Unset = UNSET
     """Slinky image tag shared by all Slurm components. When omitted the
     operator uses its configured default."""
+
+    volume_backend: str | None | Unset = UNSET
+    """Volume backend (a `VolumeBackend` id, from
+    `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for
+    `/home`, which needs `ReadWriteMany`. Absent, the platform resolves
+    the default when the dock is reconciled and nothing is stored. Mutually
+    exclusive with `home_storage_class`; `403` when the backend is not
+    granted to the environment, `422` when it is not ready or is not
+    `ReadWriteMany`."""
 
 
 class _CreateComputeDockCrdRequestBodyParamRequired(t.TypedDict):
@@ -101,7 +113,10 @@ class CreateComputeDockCrdRequestBodyParam(
     """Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`)."""
 
     home_storage_class: str | None
-    """RWX StorageClass for `/home`. Falls back to the operator default."""
+    """RWX StorageClass for `/home`. Falls back to the operator default.
+    Under the `Enforced` volume catalogue the class must belong to a
+    backend granted to the environment (else 422); prefer `volume_backend`.
+    Mutually exclusive with `volume_backend`."""
 
     login_enabled: bool
     """Whether to run an SSH login node. Defaults to true."""
@@ -125,3 +140,12 @@ class CreateComputeDockCrdRequestBodyParam(
     version: str | None
     """Slinky image tag shared by all Slurm components. When omitted the
     operator uses its configured default."""
+
+    volume_backend: str | None
+    """Volume backend (a `VolumeBackend` id, from
+    `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for
+    `/home`, which needs `ReadWriteMany`. Absent, the platform resolves
+    the default when the dock is reconciled and nothing is stored. Mutually
+    exclusive with `home_storage_class`; `403` when the backend is not
+    granted to the environment, `422` when it is not ready or is not
+    `ReadWriteMany`."""

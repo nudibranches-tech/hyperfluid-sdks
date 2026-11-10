@@ -178,7 +178,7 @@ impl Harbors {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 429, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 422, 429, 500).
     pub fn enable_sql_engine(
         &self,
         harbor_id: uuid::Uuid,

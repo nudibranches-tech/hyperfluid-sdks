@@ -1,4 +1,5 @@
 // this file is @generated
+use super::effective_volume_backend::EffectiveVolumeBackend;
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -14,6 +15,8 @@ pub struct KafkaHfServiceResponse {
     pub created_at: chrono::DateTime<chrono::Utc>,
 
     pub description: String,
+
+    pub effective_volume_backend: Option<EffectiveVolumeBackend>,
 
     pub external_bootstrap_servers: Option<String>,
 
@@ -82,6 +85,7 @@ impl KafkaHfServiceResponse {
             cpu_request: None,
             created_at,
             description: description.into(),
+            effective_volume_backend: None,
             external_bootstrap_servers: None,
             harbor_id,
             id,
@@ -115,25 +119,26 @@ impl crate::models::codec::Decode for KafkaHfServiceResponse {
         let field_3 = fields.optional("cpu_request")?;
         let field_4 = fields.required("created_at")?;
         let field_5 = fields.required("description")?;
-        let field_6 = fields.optional("external_bootstrap_servers")?;
-        let field_7 = fields.required("harbor_id")?;
-        let field_8 = fields.required("id")?;
-        let field_9 = fields.optional("internal_bootstrap_servers")?;
-        let field_10 = fields.optional("keycloak_client_id")?;
-        let field_11 = fields.optional("memory_limit")?;
-        let field_12 = fields.optional("memory_request")?;
-        let field_13 = fields.required("min_insync_replicas")?;
-        let field_14 = fields.required("name")?;
-        let field_15 = fields.optional("opa_uri")?;
-        let field_16 = fields.optional("refreshed_at")?;
-        let field_17 = fields.required("replication_factor")?;
-        let field_18 = fields.required("schema_registry_enabled")?;
-        let field_19 = fields.optional("schema_registry_url")?;
-        let field_20 = fields.required("slug")?;
-        let field_21 = fields.required("status")?;
-        let field_22 = fields.required("storage_size_gb")?;
-        let field_23 = fields.optional("token_issuer_endpoint")?;
-        let field_24 = fields.required("updated_at")?;
+        let field_6 = fields.optional("effective_volume_backend")?;
+        let field_7 = fields.optional("external_bootstrap_servers")?;
+        let field_8 = fields.required("harbor_id")?;
+        let field_9 = fields.required("id")?;
+        let field_10 = fields.optional("internal_bootstrap_servers")?;
+        let field_11 = fields.optional("keycloak_client_id")?;
+        let field_12 = fields.optional("memory_limit")?;
+        let field_13 = fields.optional("memory_request")?;
+        let field_14 = fields.required("min_insync_replicas")?;
+        let field_15 = fields.required("name")?;
+        let field_16 = fields.optional("opa_uri")?;
+        let field_17 = fields.optional("refreshed_at")?;
+        let field_18 = fields.required("replication_factor")?;
+        let field_19 = fields.required("schema_registry_enabled")?;
+        let field_20 = fields.optional("schema_registry_url")?;
+        let field_21 = fields.required("slug")?;
+        let field_22 = fields.required("status")?;
+        let field_23 = fields.required("storage_size_gb")?;
+        let field_24 = fields.optional("token_issuer_endpoint")?;
+        let field_25 = fields.required("updated_at")?;
         let rest = fields.rest()?;
         Ok(Self {
             bootstrap_servers: field_0,
@@ -142,25 +147,26 @@ impl crate::models::codec::Decode for KafkaHfServiceResponse {
             cpu_request: field_3,
             created_at: field_4,
             description: field_5,
-            external_bootstrap_servers: field_6,
-            harbor_id: field_7,
-            id: field_8,
-            internal_bootstrap_servers: field_9,
-            keycloak_client_id: field_10,
-            memory_limit: field_11,
-            memory_request: field_12,
-            min_insync_replicas: field_13,
-            name: field_14,
-            opa_uri: field_15,
-            refreshed_at: field_16,
-            replication_factor: field_17,
-            schema_registry_enabled: field_18,
-            schema_registry_url: field_19,
-            slug: field_20,
-            status: field_21,
-            storage_size_gb: field_22,
-            token_issuer_endpoint: field_23,
-            updated_at: field_24,
+            effective_volume_backend: field_6,
+            external_bootstrap_servers: field_7,
+            harbor_id: field_8,
+            id: field_9,
+            internal_bootstrap_servers: field_10,
+            keycloak_client_id: field_11,
+            memory_limit: field_12,
+            memory_request: field_13,
+            min_insync_replicas: field_14,
+            name: field_15,
+            opa_uri: field_16,
+            refreshed_at: field_17,
+            replication_factor: field_18,
+            schema_registry_enabled: field_19,
+            schema_registry_url: field_20,
+            slug: field_21,
+            status: field_22,
+            storage_size_gb: field_23,
+            token_issuer_endpoint: field_24,
+            updated_at: field_25,
             extra: rest,
         })
     }
@@ -177,6 +183,11 @@ impl crate::models::codec::Encode for KafkaHfServiceResponse {
         crate::models::codec::put_some(out, "cpu_request", &self.cpu_request)?;
         out.put("created_at", &self.created_at)?;
         out.put("description", &self.description)?;
+        crate::models::codec::put_some(
+            out,
+            "effective_volume_backend",
+            &self.effective_volume_backend,
+        )?;
         crate::models::codec::put_some(
             out,
             "external_bootstrap_servers",

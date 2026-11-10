@@ -17,6 +17,8 @@ type DataDockExternalResponseData struct {
 
 	Description string `json:"description"`
 
+	EffectiveVolumeBackend *EffectiveVolumeBackend `json:"effective_volume_backend,omitempty"`
+
 	HarborID uuid.UUID `json:"harbor_id"`
 
 	Host string `json:"host"`
@@ -51,7 +53,7 @@ func (v *DataDockExternalResponseData) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "connection_kind", "description", "harbor_id", "host", "id", "name", "port", "refresh_interval", "refreshed_at", "slug", "status")
+	v.ExtraFields = extraFields(fields, "connection_kind", "description", "effective_volume_backend", "harbor_id", "host", "id", "name", "port", "refresh_interval", "refreshed_at", "slug", "status")
 	return nil
 }
 

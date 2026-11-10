@@ -2,9 +2,13 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 from uuid import UUID
 
 from ..serialization import BaseModel
+
+if t.TYPE_CHECKING:
+    from .storage_limits import StorageLimits
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -59,3 +63,5 @@ class QuotaProfileResponse(BaseModel):
     slug: str
 
     description: str | None = None
+
+    storage_limits: StorageLimits | None = None

@@ -12,6 +12,8 @@ type ComputeDockCrdSpecResponse struct {
 
 	AutoSuspendIdleMinutes *int32 `json:"auto_suspend_idle_minutes,omitempty"`
 
+	EffectiveVolumeBackend *EffectiveVolumeBackend `json:"effective_volume_backend,omitempty"`
+
 	Enabled bool `json:"enabled"`
 
 	Engine string `json:"engine"`
@@ -47,7 +49,7 @@ func (v *ComputeDockCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "accounting_enabled", "auto_suspend_enabled", "auto_suspend_idle_minutes", "enabled", "engine", "home_size", "home_storage_class", "login_enabled", "login_replicas", "partitions", "rest_api_enabled", "rest_api_replicas", "version")
+	v.ExtraFields = extraFields(fields, "accounting_enabled", "auto_suspend_enabled", "auto_suspend_idle_minutes", "effective_volume_backend", "enabled", "engine", "home_size", "home_storage_class", "login_enabled", "login_replicas", "partitions", "rest_api_enabled", "rest_api_replicas", "version")
 	return nil
 }
 

@@ -14,6 +14,8 @@ type NextflowCrdResponse struct {
 	// Nextflow config text applied to every run; empty = none set.
 	Config string `json:"config"`
 
+	EffectiveVolumeBackend *EffectiveVolumeBackend `json:"effective_volume_backend,omitempty"`
+
 	Egress *NextflowEgressRequest `json:"egress,omitempty"`
 
 	Head *NextflowHeadRequest `json:"head,omitempty"`
@@ -43,7 +45,7 @@ func (v *NextflowCrdResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "buckets", "config", "egress", "head", "runtime_image", "scm", "status", "storage", "task_quota")
+	v.ExtraFields = extraFields(fields, "buckets", "config", "effective_volume_backend", "egress", "head", "runtime_image", "scm", "status", "storage", "task_quota")
 	return nil
 }
 

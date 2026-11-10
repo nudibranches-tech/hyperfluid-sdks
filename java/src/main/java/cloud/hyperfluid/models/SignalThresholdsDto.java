@@ -103,8 +103,9 @@ public final class SignalThresholdsDto {
     }
 
     /**
-     * <code>pvc_disk</code> | <code>bucket_quota</code>. <code>cfs_throttling</code> never appears
-     * here — its threshold is fixed platform-wide (see <code>AlertSignal::is_overridable</code>).
+     * <code>pvc_disk</code> | <code>bucket_quota</code> | <code>storage_limit</code>. <code>
+     * cfs_throttling</code> never appears here — its threshold is fixed platform-wide (see <code>
+     * AlertSignal::is_overridable</code>).
      *
      * @return the value, never null
      */
@@ -229,9 +230,9 @@ public final class SignalThresholdsDto {
         }
 
         /**
-         * <code>pvc_disk</code> | <code>bucket_quota</code>. <code>cfs_throttling</code> never
-         * appears here — its threshold is fixed platform-wide (see <code>
-         * AlertSignal::is_overridable</code>).
+         * <code>pvc_disk</code> | <code>bucket_quota</code> | <code>storage_limit</code>. <code>
+         * cfs_throttling</code> never appears here — its threshold is fixed platform-wide (see
+         * <code>AlertSignal::is_overridable</code>).
          *
          * @param signal the value
          * @return this builder

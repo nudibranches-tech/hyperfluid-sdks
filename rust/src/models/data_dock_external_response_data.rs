@@ -1,7 +1,7 @@
 // this file is @generated
 use super::{
     data_dock_kind_external_response::DataDockKindExternalResponse,
-    data_dock_status::DataDockStatus,
+    data_dock_status::DataDockStatus, effective_volume_backend::EffectiveVolumeBackend,
 };
 
 /// External API response — strips infra details (namespaces) from user-facing endpoints.
@@ -11,6 +11,8 @@ pub struct DataDockExternalResponseData {
     pub connection_kind: DataDockKindExternalResponse,
 
     pub description: String,
+
+    pub effective_volume_backend: Option<EffectiveVolumeBackend>,
 
     pub harbor_id: uuid::Uuid,
 
@@ -52,6 +54,7 @@ impl DataDockExternalResponseData {
         Self {
             connection_kind: connection_kind.into(),
             description: description.into(),
+            effective_volume_backend: None,
             harbor_id,
             host: host.into(),
             id,
@@ -71,28 +74,30 @@ impl crate::models::codec::Decode for DataDockExternalResponseData {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("connection_kind")?;
         let field_1 = fields.required("description")?;
-        let field_2 = fields.required("harbor_id")?;
-        let field_3 = fields.required("host")?;
-        let field_4 = fields.required("id")?;
-        let field_5 = fields.required("name")?;
-        let field_6 = fields.required("port")?;
-        let field_7 = fields.required("refresh_interval")?;
-        let field_8 = fields.optional("refreshed_at")?;
-        let field_9 = fields.required("slug")?;
-        let field_10 = fields.required("status")?;
+        let field_2 = fields.optional("effective_volume_backend")?;
+        let field_3 = fields.required("harbor_id")?;
+        let field_4 = fields.required("host")?;
+        let field_5 = fields.required("id")?;
+        let field_6 = fields.required("name")?;
+        let field_7 = fields.required("port")?;
+        let field_8 = fields.required("refresh_interval")?;
+        let field_9 = fields.optional("refreshed_at")?;
+        let field_10 = fields.required("slug")?;
+        let field_11 = fields.required("status")?;
         let rest = fields.rest()?;
         Ok(Self {
             connection_kind: field_0,
             description: field_1,
-            harbor_id: field_2,
-            host: field_3,
-            id: field_4,
-            name: field_5,
-            port: field_6,
-            refresh_interval: field_7,
-            refreshed_at: field_8,
-            slug: field_9,
-            status: field_10,
+            effective_volume_backend: field_2,
+            harbor_id: field_3,
+            host: field_4,
+            id: field_5,
+            name: field_6,
+            port: field_7,
+            refresh_interval: field_8,
+            refreshed_at: field_9,
+            slug: field_10,
+            status: field_11,
             extra: rest,
         })
     }
@@ -105,6 +110,11 @@ impl crate::models::codec::Encode for DataDockExternalResponseData {
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("connection_kind", &self.connection_kind)?;
         out.put("description", &self.description)?;
+        crate::models::codec::put_some(
+            out,
+            "effective_volume_backend",
+            &self.effective_volume_backend,
+        )?;
         out.put("harbor_id", &self.harbor_id)?;
         out.put("host", &self.host)?;
         out.put("id", &self.id)?;

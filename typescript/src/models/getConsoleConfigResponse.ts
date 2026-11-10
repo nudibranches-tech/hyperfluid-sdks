@@ -1,6 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
+import { type CatalogueMode, CatalogueModeSerializer } from "./catalogueMode.js";
 import { type CephZoneResponse, CephZoneResponseSerializer } from "./cephZoneResponse.js";
 import {
   type ConsoleConfigFeatureFlag,
@@ -63,6 +64,7 @@ export interface GetConsoleConfigResponse {
    */
   previewHostSuffix?: string | null | undefined;
   sapienceApiUrl: string;
+  volumeStorageCatalogue?: (CatalogueMode | (string & {})) | undefined;
 }
 
 /** Converts `GetConsoleConfigResponse` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -87,6 +89,7 @@ export const GetConsoleConfigResponseSerializer = {
         "oidc_expected_audiences",
         "preview_host_suffix",
         "sapience_api_url",
+        "volume_storage_catalogue",
       ]),
       appVersion: decodeString(json["app_version"], path, "app_version"),
       appsBaseDomain:
@@ -156,6 +159,13 @@ export const GetConsoleConfigResponseSerializer = {
           ? decodeString(json["preview_host_suffix"], path, "preview_host_suffix")
           : json["preview_host_suffix"],
       sapienceApiUrl: decodeString(json["sapience_api_url"], path, "sapience_api_url"),
+      volumeStorageCatalogue:
+        json["volume_storage_catalogue"] != null
+          ? CatalogueModeSerializer.parse(
+              json["volume_storage_catalogue"],
+              decodePath(path, "volume_storage_catalogue")
+            )
+          : undefined,
     };
   },
 
@@ -178,6 +188,7 @@ export const GetConsoleConfigResponseSerializer = {
         "oidcExpectedAudiences",
         "previewHostSuffix",
         "sapienceApiUrl",
+        "volumeStorageCatalogue",
       ]),
       app_version: value.appVersion,
       apps_base_domain: value.appsBaseDomain,
@@ -202,6 +213,10 @@ export const GetConsoleConfigResponseSerializer = {
       oidc_expected_audiences: value.oidcExpectedAudiences,
       preview_host_suffix: value.previewHostSuffix,
       sapience_api_url: value.sapienceApiUrl,
+      volume_storage_catalogue:
+        value.volumeStorageCatalogue != null
+          ? CatalogueModeSerializer.serialize(value.volumeStorageCatalogue)
+          : undefined,
     };
   },
 };

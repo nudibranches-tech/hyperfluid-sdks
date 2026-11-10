@@ -14,6 +14,15 @@ export interface CreateKafkaHfServiceRequest {
   replicationFactor?: number | undefined;
   schemaRegistryEnabled?: boolean | undefined;
   storageSizeGb?: number | undefined;
+  /**
+   * Volume backend (a `VolumeBackend` id, from
+   * `GET /organizations/{id}/volume-backends?product=Kafka`) the brokers'
+   * volumes sit on. Absent, the platform resolves the default when the
+   * cluster is reconciled and nothing is stored in the KafkaHFService spec.
+   * `403` when the backend is not granted to the environment, `422` when it
+   * is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
+   */
+  volumeBackend?: string | null | undefined;
 }
 
 /** Converts `CreateKafkaHfServiceRequest` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -33,6 +42,7 @@ export const CreateKafkaHfServiceRequestSerializer = {
         "replication_factor",
         "schema_registry_enabled",
         "storage_size_gb",
+        "volume_backend",
       ]),
       brokerReplicas:
         json["broker_replicas"] != null
@@ -79,6 +89,10 @@ export const CreateKafkaHfServiceRequestSerializer = {
         json["storage_size_gb"] != null
           ? decodeInteger(json["storage_size_gb"], path, "storage_size_gb")
           : undefined,
+      volumeBackend:
+        json["volume_backend"] != null
+          ? decodeString(json["volume_backend"], path, "volume_backend")
+          : json["volume_backend"],
     };
   },
 
@@ -96,6 +110,7 @@ export const CreateKafkaHfServiceRequestSerializer = {
         "replicationFactor",
         "schemaRegistryEnabled",
         "storageSizeGb",
+        "volumeBackend",
       ]),
       broker_replicas: value.brokerReplicas,
       cpu_limit: value.cpuLimit,
@@ -108,6 +123,7 @@ export const CreateKafkaHfServiceRequestSerializer = {
       replication_factor: value.replicationFactor,
       schema_registry_enabled: value.schemaRegistryEnabled,
       storage_size_gb: value.storageSizeGb,
+      volume_backend: value.volumeBackend,
     };
   },
 };

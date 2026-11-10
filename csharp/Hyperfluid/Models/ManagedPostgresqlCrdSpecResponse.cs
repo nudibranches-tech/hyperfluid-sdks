@@ -28,6 +28,10 @@ public sealed partial record ManagedPostgresqlCrdSpecResponse
     [JsonPropertyName("cpu_request")]
     public string? CpuRequest { get; init; }
 
+    /// <summary>The <c>effective_volume_backend</c> property.</summary>
+    [JsonPropertyName("effective_volume_backend")]
+    public EffectiveVolumeBackend? EffectiveVolumeBackend { get; init; }
+
     /// <summary>The <c>enable_superuser_access</c> property.</summary>
     [JsonPropertyName("enable_superuser_access")]
     public required bool EnableSuperuserAccess { get; init; }
@@ -99,6 +103,7 @@ public sealed partial record ManagedPostgresqlCrdSpecResponse
         && global::Hyperfluid.Equality.Equal(BackupSchedule, other.BackupSchedule)
         && global::Hyperfluid.Equality.Equal(CpuLimit, other.CpuLimit)
         && global::Hyperfluid.Equality.Equal(CpuRequest, other.CpuRequest)
+        && global::Hyperfluid.Equality.Equal(EffectiveVolumeBackend, other.EffectiveVolumeBackend)
         && global::Hyperfluid.Equality.Equal(EnableSuperuserAccess, other.EnableSuperuserAccess)
         && global::Hyperfluid.Equality.Equal(Engine, other.Engine)
         && global::Hyperfluid.Equality.Equal(ExposeToInternet, other.ExposeToInternet)
@@ -122,6 +127,7 @@ public sealed partial record ManagedPostgresqlCrdSpecResponse
         hash.Add(global::Hyperfluid.Equality.Hash(BackupSchedule));
         hash.Add(global::Hyperfluid.Equality.Hash(CpuLimit));
         hash.Add(global::Hyperfluid.Equality.Hash(CpuRequest));
+        hash.Add(global::Hyperfluid.Equality.Hash(EffectiveVolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(EnableSuperuserAccess));
         hash.Add(global::Hyperfluid.Equality.Hash(Engine));
         hash.Add(global::Hyperfluid.Equality.Hash(ExposeToInternet));

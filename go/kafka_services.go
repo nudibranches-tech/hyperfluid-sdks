@@ -131,6 +131,7 @@ func (a *KafkaServices) Create(ctx context.Context, orgID uuid.UUID, harborID uu
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createKafkaHfServiceRequest)

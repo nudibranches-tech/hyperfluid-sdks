@@ -33,6 +33,14 @@ class CreateKafkaHfServiceRequest(BaseModel):
 
     storage_size_gb: int | None = None
 
+    volume_backend: str | None | Unset = UNSET
+    """Volume backend (a `VolumeBackend` id, from
+    `GET /organizations/{id}/volume-backends?product=Kafka`) the brokers'
+    volumes sit on. Absent, the platform resolves the default when the
+    cluster is reconciled and nothing is stored in the KafkaHFService spec.
+    `403` when the backend is not granted to the environment, `422` when it
+    is not ready or cannot serve a `ReadWriteOnce` filesystem volume."""
+
 
 class _CreateKafkaHfServiceRequestParamRequired(t.TypedDict):
     name: str
@@ -62,3 +70,11 @@ class CreateKafkaHfServiceRequestParam(
     schema_registry_enabled: bool
 
     storage_size_gb: int
+
+    volume_backend: str | None
+    """Volume backend (a `VolumeBackend` id, from
+    `GET /organizations/{id}/volume-backends?product=Kafka`) the brokers'
+    volumes sit on. Absent, the platform resolves the default when the
+    cluster is reconciled and nothing is stored in the KafkaHFService spec.
+    `403` when the backend is not granted to the environment, `422` when it
+    is not ready or cannot serve a `ReadWriteOnce` filesystem volume."""

@@ -45,6 +45,7 @@ func (a *Nextflow) CreateCrd(ctx context.Context, organizationID uuid.UUID, harb
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createNextflowCrdRequestBody)
@@ -128,6 +129,7 @@ func (a *Nextflow) UpdateCrd(ctx context.Context, organizationID uuid.UUID, next
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(patchNextflowCrdRequestBody)

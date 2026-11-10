@@ -8,6 +8,7 @@ from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .compute_dock_crd_partition import ComputeDockCrdPartition
+    from .effective_volume_backend import EffectiveVolumeBackend
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -35,6 +36,8 @@ class ComputeDockCrdSpecResponse(BaseModel):
     rest_api_replicas: int
 
     auto_suspend_idle_minutes: int | None = None
+
+    effective_volume_backend: EffectiveVolumeBackend | None = None
 
     home_storage_class: str | None = None
 

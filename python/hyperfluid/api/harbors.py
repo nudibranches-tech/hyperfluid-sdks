@@ -101,6 +101,7 @@ class AsyncHarbors(ApiBaseAsync):
         catalog_name: str | None = None,
         expose_to_internet: bool | None | Unset = UNSET,
         seed_demo_catalog: bool | None = None,
+        volume_backend: str | None | Unset = UNSET,
         worker_replicas: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -116,6 +117,7 @@ class AsyncHarbors(ApiBaseAsync):
         :param name: Display name for the Trino cluster.
         :param seed_demo_catalog: When true, also creates a demo HFBucket and an Iceberg TrinoCatalog with medallion scaffold enabled. Both are idempotent (409 = already exists is treated as success). Defaults to false.
         :param slug: K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock CRD name and as the `data_dock_ref` in the TrinoCatalog.
+        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=Trino`) the cluster's Trino volume sits on. Absent, the platform resolves the default when the cluster is reconciled and nothing is stored in the DataDock spec. `403` when the backend is not granted to the environment, `422` when it is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
         :param worker_replicas: Number of Trino worker replicas. Clamped to ≥1. Defaults to 2."""
         response = await self._request(
             ApiRequest(
@@ -134,6 +136,7 @@ class AsyncHarbors(ApiBaseAsync):
                         name=name,
                         seed_demo_catalog=seed_demo_catalog,
                         slug=slug,
+                        volume_backend=volume_backend,
                         worker_replicas=worker_replicas,
                     ),
                     EnableSqlEngineRequest,
@@ -315,6 +318,7 @@ class Harbors(ApiBaseSync):
         catalog_name: str | None = None,
         expose_to_internet: bool | None | Unset = UNSET,
         seed_demo_catalog: bool | None = None,
+        volume_backend: str | None | Unset = UNSET,
         worker_replicas: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -330,6 +334,7 @@ class Harbors(ApiBaseSync):
         :param name: Display name for the Trino cluster.
         :param seed_demo_catalog: When true, also creates a demo HFBucket and an Iceberg TrinoCatalog with medallion scaffold enabled. Both are idempotent (409 = already exists is treated as success). Defaults to false.
         :param slug: K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock CRD name and as the `data_dock_ref` in the TrinoCatalog.
+        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=Trino`) the cluster's Trino volume sits on. Absent, the platform resolves the default when the cluster is reconciled and nothing is stored in the DataDock spec. `403` when the backend is not granted to the environment, `422` when it is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
         :param worker_replicas: Number of Trino worker replicas. Clamped to ≥1. Defaults to 2."""
         response = self._request(
             ApiRequest(
@@ -348,6 +353,7 @@ class Harbors(ApiBaseSync):
                         name=name,
                         seed_demo_catalog=seed_demo_catalog,
                         slug=slug,
+                        volume_backend=volume_backend,
                         worker_replicas=worker_replicas,
                     ),
                     EnableSqlEngineRequest,

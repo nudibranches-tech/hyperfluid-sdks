@@ -50,6 +50,10 @@ public final class KafkaHfServiceResponse {
     @JsonProperty("description")
     private String description;
 
+    @JsonProperty("effective_volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
+
     @JsonProperty("external_bootstrap_servers")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> externalBootstrapServers = JsonField.missing();
@@ -127,6 +131,7 @@ public final class KafkaHfServiceResponse {
         this.cpuRequest = builder.cpuRequest;
         this.createdAt = builder.createdAt;
         this.description = builder.description;
+        this.effectiveVolumeBackend = builder.effectiveVolumeBackend;
         this.externalBootstrapServers = builder.externalBootstrapServers;
         this.harborId = builder.harborId;
         this.id = builder.id;
@@ -171,6 +176,7 @@ public final class KafkaHfServiceResponse {
         builder.cpuRequest = cpuRequest;
         builder.createdAt = createdAt;
         builder.description = description;
+        builder.effectiveVolumeBackend = effectiveVolumeBackend;
         builder.externalBootstrapServers = externalBootstrapServers;
         builder.harborId = harborId;
         builder.id = id;
@@ -246,6 +252,15 @@ public final class KafkaHfServiceResponse {
      */
     public String description() {
         return Utils.required(description, "description");
+    }
+
+    /**
+     * The {@code effective_volume_backend} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<EffectiveVolumeBackend> effectiveVolumeBackend() {
+        return effectiveVolumeBackend.asOptional();
     }
 
     /**
@@ -453,6 +468,7 @@ public final class KafkaHfServiceResponse {
                 && Objects.equals(cpuRequest, that.cpuRequest)
                 && Objects.equals(createdAt, that.createdAt)
                 && Objects.equals(description, that.description)
+                && Objects.equals(effectiveVolumeBackend, that.effectiveVolumeBackend)
                 && Objects.equals(externalBootstrapServers, that.externalBootstrapServers)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(id, that.id)
@@ -484,6 +500,7 @@ public final class KafkaHfServiceResponse {
                 cpuRequest,
                 createdAt,
                 description,
+                effectiveVolumeBackend,
                 externalBootstrapServers,
                 harborId,
                 id,
@@ -521,6 +538,8 @@ public final class KafkaHfServiceResponse {
                 + createdAt
                 + ", description="
                 + description
+                + ", effectiveVolumeBackend="
+                + effectiveVolumeBackend
                 + ", externalBootstrapServers="
                 + externalBootstrapServers
                 + ", harborId="
@@ -572,6 +591,7 @@ public final class KafkaHfServiceResponse {
         private JsonField<String> cpuRequest = JsonField.missing();
         private OffsetDateTime createdAt;
         private String description;
+        private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
         private JsonField<String> externalBootstrapServers = JsonField.missing();
         private UUID harborId;
         private UUID id;
@@ -658,6 +678,17 @@ public final class KafkaHfServiceResponse {
          */
         public Builder description(String description) {
             this.description = description;
+            return this;
+        }
+
+        /**
+         * The {@code effective_volume_backend} property.
+         *
+         * @param effectiveVolumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder effectiveVolumeBackend(EffectiveVolumeBackend effectiveVolumeBackend) {
+            this.effectiveVolumeBackend = JsonField.ofNullable(effectiveVolumeBackend);
             return this;
         }
 

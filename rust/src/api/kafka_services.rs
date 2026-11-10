@@ -203,7 +203,7 @@ impl KafkaServices {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 422, 500).
     pub fn create(
         &self,
         org_id: uuid::Uuid,

@@ -25,6 +25,10 @@ public sealed partial record NextflowCrdResponse
     [JsonPropertyName("config")]
     public required string Config { get; init; }
 
+    /// <summary>The <c>effective_volume_backend</c> property.</summary>
+    [JsonPropertyName("effective_volume_backend")]
+    public EffectiveVolumeBackend? EffectiveVolumeBackend { get; init; }
+
     /// <summary>The <c>egress</c> property.</summary>
     [JsonPropertyName("egress")]
     public NextflowEgressRequest? Egress { get; init; }
@@ -64,6 +68,7 @@ public sealed partial record NextflowCrdResponse
         other is not null
         && global::Hyperfluid.Equality.Equal(Buckets, other.Buckets)
         && global::Hyperfluid.Equality.Equal(Config, other.Config)
+        && global::Hyperfluid.Equality.Equal(EffectiveVolumeBackend, other.EffectiveVolumeBackend)
         && global::Hyperfluid.Equality.Equal(Egress, other.Egress)
         && global::Hyperfluid.Equality.Equal(Head, other.Head)
         && global::Hyperfluid.Equality.Equal(RuntimeImage, other.RuntimeImage)
@@ -79,6 +84,7 @@ public sealed partial record NextflowCrdResponse
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Buckets));
         hash.Add(global::Hyperfluid.Equality.Hash(Config));
+        hash.Add(global::Hyperfluid.Equality.Hash(EffectiveVolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(Egress));
         hash.Add(global::Hyperfluid.Equality.Hash(Head));
         hash.Add(global::Hyperfluid.Equality.Hash(RuntimeImage));

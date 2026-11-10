@@ -142,6 +142,7 @@ import cloud.hyperfluid.api.UserAttributes;
 import cloud.hyperfluid.api.VerifySignupRequest;
 import cloud.hyperfluid.api.VirtualMachineUsers;
 import cloud.hyperfluid.api.VirtualMachines;
+import cloud.hyperfluid.api.VolumeBackends;
 import cloud.hyperfluid.api.WorkloadSecurity;
 import cloud.hyperfluid.api.WorkstationTemplates;
 import cloud.hyperfluid.internal.HyperfluidAuth;
@@ -319,6 +320,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final VerifySignupRequest verifySignupRequest;
     private final VirtualMachineUsers virtualMachineUsers;
     private final VirtualMachines virtualMachines;
+    private final VolumeBackends volumeBackends;
     private final WorkloadSecurity workloadSecurity;
     private final WorkstationTemplates workstationTemplates;
 
@@ -523,6 +525,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.verifySignupRequest = new VerifySignupRequest(httpClient);
         this.virtualMachineUsers = new VirtualMachineUsers(httpClient);
         this.virtualMachines = new VirtualMachines(httpClient);
+        this.volumeBackends = new VolumeBackends(httpClient);
         this.workloadSecurity = new WorkloadSecurity(httpClient);
         this.workstationTemplates = new WorkstationTemplates(httpClient);
         this.withRawResponse = new WithRawResponse();
@@ -1844,6 +1847,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code volume_backends} operations.
+     *
+     * @return the operations
+     */
+    public VolumeBackends volumeBackends() {
+        return volumeBackends;
+    }
+
+    /**
      * The {@code workload_security} operations.
      *
      * @return the operations
@@ -3141,6 +3153,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public VirtualMachines.WithRawResponse virtualMachines() {
             return virtualMachines.withRawResponse();
+        }
+
+        /**
+         * The {@code volume_backends} operations.
+         *
+         * @return the operations
+         */
+        public VolumeBackends.WithRawResponse volumeBackends() {
+            return volumeBackends.withRawResponse();
         }
 
         /**

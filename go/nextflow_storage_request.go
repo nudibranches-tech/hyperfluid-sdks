@@ -17,6 +17,15 @@ type NextflowStorageRequest struct {
 	// change it away from an already-set value is refused with a 400.
 	StorageClassName *string `json:"storage_class_name,omitempty"`
 
+	// Volume backend (a `VolumeBackend` id, from
+	// `GET /organizations/{id}/volume-backends?product=NextflowWork`) for the
+	// work volume, which needs `ReadWriteMany`. Omitted, the platform
+	// resolves the default at reconcile time and nothing is stored. Mutually
+	// exclusive with `storage_class_name`; `403` when the backend is not
+	// granted to the environment, `422` when it is not ready or is not
+	// `ReadWriteMany`. Never returned: reads show the effective backend.
+	VolumeBackend *string `json:"volume_backend,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -32,7 +41,7 @@ func (v *NextflowStorageRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "size", "storage_class_name")
+	v.ExtraFields = extraFields(fields, "size", "storage_class_name", "volume_backend")
 	return nil
 }
 

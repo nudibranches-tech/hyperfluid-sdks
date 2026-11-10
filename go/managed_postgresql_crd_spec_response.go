@@ -14,6 +14,8 @@ type ManagedPostgresqlCrdSpecResponse struct {
 
 	CPURequest *string `json:"cpu_request,omitempty"`
 
+	EffectiveVolumeBackend *EffectiveVolumeBackend `json:"effective_volume_backend,omitempty"`
+
 	EnableSuperuserAccess bool `json:"enable_superuser_access"`
 
 	Engine string `json:"engine"`
@@ -59,7 +61,7 @@ func (v *ManagedPostgresqlCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "backup_retention", "backup_schedule", "cpu_limit", "cpu_request", "enable_superuser_access", "engine", "expose_to_internet", "has_backup", "has_backup_target", "has_pooler", "instances", "memory_limit", "memory_request", "platform_placed", "storage_class", "storage_size", "version")
+	v.ExtraFields = extraFields(fields, "backup_retention", "backup_schedule", "cpu_limit", "cpu_request", "effective_volume_backend", "enable_superuser_access", "engine", "expose_to_internet", "has_backup", "has_backup_target", "has_pooler", "instances", "memory_limit", "memory_request", "platform_placed", "storage_class", "storage_size", "version")
 	return nil
 }
 

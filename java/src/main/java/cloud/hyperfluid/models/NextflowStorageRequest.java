@@ -40,6 +40,10 @@ public final class NextflowStorageRequest {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> storageClassName = JsonField.missing();
 
+    @JsonProperty("volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> volumeBackend = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private NextflowStorageRequest() {}
@@ -47,6 +51,7 @@ public final class NextflowStorageRequest {
     private NextflowStorageRequest(Builder builder) {
         this.size = builder.size;
         this.storageClassName = builder.storageClassName;
+        this.volumeBackend = builder.volumeBackend;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -68,6 +73,7 @@ public final class NextflowStorageRequest {
         Builder builder = new Builder();
         builder.size = size;
         builder.storageClassName = storageClassName;
+        builder.volumeBackend = volumeBackend;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -90,6 +96,21 @@ public final class NextflowStorageRequest {
      */
     public Optional<String> storageClassName() {
         return storageClassName.asOptional();
+    }
+
+    /**
+     * Volume backend (a <code>VolumeBackend</code> id, from <code>
+     * GET /organizations/{id}/volume-backends?product=NextflowWork</code>) for the work volume,
+     * which needs <code>ReadWriteMany</code>. Omitted, the platform resolves the default at
+     * reconcile time and nothing is stored. Mutually exclusive with <code>storage_class_name</code>
+     * ; <code>403</code> when the backend is not granted to the environment, <code>422</code> when
+     * it is not ready or is not <code>ReadWriteMany</code>. Never returned: reads show the
+     * effective backend.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> volumeBackend() {
+        return volumeBackend.asOptional();
     }
 
     /**
@@ -122,12 +143,13 @@ public final class NextflowStorageRequest {
         NextflowStorageRequest that = (NextflowStorageRequest) o;
         return Objects.equals(size, that.size)
                 && Objects.equals(storageClassName, that.storageClassName)
+                && Objects.equals(volumeBackend, that.volumeBackend)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(size, storageClassName, additionalProperties);
+        return Objects.hash(size, storageClassName, volumeBackend, additionalProperties);
     }
 
     @Override
@@ -137,6 +159,8 @@ public final class NextflowStorageRequest {
                 + size
                 + ", storageClassName="
                 + storageClassName
+                + ", volumeBackend="
+                + volumeBackend
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -146,6 +170,7 @@ public final class NextflowStorageRequest {
     public static final class Builder {
         private JsonField<String> size = JsonField.missing();
         private JsonField<String> storageClassName = JsonField.missing();
+        private JsonField<String> volumeBackend = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -171,6 +196,23 @@ public final class NextflowStorageRequest {
          */
         public Builder storageClassName(String storageClassName) {
             this.storageClassName = JsonField.ofNullable(storageClassName);
+            return this;
+        }
+
+        /**
+         * Volume backend (a <code>VolumeBackend</code> id, from <code>
+         * GET /organizations/{id}/volume-backends?product=NextflowWork</code>) for the work volume,
+         * which needs <code>ReadWriteMany</code>. Omitted, the platform resolves the default at
+         * reconcile time and nothing is stored. Mutually exclusive with <code>storage_class_name
+         * </code>; <code>403</code> when the backend is not granted to the environment, <code>422
+         * </code> when it is not ready or is not <code>ReadWriteMany</code>. Never returned: reads
+         * show the effective backend.
+         *
+         * @param volumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackend(String volumeBackend) {
+            this.volumeBackend = JsonField.ofNullable(volumeBackend);
             return this;
         }
 

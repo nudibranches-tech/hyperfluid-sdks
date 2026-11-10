@@ -10,7 +10,7 @@ pub struct SignalThresholdsDto {
 
     pub critical_pct: i32,
 
-    /// `pvc_disk` | `bucket_quota`. `cfs_throttling` never appears here — its
+    /// `pvc_disk` | `bucket_quota` | `storage_limit`. `cfs_throttling` never appears here — its
     /// threshold is fixed platform-wide (see `AlertSignal::is_overridable`).
     pub signal: String,
 

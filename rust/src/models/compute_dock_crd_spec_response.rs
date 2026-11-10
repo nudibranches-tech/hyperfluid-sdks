@@ -1,5 +1,8 @@
 // this file is @generated
-use super::compute_dock_crd_partition::ComputeDockCrdPartition;
+use super::{
+    compute_dock_crd_partition::ComputeDockCrdPartition,
+    effective_volume_backend::EffectiveVolumeBackend,
+};
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -9,6 +12,8 @@ pub struct ComputeDockCrdSpecResponse {
     pub auto_suspend_enabled: bool,
 
     pub auto_suspend_idle_minutes: Option<i32>,
+
+    pub effective_volume_backend: Option<EffectiveVolumeBackend>,
 
     pub enabled: bool,
 
@@ -53,6 +58,7 @@ impl ComputeDockCrdSpecResponse {
             accounting_enabled,
             auto_suspend_enabled,
             auto_suspend_idle_minutes: None,
+            effective_volume_backend: None,
             enabled,
             engine: engine.into(),
             home_size: home_size.into(),
@@ -74,31 +80,33 @@ impl crate::models::codec::Decode for ComputeDockCrdSpecResponse {
         let field_0 = fields.required("accounting_enabled")?;
         let field_1 = fields.required("auto_suspend_enabled")?;
         let field_2 = fields.optional("auto_suspend_idle_minutes")?;
-        let field_3 = fields.required("enabled")?;
-        let field_4 = fields.required("engine")?;
-        let field_5 = fields.required("home_size")?;
-        let field_6 = fields.optional("home_storage_class")?;
-        let field_7 = fields.required("login_enabled")?;
-        let field_8 = fields.required("login_replicas")?;
-        let field_9 = fields.required("partitions")?;
-        let field_10 = fields.required("rest_api_enabled")?;
-        let field_11 = fields.required("rest_api_replicas")?;
-        let field_12 = fields.optional("version")?;
+        let field_3 = fields.optional("effective_volume_backend")?;
+        let field_4 = fields.required("enabled")?;
+        let field_5 = fields.required("engine")?;
+        let field_6 = fields.required("home_size")?;
+        let field_7 = fields.optional("home_storage_class")?;
+        let field_8 = fields.required("login_enabled")?;
+        let field_9 = fields.required("login_replicas")?;
+        let field_10 = fields.required("partitions")?;
+        let field_11 = fields.required("rest_api_enabled")?;
+        let field_12 = fields.required("rest_api_replicas")?;
+        let field_13 = fields.optional("version")?;
         let rest = fields.rest()?;
         Ok(Self {
             accounting_enabled: field_0,
             auto_suspend_enabled: field_1,
             auto_suspend_idle_minutes: field_2,
-            enabled: field_3,
-            engine: field_4,
-            home_size: field_5,
-            home_storage_class: field_6,
-            login_enabled: field_7,
-            login_replicas: field_8,
-            partitions: field_9,
-            rest_api_enabled: field_10,
-            rest_api_replicas: field_11,
-            version: field_12,
+            effective_volume_backend: field_3,
+            enabled: field_4,
+            engine: field_5,
+            home_size: field_6,
+            home_storage_class: field_7,
+            login_enabled: field_8,
+            login_replicas: field_9,
+            partitions: field_10,
+            rest_api_enabled: field_11,
+            rest_api_replicas: field_12,
+            version: field_13,
             extra: rest,
         })
     }
@@ -115,6 +123,11 @@ impl crate::models::codec::Encode for ComputeDockCrdSpecResponse {
             out,
             "auto_suspend_idle_minutes",
             &self.auto_suspend_idle_minutes,
+        )?;
+        crate::models::codec::put_some(
+            out,
+            "effective_volume_backend",
+            &self.effective_volume_backend,
         )?;
         out.put("enabled", &self.enabled)?;
         out.put("engine", &self.engine)?;

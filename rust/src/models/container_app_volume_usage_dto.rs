@@ -1,4 +1,5 @@
 // this file is @generated
+use super::effective_volume_backend::EffectiveVolumeBackend;
 
 /// One persistent volume of a container app with its current fill.
 #[derive(Clone, Debug, PartialEq)]
@@ -10,6 +11,13 @@ pub struct ContainerAppVolumeUsageDto {
 
     /// The `PersistentVolumeClaim` backing it (`<app>-<name>`).
     pub claim_name: String,
+
+    /// The class the volume is actually on: the class the operator recorded
+    /// for it (`status.volumes`), else the cluster default's name when the
+    /// volume took it, else `storage_class`. `null` when none is known.
+    pub effective_storage_class: Option<String>,
+
+    pub effective_volume_backend: Option<EffectiveVolumeBackend>,
 
     /// Absolute mount path inside the container.
     pub mount_path: String,
@@ -31,6 +39,11 @@ pub struct ContainerAppVolumeUsageDto {
     /// sample — the kubelet only reports a volume while a pod has it mounted.
     pub used_bytes: Option<i64>,
 
+    /// The `VolumeBackend` `effective_storage_class` belongs to, when the
+    /// platform's volume catalogue links it. `null` when the class is not
+    /// linked to a backend.
+    pub volume_backend: Option<String>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -47,12 +60,15 @@ impl ContainerAppVolumeUsageDto {
         Self {
             capacity_bytes: None,
             claim_name: claim_name.into(),
+            effective_storage_class: None,
+            effective_volume_backend: None,
             mount_path: mount_path.into(),
             name: name.into(),
             size: size.into(),
             storage_class: None,
             usage_percent: None,
             used_bytes: None,
+            volume_backend: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -63,22 +79,28 @@ impl crate::models::codec::Decode for ContainerAppVolumeUsageDto {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("capacity_bytes")?;
         let field_1 = fields.required("claim_name")?;
-        let field_2 = fields.required("mount_path")?;
-        let field_3 = fields.required("name")?;
-        let field_4 = fields.required("size")?;
-        let field_5 = fields.optional("storage_class")?;
-        let field_6 = fields.optional("usage_percent")?;
-        let field_7 = fields.optional("used_bytes")?;
+        let field_2 = fields.optional("effective_storage_class")?;
+        let field_3 = fields.optional("effective_volume_backend")?;
+        let field_4 = fields.required("mount_path")?;
+        let field_5 = fields.required("name")?;
+        let field_6 = fields.required("size")?;
+        let field_7 = fields.optional("storage_class")?;
+        let field_8 = fields.optional("usage_percent")?;
+        let field_9 = fields.optional("used_bytes")?;
+        let field_10 = fields.optional("volume_backend")?;
         let rest = fields.rest()?;
         Ok(Self {
             capacity_bytes: field_0,
             claim_name: field_1,
-            mount_path: field_2,
-            name: field_3,
-            size: field_4,
-            storage_class: field_5,
-            usage_percent: field_6,
-            used_bytes: field_7,
+            effective_storage_class: field_2,
+            effective_volume_backend: field_3,
+            mount_path: field_4,
+            name: field_5,
+            size: field_6,
+            storage_class: field_7,
+            usage_percent: field_8,
+            used_bytes: field_9,
+            volume_backend: field_10,
             extra: rest,
         })
     }
@@ -91,12 +113,23 @@ impl crate::models::codec::Encode for ContainerAppVolumeUsageDto {
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "capacity_bytes", &self.capacity_bytes)?;
         out.put("claim_name", &self.claim_name)?;
+        crate::models::codec::put_some(
+            out,
+            "effective_storage_class",
+            &self.effective_storage_class,
+        )?;
+        crate::models::codec::put_some(
+            out,
+            "effective_volume_backend",
+            &self.effective_volume_backend,
+        )?;
         out.put("mount_path", &self.mount_path)?;
         out.put("name", &self.name)?;
         out.put("size", &self.size)?;
         crate::models::codec::put_some(out, "storage_class", &self.storage_class)?;
         crate::models::codec::put_some(out, "usage_percent", &self.usage_percent)?;
         crate::models::codec::put_some(out, "used_bytes", &self.used_bytes)?;
+        crate::models::codec::put_some(out, "volume_backend", &self.volume_backend)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

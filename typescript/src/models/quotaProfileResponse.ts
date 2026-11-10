@@ -1,6 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeInteger, decodeObject, decodeString } from "../decode.js";
+import { decodeInteger, decodeObject, decodePath, decodeString } from "../decode.js";
+import { type StorageLimits, StorageLimitsSerializer } from "./storageLimits.js";
 
 export interface QuotaProfileResponse {
   description?: string | null | undefined;
@@ -32,6 +33,7 @@ export interface QuotaProfileResponse {
   maxVcpu: number;
   name: string;
   slug: string;
+  storageLimits?: StorageLimits | undefined;
 }
 
 /** Converts `QuotaProfileResponse` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -62,6 +64,7 @@ export const QuotaProfileResponseSerializer = {
         "max_vcpu",
         "name",
         "slug",
+        "storage_limits",
       ]),
       description:
         json["description"] != null
@@ -116,6 +119,13 @@ export const QuotaProfileResponseSerializer = {
       maxVcpu: decodeInteger(json["max_vcpu"], path, "max_vcpu"),
       name: decodeString(json["name"], path, "name"),
       slug: decodeString(json["slug"], path, "slug"),
+      storageLimits:
+        json["storage_limits"] != null
+          ? StorageLimitsSerializer.parse(
+              json["storage_limits"],
+              decodePath(path, "storage_limits")
+            )
+          : undefined,
     };
   },
 
@@ -144,6 +154,7 @@ export const QuotaProfileResponseSerializer = {
         "maxVcpu",
         "name",
         "slug",
+        "storageLimits",
       ]),
       description: value.description,
       id: value.id,
@@ -167,6 +178,10 @@ export const QuotaProfileResponseSerializer = {
       max_vcpu: value.maxVcpu,
       name: value.name,
       slug: value.slug,
+      storage_limits:
+        value.storageLimits != null
+          ? StorageLimitsSerializer.serialize(value.storageLimits)
+          : undefined,
     };
   },
 };

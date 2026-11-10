@@ -288,13 +288,16 @@ class AsyncKafkaServices(ApiBaseAsync):
         replication_factor: int | None = None,
         schema_registry_enabled: bool | None = None,
         storage_size_gb: int | None = None,
+        volume_backend: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> KafkaHfServiceResponse:
-        """`POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services`."""
+        """`POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services`.
+
+        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=Kafka`) the brokers' volumes sit on. Absent, the platform resolves the default when the cluster is reconciled and nothing is stored in the KafkaHFService spec. `403` when the backend is not granted to the environment, `422` when it is not ready or cannot serve a `ReadWriteOnce` filesystem volume."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -318,6 +321,7 @@ class AsyncKafkaServices(ApiBaseAsync):
                         replication_factor=replication_factor,
                         schema_registry_enabled=schema_registry_enabled,
                         storage_size_gb=storage_size_gb,
+                        volume_backend=volume_backend,
                     ),
                     CreateKafkaHfServiceRequest,
                 ),
@@ -652,13 +656,16 @@ class KafkaServices(ApiBaseSync):
         replication_factor: int | None = None,
         schema_registry_enabled: bool | None = None,
         storage_size_gb: int | None = None,
+        volume_backend: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
     ) -> KafkaHfServiceResponse:
-        """`POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services`."""
+        """`POST /api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services`.
+
+        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=Kafka`) the brokers' volumes sit on. Absent, the platform resolves the default when the cluster is reconciled and nothing is stored in the KafkaHFService spec. `403` when the backend is not granted to the environment, `422` when it is not ready or cannot serve a `ReadWriteOnce` filesystem volume."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -682,6 +689,7 @@ class KafkaServices(ApiBaseSync):
                         replication_factor=replication_factor,
                         schema_registry_enabled=schema_registry_enabled,
                         storage_size_gb=storage_size_gb,
+                        volume_backend=volume_backend,
                     ),
                     CreateKafkaHfServiceRequest,
                 ),

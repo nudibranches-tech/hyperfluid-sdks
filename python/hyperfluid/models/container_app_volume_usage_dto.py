@@ -2,8 +2,12 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import BaseModel
+
+if t.TYPE_CHECKING:
+    from .effective_volume_backend import EffectiveVolumeBackend
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -26,6 +30,13 @@ class ContainerAppVolumeUsageDto(BaseModel):
     """The filesystem's capacity in bytes — a little under `size`, the
     filesystem keeps its own overhead. `null` without a recent sample."""
 
+    effective_storage_class: str | None = None
+    """The class the volume is actually on: the class the operator recorded
+    for it (`status.volumes`), else the cluster default's name when the
+    volume took it, else `storage_class`. `null` when none is known."""
+
+    effective_volume_backend: EffectiveVolumeBackend | None = None
+
     storage_class: str | None = None
     """StorageClass the claim was provisioned from; `null` when the cluster
     default applies."""
@@ -36,3 +47,8 @@ class ContainerAppVolumeUsageDto(BaseModel):
     used_bytes: int | None = None
     """Bytes in use on the volume's filesystem. `null` without a recent
     sample — the kubelet only reports a volume while a pod has it mounted."""
+
+    volume_backend: str | None = None
+    """The `VolumeBackend` `effective_storage_class` belongs to, when the
+    platform's volume catalogue links it. `null` when the class is not
+    linked to a backend."""

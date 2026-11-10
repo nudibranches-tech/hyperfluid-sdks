@@ -1,6 +1,7 @@
 // this file is @generated
 use super::{
-    ceph_zone_response::CephZoneResponse, console_config_feature_flag::ConsoleConfigFeatureFlag,
+    catalogue_mode::CatalogueMode, ceph_zone_response::CephZoneResponse,
+    console_config_feature_flag::ConsoleConfigFeatureFlag,
     custom_domain_target_response::CustomDomainTargetResponse,
     managed_mail_config_response::ManagedMailConfigResponse,
 };
@@ -63,6 +64,8 @@ pub struct GetConsoleConfigResponse {
 
     pub sapience_api_url: String,
 
+    pub volume_storage_catalogue: Option<CatalogueMode>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -102,6 +105,7 @@ impl GetConsoleConfigResponse {
             oidc_expected_audiences,
             preview_host_suffix: None,
             sapience_api_url: sapience_api_url.into(),
+            volume_storage_catalogue: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -126,6 +130,7 @@ impl crate::models::codec::Decode for GetConsoleConfigResponse {
         let field_13 = fields.required("oidc_expected_audiences")?;
         let field_14 = fields.optional("preview_host_suffix")?;
         let field_15 = fields.required("sapience_api_url")?;
+        let field_16 = fields.optional("volume_storage_catalogue")?;
         let rest = fields.rest()?;
         Ok(Self {
             app_version: field_0,
@@ -144,6 +149,7 @@ impl crate::models::codec::Decode for GetConsoleConfigResponse {
             oidc_expected_audiences: field_13,
             preview_host_suffix: field_14,
             sapience_api_url: field_15,
+            volume_storage_catalogue: field_16,
             extra: rest,
         })
     }
@@ -173,6 +179,11 @@ impl crate::models::codec::Encode for GetConsoleConfigResponse {
         out.put("oidc_expected_audiences", &self.oidc_expected_audiences)?;
         crate::models::codec::put_some(out, "preview_host_suffix", &self.preview_host_suffix)?;
         out.put("sapience_api_url", &self.sapience_api_url)?;
+        crate::models::codec::put_some(
+            out,
+            "volume_storage_catalogue",
+            &self.volume_storage_catalogue,
+        )?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

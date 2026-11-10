@@ -25,6 +25,9 @@ pub struct CreateComputeDockCrdRequestBody {
     pub home_size: Option<String>,
 
     /// RWX StorageClass for `/home`. Falls back to the operator default.
+    /// Under the `Enforced` volume catalogue the class must belong to a
+    /// backend granted to the environment (else 422); prefer `volume_backend`.
+    /// Mutually exclusive with `volume_backend`.
     pub home_storage_class: Option<Option<String>>,
 
     /// Whether to run an SSH login node. Defaults to true.
@@ -57,6 +60,15 @@ pub struct CreateComputeDockCrdRequestBody {
     /// operator uses its configured default.
     pub version: Option<Option<String>>,
 
+    /// Volume backend (a `VolumeBackend` id, from
+    /// `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for
+    /// `/home`, which needs `ReadWriteMany`. Absent, the platform resolves
+    /// the default when the dock is reconciled and nothing is stored. Mutually
+    /// exclusive with `home_storage_class`; `403` when the backend is not
+    /// granted to the environment, `422` when it is not ready or is not
+    /// `ReadWriteMany`.
+    pub volume_backend: Option<Option<String>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -82,6 +94,7 @@ impl CreateComputeDockCrdRequestBody {
             rest_api_replicas: None,
             tags: None,
             version: None,
+            volume_backend: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -211,6 +224,20 @@ impl CreateComputeDockCrdRequestBody {
         self.version = Some(None);
         self
     }
+
+    /// Sets `volume_backend`.
+    #[must_use]
+    pub fn volume_backend(mut self, volume_backend: impl Into<String>) -> Self {
+        self.volume_backend = Some(Some(volume_backend.into()));
+        self
+    }
+
+    /// Sends `volume_backend` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backend(mut self) -> Self {
+        self.volume_backend = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for CreateComputeDockCrdRequestBody {
@@ -232,6 +259,7 @@ impl crate::models::codec::Decode for CreateComputeDockCrdRequestBody {
         let field_13 = fields.optional("rest_api_replicas")?;
         let field_14 = fields.optional("tags")?;
         let field_15 = fields.nullable("version")?;
+        let field_16 = fields.nullable("volume_backend")?;
         let rest = fields.rest()?;
         Ok(Self {
             accounting_enabled: field_0,
@@ -250,6 +278,7 @@ impl crate::models::codec::Decode for CreateComputeDockCrdRequestBody {
             rest_api_replicas: field_13,
             tags: field_14,
             version: field_15,
+            volume_backend: field_16,
             extra: rest,
         })
     }
@@ -276,6 +305,7 @@ impl crate::models::codec::Encode for CreateComputeDockCrdRequestBody {
         crate::models::codec::put_some(out, "rest_api_replicas", &self.rest_api_replicas)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;
         crate::models::codec::put_some(out, "version", &self.version)?;
+        crate::models::codec::put_some(out, "volume_backend", &self.volume_backend)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

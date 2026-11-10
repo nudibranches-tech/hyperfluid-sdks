@@ -12,6 +12,15 @@ pub struct NextflowStorageRequest {
     /// change it away from an already-set value is refused with a 400.
     pub storage_class_name: Option<String>,
 
+    /// Volume backend (a `VolumeBackend` id, from
+    /// `GET /organizations/{id}/volume-backends?product=NextflowWork`) for the
+    /// work volume, which needs `ReadWriteMany`. Omitted, the platform
+    /// resolves the default at reconcile time and nothing is stored. Mutually
+    /// exclusive with `storage_class_name`; `403` when the backend is not
+    /// granted to the environment, `422` when it is not ready or is not
+    /// `ReadWriteMany`. Never returned: reads show the effective backend.
+    pub volume_backend: Option<String>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -23,6 +32,7 @@ impl NextflowStorageRequest {
         Self {
             size: None,
             storage_class_name: None,
+            volume_backend: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -40,6 +50,13 @@ impl NextflowStorageRequest {
         self.storage_class_name = Some(storage_class_name.into());
         self
     }
+
+    /// Sets `volume_backend`.
+    #[must_use]
+    pub fn volume_backend(mut self, volume_backend: impl Into<String>) -> Self {
+        self.volume_backend = Some(volume_backend.into());
+        self
+    }
 }
 
 impl crate::models::codec::Decode for NextflowStorageRequest {
@@ -47,10 +64,12 @@ impl crate::models::codec::Decode for NextflowStorageRequest {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.optional("size")?;
         let field_1 = fields.optional("storage_class_name")?;
+        let field_2 = fields.optional("volume_backend")?;
         let rest = fields.rest()?;
         Ok(Self {
             size: field_0,
             storage_class_name: field_1,
+            volume_backend: field_2,
             extra: rest,
         })
     }
@@ -63,6 +82,7 @@ impl crate::models::codec::Encode for NextflowStorageRequest {
     ) -> Result<(), crate::models::codec::Stop> {
         crate::models::codec::put_some(out, "size", &self.size)?;
         crate::models::codec::put_some(out, "storage_class_name", &self.storage_class_name)?;
+        crate::models::codec::put_some(out, "volume_backend", &self.volume_backend)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

@@ -15,7 +15,7 @@ class HarborsTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"connection_kind\":{\"type\":\"TrinoInternal\",\"content\":{\"worker_replicas\":123456789}},\"description\":\"sample\",\"harbor_id\":\"00000000-0000-0000-0000-000000000000\",\"host\":\"sample\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"name\":\"sample\",\"port\":-123456789,\"refresh_interval\":123456789,\"slug\":\"sample\",\"status\":\"Online\"}]");
+                        "[{\"connection_kind\":{\"type\":\"TrinoInternal\",\"content\":{\"worker_replicas\":123456789}},\"description\":\"sample\",\"harbor_id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"host\":\"sample\",\"id\":\"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"name\":\"sample\",\"port\":123456789,\"refresh_interval\":-2147483648,\"slug\":\"sample\",\"status\":\"Deleting\"}]");
         mock.client
                 .harbors()
                 .listDataDocks(java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));

@@ -28,6 +28,18 @@ public sealed partial record ContainerAppVolumeUsageDto
     public required string ClaimName { get; init; }
 
     /// <summary>
+    /// The class the volume is actually on: the class the operator recorded
+    /// for it (<c>status.volumes</c>), else the cluster default's name when the
+    /// volume took it, else <c>storage_class</c>. <c>null</c> when none is known.
+    /// </summary>
+    [JsonPropertyName("effective_storage_class")]
+    public string? EffectiveStorageClass { get; init; }
+
+    /// <summary>The <c>effective_volume_backend</c> property.</summary>
+    [JsonPropertyName("effective_volume_backend")]
+    public EffectiveVolumeBackend? EffectiveVolumeBackend { get; init; }
+
+    /// <summary>
     /// Absolute mount path inside the container.
     /// </summary>
     [JsonPropertyName("mount_path")]
@@ -65,6 +77,14 @@ public sealed partial record ContainerAppVolumeUsageDto
     [JsonPropertyName("used_bytes")]
     public long? UsedBytes { get; init; }
 
+    /// <summary>
+    /// The <c>VolumeBackend</c> <c>effective_storage_class</c> belongs to, when the
+    /// platform's volume catalogue links it. <c>null</c> when the class is not
+    /// linked to a backend.
+    /// </summary>
+    [JsonPropertyName("volume_backend")]
+    public string? VolumeBackend { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -76,12 +96,15 @@ public sealed partial record ContainerAppVolumeUsageDto
         other is not null
         && global::Hyperfluid.Equality.Equal(CapacityBytes, other.CapacityBytes)
         && global::Hyperfluid.Equality.Equal(ClaimName, other.ClaimName)
+        && global::Hyperfluid.Equality.Equal(EffectiveStorageClass, other.EffectiveStorageClass)
+        && global::Hyperfluid.Equality.Equal(EffectiveVolumeBackend, other.EffectiveVolumeBackend)
         && global::Hyperfluid.Equality.Equal(MountPath, other.MountPath)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Size, other.Size)
         && global::Hyperfluid.Equality.Equal(StorageClass, other.StorageClass)
         && global::Hyperfluid.Equality.Equal(UsagePercent, other.UsagePercent)
         && global::Hyperfluid.Equality.Equal(UsedBytes, other.UsedBytes)
+        && global::Hyperfluid.Equality.Equal(VolumeBackend, other.VolumeBackend)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -90,12 +113,15 @@ public sealed partial record ContainerAppVolumeUsageDto
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CapacityBytes));
         hash.Add(global::Hyperfluid.Equality.Hash(ClaimName));
+        hash.Add(global::Hyperfluid.Equality.Hash(EffectiveStorageClass));
+        hash.Add(global::Hyperfluid.Equality.Hash(EffectiveVolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(MountPath));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Size));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageClass));
         hash.Add(global::Hyperfluid.Equality.Hash(UsagePercent));
         hash.Add(global::Hyperfluid.Equality.Hash(UsedBytes));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

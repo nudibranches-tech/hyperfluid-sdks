@@ -182,6 +182,7 @@ public final class Nextflow {
                         "403",
                         "404",
                         "409",
+                        "422",
                         "500")
                 .options(requestOptions)
                 .returning(NextflowResponse.class);
@@ -462,6 +463,7 @@ public final class Nextflow {
                         "403",
                         "404",
                         "409",
+                        "422",
                         "500")
                 .options(requestOptions)
                 .returningNothing();

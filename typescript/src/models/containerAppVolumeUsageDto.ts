@@ -1,6 +1,16 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeInteger, decodeNumber, decodeObject, decodeString } from "../decode.js";
+import {
+  decodeInteger,
+  decodeNumber,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
+  type EffectiveVolumeBackend,
+  EffectiveVolumeBackendSerializer,
+} from "./effectiveVolumeBackend.js";
 /** One persistent volume of a container app with its current fill. */
 export interface ContainerAppVolumeUsageDto {
   /**
@@ -10,6 +20,13 @@ export interface ContainerAppVolumeUsageDto {
   capacityBytes?: number | null | undefined;
   /** The `PersistentVolumeClaim` backing it (`<app>-<name>`). */
   claimName: string;
+  /**
+   * The class the volume is actually on: the class the operator recorded
+   * for it (`status.volumes`), else the cluster default's name when the
+   * volume took it, else `storage_class`. `null` when none is known.
+   */
+  effectiveStorageClass?: string | null | undefined;
+  effectiveVolumeBackend?: EffectiveVolumeBackend | null | undefined;
   /** Absolute mount path inside the container. */
   mountPath: string;
   /** `spec.persistence[*].name` — the volume's logical name within the app. */
@@ -28,6 +45,12 @@ export interface ContainerAppVolumeUsageDto {
    * sample — the kubelet only reports a volume while a pod has it mounted.
    */
   usedBytes?: number | null | undefined;
+  /**
+   * The `VolumeBackend` `effective_storage_class` belongs to, when the
+   * platform's volume catalogue links it. `null` when the class is not
+   * linked to a backend.
+   */
+  volumeBackend?: string | null | undefined;
 }
 
 /** Converts `ContainerAppVolumeUsageDto` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -38,18 +61,32 @@ export const ContainerAppVolumeUsageDtoSerializer = {
       ...extraProperties(json, [
         "capacity_bytes",
         "claim_name",
+        "effective_storage_class",
+        "effective_volume_backend",
         "mount_path",
         "name",
         "size",
         "storage_class",
         "usage_percent",
         "used_bytes",
+        "volume_backend",
       ]),
       capacityBytes:
         json["capacity_bytes"] != null
           ? decodeInteger(json["capacity_bytes"], path, "capacity_bytes")
           : json["capacity_bytes"],
       claimName: decodeString(json["claim_name"], path, "claim_name"),
+      effectiveStorageClass:
+        json["effective_storage_class"] != null
+          ? decodeString(json["effective_storage_class"], path, "effective_storage_class")
+          : json["effective_storage_class"],
+      effectiveVolumeBackend:
+        json["effective_volume_backend"] != null
+          ? EffectiveVolumeBackendSerializer.parse(
+              json["effective_volume_backend"],
+              decodePath(path, "effective_volume_backend")
+            )
+          : json["effective_volume_backend"],
       mountPath: decodeString(json["mount_path"], path, "mount_path"),
       name: decodeString(json["name"], path, "name"),
       size: decodeString(json["size"], path, "size"),
@@ -65,6 +102,10 @@ export const ContainerAppVolumeUsageDtoSerializer = {
         json["used_bytes"] != null
           ? decodeInteger(json["used_bytes"], path, "used_bytes")
           : json["used_bytes"],
+      volumeBackend:
+        json["volume_backend"] != null
+          ? decodeString(json["volume_backend"], path, "volume_backend")
+          : json["volume_backend"],
     };
   },
 
@@ -73,21 +114,30 @@ export const ContainerAppVolumeUsageDtoSerializer = {
       ...extraProperties(value, [
         "capacityBytes",
         "claimName",
+        "effectiveStorageClass",
+        "effectiveVolumeBackend",
         "mountPath",
         "name",
         "size",
         "storageClass",
         "usagePercent",
         "usedBytes",
+        "volumeBackend",
       ]),
       capacity_bytes: value.capacityBytes,
       claim_name: value.claimName,
+      effective_storage_class: value.effectiveStorageClass,
+      effective_volume_backend:
+        value.effectiveVolumeBackend != null
+          ? EffectiveVolumeBackendSerializer.serialize(value.effectiveVolumeBackend)
+          : value.effectiveVolumeBackend,
       mount_path: value.mountPath,
       name: value.name,
       size: value.size,
       storage_class: value.storageClass,
       usage_percent: value.usagePercent,
       used_bytes: value.usedBytes,
+      volume_backend: value.volumeBackend,
     };
   },
 };

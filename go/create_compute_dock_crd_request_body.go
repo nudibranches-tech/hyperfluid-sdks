@@ -25,6 +25,9 @@ type CreateComputeDockCrdRequestBody struct {
 	HomeSize *string `json:"home_size,omitempty"`
 
 	// RWX StorageClass for `/home`. Falls back to the operator default.
+	// Under the `Enforced` volume catalogue the class must belong to a
+	// backend granted to the environment (else 422); prefer `volume_backend`.
+	// Mutually exclusive with `volume_backend`.
 	HomeStorageClass *string `json:"home_storage_class,omitempty"`
 
 	// Whether to run an SSH login node. Defaults to true.
@@ -57,6 +60,15 @@ type CreateComputeDockCrdRequestBody struct {
 	// operator uses its configured default.
 	Version *string `json:"version,omitempty"`
 
+	// Volume backend (a `VolumeBackend` id, from
+	// `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for
+	// `/home`, which needs `ReadWriteMany`. Absent, the platform resolves
+	// the default when the dock is reconciled and nothing is stored. Mutually
+	// exclusive with `home_storage_class`; `403` when the backend is not
+	// granted to the environment, `422` when it is not ready or is not
+	// `ReadWriteMany`.
+	VolumeBackend *string `json:"volume_backend,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -72,7 +84,7 @@ func (v *CreateComputeDockCrdRequestBody) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "accounting_enabled", "auto_suspend", "description", "enabled", "engine", "home_size", "home_storage_class", "login_enabled", "login_replicas", "name", "oci_jobs", "partitions", "rest_api_enabled", "rest_api_replicas", "tags", "version")
+	v.ExtraFields = extraFields(fields, "accounting_enabled", "auto_suspend", "description", "enabled", "engine", "home_size", "home_storage_class", "login_enabled", "login_replicas", "name", "oci_jobs", "partitions", "rest_api_enabled", "rest_api_replicas", "tags", "version", "volume_backend")
 	return nil
 }
 

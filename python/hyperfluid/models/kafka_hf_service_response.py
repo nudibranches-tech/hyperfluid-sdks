@@ -2,10 +2,14 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 from datetime import datetime
 from uuid import UUID
 
 from ..serialization import BaseModel
+
+if t.TYPE_CHECKING:
+    from .effective_volume_backend import EffectiveVolumeBackend
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -43,6 +47,8 @@ class KafkaHfServiceResponse(BaseModel):
     cpu_limit: str | None = None
 
     cpu_request: str | None = None
+
+    effective_volume_backend: EffectiveVolumeBackend | None = None
 
     external_bootstrap_servers: str | None = None
 

@@ -36,6 +36,10 @@ public sealed partial record KafkaHfServiceResponse
     [JsonPropertyName("description")]
     public required string Description { get; init; }
 
+    /// <summary>The <c>effective_volume_backend</c> property.</summary>
+    [JsonPropertyName("effective_volume_backend")]
+    public EffectiveVolumeBackend? EffectiveVolumeBackend { get; init; }
+
     /// <summary>The <c>external_bootstrap_servers</c> property.</summary>
     [JsonPropertyName("external_bootstrap_servers")]
     public string? ExternalBootstrapServers { get; init; }
@@ -127,6 +131,7 @@ public sealed partial record KafkaHfServiceResponse
         && global::Hyperfluid.Equality.Equal(CpuRequest, other.CpuRequest)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(EffectiveVolumeBackend, other.EffectiveVolumeBackend)
         && global::Hyperfluid.Equality.Equal(ExternalBootstrapServers, other.ExternalBootstrapServers)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
@@ -158,6 +163,7 @@ public sealed partial record KafkaHfServiceResponse
         hash.Add(global::Hyperfluid.Equality.Hash(CpuRequest));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(EffectiveVolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(ExternalBootstrapServers));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));

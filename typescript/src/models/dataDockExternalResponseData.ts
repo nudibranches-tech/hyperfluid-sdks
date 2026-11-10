@@ -12,10 +12,15 @@ import {
   DataDockKindExternalResponseSerializer,
 } from "./dataDockKindExternalResponse.js";
 import { type DataDockStatus, DataDockStatusSerializer } from "./dataDockStatus.js";
+import {
+  type EffectiveVolumeBackend,
+  EffectiveVolumeBackendSerializer,
+} from "./effectiveVolumeBackend.js";
 /** External API response — strips infra details (namespaces) from user-facing endpoints. */
 export interface DataDockExternalResponseData {
   connectionKind: DataDockKindExternalResponse;
   description: string;
+  effectiveVolumeBackend?: EffectiveVolumeBackend | null | undefined;
   harborId: string;
   host: string;
   id: string;
@@ -35,6 +40,7 @@ export const DataDockExternalResponseDataSerializer = {
       ...extraProperties(json, [
         "connection_kind",
         "description",
+        "effective_volume_backend",
         "harbor_id",
         "host",
         "id",
@@ -50,6 +56,13 @@ export const DataDockExternalResponseDataSerializer = {
         decodePath(path, "connection_kind")
       ),
       description: decodeString(json["description"], path, "description"),
+      effectiveVolumeBackend:
+        json["effective_volume_backend"] != null
+          ? EffectiveVolumeBackendSerializer.parse(
+              json["effective_volume_backend"],
+              decodePath(path, "effective_volume_backend")
+            )
+          : json["effective_volume_backend"],
       harborId: decodeString(json["harbor_id"], path, "harbor_id"),
       host: decodeString(json["host"], path, "host"),
       id: decodeString(json["id"], path, "id"),
@@ -70,6 +83,7 @@ export const DataDockExternalResponseDataSerializer = {
       ...extraProperties(value, [
         "connectionKind",
         "description",
+        "effectiveVolumeBackend",
         "harborId",
         "host",
         "id",
@@ -84,6 +98,10 @@ export const DataDockExternalResponseDataSerializer = {
         value.connectionKind
       ),
       description: value.description,
+      effective_volume_backend:
+        value.effectiveVolumeBackend != null
+          ? EffectiveVolumeBackendSerializer.serialize(value.effectiveVolumeBackend)
+          : value.effectiveVolumeBackend,
       harbor_id: value.harborId,
       host: value.host,
       id: value.id,

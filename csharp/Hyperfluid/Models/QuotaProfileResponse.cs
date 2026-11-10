@@ -108,6 +108,10 @@ public sealed partial record QuotaProfileResponse
     [JsonPropertyName("slug")]
     public required string Slug { get; init; }
 
+    /// <summary>The <c>storage_limits</c> property.</summary>
+    [JsonPropertyName("storage_limits")]
+    public StorageLimits? StorageLimits { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -139,6 +143,7 @@ public sealed partial record QuotaProfileResponse
         && global::Hyperfluid.Equality.Equal(MaxVcpu, other.MaxVcpu)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
+        && global::Hyperfluid.Equality.Equal(StorageLimits, other.StorageLimits)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -167,6 +172,7 @@ public sealed partial record QuotaProfileResponse
         hash.Add(global::Hyperfluid.Equality.Hash(MaxVcpu));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(Slug));
+        hash.Add(global::Hyperfluid.Equality.Hash(StorageLimits));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

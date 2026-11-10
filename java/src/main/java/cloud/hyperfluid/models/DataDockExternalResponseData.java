@@ -39,6 +39,10 @@ public final class DataDockExternalResponseData {
     @JsonProperty("description")
     private String description;
 
+    @JsonProperty("effective_volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
+
     @JsonProperty("harbor_id")
     private UUID harborId;
 
@@ -74,6 +78,7 @@ public final class DataDockExternalResponseData {
     private DataDockExternalResponseData(Builder builder) {
         this.connectionKind = builder.connectionKind;
         this.description = builder.description;
+        this.effectiveVolumeBackend = builder.effectiveVolumeBackend;
         this.harborId = builder.harborId;
         this.host = builder.host;
         this.id = builder.id;
@@ -104,6 +109,7 @@ public final class DataDockExternalResponseData {
         Builder builder = new Builder();
         builder.connectionKind = connectionKind;
         builder.description = description;
+        builder.effectiveVolumeBackend = effectiveVolumeBackend;
         builder.harborId = harborId;
         builder.host = host;
         builder.id = id;
@@ -133,6 +139,15 @@ public final class DataDockExternalResponseData {
      */
     public String description() {
         return Utils.required(description, "description");
+    }
+
+    /**
+     * The {@code effective_volume_backend} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<EffectiveVolumeBackend> effectiveVolumeBackend() {
+        return effectiveVolumeBackend.asOptional();
     }
 
     /**
@@ -246,6 +261,7 @@ public final class DataDockExternalResponseData {
         DataDockExternalResponseData that = (DataDockExternalResponseData) o;
         return Objects.equals(connectionKind, that.connectionKind)
                 && Objects.equals(description, that.description)
+                && Objects.equals(effectiveVolumeBackend, that.effectiveVolumeBackend)
                 && Objects.equals(harborId, that.harborId)
                 && Objects.equals(host, that.host)
                 && Objects.equals(id, that.id)
@@ -263,6 +279,7 @@ public final class DataDockExternalResponseData {
         return Objects.hash(
                 connectionKind,
                 description,
+                effectiveVolumeBackend,
                 harborId,
                 host,
                 id,
@@ -282,6 +299,8 @@ public final class DataDockExternalResponseData {
                 + connectionKind
                 + ", description="
                 + description
+                + ", effectiveVolumeBackend="
+                + effectiveVolumeBackend
                 + ", harborId="
                 + harborId
                 + ", host="
@@ -309,6 +328,7 @@ public final class DataDockExternalResponseData {
     public static final class Builder {
         private DataDockKindExternalResponse connectionKind;
         private String description;
+        private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
         private UUID harborId;
         private String host;
         private UUID id;
@@ -341,6 +361,17 @@ public final class DataDockExternalResponseData {
          */
         public Builder description(String description) {
             this.description = description;
+            return this;
+        }
+
+        /**
+         * The {@code effective_volume_backend} property.
+         *
+         * @param effectiveVolumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder effectiveVolumeBackend(EffectiveVolumeBackend effectiveVolumeBackend) {
+            this.effectiveVolumeBackend = JsonField.ofNullable(effectiveVolumeBackend);
             return this;
         }
 

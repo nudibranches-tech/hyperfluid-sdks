@@ -140,6 +140,7 @@ import { UserAttributes } from "./api/userAttributes.js";
 import { VerifySignupRequest } from "./api/verifySignupRequest.js";
 import { VirtualMachineUsers } from "./api/virtualMachineUsers.js";
 import { VirtualMachines } from "./api/virtualMachines.js";
+import { VolumeBackends } from "./api/volumeBackends.js";
 import { WorkloadSecurity } from "./api/workloadSecurity.js";
 import { WorkstationTemplates } from "./api/workstationTemplates.js";
 import type { Security, SecurityScheme } from "./auth.js";
@@ -541,6 +542,8 @@ export { VirtualMachineUsers } from "./api/virtualMachineUsers.js";
 export type { VirtualMachineUsersListOrganizationVirtualMachineUsersOptions } from "./api/virtualMachineUsers.js";
 export { VirtualMachines } from "./api/virtualMachines.js";
 export type { VirtualMachinesListOptions } from "./api/virtualMachines.js";
+export { VolumeBackends } from "./api/volumeBackends.js";
+export type { VolumeBackendsListOptions } from "./api/volumeBackends.js";
 export { WorkloadSecurity } from "./api/workloadSecurity.js";
 export type { WorkloadSecurityListRestartsOptions } from "./api/workloadSecurity.js";
 export { WorkloadSecurityCvePolicies } from "./api/workloadSecurityCvePolicies.js";
@@ -764,6 +767,7 @@ export class Hyperfluid {
   private _verifySignupRequest?: VerifySignupRequest;
   private _virtualMachineUsers?: VirtualMachineUsers;
   private _virtualMachines?: VirtualMachines;
+  private _volumeBackends?: VolumeBackends;
   private _workloadSecurity?: WorkloadSecurity;
   private _workstationTemplates?: WorkstationTemplates;
 
@@ -1677,6 +1681,12 @@ export class Hyperfluid {
   public get virtualMachines(): VirtualMachines {
     this._virtualMachines ??= new VirtualMachines(this.requestCtx);
     return this._virtualMachines;
+  }
+
+  /** The volume backends API. */
+  public get volumeBackends(): VolumeBackends {
+    this._volumeBackends ??= new VolumeBackends(this.requestCtx);
+    return this._volumeBackends;
   }
 
   /** The workload security API. */

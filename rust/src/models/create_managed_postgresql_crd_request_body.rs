@@ -50,6 +50,15 @@ pub struct CreateManagedPostgresqlCrdRequestBody {
     /// PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
     pub version: Option<String>,
 
+    /// Volume backend (a `VolumeBackend` id, from
+    /// `GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`)
+    /// to place the database volume on, WAL included. Absent, the platform
+    /// resolves the default (environment, organization, then platform) when
+    /// the database is reconciled, and nothing is stored in the resource; a
+    /// restore does not inherit the source's backend. `403` when the backend
+    /// is not granted to the environment, `422` when it is not ready.
+    pub volume_backend: Option<Option<String>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -74,6 +83,7 @@ impl CreateManagedPostgresqlCrdRequestBody {
             storage_capacity: None,
             tags: None,
             version: None,
+            volume_backend: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -210,6 +220,20 @@ impl CreateManagedPostgresqlCrdRequestBody {
         self.version = Some(version.into());
         self
     }
+
+    /// Sets `volume_backend`.
+    #[must_use]
+    pub fn volume_backend(mut self, volume_backend: impl Into<String>) -> Self {
+        self.volume_backend = Some(Some(volume_backend.into()));
+        self
+    }
+
+    /// Sends `volume_backend` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backend(mut self) -> Self {
+        self.volume_backend = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for CreateManagedPostgresqlCrdRequestBody {
@@ -230,6 +254,7 @@ impl crate::models::codec::Decode for CreateManagedPostgresqlCrdRequestBody {
         let field_12 = fields.optional("storage_capacity")?;
         let field_13 = fields.optional("tags")?;
         let field_14 = fields.optional("version")?;
+        let field_15 = fields.nullable("volume_backend")?;
         let rest = fields.rest()?;
         Ok(Self {
             backup_placement: field_0,
@@ -247,6 +272,7 @@ impl crate::models::codec::Decode for CreateManagedPostgresqlCrdRequestBody {
             storage_capacity: field_12,
             tags: field_13,
             version: field_14,
+            volume_backend: field_15,
             extra: rest,
         })
     }
@@ -272,6 +298,7 @@ impl crate::models::codec::Encode for CreateManagedPostgresqlCrdRequestBody {
         crate::models::codec::put_some(out, "storage_capacity", &self.storage_capacity)?;
         crate::models::codec::put_some(out, "tags", &self.tags)?;
         crate::models::codec::put_some(out, "version", &self.version)?;
+        crate::models::codec::put_some(out, "volume_backend", &self.volume_backend)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

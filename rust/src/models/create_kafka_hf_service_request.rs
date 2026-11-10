@@ -24,6 +24,14 @@ pub struct CreateKafkaHfServiceRequest {
 
     pub storage_size_gb: Option<i32>,
 
+    /// Volume backend (a `VolumeBackend` id, from
+    /// `GET /organizations/{id}/volume-backends?product=Kafka`) the brokers'
+    /// volumes sit on. Absent, the platform resolves the default when the
+    /// cluster is reconciled and nothing is stored in the KafkaHFService spec.
+    /// `403` when the backend is not granted to the environment, `422` when it
+    /// is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
+    pub volume_backend: Option<Option<String>>,
+
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -44,6 +52,7 @@ impl CreateKafkaHfServiceRequest {
             replication_factor: None,
             schema_registry_enabled: None,
             storage_size_gb: None,
+            volume_backend: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -145,6 +154,20 @@ impl CreateKafkaHfServiceRequest {
         self.storage_size_gb = Some(storage_size_gb.into());
         self
     }
+
+    /// Sets `volume_backend`.
+    #[must_use]
+    pub fn volume_backend(mut self, volume_backend: impl Into<String>) -> Self {
+        self.volume_backend = Some(Some(volume_backend.into()));
+        self
+    }
+
+    /// Sends `volume_backend` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backend(mut self) -> Self {
+        self.volume_backend = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for CreateKafkaHfServiceRequest {
@@ -161,6 +184,7 @@ impl crate::models::codec::Decode for CreateKafkaHfServiceRequest {
         let field_8 = fields.optional("replication_factor")?;
         let field_9 = fields.optional("schema_registry_enabled")?;
         let field_10 = fields.optional("storage_size_gb")?;
+        let field_11 = fields.nullable("volume_backend")?;
         let rest = fields.rest()?;
         Ok(Self {
             broker_replicas: field_0,
@@ -174,6 +198,7 @@ impl crate::models::codec::Decode for CreateKafkaHfServiceRequest {
             replication_factor: field_8,
             schema_registry_enabled: field_9,
             storage_size_gb: field_10,
+            volume_backend: field_11,
             extra: rest,
         })
     }
@@ -199,6 +224,7 @@ impl crate::models::codec::Encode for CreateKafkaHfServiceRequest {
             &self.schema_registry_enabled,
         )?;
         crate::models::codec::put_some(out, "storage_size_gb", &self.storage_size_gb)?;
+        crate::models::codec::put_some(out, "volume_backend", &self.volume_backend)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

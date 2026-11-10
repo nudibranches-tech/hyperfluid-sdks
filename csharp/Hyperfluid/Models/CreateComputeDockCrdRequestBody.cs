@@ -48,6 +48,9 @@ public sealed partial record CreateComputeDockCrdRequestBody
 
     /// <summary>
     /// RWX StorageClass for <c>/home</c>. Falls back to the operator default.
+    /// Under the <c>Enforced</c> volume catalogue the class must belong to a
+    /// backend granted to the environment (else 422); prefer <c>volume_backend</c>.
+    /// Mutually exclusive with <c>volume_backend</c>.
     /// </summary>
     [JsonPropertyName("home_storage_class")]
     public string? HomeStorageClass { get; init; }
@@ -109,6 +112,18 @@ public sealed partial record CreateComputeDockCrdRequestBody
     [JsonPropertyName("version")]
     public string? Version { get; init; }
 
+    /// <summary>
+    /// Volume backend (a <c>VolumeBackend</c> id, from
+    /// <c>GET /organizations/{id}/volume-backends?product=ComputeDockHome</c>) for
+    /// <c>/home</c>, which needs <c>ReadWriteMany</c>. Absent, the platform resolves
+    /// the default when the dock is reconciled and nothing is stored. Mutually
+    /// exclusive with <c>home_storage_class</c>; <c>403</c> when the backend is not
+    /// granted to the environment, <c>422</c> when it is not ready or is not
+    /// <c>ReadWriteMany</c>.
+    /// </summary>
+    [JsonPropertyName("volume_backend")]
+    public string? VolumeBackend { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -134,6 +149,7 @@ public sealed partial record CreateComputeDockCrdRequestBody
         && global::Hyperfluid.Equality.Equal(RestApiReplicas, other.RestApiReplicas)
         && global::Hyperfluid.Equality.Equal(Tags, other.Tags)
         && global::Hyperfluid.Equality.Equal(Version, other.Version)
+        && global::Hyperfluid.Equality.Equal(VolumeBackend, other.VolumeBackend)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -156,6 +172,7 @@ public sealed partial record CreateComputeDockCrdRequestBody
         hash.Add(global::Hyperfluid.Equality.Hash(RestApiReplicas));
         hash.Add(global::Hyperfluid.Equality.Hash(Tags));
         hash.Add(global::Hyperfluid.Equality.Hash(Version));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

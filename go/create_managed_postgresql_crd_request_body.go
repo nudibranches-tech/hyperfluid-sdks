@@ -53,6 +53,15 @@ type CreateManagedPostgresqlCrdRequestBody struct {
 	// PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
 	Version *string `json:"version,omitempty"`
 
+	// Volume backend (a `VolumeBackend` id, from
+	// `GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`)
+	// to place the database volume on, WAL included. Absent, the platform
+	// resolves the default (environment, organization, then platform) when
+	// the database is reconciled, and nothing is stored in the resource; a
+	// restore does not inherit the source's backend. `403` when the backend
+	// is not granted to the environment, `422` when it is not ready.
+	VolumeBackend *string `json:"volume_backend,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -68,7 +77,7 @@ func (v *CreateManagedPostgresqlCrdRequestBody) UnmarshalJSON(data []byte) error
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "backup_placement", "backup_policy", "backup_target_id", "configuration", "database_name", "description", "engine", "expose_to_internet", "name", "node_tier", "pitr", "restore", "storage_capacity", "tags", "version")
+	v.ExtraFields = extraFields(fields, "backup_placement", "backup_policy", "backup_target_id", "configuration", "database_name", "description", "engine", "expose_to_internet", "name", "node_tier", "pitr", "restore", "storage_capacity", "tags", "version", "volume_backend")
 	return nil
 }
 

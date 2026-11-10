@@ -208,6 +208,7 @@ public final class ContainerAppsCrd {
                         "403",
                         "404",
                         "409",
+                        "422",
                         "500")
                 .options(requestOptions)
                 .returningNothing();
@@ -329,6 +330,7 @@ public final class ContainerAppsCrd {
                         "403",
                         "404",
                         "409",
+                        "422",
                         "500")
                 .options(requestOptions)
                 .returningNothing();

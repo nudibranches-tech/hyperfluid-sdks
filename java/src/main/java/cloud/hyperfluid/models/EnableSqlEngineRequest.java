@@ -54,6 +54,10 @@ public final class EnableSqlEngineRequest {
     @JsonProperty("slug")
     private String slug;
 
+    @JsonProperty("volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> volumeBackend = JsonField.missing();
+
     @JsonProperty("worker_replicas")
     private Integer workerReplicas;
 
@@ -68,6 +72,7 @@ public final class EnableSqlEngineRequest {
         this.name = builder.name;
         this.seedDemoCatalog = builder.seedDemoCatalog;
         this.slug = builder.slug;
+        this.volumeBackend = builder.volumeBackend;
         this.workerReplicas = builder.workerReplicas;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
@@ -94,6 +99,7 @@ public final class EnableSqlEngineRequest {
         builder.name = name;
         builder.seedDemoCatalog = seedDemoCatalog;
         builder.slug = slug;
+        builder.volumeBackend = volumeBackend;
         builder.workerReplicas = workerReplicas;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
@@ -167,6 +173,20 @@ public final class EnableSqlEngineRequest {
     }
 
     /**
+     * Volume backend (a <code>VolumeBackend</code> id, from <code>
+     * GET /organizations/{id}/volume-backends?product=Trino</code>) the cluster's Trino volume sits
+     * on. Absent, the platform resolves the default when the cluster is reconciled and nothing is
+     * stored in the DataDock spec. <code>403</code> when the backend is not granted to the
+     * environment, <code>422</code> when it is not ready or cannot serve a <code>ReadWriteOnce
+     * </code> filesystem volume.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> volumeBackend() {
+        return volumeBackend.asOptional();
+    }
+
+    /**
      * Number of Trino worker replicas. Clamped to ≥1. Defaults to 2.
      *
      * @return the value, empty when unset
@@ -209,6 +229,7 @@ public final class EnableSqlEngineRequest {
                 && Objects.equals(name, that.name)
                 && Objects.equals(seedDemoCatalog, that.seedDemoCatalog)
                 && Objects.equals(slug, that.slug)
+                && Objects.equals(volumeBackend, that.volumeBackend)
                 && Objects.equals(workerReplicas, that.workerReplicas)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
@@ -222,6 +243,7 @@ public final class EnableSqlEngineRequest {
                 name,
                 seedDemoCatalog,
                 slug,
+                volumeBackend,
                 workerReplicas,
                 additionalProperties);
     }
@@ -241,6 +263,8 @@ public final class EnableSqlEngineRequest {
                 + seedDemoCatalog
                 + ", slug="
                 + slug
+                + ", volumeBackend="
+                + volumeBackend
                 + ", workerReplicas="
                 + workerReplicas
                 + ", additionalProperties="
@@ -256,6 +280,7 @@ public final class EnableSqlEngineRequest {
         private String name;
         private Boolean seedDemoCatalog;
         private String slug;
+        private JsonField<String> volumeBackend = JsonField.missing();
         private Integer workerReplicas;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
@@ -338,6 +363,22 @@ public final class EnableSqlEngineRequest {
          */
         public Builder slug(String slug) {
             this.slug = slug;
+            return this;
+        }
+
+        /**
+         * Volume backend (a <code>VolumeBackend</code> id, from <code>
+         * GET /organizations/{id}/volume-backends?product=Trino</code>) the cluster's Trino volume
+         * sits on. Absent, the platform resolves the default when the cluster is reconciled and
+         * nothing is stored in the DataDock spec. <code>403</code> when the backend is not granted
+         * to the environment, <code>422</code> when it is not ready or cannot serve a <code>
+         * ReadWriteOnce</code> filesystem volume.
+         *
+         * @param volumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackend(String volumeBackend) {
+            this.volumeBackend = JsonField.ofNullable(volumeBackend);
             return this;
         }
 

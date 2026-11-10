@@ -56,6 +56,17 @@ public sealed partial record CreateKafkaHfServiceRequest
     [JsonPropertyName("storage_size_gb")]
     public int? StorageSizeGb { get; init; }
 
+    /// <summary>
+    /// Volume backend (a <c>VolumeBackend</c> id, from
+    /// <c>GET /organizations/{id}/volume-backends?product=Kafka</c>) the brokers'
+    /// volumes sit on. Absent, the platform resolves the default when the
+    /// cluster is reconciled and nothing is stored in the KafkaHFService spec.
+    /// <c>403</c> when the backend is not granted to the environment, <c>422</c> when it
+    /// is not ready or cannot serve a <c>ReadWriteOnce</c> filesystem volume.
+    /// </summary>
+    [JsonPropertyName("volume_backend")]
+    public string? VolumeBackend { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -76,6 +87,7 @@ public sealed partial record CreateKafkaHfServiceRequest
         && global::Hyperfluid.Equality.Equal(ReplicationFactor, other.ReplicationFactor)
         && global::Hyperfluid.Equality.Equal(SchemaRegistryEnabled, other.SchemaRegistryEnabled)
         && global::Hyperfluid.Equality.Equal(StorageSizeGb, other.StorageSizeGb)
+        && global::Hyperfluid.Equality.Equal(VolumeBackend, other.VolumeBackend)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -93,6 +105,7 @@ public sealed partial record CreateKafkaHfServiceRequest
         hash.Add(global::Hyperfluid.Equality.Hash(ReplicationFactor));
         hash.Add(global::Hyperfluid.Equality.Hash(SchemaRegistryEnabled));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageSizeGb));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

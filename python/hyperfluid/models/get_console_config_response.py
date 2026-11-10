@@ -7,6 +7,7 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .catalogue_mode import CatalogueMode
     from .ceph_zone_response import CephZoneResponse
     from .console_config_feature_flag import ConsoleConfigFeatureFlag
     from .custom_domain_target_response import CustomDomainTargetResponse
@@ -71,3 +72,5 @@ class GetConsoleConfigResponse(BaseModel):
     label under the console host the browser is on, which is what a
     single-host console uses; the frontend falls back to
     `window.location.host` there."""
+
+    volume_storage_catalogue: CatalogueMode | None = None
