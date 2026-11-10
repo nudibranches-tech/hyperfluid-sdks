@@ -20,6 +20,7 @@ class PipelineType(StrEnum):
     G_DRIVE_CONNECTOR = "GDriveConnector"
     INBOUND_EMAIL = "InboundEmail"
     SHARE_POINT_CONNECTOR = "SharePointConnector"
+    DECISION_SCAN = "DecisionScan"
 
 
 PipelineTypeLiteral: t.TypeAlias = t.Literal[
@@ -36,5 +37,6 @@ PipelineTypeLiteral: t.TypeAlias = t.Literal[
     "GDriveConnector",
     "InboundEmail",
     "SharePointConnector",
+    "DecisionScan",
 ]
 """The values of :class:`PipelineType`, which arguments take as plain strings too."""

@@ -17,7 +17,7 @@ class AiAgentsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"budgets":{},"created_at":"2023-12-31T23:59:59.999-05:30","data_sources":[{"data_dock_id":"00000000-0000-0000-0000-000000000000","slug":"sample"}],"desired_state":"Running","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","inference":{"provider":"sample"},"interfaces":["sample"],"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","owner_user_id":"sample","question_set":["sample"],"slug":"sample","status":{"phase":"sample"},"system_prompt":"sample","tools":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}]',
+            '[{"budgets":{},"created_at":"2023-12-31T23:59:59.999-05:30","data_sources":[{"data_dock_id":"00000000-0000-0000-0000-000000000000","slug":"sample"}],"desired_state":"Stopped","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","inference":{"provider":"sample"},"interfaces":["sample"],"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","owner_user_id":"sample","question_set":["sample"],"slug":"sample","status":{"phase":"sample"},"system_prompt":"sample","tools":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}]',
         )
         call(client.ai_agents.list, UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
         self.assertEqual(
@@ -31,14 +31,14 @@ class AiAgentsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"budgets":{},"created_at":"2023-12-31T23:59:59.999-05:30","data_sources":[{"data_dock_id":"00000000-0000-0000-0000-000000000000","slug":"sample"}],"desired_state":"Running","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","inference":{"provider":"sample"},"interfaces":["sample"],"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","owner_user_id":"sample","question_set":["sample"],"slug":"sample","status":{"phase":"sample"},"system_prompt":"sample","tools":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}',
+            '{"budgets":{},"created_at":"2023-12-31T23:59:59.999-05:30","data_sources":[{"data_dock_id":"00000000-0000-0000-0000-000000000000","slug":"sample"}],"desired_state":"Stopped","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","inference":{"provider":"sample"},"interfaces":["sample"],"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","owner_user_id":"sample","question_set":["sample"],"slug":"sample","status":{"phase":"sample"},"system_prompt":"sample","tools":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
         )
         call(
             client.ai_agents.create,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             body=decode(
                 CreateAiAgentRequest,
-                '{"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","inference":{"provider":"sample"}}',
+                '{"harbor_id":"00000000-0000-0000-0000-000000000000","inference":{"provider":"sample"}}',
             ),
         )
         self.assertEqual(
@@ -69,7 +69,7 @@ class AiAgentsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"budgets":{},"created_at":"2023-12-31T23:59:59.999-05:30","data_sources":[{"data_dock_id":"00000000-0000-0000-0000-000000000000","slug":"sample"}],"desired_state":"Running","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","inference":{"provider":"sample"},"interfaces":["sample"],"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","owner_user_id":"sample","question_set":["sample"],"slug":"sample","status":{"phase":"sample"},"system_prompt":"sample","tools":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}',
+            '{"budgets":{},"created_at":"2023-12-31T23:59:59.999-05:30","data_sources":[{"data_dock_id":"00000000-0000-0000-0000-000000000000","slug":"sample"}],"desired_state":"Stopped","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","inference":{"provider":"sample"},"interfaces":["sample"],"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","owner_user_id":"sample","question_set":["sample"],"slug":"sample","status":{"phase":"sample"},"system_prompt":"sample","tools":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
         )
         call(
             client.ai_agents.retrieve,
@@ -101,7 +101,7 @@ class AiAgentsTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"budgets":{},"created_at":"2023-12-31T23:59:59.999-05:30","data_sources":[{"data_dock_id":"00000000-0000-0000-0000-000000000000","slug":"sample"}],"desired_state":"Running","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","inference":{"provider":"sample"},"interfaces":["sample"],"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","owner_user_id":"sample","question_set":["sample"],"slug":"sample","status":{"phase":"sample"},"system_prompt":"sample","tools":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}',
+            '{"budgets":{},"created_at":"2023-12-31T23:59:59.999-05:30","data_sources":[{"data_dock_id":"00000000-0000-0000-0000-000000000000","slug":"sample"}],"desired_state":"Stopped","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","inference":{"provider":"sample"},"interfaces":["sample"],"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","owner_user_id":"sample","question_set":["sample"],"slug":"sample","status":{"phase":"sample"},"system_prompt":"sample","tools":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}',
         )
         call(
             client.ai_agents.update,

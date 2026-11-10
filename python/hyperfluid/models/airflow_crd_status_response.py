@@ -2,8 +2,12 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import BaseModel
+
+if t.TYPE_CHECKING:
+    from .airflow_ui_permissions_response import AirflowUiPermissionsResponse
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -42,6 +46,8 @@ class AirflowCrdStatusResponse(BaseModel):
 
     task_namespace: str | None = None
     """Dedicated namespace the environment's task pods run in."""
+
+    ui_permissions: AirflowUiPermissionsResponse | None = None
 
     web_url: str | None = None
     """Public https URL of the UI; absent until the route is actually serving."""

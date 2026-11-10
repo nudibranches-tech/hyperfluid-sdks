@@ -8,6 +8,7 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
+    CreateFolderRequest,
     FileContent,
     WriteFileRequest,
     WriteFileResponse,
@@ -23,6 +24,9 @@ from .common import (
     encode_path_param,
     serialize_query_params,
 )
+
+if t.TYPE_CHECKING:
+    pass
 
 
 class AsyncDevWorkstationsFiles(ApiBaseAsync):
@@ -81,6 +85,7 @@ class AsyncDevWorkstationsFiles(ApiBaseAsync):
         content: str,
         path: str,
         base_hash: str | None | Unset = UNSET,
+        create_only: bool | None = None,
         repo: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -91,6 +96,7 @@ class AsyncDevWorkstationsFiles(ApiBaseAsync):
         """`PUT /api/dev/workstations/{id}/agent/file`.
 
         :param base_hash: Hash the client loaded. The write is rejected with 409 if the on-disk file has diverged since (the agent or terminal edited it). Omit to force-write.
+        :param create_only: Create a NEW file: the write is rejected with 409 when anything already exists at `path`, so "new file" in the tree can never clobber a file the listing does not show (an ignored `.env`, say).
         :param repo: Clone directory of the repository `path` is relative to. Absent = the primary repository."""
         response = await self._request(
             ApiRequest(
@@ -103,6 +109,7 @@ class AsyncDevWorkstationsFiles(ApiBaseAsync):
                     WriteFileRequest(
                         base_hash=base_hash,
                         content=content,
+                        create_only=create_only,
                         path=path,
                         repo=repo,
                     ),
@@ -120,6 +127,87 @@ class AsyncDevWorkstationsFiles(ApiBaseAsync):
         )
         return decode_response(response, WriteFileResponse)
 
+    async def delete_dev_workstation_agent_file(
+        self,
+        id: UUID,
+        *,
+        path: str,
+        repo: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`DELETE /api/dev/workstations/{id}/agent/file`.
+
+        :param path: Repo-relative path.
+        :param repo: Clone directory of the repository the path is relative to, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary repository, which is what a single-repo workstation always resolves to."""
+        await self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/dev/workstations/{id}/agent/file",
+                path_params={
+                    "id": encode_path_param("id", id, "simple", False),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "path": path,
+                        "repo": repo,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    async def create_folder(
+        self,
+        id: UUID,
+        *,
+        path: str,
+        repo: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`POST /api/dev/workstations/{id}/agent/folder`.
+
+        :param path: Repo-relative path of the folder to create; missing parents are created too.
+        :param repo: Clone directory of the repository `path` is relative to. Absent = the primary repository."""
+        await self._request(
+            ApiRequest(
+                method="post",
+                path="/api/dev/workstations/{id}/agent/folder",
+                path_params={
+                    "id": encode_path_param("id", id, "simple", False),
+                },
+                json_body=to_json_value(
+                    CreateFolderRequest(
+                        path=path,
+                        repo=repo,
+                    ),
+                    CreateFolderRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
 
 class AsyncDevWorkstationsFilesWithRawResponse:
     """The methods of :class:`AsyncDevWorkstationsFiles`, returning an :class:`APIResponse`."""
@@ -131,6 +219,10 @@ class AsyncDevWorkstationsFilesWithRawResponse:
         self.update_dev_workstation_agent_file = async_to_raw_response_wrapper(
             resource.update_dev_workstation_agent_file
         )
+        self.delete_dev_workstation_agent_file = async_to_raw_response_wrapper(
+            resource.delete_dev_workstation_agent_file
+        )
+        self.create_folder = async_to_raw_response_wrapper(resource.create_folder)
 
 
 class DevWorkstationsFiles(ApiBaseSync):
@@ -189,6 +281,7 @@ class DevWorkstationsFiles(ApiBaseSync):
         content: str,
         path: str,
         base_hash: str | None | Unset = UNSET,
+        create_only: bool | None = None,
         repo: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -199,6 +292,7 @@ class DevWorkstationsFiles(ApiBaseSync):
         """`PUT /api/dev/workstations/{id}/agent/file`.
 
         :param base_hash: Hash the client loaded. The write is rejected with 409 if the on-disk file has diverged since (the agent or terminal edited it). Omit to force-write.
+        :param create_only: Create a NEW file: the write is rejected with 409 when anything already exists at `path`, so "new file" in the tree can never clobber a file the listing does not show (an ignored `.env`, say).
         :param repo: Clone directory of the repository `path` is relative to. Absent = the primary repository."""
         response = self._request(
             ApiRequest(
@@ -211,6 +305,7 @@ class DevWorkstationsFiles(ApiBaseSync):
                     WriteFileRequest(
                         base_hash=base_hash,
                         content=content,
+                        create_only=create_only,
                         path=path,
                         repo=repo,
                     ),
@@ -228,6 +323,87 @@ class DevWorkstationsFiles(ApiBaseSync):
         )
         return decode_response(response, WriteFileResponse)
 
+    def delete_dev_workstation_agent_file(
+        self,
+        id: UUID,
+        *,
+        path: str,
+        repo: str | None = None,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`DELETE /api/dev/workstations/{id}/agent/file`.
+
+        :param path: Repo-relative path.
+        :param repo: Clone directory of the repository the path is relative to, as returned by `GET /api/dev/workstations/{id}/repositories`. Absent = the primary repository, which is what a single-repo workstation always resolves to."""
+        self._request(
+            ApiRequest(
+                method="delete",
+                path="/api/dev/workstations/{id}/agent/file",
+                path_params={
+                    "id": encode_path_param("id", id, "simple", False),
+                },
+                query_params=serialize_query_params(
+                    {
+                        "path": path,
+                        "repo": repo,
+                    },
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
+    def create_folder(
+        self,
+        id: UUID,
+        *,
+        path: str,
+        repo: str | None | Unset = UNSET,
+        extra_headers: t.Mapping[str, str] | None = None,
+        extra_query: t.Mapping[str, object] | None = None,
+        extra_body: t.Mapping[str, object] | None = None,
+        timeout: Timeout | Unset = UNSET,
+        max_retries: int | None = None,
+    ) -> None:
+        """`POST /api/dev/workstations/{id}/agent/folder`.
+
+        :param path: Repo-relative path of the folder to create; missing parents are created too.
+        :param repo: Clone directory of the repository `path` is relative to. Absent = the primary repository."""
+        self._request(
+            ApiRequest(
+                method="post",
+                path="/api/dev/workstations/{id}/agent/folder",
+                path_params={
+                    "id": encode_path_param("id", id, "simple", False),
+                },
+                json_body=to_json_value(
+                    CreateFolderRequest(
+                        path=path,
+                        repo=repo,
+                    ),
+                    CreateFolderRequest,
+                ),
+                error_types={
+                    "default": _models.ApiErrorBody,
+                },
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
+            )
+        )
+
 
 class DevWorkstationsFilesWithRawResponse:
     """The methods of :class:`DevWorkstationsFiles`, returning an :class:`APIResponse`."""
@@ -239,3 +415,7 @@ class DevWorkstationsFilesWithRawResponse:
         self.update_dev_workstation_agent_file = to_raw_response_wrapper(
             resource.update_dev_workstation_agent_file
         )
+        self.delete_dev_workstation_agent_file = to_raw_response_wrapper(
+            resource.delete_dev_workstation_agent_file
+        )
+        self.create_folder = to_raw_response_wrapper(resource.create_folder)

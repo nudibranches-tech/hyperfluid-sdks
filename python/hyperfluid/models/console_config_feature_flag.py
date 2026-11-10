@@ -8,7 +8,6 @@ class ConsoleConfigFeatureFlag(StrEnum):
     """The values of `ConsoleConfigFeatureFlag`; others are kept as received."""
 
     SHOW_DEMO_BANNER = "show_demo_banner"
-    VAUBAN_PREVIEW = "vauban_preview"
     AIRFLOW_ENABLED = "airflow_enabled"
     SHOW_MARKETING = "show_marketing"
     SAPIENCE_AGENT_ENABLED = "sapience_agent_enabled"
@@ -23,12 +22,24 @@ class ConsoleConfigFeatureFlag(StrEnum):
     NEXTFLOW_ENABLED = "nextflow_enabled"
     MODEL_CATALOG_ENABLED = "model_catalog_enabled"
     VIRTUAL_MACHINES_ENABLED = "virtual_machines_enabled"
-    CONTAINER_COMMAND_OVERRIDE_ENABLED = "container_command_override_enabled"
+    DECISION_MODELS_ENABLED = "decision_models_enabled"
+    OBJECT_STORAGE_ENABLED = "object_storage_enabled"
+    SQL_ENGINE_ENABLED = "sql_engine_enabled"
+    TINY_QUERY_ENABLED = "tiny_query_enabled"
+    DASHBOARDS_ENABLED = "dashboards_enabled"
+    PIPELINES_ENABLED = "pipelines_enabled"
+    CONTAINER_APPS_ENABLED = "container_apps_enabled"
+    REGISTRY_ENABLED = "registry_enabled"
+    MANAGED_POSTGRESQL_ENABLED = "managed_postgresql_enabled"
+    KV_CACHE_ENABLED = "kv_cache_enabled"
+    DEV_WORKSTATIONS_ENABLED = "dev_workstations_enabled"
+    SOURCE_CONTROL_ENABLED = "source_control_enabled"
+    AI_GATEWAY_ENABLED = "ai_gateway_enabled"
+    RABBITMQ_ENABLED = "rabbitmq_enabled"
 
 
 ConsoleConfigFeatureFlagLiteral: t.TypeAlias = t.Literal[
     "show_demo_banner",
-    "vauban_preview",
     "airflow_enabled",
     "show_marketing",
     "sapience_agent_enabled",
@@ -43,6 +54,19 @@ ConsoleConfigFeatureFlagLiteral: t.TypeAlias = t.Literal[
     "nextflow_enabled",
     "model_catalog_enabled",
     "virtual_machines_enabled",
-    "container_command_override_enabled",
+    "decision_models_enabled",
+    "object_storage_enabled",
+    "sql_engine_enabled",
+    "tiny_query_enabled",
+    "dashboards_enabled",
+    "pipelines_enabled",
+    "container_apps_enabled",
+    "registry_enabled",
+    "managed_postgresql_enabled",
+    "kv_cache_enabled",
+    "dev_workstations_enabled",
+    "source_control_enabled",
+    "ai_gateway_enabled",
+    "rabbitmq_enabled",
 ]
 """The values of :class:`ConsoleConfigFeatureFlag`, which arguments take as plain strings too."""

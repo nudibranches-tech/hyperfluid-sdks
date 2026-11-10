@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
@@ -24,3 +25,19 @@ class UpdatePropertyDefinitionRequest(BaseModel):
     is_title: bool | None | Unset = UNSET
 
     source_column: str | None | Unset = UNSET
+
+
+class UpdatePropertyDefinitionRequestParam(t.TypedDict, total=False):
+    """The JSON of :class:`UpdatePropertyDefinitionRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    data_type: str | None
+
+    description: str | None
+
+    display_name: str | None
+
+    is_primary_key: bool | None
+
+    is_title: bool | None
+
+    source_column: str | None

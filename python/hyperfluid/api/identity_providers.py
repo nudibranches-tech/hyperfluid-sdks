@@ -26,6 +26,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncIdentityProviders(ApiBaseAsync):
     """Identity providers API, for asyncio."""
@@ -104,7 +107,7 @@ class AsyncIdentityProviders(ApiBaseAsync):
                         client_secret=client_secret,
                         display_name=display_name,
                         enabled=enabled,
-                        kind=t.cast("IdentityProviderKind", kind),
+                        kind=kind,
                         oidc_base_url=oidc_base_url,
                     ),
                     CreateIdentityProviderRequest,
@@ -328,7 +331,7 @@ class IdentityProviders(ApiBaseSync):
                         client_secret=client_secret,
                         display_name=display_name,
                         enabled=enabled,
-                        kind=t.cast("IdentityProviderKind", kind),
+                        kind=kind,
                         oidc_base_url=oidc_base_url,
                     ),
                     CreateIdentityProviderRequest,

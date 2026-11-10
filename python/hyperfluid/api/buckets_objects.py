@@ -14,6 +14,8 @@ from ..models import (
 from ..serialization import UNSET, Unset
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
 from ._streaming import (
+    AsyncBinaryResponse,
+    BinaryResponse,
     UploadContent,
 )
 from .common import (
@@ -129,7 +131,7 @@ class AsyncBucketsObjects(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> bytes:
+    ) -> AsyncBinaryResponse:
         """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`."""
         response = await self._request(
             ApiRequest(
@@ -146,6 +148,7 @@ class AsyncBucketsObjects(ApiBaseAsync):
                         "key": key,
                     },
                 ),
+                binary=True,
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -156,7 +159,7 @@ class AsyncBucketsObjects(ApiBaseAsync):
                 max_retries=max_retries,
             )
         )
-        return response.content
+        return AsyncBinaryResponse(response)
 
     async def delete_prefix(
         self,
@@ -355,7 +358,7 @@ class BucketsObjects(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> bytes:
+    ) -> BinaryResponse:
         """`GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download`."""
         response = self._request(
             ApiRequest(
@@ -372,6 +375,7 @@ class BucketsObjects(ApiBaseSync):
                         "key": key,
                     },
                 ),
+                binary=True,
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -382,7 +386,7 @@ class BucketsObjects(ApiBaseSync):
                 max_retries=max_retries,
             )
         )
-        return response.content
+        return BinaryResponse(response)
 
     def delete_prefix(
         self,

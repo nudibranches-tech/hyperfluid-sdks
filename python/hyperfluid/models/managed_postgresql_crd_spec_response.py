@@ -18,9 +18,17 @@ class ManagedPostgresqlCrdSpecResponse(BaseModel):
 
     has_backup: bool
 
+    has_backup_target: bool
+    """Whether the database archives somewhere: its `spec.backupTarget`, or
+    the target the platform placed it on. Without one, no backup can run."""
+
     has_pooler: bool
 
     instances: int
+
+    platform_placed: bool
+    """The platform chooses its backup target (`spec.backupPlacement:
+    platform`), whether or not it has placed it on one yet."""
 
     storage_size: str
 

@@ -35,6 +35,9 @@ from .org_storage_zones import (
     OrgStorageZonesWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncOrgStorage(ApiBaseAsync):
     """Org storage API, for asyncio."""

@@ -10,12 +10,14 @@ from uuid import UUID
 from .. import models as _models
 from ..models import (
     AuditLogEventType,
+    AuditLogEventTypeLiteral,
     AuditLogFreshness,
     AuditLogPageAuditEntry,
     AuditLogPageAuditEntryDataItem,
     AuditLogPageListAuditLogItem,
     AuditLogPageListAuditLogItemDataItem,
     DataDockType,
+    DataDockTypeLiteral,
     LiveAuditLog,
 )
 from ..serialization import UNSET, Unset
@@ -64,8 +66,8 @@ class AsyncAuditLogs(ApiBaseAsync):
         self,
         *,
         organization_id: UUID,
-        event_type: AuditLogEventType | None = None,
-        data_dock_type: DataDockType | None = None,
+        event_type: AuditLogEventType | AuditLogEventTypeLiteral | None = None,
+        data_dock_type: DataDockType | DataDockTypeLiteral | None = None,
         data_dock_id: UUID | None = None,
         user_id: UUID | None = None,
         start_date: str | None = None,
@@ -340,8 +342,8 @@ class AuditLogs(ApiBaseSync):
         self,
         *,
         organization_id: UUID,
-        event_type: AuditLogEventType | None = None,
-        data_dock_type: DataDockType | None = None,
+        event_type: AuditLogEventType | AuditLogEventTypeLiteral | None = None,
+        data_dock_type: DataDockType | DataDockTypeLiteral | None = None,
         data_dock_id: UUID | None = None,
         user_id: UUID | None = None,
         start_date: str | None = None,

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
@@ -50,4 +51,47 @@ class EnableSqlEngineRequest(BaseModel):
     exists is treated as success). Defaults to false."""
 
     worker_replicas: int | None = None
+    """Number of Trino worker replicas. Clamped to ≥1. Defaults to 2."""
+
+
+class _EnableSqlEngineRequestParamRequired(t.TypedDict):
+    name: str
+    """Display name for the Trino cluster."""
+
+    slug: str
+    """K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock
+    CRD name and as the `data_dock_ref` in the TrinoCatalog."""
+
+
+class EnableSqlEngineRequestParam(_EnableSqlEngineRequestParamRequired, total=False):
+    """The JSON of :class:`EnableSqlEngineRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    bucket_name: str
+    """Name of the HFBucket to create/reuse for the Iceberg warehouse
+    (only used when `seed_demo_catalog = true`). Defaults to
+    `"demo-iceberg"`."""
+
+    catalog_name: str
+    """Name of the Iceberg catalog to create (only used when
+    `seed_demo_catalog = true`). Defaults to `"demo_iceberg"`."""
+
+    expose_to_internet: bool | None
+    """Whether the operator publishes an internet-facing Ingress in front of
+    the new cluster's Trino coordinator.
+
+    Absent (the default) leaves `spec.config.expose_to_internet` out of the
+    DataDock CR entirely, so the operator resolves the platform default —
+    exposed — at reconcile time and the resolved value is never frozen into
+    the spec (CLAUDE.md). `false` creates the cluster private: Trino is
+    reachable in-cluster only (Bifrost, Petite Requête, pipelines), with no
+    public route ever published, which is why this belongs on the create
+    call rather than a follow-up `PUT .../internet-exposure` that would race
+    the first reconcile. Flippable afterwards from that same endpoint."""
+
+    seed_demo_catalog: bool
+    """When true, also creates a demo HFBucket and an Iceberg TrinoCatalog
+    with medallion scaffold enabled. Both are idempotent (409 = already
+    exists is treated as success). Defaults to false."""
+
+    worker_replicas: int
     """Number of Trino worker replicas. Clamped to ≥1. Defaults to 2."""

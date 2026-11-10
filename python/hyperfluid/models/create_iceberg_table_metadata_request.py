@@ -8,8 +8,11 @@ from uuid import UUID
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .iceberg_column_definition import IcebergColumnDefinition
-    from .medallion_tier import MedallionTier
+    from .iceberg_column_definition import (
+        IcebergColumnDefinition,
+        IcebergColumnDefinitionParam,
+    )
+    from .medallion_tier import MedallionTier, MedallionTierLiteral
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -24,14 +27,18 @@ class CreateIcebergTableMetadataRequest(BaseModel):
 
     table_name: str
 
-    columns: list[IcebergColumnDefinition] | None | Unset = UNSET
+    columns: (
+        t.Sequence[IcebergColumnDefinition | IcebergColumnDefinitionParam]
+        | None
+        | Unset
+    ) = UNSET
 
     ddl_statement: str | None | Unset = UNSET
     """Ignored: the DDL is rendered from `columns`.
 
     .. deprecated:: This field is deprecated."""
 
-    medallion_tier: MedallionTier | None | Unset = UNSET
+    medallion_tier: MedallionTier | MedallionTierLiteral | None | Unset = UNSET
 
     partition_by: list[str] | None | Unset = UNSET
 
@@ -40,3 +47,32 @@ class CreateIcebergTableMetadataRequest(BaseModel):
     sort_order: list[str] | None | Unset = UNSET
 
     table_properties: t.Any = UNSET
+
+
+class _CreateIcebergTableMetadataRequestParamRequired(t.TypedDict):
+    description: str
+
+    schema_id: UUID
+
+    table_name: str
+
+
+class CreateIcebergTableMetadataRequestParam(
+    _CreateIcebergTableMetadataRequestParamRequired, total=False
+):
+    """The JSON of :class:`CreateIcebergTableMetadataRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    columns: t.Sequence[IcebergColumnDefinition | IcebergColumnDefinitionParam] | None
+
+    ddl_statement: str | None
+    """Ignored: the DDL is rendered from `columns`."""
+
+    medallion_tier: MedallionTier | MedallionTierLiteral | None
+
+    partition_by: list[str] | None
+
+    primary_key: list[str] | None
+
+    sort_order: list[str] | None
+
+    table_properties: t.Any

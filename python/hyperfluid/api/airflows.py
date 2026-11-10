@@ -40,6 +40,11 @@ from .common import (
     serialize_query_params,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        AirflowEgressRequestParam,
+    )
+
 
 class AsyncAirflows(ApiBaseAsync):
     """Airflows API, for asyncio."""
@@ -168,7 +173,7 @@ class AsyncAirflows(ApiBaseAsync):
         *,
         config: dict[str, str] | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
-        egress: AirflowEgressRequest | None | Unset = UNSET,
+        egress: AirflowEgressRequest | AirflowEgressRequestParam | None | Unset = UNSET,
         node_tier: AirflowNodeTier | AirflowNodeTierLiteral | None | Unset = UNSET,
         runtime_image: str | None | Unset = UNSET,
         sleep_mode: bool | None | Unset = UNSET,
@@ -207,7 +212,7 @@ class AsyncAirflows(ApiBaseAsync):
                         config=config,
                         description=description,
                         egress=egress,
-                        node_tier=t.cast("AirflowNodeTier | None | Unset", node_tier),
+                        node_tier=node_tier,
                         runtime_image=runtime_image,
                         sleep_mode=sleep_mode,
                         tags=tags,
@@ -352,7 +357,7 @@ class AsyncAirflows(ApiBaseAsync):
         config: dict[str, str] | None | Unset = UNSET,
         dag_bucket_ref: str | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
-        egress: AirflowEgressRequest | None | Unset = UNSET,
+        egress: AirflowEgressRequest | AirflowEgressRequestParam | None | Unset = UNSET,
         node_tier: AirflowNodeTier | AirflowNodeTierLiteral | None = None,
         postgres_ref: str | None | Unset = UNSET,
         runtime_image: str | None | Unset = UNSET,
@@ -397,7 +402,7 @@ class AsyncAirflows(ApiBaseAsync):
                         description=description,
                         egress=egress,
                         name=name,
-                        node_tier=t.cast("AirflowNodeTier | None", node_tier),
+                        node_tier=node_tier,
                         postgres_ref=postgres_ref,
                         runtime_image=runtime_image,
                         sleep_mode=sleep_mode,
@@ -567,7 +572,7 @@ class Airflows(ApiBaseSync):
         *,
         config: dict[str, str] | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
-        egress: AirflowEgressRequest | None | Unset = UNSET,
+        egress: AirflowEgressRequest | AirflowEgressRequestParam | None | Unset = UNSET,
         node_tier: AirflowNodeTier | AirflowNodeTierLiteral | None | Unset = UNSET,
         runtime_image: str | None | Unset = UNSET,
         sleep_mode: bool | None | Unset = UNSET,
@@ -606,7 +611,7 @@ class Airflows(ApiBaseSync):
                         config=config,
                         description=description,
                         egress=egress,
-                        node_tier=t.cast("AirflowNodeTier | None | Unset", node_tier),
+                        node_tier=node_tier,
                         runtime_image=runtime_image,
                         sleep_mode=sleep_mode,
                         tags=tags,
@@ -751,7 +756,7 @@ class Airflows(ApiBaseSync):
         config: dict[str, str] | None | Unset = UNSET,
         dag_bucket_ref: str | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
-        egress: AirflowEgressRequest | None | Unset = UNSET,
+        egress: AirflowEgressRequest | AirflowEgressRequestParam | None | Unset = UNSET,
         node_tier: AirflowNodeTier | AirflowNodeTierLiteral | None = None,
         postgres_ref: str | None | Unset = UNSET,
         runtime_image: str | None | Unset = UNSET,
@@ -796,7 +801,7 @@ class Airflows(ApiBaseSync):
                         description=description,
                         egress=egress,
                         name=name,
-                        node_tier=t.cast("AirflowNodeTier | None", node_tier),
+                        node_tier=node_tier,
                         postgres_ref=postgres_ref,
                         runtime_image=runtime_image,
                         sleep_mode=sleep_mode,

@@ -4,7 +4,7 @@ from __future__ import annotations
 import dataclasses
 import typing as t
 
-from ..serialization import UNSET, BaseModel, Unset
+from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .update_share_point_source_config import UpdateSharePointSourceConfig
@@ -36,10 +36,10 @@ class UpdateSharePointPipelineRequest(BaseModel):
 
     source: UpdateSharePointSourceConfig
 
-    destination_prefix: str | None | Unset = UNSET
+    destination_prefix: str | None = None
     """Optional prefix path within the destination bucket"""
 
-    schedule: str | None | Unset = UNSET
+    schedule: str | None = None
     """New cron expression or `"one_off"`. Omit to leave the schedule
     unchanged. Must keep the pipeline's existing run cadence *kind* - a
     one-off connector cannot become recurring through this endpoint, and

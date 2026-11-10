@@ -32,6 +32,12 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        AutoSuspendInputParam,
+        PartitionInputParam,
+    )
+
 
 class AsyncComputeDocks(ApiBaseAsync):
     """Compute docks API, for asyncio."""
@@ -198,11 +204,13 @@ class AsyncComputeDocks(ApiBaseAsync):
         organization_id: UUID,
         instance_id: UUID,
         *,
-        auto_suspend: AutoSuspendInput | None | Unset = UNSET,
+        auto_suspend: AutoSuspendInput | AutoSuspendInputParam | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
         enabled: bool | None | Unset = UNSET,
         home_size: str | None | Unset = UNSET,
-        partitions: builtins.list[PartitionInput] | None | Unset = UNSET,
+        partitions: t.Sequence[PartitionInput | PartitionInputParam]
+        | None
+        | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
         version: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -297,9 +305,9 @@ class AsyncComputeDocks(ApiBaseAsync):
         harbor_id: UUID,
         *,
         name: str,
-        partitions: builtins.list[PartitionInput],
+        partitions: t.Sequence[PartitionInput | PartitionInputParam],
         accounting_enabled: bool | None = None,
-        auto_suspend: AutoSuspendInput | None | Unset = UNSET,
+        auto_suspend: AutoSuspendInput | AutoSuspendInputParam | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
         enabled: bool | None = None,
         engine: ComputeEngineInput | ComputeEngineInputLiteral | None = None,
@@ -352,7 +360,7 @@ class AsyncComputeDocks(ApiBaseAsync):
                         auto_suspend=auto_suspend,
                         description=description,
                         enabled=enabled,
-                        engine=t.cast("ComputeEngineInput | None", engine),
+                        engine=engine,
                         home_size=home_size,
                         home_storage_class=home_storage_class,
                         login_enabled=login_enabled,
@@ -558,11 +566,13 @@ class ComputeDocks(ApiBaseSync):
         organization_id: UUID,
         instance_id: UUID,
         *,
-        auto_suspend: AutoSuspendInput | None | Unset = UNSET,
+        auto_suspend: AutoSuspendInput | AutoSuspendInputParam | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
         enabled: bool | None | Unset = UNSET,
         home_size: str | None | Unset = UNSET,
-        partitions: builtins.list[PartitionInput] | None | Unset = UNSET,
+        partitions: t.Sequence[PartitionInput | PartitionInputParam]
+        | None
+        | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
         version: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -657,9 +667,9 @@ class ComputeDocks(ApiBaseSync):
         harbor_id: UUID,
         *,
         name: str,
-        partitions: builtins.list[PartitionInput],
+        partitions: t.Sequence[PartitionInput | PartitionInputParam],
         accounting_enabled: bool | None = None,
-        auto_suspend: AutoSuspendInput | None | Unset = UNSET,
+        auto_suspend: AutoSuspendInput | AutoSuspendInputParam | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
         enabled: bool | None = None,
         engine: ComputeEngineInput | ComputeEngineInputLiteral | None = None,
@@ -712,7 +722,7 @@ class ComputeDocks(ApiBaseSync):
                         auto_suspend=auto_suspend,
                         description=description,
                         enabled=enabled,
-                        engine=t.cast("ComputeEngineInput | None", engine),
+                        engine=engine,
                         home_size=home_size,
                         home_storage_class=home_storage_class,
                         login_enabled=login_enabled,

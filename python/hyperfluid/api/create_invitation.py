@@ -9,7 +9,9 @@ from uuid import UUID
 from .. import models as _models
 from ..models import (
     CreateInvitationRequest,
-    OrganizationInvitation,
+    InvitationDelivery,
+    InvitationDeliveryLiteral,
+    IssuedInvitation,
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -21,6 +23,9 @@ from .common import (
     decode_response,
     encode_path_param,
 )
+
+if t.TYPE_CHECKING:
+    pass
 
 
 class AsyncCreateInvitation(ApiBaseAsync):
@@ -36,13 +41,14 @@ class AsyncCreateInvitation(ApiBaseAsync):
         organization_id: UUID,
         *,
         email: str,
+        delivery: InvitationDelivery | InvitationDeliveryLiteral | None = None,
         role_id: UUID | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> OrganizationInvitation:
+    ) -> IssuedInvitation:
         """`POST /api/v1/organizations/{organization_id}/invitations`."""
         response = await self._request(
             ApiRequest(
@@ -55,6 +61,7 @@ class AsyncCreateInvitation(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateInvitationRequest(
+                        delivery=delivery,
                         email=email,
                         role_id=role_id,
                     ),
@@ -70,7 +77,7 @@ class AsyncCreateInvitation(ApiBaseAsync):
                 max_retries=max_retries,
             )
         )
-        return decode_response(response, OrganizationInvitation)
+        return decode_response(response, IssuedInvitation)
 
 
 class AsyncCreateInvitationWithRawResponse:
@@ -95,13 +102,14 @@ class CreateInvitation(ApiBaseSync):
         organization_id: UUID,
         *,
         email: str,
+        delivery: InvitationDelivery | InvitationDeliveryLiteral | None = None,
         role_id: UUID | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> OrganizationInvitation:
+    ) -> IssuedInvitation:
         """`POST /api/v1/organizations/{organization_id}/invitations`."""
         response = self._request(
             ApiRequest(
@@ -114,6 +122,7 @@ class CreateInvitation(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateInvitationRequest(
+                        delivery=delivery,
                         email=email,
                         role_id=role_id,
                     ),
@@ -129,7 +138,7 @@ class CreateInvitation(ApiBaseSync):
                 max_retries=max_retries,
             )
         )
-        return decode_response(response, OrganizationInvitation)
+        return decode_response(response, IssuedInvitation)
 
 
 class CreateInvitationWithRawResponse:

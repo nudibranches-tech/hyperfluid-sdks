@@ -44,6 +44,14 @@ from .dashboards_versions import (
     DashboardsVersionsWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        CopilotRepairContextParam,
+        CopilotTurnParam,
+        DashboardVariableParam,
+        DashboardWidgetParam,
+    )
+
 
 class AsyncDashboards(ApiBaseAsync):
     """Dashboards API, for asyncio."""
@@ -106,8 +114,8 @@ class AsyncDashboards(ApiBaseAsync):
         container_app_id: UUID | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
         refresh_interval_seconds: int | None | Unset = UNSET,
-        variables: builtins.list[DashboardVariable] | None = None,
-        widgets: builtins.list[DashboardWidget] | None = None,
+        variables: t.Sequence[DashboardVariable | DashboardVariableParam] | None = None,
+        widgets: t.Sequence[DashboardWidget | DashboardWidgetParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -154,12 +162,12 @@ class AsyncDashboards(ApiBaseAsync):
         harbor_id: UUID,
         *,
         data_dock_id: UUID,
-        current_widget: DashboardWidget | None | Unset = UNSET,
+        current_widget: DashboardWidget | DashboardWidgetParam | None | Unset = UNSET,
         existing_widget_titles: builtins.list[str] | None = None,
-        history: builtins.list[CopilotTurn] | None = None,
+        history: t.Sequence[CopilotTurn | CopilotTurnParam] | None = None,
         model: str | None | Unset = UNSET,
         prompt: str | None = None,
-        repair: CopilotRepairContext | None | Unset = UNSET,
+        repair: CopilotRepairContext | CopilotRepairContextParam | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -286,8 +294,12 @@ class AsyncDashboards(ApiBaseAsync):
         name: str | None | Unset = UNSET,
         refresh_interval_seconds: int | None | Unset = UNSET,
         status: DashboardStatus | DashboardStatusLiteral | None | Unset = UNSET,
-        variables: builtins.list[DashboardVariable] | None | Unset = UNSET,
-        widgets: builtins.list[DashboardWidget] | None | Unset = UNSET,
+        variables: t.Sequence[DashboardVariable | DashboardVariableParam]
+        | None
+        | Unset = UNSET,
+        widgets: t.Sequence[DashboardWidget | DashboardWidgetParam]
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -318,7 +330,7 @@ class AsyncDashboards(ApiBaseAsync):
                         description=description,
                         name=name,
                         refresh_interval_seconds=refresh_interval_seconds,
-                        status=t.cast("DashboardStatus | None | Unset", status),
+                        status=status,
                         variables=variables,
                         widgets=widgets,
                     ),
@@ -618,8 +630,8 @@ class Dashboards(ApiBaseSync):
         container_app_id: UUID | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
         refresh_interval_seconds: int | None | Unset = UNSET,
-        variables: builtins.list[DashboardVariable] | None = None,
-        widgets: builtins.list[DashboardWidget] | None = None,
+        variables: t.Sequence[DashboardVariable | DashboardVariableParam] | None = None,
+        widgets: t.Sequence[DashboardWidget | DashboardWidgetParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -666,12 +678,12 @@ class Dashboards(ApiBaseSync):
         harbor_id: UUID,
         *,
         data_dock_id: UUID,
-        current_widget: DashboardWidget | None | Unset = UNSET,
+        current_widget: DashboardWidget | DashboardWidgetParam | None | Unset = UNSET,
         existing_widget_titles: builtins.list[str] | None = None,
-        history: builtins.list[CopilotTurn] | None = None,
+        history: t.Sequence[CopilotTurn | CopilotTurnParam] | None = None,
         model: str | None | Unset = UNSET,
         prompt: str | None = None,
-        repair: CopilotRepairContext | None | Unset = UNSET,
+        repair: CopilotRepairContext | CopilotRepairContextParam | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -798,8 +810,12 @@ class Dashboards(ApiBaseSync):
         name: str | None | Unset = UNSET,
         refresh_interval_seconds: int | None | Unset = UNSET,
         status: DashboardStatus | DashboardStatusLiteral | None | Unset = UNSET,
-        variables: builtins.list[DashboardVariable] | None | Unset = UNSET,
-        widgets: builtins.list[DashboardWidget] | None | Unset = UNSET,
+        variables: t.Sequence[DashboardVariable | DashboardVariableParam]
+        | None
+        | Unset = UNSET,
+        widgets: t.Sequence[DashboardWidget | DashboardWidgetParam]
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -830,7 +846,7 @@ class Dashboards(ApiBaseSync):
                         description=description,
                         name=name,
                         refresh_interval_seconds=refresh_interval_seconds,
-                        status=t.cast("DashboardStatus | None | Unset", status),
+                        status=status,
                         variables=variables,
                         widgets=widgets,
                     ),

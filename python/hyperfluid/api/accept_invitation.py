@@ -18,6 +18,9 @@ from .common import (
     Timeout,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncAcceptInvitation(ApiBaseAsync):
     """Accept invitation API, for asyncio."""

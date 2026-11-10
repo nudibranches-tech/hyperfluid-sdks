@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
-from ..serialization import UNSET, BaseModel, Unset
+from ..serialization import BaseModel
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -16,4 +17,18 @@ class IcebergColumnDefinition(BaseModel):
 
     nullable: bool
 
-    comment: str | None | Unset = UNSET
+    comment: str | None = None
+
+
+class _IcebergColumnDefinitionParamRequired(t.TypedDict):
+    data_type: str
+
+    name: str
+
+    nullable: bool
+
+
+class IcebergColumnDefinitionParam(_IcebergColumnDefinitionParamRequired, total=False):
+    """The JSON of :class:`IcebergColumnDefinition` as a dict, keyed by its JSON names: methods take either."""
+
+    comment: str | None

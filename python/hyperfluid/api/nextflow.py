@@ -38,6 +38,15 @@ from .nextflow_runs import (
     NextflowRunsWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        NextflowEgressRequestParam,
+        NextflowHeadRequestParam,
+        NextflowScmRequestParam,
+        NextflowStorageRequestParam,
+        NextflowTaskQuotaRequestParam,
+    )
+
 
 class AsyncNextflow(ApiBaseAsync):
     """Nextflow API, for asyncio."""
@@ -97,13 +106,22 @@ class AsyncNextflow(ApiBaseAsync):
         buckets: builtins.list[str] | None = None,
         config: str | None = None,
         description: str | None | Unset = UNSET,
-        egress: NextflowEgressRequest | None | Unset = UNSET,
-        head: NextflowHeadRequest | None | Unset = UNSET,
+        egress: NextflowEgressRequest
+        | NextflowEgressRequestParam
+        | None
+        | Unset = UNSET,
+        head: NextflowHeadRequest | NextflowHeadRequestParam | None | Unset = UNSET,
         runtime_image: str | None | Unset = UNSET,
-        scm: NextflowScmRequest | None | Unset = UNSET,
-        storage: NextflowStorageRequest | None | Unset = UNSET,
+        scm: NextflowScmRequest | NextflowScmRequestParam | None | Unset = UNSET,
+        storage: NextflowStorageRequest
+        | NextflowStorageRequestParam
+        | None
+        | Unset = UNSET,
         tags: builtins.list[str] | None = None,
-        task_quota: NextflowTaskQuotaRequest | None | Unset = UNSET,
+        task_quota: NextflowTaskQuotaRequest
+        | NextflowTaskQuotaRequestParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -309,13 +327,22 @@ class AsyncNextflow(ApiBaseAsync):
         buckets: builtins.list[str] | None | Unset = UNSET,
         config: str | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
-        egress: NextflowEgressRequest | None | Unset = UNSET,
-        head: NextflowHeadRequest | None | Unset = UNSET,
+        egress: NextflowEgressRequest
+        | NextflowEgressRequestParam
+        | None
+        | Unset = UNSET,
+        head: NextflowHeadRequest | NextflowHeadRequestParam | None | Unset = UNSET,
         runtime_image: str | None | Unset = UNSET,
-        scm: NextflowScmRequest | None | Unset = UNSET,
-        storage: NextflowStorageRequest | None | Unset = UNSET,
+        scm: NextflowScmRequest | NextflowScmRequestParam | None | Unset = UNSET,
+        storage: NextflowStorageRequest
+        | NextflowStorageRequestParam
+        | None
+        | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
-        task_quota: NextflowTaskQuotaRequest | None | Unset = UNSET,
+        task_quota: NextflowTaskQuotaRequest
+        | NextflowTaskQuotaRequestParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -445,13 +472,22 @@ class Nextflow(ApiBaseSync):
         buckets: builtins.list[str] | None = None,
         config: str | None = None,
         description: str | None | Unset = UNSET,
-        egress: NextflowEgressRequest | None | Unset = UNSET,
-        head: NextflowHeadRequest | None | Unset = UNSET,
+        egress: NextflowEgressRequest
+        | NextflowEgressRequestParam
+        | None
+        | Unset = UNSET,
+        head: NextflowHeadRequest | NextflowHeadRequestParam | None | Unset = UNSET,
         runtime_image: str | None | Unset = UNSET,
-        scm: NextflowScmRequest | None | Unset = UNSET,
-        storage: NextflowStorageRequest | None | Unset = UNSET,
+        scm: NextflowScmRequest | NextflowScmRequestParam | None | Unset = UNSET,
+        storage: NextflowStorageRequest
+        | NextflowStorageRequestParam
+        | None
+        | Unset = UNSET,
         tags: builtins.list[str] | None = None,
-        task_quota: NextflowTaskQuotaRequest | None | Unset = UNSET,
+        task_quota: NextflowTaskQuotaRequest
+        | NextflowTaskQuotaRequestParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -657,13 +693,22 @@ class Nextflow(ApiBaseSync):
         buckets: builtins.list[str] | None | Unset = UNSET,
         config: str | None | Unset = UNSET,
         description: str | None | Unset = UNSET,
-        egress: NextflowEgressRequest | None | Unset = UNSET,
-        head: NextflowHeadRequest | None | Unset = UNSET,
+        egress: NextflowEgressRequest
+        | NextflowEgressRequestParam
+        | None
+        | Unset = UNSET,
+        head: NextflowHeadRequest | NextflowHeadRequestParam | None | Unset = UNSET,
         runtime_image: str | None | Unset = UNSET,
-        scm: NextflowScmRequest | None | Unset = UNSET,
-        storage: NextflowStorageRequest | None | Unset = UNSET,
+        scm: NextflowScmRequest | NextflowScmRequestParam | None | Unset = UNSET,
+        storage: NextflowStorageRequest
+        | NextflowStorageRequestParam
+        | None
+        | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
-        task_quota: NextflowTaskQuotaRequest | None | Unset = UNSET,
+        task_quota: NextflowTaskQuotaRequest
+        | NextflowTaskQuotaRequestParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,

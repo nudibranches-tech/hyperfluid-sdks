@@ -28,6 +28,10 @@ class CreditLedgerLine(BaseModel):
 
     completion_tokens: int | None = None
 
+    decisions: int | None = None
+    """Decisions a decision-model debit paid for (decision-models.md
+    section 7). `None` on every other line."""
+
     model_id: str | None = None
 
     note: str | None = None

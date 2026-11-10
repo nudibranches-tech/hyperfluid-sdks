@@ -11,6 +11,7 @@ from .. import models as _models
 from ..models import (
     ContainerAppsUsageResponse,
     MetricsRange,
+    MetricsRangeLiteral,
 )
 from ..serialization import UNSET, Unset
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
@@ -49,7 +50,7 @@ class AsyncMonitoringHarbors(ApiBaseAsync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -122,7 +123,7 @@ class MonitoringHarbors(ApiBaseSync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
-        range: MetricsRange | None = None,
+        range: MetricsRange | MetricsRangeLiteral | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,

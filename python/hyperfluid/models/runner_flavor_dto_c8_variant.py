@@ -12,3 +12,9 @@ class RunnerFlavorDtoC8Variant(BaseModel):
     """The `RunnerFlavorDtoC8Variant` object."""
 
     kind: t.Literal["c8"] = "c8"
+
+
+class RunnerFlavorDtoC8VariantParam(t.TypedDict):
+    """The JSON of :class:`RunnerFlavorDtoC8Variant` as a dict, keyed by its JSON names: methods take either."""
+
+    kind: t.Literal["c8"]

@@ -32,6 +32,9 @@ from .common import (
     serialize_query_params,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncVirtualMachineUsers(ApiBaseAsync):
     """Virtual machine users API, for asyncio."""

@@ -25,6 +25,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        IcebergColumnDefinitionParam,
+    )
+
 
 class AsyncIcebergCreateTable(ApiBaseAsync):
     """Iceberg create table API, for asyncio."""
@@ -41,7 +46,9 @@ class AsyncIcebergCreateTable(ApiBaseAsync):
         description: str,
         schema_id: UUID,
         table_name: str,
-        columns: list[IcebergColumnDefinition] | None | Unset = UNSET,
+        columns: t.Sequence[IcebergColumnDefinition | IcebergColumnDefinitionParam]
+        | None
+        | Unset = UNSET,
         ddl_statement: str | None | Unset = UNSET,
         medallion_tier: MedallionTier | MedallionTierLiteral | None | Unset = UNSET,
         partition_by: list[str] | None | Unset = UNSET,
@@ -71,9 +78,7 @@ class AsyncIcebergCreateTable(ApiBaseAsync):
                         columns=columns,
                         ddl_statement=ddl_statement,
                         description=description,
-                        medallion_tier=t.cast(
-                            "MedallionTier | None | Unset", medallion_tier
-                        ),
+                        medallion_tier=medallion_tier,
                         partition_by=partition_by,
                         primary_key=primary_key,
                         schema_id=schema_id,
@@ -120,7 +125,9 @@ class IcebergCreateTable(ApiBaseSync):
         description: str,
         schema_id: UUID,
         table_name: str,
-        columns: list[IcebergColumnDefinition] | None | Unset = UNSET,
+        columns: t.Sequence[IcebergColumnDefinition | IcebergColumnDefinitionParam]
+        | None
+        | Unset = UNSET,
         ddl_statement: str | None | Unset = UNSET,
         medallion_tier: MedallionTier | MedallionTierLiteral | None | Unset = UNSET,
         partition_by: list[str] | None | Unset = UNSET,
@@ -150,9 +157,7 @@ class IcebergCreateTable(ApiBaseSync):
                         columns=columns,
                         ddl_statement=ddl_statement,
                         description=description,
-                        medallion_tier=t.cast(
-                            "MedallionTier | None | Unset", medallion_tier
-                        ),
+                        medallion_tier=medallion_tier,
                         partition_by=partition_by,
                         primary_key=primary_key,
                         schema_id=schema_id,

@@ -7,15 +7,34 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
-    from .create_open_data_pipeline_request import CreateOpenDataPipelineRequest
+    from .metadata_storage_config import (
+        MetadataStorageConfig,
+        MetadataStorageConfigParam,
+    )
+    from .open_data_source_config import OpenDataSourceConfig, OpenDataSourceConfigParam
+    from .pipeline_metadata import PipelineMetadata, PipelineMetadataParam
 
 
 @dataclasses.dataclass(kw_only=True)
 class CreatePipelineRequestV2OpenDataVariant(BaseModel):
     """OpenData: download open data CSV and load into Iceberg table"""
 
-    _FLATTENED: t.ClassVar[tuple[str, ...]] = ("create_open_data_pipeline_request",)
+    destination: MetadataStorageConfig | MetadataStorageConfigParam
 
-    create_open_data_pipeline_request: CreateOpenDataPipelineRequest
+    pipeline: PipelineMetadata | PipelineMetadataParam
+
+    source: OpenDataSourceConfig | OpenDataSourceConfigParam
 
     type: t.Literal["open_data"] = "open_data"
+
+
+class CreatePipelineRequestV2OpenDataVariantParam(t.TypedDict):
+    """The JSON of :class:`CreatePipelineRequestV2OpenDataVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    destination: MetadataStorageConfig | MetadataStorageConfigParam
+
+    pipeline: PipelineMetadata | PipelineMetadataParam
+
+    source: OpenDataSourceConfig | OpenDataSourceConfigParam
+
+    type: t.Literal["open_data"]

@@ -25,6 +25,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncSuperCatalogHandlers(ApiBaseAsync):
     """Super catalog handlers API, for asyncio."""
@@ -100,7 +103,7 @@ class AsyncSuperCatalogHandlers(ApiBaseAsync):
                     CreateDataDockCatalogRequest(
                         bucket_name=bucket_name,
                         connection_secret_name=connection_secret_name,
-                        kind=t.cast("DataDockCatalogKind", kind),
+                        kind=kind,
                         managed_postgresql_user_id=managed_postgresql_user_id,
                         name=name,
                     ),
@@ -241,7 +244,7 @@ class SuperCatalogHandlers(ApiBaseSync):
                     CreateDataDockCatalogRequest(
                         bucket_name=bucket_name,
                         connection_secret_name=connection_secret_name,
-                        kind=t.cast("DataDockCatalogKind", kind),
+                        kind=kind,
                         managed_postgresql_user_id=managed_postgresql_user_id,
                         name=name,
                     ),

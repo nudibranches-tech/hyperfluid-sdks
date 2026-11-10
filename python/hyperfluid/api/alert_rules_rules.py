@@ -27,6 +27,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncAlertRulesRules(ApiBaseAsync):
     """Alert rules rules API, for asyncio."""
@@ -103,12 +106,12 @@ class AsyncAlertRulesRules(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     AlertRuleBody(
-                        comparator=t.cast("Comparator", comparator),
+                        comparator=comparator,
                         critical_value=critical_value,
                         enabled=enabled,
                         for_seconds=for_seconds,
                         panel_id=panel_id,
-                        resource_kind=t.cast("ResourceKind", resource_kind),
+                        resource_kind=resource_kind,
                         resource_name=resource_name,
                         resource_ref=resource_ref,
                         warning_value=warning_value,
@@ -164,12 +167,12 @@ class AsyncAlertRulesRules(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     AlertRuleBody(
-                        comparator=t.cast("Comparator", comparator),
+                        comparator=comparator,
                         critical_value=critical_value,
                         enabled=enabled,
                         for_seconds=for_seconds,
                         panel_id=panel_id,
-                        resource_kind=t.cast("ResourceKind", resource_kind),
+                        resource_kind=resource_kind,
                         resource_name=resource_name,
                         resource_ref=resource_ref,
                         warning_value=warning_value,
@@ -307,12 +310,12 @@ class AlertRulesRules(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     AlertRuleBody(
-                        comparator=t.cast("Comparator", comparator),
+                        comparator=comparator,
                         critical_value=critical_value,
                         enabled=enabled,
                         for_seconds=for_seconds,
                         panel_id=panel_id,
-                        resource_kind=t.cast("ResourceKind", resource_kind),
+                        resource_kind=resource_kind,
                         resource_name=resource_name,
                         resource_ref=resource_ref,
                         warning_value=warning_value,
@@ -368,12 +371,12 @@ class AlertRulesRules(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     AlertRuleBody(
-                        comparator=t.cast("Comparator", comparator),
+                        comparator=comparator,
                         critical_value=critical_value,
                         enabled=enabled,
                         for_seconds=for_seconds,
                         panel_id=panel_id,
-                        resource_kind=t.cast("ResourceKind", resource_kind),
+                        resource_kind=resource_kind,
                         resource_name=resource_name,
                         resource_ref=resource_ref,
                         warning_value=warning_value,

@@ -7,7 +7,7 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .workstation_tool_dto import WorkstationToolDto
+    from .workstation_tool_dto import WorkstationToolDto, WorkstationToolDtoParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -34,8 +34,34 @@ class UpdateWorkstationTemplateRequest(BaseModel):
     """Send an empty string `""` to clear the explicit script and fall back to
     the tooling-generated one. Absent = do not change the script."""
 
-    tooling: list[WorkstationToolDto] | None | Unset = UNSET
+    tooling: t.Sequence[WorkstationToolDto | WorkstationToolDtoParam] | None | Unset = (
+        UNSET
+    )
     """Replaces the tooling list. When provided (with no `script`), triggers
     script regeneration from the new tooling."""
 
     version: str | None | Unset = UNSET
+
+
+class UpdateWorkstationTemplateRequestParam(t.TypedDict, total=False):
+    """The JSON of :class:`UpdateWorkstationTemplateRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    baseImage: str | None
+
+    description: str | None
+
+    displayName: str | None
+
+    icon: str | None
+
+    language: str | None
+
+    script: str | None
+    """Send an empty string `""` to clear the explicit script and fall back to
+    the tooling-generated one. Absent = do not change the script."""
+
+    tooling: t.Sequence[WorkstationToolDto | WorkstationToolDtoParam] | None
+    """Replaces the tooling list. When provided (with no `script`), triggers
+    script regeneration from the new tooling."""
+
+    version: str | None

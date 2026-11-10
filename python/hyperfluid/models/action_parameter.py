@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import BaseModel
 
@@ -29,3 +30,25 @@ class ActionParameter(BaseModel):
     physical `source_column` at execution time."""
 
     required: bool | None = None
+
+
+class _ActionParameterParamRequired(t.TypedDict):
+    api_name: str
+    """Machine name the caller uses as the key in `ExecuteActionRequest.parameters`."""
+
+    data_type: str
+    """Semantic type driving literal rendering (string/integer/double/...),
+    re-derived from the resolved property at execution time; carried here so
+    the definition is self-describing."""
+
+    display_name: str
+
+    property_api_name: str
+    """The target object type's property this parameter writes — resolved to a
+    physical `source_column` at execution time."""
+
+
+class ActionParameterParam(_ActionParameterParamRequired, total=False):
+    """The JSON of :class:`ActionParameter` as a dict, keyed by its JSON names: methods take either."""
+
+    required: bool

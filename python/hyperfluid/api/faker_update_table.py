@@ -23,6 +23,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        FakerTableFieldsParam,
+    )
+
 
 class AsyncFakerUpdateTable(ApiBaseAsync):
     """Faker update table API, for asyncio."""
@@ -37,7 +42,7 @@ class AsyncFakerUpdateTable(ApiBaseAsync):
         data_container_id: UUID,
         table_id: UUID,
         *,
-        fields: list[FakerTableFields],
+        fields: t.Sequence[FakerTableFields | FakerTableFieldsParam],
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -98,7 +103,7 @@ class FakerUpdateTable(ApiBaseSync):
         data_container_id: UUID,
         table_id: UUID,
         *,
-        fields: list[FakerTableFields],
+        fields: t.Sequence[FakerTableFields | FakerTableFieldsParam],
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,

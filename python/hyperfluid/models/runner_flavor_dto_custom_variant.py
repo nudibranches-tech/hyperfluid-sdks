@@ -25,3 +25,19 @@ class RunnerFlavorDtoCustomVariant(BaseModel):
     memory: str
     """Runner container memory; the Docker sidecar gets the same, so the
     pod costs twice this."""
+
+
+class RunnerFlavorDtoCustomVariantParam(t.TypedDict):
+    """The JSON of :class:`RunnerFlavorDtoCustomVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    cpu: str
+    """Runner container CPU; the Docker sidecar gets half."""
+
+    disk: str
+    """Docker data root size (image layers, build cache)."""
+
+    kind: t.Literal["custom"]
+
+    memory: str
+    """Runner container memory; the Docker sidecar gets the same, so the
+    pod costs twice this."""

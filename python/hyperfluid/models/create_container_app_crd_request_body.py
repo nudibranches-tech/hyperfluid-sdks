@@ -7,19 +7,22 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .autoscaling_spec import AutoscalingSpec
-    from .container_app_metrics import ContainerAppMetrics
-    from .container_app_port_input import ContainerAppPortInput
-    from .custom_domain_input import CustomDomainInput
-    from .custom_resource_input import CustomResourceInput
-    from .env_var_input import EnvVarInput
-    from .file_mount_input import FileMountInput
-    from .image_source import ImageSource
-    from .init_container_input import InitContainerInput
-    from .persistence_input import PersistenceInput
-    from .resource_mode import ResourceMode
-    from .resource_tier import ResourceTier
-    from .secret_ref_input import SecretRefInput
+    from .autoscaling_spec import AutoscalingSpec, AutoscalingSpecParam
+    from .container_app_metrics import ContainerAppMetrics, ContainerAppMetricsParam
+    from .container_app_port_input import (
+        ContainerAppPortInput,
+        ContainerAppPortInputParam,
+    )
+    from .custom_domain_input import CustomDomainInput, CustomDomainInputParam
+    from .custom_resource_input import CustomResourceInput, CustomResourceInputParam
+    from .env_var_input import EnvVarInput, EnvVarInputParam
+    from .file_mount_input import FileMountInput, FileMountInputParam
+    from .image_source import ImageSource, ImageSourceParam
+    from .init_container_input import InitContainerInput, InitContainerInputParam
+    from .persistence_input import PersistenceInput, PersistenceInputParam
+    from .resource_mode import ResourceMode, ResourceModeLiteral
+    from .resource_tier import ResourceTier, ResourceTierLiteral
+    from .secret_ref_input import SecretRefInput, SecretRefInputParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -40,25 +43,27 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     """Arguments passed to the main container's entrypoint. Empty (or omitted)
     keeps the image's CMD."""
 
-    autoscaling: AutoscalingSpec | None | Unset = UNSET
+    autoscaling: AutoscalingSpec | AutoscalingSpecParam | None | Unset = UNSET
 
     command: list[str] | None = None
     """Entrypoint of the main container. Empty (or omitted) keeps the image's
     ENTRYPOINT."""
 
-    custom_domains: list[CustomDomainInput] | None = None
+    custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam] | None = None
     """Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
     `DomainVerification` for the operator to provision a route + cert; otherwise
     the per-domain status sits in `PendingVerification` until the user completes
     ownership verification."""
 
-    custom_resources: CustomResourceInput | None | Unset = UNSET
+    custom_resources: CustomResourceInput | CustomResourceInputParam | None | Unset = (
+        UNSET
+    )
 
     description: str | None | Unset = UNSET
     """Free-text description, at most 1000 characters. A blank value is the
     same as leaving it out."""
 
-    env: list[EnvVarInput] | None = None
+    env: t.Sequence[EnvVarInput | EnvVarInputParam] | None = None
 
     expose_to_internet: bool | None = None
     """Whether to create internet-facing routes (platform host route and custom-domain
@@ -66,7 +71,7 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     When `false`, the operator keeps the ClusterIP Service so the app is still
     reachable in-cluster. Set to `true` to opt into a public endpoint explicitly."""
 
-    file_mounts: list[FileMountInput] | None = None
+    file_mounts: t.Sequence[FileMountInput | FileMountInputParam] | None = None
     """Files to mount into the container at startup. Each entry is either an
     inline literal or a reference to a platform secret. Inline content is
     hard-capped at 8 KiB per file and 32 KiB total across all entries —
@@ -82,19 +87,21 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     image_repository: str | None = None
     """Required unless `image_source` is set, and refused with it."""
 
-    image_source: ImageSource | None | Unset = UNSET
+    image_source: ImageSource | ImageSourceParam | None | Unset = UNSET
 
     image_tag: str | None = None
     """Required unless `image_source` is set, and refused with it."""
 
-    init_containers: list[InitContainerInput] | None = None
+    init_containers: t.Sequence[InitContainerInput | InitContainerInputParam] | None = (
+        None
+    )
     """Init containers, run to completion (in order) before the main
     container starts. Each inherits the app's resolved env and persistent
     volumes by default. Capped at 4 entries."""
 
-    metrics: ContainerAppMetrics | None | Unset = UNSET
+    metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET
 
-    persistence: list[PersistenceInput] | None = None
+    persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None = None
     """Persistent volumes attached to the container. Each entry is reconciled
     into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8
     entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
@@ -104,18 +111,18 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     """**Deprecated — use `ports`.** Written to the CR only when supplied, so
     a request that omits it leaves the field off the spec entirely."""
 
-    ports: list[ContainerAppPortInput] | None = None
+    ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam] | None = None
     """Ports the container listens on. When non-empty this replaces `port`.
     Only the primary port gets a public route; the others are reachable
     in-cluster through the app's Service."""
 
     replicas: int | None = None
 
-    resource_mode: ResourceMode | None | Unset = UNSET
+    resource_mode: ResourceMode | ResourceModeLiteral | None | Unset = UNSET
 
-    resource_tier: ResourceTier | None | Unset = UNSET
+    resource_tier: ResourceTier | ResourceTierLiteral | None | Unset = UNSET
 
-    secret_refs: list[SecretRefInput] | None = None
+    secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam] | None = None
 
     slug: str | None | Unset = UNSET
     """The app's identifier, unique in its environment, used in its URL and
@@ -125,4 +132,113 @@ class CreateContainerAppCrdRequestBody(BaseModel):
     already a valid slug is used as is."""
 
     tags: list[str] | None = None
+    """Tags shown on the app: at most 20, none blank, each at most 64 characters."""
+
+
+class _CreateContainerAppCrdRequestBodyParamRequired(t.TypedDict):
+    enabled: bool
+
+    name: str
+    """Display name shown in the console, at most 255 characters. Several apps
+    may share one; only `slug` is unique."""
+
+
+class CreateContainerAppCrdRequestBodyParam(
+    _CreateContainerAppCrdRequestBodyParamRequired, total=False
+):
+    """The JSON of :class:`CreateContainerAppCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
+
+    alert_on_sync_failure: bool | None
+    """With `image_source`: whether to create the default "Git sync failed"
+    alert rule. Absent means yes."""
+
+    args: list[str]
+    """Arguments passed to the main container's entrypoint. Empty (or omitted)
+    keeps the image's CMD."""
+
+    autoscaling: AutoscalingSpec | AutoscalingSpecParam | None
+
+    command: list[str]
+    """Entrypoint of the main container. Empty (or omitted) keeps the image's
+    ENTRYPOINT."""
+
+    custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam]
+    """Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
+    `DomainVerification` for the operator to provision a route + cert; otherwise
+    the per-domain status sits in `PendingVerification` until the user completes
+    ownership verification."""
+
+    custom_resources: CustomResourceInput | CustomResourceInputParam | None
+
+    description: str | None
+    """Free-text description, at most 1000 characters. A blank value is the
+    same as leaving it out."""
+
+    env: t.Sequence[EnvVarInput | EnvVarInputParam]
+
+    expose_to_internet: bool
+    """Whether to create internet-facing routes (platform host route and custom-domain
+    routes) for this app. Defaults to `false` — new apps are private by default.
+    When `false`, the operator keeps the ClusterIP Service so the app is still
+    reachable in-cluster. Set to `true` to opt into a public endpoint explicitly."""
+
+    file_mounts: t.Sequence[FileMountInput | FileMountInputParam]
+    """Files to mount into the container at startup. Each entry is either an
+    inline literal or a reference to a platform secret. Inline content is
+    hard-capped at 8 KiB per file and 32 KiB total across all entries —
+    file mounts are for small configs, not data."""
+
+    health_check_path: str | None
+
+    health_check_port: int | None
+
+    image_pull_secrets: list[str]
+    """Names of secrets from the secret store to use as image pull secrets."""
+
+    image_repository: str
+    """Required unless `image_source` is set, and refused with it."""
+
+    image_source: ImageSource | ImageSourceParam | None
+
+    image_tag: str
+    """Required unless `image_source` is set, and refused with it."""
+
+    init_containers: t.Sequence[InitContainerInput | InitContainerInputParam]
+    """Init containers, run to completion (in order) before the main
+    container starts. Each inherits the app's resolved env and persistent
+    volumes by default. Capped at 4 entries."""
+
+    metrics: ContainerAppMetrics | ContainerAppMetricsParam | None
+
+    persistence: t.Sequence[PersistenceInput | PersistenceInputParam]
+    """Persistent volumes attached to the container. Each entry is reconciled
+    into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8
+    entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
+    immutable after creation in v1 — volume expansion is not yet supported."""
+
+    port: int | None
+    """**Deprecated — use `ports`.** Written to the CR only when supplied, so
+    a request that omits it leaves the field off the spec entirely."""
+
+    ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam]
+    """Ports the container listens on. When non-empty this replaces `port`.
+    Only the primary port gets a public route; the others are reachable
+    in-cluster through the app's Service."""
+
+    replicas: int
+
+    resource_mode: ResourceMode | ResourceModeLiteral | None
+
+    resource_tier: ResourceTier | ResourceTierLiteral | None
+
+    secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam]
+
+    slug: str | None
+    """The app's identifier, unique in its environment, used in its URL and
+    Kubernetes resource names; it cannot change later. Lowercase letters,
+    digits and single hyphens, not starting or ending with a hyphen, at most
+    49 characters. Derived from `name` when omitted, so a `name` that is
+    already a valid slug is used as is."""
+
+    tags: list[str]
     """Tags shown on the app: at most 20, none blank, each at most 64 characters."""

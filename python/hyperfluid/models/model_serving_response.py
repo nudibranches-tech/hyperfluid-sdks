@@ -7,6 +7,7 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .decision_surface import DecisionSurface
     from .model_config import ModelConfig
     from .model_resources import ModelResources
     from .model_runtime import ModelRuntime
@@ -44,6 +45,10 @@ class ModelServingResponse(BaseModel):
 
     total_replicas: int
     """Total desired replicas"""
+
+    decision_surfaces: list[DecisionSurface] | None = None
+    """The decision surfaces this serving exposes, as published by the
+    operator (decision servings only; `None` otherwise)."""
 
     endpoint: str | None = None
     """OpenAI-compatible endpoint"""

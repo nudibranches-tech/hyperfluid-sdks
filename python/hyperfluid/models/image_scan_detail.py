@@ -40,11 +40,17 @@ class ImageScanDetail(BaseModel):
 
     trigger: WorkloadScanTrigger
 
+    cvss_max: float | None = None
+    """Highest CVSS score among the stored findings."""
+
     error: str | None = None
 
     findings: list[Finding] | None = None
 
     scanned_at: datetime | None = None
+
+    scanner: str | None = None
+    """`trivy` | `grype` — the backend of the last scan (ADR-0055 §4)."""
 
     scanner_version: str | None = None
 

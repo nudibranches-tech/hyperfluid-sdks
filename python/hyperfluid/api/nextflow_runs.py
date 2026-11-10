@@ -36,6 +36,9 @@ from .nextflow_runs_tasks import (
     NextflowRunsTasksWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncNextflowRuns(ApiBaseAsync):
     """Nextflow runs API, for asyncio."""

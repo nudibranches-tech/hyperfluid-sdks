@@ -14,7 +14,13 @@ class SecurityPolicy(StrEnum):
     `org override ?? platform default ?? built-in default`."""
 
     CONTAINER_APPS_GIT_AUTO_SYNC = "container_apps_git_auto_sync"
+    CONTAINER_APPS_COMMAND_OVERRIDE = "container_apps_command_override"
+    INVITATION_LINKS = "invitation_links"
 
 
-SecurityPolicyLiteral: t.TypeAlias = t.Literal["container_apps_git_auto_sync"]
+SecurityPolicyLiteral: t.TypeAlias = t.Literal[
+    "container_apps_git_auto_sync",
+    "container_apps_command_override",
+    "invitation_links",
+]
 """The values of :class:`SecurityPolicy`, which arguments take as plain strings too."""

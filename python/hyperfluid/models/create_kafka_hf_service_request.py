@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
@@ -31,3 +32,33 @@ class CreateKafkaHfServiceRequest(BaseModel):
     schema_registry_enabled: bool | None = None
 
     storage_size_gb: int | None = None
+
+
+class _CreateKafkaHfServiceRequestParamRequired(t.TypedDict):
+    name: str
+
+
+class CreateKafkaHfServiceRequestParam(
+    _CreateKafkaHfServiceRequestParamRequired, total=False
+):
+    """The JSON of :class:`CreateKafkaHfServiceRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    broker_replicas: int
+
+    cpu_limit: str | None
+
+    cpu_request: str | None
+
+    description: str
+
+    memory_limit: str | None
+
+    memory_request: str | None
+
+    min_insync_replicas: int
+
+    replication_factor: int
+
+    schema_registry_enabled: bool
+
+    storage_size_gb: int

@@ -26,6 +26,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncAirflowConnections(ApiBaseAsync):
     """Airflow connections API, for asyncio."""
@@ -115,9 +118,7 @@ class AsyncAirflowConnections(ApiBaseAsync):
                         catalog=catalog,
                         conn_id=conn_id,
                         managed_postgresql_ref=managed_postgresql_ref,
-                        permission_level=t.cast(
-                            "PermissionLevel | None | Unset", permission_level
-                        ),
+                        permission_level=permission_level,
                         trino_ref=trino_ref,
                     ),
                     CreateAirflowConnectionRequest,
@@ -252,9 +253,7 @@ class AsyncAirflowConnections(ApiBaseAsync):
                         bucket_ref=bucket_ref,
                         catalog=catalog,
                         managed_postgresql_ref=managed_postgresql_ref,
-                        permission_level=t.cast(
-                            "PermissionLevel | None | Unset", permission_level
-                        ),
+                        permission_level=permission_level,
                         takeover_challenge=takeover_challenge,
                         trino_ref=trino_ref,
                     ),
@@ -444,9 +443,7 @@ class AirflowConnections(ApiBaseSync):
                         catalog=catalog,
                         conn_id=conn_id,
                         managed_postgresql_ref=managed_postgresql_ref,
-                        permission_level=t.cast(
-                            "PermissionLevel | None | Unset", permission_level
-                        ),
+                        permission_level=permission_level,
                         trino_ref=trino_ref,
                     ),
                     CreateAirflowConnectionRequest,
@@ -581,9 +578,7 @@ class AirflowConnections(ApiBaseSync):
                         bucket_ref=bucket_ref,
                         catalog=catalog,
                         managed_postgresql_ref=managed_postgresql_ref,
-                        permission_level=t.cast(
-                            "PermissionLevel | None | Unset", permission_level
-                        ),
+                        permission_level=permission_level,
                         takeover_challenge=takeover_challenge,
                         trino_ref=trino_ref,
                     ),

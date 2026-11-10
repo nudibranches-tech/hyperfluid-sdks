@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import BaseModel
 
@@ -14,6 +15,14 @@ class SqlCopilotRepairContext(BaseModel):
     generation fails `TinyQueryService::validate_sql` — there is no
     user-facing "fix it" trigger yet, unlike the dashboards copilot's repair
     mode, but the shape mirrors it so one is a small addition later."""
+
+    error: str
+
+    sql: str
+
+
+class SqlCopilotRepairContextParam(t.TypedDict):
+    """The JSON of :class:`SqlCopilotRepairContext` as a dict, keyed by its JSON names: methods take either."""
 
     error: str
 

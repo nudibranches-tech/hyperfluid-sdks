@@ -11,7 +11,7 @@ class TokenUsageTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"input_tokens":-9007199254740993,"model":"sample","output_tokens":-9007199254740993,"request_count":9007199254740993}]',
+            '[{"decisions":-9007199254740993,"input_tokens":9007199254740993,"model":"sample","output_tokens":9007199254740993,"request_count":-9007199254740993}]',
         )
         call(
             client.token_usage.list_by_model,
@@ -28,7 +28,7 @@ class TokenUsageTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '[{"input_tokens":-9007199254740993,"output_tokens":9007199254740993,"principal_id":"sample","principal_type":"sample","request_count":-9007199254740993}]',
+            '[{"decisions":-9007199254740993,"input_tokens":9007199254740993,"output_tokens":-9007199254740993,"principal_id":"sample","principal_type":"sample","request_count":9007199254740993}]',
         )
         call(
             client.token_usage.list_by_principal,
@@ -43,10 +43,11 @@ class TokenUsageTest(unittest.TestCase):
 
     def test_retrieve_report(self) -> None:
         client, requests = mock(200, "application/octet-stream", "sample")
-        call(
+        with call(
             client.token_usage.retrieve_report,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
-        )
+        ) as response:
+            self.assertEqual(response.read(), b"sample")
         self.assertEqual(
             requests,
             [
@@ -58,7 +59,7 @@ class TokenUsageTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"input_tokens":-9007199254740993,"output_tokens":9007199254740993,"request_count":-9007199254740993,"total_tokens":9007199254740993}',
+            '{"decisions":-9007199254740993,"input_tokens":9007199254740993,"output_tokens":-9007199254740993,"request_count":9007199254740993,"total_tokens":-9007199254740993}',
         )
         call(
             client.token_usage.retrieve_summary,

@@ -38,6 +38,21 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        AutoscalingSpecParam,
+        ContainerAppMetricsParam,
+        ContainerAppPortInputParam,
+        CustomDomainInputParam,
+        CustomResourceInputParam,
+        EnvVarInputParam,
+        FileMountInputParam,
+        ImageSourceParam,
+        InitContainerInputParam,
+        PersistenceInputParam,
+        SecretRefInputParam,
+    )
+
 
 class AsyncContainerAppsCrd(ApiBaseAsync):
     """Container apps crd API, for asyncio."""
@@ -121,34 +136,49 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         *,
         alert_on_sync_failure: bool | None | Unset = UNSET,
         args: list[str] | None | Unset = UNSET,
-        autoscaling: AutoscalingSpec | None | Unset = UNSET,
+        autoscaling: AutoscalingSpec | AutoscalingSpecParam | None | Unset = UNSET,
         clear_autoscaling: bool | None | Unset = UNSET,
         clear_health_check: bool | None | Unset = UNSET,
         clear_metrics: bool | None | Unset = UNSET,
         command: list[str] | None | Unset = UNSET,
         confirm_volume_deletion: bool | None | Unset = UNSET,
-        custom_domains: list[CustomDomainInput] | None | Unset = UNSET,
-        custom_resources: CustomResourceInput | None | Unset = UNSET,
+        custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam]
+        | None
+        | Unset = UNSET,
+        custom_resources: CustomResourceInput
+        | CustomResourceInputParam
+        | None
+        | Unset = UNSET,
         enabled: bool | None | Unset = UNSET,
-        env: list[EnvVarInput] | None | Unset = UNSET,
+        env: t.Sequence[EnvVarInput | EnvVarInputParam] | None | Unset = UNSET,
         expose_to_internet: bool | None | Unset = UNSET,
-        file_mounts: list[FileMountInput] | None | Unset = UNSET,
+        file_mounts: t.Sequence[FileMountInput | FileMountInputParam]
+        | None
+        | Unset = UNSET,
         health_check_path: str | None | Unset = UNSET,
         health_check_port: int | None | Unset = UNSET,
         image_pull_secrets: list[str] | None | Unset = UNSET,
         image_repository: str | None | Unset = UNSET,
-        image_source: ImageSource | None | Unset = UNSET,
+        image_source: ImageSource | ImageSourceParam | None | Unset = UNSET,
         image_tag: str | None | Unset = UNSET,
-        init_containers: list[InitContainerInput] | None | Unset = UNSET,
-        metrics: ContainerAppMetrics | None | Unset = UNSET,
-        persistence: list[PersistenceInput] | None | Unset = UNSET,
+        init_containers: t.Sequence[InitContainerInput | InitContainerInputParam]
+        | None
+        | Unset = UNSET,
+        metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET,
+        persistence: t.Sequence[PersistenceInput | PersistenceInputParam]
+        | None
+        | Unset = UNSET,
         port: int | None | Unset = UNSET,
-        ports: list[ContainerAppPortInput] | None | Unset = UNSET,
+        ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam]
+        | None
+        | Unset = UNSET,
         replicas: int | None | Unset = UNSET,
         resource_mode: ResourceMode | ResourceModeLiteral | None | Unset = UNSET,
         resource_tier: ResourceTier | ResourceTierLiteral | None | Unset = UNSET,
         resource_version: str | None | Unset = UNSET,
-        secret_refs: list[SecretRefInput] | None | Unset = UNSET,
+        secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam]
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -214,12 +244,8 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         port=port,
                         ports=ports,
                         replicas=replicas,
-                        resource_mode=t.cast(
-                            "ResourceMode | None | Unset", resource_mode
-                        ),
-                        resource_tier=t.cast(
-                            "ResourceTier | None | Unset", resource_tier
-                        ),
+                        resource_mode=resource_mode,
+                        resource_tier=resource_tier,
                         resource_version=resource_version,
                         secret_refs=secret_refs,
                     ),
@@ -278,29 +304,35 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
         name: str,
         alert_on_sync_failure: bool | None | Unset = UNSET,
         args: list[str] | None = None,
-        autoscaling: AutoscalingSpec | None | Unset = UNSET,
+        autoscaling: AutoscalingSpec | AutoscalingSpecParam | None | Unset = UNSET,
         command: list[str] | None = None,
-        custom_domains: list[CustomDomainInput] | None = None,
-        custom_resources: CustomResourceInput | None | Unset = UNSET,
+        custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam]
+        | None = None,
+        custom_resources: CustomResourceInput
+        | CustomResourceInputParam
+        | None
+        | Unset = UNSET,
         description: str | None | Unset = UNSET,
-        env: list[EnvVarInput] | None = None,
+        env: t.Sequence[EnvVarInput | EnvVarInputParam] | None = None,
         expose_to_internet: bool | None = None,
-        file_mounts: list[FileMountInput] | None = None,
+        file_mounts: t.Sequence[FileMountInput | FileMountInputParam] | None = None,
         health_check_path: str | None | Unset = UNSET,
         health_check_port: int | None | Unset = UNSET,
         image_pull_secrets: list[str] | None = None,
         image_repository: str | None = None,
-        image_source: ImageSource | None | Unset = UNSET,
+        image_source: ImageSource | ImageSourceParam | None | Unset = UNSET,
         image_tag: str | None = None,
-        init_containers: list[InitContainerInput] | None = None,
-        metrics: ContainerAppMetrics | None | Unset = UNSET,
-        persistence: list[PersistenceInput] | None = None,
+        init_containers: t.Sequence[InitContainerInput | InitContainerInputParam]
+        | None = None,
+        metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET,
+        persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None = None,
         port: int | None | Unset = UNSET,
-        ports: list[ContainerAppPortInput] | None = None,
+        ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam]
+        | None = None,
         replicas: int | None = None,
         resource_mode: ResourceMode | ResourceModeLiteral | None | Unset = UNSET,
         resource_tier: ResourceTier | ResourceTierLiteral | None | Unset = UNSET,
-        secret_refs: list[SecretRefInput] | None = None,
+        secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam] | None = None,
         slug: str | None | Unset = UNSET,
         tags: list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -366,12 +398,8 @@ class AsyncContainerAppsCrd(ApiBaseAsync):
                         port=port,
                         ports=ports,
                         replicas=replicas,
-                        resource_mode=t.cast(
-                            "ResourceMode | None | Unset", resource_mode
-                        ),
-                        resource_tier=t.cast(
-                            "ResourceTier | None | Unset", resource_tier
-                        ),
+                        resource_mode=resource_mode,
+                        resource_tier=resource_tier,
                         secret_refs=secret_refs,
                         slug=slug,
                         tags=tags,
@@ -483,34 +511,49 @@ class ContainerAppsCrd(ApiBaseSync):
         *,
         alert_on_sync_failure: bool | None | Unset = UNSET,
         args: list[str] | None | Unset = UNSET,
-        autoscaling: AutoscalingSpec | None | Unset = UNSET,
+        autoscaling: AutoscalingSpec | AutoscalingSpecParam | None | Unset = UNSET,
         clear_autoscaling: bool | None | Unset = UNSET,
         clear_health_check: bool | None | Unset = UNSET,
         clear_metrics: bool | None | Unset = UNSET,
         command: list[str] | None | Unset = UNSET,
         confirm_volume_deletion: bool | None | Unset = UNSET,
-        custom_domains: list[CustomDomainInput] | None | Unset = UNSET,
-        custom_resources: CustomResourceInput | None | Unset = UNSET,
+        custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam]
+        | None
+        | Unset = UNSET,
+        custom_resources: CustomResourceInput
+        | CustomResourceInputParam
+        | None
+        | Unset = UNSET,
         enabled: bool | None | Unset = UNSET,
-        env: list[EnvVarInput] | None | Unset = UNSET,
+        env: t.Sequence[EnvVarInput | EnvVarInputParam] | None | Unset = UNSET,
         expose_to_internet: bool | None | Unset = UNSET,
-        file_mounts: list[FileMountInput] | None | Unset = UNSET,
+        file_mounts: t.Sequence[FileMountInput | FileMountInputParam]
+        | None
+        | Unset = UNSET,
         health_check_path: str | None | Unset = UNSET,
         health_check_port: int | None | Unset = UNSET,
         image_pull_secrets: list[str] | None | Unset = UNSET,
         image_repository: str | None | Unset = UNSET,
-        image_source: ImageSource | None | Unset = UNSET,
+        image_source: ImageSource | ImageSourceParam | None | Unset = UNSET,
         image_tag: str | None | Unset = UNSET,
-        init_containers: list[InitContainerInput] | None | Unset = UNSET,
-        metrics: ContainerAppMetrics | None | Unset = UNSET,
-        persistence: list[PersistenceInput] | None | Unset = UNSET,
+        init_containers: t.Sequence[InitContainerInput | InitContainerInputParam]
+        | None
+        | Unset = UNSET,
+        metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET,
+        persistence: t.Sequence[PersistenceInput | PersistenceInputParam]
+        | None
+        | Unset = UNSET,
         port: int | None | Unset = UNSET,
-        ports: list[ContainerAppPortInput] | None | Unset = UNSET,
+        ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam]
+        | None
+        | Unset = UNSET,
         replicas: int | None | Unset = UNSET,
         resource_mode: ResourceMode | ResourceModeLiteral | None | Unset = UNSET,
         resource_tier: ResourceTier | ResourceTierLiteral | None | Unset = UNSET,
         resource_version: str | None | Unset = UNSET,
-        secret_refs: list[SecretRefInput] | None | Unset = UNSET,
+        secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam]
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -576,12 +619,8 @@ class ContainerAppsCrd(ApiBaseSync):
                         port=port,
                         ports=ports,
                         replicas=replicas,
-                        resource_mode=t.cast(
-                            "ResourceMode | None | Unset", resource_mode
-                        ),
-                        resource_tier=t.cast(
-                            "ResourceTier | None | Unset", resource_tier
-                        ),
+                        resource_mode=resource_mode,
+                        resource_tier=resource_tier,
                         resource_version=resource_version,
                         secret_refs=secret_refs,
                     ),
@@ -640,29 +679,35 @@ class ContainerAppsCrd(ApiBaseSync):
         name: str,
         alert_on_sync_failure: bool | None | Unset = UNSET,
         args: list[str] | None = None,
-        autoscaling: AutoscalingSpec | None | Unset = UNSET,
+        autoscaling: AutoscalingSpec | AutoscalingSpecParam | None | Unset = UNSET,
         command: list[str] | None = None,
-        custom_domains: list[CustomDomainInput] | None = None,
-        custom_resources: CustomResourceInput | None | Unset = UNSET,
+        custom_domains: t.Sequence[CustomDomainInput | CustomDomainInputParam]
+        | None = None,
+        custom_resources: CustomResourceInput
+        | CustomResourceInputParam
+        | None
+        | Unset = UNSET,
         description: str | None | Unset = UNSET,
-        env: list[EnvVarInput] | None = None,
+        env: t.Sequence[EnvVarInput | EnvVarInputParam] | None = None,
         expose_to_internet: bool | None = None,
-        file_mounts: list[FileMountInput] | None = None,
+        file_mounts: t.Sequence[FileMountInput | FileMountInputParam] | None = None,
         health_check_path: str | None | Unset = UNSET,
         health_check_port: int | None | Unset = UNSET,
         image_pull_secrets: list[str] | None = None,
         image_repository: str | None = None,
-        image_source: ImageSource | None | Unset = UNSET,
+        image_source: ImageSource | ImageSourceParam | None | Unset = UNSET,
         image_tag: str | None = None,
-        init_containers: list[InitContainerInput] | None = None,
-        metrics: ContainerAppMetrics | None | Unset = UNSET,
-        persistence: list[PersistenceInput] | None = None,
+        init_containers: t.Sequence[InitContainerInput | InitContainerInputParam]
+        | None = None,
+        metrics: ContainerAppMetrics | ContainerAppMetricsParam | None | Unset = UNSET,
+        persistence: t.Sequence[PersistenceInput | PersistenceInputParam] | None = None,
         port: int | None | Unset = UNSET,
-        ports: list[ContainerAppPortInput] | None = None,
+        ports: t.Sequence[ContainerAppPortInput | ContainerAppPortInputParam]
+        | None = None,
         replicas: int | None = None,
         resource_mode: ResourceMode | ResourceModeLiteral | None | Unset = UNSET,
         resource_tier: ResourceTier | ResourceTierLiteral | None | Unset = UNSET,
-        secret_refs: list[SecretRefInput] | None = None,
+        secret_refs: t.Sequence[SecretRefInput | SecretRefInputParam] | None = None,
         slug: str | None | Unset = UNSET,
         tags: list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -728,12 +773,8 @@ class ContainerAppsCrd(ApiBaseSync):
                         port=port,
                         ports=ports,
                         replicas=replicas,
-                        resource_mode=t.cast(
-                            "ResourceMode | None | Unset", resource_mode
-                        ),
-                        resource_tier=t.cast(
-                            "ResourceTier | None | Unset", resource_tier
-                        ),
+                        resource_mode=resource_mode,
+                        resource_tier=resource_tier,
                         secret_refs=secret_refs,
                         slug=slug,
                         tags=tags,

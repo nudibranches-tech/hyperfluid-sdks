@@ -9,6 +9,7 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
+    AppInstanceCustomDomain,
     AppInstanceResponse,
     CreateAppInstanceCrdRequestBody,
     PatchAppInstanceRequestBody,
@@ -23,6 +24,11 @@ from .common import (
     decode_response,
     encode_path_param,
 )
+
+if t.TYPE_CHECKING:
+    from ..models import (
+        AppInstanceCustomDomainParam,
+    )
 
 
 class AsyncAppInstances(ApiBaseAsync):
@@ -77,6 +83,10 @@ class AsyncAppInstances(ApiBaseAsync):
         slug: str,
         template_name: str,
         template_version: str,
+        custom_domains: t.Sequence[
+            AppInstanceCustomDomain | AppInstanceCustomDomainParam
+        ]
+        | None = None,
         parameters: t.Any = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -86,6 +96,7 @@ class AsyncAppInstances(ApiBaseAsync):
     ) -> AppInstanceResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/crd`.
 
+        :param custom_domains: Custom domains to attach at install time, each to the template's public ContainerApp (a `ContainerApp` component declaring `network.host`) it names. Optional, at most 8.  An initial value: the operator adds them once, after which each app's Network tab owns its list. Each must be covered by a verified domain (Organization → Domains) and not be used by another app, exactly as on the Network tab.
         :param parameters: Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`. Validation against the declared parameter schema happens in the operator.
         :param slug: DNS-1123 slug — also the CRD object name in the org namespace, and the initial display name (override later via `PATCH .../app-instances/{slug}`).
         :param template_name: Name of the `AppTemplate` to instantiate.
@@ -104,6 +115,7 @@ class AsyncAppInstances(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     CreateAppInstanceCrdRequestBody(
+                        custom_domains=custom_domains,
                         parameters=parameters,
                         slug=slug,
                         template_name=template_name,
@@ -312,6 +324,10 @@ class AppInstances(ApiBaseSync):
         slug: str,
         template_name: str,
         template_version: str,
+        custom_domains: t.Sequence[
+            AppInstanceCustomDomain | AppInstanceCustomDomainParam
+        ]
+        | None = None,
         parameters: t.Any = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -321,6 +337,7 @@ class AppInstances(ApiBaseSync):
     ) -> AppInstanceResponse:
         """`POST /api/v1/organizations/{organization_id}/harbors/{harbor_id}/app-instances/crd`.
 
+        :param custom_domains: Custom domains to attach at install time, each to the template's public ContainerApp (a `ContainerApp` component declaring `network.host`) it names. Optional, at most 8.  An initial value: the operator adds them once, after which each app's Network tab owns its list. Each must be covered by a verified domain (Organization → Domains) and not be used by another app, exactly as on the Network tab.
         :param parameters: Concrete parameter values. Keys must match `AppTemplate.spec.parameters[*].name`. Validation against the declared parameter schema happens in the operator.
         :param slug: DNS-1123 slug — also the CRD object name in the org namespace, and the initial display name (override later via `PATCH .../app-instances/{slug}`).
         :param template_name: Name of the `AppTemplate` to instantiate.
@@ -339,6 +356,7 @@ class AppInstances(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     CreateAppInstanceCrdRequestBody(
+                        custom_domains=custom_domains,
                         parameters=parameters,
                         slug=slug,
                         template_name=template_name,

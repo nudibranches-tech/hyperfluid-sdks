@@ -10,6 +10,10 @@ from ..serialization import BaseModel
 class UsageSummary(BaseModel):
     """Aggregate token totals for a query window."""
 
+    decisions: int
+    """Decisions answered in the window: one per question of a successful
+    decision request."""
+
     input_tokens: int
 
     output_tokens: int

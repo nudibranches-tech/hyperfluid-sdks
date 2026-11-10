@@ -46,4 +46,8 @@ class BackupTargetResponse(BaseModel):
 
     description: str | None = None
 
+    required_retention_days: int | None = None
+    """Set only on the platform's external target: the retention its operating
+    party must configure there (Object Lock). Required, not verified."""
+
     secret_access_key_secret_name: str | None = None

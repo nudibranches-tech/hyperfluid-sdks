@@ -23,6 +23,7 @@ class ResourceKind(StrEnum):
     TRINO = "trino"
     KAFKA = "kafka"
     HF_KEY_VALUE_CACHE = "hf_key_value_cache"
+    HF_RABBITMQ = "hf_rabbitmq"
     DEV_WORKSTATION = "dev_workstation"
     GITHUB_RUNNER_POOL = "github_runner_pool"
     SCHEDULED_QUERY = "scheduled_query"
@@ -35,6 +36,7 @@ ResourceKindLiteral: t.TypeAlias = t.Literal[
     "trino",
     "kafka",
     "hf_key_value_cache",
+    "hf_rabbitmq",
     "dev_workstation",
     "github_runner_pool",
     "scheduled_query",

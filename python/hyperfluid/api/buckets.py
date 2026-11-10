@@ -49,6 +49,12 @@ from .common import (
     serialize_query_params,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        CompletedPartInfoParam,
+        DedupingStrategyParam,
+    )
+
 
 class AsyncBuckets(ApiBaseAsync):
     """Buckets API, for asyncio."""
@@ -334,7 +340,10 @@ class AsyncBuckets(ApiBaseAsync):
         *,
         destination_bucket_name: str,
         file_path: str,
-        deduping_strategy: DedupingStrategy | None | Unset = UNSET,
+        deduping_strategy: DedupingStrategy
+        | DedupingStrategyParam
+        | None
+        | Unset = UNSET,
         prefix: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -429,7 +438,7 @@ class AsyncBuckets(ApiBaseAsync):
         *,
         bucket: str,
         key: str,
-        parts: builtins.list[CompletedPartInfo],
+        parts: t.Sequence[CompletedPartInfo | CompletedPartInfoParam],
         upload_id: str,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -889,7 +898,10 @@ class Buckets(ApiBaseSync):
         *,
         destination_bucket_name: str,
         file_path: str,
-        deduping_strategy: DedupingStrategy | None | Unset = UNSET,
+        deduping_strategy: DedupingStrategy
+        | DedupingStrategyParam
+        | None
+        | Unset = UNSET,
         prefix: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -984,7 +996,7 @@ class Buckets(ApiBaseSync):
         *,
         bucket: str,
         key: str,
-        parts: builtins.list[CompletedPartInfo],
+        parts: t.Sequence[CompletedPartInfo | CompletedPartInfoParam],
         upload_id: str,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,

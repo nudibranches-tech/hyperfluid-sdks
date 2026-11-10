@@ -35,6 +35,11 @@ from .dev_workstations_agent_chat_sessions_messages import (
     DevWorkstationsAgentChatSessionsMessagesWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        SessionWorkspaceRequestParam,
+    )
+
 
 class AsyncDevWorkstationsAgentChatSessions(ApiBaseAsync):
     """Dev workstations agent chat sessions API, for asyncio."""
@@ -86,7 +91,10 @@ class AsyncDevWorkstationsAgentChatSessions(ApiBaseAsync):
         id: UUID,
         *,
         catalog_id: str,
-        workspace: SessionWorkspaceRequest | None | Unset = UNSET,
+        workspace: SessionWorkspaceRequest
+        | SessionWorkspaceRequestParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -244,7 +252,7 @@ class AsyncDevWorkstationsAgentChatSessions(ApiBaseAsync):
                 json_body=to_json_value(
                     PermissionReplyRequest(
                         message=message,
-                        reply=t.cast("PermissionReply", reply),
+                        reply=reply,
                     ),
                     PermissionReplyRequest,
                 ),
@@ -328,7 +336,10 @@ class DevWorkstationsAgentChatSessions(ApiBaseSync):
         id: UUID,
         *,
         catalog_id: str,
-        workspace: SessionWorkspaceRequest | None | Unset = UNSET,
+        workspace: SessionWorkspaceRequest
+        | SessionWorkspaceRequestParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -486,7 +497,7 @@ class DevWorkstationsAgentChatSessions(ApiBaseSync):
                 json_body=to_json_value(
                     PermissionReplyRequest(
                         message=message,
-                        reply=t.cast("PermissionReply", reply),
+                        reply=reply,
                     ),
                     PermissionReplyRequest,
                 ),

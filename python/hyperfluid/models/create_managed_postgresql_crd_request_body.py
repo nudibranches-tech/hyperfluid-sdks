@@ -8,12 +8,13 @@ from uuid import UUID
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .backup_policy import BackupPolicy
-    from .configuration_model import ConfigurationModel
-    from .engine import Engine
-    from .node_tier import NodeTier
-    from .pitr_request import PitrRequest
-    from .restore_from_backup import RestoreFromBackup
+    from .backup_placement import BackupPlacement, BackupPlacementLiteral
+    from .backup_policy import BackupPolicy, BackupPolicyLiteral
+    from .configuration_model import ConfigurationModel, ConfigurationModelLiteral
+    from .engine import Engine, EngineLiteral
+    from .node_tier import NodeTier, NodeTierLiteral
+    from .pitr_request import PitrRequest, PitrRequestParam
+    from .restore_from_backup import RestoreFromBackup, RestoreFromBackupParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -27,30 +28,32 @@ class CreateManagedPostgresqlCrdRequestBody(BaseModel):
     name: str
     """Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen."""
 
-    backup_policy: BackupPolicy | None = None
+    backup_placement: BackupPlacement | BackupPlacementLiteral | None | Unset = UNSET
+
+    backup_policy: BackupPolicy | BackupPolicyLiteral | None | Unset = UNSET
 
     backup_target_id: UUID | None | Unset = UNSET
     """BackupTarget to use for on-demand and scheduled backups. Required when
     `backup_policy` is `automated`. Optional for `manual`, where it enables
     on-demand backups (target only, no schedule)."""
 
-    configuration: ConfigurationModel | None = None
+    configuration: ConfigurationModel | ConfigurationModelLiteral | None = None
 
     description: str | None | Unset = UNSET
     """Optional description for this database instance"""
 
-    engine: Engine | None = None
+    engine: Engine | EngineLiteral | None = None
 
     expose_to_internet: bool | None = None
     """When true, the operator creates an external NodePort Service and publishes
     the endpoint. Defaults to false — clusters are private (in-cluster only)
     unless explicitly opted in."""
 
-    node_tier: NodeTier | None = None
+    node_tier: NodeTier | NodeTierLiteral | None = None
 
-    pitr: PitrRequest | None | Unset = UNSET
+    pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET
 
-    restore: RestoreFromBackup | None | Unset = UNSET
+    restore: RestoreFromBackup | RestoreFromBackupParam | None | Unset = UNSET
 
     storage_capacity: int | None = None
     """Storage capacity in GB (1-30)"""
@@ -59,4 +62,55 @@ class CreateManagedPostgresqlCrdRequestBody(BaseModel):
     """User-defined tags"""
 
     version: str | None = None
-    """PostgreSQL major version (e.g. "17")"""
+    """PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life."""
+
+
+class _CreateManagedPostgresqlCrdRequestBodyParamRequired(t.TypedDict):
+    database_name: str
+    """Name of the application database to create inside the PostgreSQL cluster.
+    Must be a valid PostgreSQL identifier: lowercase letters, digits, and underscores only; must start with a letter or underscore."""
+
+    name: str
+    """Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen."""
+
+
+class CreateManagedPostgresqlCrdRequestBodyParam(
+    _CreateManagedPostgresqlCrdRequestBodyParamRequired, total=False
+):
+    """The JSON of :class:`CreateManagedPostgresqlCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
+
+    backup_placement: BackupPlacement | BackupPlacementLiteral | None
+
+    backup_policy: BackupPolicy | BackupPolicyLiteral | None
+
+    backup_target_id: UUID | None
+    """BackupTarget to use for on-demand and scheduled backups. Required when
+    `backup_policy` is `automated`. Optional for `manual`, where it enables
+    on-demand backups (target only, no schedule)."""
+
+    configuration: ConfigurationModel | ConfigurationModelLiteral
+
+    description: str | None
+    """Optional description for this database instance"""
+
+    engine: Engine | EngineLiteral
+
+    expose_to_internet: bool
+    """When true, the operator creates an external NodePort Service and publishes
+    the endpoint. Defaults to false — clusters are private (in-cluster only)
+    unless explicitly opted in."""
+
+    node_tier: NodeTier | NodeTierLiteral
+
+    pitr: PitrRequest | PitrRequestParam | None
+
+    restore: RestoreFromBackup | RestoreFromBackupParam | None
+
+    storage_capacity: int
+    """Storage capacity in GB (1-30)"""
+
+    tags: list[str]
+    """User-defined tags"""
+
+    version: str
+    """PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life."""

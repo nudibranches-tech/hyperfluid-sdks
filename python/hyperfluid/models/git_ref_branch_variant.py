@@ -14,3 +14,11 @@ class GitRefBranchVariant(BaseModel):
     name: str
 
     type: t.Literal["Branch"] = "Branch"
+
+
+class GitRefBranchVariantParam(t.TypedDict):
+    """The JSON of :class:`GitRefBranchVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    name: str
+
+    type: t.Literal["Branch"]

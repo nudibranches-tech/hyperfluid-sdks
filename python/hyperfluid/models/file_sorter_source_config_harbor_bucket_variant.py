@@ -5,7 +5,7 @@ import dataclasses
 import typing as t
 from uuid import UUID
 
-from ..serialization import UNSET, BaseModel, Unset
+from ..serialization import BaseModel
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -20,5 +20,24 @@ class FileSorterSourceConfigHarborBucketVariant(BaseModel):
 
     type: t.Literal["harbor_bucket"] = "harbor_bucket"
 
-    folder_prefix: str | None | Unset = UNSET
+    folder_prefix: str | None = None
+    """Optional folder prefix within the bucket"""
+
+
+class _FileSorterSourceConfigHarborBucketVariantParamRequired(t.TypedDict):
+    bucket_name: str
+    """HFBucket CRD name (must be Ready)"""
+
+    harbor_id: UUID
+    """Harbor UUID that owns the bucket"""
+
+    type: t.Literal["harbor_bucket"]
+
+
+class FileSorterSourceConfigHarborBucketVariantParam(
+    _FileSorterSourceConfigHarborBucketVariantParamRequired, total=False
+):
+    """The JSON of :class:`FileSorterSourceConfigHarborBucketVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    folder_prefix: str | None
     """Optional folder prefix within the bucket"""

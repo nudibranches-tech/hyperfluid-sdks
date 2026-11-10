@@ -5,11 +5,11 @@ import dataclasses
 import typing as t
 from uuid import UUID
 
-from ..serialization import UNSET, BaseModel, Unset
+from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
-    from .widget_chart import WidgetChart
-    from .widget_layout import WidgetLayout
+    from .widget_chart import WidgetChart, WidgetChartParam
+    from .widget_layout import WidgetLayout, WidgetLayoutParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -34,19 +34,50 @@ class DashboardWidget(BaseModel):
 
     title: str
 
-    container_app_id: UUID | None | Unset = UNSET
+    container_app_id: UUID | None = None
     """Metrics source: the Container App whose custom metrics the widget
     charts. Must belong to the dashboard's organization and Harbor."""
 
-    data_dock_id: UUID | None | Unset = UNSET
+    data_dock_id: UUID | None = None
     """SQL source: the Data Dock the widget's SQL runs against (via Bifrost,
     as the viewer). Absent on metrics and text widgets."""
 
-    promql: str | None | Unset = UNSET
+    promql: str | None = None
     """Metrics source: a PromQL expression (at most 2000 characters), confined
     server-side to the app's own series."""
 
     sql: str | None = None
+    """SQL source: a single SELECT statement (Trino SQL). Validated at save AND
+    at execution — the widget of a shared dashboard must never run writes.
+    Empty on metrics and text widgets."""
+
+
+class _DashboardWidgetParamRequired(t.TypedDict):
+    chart: WidgetChart | WidgetChartParam
+
+    id: UUID
+
+    layout: WidgetLayout | WidgetLayoutParam
+
+    title: str
+
+
+class DashboardWidgetParam(_DashboardWidgetParamRequired, total=False):
+    """The JSON of :class:`DashboardWidget` as a dict, keyed by its JSON names: methods take either."""
+
+    container_app_id: UUID | None
+    """Metrics source: the Container App whose custom metrics the widget
+    charts. Must belong to the dashboard's organization and Harbor."""
+
+    data_dock_id: UUID | None
+    """SQL source: the Data Dock the widget's SQL runs against (via Bifrost,
+    as the viewer). Absent on metrics and text widgets."""
+
+    promql: str | None
+    """Metrics source: a PromQL expression (at most 2000 characters), confined
+    server-side to the app's own series."""
+
+    sql: str
     """SQL source: a single SELECT statement (Trino SQL). Validated at save AND
     at execution — the widget of a shared dashboard must never run writes.
     Empty on metrics and text widgets."""

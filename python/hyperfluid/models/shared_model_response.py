@@ -7,6 +7,7 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .decision_surface import DecisionSurface
     from .model_protocol import ModelProtocol
 
 
@@ -51,6 +52,19 @@ class SharedModelResponse(BaseModel):
 
     context_tokens: int | None = None
     """Flavor-only: the active target's served context window."""
+
+    decision_price_micro_credits: int | None = None
+    """Price of one decision in micro-credits, as the gateway bills it: the
+    serving's own price, else the gateway default for a decision model. A
+    decision flavor carries its active target's. `null` when no decision
+    price applies to the row."""
+
+    decision_surfaces: list[DecisionSurface] | None = None
+    """Decision surfaces the serving declares (`systemone`, `chat-logprobs`,
+    `score`); a decision flavor carries its active target's. Empty for a
+    model that declares none — a generation model still answers decisions
+    through `chat-logprobs` without declaring it. `serde(default)` so a
+    gateway that predates decision models parses as "none declared"."""
 
     endpoint: str | None = None
     """Endpoint URL"""

@@ -20,7 +20,9 @@ from ..models import (
     SavedQueriesPage,
     SavedQuery,
     SavedQuerySort,
+    SavedQuerySortLiteral,
     SortDir,
+    SortDirLiteral,
     SqlCopilotRepairContext,
     SqlCopilotRequest,
     SqlCopilotResponse,
@@ -49,6 +51,11 @@ from .common import (
     encode_path_param,
     serialize_query_params,
 )
+
+if t.TYPE_CHECKING:
+    from ..models import (
+        SqlCopilotRepairContextParam,
+    )
 
 
 class AsyncPetiteRequete(ApiBaseAsync):
@@ -310,8 +317,8 @@ class AsyncPetiteRequete(ApiBaseAsync):
         failing: bool | None = None,
         suspended: bool | None = None,
         never_run: bool | None = None,
-        sort: SavedQuerySort | None = None,
-        dir: SortDir | None = None,
+        sort: SavedQuerySort | SavedQuerySortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         page: int | None = None,
         limit: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -389,7 +396,10 @@ class AsyncPetiteRequete(ApiBaseAsync):
         data_dock_id: UUID,
         model: str | None | Unset = UNSET,
         prompt: str | None = None,
-        repair: SqlCopilotRepairContext | None | Unset = UNSET,
+        repair: SqlCopilotRepairContext
+        | SqlCopilotRepairContextParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -1259,8 +1269,8 @@ class PetiteRequete(ApiBaseSync):
         failing: bool | None = None,
         suspended: bool | None = None,
         never_run: bool | None = None,
-        sort: SavedQuerySort | None = None,
-        dir: SortDir | None = None,
+        sort: SavedQuerySort | SavedQuerySortLiteral | None = None,
+        dir: SortDir | SortDirLiteral | None = None,
         page: int | None = None,
         limit: int | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -1334,7 +1344,10 @@ class PetiteRequete(ApiBaseSync):
         data_dock_id: UUID,
         model: str | None | Unset = UNSET,
         prompt: str | None = None,
-        repair: SqlCopilotRepairContext | None | Unset = UNSET,
+        repair: SqlCopilotRepairContext
+        | SqlCopilotRepairContextParam
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,

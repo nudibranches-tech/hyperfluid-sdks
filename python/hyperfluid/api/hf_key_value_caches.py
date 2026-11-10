@@ -26,6 +26,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        ResourceRequirementsSpecParam,
+    )
+
 
 class AsyncHfKeyValueCaches(ApiBaseAsync):
     """Hf key value caches API, for asyncio."""
@@ -81,7 +86,10 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
         image: str | None | Unset = UNSET,
         maxmemory: str | None | Unset = UNSET,
         maxmemory_policy: str | None | Unset = UNSET,
-        resources: ResourceRequirementsSpec | None | Unset = UNSET,
+        resources: ResourceRequirementsSpec
+        | ResourceRequirementsSpecParam
+        | None
+        | Unset = UNSET,
         tags: builtins.list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -249,7 +257,10 @@ class AsyncHfKeyValueCaches(ApiBaseAsync):
         image: str | None | Unset = UNSET,
         maxmemory: str | None | Unset = UNSET,
         maxmemory_policy: str | None | Unset = UNSET,
-        resources: ResourceRequirementsSpec | None | Unset = UNSET,
+        resources: ResourceRequirementsSpec
+        | ResourceRequirementsSpecParam
+        | None
+        | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -365,7 +376,10 @@ class HfKeyValueCaches(ApiBaseSync):
         image: str | None | Unset = UNSET,
         maxmemory: str | None | Unset = UNSET,
         maxmemory_policy: str | None | Unset = UNSET,
-        resources: ResourceRequirementsSpec | None | Unset = UNSET,
+        resources: ResourceRequirementsSpec
+        | ResourceRequirementsSpecParam
+        | None
+        | Unset = UNSET,
         tags: builtins.list[str] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -533,7 +547,10 @@ class HfKeyValueCaches(ApiBaseSync):
         image: str | None | Unset = UNSET,
         maxmemory: str | None | Unset = UNSET,
         maxmemory_policy: str | None | Unset = UNSET,
-        resources: ResourceRequirementsSpec | None | Unset = UNSET,
+        resources: ResourceRequirementsSpec
+        | ResourceRequirementsSpecParam
+        | None
+        | Unset = UNSET,
         tags: builtins.list[str] | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,

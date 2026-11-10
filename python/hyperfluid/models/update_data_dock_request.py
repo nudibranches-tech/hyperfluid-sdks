@@ -7,7 +7,10 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .update_data_dock_request_kind import UpdateDataDockRequestKind
+    from .update_data_dock_request_kind import (
+        UpdateDataDockRequestKind,
+        UpdateDataDockRequestKindParam,
+    )
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -16,6 +19,18 @@ class UpdateDataDockRequest(BaseModel):
 
     description: str | None | Unset = UNSET
 
-    kind: UpdateDataDockRequestKind | None | Unset = UNSET
+    kind: UpdateDataDockRequestKind | UpdateDataDockRequestKindParam | None | Unset = (
+        UNSET
+    )
 
     refresh_interval: int | None | Unset = UNSET
+
+
+class UpdateDataDockRequestParam(t.TypedDict, total=False):
+    """The JSON of :class:`UpdateDataDockRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    description: str | None
+
+    kind: UpdateDataDockRequestKind | UpdateDataDockRequestKindParam | None
+
+    refresh_interval: int | None

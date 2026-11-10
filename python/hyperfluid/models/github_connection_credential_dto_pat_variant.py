@@ -17,3 +17,13 @@ class GithubConnectionCredentialDtoPatVariant(BaseModel):
     token: str
     """The token. Org-scoped pools need `manage_runners:org` (classic:
     `admin:org`); repo-scoped pools need repo admin."""
+
+
+class GithubConnectionCredentialDtoPatVariantParam(t.TypedDict):
+    """The JSON of :class:`GithubConnectionCredentialDtoPatVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    kind: t.Literal["pat"]
+
+    token: str
+    """The token. Org-scoped pools need `manage_runners:org` (classic:
+    `admin:org`); repo-scoped pools need repo admin."""

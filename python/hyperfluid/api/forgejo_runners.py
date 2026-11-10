@@ -25,6 +25,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        RunnerFlavorDtoParam,
+    )
+
 
 class AsyncForgejoRunners(ApiBaseAsync):
     """Forgejo runners API, for asyncio."""
@@ -82,7 +87,7 @@ class AsyncForgejoRunners(ApiBaseAsync):
         name: str,
         allowlists: builtins.list[str] | None = None,
         extra_egress_fqdns: builtins.list[str] | None | Unset = UNSET,
-        flavor: RunnerFlavorDto | None | Unset = UNSET,
+        flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET,
         labels: builtins.list[str] | None | Unset = UNSET,
         replicas: int | None | Unset = UNSET,
         runner_image: str | None | Unset = UNSET,
@@ -255,7 +260,7 @@ class AsyncForgejoRunners(ApiBaseAsync):
         *,
         allowlists: builtins.list[str] | None | Unset = UNSET,
         extra_egress_fqdns: builtins.list[str] | None | Unset = UNSET,
-        flavor: RunnerFlavorDto | None | Unset = UNSET,
+        flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET,
         labels: builtins.list[str] | None | Unset = UNSET,
         replicas: int | None | Unset = UNSET,
         runner_image: str | None | Unset = UNSET,
@@ -381,7 +386,7 @@ class ForgejoRunners(ApiBaseSync):
         name: str,
         allowlists: builtins.list[str] | None = None,
         extra_egress_fqdns: builtins.list[str] | None | Unset = UNSET,
-        flavor: RunnerFlavorDto | None | Unset = UNSET,
+        flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET,
         labels: builtins.list[str] | None | Unset = UNSET,
         replicas: int | None | Unset = UNSET,
         runner_image: str | None | Unset = UNSET,
@@ -554,7 +559,7 @@ class ForgejoRunners(ApiBaseSync):
         *,
         allowlists: builtins.list[str] | None | Unset = UNSET,
         extra_egress_fqdns: builtins.list[str] | None | Unset = UNSET,
-        flavor: RunnerFlavorDto | None | Unset = UNSET,
+        flavor: RunnerFlavorDto | RunnerFlavorDtoParam | None | Unset = UNSET,
         labels: builtins.list[str] | None | Unset = UNSET,
         replicas: int | None | Unset = UNSET,
         runner_image: str | None | Unset = UNSET,

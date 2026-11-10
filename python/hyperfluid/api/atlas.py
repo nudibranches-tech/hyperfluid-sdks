@@ -19,6 +19,10 @@ from ..models import (
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from ._streaming import (
+    AsyncBinaryResponse,
+    BinaryResponse,
+)
 from .atlas_entries import (
     AsyncAtlasEntries,
     AsyncAtlasEntriesWithRawResponse,
@@ -34,6 +38,9 @@ from .common import (
     encode_path_param,
     serialize_query_params,
 )
+
+if t.TYPE_CHECKING:
+    pass
 
 
 class AsyncAtlas(ApiBaseAsync):
@@ -99,7 +106,7 @@ class AsyncAtlas(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> bytes:
+    ) -> AsyncBinaryResponse:
         """`GET /api/v1/organizations/{organization_id}/docs/assets/{asset_id}`."""
         response = await self._request(
             ApiRequest(
@@ -111,6 +118,7 @@ class AsyncAtlas(ApiBaseAsync):
                     ),
                     "asset_id": asset_id,
                 },
+                binary=True,
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -121,7 +129,7 @@ class AsyncAtlas(ApiBaseAsync):
                 max_retries=max_retries,
             )
         )
-        return response.content
+        return AsyncBinaryResponse(response)
 
     async def docs_assistant_organization(
         self,
@@ -381,7 +389,7 @@ class Atlas(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> bytes:
+    ) -> BinaryResponse:
         """`GET /api/v1/organizations/{organization_id}/docs/assets/{asset_id}`."""
         response = self._request(
             ApiRequest(
@@ -393,6 +401,7 @@ class Atlas(ApiBaseSync):
                     ),
                     "asset_id": asset_id,
                 },
+                binary=True,
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -403,7 +412,7 @@ class Atlas(ApiBaseSync):
                 max_retries=max_retries,
             )
         )
-        return response.content
+        return BinaryResponse(response)
 
     def docs_assistant_organization(
         self,

@@ -6,6 +6,9 @@ import typing as t
 
 from ..serialization import BaseModel
 
+if t.TYPE_CHECKING:
+    from .decision_serving_config import DecisionServingConfig
+
 
 @dataclasses.dataclass(kw_only=True)
 class ModelConfig(BaseModel):
@@ -18,8 +21,15 @@ class ModelConfig(BaseModel):
         "storage_uri": "storageUri",
     }
 
+    decision: DecisionServingConfig | None = None
+
     extra_args: list[str] | None = None
     """Extra CLI arguments passed to the runtime"""
+
+    image: str | None = None
+    """Container image override (decision servings). Absent means the
+    platform default, resolved at reconcile time and never written here,
+    so an image bump reaches existing servings."""
 
     max_model_len: int | None = None
     """Maximum model context length (vLLM --max-model-len)"""

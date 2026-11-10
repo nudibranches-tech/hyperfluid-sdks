@@ -25,6 +25,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        ExposedTableRefParam,
+    )
+
 
 class AsyncSuperCatalogExposureHandlers(ApiBaseAsync):
     """Super catalog exposure handlers API, for asyncio."""
@@ -74,7 +79,7 @@ class AsyncSuperCatalogExposureHandlers(ApiBaseAsync):
         catalog_name: str,
         *,
         exposure_mode: ExposureMode | ExposureModeLiteral,
-        tables: list[ExposedTableRef] | None = None,
+        tables: t.Sequence[ExposedTableRef | ExposedTableRefParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -96,7 +101,7 @@ class AsyncSuperCatalogExposureHandlers(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     UpdateCatalogExposureRequestBody(
-                        exposure_mode=t.cast("ExposureMode", exposure_mode),
+                        exposure_mode=exposure_mode,
                         tables=tables,
                     ),
                     UpdateCatalogExposureRequestBody,
@@ -173,7 +178,7 @@ class SuperCatalogExposureHandlers(ApiBaseSync):
         catalog_name: str,
         *,
         exposure_mode: ExposureMode | ExposureModeLiteral,
-        tables: list[ExposedTableRef] | None = None,
+        tables: t.Sequence[ExposedTableRef | ExposedTableRefParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -195,7 +200,7 @@ class SuperCatalogExposureHandlers(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     UpdateCatalogExposureRequestBody(
-                        exposure_mode=t.cast("ExposureMode", exposure_mode),
+                        exposure_mode=exposure_mode,
                         tables=tables,
                     ),
                     UpdateCatalogExposureRequestBody,

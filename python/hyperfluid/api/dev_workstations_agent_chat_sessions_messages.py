@@ -15,6 +15,10 @@ from ..models import (
 )
 from ..serialization import UNSET, Unset, to_json_value
 from ._response import async_to_raw_response_wrapper, to_raw_response_wrapper
+from ._streaming import (
+    AsyncBinaryResponse,
+    BinaryResponse,
+)
 from .common import (
     ApiBaseAsync,
     ApiBaseSync,
@@ -23,6 +27,11 @@ from .common import (
     decode_response,
     encode_path_param,
 )
+
+if t.TYPE_CHECKING:
+    from ..models import (
+        MessageAttachmentParam,
+    )
 
 
 class AsyncDevWorkstationsAgentChatSessionsMessages(ApiBaseAsync):
@@ -74,7 +83,8 @@ class AsyncDevWorkstationsAgentChatSessionsMessages(ApiBaseAsync):
         *,
         content: str,
         agent: str | None | Unset = UNSET,
-        attachments: builtins.list[MessageAttachment] | None = None,
+        attachments: t.Sequence[MessageAttachment | MessageAttachmentParam]
+        | None = None,
         model: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -128,7 +138,7 @@ class AsyncDevWorkstationsAgentChatSessionsMessages(ApiBaseAsync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> bytes:
+    ) -> AsyncBinaryResponse:
         """`GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages/{mid}/parts/{pid}/content`."""
         response = await self._request(
             ApiRequest(
@@ -140,6 +150,7 @@ class AsyncDevWorkstationsAgentChatSessionsMessages(ApiBaseAsync):
                     "mid": mid,
                     "pid": pid,
                 },
+                binary=True,
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -150,7 +161,7 @@ class AsyncDevWorkstationsAgentChatSessionsMessages(ApiBaseAsync):
                 max_retries=max_retries,
             )
         )
-        return response.content
+        return AsyncBinaryResponse(response)
 
 
 class AsyncDevWorkstationsAgentChatSessionsMessagesWithRawResponse:
@@ -213,7 +224,8 @@ class DevWorkstationsAgentChatSessionsMessages(ApiBaseSync):
         *,
         content: str,
         agent: str | None | Unset = UNSET,
-        attachments: builtins.list[MessageAttachment] | None = None,
+        attachments: t.Sequence[MessageAttachment | MessageAttachmentParam]
+        | None = None,
         model: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -267,7 +279,7 @@ class DevWorkstationsAgentChatSessionsMessages(ApiBaseSync):
         extra_body: t.Mapping[str, object] | None = None,
         timeout: Timeout | Unset = UNSET,
         max_retries: int | None = None,
-    ) -> bytes:
+    ) -> BinaryResponse:
         """`GET /api/dev/workstations/{id}/agent/sessions/{sid}/messages/{mid}/parts/{pid}/content`."""
         response = self._request(
             ApiRequest(
@@ -279,6 +291,7 @@ class DevWorkstationsAgentChatSessionsMessages(ApiBaseSync):
                     "mid": mid,
                     "pid": pid,
                 },
+                binary=True,
                 error_types={
                     "default": _models.ApiErrorBody,
                 },
@@ -289,7 +302,7 @@ class DevWorkstationsAgentChatSessionsMessages(ApiBaseSync):
                 max_retries=max_retries,
             )
         )
-        return response.content
+        return BinaryResponse(response)
 
 
 class DevWorkstationsAgentChatSessionsMessagesWithRawResponse:

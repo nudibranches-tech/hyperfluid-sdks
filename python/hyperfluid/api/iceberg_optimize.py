@@ -41,6 +41,9 @@ from .iceberg_optimize_runs import (
     IcebergOptimizeRunsWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncIcebergOptimize(ApiBaseAsync):
     """Iceberg optimize API, for asyncio."""
@@ -101,7 +104,6 @@ class AsyncIcebergOptimize(ApiBaseAsync):
         max_duration_minutes: int | None | Unset = UNSET,
         max_parallel_tables: int | None = None,
         remove_orphan_files_enabled: bool | None = None,
-        remove_orphan_files_retention: str | None | Unset = UNSET,
         schedule: str | None = None,
         skip_unchanged: bool | None = None,
         suspend: bool | None = None,
@@ -135,7 +137,6 @@ class AsyncIcebergOptimize(ApiBaseAsync):
                         max_duration_minutes=max_duration_minutes,
                         max_parallel_tables=max_parallel_tables,
                         remove_orphan_files_enabled=remove_orphan_files_enabled,
-                        remove_orphan_files_retention=remove_orphan_files_retention,
                         schedule=schedule,
                         skip_unchanged=skip_unchanged,
                         suspend=suspend,
@@ -400,7 +401,6 @@ class IcebergOptimize(ApiBaseSync):
         max_duration_minutes: int | None | Unset = UNSET,
         max_parallel_tables: int | None = None,
         remove_orphan_files_enabled: bool | None = None,
-        remove_orphan_files_retention: str | None | Unset = UNSET,
         schedule: str | None = None,
         skip_unchanged: bool | None = None,
         suspend: bool | None = None,
@@ -434,7 +434,6 @@ class IcebergOptimize(ApiBaseSync):
                         max_duration_minutes=max_duration_minutes,
                         max_parallel_tables=max_parallel_tables,
                         remove_orphan_files_enabled=remove_orphan_files_enabled,
-                        remove_orphan_files_retention=remove_orphan_files_retention,
                         schedule=schedule,
                         skip_unchanged=skip_unchanged,
                         suspend=suspend,

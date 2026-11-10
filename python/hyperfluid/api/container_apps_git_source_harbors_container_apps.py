@@ -29,6 +29,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        GitImageSourceParam,
+    )
+
 
 class AsyncContainerAppsGitSourceHarborsContainerApps(ApiBaseAsync):
     """Container apps git source harbors container apps API, for asyncio."""
@@ -90,7 +95,7 @@ class AsyncContainerAppsGitSourceHarborsContainerApps(ApiBaseAsync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
-        source: GitImageSource,
+        source: GitImageSource | GitImageSourceParam,
         app_name: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -166,7 +171,7 @@ class AsyncContainerAppsGitSourceHarborsContainerApps(ApiBaseAsync):
                     TestGitCredentialRequest(
                         base_url=base_url,
                         credential=credential,
-                        provider=t.cast("GitProvider", provider),
+                        provider=provider,
                     ),
                     TestGitCredentialRequest,
                 ),
@@ -260,7 +265,7 @@ class ContainerAppsGitSourceHarborsContainerApps(ApiBaseSync):
         organization_id: UUID,
         harbor_id: UUID,
         *,
-        source: GitImageSource,
+        source: GitImageSource | GitImageSourceParam,
         app_name: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -336,7 +341,7 @@ class ContainerAppsGitSourceHarborsContainerApps(ApiBaseSync):
                     TestGitCredentialRequest(
                         base_url=base_url,
                         credential=credential,
-                        provider=t.cast("GitProvider", provider),
+                        provider=provider,
                     ),
                     TestGitCredentialRequest,
                 ),

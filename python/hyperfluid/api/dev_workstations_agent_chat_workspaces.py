@@ -26,6 +26,9 @@ from .common import (
     serialize_query_params,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncDevWorkstationsAgentChatWorkspaces(ApiBaseAsync):
     """Dev workstations agent chat workspaces API, for asyncio."""
@@ -102,7 +105,7 @@ class AsyncDevWorkstationsAgentChatWorkspaces(ApiBaseAsync):
                     SessionWorkspaceRequest(
                         branch=branch,
                         create_worktree=create_worktree,
-                        mode=t.cast("WorkspaceMode", mode),
+                        mode=mode,
                         repo=repo,
                         worktree=worktree,
                     ),
@@ -202,7 +205,7 @@ class DevWorkstationsAgentChatWorkspaces(ApiBaseSync):
                     SessionWorkspaceRequest(
                         branch=branch,
                         create_worktree=create_worktree,
-                        mode=t.cast("WorkspaceMode", mode),
+                        mode=mode,
                         repo=repo,
                         worktree=worktree,
                     ),

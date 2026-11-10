@@ -13,6 +13,7 @@ from ..models import (
     AiAgentBudgetsDto,
     AiAgentCapabilitiesResponse,
     AiAgentDataSourceDto,
+    AiAgentDecisionsDto,
     AiAgentDesiredStateDto,
     AiAgentDesiredStateDtoLiteral,
     AiAgentInferenceDto,
@@ -41,6 +42,15 @@ from .common import (
     decode_response,
     encode_path_param,
 )
+
+if t.TYPE_CHECKING:
+    from ..models import (
+        AiAgentBudgetsDtoParam,
+        AiAgentDataSourceDtoParam,
+        AiAgentDecisionsDtoParam,
+        AiAgentInferenceDtoParam,
+        AiAgentMailDtoParam,
+    )
 
 
 class AsyncAiAgents(ApiBaseAsync):
@@ -93,17 +103,22 @@ class AsyncAiAgents(ApiBaseAsync):
         organization_id: UUID,
         *,
         harbor_id: UUID,
-        inference: AiAgentInferenceDto,
-        budgets: AiAgentBudgetsDto | None | Unset = UNSET,
+        inference: AiAgentInferenceDto | AiAgentInferenceDtoParam,
+        budgets: AiAgentBudgetsDto | AiAgentBudgetsDtoParam | None | Unset = UNSET,
         context: str | None | Unset = UNSET,
-        data_sources: builtins.list[AiAgentDataSourceDto] | None = None,
+        data_sources: t.Sequence[AiAgentDataSourceDto | AiAgentDataSourceDtoParam]
+        | None = None,
+        decisions: AiAgentDecisionsDto
+        | AiAgentDecisionsDtoParam
+        | None
+        | Unset = UNSET,
         description: str | None | Unset = UNSET,
         desired_state: AiAgentDesiredStateDto
         | AiAgentDesiredStateDtoLiteral
         | None
         | Unset = UNSET,
         interfaces: builtins.list[str] | None | Unset = UNSET,
-        mail: AiAgentMailDto | None | Unset = UNSET,
+        mail: AiAgentMailDto | AiAgentMailDtoParam | None | Unset = UNSET,
         mission: str | None | Unset = UNSET,
         name: str | None | Unset = UNSET,
         question_set: builtins.list[str] | None = None,
@@ -152,10 +167,9 @@ class AsyncAiAgents(ApiBaseAsync):
                         budgets=budgets,
                         context=context,
                         data_sources=data_sources,
+                        decisions=decisions,
                         description=description,
-                        desired_state=t.cast(
-                            "AiAgentDesiredStateDto | None | Unset", desired_state
-                        ),
+                        desired_state=desired_state,
                         harbor_id=harbor_id,
                         inference=inference,
                         interfaces=interfaces,
@@ -287,18 +301,27 @@ class AsyncAiAgents(ApiBaseAsync):
         organization_id: UUID,
         id: UUID,
         *,
-        budgets: AiAgentBudgetsDto | None | Unset = UNSET,
+        budgets: AiAgentBudgetsDto | AiAgentBudgetsDtoParam | None | Unset = UNSET,
         context: str | None | Unset = UNSET,
-        data_sources: builtins.list[AiAgentDataSourceDto] | None | Unset = UNSET,
+        data_sources: t.Sequence[AiAgentDataSourceDto | AiAgentDataSourceDtoParam]
+        | None
+        | Unset = UNSET,
+        decisions: AiAgentDecisionsDto
+        | AiAgentDecisionsDtoParam
+        | None
+        | Unset = UNSET,
         description: str | None | Unset = UNSET,
         desired_state: AiAgentDesiredStateDto
         | AiAgentDesiredStateDtoLiteral
         | None
         | Unset = UNSET,
         detach_service_account: bool | None | Unset = UNSET,
-        inference: AiAgentInferenceDto | None | Unset = UNSET,
+        inference: AiAgentInferenceDto
+        | AiAgentInferenceDtoParam
+        | None
+        | Unset = UNSET,
         interfaces: builtins.list[str] | None | Unset = UNSET,
-        mail: AiAgentMailDto | None | Unset = UNSET,
+        mail: AiAgentMailDto | AiAgentMailDtoParam | None | Unset = UNSET,
         mission: str | None | Unset = UNSET,
         question_set: builtins.list[str] | None | Unset = UNSET,
         service_account_id: UUID | None | Unset = UNSET,
@@ -335,10 +358,9 @@ class AsyncAiAgents(ApiBaseAsync):
                         budgets=budgets,
                         context=context,
                         data_sources=data_sources,
+                        decisions=decisions,
                         description=description,
-                        desired_state=t.cast(
-                            "AiAgentDesiredStateDto | None | Unset", desired_state
-                        ),
+                        desired_state=desired_state,
                         detach_service_account=detach_service_account,
                         inference=inference,
                         interfaces=interfaces,
@@ -553,17 +575,22 @@ class AiAgents(ApiBaseSync):
         organization_id: UUID,
         *,
         harbor_id: UUID,
-        inference: AiAgentInferenceDto,
-        budgets: AiAgentBudgetsDto | None | Unset = UNSET,
+        inference: AiAgentInferenceDto | AiAgentInferenceDtoParam,
+        budgets: AiAgentBudgetsDto | AiAgentBudgetsDtoParam | None | Unset = UNSET,
         context: str | None | Unset = UNSET,
-        data_sources: builtins.list[AiAgentDataSourceDto] | None = None,
+        data_sources: t.Sequence[AiAgentDataSourceDto | AiAgentDataSourceDtoParam]
+        | None = None,
+        decisions: AiAgentDecisionsDto
+        | AiAgentDecisionsDtoParam
+        | None
+        | Unset = UNSET,
         description: str | None | Unset = UNSET,
         desired_state: AiAgentDesiredStateDto
         | AiAgentDesiredStateDtoLiteral
         | None
         | Unset = UNSET,
         interfaces: builtins.list[str] | None | Unset = UNSET,
-        mail: AiAgentMailDto | None | Unset = UNSET,
+        mail: AiAgentMailDto | AiAgentMailDtoParam | None | Unset = UNSET,
         mission: str | None | Unset = UNSET,
         name: str | None | Unset = UNSET,
         question_set: builtins.list[str] | None = None,
@@ -612,10 +639,9 @@ class AiAgents(ApiBaseSync):
                         budgets=budgets,
                         context=context,
                         data_sources=data_sources,
+                        decisions=decisions,
                         description=description,
-                        desired_state=t.cast(
-                            "AiAgentDesiredStateDto | None | Unset", desired_state
-                        ),
+                        desired_state=desired_state,
                         harbor_id=harbor_id,
                         inference=inference,
                         interfaces=interfaces,
@@ -747,18 +773,27 @@ class AiAgents(ApiBaseSync):
         organization_id: UUID,
         id: UUID,
         *,
-        budgets: AiAgentBudgetsDto | None | Unset = UNSET,
+        budgets: AiAgentBudgetsDto | AiAgentBudgetsDtoParam | None | Unset = UNSET,
         context: str | None | Unset = UNSET,
-        data_sources: builtins.list[AiAgentDataSourceDto] | None | Unset = UNSET,
+        data_sources: t.Sequence[AiAgentDataSourceDto | AiAgentDataSourceDtoParam]
+        | None
+        | Unset = UNSET,
+        decisions: AiAgentDecisionsDto
+        | AiAgentDecisionsDtoParam
+        | None
+        | Unset = UNSET,
         description: str | None | Unset = UNSET,
         desired_state: AiAgentDesiredStateDto
         | AiAgentDesiredStateDtoLiteral
         | None
         | Unset = UNSET,
         detach_service_account: bool | None | Unset = UNSET,
-        inference: AiAgentInferenceDto | None | Unset = UNSET,
+        inference: AiAgentInferenceDto
+        | AiAgentInferenceDtoParam
+        | None
+        | Unset = UNSET,
         interfaces: builtins.list[str] | None | Unset = UNSET,
-        mail: AiAgentMailDto | None | Unset = UNSET,
+        mail: AiAgentMailDto | AiAgentMailDtoParam | None | Unset = UNSET,
         mission: str | None | Unset = UNSET,
         question_set: builtins.list[str] | None | Unset = UNSET,
         service_account_id: UUID | None | Unset = UNSET,
@@ -795,10 +830,9 @@ class AiAgents(ApiBaseSync):
                         budgets=budgets,
                         context=context,
                         data_sources=data_sources,
+                        decisions=decisions,
                         description=description,
-                        desired_state=t.cast(
-                            "AiAgentDesiredStateDto | None | Unset", desired_state
-                        ),
+                        desired_state=desired_state,
                         detach_service_account=detach_service_account,
                         inference=inference,
                         interfaces=interfaces,

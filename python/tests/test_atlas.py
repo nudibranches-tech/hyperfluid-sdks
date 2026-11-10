@@ -13,7 +13,7 @@ class AtlasTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"capability_ids":["sample"],"id":"sample","kind":"sample","locale":"sample","path":"sample","personas":["sample"],"reading_minutes":-123456789,"related":["sample"],"services":["sample"],"source_paths":["sample"],"summary":"sample","title":"sample","verification":{"reviewed_at":"sample","runtime_verified":true,"status":"sample"},"markdown":"sample"}',
+            '{"capability_ids":["sample"],"id":"sample","kind":"sample","locale":"sample","path":"sample","personas":["sample"],"reading_minutes":123456789,"related":["sample"],"services":["sample"],"source_paths":["sample"],"summary":"sample","title":"sample","verification":{"reviewed_at":"sample","runtime_verified":true,"status":"sample"},"markdown":"sample"}',
         )
         call(
             client.atlas.retrieve_organization_doc_article,
@@ -29,11 +29,12 @@ class AtlasTest(unittest.TestCase):
 
     def test_retrieve_organization_doc_asset(self) -> None:
         client, requests = mock(200, "application/octet-stream", "sample")
-        call(
+        with call(
             client.atlas.retrieve_organization_doc_asset,
             UUID("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             "asset_id",
-        )
+        ) as response:
+            self.assertEqual(response.read(), b"sample")
         self.assertEqual(
             requests,
             [
@@ -80,7 +81,7 @@ class AtlasTest(unittest.TestCase):
         client, requests = mock(
             200,
             "application/json",
-            '{"caller_id":"00000000-0000-0000-0000-000000000000","can_publish":true,"entries":[{"expected_revision":9007199254740993,"kind":"note","id":"00000000-0000-0000-0000-000000000000","owner_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","revision":-9007199254740993,"updated_at":"2024-03-15T10:30:45.123+02:00"}]}',
+            '{"caller_id":"00000000-0000-0000-0000-000000000000","can_publish":true,"entries":[{"expected_revision":-9007199254740993,"kind":"collection","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","owner_id":"00000000-0000-0000-0000-000000000000","revision":-9007199254740993,"updated_at":"2023-12-31T23:59:59.999-05:30"}]}',
         )
         call(
             client.atlas.list_organization_docs,

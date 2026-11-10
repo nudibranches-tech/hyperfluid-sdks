@@ -8,6 +8,8 @@ from uuid import UUID
 
 from .. import models as _models
 from ..models import (
+    BackupPlacement,
+    BackupPlacementLiteral,
     BackupPolicy,
     BackupPolicyLiteral,
     ConfigurationModel,
@@ -34,6 +36,11 @@ from .common import (
     encode_path_param,
     serialize_query_params,
 )
+
+if t.TYPE_CHECKING:
+    from ..models import (
+        PitrRequestParam,
+    )
 
 
 class AsyncManagedPostgreSqLsManagedPostgresqls(ApiBaseAsync):
@@ -158,6 +165,10 @@ class AsyncManagedPostgreSqLsManagedPostgresqls(ApiBaseAsync):
         organization_id: UUID,
         instance_id: UUID,
         *,
+        backup_placement: BackupPlacement
+        | BackupPlacementLiteral
+        | None
+        | Unset = UNSET,
         backup_policy: BackupPolicy | BackupPolicyLiteral | None | Unset = UNSET,
         backup_target_id: UUID | None | Unset = UNSET,
         configuration: ConfigurationModel
@@ -167,7 +178,7 @@ class AsyncManagedPostgreSqLsManagedPostgresqls(ApiBaseAsync):
         description: str | None | Unset = UNSET,
         expose_to_internet: bool | None | Unset = UNSET,
         node_tier: NodeTier | NodeTierLiteral | None | Unset = UNSET,
-        pitr: PitrRequest | None | Unset = UNSET,
+        pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET,
         storage_capacity: int | None | Unset = UNSET,
         tags: list[str] | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -178,7 +189,7 @@ class AsyncManagedPostgreSqLsManagedPostgresqls(ApiBaseAsync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd`.
 
-        :param backup_target_id: Attach or change the backup target (by id). Enables on-demand backups on a previously target-less database. `None` leaves the current target unchanged.
+        :param backup_target_id: Attach a backup target (by id) to a database that has none yet, which enables its backups. Refused with 409 once it archives somewhere: moving it would strand its backups on the old target. Re-sending the current target is a no-op. `None` leaves the current target unchanged.
         :param description: Optional description (DB-only, not stored in CRD)
         :param expose_to_internet: When false, no external NodePort Service is created and no public endpoint is published. Flippable after creation.
         :param storage_capacity: Storage capacity in GB (1-30)
@@ -197,16 +208,13 @@ class AsyncManagedPostgreSqLsManagedPostgresqls(ApiBaseAsync):
                 },
                 json_body=to_json_value(
                     PatchManagedPostgresqlCrdRequestBody(
-                        backup_policy=t.cast(
-                            "BackupPolicy | None | Unset", backup_policy
-                        ),
+                        backup_placement=backup_placement,
+                        backup_policy=backup_policy,
                         backup_target_id=backup_target_id,
-                        configuration=t.cast(
-                            "ConfigurationModel | None | Unset", configuration
-                        ),
+                        configuration=configuration,
                         description=description,
                         expose_to_internet=expose_to_internet,
-                        node_tier=t.cast("NodeTier | None | Unset", node_tier),
+                        node_tier=node_tier,
                         pitr=pitr,
                         storage_capacity=storage_capacity,
                         tags=tags,
@@ -404,6 +412,10 @@ class ManagedPostgreSqLsManagedPostgresqls(ApiBaseSync):
         organization_id: UUID,
         instance_id: UUID,
         *,
+        backup_placement: BackupPlacement
+        | BackupPlacementLiteral
+        | None
+        | Unset = UNSET,
         backup_policy: BackupPolicy | BackupPolicyLiteral | None | Unset = UNSET,
         backup_target_id: UUID | None | Unset = UNSET,
         configuration: ConfigurationModel
@@ -413,7 +425,7 @@ class ManagedPostgreSqLsManagedPostgresqls(ApiBaseSync):
         description: str | None | Unset = UNSET,
         expose_to_internet: bool | None | Unset = UNSET,
         node_tier: NodeTier | NodeTierLiteral | None | Unset = UNSET,
-        pitr: PitrRequest | None | Unset = UNSET,
+        pitr: PitrRequest | PitrRequestParam | None | Unset = UNSET,
         storage_capacity: int | None | Unset = UNSET,
         tags: list[str] | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
@@ -424,7 +436,7 @@ class ManagedPostgreSqLsManagedPostgresqls(ApiBaseSync):
     ) -> None:
         """`PATCH /api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd`.
 
-        :param backup_target_id: Attach or change the backup target (by id). Enables on-demand backups on a previously target-less database. `None` leaves the current target unchanged.
+        :param backup_target_id: Attach a backup target (by id) to a database that has none yet, which enables its backups. Refused with 409 once it archives somewhere: moving it would strand its backups on the old target. Re-sending the current target is a no-op. `None` leaves the current target unchanged.
         :param description: Optional description (DB-only, not stored in CRD)
         :param expose_to_internet: When false, no external NodePort Service is created and no public endpoint is published. Flippable after creation.
         :param storage_capacity: Storage capacity in GB (1-30)
@@ -443,16 +455,13 @@ class ManagedPostgreSqLsManagedPostgresqls(ApiBaseSync):
                 },
                 json_body=to_json_value(
                     PatchManagedPostgresqlCrdRequestBody(
-                        backup_policy=t.cast(
-                            "BackupPolicy | None | Unset", backup_policy
-                        ),
+                        backup_placement=backup_placement,
+                        backup_policy=backup_policy,
                         backup_target_id=backup_target_id,
-                        configuration=t.cast(
-                            "ConfigurationModel | None | Unset", configuration
-                        ),
+                        configuration=configuration,
                         description=description,
                         expose_to_internet=expose_to_internet,
-                        node_tier=t.cast("NodeTier | None | Unset", node_tier),
+                        node_tier=node_tier,
                         pitr=pitr,
                         storage_capacity=storage_capacity,
                         tags=tags,

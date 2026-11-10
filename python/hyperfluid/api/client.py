@@ -23,6 +23,18 @@ if t.TYPE_CHECKING:
         AsyncAcceptInvitation,
         AsyncAcceptInvitationWithRawResponse,
     )
+    from .account import (
+        Account,
+        AccountWithRawResponse,
+        AsyncAccount,
+        AsyncAccountWithRawResponse,
+    )
+    from .agent_verdicts import (
+        AgentVerdicts,
+        AgentVerdictsWithRawResponse,
+        AsyncAgentVerdicts,
+        AsyncAgentVerdictsWithRawResponse,
+    )
     from .ai_agents import (
         AiAgents,
         AiAgentsWithRawResponse,
@@ -179,6 +191,12 @@ if t.TYPE_CHECKING:
         CreateInvitation,
         CreateInvitationWithRawResponse,
     )
+    from .create_invitation_link import (
+        AsyncCreateInvitationLink,
+        AsyncCreateInvitationLinkWithRawResponse,
+        CreateInvitationLink,
+        CreateInvitationLinkWithRawResponse,
+    )
     from .create_signup_request import (
         AsyncCreateSignupRequest,
         AsyncCreateSignupRequestWithRawResponse,
@@ -196,6 +214,12 @@ if t.TYPE_CHECKING:
         AsyncDataDocksWithRawResponse,
         DataDocks,
         DataDocksWithRawResponse,
+    )
+    from .decisions import (
+        AsyncDecisions,
+        AsyncDecisionsWithRawResponse,
+        Decisions,
+        DecisionsWithRawResponse,
     )
     from .decline_invitation import (
         AsyncDeclineInvitation,
@@ -418,6 +442,12 @@ if t.TYPE_CHECKING:
         AsyncHfKeyValueCachesWithRawResponse,
         HfKeyValueCaches,
         HfKeyValueCachesWithRawResponse,
+    )
+    from .hf_rabbit_mqs import (
+        AsyncHfRabbitMqs,
+        AsyncHfRabbitMqsWithRawResponse,
+        HfRabbitMqs,
+        HfRabbitMqsWithRawResponse,
     )
     from .iceberg_create_iceberg_data_container import (
         AsyncIcebergCreateIcebergDataContainer,
@@ -1002,6 +1032,20 @@ class Hyperfluid:
         return AcceptInvitation(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def account(self) -> Account:
+        """The account API."""
+        from .account import Account
+
+        return Account(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def agent_verdicts(self) -> AgentVerdicts:
+        """The agent verdicts API."""
+        from .agent_verdicts import AgentVerdicts
+
+        return AgentVerdicts(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def ai_agents(self) -> AiAgents:
         """The ai agents API."""
         from .ai_agents import AiAgents
@@ -1196,6 +1240,13 @@ class Hyperfluid:
         return CreateInvitation(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def create_invitation_link(self) -> CreateInvitationLink:
+        """The create invitation link API."""
+        from .create_invitation_link import CreateInvitationLink
+
+        return CreateInvitationLink(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def create_signup_request(self) -> CreateSignupRequest:
         """The create signup request API."""
         from .create_signup_request import CreateSignupRequest
@@ -1215,6 +1266,13 @@ class Hyperfluid:
         from .data_docks import DataDocks
 
         return DataDocks(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def decisions(self) -> Decisions:
+        """The decisions API."""
+        from .decisions import Decisions
+
+        return Decisions(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def decline_invitation(self) -> DeclineInvitation:
@@ -1474,6 +1532,13 @@ class Hyperfluid:
         from .hf_key_value_caches import HfKeyValueCaches
 
         return HfKeyValueCaches(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def hf_rabbit_mqs(self) -> HfRabbitMqs:
+        """The hf rabbit mqs API."""
+        from .hf_rabbit_mqs import HfRabbitMqs
+
+        return HfRabbitMqs(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def iceberg_create_iceberg_data_container(
@@ -1999,6 +2064,20 @@ class HyperfluidWithRawResponse:
         return AcceptInvitationWithRawResponse(self._client.accept_invitation)
 
     @property
+    def account(self) -> AccountWithRawResponse:
+        """The account API."""
+        from .account import AccountWithRawResponse
+
+        return AccountWithRawResponse(self._client.account)
+
+    @property
+    def agent_verdicts(self) -> AgentVerdictsWithRawResponse:
+        """The agent verdicts API."""
+        from .agent_verdicts import AgentVerdictsWithRawResponse
+
+        return AgentVerdictsWithRawResponse(self._client.agent_verdicts)
+
+    @property
     def ai_agents(self) -> AiAgentsWithRawResponse:
         """The ai agents API."""
         from .ai_agents import AiAgentsWithRawResponse
@@ -2201,6 +2280,13 @@ class HyperfluidWithRawResponse:
         return CreateInvitationWithRawResponse(self._client.create_invitation)
 
     @property
+    def create_invitation_link(self) -> CreateInvitationLinkWithRawResponse:
+        """The create invitation link API."""
+        from .create_invitation_link import CreateInvitationLinkWithRawResponse
+
+        return CreateInvitationLinkWithRawResponse(self._client.create_invitation_link)
+
+    @property
     def create_signup_request(self) -> CreateSignupRequestWithRawResponse:
         """The create signup request API."""
         from .create_signup_request import CreateSignupRequestWithRawResponse
@@ -2220,6 +2306,13 @@ class HyperfluidWithRawResponse:
         from .data_docks import DataDocksWithRawResponse
 
         return DataDocksWithRawResponse(self._client.data_docks)
+
+    @property
+    def decisions(self) -> DecisionsWithRawResponse:
+        """The decisions API."""
+        from .decisions import DecisionsWithRawResponse
+
+        return DecisionsWithRawResponse(self._client.decisions)
 
     @property
     def decline_invitation(self) -> DeclineInvitationWithRawResponse:
@@ -2533,6 +2626,13 @@ class HyperfluidWithRawResponse:
         from .hf_key_value_caches import HfKeyValueCachesWithRawResponse
 
         return HfKeyValueCachesWithRawResponse(self._client.hf_key_value_caches)
+
+    @property
+    def hf_rabbit_mqs(self) -> HfRabbitMqsWithRawResponse:
+        """The hf rabbit mqs API."""
+        from .hf_rabbit_mqs import HfRabbitMqsWithRawResponse
+
+        return HfRabbitMqsWithRawResponse(self._client.hf_rabbit_mqs)
 
     @property
     def iceberg_create_iceberg_data_container(
@@ -3206,6 +3306,20 @@ class AsyncHyperfluid:
         return AsyncAcceptInvitation(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def account(self) -> AsyncAccount:
+        """The account API."""
+        from .account import AsyncAccount
+
+        return AsyncAccount(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def agent_verdicts(self) -> AsyncAgentVerdicts:
+        """The agent verdicts API."""
+        from .agent_verdicts import AsyncAgentVerdicts
+
+        return AsyncAgentVerdicts(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def ai_agents(self) -> AsyncAiAgents:
         """The ai agents API."""
         from .ai_agents import AsyncAiAgents
@@ -3400,6 +3514,13 @@ class AsyncHyperfluid:
         return AsyncCreateInvitation(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def create_invitation_link(self) -> AsyncCreateInvitationLink:
+        """The create invitation link API."""
+        from .create_invitation_link import AsyncCreateInvitationLink
+
+        return AsyncCreateInvitationLink(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def create_signup_request(self) -> AsyncCreateSignupRequest:
         """The create signup request API."""
         from .create_signup_request import AsyncCreateSignupRequest
@@ -3419,6 +3540,13 @@ class AsyncHyperfluid:
         from .data_docks import AsyncDataDocks
 
         return AsyncDataDocks(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def decisions(self) -> AsyncDecisions:
+        """The decisions API."""
+        from .decisions import AsyncDecisions
+
+        return AsyncDecisions(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def decline_invitation(self) -> AsyncDeclineInvitation:
@@ -3684,6 +3812,13 @@ class AsyncHyperfluid:
         from .hf_key_value_caches import AsyncHfKeyValueCaches
 
         return AsyncHfKeyValueCaches(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def hf_rabbit_mqs(self) -> AsyncHfRabbitMqs:
+        """The hf rabbit mqs API."""
+        from .hf_rabbit_mqs import AsyncHfRabbitMqs
+
+        return AsyncHfRabbitMqs(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def iceberg_create_iceberg_data_container(
@@ -4213,6 +4348,20 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncAcceptInvitationWithRawResponse(self._client.accept_invitation)
 
     @property
+    def account(self) -> AsyncAccountWithRawResponse:
+        """The account API."""
+        from .account import AsyncAccountWithRawResponse
+
+        return AsyncAccountWithRawResponse(self._client.account)
+
+    @property
+    def agent_verdicts(self) -> AsyncAgentVerdictsWithRawResponse:
+        """The agent verdicts API."""
+        from .agent_verdicts import AsyncAgentVerdictsWithRawResponse
+
+        return AsyncAgentVerdictsWithRawResponse(self._client.agent_verdicts)
+
+    @property
     def ai_agents(self) -> AsyncAiAgentsWithRawResponse:
         """The ai agents API."""
         from .ai_agents import AsyncAiAgentsWithRawResponse
@@ -4413,6 +4562,15 @@ class AsyncHyperfluidWithRawResponse:
         return AsyncCreateInvitationWithRawResponse(self._client.create_invitation)
 
     @property
+    def create_invitation_link(self) -> AsyncCreateInvitationLinkWithRawResponse:
+        """The create invitation link API."""
+        from .create_invitation_link import AsyncCreateInvitationLinkWithRawResponse
+
+        return AsyncCreateInvitationLinkWithRawResponse(
+            self._client.create_invitation_link
+        )
+
+    @property
     def create_signup_request(self) -> AsyncCreateSignupRequestWithRawResponse:
         """The create signup request API."""
         from .create_signup_request import AsyncCreateSignupRequestWithRawResponse
@@ -4434,6 +4592,13 @@ class AsyncHyperfluidWithRawResponse:
         from .data_docks import AsyncDataDocksWithRawResponse
 
         return AsyncDataDocksWithRawResponse(self._client.data_docks)
+
+    @property
+    def decisions(self) -> AsyncDecisionsWithRawResponse:
+        """The decisions API."""
+        from .decisions import AsyncDecisionsWithRawResponse
+
+        return AsyncDecisionsWithRawResponse(self._client.decisions)
 
     @property
     def decline_invitation(self) -> AsyncDeclineInvitationWithRawResponse:
@@ -4767,6 +4932,13 @@ class AsyncHyperfluidWithRawResponse:
         from .hf_key_value_caches import AsyncHfKeyValueCachesWithRawResponse
 
         return AsyncHfKeyValueCachesWithRawResponse(self._client.hf_key_value_caches)
+
+    @property
+    def hf_rabbit_mqs(self) -> AsyncHfRabbitMqsWithRawResponse:
+        """The hf rabbit mqs API."""
+        from .hf_rabbit_mqs import AsyncHfRabbitMqsWithRawResponse
+
+        return AsyncHfRabbitMqsWithRawResponse(self._client.hf_rabbit_mqs)
 
     @property
     def iceberg_create_iceberg_data_container(

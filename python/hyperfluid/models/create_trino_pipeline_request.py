@@ -4,10 +4,11 @@ from __future__ import annotations
 import dataclasses
 import typing as t
 
-from ..serialization import UNSET, BaseModel, Unset
+from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
     from .classification_config import ClassificationConfig
+    from .decide_step_config import DecideStepConfig
     from .file_sorter_source_config import FileSorterSourceConfig
     from .metadata_storage_config import MetadataStorageConfig
     from .ocr_provider_config import OcrProviderConfig
@@ -27,9 +28,11 @@ class CreateTrinoPipelineRequest(BaseModel):
 
     source: FileSorterSourceConfig
 
-    classification: ClassificationConfig | None | Unset = UNSET
+    classification: ClassificationConfig | None = None
 
-    ocr_provider: OcrProviderConfig | None | Unset = UNSET
+    decision: DecideStepConfig | None = None
+
+    ocr_provider: OcrProviderConfig | None = None
 
     split_by_page: bool | None = None
     """When true, adds a PageSplitter step after OCR to split documents by page markers.

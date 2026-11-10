@@ -19,3 +19,14 @@ class ExecuteActionRequest(BaseModel):
     primary_key: str | None | Unset = UNSET
     """Primary-key value of the row to modify/delete (rendered via the PK
     property's typed literal). Required for `modify`/`delete`."""
+
+
+class ExecuteActionRequestParam(t.TypedDict, total=False):
+    """The JSON of :class:`ExecuteActionRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    parameters: dict[str, t.Any]
+    """`parameter api_name -> value`. Each key must name a declared parameter."""
+
+    primary_key: str | None
+    """Primary-key value of the row to modify/delete (rendered via the PK
+    property's typed literal). Required for `modify`/`delete`."""

@@ -22,6 +22,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        CreateOrUpdateEgressAllowlistRequestParam,
+    )
+
 
 class AsyncDevWorkstationsEgressAllowlists(ApiBaseAsync):
     """Dev workstations egress allowlists API, for asyncio."""
@@ -149,7 +154,8 @@ class AsyncDevWorkstationsEgressAllowlists(ApiBaseAsync):
         self,
         harbor_id: UUID,
         name: str,
-        body: CreateOrUpdateEgressAllowlistRequest,
+        body: CreateOrUpdateEgressAllowlistRequest
+        | CreateOrUpdateEgressAllowlistRequestParam,
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -373,7 +379,8 @@ class DevWorkstationsEgressAllowlists(ApiBaseSync):
         self,
         harbor_id: UUID,
         name: str,
-        body: CreateOrUpdateEgressAllowlistRequest,
+        body: CreateOrUpdateEgressAllowlistRequest
+        | CreateOrUpdateEgressAllowlistRequestParam,
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,

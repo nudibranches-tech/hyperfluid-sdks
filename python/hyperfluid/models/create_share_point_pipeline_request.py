@@ -5,9 +5,10 @@ import dataclasses
 import typing as t
 from uuid import UUID
 
-from ..serialization import UNSET, BaseModel, Unset
+from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .decide_step_config import DecideStepConfig
     from .g_drive_extraction_config import GDriveExtractionConfig
     from .pipeline_metadata import PipelineMetadata
     from .share_point_source_config import SharePointSourceConfig
@@ -35,7 +36,9 @@ class CreateSharePointPipelineRequest(BaseModel):
 
     source: SharePointSourceConfig
 
-    destination_prefix: str | None | Unset = UNSET
+    decision: DecideStepConfig | None = None
+
+    destination_prefix: str | None = None
     """Optional prefix path within the destination bucket"""
 
-    extraction: GDriveExtractionConfig | None | Unset = UNSET
+    extraction: GDriveExtractionConfig | None = None

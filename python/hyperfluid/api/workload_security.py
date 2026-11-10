@@ -28,6 +28,12 @@ from .common import (
     encode_path_param,
     serialize_query_params,
 )
+from .workload_security_cve_policies import (
+    AsyncWorkloadSecurityCvePolicies,
+    AsyncWorkloadSecurityCvePoliciesWithRawResponse,
+    WorkloadSecurityCvePolicies,
+    WorkloadSecurityCvePoliciesWithRawResponse,
+)
 from .workload_security_settings import (
     AsyncWorkloadSecuritySettings,
     AsyncWorkloadSecuritySettingsWithRawResponse,
@@ -41,6 +47,11 @@ from .workload_security_workloads import (
     WorkloadSecurityWorkloadsWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        OrgRescanRequestBodyParam,
+    )
+
 
 class AsyncWorkloadSecurity(ApiBaseAsync):
     """Workload security API, for asyncio."""
@@ -49,6 +60,11 @@ class AsyncWorkloadSecurity(ApiBaseAsync):
     def with_raw_response(self) -> AsyncWorkloadSecurityWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return AsyncWorkloadSecurityWithRawResponse(self)
+
+    @functools.cached_property
+    def cve_policies(self) -> AsyncWorkloadSecurityCvePolicies:
+        """The cve policies API."""
+        return AsyncWorkloadSecurityCvePolicies(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def settings(self) -> AsyncWorkloadSecuritySettings:
@@ -261,7 +277,7 @@ class AsyncWorkloadSecurity(ApiBaseAsync):
     async def rescan(
         self,
         organization_id: UUID,
-        body: OrgRescanRequestBody,
+        body: OrgRescanRequestBody | OrgRescanRequestBodyParam,
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -308,6 +324,13 @@ class AsyncWorkloadSecurityWithRawResponse:
         self.rescan = async_to_raw_response_wrapper(resource.rescan)
 
     @property
+    def cve_policies(self) -> AsyncWorkloadSecurityCvePoliciesWithRawResponse:
+        """The cve policies API."""
+        return AsyncWorkloadSecurityCvePoliciesWithRawResponse(
+            self._resource.cve_policies
+        )
+
+    @property
     def settings(self) -> AsyncWorkloadSecuritySettingsWithRawResponse:
         """The settings API."""
         return AsyncWorkloadSecuritySettingsWithRawResponse(self._resource.settings)
@@ -325,6 +348,11 @@ class WorkloadSecurity(ApiBaseSync):
     def with_raw_response(self) -> WorkloadSecurityWithRawResponse:
         """These methods, returning an :class:`APIResponse` with the status and headers."""
         return WorkloadSecurityWithRawResponse(self)
+
+    @functools.cached_property
+    def cve_policies(self) -> WorkloadSecurityCvePolicies:
+        """The cve policies API."""
+        return WorkloadSecurityCvePolicies(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def settings(self) -> WorkloadSecuritySettings:
@@ -537,7 +565,7 @@ class WorkloadSecurity(ApiBaseSync):
     def rescan(
         self,
         organization_id: UUID,
-        body: OrgRescanRequestBody,
+        body: OrgRescanRequestBody | OrgRescanRequestBodyParam,
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -580,6 +608,11 @@ class WorkloadSecurityWithRawResponse:
         self.retrieve_image = to_raw_response_wrapper(resource.retrieve_image)
         self.retrieve_overview = to_raw_response_wrapper(resource.retrieve_overview)
         self.rescan = to_raw_response_wrapper(resource.rescan)
+
+    @property
+    def cve_policies(self) -> WorkloadSecurityCvePoliciesWithRawResponse:
+        """The cve policies API."""
+        return WorkloadSecurityCvePoliciesWithRawResponse(self._resource.cve_policies)
 
     @property
     def settings(self) -> WorkloadSecuritySettingsWithRawResponse:

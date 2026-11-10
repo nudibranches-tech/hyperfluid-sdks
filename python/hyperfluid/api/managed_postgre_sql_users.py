@@ -26,6 +26,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncManagedPostgreSqlUsers(ApiBaseAsync):
     """Managed postgre sql users API, for asyncio."""
@@ -106,9 +109,7 @@ class AsyncManagedPostgreSqlUsers(ApiBaseAsync):
                 json_body=to_json_value(
                     CreateManagedPostgresqlUserCrdRequestBody(
                         description=description,
-                        permission_level=t.cast(
-                            "PermissionLevel | None", permission_level
-                        ),
+                        permission_level=permission_level,
                         tags=tags,
                         username=username,
                     ),
@@ -277,9 +278,7 @@ class AsyncManagedPostgreSqlUsers(ApiBaseAsync):
                 json_body=to_json_value(
                     PatchManagedPostgresqlUserCrdRequestBody(
                         description=description,
-                        permission_level=t.cast(
-                            "PermissionLevel | None | Unset", permission_level
-                        ),
+                        permission_level=permission_level,
                         tags=tags,
                     ),
                     PatchManagedPostgresqlUserCrdRequestBody,
@@ -405,9 +404,7 @@ class ManagedPostgreSqlUsers(ApiBaseSync):
                 json_body=to_json_value(
                     CreateManagedPostgresqlUserCrdRequestBody(
                         description=description,
-                        permission_level=t.cast(
-                            "PermissionLevel | None", permission_level
-                        ),
+                        permission_level=permission_level,
                         tags=tags,
                         username=username,
                     ),
@@ -576,9 +573,7 @@ class ManagedPostgreSqlUsers(ApiBaseSync):
                 json_body=to_json_value(
                     PatchManagedPostgresqlUserCrdRequestBody(
                         description=description,
-                        permission_level=t.cast(
-                            "PermissionLevel | None | Unset", permission_level
-                        ),
+                        permission_level=permission_level,
                         tags=tags,
                     ),
                     PatchManagedPostgresqlUserCrdRequestBody,

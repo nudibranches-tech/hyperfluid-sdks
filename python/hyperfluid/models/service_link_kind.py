@@ -17,6 +17,7 @@ class ServiceLinkKind(StrEnum):
     AIRFLOW = "Airflow"
     CONTAINER_APP = "ContainerApp"
     HF_KEY_VALUE_CACHE = "HfKeyValueCache"
+    HF_RABBIT_MQ = "HfRabbitMq"
     MANAGED_POSTGRE_SQL = "ManagedPostgreSQL"
     TRINO = "Trino"
     KAFKA = "Kafka"
@@ -27,6 +28,7 @@ ServiceLinkKindLiteral: t.TypeAlias = t.Literal[
     "Airflow",
     "ContainerApp",
     "HfKeyValueCache",
+    "HfRabbitMq",
     "ManagedPostgreSQL",
     "Trino",
     "Kafka",

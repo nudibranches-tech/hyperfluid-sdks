@@ -89,6 +89,15 @@ class PermissionKey(StrEnum):
     AIRFLOW_READ = "airflow:read"
     AIRFLOW_UPDATE = "airflow:update"
     AIRFLOW_DELETE = "airflow:delete"
+    AIRFLOW_OPERATE = "airflow:operate"
+    AIRFLOW_DAGS_WRITE = "airflow:dags_write"
+    AIRFLOW_CONNECTIONS_MANAGE = "airflow:connections_manage"
+    AIRFLOW_ENVIRONMENT_LOGS_READ = "airflow:environment_logs_read"
+    AIRFLOW_RUN_LOGS_READ = "airflow:run_logs_read"
+    AIRFLOW_UI_ACCESS = "airflow:ui_access"
+    AIRFLOW_DAG_RUN = "airflow:dag_run"
+    AIRFLOW_UI_OPERATE = "airflow:ui_operate"
+    AIRFLOW_UI_ADMIN = "airflow:ui_admin"
     CONTAINER_APP_CREATE = "container_app:create"
     CONTAINER_APP_READ = "container_app:read"
     CONTAINER_APP_UPDATE = "container_app:update"
@@ -119,6 +128,8 @@ class PermissionKey(StrEnum):
     DEV_WORKSTATION_UPDATE = "dev_workstation:update"
     DEV_WORKSTATION_DELETE = "dev_workstation:delete"
     DEV_WORKSTATION_AUDIT_READ = "dev_workstation:audit_read"
+    AGENT_VERDICTS_READ = "agent_verdicts:read"
+    AGENT_VERDICTS_LIFT = "agent_verdicts:lift"
     AI_AGENT_CREATE = "ai_agent:create"
     AI_AGENT_READ = "ai_agent:read"
     AI_AGENT_UPDATE = "ai_agent:update"
@@ -179,6 +190,8 @@ class PermissionKey(StrEnum):
     FORGEJO_RUNNER_MANAGE = "forgejo_runner:manage"
     HF_KEY_VALUE_CACHE_READ = "hf_key_value_cache:read"
     HF_KEY_VALUE_CACHE_MANAGE = "hf_key_value_cache:manage"
+    HF_RABBITMQ_READ = "hf_rabbitmq:read"
+    HF_RABBITMQ_MANAGE = "hf_rabbitmq:manage"
     SERVICE_LINK_READ = "service_link:read"
     SERVICE_LINK_MANAGE = "service_link:manage"
     DASHBOARD_READ = "dashboard:read"
@@ -284,6 +297,15 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "airflow:read",
     "airflow:update",
     "airflow:delete",
+    "airflow:operate",
+    "airflow:dags_write",
+    "airflow:connections_manage",
+    "airflow:environment_logs_read",
+    "airflow:run_logs_read",
+    "airflow:ui_access",
+    "airflow:dag_run",
+    "airflow:ui_operate",
+    "airflow:ui_admin",
     "container_app:create",
     "container_app:read",
     "container_app:update",
@@ -314,6 +336,8 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "dev_workstation:update",
     "dev_workstation:delete",
     "dev_workstation:audit_read",
+    "agent_verdicts:read",
+    "agent_verdicts:lift",
     "ai_agent:create",
     "ai_agent:read",
     "ai_agent:update",
@@ -374,6 +398,8 @@ PermissionKeyLiteral: t.TypeAlias = t.Literal[
     "forgejo_runner:manage",
     "hf_key_value_cache:read",
     "hf_key_value_cache:manage",
+    "hf_rabbitmq:read",
+    "hf_rabbitmq:manage",
     "service_link:read",
     "service_link:manage",
     "dashboard:read",

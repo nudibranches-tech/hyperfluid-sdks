@@ -27,6 +27,7 @@ class WorkloadKind(StrEnum):
     MODEL_SERVING = "ModelServing"
     MANAGED_POSTGRE_SQL = "ManagedPostgreSQL"
     HF_KEY_VALUE_CACHE = "HfKeyValueCache"
+    HF_RABBIT_MQ = "HfRabbitMq"
     KAFKA = "Kafka"
     TRINO = "Trino"
     REGISTRY = "Registry"
@@ -48,6 +49,7 @@ WorkloadKindLiteral: t.TypeAlias = t.Literal[
     "ModelServing",
     "ManagedPostgreSQL",
     "HfKeyValueCache",
+    "HfRabbitMq",
     "Kafka",
     "Trino",
     "Registry",

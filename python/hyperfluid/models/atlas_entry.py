@@ -9,16 +9,18 @@ from uuid import UUID
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
-    from .atlas_save_entry import AtlasSaveEntry
+    from .atlas_entry_kind import AtlasEntryKind
+    from .atlas_status import AtlasStatus
+    from .atlas_visibility import AtlasVisibility
 
 
 @dataclasses.dataclass(kw_only=True)
 class AtlasEntry(BaseModel):
     """The `AtlasEntry` object."""
 
-    _FLATTENED: t.ClassVar[tuple[str, ...]] = ("atlas_save_entry",)
+    expected_revision: int
 
-    atlas_save_entry: AtlasSaveEntry
+    kind: AtlasEntryKind
 
     id: UUID
 
@@ -27,3 +29,17 @@ class AtlasEntry(BaseModel):
     revision: int
 
     updated_at: datetime
+
+    body: str | None = None
+
+    doc_id: str | None = None
+
+    doc_ids: list[str] | None = None
+
+    section_id: str | None = None
+
+    status: AtlasStatus | None = None
+
+    title: str | None = None
+
+    visibility: AtlasVisibility | None = None

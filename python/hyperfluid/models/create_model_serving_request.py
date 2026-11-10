@@ -7,8 +7,12 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .model_runtime import ModelRuntime
-    from .model_type import ModelType
+    from .decision_serving_config import (
+        DecisionServingConfig,
+        DecisionServingConfigParam,
+    )
+    from .model_runtime import ModelRuntime, ModelRuntimeLiteral
+    from .model_type import ModelType, ModelTypeLiteral
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -21,9 +25,11 @@ class CreateModelServingRequest(BaseModel):
     model_id: str
     """Model identifier (e.g. "meta-llama/Llama-3.1-8B-Instruct")"""
 
-    model_type: ModelType
+    model_type: ModelType | ModelTypeLiteral
 
-    runtime: ModelRuntime
+    runtime: ModelRuntime | ModelRuntimeLiteral
+
+    decision: DecisionServingConfig | DecisionServingConfigParam | None | Unset = UNSET
 
     gpu: int | None = None
     """GPU count"""
@@ -32,4 +38,33 @@ class CreateModelServingRequest(BaseModel):
     """Maximum model context length (optional, for generation models)"""
 
     memory: str | None = None
+    """Memory request (e.g. "8Gi")"""
+
+
+class _CreateModelServingRequestParamRequired(t.TypedDict):
+    display_name: str
+    """Human-readable display name"""
+
+    model_id: str
+    """Model identifier (e.g. "meta-llama/Llama-3.1-8B-Instruct")"""
+
+    model_type: ModelType | ModelTypeLiteral
+
+    runtime: ModelRuntime | ModelRuntimeLiteral
+
+
+class CreateModelServingRequestParam(
+    _CreateModelServingRequestParamRequired, total=False
+):
+    """The JSON of :class:`CreateModelServingRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    decision: DecisionServingConfig | DecisionServingConfigParam | None
+
+    gpu: int
+    """GPU count"""
+
+    max_model_len: int | None
+    """Maximum model context length (optional, for generation models)"""
+
+    memory: str
     """Memory request (e.g. "8Gi")"""

@@ -23,6 +23,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        FakerTableFieldsParam,
+    )
+
 
 class AsyncFakerCreateTableStructured(ApiBaseAsync):
     """Faker create table structured API, for asyncio."""
@@ -37,7 +42,7 @@ class AsyncFakerCreateTableStructured(ApiBaseAsync):
         data_container_id: UUID,
         schema_id: UUID,
         *,
-        fields: list[FakerTableFields],
+        fields: t.Sequence[FakerTableFields | FakerTableFieldsParam],
         table_name: str,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -100,7 +105,7 @@ class FakerCreateTableStructured(ApiBaseSync):
         data_container_id: UUID,
         schema_id: UUID,
         *,
-        fields: list[FakerTableFields],
+        fields: t.Sequence[FakerTableFields | FakerTableFieldsParam],
         table_name: str,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,

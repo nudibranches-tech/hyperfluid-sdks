@@ -22,6 +22,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncIcebergCreateSchema(ApiBaseAsync):
     """Iceberg create schema API, for asyncio."""

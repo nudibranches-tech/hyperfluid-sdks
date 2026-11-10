@@ -15,3 +15,11 @@ class FileMountSourceInputInlineVariant(BaseModel):
     content: str
 
     type: t.Literal["Inline"] = "Inline"
+
+
+class FileMountSourceInputInlineVariantParam(t.TypedDict):
+    """The JSON of :class:`FileMountSourceInputInlineVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    content: str
+
+    type: t.Literal["Inline"]

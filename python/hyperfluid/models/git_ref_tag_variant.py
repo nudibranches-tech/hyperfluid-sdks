@@ -14,3 +14,11 @@ class GitRefTagVariant(BaseModel):
     pattern: str
 
     type: t.Literal["Tag"] = "Tag"
+
+
+class GitRefTagVariantParam(t.TypedDict):
+    """The JSON of :class:`GitRefTagVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    pattern: str
+
+    type: t.Literal["Tag"]

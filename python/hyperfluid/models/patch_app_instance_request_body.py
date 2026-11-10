@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
@@ -15,4 +16,14 @@ class PatchAppInstanceRequestBody(BaseModel):
     """Optional free-text description. Pass `null` to clear an existing description."""
 
     tags: list[str] | None | Unset = UNSET
+    """Replacement tag list. Pass an empty array to clear all tags."""
+
+
+class PatchAppInstanceRequestBodyParam(t.TypedDict, total=False):
+    """The JSON of :class:`PatchAppInstanceRequestBody` as a dict, keyed by its JSON names: methods take either."""
+
+    description: str | None
+    """Optional free-text description. Pass `null` to clear an existing description."""
+
+    tags: list[str] | None
     """Replacement tag list. Pass an empty array to clear all tags."""

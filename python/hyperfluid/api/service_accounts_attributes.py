@@ -24,6 +24,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncServiceAccountsAttributes(ApiBaseAsync):
     """Service accounts attributes API, for asyncio."""

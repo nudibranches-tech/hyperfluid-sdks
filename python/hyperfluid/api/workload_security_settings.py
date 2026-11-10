@@ -22,6 +22,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncWorkloadSecuritySettings(ApiBaseAsync):
     """Workload security settings API, for asyncio."""

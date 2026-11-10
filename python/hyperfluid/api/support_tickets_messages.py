@@ -23,6 +23,9 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    pass
+
 
 class AsyncSupportTicketsMessages(ApiBaseAsync):
     """Support tickets messages API, for asyncio."""

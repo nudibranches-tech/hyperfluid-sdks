@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import typing as t
 
 from ..serialization import UNSET, BaseModel, Unset
 
@@ -22,3 +23,22 @@ class AtlasSearchRequest(BaseModel):
     persona: str | None | Unset = UNSET
 
     service: str | None | Unset = UNSET
+
+
+class _AtlasSearchRequestParamRequired(t.TypedDict):
+    query: str
+
+
+class AtlasSearchRequestParam(_AtlasSearchRequestParamRequired, total=False):
+    """The JSON of :class:`AtlasSearchRequest` as a dict, keyed by its JSON names: methods take either."""
+
+    kind: str | None
+    """Filter before ranking and limiting results."""
+
+    limit: int | None
+
+    locale: str | None
+
+    persona: str | None
+
+    service: str | None

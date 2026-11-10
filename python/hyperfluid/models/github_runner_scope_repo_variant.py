@@ -19,3 +19,15 @@ class GithubRunnerScopeRepoVariant(BaseModel):
 
     owner: str
     """Repository owner (user or organization login)."""
+
+
+class GithubRunnerScopeRepoVariantParam(t.TypedDict):
+    """The JSON of :class:`GithubRunnerScopeRepoVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    kind: t.Literal["repo"]
+
+    name: str
+    """Repository name."""
+
+    owner: str
+    """Repository owner (user or organization login)."""

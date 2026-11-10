@@ -18,6 +18,7 @@ from ..models import (
     PipelineResponseData,
     PipelinesPage,
     PipelineStatusFilter,
+    PipelineStatusFilterLiteral,
     Ref,
     RefreshCredentialsSummary,
     RefStatus,
@@ -60,6 +61,14 @@ from .pipelines_stats_api import (
     PipelinesStatsApiWithRawResponse,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        CreatePipelineRequestV2Param,
+        CreateRefRequestParam,
+        UpdatePipelineConfigRequestParam,
+        UpdateRefRequestParam,
+    )
+
 
 class AsyncPipelines(ApiBaseAsync):
     """Pipelines API, for asyncio."""
@@ -86,7 +95,7 @@ class AsyncPipelines(ApiBaseAsync):
         page: int | None = None,
         limit: int | None = None,
         search: str | None = None,
-        status: PipelineStatusFilter | None = None,
+        status: PipelineStatusFilter | PipelineStatusFilterLiteral | None = None,
         harbor_id: UUID | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -319,7 +328,7 @@ class AsyncPipelines(ApiBaseAsync):
         self,
         organization_id: UUID,
         pipeline_id: UUID,
-        body: UpdatePipelineConfigRequest,
+        body: UpdatePipelineConfigRequest | UpdatePipelineConfigRequestParam,
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -408,7 +417,7 @@ class AsyncPipelines(ApiBaseAsync):
         organization_id: UUID,
         pipeline_id: UUID,
         *,
-        status: RefStatus | None = None,
+        status: RefStatus | RefStatusLiteral | None = None,
         key: str | None = None,
         locked: bool | None = None,
         updated_at_before: datetime | None = None,
@@ -583,7 +592,7 @@ class AsyncPipelines(ApiBaseAsync):
                         key=key,
                         locked=locked,
                         pipeline_id=pipeline_id,
-                        status=t.cast("RefStatus | None | Unset", status),
+                        status=status,
                         updated_at_after=updated_at_after,
                         updated_at_before=updated_at_before,
                     ),
@@ -606,7 +615,7 @@ class AsyncPipelines(ApiBaseAsync):
         *,
         pipeline_id: UUID | None = None,
         pipeline_checksum: str | None = None,
-        status: RefStatus | None = None,
+        status: RefStatus | RefStatusLiteral | None = None,
         key: str | None = None,
         updated_at_before: datetime | None = None,
         updated_at_after: datetime | None = None,
@@ -655,7 +664,7 @@ class AsyncPipelines(ApiBaseAsync):
 
     async def create_many_refs(
         self,
-        body: builtins.list[CreateRefRequest],
+        body: t.Sequence[CreateRefRequest | CreateRefRequestParam],
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -694,7 +703,7 @@ class AsyncPipelines(ApiBaseAsync):
     async def update_ref(
         self,
         key: str,
-        body: UpdateRefRequest,
+        body: UpdateRefRequest | UpdateRefRequestParam,
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -725,7 +734,7 @@ class AsyncPipelines(ApiBaseAsync):
 
     async def create(
         self,
-        body: CreatePipelineRequestV2,
+        body: CreatePipelineRequestV2 | CreatePipelineRequestV2Param,
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -816,7 +825,7 @@ class Pipelines(ApiBaseSync):
         page: int | None = None,
         limit: int | None = None,
         search: str | None = None,
-        status: PipelineStatusFilter | None = None,
+        status: PipelineStatusFilter | PipelineStatusFilterLiteral | None = None,
         harbor_id: UUID | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -1047,7 +1056,7 @@ class Pipelines(ApiBaseSync):
         self,
         organization_id: UUID,
         pipeline_id: UUID,
-        body: UpdatePipelineConfigRequest,
+        body: UpdatePipelineConfigRequest | UpdatePipelineConfigRequestParam,
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -1136,7 +1145,7 @@ class Pipelines(ApiBaseSync):
         organization_id: UUID,
         pipeline_id: UUID,
         *,
-        status: RefStatus | None = None,
+        status: RefStatus | RefStatusLiteral | None = None,
         key: str | None = None,
         locked: bool | None = None,
         updated_at_before: datetime | None = None,
@@ -1311,7 +1320,7 @@ class Pipelines(ApiBaseSync):
                         key=key,
                         locked=locked,
                         pipeline_id=pipeline_id,
-                        status=t.cast("RefStatus | None | Unset", status),
+                        status=status,
                         updated_at_after=updated_at_after,
                         updated_at_before=updated_at_before,
                     ),
@@ -1334,7 +1343,7 @@ class Pipelines(ApiBaseSync):
         *,
         pipeline_id: UUID | None = None,
         pipeline_checksum: str | None = None,
-        status: RefStatus | None = None,
+        status: RefStatus | RefStatusLiteral | None = None,
         key: str | None = None,
         updated_at_before: datetime | None = None,
         updated_at_after: datetime | None = None,
@@ -1383,7 +1392,7 @@ class Pipelines(ApiBaseSync):
 
     def create_many_refs(
         self,
-        body: builtins.list[CreateRefRequest],
+        body: t.Sequence[CreateRefRequest | CreateRefRequestParam],
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -1422,7 +1431,7 @@ class Pipelines(ApiBaseSync):
     def update_ref(
         self,
         key: str,
-        body: UpdateRefRequest,
+        body: UpdateRefRequest | UpdateRefRequestParam,
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
@@ -1453,7 +1462,7 @@ class Pipelines(ApiBaseSync):
 
     def create(
         self,
-        body: CreatePipelineRequestV2,
+        body: CreatePipelineRequestV2 | CreatePipelineRequestV2Param,
         *,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,

@@ -18,3 +18,13 @@ class ConditionRequestAttributeEqualsVariant(BaseModel):
     kind: t.Literal["request_attribute_equals"] = "request_attribute_equals"
 
     value: str
+
+
+class ConditionRequestAttributeEqualsVariantParam(t.TypedDict):
+    """The JSON of :class:`ConditionRequestAttributeEqualsVariant` as a dict, keyed by its JSON names: methods take either."""
+
+    key: str
+
+    kind: t.Literal["request_attribute_equals"]
+
+    value: str

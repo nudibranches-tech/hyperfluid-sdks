@@ -7,9 +7,9 @@ import typing as t
 from ..serialization import UNSET, BaseModel, Unset
 
 if t.TYPE_CHECKING:
-    from .auto_suspend_input import AutoSuspendInput
-    from .compute_engine_input import ComputeEngineInput
-    from .partition_input import PartitionInput
+    from .auto_suspend_input import AutoSuspendInput, AutoSuspendInputParam
+    from .compute_engine_input import ComputeEngineInput, ComputeEngineInputLiteral
+    from .partition_input import PartitionInput, PartitionInputParam
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -20,7 +20,7 @@ class CreateComputeDockCrdRequestBody(BaseModel):
     """Must be a valid slug: lowercase letters, digits, and hyphens only; cannot
     start or end with a hyphen."""
 
-    partitions: list[PartitionInput]
+    partitions: t.Sequence[PartitionInput | PartitionInputParam]
     """Compute partitions. At least one is required."""
 
     accounting_enabled: bool | None = None
@@ -28,7 +28,7 @@ class CreateComputeDockCrdRequestBody(BaseModel):
     and only honoured on a cluster whose operator is configured with an
     accounting database (ADR-0040)."""
 
-    auto_suspend: AutoSuspendInput | None | Unset = UNSET
+    auto_suspend: AutoSuspendInput | AutoSuspendInputParam | None | Unset = UNSET
 
     description: str | None | Unset = UNSET
     """Optional description (DB-only, not stored in the CRD)."""
@@ -36,7 +36,7 @@ class CreateComputeDockCrdRequestBody(BaseModel):
     enabled: bool | None = None
     """When false, the operator suspends the cluster. Defaults to true."""
 
-    engine: ComputeEngineInput | None = None
+    engine: ComputeEngineInput | ComputeEngineInputLiteral | None = None
 
     home_size: str | None = None
     """Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`)."""
@@ -64,5 +64,64 @@ class CreateComputeDockCrdRequestBody(BaseModel):
     """User-defined tags (DB-only, not stored in the CRD)."""
 
     version: str | None | Unset = UNSET
+    """Slinky image tag shared by all Slurm components. When omitted the
+    operator uses its configured default."""
+
+
+class _CreateComputeDockCrdRequestBodyParamRequired(t.TypedDict):
+    name: str
+    """Must be a valid slug: lowercase letters, digits, and hyphens only; cannot
+    start or end with a hyphen."""
+
+    partitions: t.Sequence[PartitionInput | PartitionInputParam]
+    """Compute partitions. At least one is required."""
+
+
+class CreateComputeDockCrdRequestBodyParam(
+    _CreateComputeDockCrdRequestBodyParamRequired, total=False
+):
+    """The JSON of :class:`CreateComputeDockCrdRequestBody` as a dict, keyed by its JSON names: methods take either."""
+
+    accounting_enabled: bool
+    """Whether to run `slurmdbd` accounting (`sacct` history). Off by default,
+    and only honoured on a cluster whose operator is configured with an
+    accounting database (ADR-0040)."""
+
+    auto_suspend: AutoSuspendInput | AutoSuspendInputParam | None
+
+    description: str | None
+    """Optional description (DB-only, not stored in the CRD)."""
+
+    enabled: bool
+    """When false, the operator suspends the cluster. Defaults to true."""
+
+    engine: ComputeEngineInput | ComputeEngineInputLiteral
+
+    home_size: str
+    """Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`)."""
+
+    home_storage_class: str | None
+    """RWX StorageClass for `/home`. Falls back to the operator default."""
+
+    login_enabled: bool
+    """Whether to run an SSH login node. Defaults to true."""
+
+    login_replicas: int
+    """Number of load-balanced login replicas."""
+
+    oci_jobs: bool
+    """Let jobs run inside their own OCI image via Pyxis/enroot
+    (`srun --container-image=...`). Off by default (ADR-0041)."""
+
+    rest_api_enabled: bool
+    """Whether to run `slurmrestd` (REST submission). Defaults to true."""
+
+    rest_api_replicas: int
+    """Number of `slurmrestd` replicas."""
+
+    tags: list[str]
+    """User-defined tags (DB-only, not stored in the CRD)."""
+
+    version: str | None
     """Slinky image tag shared by all Slurm components. When omitted the
     operator uses its configured default."""

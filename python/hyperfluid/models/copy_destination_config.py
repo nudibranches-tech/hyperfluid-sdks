@@ -6,9 +6,11 @@ import typing as t
 from ..serialization import Discriminator, UnknownVariant
 from .copy_destination_config_data_container_variant import (
     CopyDestinationConfigDataContainerVariant,
+    CopyDestinationConfigDataContainerVariantParam,
 )
 from .copy_destination_config_harbor_bucket_variant import (
     CopyDestinationConfigHarborBucketVariant,
+    CopyDestinationConfigHarborBucketVariantParam,
 )
 
 CopyDestinationConfig: t.TypeAlias = t.Annotated[
@@ -38,3 +40,9 @@ Symmetric with [`CopyS3SourceConfig`]. Two variants are accepted:
   fails immediately with a clear error.
 
 Told apart by `type`; a variant this SDK version does not know is an `UnknownVariant`."""
+
+CopyDestinationConfigParam: t.TypeAlias = (
+    CopyDestinationConfigDataContainerVariantParam
+    | CopyDestinationConfigHarborBucketVariantParam
+)
+"""The JSON of a :data:`CopyDestinationConfig` variant as a dict, its `type` naming it: methods take either."""

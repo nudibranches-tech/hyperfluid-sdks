@@ -27,6 +27,11 @@ from .common import (
     encode_path_param,
 )
 
+if t.TYPE_CHECKING:
+    from ..models import (
+        ActionParameterParam,
+    )
+
 
 class AsyncOntologyActionTypes(ApiBaseAsync):
     """Ontology action types API, for asyncio."""
@@ -77,7 +82,7 @@ class AsyncOntologyActionTypes(ApiBaseAsync):
         object_type_id: UUID,
         operation: str,
         description: str | None | Unset = UNSET,
-        parameters: builtins.list[ActionParameter] | None = None,
+        parameters: t.Sequence[ActionParameter | ActionParameterParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -198,7 +203,9 @@ class AsyncOntologyActionTypes(ApiBaseAsync):
         description: str | None | Unset = UNSET,
         display_name: str | None | Unset = UNSET,
         operation: str | None | Unset = UNSET,
-        parameters: builtins.list[ActionParameter] | None | Unset = UNSET,
+        parameters: t.Sequence[ActionParameter | ActionParameterParam]
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -352,7 +359,7 @@ class OntologyActionTypes(ApiBaseSync):
         object_type_id: UUID,
         operation: str,
         description: str | None | Unset = UNSET,
-        parameters: builtins.list[ActionParameter] | None = None,
+        parameters: t.Sequence[ActionParameter | ActionParameterParam] | None = None,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -473,7 +480,9 @@ class OntologyActionTypes(ApiBaseSync):
         description: str | None | Unset = UNSET,
         display_name: str | None | Unset = UNSET,
         operation: str | None | Unset = UNSET,
-        parameters: builtins.list[ActionParameter] | None | Unset = UNSET,
+        parameters: t.Sequence[ActionParameter | ActionParameterParam]
+        | None
+        | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
