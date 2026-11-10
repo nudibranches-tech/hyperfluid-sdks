@@ -40,6 +40,9 @@ public readonly partial record struct ResourceKind(string Value) : IStringEnum<R
     /// <summary><c>hf_key_value_cache</c></summary>
     public static ResourceKind HfKeyValueCache { get; } = new("hf_key_value_cache");
 
+    /// <summary><c>hf_rabbitmq</c></summary>
+    public static ResourceKind HfRabbitmq { get; } = new("hf_rabbitmq");
+
     /// <summary><c>dev_workstation</c></summary>
     public static ResourceKind DevWorkstation { get; } = new("dev_workstation");
 
@@ -58,6 +61,7 @@ public readonly partial record struct ResourceKind(string Value) : IStringEnum<R
                 or "trino"
                 or "kafka"
                 or "hf_key_value_cache"
+                or "hf_rabbitmq"
                 or "dev_workstation"
                 or "github_runner_pool"
                 or "scheduled_query";
@@ -82,6 +86,9 @@ public readonly partial record struct ResourceKind(string Value) : IStringEnum<R
 
         /// <summary><c>hf_key_value_cache</c></summary>
         public const string HfKeyValueCache = "hf_key_value_cache";
+
+        /// <summary><c>hf_rabbitmq</c></summary>
+        public const string HfRabbitmq = "hf_rabbitmq";
 
         /// <summary><c>dev_workstation</c></summary>
         public const string DevWorkstation = "dev_workstation";

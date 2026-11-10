@@ -14,9 +14,6 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
     /// <summary><c>show_demo_banner</c></summary>
     public static ConsoleConfigFeatureFlag ShowDemoBanner { get; } = new("show_demo_banner");
 
-    /// <summary><c>vauban_preview</c></summary>
-    public static ConsoleConfigFeatureFlag VaubanPreview { get; } = new("vauban_preview");
-
     /// <summary><c>airflow_enabled</c></summary>
     public static ConsoleConfigFeatureFlag AirflowEnabled { get; } = new("airflow_enabled");
 
@@ -59,15 +56,52 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
     /// <summary><c>virtual_machines_enabled</c></summary>
     public static ConsoleConfigFeatureFlag VirtualMachinesEnabled { get; } = new("virtual_machines_enabled");
 
-    /// <summary><c>container_command_override_enabled</c></summary>
-    public static ConsoleConfigFeatureFlag ContainerCommandOverrideEnabled { get; } =
-        new("container_command_override_enabled");
+    /// <summary><c>decision_models_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag DecisionModelsEnabled { get; } = new("decision_models_enabled");
+
+    /// <summary><c>object_storage_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag ObjectStorageEnabled { get; } = new("object_storage_enabled");
+
+    /// <summary><c>sql_engine_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag SqlEngineEnabled { get; } = new("sql_engine_enabled");
+
+    /// <summary><c>tiny_query_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag TinyQueryEnabled { get; } = new("tiny_query_enabled");
+
+    /// <summary><c>dashboards_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag DashboardsEnabled { get; } = new("dashboards_enabled");
+
+    /// <summary><c>pipelines_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag PipelinesEnabled { get; } = new("pipelines_enabled");
+
+    /// <summary><c>container_apps_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag ContainerAppsEnabled { get; } = new("container_apps_enabled");
+
+    /// <summary><c>registry_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag RegistryEnabled { get; } = new("registry_enabled");
+
+    /// <summary><c>managed_postgresql_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag ManagedPostgresqlEnabled { get; } = new("managed_postgresql_enabled");
+
+    /// <summary><c>kv_cache_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag KvCacheEnabled { get; } = new("kv_cache_enabled");
+
+    /// <summary><c>dev_workstations_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag DevWorkstationsEnabled { get; } = new("dev_workstations_enabled");
+
+    /// <summary><c>source_control_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag SourceControlEnabled { get; } = new("source_control_enabled");
+
+    /// <summary><c>ai_gateway_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag AiGatewayEnabled { get; } = new("ai_gateway_enabled");
+
+    /// <summary><c>rabbitmq_enabled</c></summary>
+    public static ConsoleConfigFeatureFlag RabbitmqEnabled { get; } = new("rabbitmq_enabled");
 
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
             is "show_demo_banner"
-                or "vauban_preview"
                 or "airflow_enabled"
                 or "show_marketing"
                 or "sapience_agent_enabled"
@@ -82,16 +116,26 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
                 or "nextflow_enabled"
                 or "model_catalog_enabled"
                 or "virtual_machines_enabled"
-                or "container_command_override_enabled";
+                or "decision_models_enabled"
+                or "object_storage_enabled"
+                or "sql_engine_enabled"
+                or "tiny_query_enabled"
+                or "dashboards_enabled"
+                or "pipelines_enabled"
+                or "container_apps_enabled"
+                or "registry_enabled"
+                or "managed_postgresql_enabled"
+                or "kv_cache_enabled"
+                or "dev_workstations_enabled"
+                or "source_control_enabled"
+                or "ai_gateway_enabled"
+                or "rabbitmq_enabled";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
     {
         /// <summary><c>show_demo_banner</c></summary>
         public const string ShowDemoBanner = "show_demo_banner";
-
-        /// <summary><c>vauban_preview</c></summary>
-        public const string VaubanPreview = "vauban_preview";
 
         /// <summary><c>airflow_enabled</c></summary>
         public const string AirflowEnabled = "airflow_enabled";
@@ -135,8 +179,47 @@ public readonly partial record struct ConsoleConfigFeatureFlag(string Value) : I
         /// <summary><c>virtual_machines_enabled</c></summary>
         public const string VirtualMachinesEnabled = "virtual_machines_enabled";
 
-        /// <summary><c>container_command_override_enabled</c></summary>
-        public const string ContainerCommandOverrideEnabled = "container_command_override_enabled";
+        /// <summary><c>decision_models_enabled</c></summary>
+        public const string DecisionModelsEnabled = "decision_models_enabled";
+
+        /// <summary><c>object_storage_enabled</c></summary>
+        public const string ObjectStorageEnabled = "object_storage_enabled";
+
+        /// <summary><c>sql_engine_enabled</c></summary>
+        public const string SqlEngineEnabled = "sql_engine_enabled";
+
+        /// <summary><c>tiny_query_enabled</c></summary>
+        public const string TinyQueryEnabled = "tiny_query_enabled";
+
+        /// <summary><c>dashboards_enabled</c></summary>
+        public const string DashboardsEnabled = "dashboards_enabled";
+
+        /// <summary><c>pipelines_enabled</c></summary>
+        public const string PipelinesEnabled = "pipelines_enabled";
+
+        /// <summary><c>container_apps_enabled</c></summary>
+        public const string ContainerAppsEnabled = "container_apps_enabled";
+
+        /// <summary><c>registry_enabled</c></summary>
+        public const string RegistryEnabled = "registry_enabled";
+
+        /// <summary><c>managed_postgresql_enabled</c></summary>
+        public const string ManagedPostgresqlEnabled = "managed_postgresql_enabled";
+
+        /// <summary><c>kv_cache_enabled</c></summary>
+        public const string KvCacheEnabled = "kv_cache_enabled";
+
+        /// <summary><c>dev_workstations_enabled</c></summary>
+        public const string DevWorkstationsEnabled = "dev_workstations_enabled";
+
+        /// <summary><c>source_control_enabled</c></summary>
+        public const string SourceControlEnabled = "source_control_enabled";
+
+        /// <summary><c>ai_gateway_enabled</c></summary>
+        public const string AiGatewayEnabled = "ai_gateway_enabled";
+
+        /// <summary><c>rabbitmq_enabled</c></summary>
+        public const string RabbitmqEnabled = "rabbitmq_enabled";
     }
 
     static ConsoleConfigFeatureFlag IStringEnum<ConsoleConfigFeatureFlag>.FromValue(string value) => new(value);

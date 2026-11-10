@@ -167,6 +167,19 @@ public abstract partial record CreatePipelineRequestV2
     public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2SharePointVariant value) =>
         new SharePoint(value);
 
+    /// <summary>The <c>decision_scan</c> variant.</summary>
+    /// <param name="Value">The fields of the variant.</param>
+    public sealed record DecisionScan(CreatePipelineRequestV2DecisionScanVariant Value) : CreatePipelineRequestV2
+    {
+        /// <inheritdoc/>
+        public override string Type => "decision_scan";
+    }
+
+    /// <summary>Wraps <paramref name="value"/> in <see cref="DecisionScan"/>.</summary>
+    /// <param name="value">The fields of the variant.</param>
+    public static implicit operator CreatePipelineRequestV2(CreatePipelineRequestV2DecisionScanVariant value) =>
+        new DecisionScan(value);
+
     /// <summary>A variant unknown to this SDK version, kept as the raw JSON object.</summary>
     /// <param name="Tag">The <c>type</c> of the variant.</param>
     /// <param name="Raw">The whole JSON object.</param>
@@ -232,6 +245,9 @@ internal sealed class CreatePipelineRequestV2Converter : JsonConverter<CreatePip
             "share_point" => new CreatePipelineRequestV2.SharePoint(
                 Json.Deserialize<CreatePipelineRequestV2SharePointVariant>(root, options)
             ),
+            "decision_scan" => new CreatePipelineRequestV2.DecisionScan(
+                Json.Deserialize<CreatePipelineRequestV2DecisionScanVariant>(root, options)
+            ),
             var tag => new CreatePipelineRequestV2.Unrecognized(tag ?? string.Empty, root.Clone()),
         };
     }
@@ -277,6 +293,9 @@ internal sealed class CreatePipelineRequestV2Converter : JsonConverter<CreatePip
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
             case CreatePipelineRequestV2.SharePoint variant:
+                fields.AddRange(Json.ToObject(variant.Value, options));
+                break;
+            case CreatePipelineRequestV2.DecisionScan variant:
                 fields.AddRange(Json.ToObject(variant.Value, options));
                 break;
         }

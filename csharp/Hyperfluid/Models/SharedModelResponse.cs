@@ -32,6 +32,25 @@ public sealed partial record SharedModelResponse
     public required string Cpu { get; init; }
 
     /// <summary>
+    /// Price of one decision in micro-credits, as the gateway bills it: the
+    /// serving's own price, else the gateway default for a decision model. A
+    /// decision flavor carries its active target's. <c>null</c> when no decision
+    /// price applies to the row.
+    /// </summary>
+    [JsonPropertyName("decision_price_micro_credits")]
+    public long? DecisionPriceMicroCredits { get; init; }
+
+    /// <summary>
+    /// Decision surfaces the serving declares (<c>systemone</c>, <c>chat-logprobs</c>,
+    /// <c>score</c>); a decision flavor carries its active target's. Empty for a
+    /// model that declares none — a generation model still answers decisions
+    /// through <c>chat-logprobs</c> without declaring it. <c>serde(default)</c> so a
+    /// gateway that predates decision models parses as "none declared".
+    /// </summary>
+    [JsonPropertyName("decision_surfaces")]
+    public IReadOnlyList<DecisionSurface>? DecisionSurfaces { get; init; }
+
+    /// <summary>
     /// Endpoint URL
     /// </summary>
     [JsonPropertyName("endpoint")]
@@ -168,6 +187,8 @@ public sealed partial record SharedModelResponse
         && global::Hyperfluid.Equality.Equal(ActiveModel, other.ActiveModel)
         && global::Hyperfluid.Equality.Equal(ContextTokens, other.ContextTokens)
         && global::Hyperfluid.Equality.Equal(Cpu, other.Cpu)
+        && global::Hyperfluid.Equality.Equal(DecisionPriceMicroCredits, other.DecisionPriceMicroCredits)
+        && global::Hyperfluid.Equality.Equal(DecisionSurfaces, other.DecisionSurfaces)
         && global::Hyperfluid.Equality.Equal(Endpoint, other.Endpoint)
         && global::Hyperfluid.Equality.Equal(Gpu, other.Gpu)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
@@ -193,6 +214,8 @@ public sealed partial record SharedModelResponse
         hash.Add(global::Hyperfluid.Equality.Hash(ActiveModel));
         hash.Add(global::Hyperfluid.Equality.Hash(ContextTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(Cpu));
+        hash.Add(global::Hyperfluid.Equality.Hash(DecisionPriceMicroCredits));
+        hash.Add(global::Hyperfluid.Equality.Hash(DecisionSurfaces));
         hash.Add(global::Hyperfluid.Equality.Hash(Endpoint));
         hash.Add(global::Hyperfluid.Equality.Hash(Gpu));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));

@@ -54,10 +54,6 @@ public sealed partial record UpsertOptimizeConfigRequest
     [JsonPropertyName("remove_orphan_files_enabled")]
     public bool? RemoveOrphanFilesEnabled { get; init; }
 
-    /// <summary>The <c>remove_orphan_files_retention</c> property.</summary>
-    [JsonPropertyName("remove_orphan_files_retention")]
-    public string? RemoveOrphanFilesRetention { get; init; }
-
     /// <summary>The <c>schedule</c> property.</summary>
     [JsonPropertyName("schedule")]
     public string? Schedule { get; init; }
@@ -89,7 +85,6 @@ public sealed partial record UpsertOptimizeConfigRequest
         && global::Hyperfluid.Equality.Equal(MaxDurationMinutes, other.MaxDurationMinutes)
         && global::Hyperfluid.Equality.Equal(MaxParallelTables, other.MaxParallelTables)
         && global::Hyperfluid.Equality.Equal(RemoveOrphanFilesEnabled, other.RemoveOrphanFilesEnabled)
-        && global::Hyperfluid.Equality.Equal(RemoveOrphanFilesRetention, other.RemoveOrphanFilesRetention)
         && global::Hyperfluid.Equality.Equal(Schedule, other.Schedule)
         && global::Hyperfluid.Equality.Equal(SkipUnchanged, other.SkipUnchanged)
         && global::Hyperfluid.Equality.Equal(Suspend, other.Suspend)
@@ -109,7 +104,6 @@ public sealed partial record UpsertOptimizeConfigRequest
         hash.Add(global::Hyperfluid.Equality.Hash(MaxDurationMinutes));
         hash.Add(global::Hyperfluid.Equality.Hash(MaxParallelTables));
         hash.Add(global::Hyperfluid.Equality.Hash(RemoveOrphanFilesEnabled));
-        hash.Add(global::Hyperfluid.Equality.Hash(RemoveOrphanFilesRetention));
         hash.Add(global::Hyperfluid.Equality.Hash(Schedule));
         hash.Add(global::Hyperfluid.Equality.Hash(SkipUnchanged));
         hash.Add(global::Hyperfluid.Equality.Hash(Suspend));

@@ -14,14 +14,19 @@ namespace Hyperfluid.Models;
 /// </summary>
 /// <remarks>
 /// The token itself is deliberately absent: only its SHA-256 hash is persisted
-/// (<c>token_hash</c>), and the raw token is delivered to the invitee by email. This
-/// keeps the org-viewer-gated list endpoint from ever exposing a usable token.
+/// (<c>token_hash</c>), and the raw token only ever leaves the console once, by
+/// email or in the response that generated a link. This keeps the
+/// org-viewer-gated list endpoint from ever exposing a usable token.
 /// </remarks>
 public sealed partial record OrganizationInvitation
 {
     /// <summary>The <c>created_at</c> property.</summary>
     [JsonPropertyName("created_at")]
     public required DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>The <c>delivery</c> property.</summary>
+    [JsonPropertyName("delivery")]
+    public InvitationDelivery? Delivery { get; init; }
 
     /// <summary>The <c>email</c> property.</summary>
     [JsonPropertyName("email")]
@@ -41,6 +46,19 @@ public sealed partial record OrganizationInvitation
     /// </summary>
     [JsonPropertyName("invited_by")]
     public Guid? InvitedBy { get; init; }
+
+    /// <summary>
+    /// When a shareable link was last generated for this invitation.
+    /// </summary>
+    [JsonPropertyName("link_generated_at")]
+    public DateTimeOffset? LinkGeneratedAt { get; init; }
+
+    /// <summary>
+    /// Who last generated a shareable link: the console user's email, or the
+    /// platform label for owner invitations (the admin is logged by the cockpit).
+    /// </summary>
+    [JsonPropertyName("link_generated_by")]
+    public string? LinkGeneratedBy { get; init; }
 
     /// <summary>The <c>organization_id</c> property.</summary>
     [JsonPropertyName("organization_id")]
@@ -68,10 +86,13 @@ public sealed partial record OrganizationInvitation
     public bool Equals(OrganizationInvitation? other) =>
         other is not null
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
+        && global::Hyperfluid.Equality.Equal(Delivery, other.Delivery)
         && global::Hyperfluid.Equality.Equal(Email, other.Email)
         && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(InvitedBy, other.InvitedBy)
+        && global::Hyperfluid.Equality.Equal(LinkGeneratedAt, other.LinkGeneratedAt)
+        && global::Hyperfluid.Equality.Equal(LinkGeneratedBy, other.LinkGeneratedBy)
         && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
         && global::Hyperfluid.Equality.Equal(RespondedAt, other.RespondedAt)
         && global::Hyperfluid.Equality.Equal(RoleId, other.RoleId)
@@ -83,10 +104,13 @@ public sealed partial record OrganizationInvitation
     {
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(Delivery));
         hash.Add(global::Hyperfluid.Equality.Hash(Email));
         hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(InvitedBy));
+        hash.Add(global::Hyperfluid.Equality.Hash(LinkGeneratedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(LinkGeneratedBy));
         hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
         hash.Add(global::Hyperfluid.Equality.Hash(RespondedAt));
         hash.Add(global::Hyperfluid.Equality.Hash(RoleId));

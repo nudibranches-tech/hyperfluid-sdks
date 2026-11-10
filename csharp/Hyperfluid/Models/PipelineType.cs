@@ -50,6 +50,9 @@ public readonly partial record struct PipelineType(string Value) : IStringEnum<P
     /// <summary><c>SharePointConnector</c></summary>
     public static PipelineType SharePointConnector { get; } = new("SharePointConnector");
 
+    /// <summary><c>DecisionScan</c></summary>
+    public static PipelineType DecisionScan { get; } = new("DecisionScan");
+
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
         Value
@@ -65,7 +68,8 @@ public readonly partial record struct PipelineType(string Value) : IStringEnum<P
                 or "OpenData"
                 or "GDriveConnector"
                 or "InboundEmail"
-                or "SharePointConnector";
+                or "SharePointConnector"
+                or "DecisionScan";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -108,6 +112,9 @@ public readonly partial record struct PipelineType(string Value) : IStringEnum<P
 
         /// <summary><c>SharePointConnector</c></summary>
         public const string SharePointConnector = "SharePointConnector";
+
+        /// <summary><c>DecisionScan</c></summary>
+        public const string DecisionScan = "DecisionScan";
     }
 
     static PipelineType IStringEnum<PipelineType>.FromValue(string value) => new(value);

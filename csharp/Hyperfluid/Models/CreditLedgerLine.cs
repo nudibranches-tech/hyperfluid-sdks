@@ -37,6 +37,13 @@ public sealed partial record CreditLedgerLine
     [JsonPropertyName("created_at")]
     public required DateTimeOffset CreatedAt { get; init; }
 
+    /// <summary>
+    /// Decisions a decision-model debit paid for (decision-models.md
+    /// section 7). <c>None</c> on every other line.
+    /// </summary>
+    [JsonPropertyName("decisions")]
+    public long? Decisions { get; init; }
+
     /// <summary>The <c>id</c> property.</summary>
     [JsonPropertyName("id")]
     public required Guid Id { get; init; }
@@ -79,6 +86,7 @@ public sealed partial record CreditLedgerLine
         && global::Hyperfluid.Equality.Equal(BalanceAfterMicroCredits, other.BalanceAfterMicroCredits)
         && global::Hyperfluid.Equality.Equal(CompletionTokens, other.CompletionTokens)
         && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
+        && global::Hyperfluid.Equality.Equal(Decisions, other.Decisions)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
         && global::Hyperfluid.Equality.Equal(Kind, other.Kind)
         && global::Hyperfluid.Equality.Equal(ModelId, other.ModelId)
@@ -97,6 +105,7 @@ public sealed partial record CreditLedgerLine
         hash.Add(global::Hyperfluid.Equality.Hash(BalanceAfterMicroCredits));
         hash.Add(global::Hyperfluid.Equality.Hash(CompletionTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(Decisions));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));
         hash.Add(global::Hyperfluid.Equality.Hash(Kind));
         hash.Add(global::Hyperfluid.Equality.Hash(ModelId));

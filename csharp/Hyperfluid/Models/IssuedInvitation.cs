@@ -1,0 +1,122 @@
+// this file is @generated
+#pragma warning disable CS0612, CS0618 // generated code may use deprecated API
+#pragma warning disable CA1707, CA1711, CA1716, CA1720 // identifiers follow the API's own names
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+
+namespace Hyperfluid.Models;
+
+/// <summary>
+/// A freshly minted invitation. <c>invite_url</c> is set only for <c>link</c> delivery:
+/// it carries the raw token and is returned this once, never stored or listed.
+/// </summary>
+public sealed partial record IssuedInvitation
+{
+    /// <summary>The <c>created_at</c> property.</summary>
+    [JsonPropertyName("created_at")]
+    public required DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>The <c>delivery</c> property.</summary>
+    [JsonPropertyName("delivery")]
+    public InvitationDelivery? Delivery { get; init; }
+
+    /// <summary>The <c>email</c> property.</summary>
+    [JsonPropertyName("email")]
+    public required string Email { get; init; }
+
+    /// <summary>The <c>expires_at</c> property.</summary>
+    [JsonPropertyName("expires_at")]
+    public required DateTimeOffset ExpiresAt { get; init; }
+
+    /// <summary>The <c>id</c> property.</summary>
+    [JsonPropertyName("id")]
+    public required Guid Id { get; init; }
+
+    /// <summary>
+    /// <c>None</c> for owner-bootstrap invitations sent by the platform cockpit,
+    /// whose admins are not console users.
+    /// </summary>
+    [JsonPropertyName("invited_by")]
+    public Guid? InvitedBy { get; init; }
+
+    /// <summary>
+    /// When a shareable link was last generated for this invitation.
+    /// </summary>
+    [JsonPropertyName("link_generated_at")]
+    public DateTimeOffset? LinkGeneratedAt { get; init; }
+
+    /// <summary>
+    /// Who last generated a shareable link: the console user's email, or the
+    /// platform label for owner invitations (the admin is logged by the cockpit).
+    /// </summary>
+    [JsonPropertyName("link_generated_by")]
+    public string? LinkGeneratedBy { get; init; }
+
+    /// <summary>The <c>organization_id</c> property.</summary>
+    [JsonPropertyName("organization_id")]
+    public required Guid OrganizationId { get; init; }
+
+    /// <summary>The <c>responded_at</c> property.</summary>
+    [JsonPropertyName("responded_at")]
+    public DateTimeOffset? RespondedAt { get; init; }
+
+    /// <summary>The <c>role_id</c> property.</summary>
+    [JsonPropertyName("role_id")]
+    public Guid? RoleId { get; init; }
+
+    /// <summary>The <c>status</c> property.</summary>
+    [JsonPropertyName("status")]
+    public required string Status { get; init; }
+
+    /// <summary>The <c>invite_url</c> property.</summary>
+    [JsonPropertyName("invite_url")]
+    public string? InviteUrl { get; init; }
+
+    /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
+    [JsonExtensionData]
+    public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
+
+    /// <summary>Whether <paramref name="other"/> holds the same values, collections and JSON compared by content.</summary>
+    /// <param name="other">The record to compare with.</param>
+    /// <returns>Whether the records are equal.</returns>
+    public bool Equals(IssuedInvitation? other) =>
+        other is not null
+        && global::Hyperfluid.Equality.Equal(CreatedAt, other.CreatedAt)
+        && global::Hyperfluid.Equality.Equal(Delivery, other.Delivery)
+        && global::Hyperfluid.Equality.Equal(Email, other.Email)
+        && global::Hyperfluid.Equality.Equal(ExpiresAt, other.ExpiresAt)
+        && global::Hyperfluid.Equality.Equal(Id, other.Id)
+        && global::Hyperfluid.Equality.Equal(InvitedBy, other.InvitedBy)
+        && global::Hyperfluid.Equality.Equal(LinkGeneratedAt, other.LinkGeneratedAt)
+        && global::Hyperfluid.Equality.Equal(LinkGeneratedBy, other.LinkGeneratedBy)
+        && global::Hyperfluid.Equality.Equal(OrganizationId, other.OrganizationId)
+        && global::Hyperfluid.Equality.Equal(RespondedAt, other.RespondedAt)
+        && global::Hyperfluid.Equality.Equal(RoleId, other.RoleId)
+        && global::Hyperfluid.Equality.Equal(Status, other.Status)
+        && global::Hyperfluid.Equality.Equal(InviteUrl, other.InviteUrl)
+        && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(CreatedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(Delivery));
+        hash.Add(global::Hyperfluid.Equality.Hash(Email));
+        hash.Add(global::Hyperfluid.Equality.Hash(ExpiresAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(Id));
+        hash.Add(global::Hyperfluid.Equality.Hash(InvitedBy));
+        hash.Add(global::Hyperfluid.Equality.Hash(LinkGeneratedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(LinkGeneratedBy));
+        hash.Add(global::Hyperfluid.Equality.Hash(OrganizationId));
+        hash.Add(global::Hyperfluid.Equality.Hash(RespondedAt));
+        hash.Add(global::Hyperfluid.Equality.Hash(RoleId));
+        hash.Add(global::Hyperfluid.Equality.Hash(Status));
+        hash.Add(global::Hyperfluid.Equality.Hash(InviteUrl));
+        hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
+        return hash.ToHashCode();
+    }
+}

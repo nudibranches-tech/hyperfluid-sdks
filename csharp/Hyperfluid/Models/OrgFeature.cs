@@ -11,7 +11,7 @@ namespace Hyperfluid.Models;
 /// Every variant maps 1:1 onto a [<c>ConsoleConfigFeatureFlag</c>] variant — the
 /// deployment-wide Helm flag stays the kill switch and the org entitlement
 /// decides within it (<c>effective = global AND org</c>). Deployment-posture flags
-/// (<c>ShowMarketing</c>, <c>ShowDemoBanner</c>, <c>VaubanPreview</c>) deliberately have no
+/// (<c>ShowMarketing</c>, <c>ShowDemoBanner</c>) deliberately have no
 /// counterpart here: they are unauthenticated-bootstrap state, not
 /// entitlements.
 /// </remarks>
@@ -58,8 +58,47 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
     /// <summary><c>virtual_machines_enabled</c></summary>
     public static OrgFeature VirtualMachinesEnabled { get; } = new("virtual_machines_enabled");
 
-    /// <summary><c>container_command_override_enabled</c></summary>
-    public static OrgFeature ContainerCommandOverrideEnabled { get; } = new("container_command_override_enabled");
+    /// <summary><c>decision_models_enabled</c></summary>
+    public static OrgFeature DecisionModelsEnabled { get; } = new("decision_models_enabled");
+
+    /// <summary><c>object_storage_enabled</c></summary>
+    public static OrgFeature ObjectStorageEnabled { get; } = new("object_storage_enabled");
+
+    /// <summary><c>sql_engine_enabled</c></summary>
+    public static OrgFeature SqlEngineEnabled { get; } = new("sql_engine_enabled");
+
+    /// <summary><c>tiny_query_enabled</c></summary>
+    public static OrgFeature TinyQueryEnabled { get; } = new("tiny_query_enabled");
+
+    /// <summary><c>dashboards_enabled</c></summary>
+    public static OrgFeature DashboardsEnabled { get; } = new("dashboards_enabled");
+
+    /// <summary><c>pipelines_enabled</c></summary>
+    public static OrgFeature PipelinesEnabled { get; } = new("pipelines_enabled");
+
+    /// <summary><c>container_apps_enabled</c></summary>
+    public static OrgFeature ContainerAppsEnabled { get; } = new("container_apps_enabled");
+
+    /// <summary><c>registry_enabled</c></summary>
+    public static OrgFeature RegistryEnabled { get; } = new("registry_enabled");
+
+    /// <summary><c>managed_postgresql_enabled</c></summary>
+    public static OrgFeature ManagedPostgresqlEnabled { get; } = new("managed_postgresql_enabled");
+
+    /// <summary><c>kv_cache_enabled</c></summary>
+    public static OrgFeature KvCacheEnabled { get; } = new("kv_cache_enabled");
+
+    /// <summary><c>dev_workstations_enabled</c></summary>
+    public static OrgFeature DevWorkstationsEnabled { get; } = new("dev_workstations_enabled");
+
+    /// <summary><c>source_control_enabled</c></summary>
+    public static OrgFeature SourceControlEnabled { get; } = new("source_control_enabled");
+
+    /// <summary><c>ai_gateway_enabled</c></summary>
+    public static OrgFeature AiGatewayEnabled { get; } = new("ai_gateway_enabled");
+
+    /// <summary><c>rabbitmq_enabled</c></summary>
+    public static OrgFeature RabbitmqEnabled { get; } = new("rabbitmq_enabled");
 
     /// <summary>Whether this SDK version knows the value.</summary>
     public bool IsKnown =>
@@ -77,7 +116,20 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
                 or "model_catalog_enabled"
                 or "nextflow_enabled"
                 or "virtual_machines_enabled"
-                or "container_command_override_enabled";
+                or "decision_models_enabled"
+                or "object_storage_enabled"
+                or "sql_engine_enabled"
+                or "tiny_query_enabled"
+                or "dashboards_enabled"
+                or "pipelines_enabled"
+                or "container_apps_enabled"
+                or "registry_enabled"
+                or "managed_postgresql_enabled"
+                or "kv_cache_enabled"
+                or "dev_workstations_enabled"
+                or "source_control_enabled"
+                or "ai_gateway_enabled"
+                or "rabbitmq_enabled";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -121,8 +173,47 @@ public readonly partial record struct OrgFeature(string Value) : IStringEnum<Org
         /// <summary><c>virtual_machines_enabled</c></summary>
         public const string VirtualMachinesEnabled = "virtual_machines_enabled";
 
-        /// <summary><c>container_command_override_enabled</c></summary>
-        public const string ContainerCommandOverrideEnabled = "container_command_override_enabled";
+        /// <summary><c>decision_models_enabled</c></summary>
+        public const string DecisionModelsEnabled = "decision_models_enabled";
+
+        /// <summary><c>object_storage_enabled</c></summary>
+        public const string ObjectStorageEnabled = "object_storage_enabled";
+
+        /// <summary><c>sql_engine_enabled</c></summary>
+        public const string SqlEngineEnabled = "sql_engine_enabled";
+
+        /// <summary><c>tiny_query_enabled</c></summary>
+        public const string TinyQueryEnabled = "tiny_query_enabled";
+
+        /// <summary><c>dashboards_enabled</c></summary>
+        public const string DashboardsEnabled = "dashboards_enabled";
+
+        /// <summary><c>pipelines_enabled</c></summary>
+        public const string PipelinesEnabled = "pipelines_enabled";
+
+        /// <summary><c>container_apps_enabled</c></summary>
+        public const string ContainerAppsEnabled = "container_apps_enabled";
+
+        /// <summary><c>registry_enabled</c></summary>
+        public const string RegistryEnabled = "registry_enabled";
+
+        /// <summary><c>managed_postgresql_enabled</c></summary>
+        public const string ManagedPostgresqlEnabled = "managed_postgresql_enabled";
+
+        /// <summary><c>kv_cache_enabled</c></summary>
+        public const string KvCacheEnabled = "kv_cache_enabled";
+
+        /// <summary><c>dev_workstations_enabled</c></summary>
+        public const string DevWorkstationsEnabled = "dev_workstations_enabled";
+
+        /// <summary><c>source_control_enabled</c></summary>
+        public const string SourceControlEnabled = "source_control_enabled";
+
+        /// <summary><c>ai_gateway_enabled</c></summary>
+        public const string AiGatewayEnabled = "ai_gateway_enabled";
+
+        /// <summary><c>rabbitmq_enabled</c></summary>
+        public const string RabbitmqEnabled = "rabbitmq_enabled";
     }
 
     static OrgFeature IStringEnum<OrgFeature>.FromValue(string value) => new(value);

@@ -68,6 +68,10 @@ public sealed partial record OrganizationOverviewResponse
     [JsonPropertyName("pipelines")]
     public required ResourceOverviewResponse Pipelines { get; init; }
 
+    /// <summary>The <c>rabbitmqs</c> property.</summary>
+    [JsonPropertyName("rabbitmqs")]
+    public required ResourceOverviewResponse Rabbitmqs { get; init; }
+
     /// <summary>The <c>registry_projects</c> property.</summary>
     [JsonPropertyName("registry_projects")]
     public required ResourceOverviewResponse RegistryProjects { get; init; }
@@ -97,6 +101,7 @@ public sealed partial record OrganizationOverviewResponse
         && global::Hyperfluid.Equality.Equal(ModelServings, other.ModelServings)
         && global::Hyperfluid.Equality.Equal(Nextflow, other.Nextflow)
         && global::Hyperfluid.Equality.Equal(Pipelines, other.Pipelines)
+        && global::Hyperfluid.Equality.Equal(Rabbitmqs, other.Rabbitmqs)
         && global::Hyperfluid.Equality.Equal(RegistryProjects, other.RegistryProjects)
         && global::Hyperfluid.Equality.Equal(SqlClusters, other.SqlClusters)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -117,6 +122,7 @@ public sealed partial record OrganizationOverviewResponse
         hash.Add(global::Hyperfluid.Equality.Hash(ModelServings));
         hash.Add(global::Hyperfluid.Equality.Hash(Nextflow));
         hash.Add(global::Hyperfluid.Equality.Hash(Pipelines));
+        hash.Add(global::Hyperfluid.Equality.Hash(Rabbitmqs));
         hash.Add(global::Hyperfluid.Equality.Hash(RegistryProjects));
         hash.Add(global::Hyperfluid.Equality.Hash(SqlClusters));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

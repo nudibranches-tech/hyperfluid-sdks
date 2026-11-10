@@ -63,6 +63,10 @@ public sealed partial record AirflowCrdStatusResponse
     [JsonPropertyName("task_namespace")]
     public string? TaskNamespace { get; init; }
 
+    /// <summary>The <c>ui_permissions</c> property.</summary>
+    [JsonPropertyName("ui_permissions")]
+    public AirflowUiPermissionsResponse? UiPermissions { get; init; }
+
     /// <summary>
     /// Names from <c>egress.allowlists</c> the operator's last reconcile could not
     /// resolve to an <c>EgressAllowlist</c> of this Harbor. Empty is the healthy
@@ -94,6 +98,7 @@ public sealed partial record AirflowCrdStatusResponse
         && global::Hyperfluid.Equality.Equal(ServiceAccount, other.ServiceAccount)
         && global::Hyperfluid.Equality.Equal(SpecObserved, other.SpecObserved)
         && global::Hyperfluid.Equality.Equal(TaskNamespace, other.TaskNamespace)
+        && global::Hyperfluid.Equality.Equal(UiPermissions, other.UiPermissions)
         && global::Hyperfluid.Equality.Equal(UnresolvedAllowlists, other.UnresolvedAllowlists)
         && global::Hyperfluid.Equality.Equal(WebUrl, other.WebUrl)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -110,6 +115,7 @@ public sealed partial record AirflowCrdStatusResponse
         hash.Add(global::Hyperfluid.Equality.Hash(ServiceAccount));
         hash.Add(global::Hyperfluid.Equality.Hash(SpecObserved));
         hash.Add(global::Hyperfluid.Equality.Hash(TaskNamespace));
+        hash.Add(global::Hyperfluid.Equality.Hash(UiPermissions));
         hash.Add(global::Hyperfluid.Equality.Hash(UnresolvedAllowlists));
         hash.Add(global::Hyperfluid.Equality.Hash(WebUrl));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

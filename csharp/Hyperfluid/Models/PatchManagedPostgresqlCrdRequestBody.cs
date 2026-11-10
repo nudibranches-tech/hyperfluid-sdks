@@ -25,8 +25,10 @@ public sealed partial record PatchManagedPostgresqlCrdRequestBody
     public MaybeUnset<BackupPolicy?> BackupPolicy { get; init; }
 
     /// <summary>
-    /// Attach or change the backup target (by id). Enables on-demand backups on a
-    /// previously target-less database. <c>None</c> leaves the current target unchanged.
+    /// Attach a backup target (by id) to a database that has none yet, which
+    /// enables its backups. Refused with 409 once it archives somewhere: moving
+    /// it would strand its backups on the old target. Re-sending the current
+    /// target is a no-op. <c>None</c> leaves the current target unchanged.
     /// </summary>
     [JsonPropertyName("backup_target_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]

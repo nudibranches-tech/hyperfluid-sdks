@@ -18,6 +18,13 @@ namespace Hyperfluid.Models;
 public sealed partial record ChangelogEntryResponse
 {
     /// <summary>
+    /// Whether the calling user has already read this entry, on any browser.
+    /// Always false for a service account, which has no read state.
+    /// </summary>
+    [JsonPropertyName("acknowledged")]
+    public required bool Acknowledged { get; init; }
+
+    /// <summary>
     /// False for entries that belong in the history without popping the
     /// what's-new dialog (a small patch note).
     /// </summary>
@@ -56,6 +63,7 @@ public sealed partial record ChangelogEntryResponse
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(ChangelogEntryResponse? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Acknowledged, other.Acknowledged)
         && global::Hyperfluid.Equality.Equal(Announce, other.Announce)
         && global::Hyperfluid.Equality.Equal(BodyMarkdown, other.BodyMarkdown)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
@@ -68,6 +76,7 @@ public sealed partial record ChangelogEntryResponse
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Acknowledged));
         hash.Add(global::Hyperfluid.Equality.Hash(Announce));
         hash.Add(global::Hyperfluid.Equality.Hash(BodyMarkdown));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));

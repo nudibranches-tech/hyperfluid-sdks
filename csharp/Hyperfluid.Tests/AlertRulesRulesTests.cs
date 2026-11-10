@@ -34,7 +34,7 @@ public class AlertRulesRulesTests
         await mock.Client.AlertRules.Rules.CreateAsync(
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.AlertRuleBody>(
-                "{\"comparator\":\"lt\",\"panel_id\":\"sample\",\"resource_kind\":\"trino\",\"resource_name\":\"sample\",\"resource_ref\":\"sample\"}"
+                "{\"comparator\":\"lt\",\"panel_id\":\"sample\",\"resource_kind\":\"postgres\",\"resource_name\":\"sample\",\"resource_ref\":\"sample\"}"
             )
         );
         Assert.Equal(
@@ -55,7 +55,7 @@ public class AlertRulesRulesTests
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
             PerseidMock.Decode<global::Hyperfluid.Models.AlertRuleBody>(
-                "{\"comparator\":\"lt\",\"panel_id\":\"sample\",\"resource_kind\":\"trino\",\"resource_name\":\"sample\",\"resource_ref\":\"sample\"}"
+                "{\"comparator\":\"lt\",\"panel_id\":\"sample\",\"resource_kind\":\"postgres\",\"resource_name\":\"sample\",\"resource_ref\":\"sample\"}"
             )
         );
         Assert.Equal(

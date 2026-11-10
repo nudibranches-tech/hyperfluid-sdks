@@ -18,6 +18,12 @@ namespace Hyperfluid.Models;
 /// </summary>
 public sealed partial record PrincipalUsage
 {
+    /// <summary>
+    /// Decisions this principal asked in the window.
+    /// </summary>
+    [JsonPropertyName("decisions")]
+    public required long Decisions { get; init; }
+
     /// <summary>The <c>input_tokens</c> property.</summary>
     [JsonPropertyName("input_tokens")]
     public required long InputTokens { get; init; }
@@ -55,6 +61,7 @@ public sealed partial record PrincipalUsage
     /// <returns>Whether the records are equal.</returns>
     public bool Equals(PrincipalUsage? other) =>
         other is not null
+        && global::Hyperfluid.Equality.Equal(Decisions, other.Decisions)
         && global::Hyperfluid.Equality.Equal(InputTokens, other.InputTokens)
         && global::Hyperfluid.Equality.Equal(KeyPrefix, other.KeyPrefix)
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
@@ -68,6 +75,7 @@ public sealed partial record PrincipalUsage
     public override int GetHashCode()
     {
         var hash = new HashCode();
+        hash.Add(global::Hyperfluid.Equality.Hash(Decisions));
         hash.Add(global::Hyperfluid.Equality.Hash(InputTokens));
         hash.Add(global::Hyperfluid.Equality.Hash(KeyPrefix));
         hash.Add(global::Hyperfluid.Equality.Hash(Name));

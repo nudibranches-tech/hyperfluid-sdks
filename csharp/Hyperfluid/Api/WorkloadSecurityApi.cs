@@ -18,6 +18,9 @@ public interface IWorkloadSecurityApi
     /// <summary>The same operations, returning the status and headers of the response with its body.</summary>
     IWorkloadSecurityApiWithRawResponse WithRawResponse { get; }
 
+    /// <summary>The <c>cve_policies</c> operations.</summary>
+    IWorkloadSecurityCvePoliciesApi CvePolicies { get; }
+
     /// <summary>The <c>settings</c> operations.</summary>
     IWorkloadSecuritySettingsApi Settings { get; }
 
@@ -138,6 +141,9 @@ public interface IWorkloadSecurityApi
 /// <summary>The <c>workload_security</c> operations, returning the status and headers of the response with its body.</summary>
 public interface IWorkloadSecurityApiWithRawResponse
 {
+    /// <summary>The <c>cve_policies</c> operations, returning the status and headers of the response with its body.</summary>
+    IWorkloadSecurityCvePoliciesApiWithRawResponse CvePolicies { get; }
+
     /// <summary>The <c>settings</c> operations, returning the status and headers of the response with its body.</summary>
     IWorkloadSecuritySettingsApiWithRawResponse Settings { get; }
 
@@ -223,6 +229,7 @@ public sealed partial class WorkloadSecurityApi : IWorkloadSecurityApi
     internal WorkloadSecurityApi(ApiTransport transport)
     {
         WithRawResponse = new(transport);
+        CvePolicies = new(transport);
         Settings = new(transport);
         Workloads = new(transport);
     }
@@ -231,6 +238,11 @@ public sealed partial class WorkloadSecurityApi : IWorkloadSecurityApi
     public WorkloadSecurityApiWithRawResponse WithRawResponse { get; }
 
     IWorkloadSecurityApiWithRawResponse IWorkloadSecurityApi.WithRawResponse => WithRawResponse;
+
+    /// <inheritdoc cref="IWorkloadSecurityApi.CvePolicies"/>
+    public WorkloadSecurityCvePoliciesApi CvePolicies { get; }
+
+    IWorkloadSecurityCvePoliciesApi IWorkloadSecurityApi.CvePolicies => CvePolicies;
 
     /// <inheritdoc cref="IWorkloadSecurityApi.Settings"/>
     public WorkloadSecuritySettingsApi Settings { get; }
@@ -335,9 +347,15 @@ public sealed class WorkloadSecurityApiWithRawResponse : IWorkloadSecurityApiWit
     internal WorkloadSecurityApiWithRawResponse(ApiTransport transport)
     {
         _transport = transport;
+        CvePolicies = new(transport);
         Settings = new(transport);
         Workloads = new(transport);
     }
+
+    /// <inheritdoc cref="IWorkloadSecurityApiWithRawResponse.CvePolicies"/>
+    public WorkloadSecurityCvePoliciesApiWithRawResponse CvePolicies { get; }
+
+    IWorkloadSecurityCvePoliciesApiWithRawResponse IWorkloadSecurityApiWithRawResponse.CvePolicies => CvePolicies;
 
     /// <inheritdoc cref="IWorkloadSecurityApiWithRawResponse.Settings"/>
     public WorkloadSecuritySettingsApiWithRawResponse Settings { get; }

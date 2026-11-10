@@ -26,8 +26,11 @@ public readonly partial record struct WorkloadScanTrigger(string Value) : IStrin
     /// <summary><c>manual</c></summary>
     public static WorkloadScanTrigger Manual { get; } = new("manual");
 
+    /// <summary><c>db_update</c></summary>
+    public static WorkloadScanTrigger DbUpdate { get; } = new("db_update");
+
     /// <summary>Whether this SDK version knows the value.</summary>
-    public bool IsKnown => Value is "first_sight" or "scheduled" or "manual";
+    public bool IsKnown => Value is "first_sight" or "scheduled" or "manual" or "db_update";
 
     /// <summary>The known values as constants, to <c>switch</c> on <see cref="Value"/>.</summary>
     public static class Values
@@ -40,6 +43,9 @@ public readonly partial record struct WorkloadScanTrigger(string Value) : IStrin
 
         /// <summary><c>manual</c></summary>
         public const string Manual = "manual";
+
+        /// <summary><c>db_update</c></summary>
+        public const string DbUpdate = "db_update";
     }
 
     static WorkloadScanTrigger IStringEnum<WorkloadScanTrigger>.FromValue(string value) => new(value);

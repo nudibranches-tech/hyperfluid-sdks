@@ -23,6 +23,14 @@ public sealed partial record WriteFileRequest
     [JsonPropertyName("content")]
     public required string Content { get; init; }
 
+    /// <summary>
+    /// Create a NEW file: the write is rejected with 409 when anything already
+    /// exists at <c>path</c>, so "new file" in the tree can never clobber a file the
+    /// listing does not show (an ignored <c>.env</c>, say).
+    /// </summary>
+    [JsonPropertyName("create_only")]
+    public bool? CreateOnly { get; init; }
+
     /// <summary>The <c>path</c> property.</summary>
     [JsonPropertyName("path")]
     public required string Path { get; init; }
@@ -45,6 +53,7 @@ public sealed partial record WriteFileRequest
         other is not null
         && global::Hyperfluid.Equality.Equal(BaseHash, other.BaseHash)
         && global::Hyperfluid.Equality.Equal(Content, other.Content)
+        && global::Hyperfluid.Equality.Equal(CreateOnly, other.CreateOnly)
         && global::Hyperfluid.Equality.Equal(Path, other.Path)
         && global::Hyperfluid.Equality.Equal(Repo, other.Repo)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
@@ -55,6 +64,7 @@ public sealed partial record WriteFileRequest
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(BaseHash));
         hash.Add(global::Hyperfluid.Equality.Hash(Content));
+        hash.Add(global::Hyperfluid.Equality.Hash(CreateOnly));
         hash.Add(global::Hyperfluid.Equality.Hash(Path));
         hash.Add(global::Hyperfluid.Equality.Hash(Repo));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));

@@ -88,7 +88,7 @@ public sealed partial record CreateManagedPostgresqlCrdRequestBody
     public IReadOnlyList<string>? Tags { get; init; }
 
     /// <summary>
-    /// PostgreSQL major version (e.g. "17")
+    /// PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
     /// </summary>
     [JsonPropertyName("version")]
     public string? Version { get; init; }
