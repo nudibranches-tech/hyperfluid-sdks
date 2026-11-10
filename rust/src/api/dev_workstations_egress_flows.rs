@@ -102,7 +102,7 @@ impl DevWorkstationsEgressFlows {
         } = options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/egress/flows")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_optional_query_param("since_secs", since_secs)
             .with_optional_query_param("verdict", verdict)
             .with_options(&self.options)

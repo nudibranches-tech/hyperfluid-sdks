@@ -51,7 +51,7 @@ impl OrgStorageHarborsZones {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}/zones/{zone_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("harbor_slug", harbor_slug)
         .with_path_param("zone_id", zone_id)
         .with_options(&self.options)
@@ -73,7 +73,7 @@ impl OrgStorageHarborsZones {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}/zones/{zone_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("harbor_slug", harbor_slug)
         .with_path_param("zone_id", zone_id)
         .with_options(&self.options)

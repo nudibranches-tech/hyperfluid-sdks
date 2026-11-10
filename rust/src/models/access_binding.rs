@@ -1,12 +1,11 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// One access binding at a resource scope, for the resource-anchored "Access"
 /// view (who can do what *here*). A flattened `grants` row joined with the
 /// principal's display name and the role/permission name, so the UI can list
 /// bindings on a resource without N per-principal lookups. Each binding is a
 /// `grants` row, so `grant_id` is what the delete-grant endpoint revokes.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AccessBinding {
     /// `"allow"` | `"deny"`.
@@ -20,15 +19,12 @@ pub struct AccessBinding {
     /// or a covering wildcard. Inherited bindings are read-only on this resource
     /// (managed on the ancestor they are attached to). Only populated by the
     /// inheritance-aware listing; defaults to `false` for the exact-scope list.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub inherited: Option<bool>,
 
     /// Set when the binding confers a single permission; `permission_key` is its
     /// `resource:action` label.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub permission_id: Option<uuid::Uuid>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub permission_key: Option<String>,
 
     pub principal_id: uuid::Uuid,
@@ -42,22 +38,17 @@ pub struct AccessBinding {
 
     /// Attached-tier anchor: the concrete resource id when bound from the
     /// resource itself (survives a slug rename). `None` = pattern-tier.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub resource_uuid: Option<uuid::Uuid>,
 
     /// Set when the binding confers a whole role bundle; `role_name` is its label.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub role_id: Option<uuid::Uuid>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub role_name: Option<String>,
 
     /// The resource path the binding is scoped to (matches the query `scope_path`).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub scope_path: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -86,5 +77,72 @@ impl AccessBinding {
             scope_path: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for AccessBinding {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("effect")?;
+        let field_1 = fields.required("grant_id")?;
+        let field_2 = fields.optional("inherited")?;
+        let field_3 = fields.optional("permission_id")?;
+        let field_4 = fields.optional("permission_key")?;
+        let field_5 = fields.required("principal_id")?;
+        let field_6 = fields.required("principal_name")?;
+        let field_7 = fields.required("principal_type")?;
+        let field_8 = fields.optional("resource_uuid")?;
+        let field_9 = fields.optional("role_id")?;
+        let field_10 = fields.optional("role_name")?;
+        let field_11 = fields.optional("scope_path")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            effect: field_0,
+            grant_id: field_1,
+            inherited: field_2,
+            permission_id: field_3,
+            permission_key: field_4,
+            principal_id: field_5,
+            principal_name: field_6,
+            principal_type: field_7,
+            resource_uuid: field_8,
+            role_id: field_9,
+            role_name: field_10,
+            scope_path: field_11,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for AccessBinding {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("effect", &self.effect)?;
+        out.put("grant_id", &self.grant_id)?;
+        crate::models::codec::put_some(out, "inherited", &self.inherited)?;
+        crate::models::codec::put_some(out, "permission_id", &self.permission_id)?;
+        crate::models::codec::put_some(out, "permission_key", &self.permission_key)?;
+        out.put("principal_id", &self.principal_id)?;
+        out.put("principal_name", &self.principal_name)?;
+        out.put("principal_type", &self.principal_type)?;
+        crate::models::codec::put_some(out, "resource_uuid", &self.resource_uuid)?;
+        crate::models::codec::put_some(out, "role_id", &self.role_id)?;
+        crate::models::codec::put_some(out, "role_name", &self.role_name)?;
+        crate::models::codec::put_some(out, "scope_path", &self.scope_path)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for AccessBinding {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for AccessBinding {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

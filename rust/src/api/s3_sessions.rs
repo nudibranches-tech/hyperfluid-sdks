@@ -82,7 +82,7 @@ impl S3Sessions {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/s3-sessions",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_optional_query_param("zone_id", zone_id)
         .with_options(&self.options)
         .json(&self.cfg)

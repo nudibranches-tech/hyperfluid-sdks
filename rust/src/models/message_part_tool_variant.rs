@@ -1,19 +1,16 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// A tool invocation: read / edit / write / bash / grep / glob / list / ...
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct MessagePartToolVariant {
     /// opencode tool-call id (`call_...`, `part.callID`). Lets a pending
     /// interactive request (e.g. the `question` tool) be matched back to
     /// the message part it came from, so the UI can render the prompt
     /// inline in the thread.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub call_id: Option<String>,
 
     /// opencode part id (`prt_...`); see `Text::id`.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
 
     /// Tool input args, verbatim (e.g. `{ "filePath": "src/main.rs" }`).
@@ -34,7 +31,6 @@ pub struct MessagePartToolVariant {
     pub tool: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -59,5 +55,60 @@ impl MessagePartToolVariant {
             tool: tool.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for MessagePartToolVariant {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("call_id")?;
+        let field_1 = fields.optional("id")?;
+        let field_2 = fields.required("input")?;
+        let field_3 = fields.required("kind")?;
+        let field_4 = fields.required("output")?;
+        let field_5 = fields.required("status")?;
+        let field_6 = fields.required("title")?;
+        let field_7 = fields.required("tool")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            call_id: field_0,
+            id: field_1,
+            input: field_2,
+            kind: field_3,
+            output: field_4,
+            status: field_5,
+            title: field_6,
+            tool: field_7,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for MessagePartToolVariant {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "call_id", &self.call_id)?;
+        crate::models::codec::put_some(out, "id", &self.id)?;
+        out.put("input", &self.input)?;
+        out.put("kind", &self.kind)?;
+        out.put("output", &self.output)?;
+        out.put("status", &self.status)?;
+        out.put("title", &self.title)?;
+        out.put("tool", &self.tool)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for MessagePartToolVariant {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for MessagePartToolVariant {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

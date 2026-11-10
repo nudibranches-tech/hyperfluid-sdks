@@ -66,6 +66,12 @@ impl WorkloadSecurity {
         self
     }
 
+    /// The cve policies API, with the options of this one.
+    #[must_use]
+    pub fn cve_policies(&self) -> super::WorkloadSecurityCvePolicies {
+        super::WorkloadSecurityCvePolicies::new(self.cfg.clone()).with_options(self.options.clone())
+    }
+
     /// The settings API, with the options of this one.
     #[must_use]
     pub fn settings(&self) -> super::WorkloadSecuritySettings {
@@ -99,8 +105,8 @@ impl WorkloadSecurity {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/flows",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -117,8 +123,8 @@ impl WorkloadSecurity {
     ) -> crate::api::Call<Vec<crate::models::MapBadge>> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/map-badges")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -153,8 +159,8 @@ impl WorkloadSecurity {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/workload-security/restarts")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_optional_query_param("window", window)
             .with_options(&self.options)
         .json(&self.cfg)
@@ -174,7 +180,7 @@ impl WorkloadSecurity {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/workload-security/images/{digest}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("digest", digest)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -193,7 +199,7 @@ impl WorkloadSecurity {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/workload-security/overview",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -212,7 +218,7 @@ impl WorkloadSecurity {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/workload-security/rescan",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(org_rescan_request_body)
         .with_options(&self.options)
         .json(&self.cfg)

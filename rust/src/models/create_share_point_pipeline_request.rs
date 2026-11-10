@@ -1,9 +1,7 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
-    g_drive_extraction_config::GDriveExtractionConfig, pipeline_metadata::PipelineMetadata,
-    share_point_source_config::SharePointSourceConfig,
+    decide_step_config::DecideStepConfig, g_drive_extraction_config::GDriveExtractionConfig,
+    pipeline_metadata::PipelineMetadata, share_point_source_config::SharePointSourceConfig,
 };
 
 /// Create a SharePoint connector: copy files from a SharePoint document library
@@ -15,17 +13,17 @@ use super::{
 /// configuration — and the name lags for the reason [`api_key::ApiKey`]'s does:
 /// renaming it would churn the OpenAPI schema, the generated console client and
 /// the CLI's progenitor types for no behavioural gain.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct CreateSharePointPipelineRequest {
     /// HFBucket CRD name (must be Ready)
     pub bucket_name: String,
 
+    pub decision: Option<DecideStepConfig>,
+
     /// Optional prefix path within the destination bucket
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub destination_prefix: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub extraction: Option<GDriveExtractionConfig>,
 
     /// Harbor UUID that owns the destination bucket
@@ -36,7 +34,6 @@ pub struct CreateSharePointPipelineRequest {
     pub source: SharePointSourceConfig,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -51,6 +48,7 @@ impl CreateSharePointPipelineRequest {
     ) -> Self {
         Self {
             bucket_name: bucket_name.into(),
+            decision: None,
             destination_prefix: None,
             extraction: None,
             harbor_id,
@@ -58,5 +56,57 @@ impl CreateSharePointPipelineRequest {
             source,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for CreateSharePointPipelineRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("bucket_name")?;
+        let field_1 = fields.optional("decision")?;
+        let field_2 = fields.optional("destination_prefix")?;
+        let field_3 = fields.optional("extraction")?;
+        let field_4 = fields.required("harbor_id")?;
+        let field_5 = fields.required("pipeline")?;
+        let field_6 = fields.required("source")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            bucket_name: field_0,
+            decision: field_1,
+            destination_prefix: field_2,
+            extraction: field_3,
+            harbor_id: field_4,
+            pipeline: field_5,
+            source: field_6,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for CreateSharePointPipelineRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("bucket_name", &self.bucket_name)?;
+        crate::models::codec::put_some(out, "decision", &self.decision)?;
+        crate::models::codec::put_some(out, "destination_prefix", &self.destination_prefix)?;
+        crate::models::codec::put_some(out, "extraction", &self.extraction)?;
+        out.put("harbor_id", &self.harbor_id)?;
+        out.put("pipeline", &self.pipeline)?;
+        out.put("source", &self.source)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for CreateSharePointPipelineRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for CreateSharePointPipelineRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

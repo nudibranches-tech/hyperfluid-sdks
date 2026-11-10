@@ -1,12 +1,9 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::atlas_verification::AtlasVerification;
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AtlasArticleSummary {
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub aliases: Option<Vec<String>>,
 
     pub capability_ids: Vec<String>,
@@ -25,7 +22,6 @@ pub struct AtlasArticleSummary {
 
     pub related: Vec<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub route_refs: Option<Vec<String>>,
 
     pub services: Vec<String>,
@@ -39,7 +35,6 @@ pub struct AtlasArticleSummary {
     pub verification: AtlasVerification,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -79,5 +74,81 @@ impl AtlasArticleSummary {
             verification,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for AtlasArticleSummary {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("aliases")?;
+        let field_1 = fields.required("capability_ids")?;
+        let field_2 = fields.required("id")?;
+        let field_3 = fields.required("kind")?;
+        let field_4 = fields.required("locale")?;
+        let field_5 = fields.required("path")?;
+        let field_6 = fields.required("personas")?;
+        let field_7 = fields.required("reading_minutes")?;
+        let field_8 = fields.required("related")?;
+        let field_9 = fields.optional("route_refs")?;
+        let field_10 = fields.required("services")?;
+        let field_11 = fields.required("source_paths")?;
+        let field_12 = fields.required("summary")?;
+        let field_13 = fields.required("title")?;
+        let field_14 = fields.required("verification")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            aliases: field_0,
+            capability_ids: field_1,
+            id: field_2,
+            kind: field_3,
+            locale: field_4,
+            path: field_5,
+            personas: field_6,
+            reading_minutes: field_7,
+            related: field_8,
+            route_refs: field_9,
+            services: field_10,
+            source_paths: field_11,
+            summary: field_12,
+            title: field_13,
+            verification: field_14,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for AtlasArticleSummary {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "aliases", &self.aliases)?;
+        out.put("capability_ids", &self.capability_ids)?;
+        out.put("id", &self.id)?;
+        out.put("kind", &self.kind)?;
+        out.put("locale", &self.locale)?;
+        out.put("path", &self.path)?;
+        out.put("personas", &self.personas)?;
+        out.put("reading_minutes", &self.reading_minutes)?;
+        out.put("related", &self.related)?;
+        crate::models::codec::put_some(out, "route_refs", &self.route_refs)?;
+        out.put("services", &self.services)?;
+        out.put("source_paths", &self.source_paths)?;
+        out.put("summary", &self.summary)?;
+        out.put("title", &self.title)?;
+        out.put("verification", &self.verification)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for AtlasArticleSummary {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for AtlasArticleSummary {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

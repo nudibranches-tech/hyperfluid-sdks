@@ -6,14 +6,14 @@ async fn check_access() {
     let (client, requests) = mock(
         200,
         Some("application/json"),
-        r#"[{"action":"dashboard:write","allowed":true,"resource_id":"sample"}]"#,
+        r#"[{"action":"app_instance:create","allowed":true,"resource_id":"sample"}]"#,
     );
     client
         .authorization()
         .check_access(
             "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
             decode::<hyperfluid::models::AccessCheckRequestBody>(
-                r#"{"checks":[{"action":"label:delete"}]}"#,
+                r#"{"checks":[{"action":"sql_engine_table:drop"}]}"#,
             ),
         )
         .await
@@ -446,6 +446,56 @@ async fn create_organization_user_grant() {
 }
 
 #[tokio::test]
+async fn list_organization_user_roles() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"[{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}]"#,
+    );
+    client
+        .authorization()
+        .list_organization_user_roles(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles"]);
+}
+
+#[tokio::test]
+async fn update_organization_user_role() {
+    let (client, requests) = mock(204, None, r#""#);
+    client
+        .authorization()
+        .update_organization_user_role(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6"]);
+}
+
+#[tokio::test]
+async fn delete_organization_user_role() {
+    let (client, requests) = mock(204, None, r#""#);
+    client
+        .authorization()
+        .delete_organization_user_role(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6"]);
+}
+
+#[tokio::test]
 async fn list_permissions() {
     let (client, requests) = mock(
         200,
@@ -465,6 +515,76 @@ async fn list_resource_families() {
         .await
         .unwrap();
     assert_eq!(*requests.lock().unwrap(), ["GET /api/v1/resource-families"]);
+}
+
+#[tokio::test]
+async fn create_role() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}"#,
+    );
+    client
+        .authorization()
+        .create_role(decode::<hyperfluid::models::CreateRoleRequestBody>(
+            r#"{"name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}"#,
+        ))
+        .await
+        .unwrap();
+    assert_eq!(*requests.lock().unwrap(), ["POST /api/v1/roles"]);
+}
+
+#[tokio::test]
+async fn retrieve_role() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}"#,
+    );
+    client
+        .authorization()
+        .retrieve_role("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
+        .await
+        .unwrap();
+    assert_eq!(
+        *requests.lock().unwrap(),
+        ["GET /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6"]
+    );
+}
+
+#[tokio::test]
+async fn update_role() {
+    let (client, requests) = mock(
+        200,
+        Some("application/json"),
+        r#"{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}"#,
+    );
+    client
+        .authorization()
+        .update_role(
+            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+            decode::<hyperfluid::models::UpdateRoleRequestBody>(r#"{"name":"sample"}"#),
+        )
+        .await
+        .unwrap();
+    assert_eq!(
+        *requests.lock().unwrap(),
+        ["PUT /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6"]
+    );
+}
+
+#[tokio::test]
+async fn delete_role() {
+    let (client, requests) = mock(204, None, r#""#);
+    client
+        .authorization()
+        .delete_role("3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap())
+        .await
+        .unwrap();
+    assert_eq!(
+        *requests.lock().unwrap(),
+        ["DELETE /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6"]
+    );
 }
 
 #[tokio::test]

@@ -49,7 +49,7 @@ impl DevWorkstationsAgentChatPermissionPolicy {
             http::Method::GET,
             "/api/dev/workstations/{id}/agent/permission-policy",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -68,7 +68,7 @@ impl DevWorkstationsAgentChatPermissionPolicy {
             http::Method::PUT,
             "/api/dev/workstations/{id}/agent/permission-policy",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_body_param(update_permission_policy_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -84,7 +84,7 @@ impl DevWorkstationsAgentChatPermissionPolicy {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/permission-policy/reset-session",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

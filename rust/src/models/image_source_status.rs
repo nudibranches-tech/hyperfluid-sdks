@@ -1,78 +1,55 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{available_image::AvailableImage, resolved_image::ResolvedImage};
 
 /// Current state of a Git image source. History lives in the console
 /// database, never here.
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 #[non_exhaustive]
 pub struct ImageSourceStatus {
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub available: Option<AvailableImage>,
 
     /// sha256 of the resolved entry; only a change rolls the app out.
-    #[serde(rename = "entryHash", skip_serializing_if = "Option::is_none")]
     pub entry_hash: Option<String>,
 
     /// Why the last check failed. Cleared by the next successful one.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
 
     /// ETag sent as `If-None-Match` on the next check.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub etag: Option<String>,
 
     /// Provider blob SHA of the whole file.
-    #[serde(rename = "fileSha", skip_serializing_if = "Option::is_none")]
     pub file_sha: Option<String>,
 
     /// Last time `entryHash` changed and the app rolled out (RFC 3339).
-    #[serde(rename = "lastAppliedAt", skip_serializing_if = "Option::is_none")]
     pub last_applied_at: Option<String>,
 
     /// Last check attempt (RFC 3339), successful or not.
-    #[serde(rename = "lastAttemptAt", skip_serializing_if = "Option::is_none")]
     pub last_attempt_at: Option<String>,
 
     /// `hyperfluid.nudibranches.tech/check-requested-at` annotation the
     /// operator last acted on.
-    #[serde(
-        rename = "lastObservedCheckRequestedAt",
-        skip_serializing_if = "Option::is_none"
-    )]
     pub last_observed_check_requested_at: Option<String>,
 
     /// `hyperfluid.nudibranches.tech/sync-requested-at` annotation the
     /// operator last acted on.
-    #[serde(
-        rename = "lastObservedSyncRequestedAt",
-        skip_serializing_if = "Option::is_none"
-    )]
     pub last_observed_sync_requested_at: Option<String>,
 
     /// Last successful check (RFC 3339), changed or not.
-    #[serde(rename = "lastSyncedAt", skip_serializing_if = "Option::is_none")]
     pub last_synced_at: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub resolved: Option<ResolvedImage>,
 
     /// Branch name, or the tag the pattern selected.
-    #[serde(rename = "resolvedRef", skip_serializing_if = "Option::is_none")]
     pub resolved_ref: Option<String>,
 
     /// Commit the applied entry came from.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub revision: Option<String>,
 
     /// Why the source is checked as manual although it asks for automatic
     /// sync, e.g. the organization turned automatic sync off.
-    #[serde(rename = "syncPolicyReason", skip_serializing_if = "Option::is_none")]
     pub sync_policy_reason: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -97,5 +74,86 @@ impl ImageSourceStatus {
             sync_policy_reason: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for ImageSourceStatus {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("available")?;
+        let field_1 = fields.optional("entryHash")?;
+        let field_2 = fields.optional("error")?;
+        let field_3 = fields.optional("etag")?;
+        let field_4 = fields.optional("fileSha")?;
+        let field_5 = fields.optional("lastAppliedAt")?;
+        let field_6 = fields.optional("lastAttemptAt")?;
+        let field_7 = fields.optional("lastObservedCheckRequestedAt")?;
+        let field_8 = fields.optional("lastObservedSyncRequestedAt")?;
+        let field_9 = fields.optional("lastSyncedAt")?;
+        let field_10 = fields.optional("resolved")?;
+        let field_11 = fields.optional("resolvedRef")?;
+        let field_12 = fields.optional("revision")?;
+        let field_13 = fields.optional("syncPolicyReason")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            available: field_0,
+            entry_hash: field_1,
+            error: field_2,
+            etag: field_3,
+            file_sha: field_4,
+            last_applied_at: field_5,
+            last_attempt_at: field_6,
+            last_observed_check_requested_at: field_7,
+            last_observed_sync_requested_at: field_8,
+            last_synced_at: field_9,
+            resolved: field_10,
+            resolved_ref: field_11,
+            revision: field_12,
+            sync_policy_reason: field_13,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ImageSourceStatus {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "available", &self.available)?;
+        crate::models::codec::put_some(out, "entryHash", &self.entry_hash)?;
+        crate::models::codec::put_some(out, "error", &self.error)?;
+        crate::models::codec::put_some(out, "etag", &self.etag)?;
+        crate::models::codec::put_some(out, "fileSha", &self.file_sha)?;
+        crate::models::codec::put_some(out, "lastAppliedAt", &self.last_applied_at)?;
+        crate::models::codec::put_some(out, "lastAttemptAt", &self.last_attempt_at)?;
+        crate::models::codec::put_some(
+            out,
+            "lastObservedCheckRequestedAt",
+            &self.last_observed_check_requested_at,
+        )?;
+        crate::models::codec::put_some(
+            out,
+            "lastObservedSyncRequestedAt",
+            &self.last_observed_sync_requested_at,
+        )?;
+        crate::models::codec::put_some(out, "lastSyncedAt", &self.last_synced_at)?;
+        crate::models::codec::put_some(out, "resolved", &self.resolved)?;
+        crate::models::codec::put_some(out, "resolvedRef", &self.resolved_ref)?;
+        crate::models::codec::put_some(out, "revision", &self.revision)?;
+        crate::models::codec::put_some(out, "syncPolicyReason", &self.sync_policy_reason)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ImageSourceStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ImageSourceStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

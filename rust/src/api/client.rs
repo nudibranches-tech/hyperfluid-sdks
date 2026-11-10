@@ -93,6 +93,18 @@ impl Hyperfluid {
         super::AcceptInvitation::new(self.cfg.clone())
     }
 
+    /// The account API.
+    #[must_use]
+    pub fn account(&self) -> super::Account {
+        super::Account::new(self.cfg.clone())
+    }
+
+    /// The agent verdicts API.
+    #[must_use]
+    pub fn agent_verdicts(&self) -> super::AgentVerdicts {
+        super::AgentVerdicts::new(self.cfg.clone())
+    }
+
     /// The ai agents API.
     #[must_use]
     pub fn ai_agents(&self) -> super::AiAgents {
@@ -257,6 +269,12 @@ impl Hyperfluid {
         super::CreateInvitation::new(self.cfg.clone())
     }
 
+    /// The create invitation link API.
+    #[must_use]
+    pub fn create_invitation_link(&self) -> super::CreateInvitationLink {
+        super::CreateInvitationLink::new(self.cfg.clone())
+    }
+
     /// The create signup request API.
     #[must_use]
     pub fn create_signup_request(&self) -> super::CreateSignupRequest {
@@ -273,6 +291,12 @@ impl Hyperfluid {
     #[must_use]
     pub fn data_docks(&self) -> super::DataDocks {
         super::DataDocks::new(self.cfg.clone())
+    }
+
+    /// The decisions API.
+    #[must_use]
+    pub fn decisions(&self) -> super::Decisions {
+        super::Decisions::new(self.cfg.clone())
     }
 
     /// The decline invitation API.
@@ -495,6 +519,12 @@ impl Hyperfluid {
     #[must_use]
     pub fn hf_key_value_caches(&self) -> super::HfKeyValueCaches {
         super::HfKeyValueCaches::new(self.cfg.clone())
+    }
+
+    /// The hf rabbit mqs API.
+    #[must_use]
+    pub fn hf_rabbit_mqs(&self) -> super::HfRabbitMqs {
+        super::HfRabbitMqs::new(self.cfg.clone())
     }
 
     /// The iceberg create iceberg data container API.
@@ -993,7 +1023,8 @@ impl HyperfluidBuilder {
 
     /// How many times a failed request is retried: on connection errors, timeouts, and
     /// 408, 429 and 5xx responses. Only idempotent requests are retried, or those
-    /// with an `Idempotency-Key`.
+    /// with an `Idempotency-Key`,
+    /// except on a 429, which every request retries.
     /// `Retry-After` is honored up to a minute, otherwise delays grow from 500ms to 8s with jitter.
     ///
     /// Default: 2.
@@ -1064,7 +1095,7 @@ impl HyperfluidBuilder {
             user_agent: Some(format!("hyperfluid-rust/{CRATE_VERSION}")),
             client: self
                 .http_client
-                .unwrap_or_else(|| super::http_client(crate::make_connector())),
+                .unwrap_or_else(crate::connector::default_client),
             timeout: self.timeout,
             base_path,
             bearer_access_token: self.token,

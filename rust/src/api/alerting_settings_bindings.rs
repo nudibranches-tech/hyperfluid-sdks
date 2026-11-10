@@ -49,7 +49,7 @@ impl AlertingSettingsBindings {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/alerting/bindings",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -69,7 +69,7 @@ impl AlertingSettingsBindings {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/alerting/bindings/{signal}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("signal", signal)
         .with_body_param(set_bindings_body)
         .with_options(&self.options)

@@ -53,7 +53,7 @@ impl DevWorkstationsAgentChatSessions {
             http::Method::GET,
             "/api/dev/workstations/{id}/agent/sessions",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -72,7 +72,7 @@ impl DevWorkstationsAgentChatSessions {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/sessions",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_body_param(create_session_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -88,7 +88,7 @@ impl DevWorkstationsAgentChatSessions {
             http::Method::DELETE,
             "/api/dev/workstations/{id}/agent/sessions/{sid}",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_path_param("sid", sid)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -104,7 +104,7 @@ impl DevWorkstationsAgentChatSessions {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/sessions/{sid}/abort",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_path_param("sid", sid)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -120,7 +120,7 @@ impl DevWorkstationsAgentChatSessions {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/sessions/{sid}/compact",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_path_param("sid", sid)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -142,7 +142,7 @@ impl DevWorkstationsAgentChatSessions {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/sessions/{sid}/permissions/{rid}/reply",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_path_param("sid", sid)
         .with_path_param("rid", rid)
         .with_body_param(permission_reply_request)

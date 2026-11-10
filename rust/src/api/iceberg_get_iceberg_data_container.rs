@@ -49,7 +49,7 @@ impl IcebergGetIcebergDataContainer {
             http::Method::GET,
             "/api/v1/data-containers/iceberg/{data_container_id}",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

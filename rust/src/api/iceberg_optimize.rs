@@ -104,7 +104,7 @@ impl IcebergOptimize {
             http::Method::GET,
             "/api/v1/data-containers/{data_container_id}/optimize",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -123,7 +123,7 @@ impl IcebergOptimize {
             http::Method::PUT,
             "/api/v1/data-containers/{data_container_id}/optimize",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_body_param(upsert_optimize_config_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -142,7 +142,7 @@ impl IcebergOptimize {
             http::Method::DELETE,
             "/api/v1/data-containers/{data_container_id}/optimize",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -159,7 +159,7 @@ impl IcebergOptimize {
             http::Method::GET,
             "/api/v1/data-containers/{data_container_id}/optimize/history",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_optional_query_param("page", page)
         .with_optional_query_param("limit", limit)
         .with_options(&self.options)
@@ -220,7 +220,7 @@ impl IcebergOptimize {
             http::Method::GET,
             "/api/v1/data-containers/{data_container_id}/optimize/summary",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -238,7 +238,7 @@ impl IcebergOptimize {
             http::Method::POST,
             "/api/v1/data-containers/{data_container_id}/optimize/trigger",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

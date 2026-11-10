@@ -99,8 +99,8 @@ impl ManagedPostgresqlBackups {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("backup_id", &backup_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("backup_id", backup_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -119,8 +119,8 @@ impl ManagedPostgresqlBackups {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("backup_id", &backup_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("backup_id", backup_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -139,8 +139,8 @@ impl ManagedPostgresqlBackups {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/managed-postgresql-backups/{backup_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("backup_id", &backup_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("backup_id", backup_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -158,8 +158,8 @@ impl ManagedPostgresqlBackups {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("managed_postgresql_id", &managed_postgresql_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("managed_postgresql_id", managed_postgresql_id, "simple", false)
             .with_optional_query_param("page", page)
             .with_optional_query_param("limit", limit)
             .with_options(&self.options)
@@ -221,8 +221,8 @@ impl ManagedPostgresqlBackups {
     ) -> crate::api::Call<crate::models::ManagedPostgresqlBackupResponse> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/backups/crd")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("managed_postgresql_id", &managed_postgresql_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("managed_postgresql_id", managed_postgresql_id, "simple", false)
             .with_body_param(create_managed_postgresql_backup_crd_request_body)
             .with_options(&self.options)
         .json(&self.cfg)

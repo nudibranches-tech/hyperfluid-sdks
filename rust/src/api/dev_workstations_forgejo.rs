@@ -83,7 +83,7 @@ impl DevWorkstationsForgejo {
             http::Method::GET,
             "/api/dev/forgejo/{harbor_id}/repositories",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_optional_query_param("q", q)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -104,7 +104,7 @@ impl DevWorkstationsForgejo {
             http::Method::GET,
             "/api/dev/forgejo/{harbor_id}/repositories/{owner}/{name}/branches",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("owner", owner)
         .with_path_param("name", name)
         .with_options(&self.options)

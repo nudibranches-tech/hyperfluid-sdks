@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
     autoscaling_spec::AutoscalingSpec, container_app_metrics::ContainerAppMetrics,
     container_app_port_input::ContainerAppPortInput, custom_domain_input::CustomDomainInput,
@@ -10,89 +8,71 @@ use super::{
     resource_mode::ResourceMode, resource_tier::ResourceTier, secret_ref_input::SecretRefInput,
 };
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct CreateContainerAppCrdRequestBody {
     /// With `image_source`: whether to create the default "Git sync failed"
     /// alert rule. Absent means yes.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub alert_on_sync_failure: Option<bool>,
+    pub alert_on_sync_failure: Option<Option<bool>>,
 
     /// Arguments passed to the main container's entrypoint. Empty (or omitted)
     /// keeps the image's CMD.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub args: Option<Vec<String>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub autoscaling: Option<AutoscalingSpec>,
+    pub autoscaling: Option<Option<AutoscalingSpec>>,
 
     /// Entrypoint of the main container. Empty (or omitted) keeps the image's
     /// ENTRYPOINT.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub command: Option<Vec<String>>,
 
     /// Bring-your-own custom domains. Each FQDN's apex must have a `Verified`
     /// `DomainVerification` for the operator to provision a route + cert; otherwise
     /// the per-domain status sits in `PendingVerification` until the user completes
     /// ownership verification.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub custom_domains: Option<Vec<CustomDomainInput>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub custom_resources: Option<CustomResourceInput>,
+    pub custom_resources: Option<Option<CustomResourceInput>>,
 
     /// Free-text description, at most 1000 characters. A blank value is the
     /// same as leaving it out.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
+    pub description: Option<Option<String>>,
 
     pub enabled: bool,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub env: Option<Vec<EnvVarInput>>,
 
     /// Whether to create internet-facing routes (platform host route and custom-domain
     /// routes) for this app. Defaults to `false` — new apps are private by default.
     /// When `false`, the operator keeps the ClusterIP Service so the app is still
     /// reachable in-cluster. Set to `true` to opt into a public endpoint explicitly.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub expose_to_internet: Option<bool>,
 
     /// Files to mount into the container at startup. Each entry is either an
     /// inline literal or a reference to a platform secret. Inline content is
     /// hard-capped at 8 KiB per file and 32 KiB total across all entries —
     /// file mounts are for small configs, not data.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub file_mounts: Option<Vec<FileMountInput>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub health_check_path: Option<String>,
+    pub health_check_path: Option<Option<String>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub health_check_port: Option<i32>,
+    pub health_check_port: Option<Option<i32>>,
 
     /// Names of secrets from the secret store to use as image pull secrets.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub image_pull_secrets: Option<Vec<String>>,
 
     /// Required unless `image_source` is set, and refused with it.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub image_repository: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub image_source: Option<ImageSource>,
+    pub image_source: Option<Option<ImageSource>>,
 
     /// Required unless `image_source` is set, and refused with it.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub image_tag: Option<String>,
 
     /// Init containers, run to completion (in order) before the main
     /// container starts. Each inherits the app's resolved env and persistent
     /// volumes by default. Capped at 4 entries.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub init_containers: Option<Vec<InitContainerInput>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub metrics: Option<ContainerAppMetrics>,
+    pub metrics: Option<Option<ContainerAppMetrics>>,
 
     /// Display name shown in the console, at most 255 characters. Several apps
     /// may share one; only `slug` is unique.
@@ -102,30 +82,23 @@ pub struct CreateContainerAppCrdRequestBody {
     /// into a `PersistentVolumeClaim` owned by the `ContainerApp`. Capped at 8
     /// entries. PVCs are always `ReadWriteOnce`; `size` and `storageClass` are
     /// immutable after creation in v1 — volume expansion is not yet supported.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub persistence: Option<Vec<PersistenceInput>>,
 
     /// **Deprecated — use `ports`.** Written to the CR only when supplied, so
     /// a request that omits it leaves the field off the spec entirely.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub port: Option<i32>,
+    pub port: Option<Option<i32>>,
 
     /// Ports the container listens on. When non-empty this replaces `port`.
     /// Only the primary port gets a public route; the others are reachable
     /// in-cluster through the app's Service.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub ports: Option<Vec<ContainerAppPortInput>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub replicas: Option<i32>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub resource_mode: Option<ResourceMode>,
+    pub resource_mode: Option<Option<ResourceMode>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub resource_tier: Option<ResourceTier>,
+    pub resource_tier: Option<Option<ResourceTier>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub secret_refs: Option<Vec<SecretRefInput>>,
 
     /// The app's identifier, unique in its environment, used in its URL and
@@ -133,15 +106,12 @@ pub struct CreateContainerAppCrdRequestBody {
     /// digits and single hyphens, not starting or ending with a hyphen, at most
     /// 49 characters. Derived from `name` when omitted, so a `name` that is
     /// already a valid slug is used as is.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub slug: Option<String>,
+    pub slug: Option<Option<String>>,
 
     /// Tags shown on the app: at most 20, none blank, each at most 64 characters.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -186,7 +156,14 @@ impl CreateContainerAppCrdRequestBody {
     /// Sets `alert_on_sync_failure`.
     #[must_use]
     pub fn alert_on_sync_failure(mut self, alert_on_sync_failure: impl Into<bool>) -> Self {
-        self.alert_on_sync_failure = Some(alert_on_sync_failure.into());
+        self.alert_on_sync_failure = Some(Some(alert_on_sync_failure.into()));
+        self
+    }
+
+    /// Sends `alert_on_sync_failure` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_alert_on_sync_failure(mut self) -> Self {
+        self.alert_on_sync_failure = Some(None);
         self
     }
 
@@ -200,7 +177,14 @@ impl CreateContainerAppCrdRequestBody {
     /// Sets `autoscaling`.
     #[must_use]
     pub fn autoscaling(mut self, autoscaling: impl Into<AutoscalingSpec>) -> Self {
-        self.autoscaling = Some(autoscaling.into());
+        self.autoscaling = Some(Some(autoscaling.into()));
+        self
+    }
+
+    /// Sends `autoscaling` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_autoscaling(mut self) -> Self {
+        self.autoscaling = Some(None);
         self
     }
 
@@ -221,14 +205,28 @@ impl CreateContainerAppCrdRequestBody {
     /// Sets `custom_resources`.
     #[must_use]
     pub fn custom_resources(mut self, custom_resources: impl Into<CustomResourceInput>) -> Self {
-        self.custom_resources = Some(custom_resources.into());
+        self.custom_resources = Some(Some(custom_resources.into()));
+        self
+    }
+
+    /// Sends `custom_resources` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_custom_resources(mut self) -> Self {
+        self.custom_resources = Some(None);
         self
     }
 
     /// Sets `description`.
     #[must_use]
     pub fn description(mut self, description: impl Into<String>) -> Self {
-        self.description = Some(description.into());
+        self.description = Some(Some(description.into()));
+        self
+    }
+
+    /// Sends `description` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_description(mut self) -> Self {
+        self.description = Some(None);
         self
     }
 
@@ -256,14 +254,28 @@ impl CreateContainerAppCrdRequestBody {
     /// Sets `health_check_path`.
     #[must_use]
     pub fn health_check_path(mut self, health_check_path: impl Into<String>) -> Self {
-        self.health_check_path = Some(health_check_path.into());
+        self.health_check_path = Some(Some(health_check_path.into()));
+        self
+    }
+
+    /// Sends `health_check_path` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_health_check_path(mut self) -> Self {
+        self.health_check_path = Some(None);
         self
     }
 
     /// Sets `health_check_port`.
     #[must_use]
     pub fn health_check_port(mut self, health_check_port: impl Into<i32>) -> Self {
-        self.health_check_port = Some(health_check_port.into());
+        self.health_check_port = Some(Some(health_check_port.into()));
+        self
+    }
+
+    /// Sends `health_check_port` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_health_check_port(mut self) -> Self {
+        self.health_check_port = Some(None);
         self
     }
 
@@ -284,7 +296,14 @@ impl CreateContainerAppCrdRequestBody {
     /// Sets `image_source`.
     #[must_use]
     pub fn image_source(mut self, image_source: impl Into<ImageSource>) -> Self {
-        self.image_source = Some(image_source.into());
+        self.image_source = Some(Some(image_source.into()));
+        self
+    }
+
+    /// Sends `image_source` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_image_source(mut self) -> Self {
+        self.image_source = Some(None);
         self
     }
 
@@ -305,7 +324,14 @@ impl CreateContainerAppCrdRequestBody {
     /// Sets `metrics`.
     #[must_use]
     pub fn metrics(mut self, metrics: impl Into<ContainerAppMetrics>) -> Self {
-        self.metrics = Some(metrics.into());
+        self.metrics = Some(Some(metrics.into()));
+        self
+    }
+
+    /// Sends `metrics` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_metrics(mut self) -> Self {
+        self.metrics = Some(None);
         self
     }
 
@@ -319,7 +345,14 @@ impl CreateContainerAppCrdRequestBody {
     /// Sets `port`.
     #[must_use]
     pub fn port(mut self, port: impl Into<i32>) -> Self {
-        self.port = Some(port.into());
+        self.port = Some(Some(port.into()));
+        self
+    }
+
+    /// Sends `port` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_port(mut self) -> Self {
+        self.port = Some(None);
         self
     }
 
@@ -340,14 +373,28 @@ impl CreateContainerAppCrdRequestBody {
     /// Sets `resource_mode`.
     #[must_use]
     pub fn resource_mode(mut self, resource_mode: impl Into<ResourceMode>) -> Self {
-        self.resource_mode = Some(resource_mode.into());
+        self.resource_mode = Some(Some(resource_mode.into()));
+        self
+    }
+
+    /// Sends `resource_mode` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_resource_mode(mut self) -> Self {
+        self.resource_mode = Some(None);
         self
     }
 
     /// Sets `resource_tier`.
     #[must_use]
     pub fn resource_tier(mut self, resource_tier: impl Into<ResourceTier>) -> Self {
-        self.resource_tier = Some(resource_tier.into());
+        self.resource_tier = Some(Some(resource_tier.into()));
+        self
+    }
+
+    /// Sends `resource_tier` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_resource_tier(mut self) -> Self {
+        self.resource_tier = Some(None);
         self
     }
 
@@ -361,7 +408,14 @@ impl CreateContainerAppCrdRequestBody {
     /// Sets `slug`.
     #[must_use]
     pub fn slug(mut self, slug: impl Into<String>) -> Self {
-        self.slug = Some(slug.into());
+        self.slug = Some(Some(slug.into()));
+        self
+    }
+
+    /// Sends `slug` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_slug(mut self) -> Self {
+        self.slug = Some(None);
         self
     }
 
@@ -370,5 +424,123 @@ impl CreateContainerAppCrdRequestBody {
     pub fn tags(mut self, tags: impl Into<Vec<String>>) -> Self {
         self.tags = Some(tags.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for CreateContainerAppCrdRequestBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("alert_on_sync_failure")?;
+        let field_1 = fields.optional("args")?;
+        let field_2 = fields.nullable("autoscaling")?;
+        let field_3 = fields.optional("command")?;
+        let field_4 = fields.optional("custom_domains")?;
+        let field_5 = fields.nullable("custom_resources")?;
+        let field_6 = fields.nullable("description")?;
+        let field_7 = fields.required("enabled")?;
+        let field_8 = fields.optional("env")?;
+        let field_9 = fields.optional("expose_to_internet")?;
+        let field_10 = fields.optional("file_mounts")?;
+        let field_11 = fields.nullable("health_check_path")?;
+        let field_12 = fields.nullable("health_check_port")?;
+        let field_13 = fields.optional("image_pull_secrets")?;
+        let field_14 = fields.optional("image_repository")?;
+        let field_15 = fields.nullable("image_source")?;
+        let field_16 = fields.optional("image_tag")?;
+        let field_17 = fields.optional("init_containers")?;
+        let field_18 = fields.nullable("metrics")?;
+        let field_19 = fields.required("name")?;
+        let field_20 = fields.optional("persistence")?;
+        let field_21 = fields.nullable("port")?;
+        let field_22 = fields.optional("ports")?;
+        let field_23 = fields.optional("replicas")?;
+        let field_24 = fields.nullable("resource_mode")?;
+        let field_25 = fields.nullable("resource_tier")?;
+        let field_26 = fields.optional("secret_refs")?;
+        let field_27 = fields.nullable("slug")?;
+        let field_28 = fields.optional("tags")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            alert_on_sync_failure: field_0,
+            args: field_1,
+            autoscaling: field_2,
+            command: field_3,
+            custom_domains: field_4,
+            custom_resources: field_5,
+            description: field_6,
+            enabled: field_7,
+            env: field_8,
+            expose_to_internet: field_9,
+            file_mounts: field_10,
+            health_check_path: field_11,
+            health_check_port: field_12,
+            image_pull_secrets: field_13,
+            image_repository: field_14,
+            image_source: field_15,
+            image_tag: field_16,
+            init_containers: field_17,
+            metrics: field_18,
+            name: field_19,
+            persistence: field_20,
+            port: field_21,
+            ports: field_22,
+            replicas: field_23,
+            resource_mode: field_24,
+            resource_tier: field_25,
+            secret_refs: field_26,
+            slug: field_27,
+            tags: field_28,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for CreateContainerAppCrdRequestBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "alert_on_sync_failure", &self.alert_on_sync_failure)?;
+        crate::models::codec::put_some(out, "args", &self.args)?;
+        crate::models::codec::put_some(out, "autoscaling", &self.autoscaling)?;
+        crate::models::codec::put_some(out, "command", &self.command)?;
+        crate::models::codec::put_some(out, "custom_domains", &self.custom_domains)?;
+        crate::models::codec::put_some(out, "custom_resources", &self.custom_resources)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        out.put("enabled", &self.enabled)?;
+        crate::models::codec::put_some(out, "env", &self.env)?;
+        crate::models::codec::put_some(out, "expose_to_internet", &self.expose_to_internet)?;
+        crate::models::codec::put_some(out, "file_mounts", &self.file_mounts)?;
+        crate::models::codec::put_some(out, "health_check_path", &self.health_check_path)?;
+        crate::models::codec::put_some(out, "health_check_port", &self.health_check_port)?;
+        crate::models::codec::put_some(out, "image_pull_secrets", &self.image_pull_secrets)?;
+        crate::models::codec::put_some(out, "image_repository", &self.image_repository)?;
+        crate::models::codec::put_some(out, "image_source", &self.image_source)?;
+        crate::models::codec::put_some(out, "image_tag", &self.image_tag)?;
+        crate::models::codec::put_some(out, "init_containers", &self.init_containers)?;
+        crate::models::codec::put_some(out, "metrics", &self.metrics)?;
+        out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "persistence", &self.persistence)?;
+        crate::models::codec::put_some(out, "port", &self.port)?;
+        crate::models::codec::put_some(out, "ports", &self.ports)?;
+        crate::models::codec::put_some(out, "replicas", &self.replicas)?;
+        crate::models::codec::put_some(out, "resource_mode", &self.resource_mode)?;
+        crate::models::codec::put_some(out, "resource_tier", &self.resource_tier)?;
+        crate::models::codec::put_some(out, "secret_refs", &self.secret_refs)?;
+        crate::models::codec::put_some(out, "slug", &self.slug)?;
+        crate::models::codec::put_some(out, "tags", &self.tags)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for CreateContainerAppCrdRequestBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for CreateContainerAppCrdRequestBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

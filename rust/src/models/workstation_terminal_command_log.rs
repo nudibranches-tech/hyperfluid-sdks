@@ -1,5 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Audit payload for one command line submitted in a workstation terminal.
 ///
@@ -13,12 +12,11 @@ use serde::{Deserialize, Serialize};
 /// What a reviewer gets: who was at a terminal, when, in which session, and at
 /// what volume. What they do not get: what was run. Do not describe this event
 /// as a command history.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct WorkstationTerminalCommandLog {
     /// Agent CLI the terminal was launched with (`claude`), when it is an
     /// agent terminal rather than a shell.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub agent_cli: Option<String>,
 
     /// The counter met something it does not model (history recall, tab
@@ -40,7 +38,6 @@ pub struct WorkstationTerminalCommandLog {
     pub sequence: i64,
 
     /// tmux session the line was typed into; `None` for a plain login shell.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub tmux_session: Option<String>,
 
     /// Characters submitted on the line.
@@ -51,7 +48,6 @@ pub struct WorkstationTerminalCommandLog {
     pub workstation_name: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -79,5 +75,63 @@ impl WorkstationTerminalCommandLog {
             workstation_name: workstation_name.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for WorkstationTerminalCommandLog {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("agent_cli")?;
+        let field_1 = fields.required("approximate")?;
+        let field_2 = fields.required("connection_id")?;
+        let field_3 = fields.required("resource_id")?;
+        let field_4 = fields.required("sequence")?;
+        let field_5 = fields.optional("tmux_session")?;
+        let field_6 = fields.required("visible_len")?;
+        let field_7 = fields.required("workstation_id")?;
+        let field_8 = fields.required("workstation_name")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            agent_cli: field_0,
+            approximate: field_1,
+            connection_id: field_2,
+            resource_id: field_3,
+            sequence: field_4,
+            tmux_session: field_5,
+            visible_len: field_6,
+            workstation_id: field_7,
+            workstation_name: field_8,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for WorkstationTerminalCommandLog {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "agent_cli", &self.agent_cli)?;
+        out.put("approximate", &self.approximate)?;
+        out.put("connection_id", &self.connection_id)?;
+        out.put("resource_id", &self.resource_id)?;
+        out.put("sequence", &self.sequence)?;
+        crate::models::codec::put_some(out, "tmux_session", &self.tmux_session)?;
+        out.put("visible_len", &self.visible_len)?;
+        out.put("workstation_id", &self.workstation_id)?;
+        out.put("workstation_name", &self.workstation_name)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for WorkstationTerminalCommandLog {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for WorkstationTerminalCommandLog {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

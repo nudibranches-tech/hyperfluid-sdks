@@ -17,6 +17,7 @@ pub enum ServiceLinkKind {
     Airflow,
     ContainerApp,
     HfKeyValueCache,
+    HfRabbitMq,
     ManagedPostgreSql,
     Trino,
     Kafka,
@@ -33,6 +34,7 @@ impl ServiceLinkKind {
             Self::Airflow => "Airflow",
             Self::ContainerApp => "ContainerApp",
             Self::HfKeyValueCache => "HfKeyValueCache",
+            Self::HfRabbitMq => "HfRabbitMq",
             Self::ManagedPostgreSql => "ManagedPostgreSQL",
             Self::Trino => "Trino",
             Self::Kafka => "Kafka",
@@ -48,12 +50,27 @@ impl From<&str> for ServiceLinkKind {
             "Airflow" => Self::Airflow,
             "ContainerApp" => Self::ContainerApp,
             "HfKeyValueCache" => Self::HfKeyValueCache,
+            "HfRabbitMq" => Self::HfRabbitMq,
             "ManagedPostgreSQL" => Self::ManagedPostgreSql,
             "Trino" => Self::Trino,
             "Kafka" => Self::Kafka,
             "Pipeline" => Self::Pipeline,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+impl From<String> for ServiceLinkKind {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl std::str::FromStr for ServiceLinkKind {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
     }
 }
 

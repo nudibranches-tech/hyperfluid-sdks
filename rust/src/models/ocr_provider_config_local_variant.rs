@@ -1,23 +1,17 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::secret_ref::SecretRef;
 
 /// Use a local vLLM OCR model (e.g. DeepSeek-OCR on GPU)
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct OcrProviderConfigLocalVariant {
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub api_key: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub api_key_secret: Option<SecretRef>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
 
     /// When true, extract the embedded PDF text layer per page and skip OCR
     /// for pages that already have enough text. Opt-in; defaults to false.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub text_layer_fastpath: Option<bool>,
 
     pub r#type: String,
@@ -25,7 +19,6 @@ pub struct OcrProviderConfigLocalVariant {
     pub url: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -70,5 +63,54 @@ impl OcrProviderConfigLocalVariant {
     pub fn text_layer_fastpath(mut self, text_layer_fastpath: impl Into<bool>) -> Self {
         self.text_layer_fastpath = Some(text_layer_fastpath.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for OcrProviderConfigLocalVariant {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("api_key")?;
+        let field_1 = fields.optional("api_key_secret")?;
+        let field_2 = fields.optional("model")?;
+        let field_3 = fields.optional("text_layer_fastpath")?;
+        let field_4 = fields.required("type")?;
+        let field_5 = fields.required("url")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            api_key: field_0,
+            api_key_secret: field_1,
+            model: field_2,
+            text_layer_fastpath: field_3,
+            r#type: field_4,
+            url: field_5,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for OcrProviderConfigLocalVariant {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "api_key", &self.api_key)?;
+        crate::models::codec::put_some(out, "api_key_secret", &self.api_key_secret)?;
+        crate::models::codec::put_some(out, "model", &self.model)?;
+        crate::models::codec::put_some(out, "text_layer_fastpath", &self.text_layer_fastpath)?;
+        out.put("type", &self.r#type)?;
+        out.put("url", &self.url)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for OcrProviderConfigLocalVariant {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for OcrProviderConfigLocalVariant {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -1,20 +1,17 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
+use super::airflow_ui_permissions_response::AirflowUiPermissionsResponse;
 
 /// Operator-owned runtime state read straight off the `Airflow` CR status —
 /// the fields the console DB does not cache (task namespace, network mode,
 /// public host) travel through here.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AirflowCrdStatusResponse {
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub dag_bucket: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
 
     /// `ingress` or `httproute`.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub network_mode: Option<String>,
 
     /// `Pending` | `Provisioning` | `Running` | `Sleeping` | `Error` | `Unknown`.
@@ -22,10 +19,8 @@ pub struct AirflowCrdStatusResponse {
 
     /// Composed public hostname (`<label>.af.<base>`), identical in both
     /// network modes.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub public_host: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub service_account: Option<String>,
 
     /// `status.observedGeneration == metadata.generation`. Without it a spec
@@ -36,8 +31,9 @@ pub struct AirflowCrdStatusResponse {
     pub spec_observed: bool,
 
     /// Dedicated namespace the environment's task pods run in.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub task_namespace: Option<String>,
+
+    pub ui_permissions: Option<AirflowUiPermissionsResponse>,
 
     /// Names from `egress.allowlists` the operator's last reconcile could not
     /// resolve to an `EgressAllowlist` of this Harbor. Empty is the healthy
@@ -45,11 +41,9 @@ pub struct AirflowCrdStatusResponse {
     pub unresolved_allowlists: Vec<String>,
 
     /// Public https URL of the UI; absent until the route is actually serving.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub web_url: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -70,9 +64,74 @@ impl AirflowCrdStatusResponse {
             service_account: None,
             spec_observed,
             task_namespace: None,
+            ui_permissions: None,
             unresolved_allowlists,
             web_url: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for AirflowCrdStatusResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("dag_bucket")?;
+        let field_1 = fields.optional("message")?;
+        let field_2 = fields.optional("network_mode")?;
+        let field_3 = fields.required("phase")?;
+        let field_4 = fields.optional("public_host")?;
+        let field_5 = fields.optional("service_account")?;
+        let field_6 = fields.required("spec_observed")?;
+        let field_7 = fields.optional("task_namespace")?;
+        let field_8 = fields.optional("ui_permissions")?;
+        let field_9 = fields.required("unresolved_allowlists")?;
+        let field_10 = fields.optional("web_url")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            dag_bucket: field_0,
+            message: field_1,
+            network_mode: field_2,
+            phase: field_3,
+            public_host: field_4,
+            service_account: field_5,
+            spec_observed: field_6,
+            task_namespace: field_7,
+            ui_permissions: field_8,
+            unresolved_allowlists: field_9,
+            web_url: field_10,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for AirflowCrdStatusResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "dag_bucket", &self.dag_bucket)?;
+        crate::models::codec::put_some(out, "message", &self.message)?;
+        crate::models::codec::put_some(out, "network_mode", &self.network_mode)?;
+        out.put("phase", &self.phase)?;
+        crate::models::codec::put_some(out, "public_host", &self.public_host)?;
+        crate::models::codec::put_some(out, "service_account", &self.service_account)?;
+        out.put("spec_observed", &self.spec_observed)?;
+        crate::models::codec::put_some(out, "task_namespace", &self.task_namespace)?;
+        crate::models::codec::put_some(out, "ui_permissions", &self.ui_permissions)?;
+        out.put("unresolved_allowlists", &self.unresolved_allowlists)?;
+        crate::models::codec::put_some(out, "web_url", &self.web_url)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for AirflowCrdStatusResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for AirflowCrdStatusResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

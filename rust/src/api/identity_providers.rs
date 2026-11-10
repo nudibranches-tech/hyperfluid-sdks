@@ -49,7 +49,7 @@ impl IdentityProviders {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/identity-providers",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -68,7 +68,7 @@ impl IdentityProviders {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/identity-providers",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_identity_provider_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -88,7 +88,7 @@ impl IdentityProviders {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/identity-providers/{alias}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("alias", alias)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -109,7 +109,7 @@ impl IdentityProviders {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/identity-providers/{alias}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("alias", alias)
         .with_body_param(update_identity_provider_request)
         .with_options(&self.options)
@@ -126,7 +126,7 @@ impl IdentityProviders {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/identity-providers/{alias}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("alias", alias)
         .with_options(&self.options)
         .empty(&self.cfg)

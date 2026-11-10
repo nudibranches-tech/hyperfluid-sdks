@@ -50,7 +50,7 @@ impl HarborsCrd {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_harbor_crd_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -66,7 +66,7 @@ impl HarborsCrd {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/harbors/crd/{harbor_slug}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("harbor_slug", harbor_slug)
         .with_options(&self.options)
         .empty(&self.cfg)

@@ -55,7 +55,7 @@ impl UserAttributes {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/user-attributes",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -79,8 +79,8 @@ impl UserAttributes {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/users/{user_id}/attributes",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("user_id", user_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -106,8 +106,8 @@ impl UserAttributes {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/users/{user_id}/attributes",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("user_id", user_id, "simple", false)
         .with_body_param(set_user_attributes_request)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -135,8 +135,8 @@ impl UserAttributes {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/users/{user_id}/attributes",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("user_id", user_id, "simple", false)
         .with_body_param(add_user_attribute_request)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -163,8 +163,8 @@ impl UserAttributes {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/users/{user_id}/attributes/{attribute}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("user_id", user_id, "simple", false)
         .with_path_param("attribute", attribute)
         .with_options(&self.options)
         .empty(&self.cfg)

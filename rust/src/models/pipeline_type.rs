@@ -19,6 +19,7 @@ pub enum PipelineType {
     GDriveConnector,
     InboundEmail,
     SharePointConnector,
+    DecisionScan,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -41,6 +42,7 @@ impl PipelineType {
             Self::GDriveConnector => "GDriveConnector",
             Self::InboundEmail => "InboundEmail",
             Self::SharePointConnector => "SharePointConnector",
+            Self::DecisionScan => "DecisionScan",
             Self::Unknown(value) => value,
         }
     }
@@ -62,8 +64,23 @@ impl From<&str> for PipelineType {
             "GDriveConnector" => Self::GDriveConnector,
             "InboundEmail" => Self::InboundEmail,
             "SharePointConnector" => Self::SharePointConnector,
+            "DecisionScan" => Self::DecisionScan,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+impl From<String> for PipelineType {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl std::str::FromStr for PipelineType {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
     }
 }
 

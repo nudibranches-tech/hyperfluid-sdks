@@ -260,7 +260,7 @@ impl Secrets {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/secrets",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("name", name)
         .with_optional_query_param("tag", tag)
         .with_optional_query_param("prefix", prefix)
@@ -317,7 +317,7 @@ impl Secrets {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/secrets",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_secret_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -339,7 +339,7 @@ impl Secrets {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/secrets/count",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("name", name)
         .with_optional_query_param("tag", tag)
         .with_optional_query_param("prefix", prefix)
@@ -363,7 +363,7 @@ impl Secrets {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/secrets/directory",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_query_param("prefix", &prefix)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -383,8 +383,8 @@ impl Secrets {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/secrets/{secret_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("secret_id", &secret_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("secret_id", secret_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -404,8 +404,8 @@ impl Secrets {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/secrets/{secret_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("secret_id", &secret_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("secret_id", secret_id, "simple", false)
         .with_body_param(update_secret_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -425,8 +425,8 @@ impl Secrets {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/secrets/{secret_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("secret_id", &secret_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("secret_id", secret_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -445,8 +445,8 @@ impl Secrets {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/secrets/{secret_id}/value",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("secret_id", &secret_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("secret_id", secret_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

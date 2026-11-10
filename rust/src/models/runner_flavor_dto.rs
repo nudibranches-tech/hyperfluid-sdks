@@ -55,6 +55,60 @@ impl RunnerFlavorDto {
     }
 }
 
+impl From<RunnerFlavorDtoSVariant> for RunnerFlavorDto {
+    fn from(value: RunnerFlavorDtoSVariant) -> Self {
+        Self::S(value)
+    }
+}
+
+impl From<RunnerFlavorDtoMVariant> for RunnerFlavorDto {
+    fn from(value: RunnerFlavorDtoMVariant) -> Self {
+        Self::M(value)
+    }
+}
+
+impl From<RunnerFlavorDtoLVariant> for RunnerFlavorDto {
+    fn from(value: RunnerFlavorDtoLVariant) -> Self {
+        Self::L(value)
+    }
+}
+
+impl From<RunnerFlavorDtoXlVariant> for RunnerFlavorDto {
+    fn from(value: RunnerFlavorDtoXlVariant) -> Self {
+        Self::Xl(value)
+    }
+}
+
+impl From<RunnerFlavorDtoC2Variant> for RunnerFlavorDto {
+    fn from(value: RunnerFlavorDtoC2Variant) -> Self {
+        Self::C2(value)
+    }
+}
+
+impl From<RunnerFlavorDtoC3Variant> for RunnerFlavorDto {
+    fn from(value: RunnerFlavorDtoC3Variant) -> Self {
+        Self::C3(value)
+    }
+}
+
+impl From<RunnerFlavorDtoC4Variant> for RunnerFlavorDto {
+    fn from(value: RunnerFlavorDtoC4Variant) -> Self {
+        Self::C4(value)
+    }
+}
+
+impl From<RunnerFlavorDtoC8Variant> for RunnerFlavorDto {
+    fn from(value: RunnerFlavorDtoC8Variant) -> Self {
+        Self::C8(value)
+    }
+}
+
+impl From<RunnerFlavorDtoCustomVariant> for RunnerFlavorDto {
+    fn from(value: RunnerFlavorDtoCustomVariant) -> Self {
+        Self::Custom(value)
+    }
+}
+
 impl Serialize for RunnerFlavorDto {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

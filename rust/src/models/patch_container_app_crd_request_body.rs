@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
     autoscaling_spec::AutoscalingSpec, container_app_metrics::ContainerAppMetrics,
     container_app_port_input::ContainerAppPortInput, custom_domain_input::CustomDomainInput,
@@ -10,70 +8,35 @@ use super::{
     resource_mode::ResourceMode, resource_tier::ResourceTier, secret_ref_input::SecretRefInput,
 };
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchContainerAppCrdRequestBody {
     /// Enable or disable the default "Git sync failed" alert rule of an app
     /// with a Git source. Omit to leave it unchanged.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub alert_on_sync_failure: Option<Option<bool>>,
 
     /// Main container arguments. PATCH semantics: `null` (omit) leaves the
     /// current value alone; an empty array clears it back to the image's CMD;
     /// a non-empty array replaces it.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub args: Option<Option<Vec<String>>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub autoscaling: Option<Option<AutoscalingSpec>>,
 
     /// When `true`, removes the autoscaling: the app runs `replicas` again.
     /// Mutually exclusive with `autoscaling`.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub clear_autoscaling: Option<Option<bool>>,
 
     /// When `true`, removes any existing health check from the spec. Mutually
     /// exclusive with `health_check_path` / `health_check_port`: sending both
     /// returns a 400 Bad Request.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub clear_health_check: Option<Option<bool>>,
 
     /// When `true`, removes the metrics declaration. Mutually exclusive with
     /// `metrics`.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub clear_metrics: Option<Option<bool>>,
 
     /// Main container entrypoint. PATCH semantics: `null` (omit) leaves the
     /// current value alone; an empty array clears it back to the image's
     /// ENTRYPOINT; a non-empty array replaces it.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub command: Option<Option<Vec<String>>>,
 
     /// Must be `true` to lower the replica reservation (`replicas`, or
@@ -82,28 +45,13 @@ pub struct PatchContainerAppCrdRequestBody {
     /// reservation are deleted once those replicas are gone, with their data.
     /// Without it such a patch is refused with 400. Stopping the app
     /// (`enabled: false`) keeps every volume and needs no confirmation.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub confirm_volume_deletion: Option<Option<bool>>,
 
     /// Custom domains to expose the app on. PATCH semantics: `null` (omit)
     /// leaves existing entries alone; an empty array clears them; a non-empty
     /// array replaces the full list.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub custom_domains: Option<Option<Vec<CustomDomainInput>>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub custom_resources: Option<Option<CustomResourceInput>>,
 
     /// Stop (`false`) or start (`true`) the application. `false` scales the
@@ -111,102 +59,42 @@ pub struct PatchContainerAppCrdRequestBody {
     /// count again. Starting an app whose `replicas` is 0 (scaled down by hand)
     /// restores one replica unless `replicas` is set in the same call. Omit to
     /// leave the current value unchanged.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub enabled: Option<Option<bool>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub env: Option<Option<Vec<EnvVarInput>>>,
 
     /// When set, flips internet exposure on or off. `false` removes the platform
     /// host route and all custom-domain routes while keeping the ClusterIP Service.
     /// `true` restores them. Omit to leave the current value unchanged.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub expose_to_internet: Option<Option<bool>>,
 
     /// Files to mount into the container. PATCH semantics: `null` (omit) leaves
     /// existing entries alone; an empty array clears them; a non-empty array
     /// replaces the full list. Subject to the same per-file and total inline
     /// size caps as `POST`.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub file_mounts: Option<Option<Vec<FileMountInput>>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub health_check_path: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub health_check_port: Option<Option<i32>>,
 
     /// Names of secrets from the secret store to use as image pull secrets. Replaces existing pull secrets when set.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub image_pull_secrets: Option<Option<Vec<String>>>,
 
     /// Refused with 409 while a Git source is attached: Git owns the image.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub image_repository: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub image_source: Option<Option<ImageSource>>,
 
     /// Refused with 409 while a Git source is attached: Git owns the image.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub image_tag: Option<Option<String>>,
 
     /// Init containers. PATCH semantics: `null` (omit) leaves existing entries
     /// alone, which is what protects a template-provisioned init container
     /// (e.g. Forgejo's `bootstrap-oidc`) from an unrelated edit; an empty
     /// array clears every entry; a non-empty array replaces the full list.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub init_containers: Option<Option<Vec<InitContainerInput>>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub metrics: Option<Option<ContainerAppMetrics>>,
 
     /// Persistent volumes attached to the container. PATCH semantics: `null`
@@ -224,72 +112,31 @@ pub struct PatchContainerAppCrdRequestBody {
     /// the operator surfaces `PersistenceReady=False` (`ImmutablePersistenceChanged`)
     /// and refuses to apply the workload until the change is reverted. Adding
     /// or removing entries is allowed (subject to the orphan behavior above).
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub persistence: Option<Option<Vec<PersistenceInput>>>,
 
     /// **Deprecated — use `ports`.** Ignored by the operator once the spec
     /// carries a non-empty `ports`.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub port: Option<Option<i32>>,
 
     /// Ports the container listens on. PATCH semantics: `null` (omit) leaves
     /// existing entries alone; an empty array clears them, falling back to the
     /// deprecated single `port`; a non-empty array replaces the full list.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub ports: Option<Option<Vec<ContainerAppPortInput>>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub replicas: Option<Option<i32>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub resource_mode: Option<Option<ResourceMode>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub resource_tier: Option<Option<ResourceTier>>,
 
     /// If set, the patch will be rejected with 409 Conflict when the live object's
     /// resourceVersion differs. Recommended for any UI-driven edit to prevent
     /// silent last-write-wins on concurrent modifications.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub resource_version: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub secret_refs: Option<Option<Vec<SecretRefInput>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -736,5 +583,130 @@ impl PatchContainerAppCrdRequestBody {
     pub fn clear_secret_refs(mut self) -> Self {
         self.secret_refs = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for PatchContainerAppCrdRequestBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("alert_on_sync_failure")?;
+        let field_1 = fields.nullable("args")?;
+        let field_2 = fields.nullable("autoscaling")?;
+        let field_3 = fields.nullable("clear_autoscaling")?;
+        let field_4 = fields.nullable("clear_health_check")?;
+        let field_5 = fields.nullable("clear_metrics")?;
+        let field_6 = fields.nullable("command")?;
+        let field_7 = fields.nullable("confirm_volume_deletion")?;
+        let field_8 = fields.nullable("custom_domains")?;
+        let field_9 = fields.nullable("custom_resources")?;
+        let field_10 = fields.nullable("enabled")?;
+        let field_11 = fields.nullable("env")?;
+        let field_12 = fields.nullable("expose_to_internet")?;
+        let field_13 = fields.nullable("file_mounts")?;
+        let field_14 = fields.nullable("health_check_path")?;
+        let field_15 = fields.nullable("health_check_port")?;
+        let field_16 = fields.nullable("image_pull_secrets")?;
+        let field_17 = fields.nullable("image_repository")?;
+        let field_18 = fields.nullable("image_source")?;
+        let field_19 = fields.nullable("image_tag")?;
+        let field_20 = fields.nullable("init_containers")?;
+        let field_21 = fields.nullable("metrics")?;
+        let field_22 = fields.nullable("persistence")?;
+        let field_23 = fields.nullable("port")?;
+        let field_24 = fields.nullable("ports")?;
+        let field_25 = fields.nullable("replicas")?;
+        let field_26 = fields.nullable("resource_mode")?;
+        let field_27 = fields.nullable("resource_tier")?;
+        let field_28 = fields.nullable("resource_version")?;
+        let field_29 = fields.nullable("secret_refs")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            alert_on_sync_failure: field_0,
+            args: field_1,
+            autoscaling: field_2,
+            clear_autoscaling: field_3,
+            clear_health_check: field_4,
+            clear_metrics: field_5,
+            command: field_6,
+            confirm_volume_deletion: field_7,
+            custom_domains: field_8,
+            custom_resources: field_9,
+            enabled: field_10,
+            env: field_11,
+            expose_to_internet: field_12,
+            file_mounts: field_13,
+            health_check_path: field_14,
+            health_check_port: field_15,
+            image_pull_secrets: field_16,
+            image_repository: field_17,
+            image_source: field_18,
+            image_tag: field_19,
+            init_containers: field_20,
+            metrics: field_21,
+            persistence: field_22,
+            port: field_23,
+            ports: field_24,
+            replicas: field_25,
+            resource_mode: field_26,
+            resource_tier: field_27,
+            resource_version: field_28,
+            secret_refs: field_29,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PatchContainerAppCrdRequestBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "alert_on_sync_failure", &self.alert_on_sync_failure)?;
+        crate::models::codec::put_some(out, "args", &self.args)?;
+        crate::models::codec::put_some(out, "autoscaling", &self.autoscaling)?;
+        crate::models::codec::put_some(out, "clear_autoscaling", &self.clear_autoscaling)?;
+        crate::models::codec::put_some(out, "clear_health_check", &self.clear_health_check)?;
+        crate::models::codec::put_some(out, "clear_metrics", &self.clear_metrics)?;
+        crate::models::codec::put_some(out, "command", &self.command)?;
+        crate::models::codec::put_some(
+            out,
+            "confirm_volume_deletion",
+            &self.confirm_volume_deletion,
+        )?;
+        crate::models::codec::put_some(out, "custom_domains", &self.custom_domains)?;
+        crate::models::codec::put_some(out, "custom_resources", &self.custom_resources)?;
+        crate::models::codec::put_some(out, "enabled", &self.enabled)?;
+        crate::models::codec::put_some(out, "env", &self.env)?;
+        crate::models::codec::put_some(out, "expose_to_internet", &self.expose_to_internet)?;
+        crate::models::codec::put_some(out, "file_mounts", &self.file_mounts)?;
+        crate::models::codec::put_some(out, "health_check_path", &self.health_check_path)?;
+        crate::models::codec::put_some(out, "health_check_port", &self.health_check_port)?;
+        crate::models::codec::put_some(out, "image_pull_secrets", &self.image_pull_secrets)?;
+        crate::models::codec::put_some(out, "image_repository", &self.image_repository)?;
+        crate::models::codec::put_some(out, "image_source", &self.image_source)?;
+        crate::models::codec::put_some(out, "image_tag", &self.image_tag)?;
+        crate::models::codec::put_some(out, "init_containers", &self.init_containers)?;
+        crate::models::codec::put_some(out, "metrics", &self.metrics)?;
+        crate::models::codec::put_some(out, "persistence", &self.persistence)?;
+        crate::models::codec::put_some(out, "port", &self.port)?;
+        crate::models::codec::put_some(out, "ports", &self.ports)?;
+        crate::models::codec::put_some(out, "replicas", &self.replicas)?;
+        crate::models::codec::put_some(out, "resource_mode", &self.resource_mode)?;
+        crate::models::codec::put_some(out, "resource_tier", &self.resource_tier)?;
+        crate::models::codec::put_some(out, "resource_version", &self.resource_version)?;
+        crate::models::codec::put_some(out, "secret_refs", &self.secret_refs)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PatchContainerAppCrdRequestBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PatchContainerAppCrdRequestBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -1,12 +1,10 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
     harbor_posture::HarborPosture, image_posture::ImagePosture, org_posture::OrgPosture,
     scan_pipeline_health::ScanPipelineHealth, workload_row::WorkloadRow,
 };
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct OrganizationWorkloadView {
     /// Per-harbor rollup within this view, so a console harbor page doesn't
@@ -31,7 +29,6 @@ pub struct OrganizationWorkloadView {
     pub workloads: Vec<WorkloadRow>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -55,5 +52,57 @@ impl OrganizationWorkloadView {
             workloads,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for OrganizationWorkloadView {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("harbors")?;
+        let field_1 = fields.required("pipeline")?;
+        let field_2 = fields.required("posture")?;
+        let field_3 = fields.required("scanned_within_schedule_pct")?;
+        let field_4 = fields.required("stale")?;
+        let field_5 = fields.required("workloads")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            harbors: field_0,
+            pipeline: field_1,
+            posture: field_2,
+            scanned_within_schedule_pct: field_3,
+            stale: field_4,
+            workloads: field_5,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for OrganizationWorkloadView {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("harbors", &self.harbors)?;
+        out.put("pipeline", &self.pipeline)?;
+        out.put("posture", &self.posture)?;
+        out.put(
+            "scanned_within_schedule_pct",
+            &self.scanned_within_schedule_pct,
+        )?;
+        out.put("stale", &self.stale)?;
+        out.put("workloads", &self.workloads)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for OrganizationWorkloadView {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for OrganizationWorkloadView {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

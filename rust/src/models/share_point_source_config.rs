@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::secret_ref::SecretRef;
 
 /// SharePoint source configuration.
@@ -14,7 +12,7 @@ use super::secret_ref::SecretRef;
 /// The app registration needs the `Sites.Read.All` application permission with
 /// tenant admin consent — or, better scoped, `Sites.Selected` plus a per-site
 /// grant on just the libraries being ingested.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct SharePointSourceConfig {
     /// Application (client) ID of the app registration.
     pub client_id: String,
@@ -26,20 +24,16 @@ pub struct SharePointSourceConfig {
     /// manager entry can still create a connector; the reference form is the one
     /// the console sends, and the only one that keeps the credential out of the
     /// pipeline document.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub client_secret: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub client_secret_secret: Option<SecretRef>,
 
     /// Document library to ingest, by its display name ("Documents", "Dossiers
     /// patients"). Omit it for the site's default library.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub drive_name: Option<String>,
 
     /// Folder path within the library, e.g. `"Imagerie/2026"`. Omit it for the
     /// whole library.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub prefix: Option<String>,
 
     /// The site to read, as its browser URL:
@@ -54,7 +48,6 @@ pub struct SharePointSourceConfig {
     pub tenant_id: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -104,5 +97,57 @@ impl SharePointSourceConfig {
     pub fn prefix(mut self, prefix: impl Into<String>) -> Self {
         self.prefix = Some(prefix.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for SharePointSourceConfig {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("client_id")?;
+        let field_1 = fields.optional("client_secret")?;
+        let field_2 = fields.optional("client_secret_secret")?;
+        let field_3 = fields.optional("drive_name")?;
+        let field_4 = fields.optional("prefix")?;
+        let field_5 = fields.required("site_url")?;
+        let field_6 = fields.required("tenant_id")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            client_id: field_0,
+            client_secret: field_1,
+            client_secret_secret: field_2,
+            drive_name: field_3,
+            prefix: field_4,
+            site_url: field_5,
+            tenant_id: field_6,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for SharePointSourceConfig {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("client_id", &self.client_id)?;
+        crate::models::codec::put_some(out, "client_secret", &self.client_secret)?;
+        crate::models::codec::put_some(out, "client_secret_secret", &self.client_secret_secret)?;
+        crate::models::codec::put_some(out, "drive_name", &self.drive_name)?;
+        crate::models::codec::put_some(out, "prefix", &self.prefix)?;
+        out.put("site_url", &self.site_url)?;
+        out.put("tenant_id", &self.tenant_id)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for SharePointSourceConfig {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for SharePointSourceConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

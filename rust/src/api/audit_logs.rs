@@ -589,7 +589,7 @@ impl AuditLogs {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/audit-log",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("kind", kind)
         .with_optional_query_param("source", source)
         .with_optional_query_param("user_id", user_id)
@@ -654,7 +654,7 @@ impl AuditLogs {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/audit-log/freshness",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -683,7 +683,7 @@ impl AuditLogs {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/audit-log/live",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("source", source)
         .with_optional_query_param("user_id", user_id)
         .with_optional_query_param("service_account_id", service_account_id)

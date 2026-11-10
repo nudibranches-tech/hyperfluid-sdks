@@ -47,7 +47,7 @@ impl DevWorkstationsAi {
         ai_edit_request: crate::models::AiEditRequest,
     ) -> crate::api::Call<crate::models::AiEditResponse> {
         crate::request::Request::new(http::Method::POST, "/api/dev/workstations/{id}/ai/edit")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_body_param(ai_edit_request)
             .with_options(&self.options)
             .json(&self.cfg)

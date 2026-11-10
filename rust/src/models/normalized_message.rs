@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{message_part::MessagePart, message_role::MessageRole};
 
 /// A chat message in the stable shape the React panel renders. The BFF
@@ -8,7 +6,7 @@ use super::{message_part::MessagePart, message_role::MessageRole};
 /// never has to know opencode's wire schema (and so an opencode upgrade can't
 /// silently reshape the chat). `content` stays for a quick text-only render;
 /// `parts` carries the full ordered agentic stream.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct NormalizedMessage {
     /// Whether opencode marked the message finished (`info.time.completed`).
@@ -21,7 +19,6 @@ pub struct NormalizedMessage {
     pub content: String,
 
     /// Cost in USD for the turn, if reported.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub cost: Option<f64>,
 
     /// ISO-8601 timestamp derived from opencode's `info.time.created` (epoch ms).
@@ -32,7 +29,6 @@ pub struct NormalizedMessage {
     /// as an error callout in the assistant bubble — without this, a failed
     /// turn shows as an EMPTY assistant message and looks like a mystery
     /// instead of an actionable error.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
 
     /// Opencode message id (`msg_...`).
@@ -46,11 +42,9 @@ pub struct NormalizedMessage {
     pub session_id: String,
 
     /// Total tokens for the turn, if opencode reported a step-finish.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub tokens: Option<i32>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -63,7 +57,7 @@ impl NormalizedMessage {
         created_at: impl Into<String>,
         id: impl Into<String>,
         parts: Vec<MessagePart>,
-        role: MessageRole,
+        role: impl Into<MessageRole>,
         session_id: impl Into<String>,
     ) -> Self {
         Self {
@@ -74,10 +68,71 @@ impl NormalizedMessage {
             error: None,
             id: id.into(),
             parts,
-            role,
+            role: role.into(),
             session_id: session_id.into(),
             tokens: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for NormalizedMessage {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("completed")?;
+        let field_1 = fields.required("content")?;
+        let field_2 = fields.optional("cost")?;
+        let field_3 = fields.required("created_at")?;
+        let field_4 = fields.optional("error")?;
+        let field_5 = fields.required("id")?;
+        let field_6 = fields.required("parts")?;
+        let field_7 = fields.required("role")?;
+        let field_8 = fields.required("session_id")?;
+        let field_9 = fields.optional("tokens")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            completed: field_0,
+            content: field_1,
+            cost: field_2,
+            created_at: field_3,
+            error: field_4,
+            id: field_5,
+            parts: field_6,
+            role: field_7,
+            session_id: field_8,
+            tokens: field_9,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for NormalizedMessage {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("completed", &self.completed)?;
+        out.put("content", &self.content)?;
+        crate::models::codec::put_some(out, "cost", &self.cost)?;
+        out.put("created_at", &self.created_at)?;
+        crate::models::codec::put_some(out, "error", &self.error)?;
+        out.put("id", &self.id)?;
+        out.put("parts", &self.parts)?;
+        out.put("role", &self.role)?;
+        out.put("session_id", &self.session_id)?;
+        crate::models::codec::put_some(out, "tokens", &self.tokens)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for NormalizedMessage {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for NormalizedMessage {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

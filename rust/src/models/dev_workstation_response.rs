@@ -1,12 +1,10 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
     dev_workstation_status_response::DevWorkstationStatusResponse,
     workstation_repository_response::WorkstationRepositoryResponse,
 };
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct DevWorkstationResponse {
     pub created_at: chrono::DateTime<chrono::Utc>,
@@ -19,7 +17,6 @@ pub struct DevWorkstationResponse {
     /// `claude`). Populated on the detail GET only (the CR read is per-resource);
     /// `null` in list responses. Drives provider-dependent UI such as the
     /// Agents tab surface (opencode chat vs Claude Code terminals).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub inference_provider: Option<String>,
 
     pub name: String,
@@ -46,13 +43,11 @@ pub struct DevWorkstationResponse {
 
     /// Secret reference used to browse repositories with the workstation's
     /// SCM credential. The credential value is never exposed.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub scm_secret_id: Option<uuid::Uuid>,
 
     pub status: DevWorkstationStatusResponse,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -88,5 +83,75 @@ impl DevWorkstationResponse {
             status,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for DevWorkstationResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("created_at")?;
+        let field_1 = fields.required("harbor_id")?;
+        let field_2 = fields.required("id")?;
+        let field_3 = fields.optional("inference_provider")?;
+        let field_4 = fields.required("name")?;
+        let field_5 = fields.required("organization_id")?;
+        let field_6 = fields.required("owner_user_id")?;
+        let field_7 = fields.required("preview_ports")?;
+        let field_8 = fields.required("repo_ref")?;
+        let field_9 = fields.required("repo_url")?;
+        let field_10 = fields.required("repositories")?;
+        let field_11 = fields.optional("scm_secret_id")?;
+        let field_12 = fields.required("status")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            created_at: field_0,
+            harbor_id: field_1,
+            id: field_2,
+            inference_provider: field_3,
+            name: field_4,
+            organization_id: field_5,
+            owner_user_id: field_6,
+            preview_ports: field_7,
+            repo_ref: field_8,
+            repo_url: field_9,
+            repositories: field_10,
+            scm_secret_id: field_11,
+            status: field_12,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for DevWorkstationResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("created_at", &self.created_at)?;
+        out.put("harbor_id", &self.harbor_id)?;
+        out.put("id", &self.id)?;
+        crate::models::codec::put_some(out, "inference_provider", &self.inference_provider)?;
+        out.put("name", &self.name)?;
+        out.put("organization_id", &self.organization_id)?;
+        out.put("owner_user_id", &self.owner_user_id)?;
+        out.put("preview_ports", &self.preview_ports)?;
+        out.put("repo_ref", &self.repo_ref)?;
+        out.put("repo_url", &self.repo_url)?;
+        out.put("repositories", &self.repositories)?;
+        crate::models::codec::put_some(out, "scm_secret_id", &self.scm_secret_id)?;
+        out.put("status", &self.status)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for DevWorkstationResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for DevWorkstationResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

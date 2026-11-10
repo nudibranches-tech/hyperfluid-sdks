@@ -51,8 +51,8 @@ impl FakerUpdateTable {
             http::Method::PUT,
             "/api/v1/data-containers/faker/{data_container_id}/tables/{table_id}",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
-        .with_styled_path_param("table_id", &table_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
+        .with_styled_path_param("table_id", table_id, "simple", false)
         .with_body_param(update_faker_table_request)
         .with_options(&self.options)
         .json(&self.cfg)

@@ -130,8 +130,8 @@ impl ManagedPostgresqlImports {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("import_id", &import_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("import_id", import_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -150,8 +150,8 @@ impl ManagedPostgresqlImports {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("import_id", &import_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("import_id", import_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -170,8 +170,8 @@ impl ManagedPostgresqlImports {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/managed-postgresql-imports/{import_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("import_id", &import_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("import_id", import_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -189,8 +189,8 @@ impl ManagedPostgresqlImports {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("managed_postgresql_id", &managed_postgresql_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("managed_postgresql_id", managed_postgresql_id, "simple", false)
             .with_optional_query_param("page", page)
             .with_optional_query_param("limit", limit)
             .with_options(&self.options)
@@ -252,8 +252,8 @@ impl ManagedPostgresqlImports {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/abort-multipart")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("managed_postgresql_id", &managed_postgresql_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("managed_postgresql_id", managed_postgresql_id, "simple", false)
             .with_body_param(abort_managed_postgresql_import_upload_request_body)
             .with_options(&self.options)
         .empty(&self.cfg)
@@ -272,8 +272,8 @@ impl ManagedPostgresqlImports {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/complete-multipart")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("managed_postgresql_id", &managed_postgresql_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("managed_postgresql_id", managed_postgresql_id, "simple", false)
             .with_body_param(complete_managed_postgresql_import_upload_request_body)
             .with_options(&self.options)
         .empty(&self.cfg)
@@ -292,8 +292,8 @@ impl ManagedPostgresqlImports {
     ) -> crate::api::Call<crate::models::ManagedPostgresqlImportResponse> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/crd")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("managed_postgresql_id", &managed_postgresql_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("managed_postgresql_id", managed_postgresql_id, "simple", false)
             .with_body_param(create_managed_postgresql_import_crd_request_body)
             .with_options(&self.options)
         .json(&self.cfg)
@@ -312,8 +312,8 @@ impl ManagedPostgresqlImports {
     ) -> crate::api::Call<crate::models::PrepareManagedPostgresqlImportUploadResponse> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/prepare-upload")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("managed_postgresql_id", &managed_postgresql_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("managed_postgresql_id", managed_postgresql_id, "simple", false)
             .with_body_param(prepare_managed_postgresql_import_upload_request_body)
             .with_options(&self.options)
         .json(&self.cfg)
@@ -339,8 +339,8 @@ impl ManagedPostgresqlImports {
 
         crate::request::Request::new(http::Method::PUT, "/api/v1/organizations/{organization_id}/managed-postgresqls/{managed_postgresql_id}/imports/upload")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("managed_postgresql_id", &managed_postgresql_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("managed_postgresql_id", managed_postgresql_id, "simple", false)
             .with_query_param("bucket_name", &bucket_name)
             .with_query_param("file_name", &file_name)
             .with_query_param("size_bytes", &size_bytes)

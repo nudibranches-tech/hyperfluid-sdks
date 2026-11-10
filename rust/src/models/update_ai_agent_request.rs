@@ -1,136 +1,56 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
     ai_agent_budgets_dto::AiAgentBudgetsDto, ai_agent_data_source_dto::AiAgentDataSourceDto,
+    ai_agent_decisions_dto::AiAgentDecisionsDto,
     ai_agent_desired_state_dto::AiAgentDesiredStateDto,
     ai_agent_inference_dto::AiAgentInferenceDto, ai_agent_mail_dto::AiAgentMailDto,
 };
 
 /// Partial update. Only present fields are applied. Empty strings clear
 /// `description` / `context` / `inference.model`.
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateAiAgentRequest {
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub budgets: Option<Option<AiAgentBudgetsDto>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub context: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub data_sources: Option<Option<Vec<AiAgentDataSourceDto>>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
+    pub decisions: Option<Option<AiAgentDecisionsDto>>,
+
     pub description: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub desired_state: Option<Option<AiAgentDesiredStateDto>>,
 
     /// True detaches the current service account.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub detach_service_account: Option<Option<bool>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub inference: Option<Option<AiAgentInferenceDto>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub interfaces: Option<Option<Vec<String>>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub mail: Option<Option<AiAgentMailDto>>,
 
     /// Replaces this capability's own instructions. An empty string clears them.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub mission: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub question_set: Option<Option<Vec<String>>>,
 
     /// Attach this service account. Ignored when `detach_service_account`.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub service_account_id: Option<Option<uuid::Uuid>>,
 
     /// Replaces the speciality. An empty string clears it.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub speciality: Option<Option<String>>,
 
     /// Replaces the owning router. An empty string detaches the subagent.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub subagent_of: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub system_prompt: Option<Option<String>>,
 
     /// Replaces the tool list. An empty array restores every tool and command.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub tools: Option<Option<Vec<String>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -142,6 +62,7 @@ impl UpdateAiAgentRequest {
             budgets: None,
             context: None,
             data_sources: None,
+            decisions: None,
             description: None,
             desired_state: None,
             detach_service_account: None,
@@ -198,6 +119,20 @@ impl UpdateAiAgentRequest {
     #[must_use]
     pub fn clear_data_sources(mut self) -> Self {
         self.data_sources = Some(None);
+        self
+    }
+
+    /// Sets `decisions`.
+    #[must_use]
+    pub fn decisions(mut self, decisions: impl Into<AiAgentDecisionsDto>) -> Self {
+        self.decisions = Some(Some(decisions.into()));
+        self
+    }
+
+    /// Sends `decisions` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_decisions(mut self) -> Self {
+        self.decisions = Some(None);
         self
     }
 
@@ -381,5 +316,91 @@ impl UpdateAiAgentRequest {
     pub fn clear_tools(mut self) -> Self {
         self.tools = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for UpdateAiAgentRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("budgets")?;
+        let field_1 = fields.nullable("context")?;
+        let field_2 = fields.nullable("data_sources")?;
+        let field_3 = fields.nullable("decisions")?;
+        let field_4 = fields.nullable("description")?;
+        let field_5 = fields.nullable("desired_state")?;
+        let field_6 = fields.nullable("detach_service_account")?;
+        let field_7 = fields.nullable("inference")?;
+        let field_8 = fields.nullable("interfaces")?;
+        let field_9 = fields.nullable("mail")?;
+        let field_10 = fields.nullable("mission")?;
+        let field_11 = fields.nullable("question_set")?;
+        let field_12 = fields.nullable("service_account_id")?;
+        let field_13 = fields.nullable("speciality")?;
+        let field_14 = fields.nullable("subagent_of")?;
+        let field_15 = fields.nullable("system_prompt")?;
+        let field_16 = fields.nullable("tools")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            budgets: field_0,
+            context: field_1,
+            data_sources: field_2,
+            decisions: field_3,
+            description: field_4,
+            desired_state: field_5,
+            detach_service_account: field_6,
+            inference: field_7,
+            interfaces: field_8,
+            mail: field_9,
+            mission: field_10,
+            question_set: field_11,
+            service_account_id: field_12,
+            speciality: field_13,
+            subagent_of: field_14,
+            system_prompt: field_15,
+            tools: field_16,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for UpdateAiAgentRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "budgets", &self.budgets)?;
+        crate::models::codec::put_some(out, "context", &self.context)?;
+        crate::models::codec::put_some(out, "data_sources", &self.data_sources)?;
+        crate::models::codec::put_some(out, "decisions", &self.decisions)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "desired_state", &self.desired_state)?;
+        crate::models::codec::put_some(
+            out,
+            "detach_service_account",
+            &self.detach_service_account,
+        )?;
+        crate::models::codec::put_some(out, "inference", &self.inference)?;
+        crate::models::codec::put_some(out, "interfaces", &self.interfaces)?;
+        crate::models::codec::put_some(out, "mail", &self.mail)?;
+        crate::models::codec::put_some(out, "mission", &self.mission)?;
+        crate::models::codec::put_some(out, "question_set", &self.question_set)?;
+        crate::models::codec::put_some(out, "service_account_id", &self.service_account_id)?;
+        crate::models::codec::put_some(out, "speciality", &self.speciality)?;
+        crate::models::codec::put_some(out, "subagent_of", &self.subagent_of)?;
+        crate::models::codec::put_some(out, "system_prompt", &self.system_prompt)?;
+        crate::models::codec::put_some(out, "tools", &self.tools)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for UpdateAiAgentRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for UpdateAiAgentRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

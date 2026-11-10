@@ -44,8 +44,10 @@ impl AcceptInvitation {
     pub fn accept_invitation(
         &self,
         token: &str,
-        accept_invitation_body: Option<crate::models::AcceptInvitationBody>,
+        accept_invitation_body: impl Into<Option<crate::models::AcceptInvitationBody>>,
     ) -> crate::api::Call<()> {
+        let accept_invitation_body = accept_invitation_body.into();
+
         crate::request::Request::new(http::Method::POST, "/api/v1/invitations/{token}/accept")
             .with_path_param("token", token)
             .with_optional_body_param(accept_invitation_body)

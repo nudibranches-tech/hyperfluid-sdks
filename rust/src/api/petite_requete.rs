@@ -704,7 +704,7 @@ impl PetiteRequete {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/tiny-query/analytics/slow-queries",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_optional_query_param("time_range", time_range)
         .with_optional_query_param("data_dock_id", data_dock_id)
         .with_optional_query_param("limit", limit)
@@ -732,7 +732,7 @@ impl PetiteRequete {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/tiny-query/analytics/summary",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_optional_query_param("time_range", time_range)
         .with_optional_query_param("data_dock_id", data_dock_id)
         .with_options(&self.options)
@@ -758,7 +758,7 @@ impl PetiteRequete {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/tiny-query/analytics/trends",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_optional_query_param("time_range", time_range)
         .with_optional_query_param("data_dock_id", data_dock_id)
         .with_options(&self.options)
@@ -784,7 +784,7 @@ impl PetiteRequete {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/tiny-query/history",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_optional_query_param("data_dock_id", data_dock_id)
         .with_optional_query_param("status", status)
         .with_optional_query_param("statement_type", statement_type)
@@ -841,7 +841,7 @@ impl PetiteRequete {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/tiny-query/limits",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -870,7 +870,7 @@ impl PetiteRequete {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/tiny-query/queries",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_optional_query_param("data_dock_id", data_dock_id)
         .with_optional_query_param("visibility", visibility)
         .with_optional_query_param("search", search)
@@ -981,7 +981,7 @@ impl PetiteRequete {
         history_id: uuid::Uuid,
     ) -> crate::api::Call<crate::models::QueryHistoryEntry> {
         crate::request::Request::new(http::Method::GET, "/api/v1/tiny-query/history/{history_id}")
-            .with_styled_path_param("history_id", &history_id, "simple", false)
+            .with_styled_path_param("history_id", history_id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -999,7 +999,7 @@ impl PetiteRequete {
             http::Method::POST,
             "/api/v1/tiny-query/history/{history_id}/cancel",
         )
-        .with_styled_path_param("history_id", &history_id, "simple", false)
+        .with_styled_path_param("history_id", history_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -1029,7 +1029,7 @@ impl PetiteRequete {
         query_id: uuid::Uuid,
     ) -> crate::api::Call<crate::models::SavedQuery> {
         crate::request::Request::new(http::Method::GET, "/api/v1/tiny-query/queries/{query_id}")
-            .with_styled_path_param("query_id", &query_id, "simple", false)
+            .with_styled_path_param("query_id", query_id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -1045,7 +1045,7 @@ impl PetiteRequete {
         update_saved_query_request: crate::models::UpdateSavedQueryRequest,
     ) -> crate::api::Call<crate::models::SavedQuery> {
         crate::request::Request::new(http::Method::PUT, "/api/v1/tiny-query/queries/{query_id}")
-            .with_styled_path_param("query_id", &query_id, "simple", false)
+            .with_styled_path_param("query_id", query_id, "simple", false)
             .with_body_param(update_saved_query_request)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -1061,7 +1061,7 @@ impl PetiteRequete {
             http::Method::DELETE,
             "/api/v1/tiny-query/queries/{query_id}",
         )
-        .with_styled_path_param("query_id", &query_id, "simple", false)
+        .with_styled_path_param("query_id", query_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -1086,7 +1086,7 @@ impl PetiteRequete {
             http::Method::POST,
             "/api/v1/tiny-query/queries/{query_id}/run",
         )
-        .with_styled_path_param("query_id", &query_id, "simple", false)
+        .with_styled_path_param("query_id", query_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -1105,7 +1105,7 @@ impl PetiteRequete {
             options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/tiny-query/results/{query_id}")
-            .with_styled_path_param("query_id", &query_id, "simple", false)
+            .with_styled_path_param("query_id", query_id, "simple", false)
             .with_optional_query_param("offset", offset)
             .with_optional_query_param("limit", limit)
             .with_options(&self.options)
@@ -1152,7 +1152,7 @@ impl PetiteRequete {
             options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/tiny-query/runs/{query_id}")
-            .with_styled_path_param("query_id", &query_id, "simple", false)
+            .with_styled_path_param("query_id", query_id, "simple", false)
             .with_optional_query_param("wait_seconds", wait_seconds)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -1175,7 +1175,7 @@ impl PetiteRequete {
             http::Method::GET,
             "/api/v1/tiny-query/schema/{data_dock_id}",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_optional_query_param("refresh", refresh)
         .with_options(&self.options)
         .json(&self.cfg)

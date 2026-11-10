@@ -86,7 +86,7 @@ impl PipelinesStatsApi {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/pipelines/stats",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("harbor_id", harbor_id)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -106,8 +106,8 @@ impl PipelinesStatsApi {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/pipelines/{pipeline_id}/stats",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("pipeline_id", &pipeline_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("pipeline_id", pipeline_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

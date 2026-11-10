@@ -119,8 +119,8 @@ impl VirtualMachines {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_optional_query_param("page", page)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("search", search)
@@ -178,8 +178,8 @@ impl VirtualMachines {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_virtual_machine_crd_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -197,8 +197,8 @@ impl VirtualMachines {
     ) -> crate::api::Call<crate::models::VirtualMachineImageCatalog> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/virtual-machines/image-catalog")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -217,8 +217,8 @@ impl VirtualMachines {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -237,8 +237,8 @@ impl VirtualMachines {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -258,8 +258,8 @@ impl VirtualMachines {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/virtual-machines/{instance_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_body_param(patch_virtual_machine_crd_request_body)
         .with_options(&self.options)
         .empty(&self.cfg)

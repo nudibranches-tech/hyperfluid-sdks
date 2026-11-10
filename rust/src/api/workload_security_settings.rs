@@ -49,7 +49,7 @@ impl WorkloadSecuritySettings {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/workload-security/settings",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -68,7 +68,7 @@ impl WorkloadSecuritySettings {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/workload-security/settings",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(set_org_settings_body)
         .with_options(&self.options)
         .json(&self.cfg)

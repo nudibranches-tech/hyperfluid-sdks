@@ -50,8 +50,8 @@ impl RegistryProjects {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -71,8 +71,8 @@ impl RegistryProjects {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_registry_project_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -91,9 +91,9 @@ impl RegistryProjects {
     ) -> crate::api::Call<crate::models::RegistryProjectResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-            .with_styled_path_param("project_id", &project_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("project_id", project_id, "simple", false)
             .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -111,9 +111,9 @@ impl RegistryProjects {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::DELETE, "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/registry/projects/{project_id}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-            .with_styled_path_param("project_id", &project_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+            .with_styled_path_param("project_id", project_id, "simple", false)
             .with_options(&self.options)
         .empty(&self.cfg)
     }

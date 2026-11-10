@@ -348,8 +348,8 @@ impl MonitoringHarborsGithubRunners {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/egress-flows")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_path_param("name", name)
             .with_optional_query_param("since_secs", since_secs)
             .with_optional_query_param("verdict", verdict)
@@ -394,8 +394,8 @@ impl MonitoringHarborsGithubRunners {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/logs")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_path_param("name", name)
             .with_optional_query_param("range", range)
             .with_optional_query_param("search", search)
@@ -437,8 +437,8 @@ impl MonitoringHarborsGithubRunners {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/harbors/{harbor_id}/github-runners/{name}/metrics")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_path_param("name", name)
             .with_optional_query_param("range", range)
             .with_options(&self.options)

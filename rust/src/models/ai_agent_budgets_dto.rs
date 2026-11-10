@@ -1,20 +1,16 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// What the agent may spend answering one question. Both unset means the
 /// runtime derives them from the serving's advertised context window.
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct AiAgentBudgetsDto {
     /// Completion tokens per turn.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub max_completion_tokens: Option<i32>,
 
     /// Tool-call round-trips per question (runtime default 10).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub max_turns: Option<i32>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -41,5 +37,42 @@ impl AiAgentBudgetsDto {
     pub fn max_turns(mut self, max_turns: impl Into<i32>) -> Self {
         self.max_turns = Some(max_turns.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for AiAgentBudgetsDto {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("max_completion_tokens")?;
+        let field_1 = fields.optional("max_turns")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            max_completion_tokens: field_0,
+            max_turns: field_1,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for AiAgentBudgetsDto {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "max_completion_tokens", &self.max_completion_tokens)?;
+        crate::models::codec::put_some(out, "max_turns", &self.max_turns)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for AiAgentBudgetsDto {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for AiAgentBudgetsDto {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

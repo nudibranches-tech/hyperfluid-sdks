@@ -237,7 +237,7 @@ impl TokenUsage {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/sapience/token-usage/by-model",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_optional_query_param("source", source)
         .with_options(&self.options)
@@ -262,7 +262,7 @@ impl TokenUsage {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/sapience/token-usage/by-principal",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_optional_query_param("source", source)
         .with_options(&self.options)
@@ -281,14 +281,14 @@ impl TokenUsage {
         &self,
         organization_id: uuid::Uuid,
         options: impl Into<Option<TokenUsageRetrieveReportOptions>>,
-    ) -> crate::api::Call<bytes::Bytes> {
+    ) -> crate::api::Call<crate::api::BinaryResponse> {
         let TokenUsageRetrieveReportOptions { range } = options.into().unwrap_or_default();
 
         crate::request::Request::new(
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/sapience/token-usage/report.pdf",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_options(&self.options)
         .binary(&self.cfg)
@@ -312,7 +312,7 @@ impl TokenUsage {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/sapience/token-usage/summary",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_optional_query_param("source", source)
         .with_options(&self.options)

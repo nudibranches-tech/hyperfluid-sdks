@@ -1,26 +1,21 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct ArchiveExportRequest {
     /// Staging bucket the exported archive is written to (same Harbor).
     pub destination_bucket_name: String,
 
     pub destination_file_name: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub destination_file_path: Option<String>,
+    pub destination_file_path: Option<Option<String>>,
 
     /// Prefix filtering which objects are included in the archive.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub prefix: Option<String>,
+    pub prefix: Option<Option<String>>,
 
     /// Whether to strip the prefix from paths inside the archive.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub strip_prefix: Option<bool>,
+    pub strip_prefix: Option<Option<bool>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -44,21 +39,88 @@ impl ArchiveExportRequest {
     /// Sets `destination_file_path`.
     #[must_use]
     pub fn destination_file_path(mut self, destination_file_path: impl Into<String>) -> Self {
-        self.destination_file_path = Some(destination_file_path.into());
+        self.destination_file_path = Some(Some(destination_file_path.into()));
+        self
+    }
+
+    /// Sends `destination_file_path` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_destination_file_path(mut self) -> Self {
+        self.destination_file_path = Some(None);
         self
     }
 
     /// Sets `prefix`.
     #[must_use]
     pub fn prefix(mut self, prefix: impl Into<String>) -> Self {
-        self.prefix = Some(prefix.into());
+        self.prefix = Some(Some(prefix.into()));
+        self
+    }
+
+    /// Sends `prefix` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_prefix(mut self) -> Self {
+        self.prefix = Some(None);
         self
     }
 
     /// Sets `strip_prefix`.
     #[must_use]
     pub fn strip_prefix(mut self, strip_prefix: impl Into<bool>) -> Self {
-        self.strip_prefix = Some(strip_prefix.into());
+        self.strip_prefix = Some(Some(strip_prefix.into()));
         self
+    }
+
+    /// Sends `strip_prefix` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_strip_prefix(mut self) -> Self {
+        self.strip_prefix = Some(None);
+        self
+    }
+}
+
+impl crate::models::codec::Decode for ArchiveExportRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("destination_bucket_name")?;
+        let field_1 = fields.required("destination_file_name")?;
+        let field_2 = fields.nullable("destination_file_path")?;
+        let field_3 = fields.nullable("prefix")?;
+        let field_4 = fields.nullable("strip_prefix")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            destination_bucket_name: field_0,
+            destination_file_name: field_1,
+            destination_file_path: field_2,
+            prefix: field_3,
+            strip_prefix: field_4,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ArchiveExportRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("destination_bucket_name", &self.destination_bucket_name)?;
+        out.put("destination_file_name", &self.destination_file_name)?;
+        crate::models::codec::put_some(out, "destination_file_path", &self.destination_file_path)?;
+        crate::models::codec::put_some(out, "prefix", &self.prefix)?;
+        crate::models::codec::put_some(out, "strip_prefix", &self.strip_prefix)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ArchiveExportRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ArchiveExportRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

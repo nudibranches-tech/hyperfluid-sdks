@@ -50,7 +50,7 @@ impl ServiceAccountsCrd {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/service-accounts/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_service_account_crd_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -76,7 +76,7 @@ impl ServiceAccountsCrd {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("client_id", client_id)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -97,7 +97,7 @@ impl ServiceAccountsCrd {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("client_id", client_id)
         .with_body_param(update_service_account_crd_request_body)
         .with_options(&self.options)
@@ -114,7 +114,7 @@ impl ServiceAccountsCrd {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("client_id", client_id)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -142,7 +142,7 @@ impl ServiceAccountsCrd {
     ) -> crate::api::Call<crate::models::ServiceAccountCrdConfig> {
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/service-accounts/crd/{client_id}/rotate-secret")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
             .with_path_param("client_id", client_id)
             .with_options(&self.options)
         .json(&self.cfg)

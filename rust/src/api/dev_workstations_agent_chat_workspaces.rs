@@ -84,7 +84,7 @@ impl DevWorkstationsAgentChatWorkspaces {
             http::Method::GET,
             "/api/dev/workstations/{id}/agent/workspaces",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_optional_query_param("repo", repo)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -104,7 +104,7 @@ impl DevWorkstationsAgentChatWorkspaces {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/workspaces/prepare",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_body_param(session_workspace_request)
         .with_options(&self.options)
         .json(&self.cfg)

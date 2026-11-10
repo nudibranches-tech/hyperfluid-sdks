@@ -49,7 +49,7 @@ impl ModelServing {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/model-servings",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -58,7 +58,7 @@ impl ModelServing {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 409, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 409, 500).
     pub fn create(
         &self,
         organization_id: uuid::Uuid,
@@ -68,7 +68,7 @@ impl ModelServing {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/model-servings",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_model_serving_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -95,7 +95,7 @@ impl ModelServing {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/model-servings/gpu-availability",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -114,7 +114,7 @@ impl ModelServing {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/model-servings/{name}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -130,7 +130,7 @@ impl ModelServing {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/model-servings/{name}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -151,7 +151,7 @@ impl ModelServing {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/model-servings/{name}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("name", name)
         .with_body_param(patch_model_serving_request)
         .with_options(&self.options)

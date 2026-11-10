@@ -91,7 +91,7 @@ impl Buckets {
         let BucketsListOptions { name } = options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/harbors/{harbor_id}/buckets")
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_optional_query_param("name", name)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -108,7 +108,7 @@ impl Buckets {
         create_hf_bucket_request: crate::models::CreateHfBucketRequest,
     ) -> crate::api::Call<crate::models::HfBucketView> {
         crate::request::Request::new(http::Method::POST, "/api/v1/harbors/{harbor_id}/buckets")
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_body_param(create_hf_bucket_request)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -128,7 +128,7 @@ impl Buckets {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -144,7 +144,7 @@ impl Buckets {
             http::Method::DELETE,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -165,7 +165,7 @@ impl Buckets {
             http::Method::PATCH,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_body_param(patch_hf_bucket_request)
         .with_options(&self.options)
@@ -187,7 +187,7 @@ impl Buckets {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-export",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_body_param(archive_export_request)
         .with_options(&self.options)
@@ -209,7 +209,7 @@ impl Buckets {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_body_param(archive_import_request)
         .with_options(&self.options)
@@ -231,7 +231,7 @@ impl Buckets {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/abort-multipart",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_body_param(abort_multipart_upload_request)
         .with_options(&self.options)
@@ -253,7 +253,7 @@ impl Buckets {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/complete-multipart",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_body_param(complete_multipart_upload_request)
         .with_options(&self.options)
@@ -275,7 +275,7 @@ impl Buckets {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/archive-import/prepare",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_body_param(prepare_archive_import_request)
         .with_options(&self.options)
@@ -307,7 +307,7 @@ impl Buckets {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/credentials",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("bucket_name", bucket_name)
         .with_options(&self.options)
         .json(&self.cfg)

@@ -1,39 +1,17 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{auto_suspend_input::AutoSuspendInput, partition_input::PartitionInput};
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchComputeDockCrdRequestBody {
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub auto_suspend: Option<Option<AutoSuspendInput>>,
 
     /// Optional description (DB-only, not stored in CRD).
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
     /// Suspend (`false`) or resume (`true`) the cluster. `None` leaves it as-is.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub enabled: Option<Option<bool>>,
 
     /// Replace the shared `/home` size (K8s `Quantity`). `None` leaves it as-is.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub home_size: Option<Option<String>>,
 
     /// Replace the partition set (full replace). `None` leaves it as-is; an
@@ -44,31 +22,15 @@ pub struct PatchComputeDockCrdRequestBody {
     /// unreferenced NodeSet on its own schedule. The response's
     /// `orphaned_partitions` lists every name this call dropped so the caller
     /// never mistakes "removed from spec" for "torn down".
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub partitions: Option<Option<Vec<PartitionInput>>>,
 
     /// User-defined tags (DB-only, not stored in CRD).
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub tags: Option<Option<Vec<String>>>,
 
     /// Replace the Slinky image tag. `None` leaves it as-is.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub version: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -184,5 +146,57 @@ impl PatchComputeDockCrdRequestBody {
     pub fn clear_version(mut self) -> Self {
         self.version = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for PatchComputeDockCrdRequestBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("auto_suspend")?;
+        let field_1 = fields.nullable("description")?;
+        let field_2 = fields.nullable("enabled")?;
+        let field_3 = fields.nullable("home_size")?;
+        let field_4 = fields.nullable("partitions")?;
+        let field_5 = fields.nullable("tags")?;
+        let field_6 = fields.nullable("version")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            auto_suspend: field_0,
+            description: field_1,
+            enabled: field_2,
+            home_size: field_3,
+            partitions: field_4,
+            tags: field_5,
+            version: field_6,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PatchComputeDockCrdRequestBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "auto_suspend", &self.auto_suspend)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "enabled", &self.enabled)?;
+        crate::models::codec::put_some(out, "home_size", &self.home_size)?;
+        crate::models::codec::put_some(out, "partitions", &self.partitions)?;
+        crate::models::codec::put_some(out, "tags", &self.tags)?;
+        crate::models::codec::put_some(out, "version", &self.version)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PatchComputeDockCrdRequestBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PatchComputeDockCrdRequestBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

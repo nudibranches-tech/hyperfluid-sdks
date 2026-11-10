@@ -1,22 +1,17 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{comparator::Comparator, resource_kind::ResourceKind};
 
 /// Write payload; maps 1:1 to [`AlertRuleInput`].
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct AlertRuleBody {
     pub comparator: Comparator,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub critical_value: Option<f64>,
+    pub critical_value: Option<Option<f64>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
 
     /// Mirrors the column's own default: vmalert-style rules are usually left
     /// at five minutes unless a customer has a reason to tighten or loosen it.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub for_seconds: Option<i32>,
 
     /// `PanelSpec::id` from the catalog, e.g. `trino_queued_queries` — see
@@ -31,11 +26,9 @@ pub struct AlertRuleBody {
     /// Monitoring page resolves to a `MonitoringTarget` for this kind.
     pub resource_ref: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub warning_value: Option<f64>,
+    pub warning_value: Option<Option<f64>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -43,19 +36,19 @@ impl AlertRuleBody {
     /// Creates a value from its required fields.
     #[must_use]
     pub fn new(
-        comparator: Comparator,
+        comparator: impl Into<Comparator>,
         panel_id: impl Into<String>,
-        resource_kind: ResourceKind,
+        resource_kind: impl Into<ResourceKind>,
         resource_name: impl Into<String>,
         resource_ref: impl Into<String>,
     ) -> Self {
         Self {
-            comparator,
+            comparator: comparator.into(),
             critical_value: None,
             enabled: None,
             for_seconds: None,
             panel_id: panel_id.into(),
-            resource_kind,
+            resource_kind: resource_kind.into(),
             resource_name: resource_name.into(),
             resource_ref: resource_ref.into(),
             warning_value: None,
@@ -66,7 +59,14 @@ impl AlertRuleBody {
     /// Sets `critical_value`.
     #[must_use]
     pub fn critical_value(mut self, critical_value: impl Into<f64>) -> Self {
-        self.critical_value = Some(critical_value.into());
+        self.critical_value = Some(Some(critical_value.into()));
+        self
+    }
+
+    /// Sends `critical_value` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_critical_value(mut self) -> Self {
+        self.critical_value = Some(None);
         self
     }
 
@@ -87,7 +87,72 @@ impl AlertRuleBody {
     /// Sets `warning_value`.
     #[must_use]
     pub fn warning_value(mut self, warning_value: impl Into<f64>) -> Self {
-        self.warning_value = Some(warning_value.into());
+        self.warning_value = Some(Some(warning_value.into()));
         self
+    }
+
+    /// Sends `warning_value` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_warning_value(mut self) -> Self {
+        self.warning_value = Some(None);
+        self
+    }
+}
+
+impl crate::models::codec::Decode for AlertRuleBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("comparator")?;
+        let field_1 = fields.nullable("critical_value")?;
+        let field_2 = fields.optional("enabled")?;
+        let field_3 = fields.optional("for_seconds")?;
+        let field_4 = fields.required("panel_id")?;
+        let field_5 = fields.required("resource_kind")?;
+        let field_6 = fields.required("resource_name")?;
+        let field_7 = fields.required("resource_ref")?;
+        let field_8 = fields.nullable("warning_value")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            comparator: field_0,
+            critical_value: field_1,
+            enabled: field_2,
+            for_seconds: field_3,
+            panel_id: field_4,
+            resource_kind: field_5,
+            resource_name: field_6,
+            resource_ref: field_7,
+            warning_value: field_8,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for AlertRuleBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("comparator", &self.comparator)?;
+        crate::models::codec::put_some(out, "critical_value", &self.critical_value)?;
+        crate::models::codec::put_some(out, "enabled", &self.enabled)?;
+        crate::models::codec::put_some(out, "for_seconds", &self.for_seconds)?;
+        out.put("panel_id", &self.panel_id)?;
+        out.put("resource_kind", &self.resource_kind)?;
+        out.put("resource_name", &self.resource_name)?;
+        out.put("resource_ref", &self.resource_ref)?;
+        crate::models::codec::put_some(out, "warning_value", &self.warning_value)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for AlertRuleBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for AlertRuleBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

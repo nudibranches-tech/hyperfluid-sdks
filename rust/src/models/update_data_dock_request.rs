@@ -1,33 +1,15 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::update_data_dock_request_kind::UpdateDataDockRequestKind;
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateDataDockRequest {
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub kind: Option<Option<UpdateDataDockRequestKind>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub refresh_interval: Option<Option<i32>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -83,5 +65,45 @@ impl UpdateDataDockRequest {
     pub fn clear_refresh_interval(mut self) -> Self {
         self.refresh_interval = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for UpdateDataDockRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("description")?;
+        let field_1 = fields.nullable("kind")?;
+        let field_2 = fields.nullable("refresh_interval")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            description: field_0,
+            kind: field_1,
+            refresh_interval: field_2,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for UpdateDataDockRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "kind", &self.kind)?;
+        crate::models::codec::put_some(out, "refresh_interval", &self.refresh_interval)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for UpdateDataDockRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for UpdateDataDockRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

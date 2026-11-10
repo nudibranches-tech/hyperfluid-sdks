@@ -1,80 +1,28 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateKafkaHfServiceRequest {
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub broker_replicas: Option<Option<i32>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub cpu_limit: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub cpu_request: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub memory_limit: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub memory_request: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub min_insync_replicas: Option<Option<i32>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub replication_factor: Option<Option<i32>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub schema_registry_enabled: Option<Option<bool>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub storage_size_gb: Option<Option<i32>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -235,5 +183,70 @@ impl UpdateKafkaHfServiceRequest {
     pub fn clear_storage_size_gb(mut self) -> Self {
         self.storage_size_gb = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for UpdateKafkaHfServiceRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("broker_replicas")?;
+        let field_1 = fields.nullable("cpu_limit")?;
+        let field_2 = fields.nullable("cpu_request")?;
+        let field_3 = fields.nullable("description")?;
+        let field_4 = fields.nullable("memory_limit")?;
+        let field_5 = fields.nullable("memory_request")?;
+        let field_6 = fields.nullable("min_insync_replicas")?;
+        let field_7 = fields.nullable("replication_factor")?;
+        let field_8 = fields.nullable("schema_registry_enabled")?;
+        let field_9 = fields.nullable("storage_size_gb")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            broker_replicas: field_0,
+            cpu_limit: field_1,
+            cpu_request: field_2,
+            description: field_3,
+            memory_limit: field_4,
+            memory_request: field_5,
+            min_insync_replicas: field_6,
+            replication_factor: field_7,
+            schema_registry_enabled: field_8,
+            storage_size_gb: field_9,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for UpdateKafkaHfServiceRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "broker_replicas", &self.broker_replicas)?;
+        crate::models::codec::put_some(out, "cpu_limit", &self.cpu_limit)?;
+        crate::models::codec::put_some(out, "cpu_request", &self.cpu_request)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "memory_limit", &self.memory_limit)?;
+        crate::models::codec::put_some(out, "memory_request", &self.memory_request)?;
+        crate::models::codec::put_some(out, "min_insync_replicas", &self.min_insync_replicas)?;
+        crate::models::codec::put_some(out, "replication_factor", &self.replication_factor)?;
+        crate::models::codec::put_some(
+            out,
+            "schema_registry_enabled",
+            &self.schema_registry_enabled,
+        )?;
+        crate::models::codec::put_some(out, "storage_size_gb", &self.storage_size_gb)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for UpdateKafkaHfServiceRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for UpdateKafkaHfServiceRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

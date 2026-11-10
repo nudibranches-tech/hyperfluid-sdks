@@ -1,22 +1,17 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AirflowConnectionConditionResponse {
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
 
     pub status: String,
 
-    #[serde(rename = "type_")]
     pub r#type: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -31,5 +26,48 @@ impl AirflowConnectionConditionResponse {
             r#type: r#type.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for AirflowConnectionConditionResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("message")?;
+        let field_1 = fields.optional("reason")?;
+        let field_2 = fields.required("status")?;
+        let field_3 = fields.required("type_")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            message: field_0,
+            reason: field_1,
+            status: field_2,
+            r#type: field_3,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for AirflowConnectionConditionResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "message", &self.message)?;
+        crate::models::codec::put_some(out, "reason", &self.reason)?;
+        out.put("status", &self.status)?;
+        out.put("type_", &self.r#type)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for AirflowConnectionConditionResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for AirflowConnectionConditionResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

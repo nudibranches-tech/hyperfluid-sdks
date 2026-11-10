@@ -119,8 +119,8 @@ impl VirtualMachineUsers {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("vm_id", &vm_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("vm_id", vm_id, "simple", false)
         .with_optional_query_param("page", page)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("search", search)
@@ -183,8 +183,8 @@ impl VirtualMachineUsers {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("vm_id", &vm_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("vm_id", vm_id, "simple", false)
         .with_body_param(create_virtual_machine_user_crd_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -205,9 +205,9 @@ impl VirtualMachineUsers {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("vm_id", &vm_id, "simple", false)
-        .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("vm_id", vm_id, "simple", false)
+        .with_styled_path_param("user_id", user_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -227,9 +227,9 @@ impl VirtualMachineUsers {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/virtual-machines/{vm_id}/users/{user_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("vm_id", &vm_id, "simple", false)
-        .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("vm_id", vm_id, "simple", false)
+        .with_styled_path_param("user_id", user_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

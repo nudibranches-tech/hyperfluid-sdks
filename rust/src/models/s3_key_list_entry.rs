@@ -1,7 +1,6 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct S3KeyListEntry {
     pub access_key_id: String,
@@ -27,14 +26,12 @@ pub struct S3KeyListEntry {
 
     pub key_epoch: i32,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
 
     /// Distinct bucket permission keys (e.g. `bucket:read_objects`) granted at
     /// those scopes. Same emptiness rules as `scopes`.
     pub permissions: Vec<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub revoked_at: Option<chrono::DateTime<chrono::Utc>>,
 
     /// Distinct bucket-grant `scope_path`s held by the key's backing service
@@ -48,7 +45,6 @@ pub struct S3KeyListEntry {
     /// The backing service account's id, so the ledger can rotate the key (mint
     /// a successor for the same account). `None` when the key has outlived its
     /// account, in which case it can be revoked but not rotated.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub service_account_id: Option<uuid::Uuid>,
 
     pub subject: String,
@@ -56,7 +52,6 @@ pub struct S3KeyListEntry {
     pub tenant: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -93,5 +88,78 @@ impl S3KeyListEntry {
             tenant: tenant.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for S3KeyListEntry {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("access_key_id")?;
+        let field_1 = fields.required("active")?;
+        let field_2 = fields.required("created_at")?;
+        let field_3 = fields.required("id")?;
+        let field_4 = fields.required("is_generated")?;
+        let field_5 = fields.required("is_platform_managed")?;
+        let field_6 = fields.required("key_epoch")?;
+        let field_7 = fields.optional("label")?;
+        let field_8 = fields.required("permissions")?;
+        let field_9 = fields.optional("revoked_at")?;
+        let field_10 = fields.required("scopes")?;
+        let field_11 = fields.optional("service_account_id")?;
+        let field_12 = fields.required("subject")?;
+        let field_13 = fields.required("tenant")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            access_key_id: field_0,
+            active: field_1,
+            created_at: field_2,
+            id: field_3,
+            is_generated: field_4,
+            is_platform_managed: field_5,
+            key_epoch: field_6,
+            label: field_7,
+            permissions: field_8,
+            revoked_at: field_9,
+            scopes: field_10,
+            service_account_id: field_11,
+            subject: field_12,
+            tenant: field_13,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for S3KeyListEntry {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("access_key_id", &self.access_key_id)?;
+        out.put("active", &self.active)?;
+        out.put("created_at", &self.created_at)?;
+        out.put("id", &self.id)?;
+        out.put("is_generated", &self.is_generated)?;
+        out.put("is_platform_managed", &self.is_platform_managed)?;
+        out.put("key_epoch", &self.key_epoch)?;
+        crate::models::codec::put_some(out, "label", &self.label)?;
+        out.put("permissions", &self.permissions)?;
+        crate::models::codec::put_some(out, "revoked_at", &self.revoked_at)?;
+        out.put("scopes", &self.scopes)?;
+        crate::models::codec::put_some(out, "service_account_id", &self.service_account_id)?;
+        out.put("subject", &self.subject)?;
+        out.put("tenant", &self.tenant)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for S3KeyListEntry {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for S3KeyListEntry {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

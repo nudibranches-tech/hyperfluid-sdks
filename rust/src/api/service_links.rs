@@ -50,8 +50,8 @@ impl ServiceLinks {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/environment-map",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -70,8 +70,8 @@ impl ServiceLinks {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/service-links",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -91,8 +91,8 @@ impl ServiceLinks {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/service-links",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_service_link_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -113,8 +113,8 @@ impl ServiceLinks {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/service-links/{name}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .empty(&self.cfg)

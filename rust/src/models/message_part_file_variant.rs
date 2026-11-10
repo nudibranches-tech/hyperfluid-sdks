@@ -1,5 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// A file attached to the turn — today the images a user pastes or drops
 /// in the composer. The BYTES stay out of the message list: opencode stores
@@ -7,7 +6,7 @@ use serde::{Deserialize, Serialize};
 /// would re-download megabytes on every refetch during a turn. When
 /// `embedded` is true they are served by
 /// `GET …/messages/{mid}/parts/{pid}/content` instead.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct MessagePartFileVariant {
     /// True when opencode holds the bytes with the message (`data:` URL) —
@@ -15,11 +14,9 @@ pub struct MessagePartFileVariant {
     /// only reference a path (`file://` @-mentions from other clients).
     pub embedded: bool,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub filename: Option<String>,
 
     /// opencode part id (`prt_...`); also the `{pid}` of the content endpoint.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
 
     pub kind: String,
@@ -28,11 +25,9 @@ pub struct MessagePartFileVariant {
     pub mime: String,
 
     /// Decoded size in bytes, when the content is embedded.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub size: Option<i64>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -49,5 +44,54 @@ impl MessagePartFileVariant {
             size: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for MessagePartFileVariant {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("embedded")?;
+        let field_1 = fields.optional("filename")?;
+        let field_2 = fields.optional("id")?;
+        let field_3 = fields.required("kind")?;
+        let field_4 = fields.required("mime")?;
+        let field_5 = fields.optional("size")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            embedded: field_0,
+            filename: field_1,
+            id: field_2,
+            kind: field_3,
+            mime: field_4,
+            size: field_5,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for MessagePartFileVariant {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("embedded", &self.embedded)?;
+        crate::models::codec::put_some(out, "filename", &self.filename)?;
+        crate::models::codec::put_some(out, "id", &self.id)?;
+        out.put("kind", &self.kind)?;
+        out.put("mime", &self.mime)?;
+        crate::models::codec::put_some(out, "size", &self.size)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for MessagePartFileVariant {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for MessagePartFileVariant {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -82,7 +82,7 @@ impl OrgsDataDocks {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/data-docks",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("slug", slug)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -101,7 +101,7 @@ impl OrgsDataDocks {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/data-docks/refresh",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

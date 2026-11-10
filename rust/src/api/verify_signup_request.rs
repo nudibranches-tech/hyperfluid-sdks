@@ -52,7 +52,7 @@ impl VerifySignupRequest {
         verify_signup_request_body: crate::models::VerifySignupRequestBody,
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::POST, "/api/v1/signup-requests/{id}/verify")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_security(&[])
             .with_body_param(verify_signup_request_body)
             .with_options(&self.options)

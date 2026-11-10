@@ -333,6 +333,141 @@ impl AuthorizationDeleteOrganizationServiceAccountRoleOptions {
     }
 }
 
+/// Query and header parameters of [`Authorization::update_organization_user_role`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct AuthorizationUpdateOrganizationUserRoleOptions {
+    /// The `scope_path` query parameter.
+    pub scope_path: Option<String>,
+    /// The `resource_uuid` query parameter.
+    pub resource_uuid: Option<uuid::Uuid>,
+    /// Resource family of the bound resource (e.g. `secret`). Filters the role
+    /// bundle to that family so a scoped role grant ("Editor on this secret")
+    /// applies only its same-family permissions. Only valid with an exact
+    /// `scope_path`.
+    pub resource_type: Option<String>,
+}
+
+impl AuthorizationUpdateOrganizationUserRoleOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self {
+            scope_path: None,
+            resource_uuid: None,
+            resource_type: None,
+        }
+    }
+
+    /// Sets the `scope_path` query parameter.
+    #[must_use]
+    pub fn scope_path(mut self, scope_path: impl Into<String>) -> Self {
+        self.scope_path = Some(scope_path.into());
+        self
+    }
+
+    /// Sets the `scope_path` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_scope_path(mut self, scope_path: Option<String>) -> Self {
+        self.scope_path = scope_path;
+        self
+    }
+
+    /// Sets the `resource_uuid` query parameter.
+    #[must_use]
+    pub fn resource_uuid(mut self, resource_uuid: impl Into<uuid::Uuid>) -> Self {
+        self.resource_uuid = Some(resource_uuid.into());
+        self
+    }
+
+    /// Sets the `resource_uuid` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_resource_uuid(mut self, resource_uuid: Option<uuid::Uuid>) -> Self {
+        self.resource_uuid = resource_uuid;
+        self
+    }
+
+    /// Sets the `resource_type` query parameter.
+    #[must_use]
+    pub fn resource_type(mut self, resource_type: impl Into<String>) -> Self {
+        self.resource_type = Some(resource_type.into());
+        self
+    }
+
+    /// Sets the `resource_type` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_resource_type(mut self, resource_type: Option<String>) -> Self {
+        self.resource_type = resource_type;
+        self
+    }
+}
+
+/// Query and header parameters of [`Authorization::delete_organization_user_role`].
+#[derive(Clone, Debug, Default)]
+#[non_exhaustive]
+pub struct AuthorizationDeleteOrganizationUserRoleOptions {
+    /// The `scope_path` query parameter.
+    pub scope_path: Option<String>,
+}
+
+impl AuthorizationDeleteOrganizationUserRoleOptions {
+    /// Options with no parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self { scope_path: None }
+    }
+
+    /// Sets the `scope_path` query parameter.
+    #[must_use]
+    pub fn scope_path(mut self, scope_path: impl Into<String>) -> Self {
+        self.scope_path = Some(scope_path.into());
+        self
+    }
+
+    /// Sets the `scope_path` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_scope_path(mut self, scope_path: Option<String>) -> Self {
+        self.scope_path = scope_path;
+        self
+    }
+}
+
+/// Query and header parameters of [`Authorization::list_roles`], built
+/// with the required ones by [`new`](Self::new).
+#[derive(Clone, Debug)]
+#[non_exhaustive]
+pub struct AuthorizationListRolesOptions {
+    /// Case-insensitive substring filter on the role name.
+    pub name: Option<String>,
+    /// The `organization_id` query parameter.
+    pub organization_id: uuid::Uuid,
+}
+
+impl AuthorizationListRolesOptions {
+    /// Options with the required parameters set.
+    #[must_use]
+    pub fn new(organization_id: impl Into<uuid::Uuid>) -> Self {
+        Self {
+            name: None,
+            organization_id: organization_id.into(),
+        }
+    }
+
+    /// Sets the `name` query parameter.
+    #[must_use]
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+
+    /// Sets the `name` query parameter, or unsets it with `None`.
+    #[must_use]
+    pub fn maybe_name(mut self, name: Option<String>) -> Self {
+        self.name = name;
+        self
+    }
+}
+
 /// The authorization API, from the client's
 /// [`authorization`](crate::api::Hyperfluid::authorization).
 #[derive(Clone)]
@@ -385,7 +520,7 @@ impl Authorization {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/access",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_query_param("scope_path", &scope_path)
         .with_optional_query_param("include_inherited", include_inherited)
         .with_optional_query_param("include_descendants", include_descendants)
@@ -407,7 +542,7 @@ impl Authorization {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/access/check",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(access_check_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -427,8 +562,8 @@ impl Authorization {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/grants/{grant_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("grant_id", &grant_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("grant_id", grant_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -446,7 +581,7 @@ impl Authorization {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/groups",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -465,7 +600,7 @@ impl Authorization {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/groups",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_group_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -485,8 +620,8 @@ impl Authorization {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/groups/{group_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("group_id", &group_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("group_id", group_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -506,8 +641,8 @@ impl Authorization {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/groups/{group_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("group_id", &group_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("group_id", group_id, "simple", false)
         .with_body_param(update_group_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -527,8 +662,8 @@ impl Authorization {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/groups/{group_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("group_id", &group_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("group_id", group_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -547,8 +682,8 @@ impl Authorization {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/groups/{group_id}/grants",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("group_id", &group_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("group_id", group_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -568,8 +703,8 @@ impl Authorization {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/groups/{group_id}/grants",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("group_id", &group_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("group_id", group_id, "simple", false)
         .with_body_param(create_grant_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -589,8 +724,8 @@ impl Authorization {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/groups/{group_id}/members",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("group_id", &group_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("group_id", group_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -610,8 +745,8 @@ impl Authorization {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/groups/{group_id}/members",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("group_id", &group_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("group_id", group_id, "simple", false)
         .with_body_param(add_group_member_request_body)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -631,10 +766,10 @@ impl Authorization {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::DELETE, "/api/v1/organizations/{organization_id}/groups/{group_id}/members/{principal_type}/{principal_id}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("group_id", &group_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("group_id", group_id, "simple", false)
             .with_path_param("principal_type", principal_type)
-            .with_styled_path_param("principal_id", &principal_id, "simple", false)
+            .with_styled_path_param("principal_id", principal_id, "simple", false)
             .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -661,9 +796,9 @@ impl Authorization {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/groups/{group_id}/roles/{role_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("group_id", &group_id, "simple", false)
-        .with_styled_path_param("role_id", &role_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("group_id", group_id, "simple", false)
+        .with_styled_path_param("role_id", role_id, "simple", false)
         .with_optional_query_param("scope_path", scope_path)
         .with_optional_query_param("resource_uuid", resource_uuid)
         .with_optional_query_param("resource_type", resource_type)
@@ -693,9 +828,9 @@ impl Authorization {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/groups/{group_id}/roles/{role_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("group_id", &group_id, "simple", false)
-        .with_styled_path_param("role_id", &role_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("group_id", group_id, "simple", false)
+        .with_styled_path_param("role_id", role_id, "simple", false)
         .with_optional_query_param("scope_path", scope_path)
         .with_optional_query_param("resource_uuid", resource_uuid)
         .with_optional_query_param("resource_type", resource_type)
@@ -716,7 +851,7 @@ impl Authorization {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/organization-policies",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -735,7 +870,7 @@ impl Authorization {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/organization-policies",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_organization_policy_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -755,8 +890,8 @@ impl Authorization {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/organization-policies/{policy_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("policy_id", &policy_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("policy_id", policy_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -774,9 +909,9 @@ impl Authorization {
     ) -> crate::api::Call<Vec<crate::models::Group>> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/principals/{principal_type}/{principal_id}/groups")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
             .with_path_param("principal_type", principal_type)
-            .with_styled_path_param("principal_id", &principal_id, "simple", false)
+            .with_styled_path_param("principal_id", principal_id, "simple", false)
             .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -794,9 +929,9 @@ impl Authorization {
     ) -> crate::api::Call<Vec<crate::models::ResolvedGrant>> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/principals/{principal_type}/{principal_id}/resolved-access")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
             .with_path_param("principal_type", principal_type)
-            .with_styled_path_param("principal_id", &principal_id, "simple", false)
+            .with_styled_path_param("principal_id", principal_id, "simple", false)
             .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -815,8 +950,8 @@ impl Authorization {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("service_account_id", &service_account_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("service_account_id", service_account_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -836,8 +971,8 @@ impl Authorization {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/grants",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("service_account_id", &service_account_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("service_account_id", service_account_id, "simple", false)
         .with_body_param(create_grant_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -863,9 +998,9 @@ impl Authorization {
 
         crate::request::Request::new(http::Method::POST, "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/roles/{role_id}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("service_account_id", &service_account_id, "simple", false)
-            .with_styled_path_param("role_id", &role_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("service_account_id", service_account_id, "simple", false)
+            .with_styled_path_param("role_id", role_id, "simple", false)
             .with_optional_query_param("scope_path", scope_path)
             .with_optional_query_param("resource_uuid", resource_uuid)
             .with_optional_query_param("resource_type", resource_type)
@@ -893,9 +1028,9 @@ impl Authorization {
 
         crate::request::Request::new(http::Method::DELETE, "/api/v1/organizations/{organization_id}/service-accounts/{service_account_id}/roles/{role_id}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("service_account_id", &service_account_id, "simple", false)
-            .with_styled_path_param("role_id", &role_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("service_account_id", service_account_id, "simple", false)
+            .with_styled_path_param("role_id", role_id, "simple", false)
             .with_optional_query_param("scope_path", scope_path)
             .with_optional_query_param("resource_uuid", resource_uuid)
             .with_optional_query_param("resource_type", resource_type)
@@ -917,8 +1052,8 @@ impl Authorization {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/users/{user_id}/grants",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("user_id", user_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -938,11 +1073,90 @@ impl Authorization {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/users/{user_id}/grants",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("user_id", user_id, "simple", false)
         .with_body_param(create_grant_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
+    }
+
+    /// `GET /api/v1/organizations/{organization_id}/users/{user_id}/roles`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn list_organization_user_roles(
+        &self,
+        user_id: uuid::Uuid,
+        organization_id: uuid::Uuid,
+    ) -> crate::api::Call<Vec<crate::models::Role>> {
+        crate::request::Request::new(
+            http::Method::GET,
+            "/api/v1/organizations/{organization_id}/users/{user_id}/roles",
+        )
+        .with_styled_path_param("user_id", user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_options(&self.options)
+        .json(&self.cfg)
+    }
+
+    /// `POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
+    pub fn update_organization_user_role(
+        &self,
+        user_id: uuid::Uuid,
+        role_id: uuid::Uuid,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<AuthorizationUpdateOrganizationUserRoleOptions>>,
+    ) -> crate::api::Call<()> {
+        let AuthorizationUpdateOrganizationUserRoleOptions {
+            scope_path,
+            resource_uuid,
+            resource_type,
+        } = options.into().unwrap_or_default();
+
+        crate::request::Request::new(
+            http::Method::POST,
+            "/api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}",
+        )
+        .with_styled_path_param("user_id", user_id, "simple", false)
+        .with_styled_path_param("role_id", role_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_optional_query_param("scope_path", scope_path)
+        .with_optional_query_param("resource_uuid", resource_uuid)
+        .with_optional_query_param("resource_type", resource_type)
+        .with_options(&self.options)
+        .empty(&self.cfg)
+    }
+
+    /// `DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn delete_organization_user_role(
+        &self,
+        user_id: uuid::Uuid,
+        role_id: uuid::Uuid,
+        organization_id: uuid::Uuid,
+        options: impl Into<Option<AuthorizationDeleteOrganizationUserRoleOptions>>,
+    ) -> crate::api::Call<()> {
+        let AuthorizationDeleteOrganizationUserRoleOptions { scope_path } =
+            options.into().unwrap_or_default();
+
+        crate::request::Request::new(
+            http::Method::DELETE,
+            "/api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}",
+        )
+        .with_styled_path_param("user_id", user_id, "simple", false)
+        .with_styled_path_param("role_id", role_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_optional_query_param("scope_path", scope_path)
+        .with_options(&self.options)
+        .empty(&self.cfg)
     }
 
     /// `GET /api/v1/permissions`.
@@ -967,6 +1181,83 @@ impl Authorization {
             .json(&self.cfg)
     }
 
+    /// `GET /api/v1/roles`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 500).
+    pub fn list_roles(
+        &self,
+        options: AuthorizationListRolesOptions,
+    ) -> crate::api::Call<crate::models::ListRolesResponseData> {
+        let AuthorizationListRolesOptions {
+            name,
+            organization_id,
+        } = options;
+
+        crate::request::Request::new(http::Method::GET, "/api/v1/roles")
+            .with_optional_query_param("name", name)
+            .with_query_param("organization_id", &organization_id)
+            .with_options(&self.options)
+            .json(&self.cfg)
+    }
+
+    /// `POST /api/v1/roles`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 409, 422, 500).
+    pub fn create_role(
+        &self,
+        create_role_request_body: crate::models::CreateRoleRequestBody,
+    ) -> crate::api::Call<crate::models::Role> {
+        crate::request::Request::new(http::Method::POST, "/api/v1/roles")
+            .with_body_param(create_role_request_body)
+            .with_options(&self.options)
+            .json(&self.cfg)
+    }
+
+    /// `GET /api/v1/roles/{role_id}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn retrieve_role(&self, role_id: uuid::Uuid) -> crate::api::Call<crate::models::Role> {
+        crate::request::Request::new(http::Method::GET, "/api/v1/roles/{role_id}")
+            .with_styled_path_param("role_id", role_id, "simple", false)
+            .with_options(&self.options)
+            .json(&self.cfg)
+    }
+
+    /// `PUT /api/v1/roles/{role_id}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 422, 500).
+    pub fn update_role(
+        &self,
+        role_id: uuid::Uuid,
+        update_role_request_body: crate::models::UpdateRoleRequestBody,
+    ) -> crate::api::Call<crate::models::Role> {
+        crate::request::Request::new(http::Method::PUT, "/api/v1/roles/{role_id}")
+            .with_styled_path_param("role_id", role_id, "simple", false)
+            .with_body_param(update_role_request_body)
+            .with_options(&self.options)
+            .json(&self.cfg)
+    }
+
+    /// `DELETE /api/v1/roles/{role_id}`.
+    ///
+    /// # Errors
+    ///
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    pub fn delete_role(&self, role_id: uuid::Uuid) -> crate::api::Call<()> {
+        crate::request::Request::new(http::Method::DELETE, "/api/v1/roles/{role_id}")
+            .with_styled_path_param("role_id", role_id, "simple", false)
+            .with_options(&self.options)
+            .empty(&self.cfg)
+    }
+
     /// `GET /api/v1/roles/{role_id}/permissions`.
     ///
     /// # Errors
@@ -977,7 +1268,7 @@ impl Authorization {
         role_id: uuid::Uuid,
     ) -> crate::api::Call<Vec<crate::models::PermissionCatalogEntry>> {
         crate::request::Request::new(http::Method::GET, "/api/v1/roles/{role_id}/permissions")
-            .with_styled_path_param("role_id", &role_id, "simple", false)
+            .with_styled_path_param("role_id", role_id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -993,7 +1284,7 @@ impl Authorization {
         set_role_permissions_request_body: crate::models::SetRolePermissionsRequestBody,
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::PUT, "/api/v1/roles/{role_id}/permissions")
-            .with_styled_path_param("role_id", &role_id, "simple", false)
+            .with_styled_path_param("role_id", role_id, "simple", false)
             .with_body_param(set_role_permissions_request_body)
             .with_options(&self.options)
             .empty(&self.cfg)
@@ -1013,8 +1304,8 @@ impl Authorization {
             http::Method::POST,
             "/api/v1/roles/{role_id}/permissions/{permission_id}",
         )
-        .with_styled_path_param("role_id", &role_id, "simple", false)
-        .with_styled_path_param("permission_id", &permission_id, "simple", false)
+        .with_styled_path_param("role_id", role_id, "simple", false)
+        .with_styled_path_param("permission_id", permission_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -1033,8 +1324,8 @@ impl Authorization {
             http::Method::DELETE,
             "/api/v1/roles/{role_id}/permissions/{permission_id}",
         )
-        .with_styled_path_param("role_id", &role_id, "simple", false)
-        .with_styled_path_param("permission_id", &permission_id, "simple", false)
+        .with_styled_path_param("role_id", role_id, "simple", false)
+        .with_styled_path_param("permission_id", permission_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

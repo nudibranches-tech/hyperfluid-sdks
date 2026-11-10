@@ -16,6 +16,7 @@ pub enum RefusalReason {
     Impersonation,
     Maintenance,
     AgentScope,
+    AgentVerdict,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -34,6 +35,7 @@ impl RefusalReason {
             Self::Impersonation => "impersonation",
             Self::Maintenance => "maintenance",
             Self::AgentScope => "agent_scope",
+            Self::AgentVerdict => "agent_verdict",
             Self::Unknown(value) => value,
         }
     }
@@ -51,8 +53,23 @@ impl From<&str> for RefusalReason {
             "impersonation" => Self::Impersonation,
             "maintenance" => Self::Maintenance,
             "agent_scope" => Self::AgentScope,
+            "agent_verdict" => Self::AgentVerdict,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+impl From<String> for RefusalReason {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl std::str::FromStr for RefusalReason {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
     }
 }
 

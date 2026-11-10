@@ -80,6 +80,120 @@ impl AuditLogEvent {
     }
 }
 
+impl From<AuditLogEventDataDockOpaEvaluationVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventDataDockOpaEvaluationVariant) -> Self {
+        Self::DataDockOpaEvaluation(value)
+    }
+}
+
+impl From<AuditLogEventSecurityDecisionVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventSecurityDecisionVariant) -> Self {
+        Self::SecurityDecision(value)
+    }
+}
+
+impl From<AuditLogEventConsoleAuthzDecisionVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventConsoleAuthzDecisionVariant) -> Self {
+        Self::ConsoleAuthzDecision(value)
+    }
+}
+
+impl From<AuditLogEventS3GatewayDecisionVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventS3GatewayDecisionVariant) -> Self {
+        Self::S3GatewayDecision(value)
+    }
+}
+
+impl From<AuditLogEventS3GatewaySessionIssuedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventS3GatewaySessionIssuedVariant) -> Self {
+        Self::S3GatewaySessionIssued(value)
+    }
+}
+
+impl From<AuditLogEventS3GatewayGateDeniedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventS3GatewayGateDeniedVariant) -> Self {
+        Self::S3GatewayGateDenied(value)
+    }
+}
+
+impl From<AuditLogEventAuthzOrganizationPolicyRevokedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAuthzOrganizationPolicyRevokedVariant) -> Self {
+        Self::AuthzOrganizationPolicyRevoked(value)
+    }
+}
+
+impl From<AuditLogEventAuthzBreakGlassUsedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventAuthzBreakGlassUsedVariant) -> Self {
+        Self::AuthzBreakGlassUsed(value)
+    }
+}
+
+impl From<AuditLogEventPlatformAdminActionVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventPlatformAdminActionVariant) -> Self {
+        Self::PlatformAdminAction(value)
+    }
+}
+
+impl From<AuditLogEventRuntimeSecurityAlertVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventRuntimeSecurityAlertVariant) -> Self {
+        Self::RuntimeSecurityAlert(value)
+    }
+}
+
+impl From<AuditLogEventTrinoQueryCompletedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventTrinoQueryCompletedVariant) -> Self {
+        Self::TrinoQueryCompleted(value)
+    }
+}
+
+impl From<AuditLogEventWorkstationAgentRequestVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventWorkstationAgentRequestVariant) -> Self {
+        Self::WorkstationAgentRequest(value)
+    }
+}
+
+impl From<AuditLogEventWorkstationTerminalCommandVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventWorkstationTerminalCommandVariant) -> Self {
+        Self::WorkstationTerminalCommand(value)
+    }
+}
+
+impl From<AuditLogEventWorkstationPreviewSessionVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventWorkstationPreviewSessionVariant) -> Self {
+        Self::WorkstationPreviewSession(value)
+    }
+}
+
+impl From<AuditLogEventManagedPostgresqlImportCreatedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventManagedPostgresqlImportCreatedVariant) -> Self {
+        Self::ManagedPostgresqlImportCreated(value)
+    }
+}
+
+impl From<AuditLogEventVirtualMachineConsoleSessionVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventVirtualMachineConsoleSessionVariant) -> Self {
+        Self::VirtualMachineConsoleSession(value)
+    }
+}
+
+impl From<AuditLogEventContainerAppImageSyncedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventContainerAppImageSyncedVariant) -> Self {
+        Self::ContainerAppImageSynced(value)
+    }
+}
+
+impl From<AuditLogEventObjectStorageOwnerKeyRevealedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventObjectStorageOwnerKeyRevealedVariant) -> Self {
+        Self::ObjectStorageOwnerKeyRevealed(value)
+    }
+}
+
+impl From<AuditLogEventObjectStorageUsageCollectedVariant> for AuditLogEvent {
+    fn from(value: AuditLogEventObjectStorageUsageCollectedVariant) -> Self {
+        Self::ObjectStorageUsageCollected(value)
+    }
+}
+
 impl Serialize for AuditLogEvent {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

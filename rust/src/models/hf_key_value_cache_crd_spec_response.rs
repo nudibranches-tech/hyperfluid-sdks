@@ -1,24 +1,18 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::resource_requirements_spec::ResourceRequirementsSpec;
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct HfKeyValueCacheCrdSpecResponse {
     pub image: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub maxmemory: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub maxmemory_policy: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub resources: Option<ResourceRequirementsSpec>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -33,5 +27,48 @@ impl HfKeyValueCacheCrdSpecResponse {
             resources: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for HfKeyValueCacheCrdSpecResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("image")?;
+        let field_1 = fields.optional("maxmemory")?;
+        let field_2 = fields.optional("maxmemory_policy")?;
+        let field_3 = fields.optional("resources")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            image: field_0,
+            maxmemory: field_1,
+            maxmemory_policy: field_2,
+            resources: field_3,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for HfKeyValueCacheCrdSpecResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("image", &self.image)?;
+        crate::models::codec::put_some(out, "maxmemory", &self.maxmemory)?;
+        crate::models::codec::put_some(out, "maxmemory_policy", &self.maxmemory_policy)?;
+        crate::models::codec::put_some(out, "resources", &self.resources)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for HfKeyValueCacheCrdSpecResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for HfKeyValueCacheCrdSpecResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

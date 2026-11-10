@@ -43,7 +43,7 @@ impl DevWorkstationsTerminals {
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
     pub fn list(&self, id: uuid::Uuid) -> crate::api::Call<Vec<String>> {
         crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/terminals")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -58,7 +58,7 @@ impl DevWorkstationsTerminals {
             http::Method::DELETE,
             "/api/dev/workstations/{id}/terminals/{name}",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -79,7 +79,7 @@ impl DevWorkstationsTerminals {
             http::Method::PATCH,
             "/api/dev/workstations/{id}/terminals/{name}",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_path_param("name", name)
         .with_body_param(rename_terminal_request)
         .with_options(&self.options)

@@ -10,6 +10,7 @@ pub enum ModelRuntime {
     Vllm,
     Tgi,
     External,
+    Encoder,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -22,6 +23,7 @@ impl ModelRuntime {
             Self::Vllm => "vllm",
             Self::Tgi => "tgi",
             Self::External => "external",
+            Self::Encoder => "encoder",
             Self::Unknown(value) => value,
         }
     }
@@ -33,8 +35,23 @@ impl From<&str> for ModelRuntime {
             "vllm" => Self::Vllm,
             "tgi" => Self::Tgi,
             "external" => Self::External,
+            "encoder" => Self::Encoder,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+impl From<String> for ModelRuntime {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl std::str::FromStr for ModelRuntime {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
     }
 }
 

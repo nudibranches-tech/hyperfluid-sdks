@@ -1,5 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Resolved OAuth credentials for a service account, plus the contextual
 /// fields (`org`, `org_id`, `api_url`) required by
@@ -19,7 +18,7 @@ use serde::{Deserialize, Serialize};
 /// parse target for the JSON this struct serializes to (either downloaded by
 /// hand from the console, or materialized into a dev workstation by the
 /// operator) — see the compile-time shape guard next to that struct.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct DownloadServiceAccountResponse {
     /// Console API base URL the CLI should target (same value used to generate
@@ -44,7 +43,6 @@ pub struct DownloadServiceAccountResponse {
     pub token_uri: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -72,5 +70,60 @@ impl DownloadServiceAccountResponse {
             token_uri: token_uri.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for DownloadServiceAccountResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("api_url")?;
+        let field_1 = fields.required("auth_uri")?;
+        let field_2 = fields.required("client_id")?;
+        let field_3 = fields.required("client_secret")?;
+        let field_4 = fields.required("issuer")?;
+        let field_5 = fields.required("org")?;
+        let field_6 = fields.required("org_id")?;
+        let field_7 = fields.required("token_uri")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            api_url: field_0,
+            auth_uri: field_1,
+            client_id: field_2,
+            client_secret: field_3,
+            issuer: field_4,
+            org: field_5,
+            org_id: field_6,
+            token_uri: field_7,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for DownloadServiceAccountResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("api_url", &self.api_url)?;
+        out.put("auth_uri", &self.auth_uri)?;
+        out.put("client_id", &self.client_id)?;
+        out.put("client_secret", &self.client_secret)?;
+        out.put("issuer", &self.issuer)?;
+        out.put("org", &self.org)?;
+        out.put("org_id", &self.org_id)?;
+        out.put("token_uri", &self.token_uri)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for DownloadServiceAccountResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for DownloadServiceAccountResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

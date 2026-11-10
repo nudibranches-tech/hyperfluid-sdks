@@ -102,7 +102,7 @@ impl KafkaTopics {
             http::Method::GET,
             "/api/v1/kafka-services/{kafka_service_id}/topics",
         )
-        .with_styled_path_param("kafka_service_id", &kafka_service_id, "simple", false)
+        .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("offset", offset)
         .with_options(&self.options)
@@ -123,7 +123,7 @@ impl KafkaTopics {
             http::Method::POST,
             "/api/v1/kafka-services/{kafka_service_id}/topics",
         )
-        .with_styled_path_param("kafka_service_id", &kafka_service_id, "simple", false)
+        .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
         .with_body_param(create_kafka_hf_topic_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -143,8 +143,8 @@ impl KafkaTopics {
             http::Method::GET,
             "/api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}",
         )
-        .with_styled_path_param("kafka_service_id", &kafka_service_id, "simple", false)
-        .with_styled_path_param("topic_id", &topic_id, "simple", false)
+        .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
+        .with_styled_path_param("topic_id", topic_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -163,8 +163,8 @@ impl KafkaTopics {
             http::Method::DELETE,
             "/api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}",
         )
-        .with_styled_path_param("kafka_service_id", &kafka_service_id, "simple", false)
-        .with_styled_path_param("topic_id", &topic_id, "simple", false)
+        .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
+        .with_styled_path_param("topic_id", topic_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -184,8 +184,8 @@ impl KafkaTopics {
             http::Method::PATCH,
             "/api/v1/kafka-services/{kafka_service_id}/topics/{topic_id}",
         )
-        .with_styled_path_param("kafka_service_id", &kafka_service_id, "simple", false)
-        .with_styled_path_param("topic_id", &topic_id, "simple", false)
+        .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
+        .with_styled_path_param("topic_id", topic_id, "simple", false)
         .with_body_param(update_kafka_hf_topic_request)
         .with_options(&self.options)
         .json(&self.cfg)

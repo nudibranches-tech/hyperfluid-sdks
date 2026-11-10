@@ -1,18 +1,15 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{comparator::Comparator, resource_kind::ResourceKind};
 
 /// A rule plus its live evaluation, so the UI never has to reconstruct
 /// pending/firing from raw timestamps itself.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AlertRuleDto {
     pub comparator: Comparator,
 
     pub created_at: chrono::DateTime<chrono::Utc>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub critical_value: Option<f64>,
 
     pub enabled: bool,
@@ -21,10 +18,8 @@ pub struct AlertRuleDto {
 
     pub id: uuid::Uuid,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub last_error: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub last_value: Option<f64>,
 
     pub organization_id: uuid::Uuid,
@@ -43,11 +38,9 @@ pub struct AlertRuleDto {
 
     pub updated_at: chrono::DateTime<chrono::Utc>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub warning_value: Option<f64>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -55,21 +48,21 @@ impl AlertRuleDto {
     /// Creates a value from its required fields.
     #[must_use]
     pub fn new(
-        comparator: Comparator,
+        comparator: impl Into<Comparator>,
         created_at: chrono::DateTime<chrono::Utc>,
         enabled: bool,
         for_seconds: i32,
         id: uuid::Uuid,
         organization_id: uuid::Uuid,
         panel_id: impl Into<String>,
-        resource_kind: ResourceKind,
+        resource_kind: impl Into<ResourceKind>,
         resource_name: impl Into<String>,
         resource_ref: impl Into<String>,
         state: impl Into<String>,
         updated_at: chrono::DateTime<chrono::Utc>,
     ) -> Self {
         Self {
-            comparator,
+            comparator: comparator.into(),
             created_at,
             critical_value: None,
             enabled,
@@ -79,7 +72,7 @@ impl AlertRuleDto {
             last_value: None,
             organization_id,
             panel_id: panel_id.into(),
-            resource_kind,
+            resource_kind: resource_kind.into(),
             resource_name: resource_name.into(),
             resource_ref: resource_ref.into(),
             state: state.into(),
@@ -87,5 +80,84 @@ impl AlertRuleDto {
             warning_value: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for AlertRuleDto {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("comparator")?;
+        let field_1 = fields.required("created_at")?;
+        let field_2 = fields.optional("critical_value")?;
+        let field_3 = fields.required("enabled")?;
+        let field_4 = fields.required("for_seconds")?;
+        let field_5 = fields.required("id")?;
+        let field_6 = fields.optional("last_error")?;
+        let field_7 = fields.optional("last_value")?;
+        let field_8 = fields.required("organization_id")?;
+        let field_9 = fields.required("panel_id")?;
+        let field_10 = fields.required("resource_kind")?;
+        let field_11 = fields.required("resource_name")?;
+        let field_12 = fields.required("resource_ref")?;
+        let field_13 = fields.required("state")?;
+        let field_14 = fields.required("updated_at")?;
+        let field_15 = fields.optional("warning_value")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            comparator: field_0,
+            created_at: field_1,
+            critical_value: field_2,
+            enabled: field_3,
+            for_seconds: field_4,
+            id: field_5,
+            last_error: field_6,
+            last_value: field_7,
+            organization_id: field_8,
+            panel_id: field_9,
+            resource_kind: field_10,
+            resource_name: field_11,
+            resource_ref: field_12,
+            state: field_13,
+            updated_at: field_14,
+            warning_value: field_15,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for AlertRuleDto {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("comparator", &self.comparator)?;
+        out.put("created_at", &self.created_at)?;
+        crate::models::codec::put_some(out, "critical_value", &self.critical_value)?;
+        out.put("enabled", &self.enabled)?;
+        out.put("for_seconds", &self.for_seconds)?;
+        out.put("id", &self.id)?;
+        crate::models::codec::put_some(out, "last_error", &self.last_error)?;
+        crate::models::codec::put_some(out, "last_value", &self.last_value)?;
+        out.put("organization_id", &self.organization_id)?;
+        out.put("panel_id", &self.panel_id)?;
+        out.put("resource_kind", &self.resource_kind)?;
+        out.put("resource_name", &self.resource_name)?;
+        out.put("resource_ref", &self.resource_ref)?;
+        out.put("state", &self.state)?;
+        out.put("updated_at", &self.updated_at)?;
+        crate::models::codec::put_some(out, "warning_value", &self.warning_value)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for AlertRuleDto {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for AlertRuleDto {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

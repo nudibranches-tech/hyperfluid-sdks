@@ -303,8 +303,8 @@ impl MonitoringContainerApps {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/logs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_optional_query_param("search", search)
         .with_optional_query_param("search_mode", search_mode)
@@ -339,8 +339,8 @@ impl MonitoringContainerApps {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/metrics",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_optional_query_param("range", range)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -372,8 +372,8 @@ impl MonitoringContainerApps {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/container-apps/{app_id}/volumes",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

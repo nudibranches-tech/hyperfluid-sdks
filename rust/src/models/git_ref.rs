@@ -33,6 +33,18 @@ impl GitRef {
     }
 }
 
+impl From<GitRefBranchVariant> for GitRef {
+    fn from(value: GitRefBranchVariant) -> Self {
+        Self::Branch(value)
+    }
+}
+
+impl From<GitRefTagVariant> for GitRef {
+    fn from(value: GitRefTagVariant) -> Self {
+        Self::Tag(value)
+    }
+}
+
 impl Serialize for GitRef {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

@@ -1,7 +1,6 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct BackupTargetCrdSpecResponse {
     pub access_key_secret_name: String,
@@ -17,7 +16,6 @@ pub struct BackupTargetCrdSpecResponse {
     pub secret_access_key_secret_name: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -39,5 +37,54 @@ impl BackupTargetCrdSpecResponse {
             secret_access_key_secret_name: secret_access_key_secret_name.into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for BackupTargetCrdSpecResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("access_key_secret_name")?;
+        let field_1 = fields.required("destination_path")?;
+        let field_2 = fields.required("endpoint_url")?;
+        let field_3 = fields.required("retention_days")?;
+        let field_4 = fields.required("secret_access_key_secret_name")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            access_key_secret_name: field_0,
+            destination_path: field_1,
+            endpoint_url: field_2,
+            retention_days: field_3,
+            secret_access_key_secret_name: field_4,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for BackupTargetCrdSpecResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("access_key_secret_name", &self.access_key_secret_name)?;
+        out.put("destination_path", &self.destination_path)?;
+        out.put("endpoint_url", &self.endpoint_url)?;
+        out.put("retention_days", &self.retention_days)?;
+        out.put(
+            "secret_access_key_secret_name",
+            &self.secret_access_key_secret_name,
+        )?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for BackupTargetCrdSpecResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for BackupTargetCrdSpecResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

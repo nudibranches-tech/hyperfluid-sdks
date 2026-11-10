@@ -1,22 +1,18 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::proposed_property::ProposedProperty;
 
 /// One proposed [`ObjectType`], ungrounded (no `id`/`organization_id` — those
 /// only exist once `apply_proposal` persists it).
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct ProposedObjectType {
     pub api_name: String,
 
     pub backing_table: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
 
     pub display_name: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub plural_display_name: Option<String>,
 
     pub primary_key_column: String,
@@ -24,7 +20,6 @@ pub struct ProposedObjectType {
     pub properties: Vec<ProposedProperty>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -62,5 +57,57 @@ impl ProposedObjectType {
     pub fn plural_display_name(mut self, plural_display_name: impl Into<String>) -> Self {
         self.plural_display_name = Some(plural_display_name.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for ProposedObjectType {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("api_name")?;
+        let field_1 = fields.required("backing_table")?;
+        let field_2 = fields.optional("description")?;
+        let field_3 = fields.required("display_name")?;
+        let field_4 = fields.optional("plural_display_name")?;
+        let field_5 = fields.required("primary_key_column")?;
+        let field_6 = fields.required("properties")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            api_name: field_0,
+            backing_table: field_1,
+            description: field_2,
+            display_name: field_3,
+            plural_display_name: field_4,
+            primary_key_column: field_5,
+            properties: field_6,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ProposedObjectType {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("api_name", &self.api_name)?;
+        out.put("backing_table", &self.backing_table)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        out.put("display_name", &self.display_name)?;
+        crate::models::codec::put_some(out, "plural_display_name", &self.plural_display_name)?;
+        out.put("primary_key_column", &self.primary_key_column)?;
+        out.put("properties", &self.properties)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ProposedObjectType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ProposedObjectType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

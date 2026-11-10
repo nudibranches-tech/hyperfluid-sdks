@@ -49,7 +49,7 @@ impl OntologyLinkTypes {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/ontology/link-types",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -68,7 +68,7 @@ impl OntologyLinkTypes {
             http::Method::POST,
             "/api/v1/orgs/{organization_id}/ontology/link-types",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_link_type_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -88,8 +88,8 @@ impl OntologyLinkTypes {
             http::Method::GET,
             "/api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("link_type_id", &link_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("link_type_id", link_type_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -108,8 +108,8 @@ impl OntologyLinkTypes {
             http::Method::DELETE,
             "/api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("link_type_id", &link_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("link_type_id", link_type_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -129,8 +129,8 @@ impl OntologyLinkTypes {
             http::Method::PATCH,
             "/api/v1/orgs/{organization_id}/ontology/link-types/{link_type_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("link_type_id", &link_type_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("link_type_id", link_type_id, "simple", false)
         .with_body_param(update_link_type_request)
         .with_options(&self.options)
         .json(&self.cfg)

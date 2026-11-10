@@ -50,8 +50,8 @@ impl AiAgentsSessions {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -71,9 +71,9 @@ impl AiAgentsSessions {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
-        .with_styled_path_param("session_id", &session_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
+        .with_styled_path_param("session_id", session_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -93,9 +93,9 @@ impl AiAgentsSessions {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/ai-agents/{id}/sessions/{session_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
-        .with_styled_path_param("session_id", &session_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
+        .with_styled_path_param("session_id", session_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

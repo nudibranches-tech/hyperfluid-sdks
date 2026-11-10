@@ -1,15 +1,13 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Replaces the account's whole attribute set.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct SetServiceAccountAttributesRequest {
     /// Attributes in `namespace::value` format.
     /// Example: `["region::occitanie", "department::sales"]`
     pub attributes: Vec<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -21,5 +19,39 @@ impl SetServiceAccountAttributesRequest {
             attributes,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for SetServiceAccountAttributesRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("attributes")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            attributes: field_0,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for SetServiceAccountAttributesRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("attributes", &self.attributes)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for SetServiceAccountAttributesRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for SetServiceAccountAttributesRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

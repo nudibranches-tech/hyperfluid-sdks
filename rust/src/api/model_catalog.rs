@@ -135,7 +135,7 @@ impl ModelCatalog {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/sapience/model-catalog",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("search", search)
         .with_optional_query_param("vendor", vendor)
         .with_optional_query_param("limit", limit)

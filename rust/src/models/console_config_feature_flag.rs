@@ -7,7 +7,6 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 #[non_exhaustive]
 pub enum ConsoleConfigFeatureFlag {
     ShowDemoBanner,
-    VaubanPreview,
     AirflowEnabled,
     ShowMarketing,
     SapienceAgentEnabled,
@@ -22,7 +21,20 @@ pub enum ConsoleConfigFeatureFlag {
     NextflowEnabled,
     ModelCatalogEnabled,
     VirtualMachinesEnabled,
-    ContainerCommandOverrideEnabled,
+    DecisionModelsEnabled,
+    ObjectStorageEnabled,
+    SqlEngineEnabled,
+    TinyQueryEnabled,
+    DashboardsEnabled,
+    PipelinesEnabled,
+    ContainerAppsEnabled,
+    RegistryEnabled,
+    ManagedPostgresqlEnabled,
+    KvCacheEnabled,
+    DevWorkstationsEnabled,
+    SourceControlEnabled,
+    AiGatewayEnabled,
+    RabbitmqEnabled,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -33,7 +45,6 @@ impl ConsoleConfigFeatureFlag {
     pub fn as_str(&self) -> &str {
         match self {
             Self::ShowDemoBanner => "show_demo_banner",
-            Self::VaubanPreview => "vauban_preview",
             Self::AirflowEnabled => "airflow_enabled",
             Self::ShowMarketing => "show_marketing",
             Self::SapienceAgentEnabled => "sapience_agent_enabled",
@@ -48,7 +59,20 @@ impl ConsoleConfigFeatureFlag {
             Self::NextflowEnabled => "nextflow_enabled",
             Self::ModelCatalogEnabled => "model_catalog_enabled",
             Self::VirtualMachinesEnabled => "virtual_machines_enabled",
-            Self::ContainerCommandOverrideEnabled => "container_command_override_enabled",
+            Self::DecisionModelsEnabled => "decision_models_enabled",
+            Self::ObjectStorageEnabled => "object_storage_enabled",
+            Self::SqlEngineEnabled => "sql_engine_enabled",
+            Self::TinyQueryEnabled => "tiny_query_enabled",
+            Self::DashboardsEnabled => "dashboards_enabled",
+            Self::PipelinesEnabled => "pipelines_enabled",
+            Self::ContainerAppsEnabled => "container_apps_enabled",
+            Self::RegistryEnabled => "registry_enabled",
+            Self::ManagedPostgresqlEnabled => "managed_postgresql_enabled",
+            Self::KvCacheEnabled => "kv_cache_enabled",
+            Self::DevWorkstationsEnabled => "dev_workstations_enabled",
+            Self::SourceControlEnabled => "source_control_enabled",
+            Self::AiGatewayEnabled => "ai_gateway_enabled",
+            Self::RabbitmqEnabled => "rabbitmq_enabled",
             Self::Unknown(value) => value,
         }
     }
@@ -58,7 +82,6 @@ impl From<&str> for ConsoleConfigFeatureFlag {
     fn from(value: &str) -> Self {
         match value {
             "show_demo_banner" => Self::ShowDemoBanner,
-            "vauban_preview" => Self::VaubanPreview,
             "airflow_enabled" => Self::AirflowEnabled,
             "show_marketing" => Self::ShowMarketing,
             "sapience_agent_enabled" => Self::SapienceAgentEnabled,
@@ -73,9 +96,36 @@ impl From<&str> for ConsoleConfigFeatureFlag {
             "nextflow_enabled" => Self::NextflowEnabled,
             "model_catalog_enabled" => Self::ModelCatalogEnabled,
             "virtual_machines_enabled" => Self::VirtualMachinesEnabled,
-            "container_command_override_enabled" => Self::ContainerCommandOverrideEnabled,
+            "decision_models_enabled" => Self::DecisionModelsEnabled,
+            "object_storage_enabled" => Self::ObjectStorageEnabled,
+            "sql_engine_enabled" => Self::SqlEngineEnabled,
+            "tiny_query_enabled" => Self::TinyQueryEnabled,
+            "dashboards_enabled" => Self::DashboardsEnabled,
+            "pipelines_enabled" => Self::PipelinesEnabled,
+            "container_apps_enabled" => Self::ContainerAppsEnabled,
+            "registry_enabled" => Self::RegistryEnabled,
+            "managed_postgresql_enabled" => Self::ManagedPostgresqlEnabled,
+            "kv_cache_enabled" => Self::KvCacheEnabled,
+            "dev_workstations_enabled" => Self::DevWorkstationsEnabled,
+            "source_control_enabled" => Self::SourceControlEnabled,
+            "ai_gateway_enabled" => Self::AiGatewayEnabled,
+            "rabbitmq_enabled" => Self::RabbitmqEnabled,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+impl From<String> for ConsoleConfigFeatureFlag {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl std::str::FromStr for ConsoleConfigFeatureFlag {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
     }
 }
 

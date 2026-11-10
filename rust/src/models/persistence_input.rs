@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::persistence_access::PersistenceAccess;
 
 /// One persistent volume attached to the container.
@@ -9,10 +7,9 @@ use super::persistence_access::PersistenceAccess;
 /// PVC, which in turn releases the PV per its StorageClass `reclaimPolicy`.
 /// `size`, `storageClass` and `access` are immutable after creation (volume
 /// expansion is out of scope for v1).
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct PersistenceInput {
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub access: Option<PersistenceAccess>,
+    pub access: Option<Option<PersistenceAccess>>,
 
     /// Absolute filesystem path inside the container, e.g. `/data`.
     pub mount_path: String,
@@ -26,11 +23,9 @@ pub struct PersistenceInput {
     pub size: String,
 
     /// StorageClass name. When omitted, the cluster default is used.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub storage_class: Option<String>,
+    pub storage_class: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -55,14 +50,74 @@ impl PersistenceInput {
     /// Sets `access`.
     #[must_use]
     pub fn access(mut self, access: impl Into<PersistenceAccess>) -> Self {
-        self.access = Some(access.into());
+        self.access = Some(Some(access.into()));
+        self
+    }
+
+    /// Sends `access` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_access(mut self) -> Self {
+        self.access = Some(None);
         self
     }
 
     /// Sets `storage_class`.
     #[must_use]
     pub fn storage_class(mut self, storage_class: impl Into<String>) -> Self {
-        self.storage_class = Some(storage_class.into());
+        self.storage_class = Some(Some(storage_class.into()));
         self
+    }
+
+    /// Sends `storage_class` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_storage_class(mut self) -> Self {
+        self.storage_class = Some(None);
+        self
+    }
+}
+
+impl crate::models::codec::Decode for PersistenceInput {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("access")?;
+        let field_1 = fields.required("mount_path")?;
+        let field_2 = fields.required("name")?;
+        let field_3 = fields.required("size")?;
+        let field_4 = fields.nullable("storage_class")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            access: field_0,
+            mount_path: field_1,
+            name: field_2,
+            size: field_3,
+            storage_class: field_4,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PersistenceInput {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "access", &self.access)?;
+        out.put("mount_path", &self.mount_path)?;
+        out.put("name", &self.name)?;
+        out.put("size", &self.size)?;
+        crate::models::codec::put_some(out, "storage_class", &self.storage_class)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PersistenceInput {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PersistenceInput {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

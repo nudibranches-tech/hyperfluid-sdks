@@ -38,6 +38,30 @@ impl CrdOwner {
     }
 }
 
+impl From<CrdOwnerUiVariant> for CrdOwner {
+    fn from(value: CrdOwnerUiVariant) -> Self {
+        Self::Ui(value)
+    }
+}
+
+impl From<CrdOwnerPipelineVariant> for CrdOwner {
+    fn from(value: CrdOwnerPipelineVariant) -> Self {
+        Self::Pipeline(value)
+    }
+}
+
+impl From<CrdOwnerGitopsVariant> for CrdOwner {
+    fn from(value: CrdOwnerGitopsVariant) -> Self {
+        Self::Gitops(value)
+    }
+}
+
+impl From<CrdOwnerUnknownVariant> for CrdOwner {
+    fn from(value: CrdOwnerUnknownVariant) -> Self {
+        Self::Unknown(value)
+    }
+}
+
 impl Serialize for CrdOwner {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

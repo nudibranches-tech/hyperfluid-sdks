@@ -99,8 +99,8 @@ impl ContainerAppsGitSourceContainerAppsImageSource {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/check",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -114,14 +114,16 @@ impl ContainerAppsGitSourceContainerAppsImageSource {
         &self,
         organization_id: uuid::Uuid,
         app_id: uuid::Uuid,
-        detach_image_source_request: Option<crate::models::DetachImageSourceRequest>,
+        detach_image_source_request: impl Into<Option<crate::models::DetachImageSourceRequest>>,
     ) -> crate::api::Call<()> {
+        let detach_image_source_request = detach_image_source_request.into();
+
         crate::request::Request::new(
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/detach",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_optional_body_param(detach_image_source_request)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -142,8 +144,8 @@ impl ContainerAppsGitSourceContainerAppsImageSource {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/sync",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_body_param(sync_image_source_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -162,8 +164,8 @@ impl ContainerAppsGitSourceContainerAppsImageSource {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/container-apps/{app_id}/image-source/syncs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("app_id", &app_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("app_id", app_id, "simple", false)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("cursor", cursor)
         .with_options(&self.options)

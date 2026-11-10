@@ -54,8 +54,8 @@ impl DevWorkstationsSkillRegistriesSkills {
             http::Method::POST,
             "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("registry_id", &registry_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("registry_id", registry_id, "simple", false)
         .with_body_param(create_skill_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -79,9 +79,9 @@ impl DevWorkstationsSkillRegistriesSkills {
             http::Method::DELETE,
             "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("registry_id", &registry_id, "simple", false)
-        .with_styled_path_param("skill_id", &skill_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("registry_id", registry_id, "simple", false)
+        .with_styled_path_param("skill_id", skill_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -104,9 +104,9 @@ impl DevWorkstationsSkillRegistriesSkills {
             http::Method::PATCH,
             "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("registry_id", &registry_id, "simple", false)
-        .with_styled_path_param("skill_id", &skill_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("registry_id", registry_id, "simple", false)
+        .with_styled_path_param("skill_id", skill_id, "simple", false)
         .with_body_param(update_skill_request)
         .with_options(&self.options)
         .json(&self.cfg)

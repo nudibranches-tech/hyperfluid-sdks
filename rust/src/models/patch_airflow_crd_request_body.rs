@@ -1,85 +1,37 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{airflow_egress_request::AirflowEgressRequest, airflow_node_tier::AirflowNodeTier};
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchAirflowCrdRequestBody {
     /// Replace the `airflow.cfg` overrides. Omitted = unchanged; an empty map
     /// clears them. Platform-owned keys are refused with a 400 listing them.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub config: Option<Option<std::collections::HashMap<String, String>>>,
 
     /// Optional description (DB-only, not stored in the CRD).
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub egress: Option<Option<AirflowEgressRequest>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub node_tier: Option<Option<AirflowNodeTier>>,
 
     /// Override the platform Airflow runtime image. Omitted = unchanged;
     /// `null` (or an empty string) clears the pin back to the platform default.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub runtime_image: Option<Option<String>>,
 
     /// Sleep mode: scale all components to 0.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub sleep_mode: Option<Option<bool>>,
 
     /// User-defined tags (DB-only, not stored in the CRD).
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub tags: Option<Option<Vec<String>>>,
 
     /// Replace the task namespace's `count/pods` ceiling. Omitted = unchanged;
     /// `0` clears it back to the platform default.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub task_quota_max_pods: Option<Option<i32>>,
 
     /// Deferrable-operator (triggerer) support.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub triggerer_enabled: Option<Option<bool>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -225,5 +177,63 @@ impl PatchAirflowCrdRequestBody {
     pub fn clear_triggerer_enabled(mut self) -> Self {
         self.triggerer_enabled = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for PatchAirflowCrdRequestBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("config")?;
+        let field_1 = fields.nullable("description")?;
+        let field_2 = fields.nullable("egress")?;
+        let field_3 = fields.nullable("node_tier")?;
+        let field_4 = fields.nullable("runtime_image")?;
+        let field_5 = fields.nullable("sleep_mode")?;
+        let field_6 = fields.nullable("tags")?;
+        let field_7 = fields.nullable("task_quota_max_pods")?;
+        let field_8 = fields.nullable("triggerer_enabled")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            config: field_0,
+            description: field_1,
+            egress: field_2,
+            node_tier: field_3,
+            runtime_image: field_4,
+            sleep_mode: field_5,
+            tags: field_6,
+            task_quota_max_pods: field_7,
+            triggerer_enabled: field_8,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PatchAirflowCrdRequestBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "config", &self.config)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
+        crate::models::codec::put_some(out, "node_tier", &self.node_tier)?;
+        crate::models::codec::put_some(out, "runtime_image", &self.runtime_image)?;
+        crate::models::codec::put_some(out, "sleep_mode", &self.sleep_mode)?;
+        crate::models::codec::put_some(out, "tags", &self.tags)?;
+        crate::models::codec::put_some(out, "task_quota_max_pods", &self.task_quota_max_pods)?;
+        crate::models::codec::put_some(out, "triggerer_enabled", &self.triggerer_enabled)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PatchAirflowCrdRequestBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PatchAirflowCrdRequestBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

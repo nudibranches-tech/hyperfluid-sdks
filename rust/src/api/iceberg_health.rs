@@ -61,7 +61,7 @@ impl IcebergHealth {
             http::Method::GET,
             "/api/v1/data-containers/{data_container_id}/health",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -86,7 +86,7 @@ impl IcebergHealth {
             http::Method::GET,
             "/api/v1/data-containers/{data_container_id}/health/tables/{schema_name}/{table_name}",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_path_param("schema_name", schema_name)
         .with_path_param("table_name", table_name)
         .with_options(&self.options)

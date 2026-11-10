@@ -35,6 +35,18 @@ impl FileMountSourceResponse {
     }
 }
 
+impl From<FileMountSourceResponseInlineVariant> for FileMountSourceResponse {
+    fn from(value: FileMountSourceResponseInlineVariant) -> Self {
+        Self::Inline(value)
+    }
+}
+
+impl From<FileMountSourceResponseSecretManagerVariant> for FileMountSourceResponse {
+    fn from(value: FileMountSourceResponseSecretManagerVariant) -> Self {
+        Self::SecretManager(value)
+    }
+}
+
 impl Serialize for FileMountSourceResponse {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

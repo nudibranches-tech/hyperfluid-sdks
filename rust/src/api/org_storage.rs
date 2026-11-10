@@ -61,7 +61,7 @@ impl OrgStorage {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/storage",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -80,7 +80,7 @@ impl OrgStorage {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/storage",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(patch_org_storage_request)
         .with_options(&self.options)
         .json(&self.cfg)

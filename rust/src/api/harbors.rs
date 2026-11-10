@@ -168,7 +168,7 @@ impl Harbors {
         let HarborsListDataDocksOptions { slug } = options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/v1/harbors/{harbor_id}/data-docks")
-            .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+            .with_styled_path_param("harbor_id", harbor_id, "simple", false)
             .with_optional_query_param("slug", slug)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -188,7 +188,7 @@ impl Harbors {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/sql-engine/enable",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(enable_sql_engine_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -218,7 +218,7 @@ impl Harbors {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_optional_query_param("name", name)
         .with_optional_query_param("slug", slug)
         .with_optional_query_param("limit", limit)
@@ -241,8 +241,8 @@ impl Harbors {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/network-isolation",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

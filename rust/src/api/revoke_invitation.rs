@@ -50,8 +50,8 @@ impl RevokeInvitation {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/invitations/{invitation_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("invitation_id", &invitation_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("invitation_id", invitation_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

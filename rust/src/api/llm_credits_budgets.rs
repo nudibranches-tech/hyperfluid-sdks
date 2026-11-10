@@ -51,7 +51,7 @@ impl LlmCreditsBudgets {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/sapience/credits/budgets",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -76,7 +76,7 @@ impl LlmCreditsBudgets {
             http::Method::PUT,
             "/api/v1/organizations/{organization_id}/sapience/credits/budgets",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(set_key_budget_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -101,8 +101,8 @@ impl LlmCreditsBudgets {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/sapience/credits/budgets/{budget_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("budget_id", &budget_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("budget_id", budget_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

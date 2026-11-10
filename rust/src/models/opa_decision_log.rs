@@ -1,63 +1,47 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct OpaDecisionLog {
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub bundles: Option<std::collections::HashMap<String, serde_json::Value>>,
 
     pub decision_id: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub erased: Option<Vec<String>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub gate: Option<std::collections::HashMap<String, serde_json::Value>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub gateway: Option<std::collections::HashMap<String, serde_json::Value>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub input: Option<std::collections::HashMap<String, serde_json::Value>>,
 
     pub labels: std::collections::HashMap<String, serde_json::Value>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub masked: Option<Vec<String>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub metrics: Option<std::collections::HashMap<String, serde_json::Value>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub nd_builtin_cache: Option<bool>,
 
     pub path: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub req_id: Option<i64>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub request_context: Option<std::collections::HashMap<String, serde_json::Value>>,
 
     pub requested_by: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub result: Option<std::collections::HashMap<String, serde_json::Value>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub span_id: Option<String>,
 
     pub timestamp: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub trace_id: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -93,5 +77,93 @@ impl OpaDecisionLog {
             trace_id: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for OpaDecisionLog {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("bundles")?;
+        let field_1 = fields.required("decision_id")?;
+        let field_2 = fields.optional("erased")?;
+        let field_3 = fields.optional("gate")?;
+        let field_4 = fields.optional("gateway")?;
+        let field_5 = fields.optional("input")?;
+        let field_6 = fields.required("labels")?;
+        let field_7 = fields.optional("masked")?;
+        let field_8 = fields.optional("metrics")?;
+        let field_9 = fields.optional("nd_builtin_cache")?;
+        let field_10 = fields.required("path")?;
+        let field_11 = fields.optional("query")?;
+        let field_12 = fields.optional("req_id")?;
+        let field_13 = fields.optional("request_context")?;
+        let field_14 = fields.required("requested_by")?;
+        let field_15 = fields.optional("result")?;
+        let field_16 = fields.optional("span_id")?;
+        let field_17 = fields.required("timestamp")?;
+        let field_18 = fields.optional("trace_id")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            bundles: field_0,
+            decision_id: field_1,
+            erased: field_2,
+            gate: field_3,
+            gateway: field_4,
+            input: field_5,
+            labels: field_6,
+            masked: field_7,
+            metrics: field_8,
+            nd_builtin_cache: field_9,
+            path: field_10,
+            query: field_11,
+            req_id: field_12,
+            request_context: field_13,
+            requested_by: field_14,
+            result: field_15,
+            span_id: field_16,
+            timestamp: field_17,
+            trace_id: field_18,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for OpaDecisionLog {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "bundles", &self.bundles)?;
+        out.put("decision_id", &self.decision_id)?;
+        crate::models::codec::put_some(out, "erased", &self.erased)?;
+        crate::models::codec::put_some(out, "gate", &self.gate)?;
+        crate::models::codec::put_some(out, "gateway", &self.gateway)?;
+        crate::models::codec::put_some(out, "input", &self.input)?;
+        out.put("labels", &self.labels)?;
+        crate::models::codec::put_some(out, "masked", &self.masked)?;
+        crate::models::codec::put_some(out, "metrics", &self.metrics)?;
+        crate::models::codec::put_some(out, "nd_builtin_cache", &self.nd_builtin_cache)?;
+        out.put("path", &self.path)?;
+        crate::models::codec::put_some(out, "query", &self.query)?;
+        crate::models::codec::put_some(out, "req_id", &self.req_id)?;
+        crate::models::codec::put_some(out, "request_context", &self.request_context)?;
+        out.put("requested_by", &self.requested_by)?;
+        crate::models::codec::put_some(out, "result", &self.result)?;
+        crate::models::codec::put_some(out, "span_id", &self.span_id)?;
+        out.put("timestamp", &self.timestamp)?;
+        crate::models::codec::put_some(out, "trace_id", &self.trace_id)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for OpaDecisionLog {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for OpaDecisionLog {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

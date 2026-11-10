@@ -1,9 +1,7 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::s3_gateway_decision_log::S3GatewayDecisionLog;
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AuditLogEventS3GatewayDecisionVariant {
     pub data: S3GatewayDecisionLog,
@@ -11,7 +9,6 @@ pub struct AuditLogEventS3GatewayDecisionVariant {
     pub r#type: String,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -24,5 +21,42 @@ impl AuditLogEventS3GatewayDecisionVariant {
             r#type: "s3_gateway_decision".into(),
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for AuditLogEventS3GatewayDecisionVariant {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("data")?;
+        let field_1 = fields.required("type")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            data: field_0,
+            r#type: field_1,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for AuditLogEventS3GatewayDecisionVariant {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("data", &self.data)?;
+        out.put("type", &self.r#type)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for AuditLogEventS3GatewayDecisionVariant {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for AuditLogEventS3GatewayDecisionVariant {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -8,7 +8,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 /// Every variant maps 1:1 onto a [`ConsoleConfigFeatureFlag`] variant — the
 /// deployment-wide Helm flag stays the kill switch and the org entitlement
 /// decides within it (`effective = global AND org`). Deployment-posture flags
-/// (`ShowMarketing`, `ShowDemoBanner`, `VaubanPreview`) deliberately have no
+/// (`ShowMarketing`, `ShowDemoBanner`) deliberately have no
 /// counterpart here: they are unauthenticated-bootstrap state, not
 /// entitlements.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -27,7 +27,20 @@ pub enum OrgFeature {
     ModelCatalogEnabled,
     NextflowEnabled,
     VirtualMachinesEnabled,
-    ContainerCommandOverrideEnabled,
+    DecisionModelsEnabled,
+    ObjectStorageEnabled,
+    SqlEngineEnabled,
+    TinyQueryEnabled,
+    DashboardsEnabled,
+    PipelinesEnabled,
+    ContainerAppsEnabled,
+    RegistryEnabled,
+    ManagedPostgresqlEnabled,
+    KvCacheEnabled,
+    DevWorkstationsEnabled,
+    SourceControlEnabled,
+    AiGatewayEnabled,
+    RabbitmqEnabled,
     /// A value this version of the SDK does not know yet.
     Unknown(String),
 }
@@ -50,7 +63,20 @@ impl OrgFeature {
             Self::ModelCatalogEnabled => "model_catalog_enabled",
             Self::NextflowEnabled => "nextflow_enabled",
             Self::VirtualMachinesEnabled => "virtual_machines_enabled",
-            Self::ContainerCommandOverrideEnabled => "container_command_override_enabled",
+            Self::DecisionModelsEnabled => "decision_models_enabled",
+            Self::ObjectStorageEnabled => "object_storage_enabled",
+            Self::SqlEngineEnabled => "sql_engine_enabled",
+            Self::TinyQueryEnabled => "tiny_query_enabled",
+            Self::DashboardsEnabled => "dashboards_enabled",
+            Self::PipelinesEnabled => "pipelines_enabled",
+            Self::ContainerAppsEnabled => "container_apps_enabled",
+            Self::RegistryEnabled => "registry_enabled",
+            Self::ManagedPostgresqlEnabled => "managed_postgresql_enabled",
+            Self::KvCacheEnabled => "kv_cache_enabled",
+            Self::DevWorkstationsEnabled => "dev_workstations_enabled",
+            Self::SourceControlEnabled => "source_control_enabled",
+            Self::AiGatewayEnabled => "ai_gateway_enabled",
+            Self::RabbitmqEnabled => "rabbitmq_enabled",
             Self::Unknown(value) => value,
         }
     }
@@ -72,9 +98,36 @@ impl From<&str> for OrgFeature {
             "model_catalog_enabled" => Self::ModelCatalogEnabled,
             "nextflow_enabled" => Self::NextflowEnabled,
             "virtual_machines_enabled" => Self::VirtualMachinesEnabled,
-            "container_command_override_enabled" => Self::ContainerCommandOverrideEnabled,
+            "decision_models_enabled" => Self::DecisionModelsEnabled,
+            "object_storage_enabled" => Self::ObjectStorageEnabled,
+            "sql_engine_enabled" => Self::SqlEngineEnabled,
+            "tiny_query_enabled" => Self::TinyQueryEnabled,
+            "dashboards_enabled" => Self::DashboardsEnabled,
+            "pipelines_enabled" => Self::PipelinesEnabled,
+            "container_apps_enabled" => Self::ContainerAppsEnabled,
+            "registry_enabled" => Self::RegistryEnabled,
+            "managed_postgresql_enabled" => Self::ManagedPostgresqlEnabled,
+            "kv_cache_enabled" => Self::KvCacheEnabled,
+            "dev_workstations_enabled" => Self::DevWorkstationsEnabled,
+            "source_control_enabled" => Self::SourceControlEnabled,
+            "ai_gateway_enabled" => Self::AiGatewayEnabled,
+            "rabbitmq_enabled" => Self::RabbitmqEnabled,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+impl From<String> for OrgFeature {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl std::str::FromStr for OrgFeature {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
     }
 }
 

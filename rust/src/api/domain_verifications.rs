@@ -49,7 +49,7 @@ impl DomainVerifications {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/domains",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -68,7 +68,7 @@ impl DomainVerifications {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/domains",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_body_param(create_domain_verification_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -88,8 +88,8 @@ impl DomainVerifications {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/domains/{id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -108,8 +108,8 @@ impl DomainVerifications {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/domains/{id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -128,8 +128,8 @@ impl DomainVerifications {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/domains/{id}/rotate-token",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -148,8 +148,8 @@ impl DomainVerifications {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/domains/{id}/verify-now",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

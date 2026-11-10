@@ -297,8 +297,8 @@ impl MonitoringManagedPostgresqls {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/logs")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("instance_id", instance_id, "simple", false)
             .with_optional_query_param("range", range)
             .with_optional_query_param("search", search)
             .with_optional_query_param("search_mode", search_mode)
@@ -331,8 +331,8 @@ impl MonitoringManagedPostgresqls {
 
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/monitoring/managed-postgresqls/{instance_id}/metrics")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("instance_id", instance_id, "simple", false)
             .with_optional_query_param("range", range)
             .with_options(&self.options)
         .json(&self.cfg)

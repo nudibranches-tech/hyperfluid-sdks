@@ -51,8 +51,8 @@ impl ComputeDocks {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/compute-docks/{compute_dock_id}/ssh/sign",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("compute_dock_id", &compute_dock_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("compute_dock_id", compute_dock_id, "simple", false)
         .with_body_param(sign_compute_dock_ssh_key_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -72,8 +72,8 @@ impl ComputeDocks {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/compute-docks/{instance_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -92,8 +92,8 @@ impl ComputeDocks {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -112,8 +112,8 @@ impl ComputeDocks {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -133,8 +133,8 @@ impl ComputeDocks {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/compute-docks/{instance_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_body_param(patch_compute_dock_crd_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -154,8 +154,8 @@ impl ComputeDocks {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -175,8 +175,8 @@ impl ComputeDocks {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/compute-docks/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_compute_dock_crd_request_body)
         .with_options(&self.options)
         .json(&self.cfg)

@@ -50,8 +50,8 @@ impl HfKeyValueCaches {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -71,8 +71,8 @@ impl HfKeyValueCaches {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/hf-key-value-caches/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_hf_key_value_cache_crd_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -92,8 +92,8 @@ impl HfKeyValueCaches {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("cache_id", &cache_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("cache_id", cache_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -112,8 +112,8 @@ impl HfKeyValueCaches {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("cache_id", &cache_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("cache_id", cache_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -132,8 +132,8 @@ impl HfKeyValueCaches {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("cache_id", &cache_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("cache_id", cache_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -153,8 +153,8 @@ impl HfKeyValueCaches {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/hf-key-value-caches/{cache_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("cache_id", &cache_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("cache_id", cache_id, "simple", false)
         .with_body_param(patch_hf_key_value_cache_crd_request_body)
         .with_options(&self.options)
         .empty(&self.cfg)

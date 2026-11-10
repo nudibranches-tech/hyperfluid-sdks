@@ -1,6 +1,4 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{
     nextflow_egress_request::NextflowEgressRequest, nextflow_head_request::NextflowHeadRequest,
     nextflow_scm_request::NextflowScmRequest, nextflow_storage_request::NextflowStorageRequest,
@@ -32,90 +30,39 @@ use super::{
 /// section of this round's handback for the two ways to actually unblock
 /// `null`-clearing (upgrade/patch progenitor, or a boolean `clear_x` sibling
 /// field instead of overloading `null`).
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchNextflowCrdRequestBody {
     /// Replace the environment's bucket list. Omitted = unchanged; an empty
     /// list clears it.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub buckets: Option<Option<Vec<String>>>,
 
     /// Replace the environment's Nextflow config text. Omitted = unchanged;
     /// `null` (or an empty string) clears it.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub config: Option<Option<String>>,
 
     /// Optional description (DB-only, not stored in the CRD).
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub egress: Option<Option<NextflowEgressRequest>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub head: Option<Option<NextflowHeadRequest>>,
 
     /// Override the platform Nextflow runtime image. Omitted = unchanged;
     /// `null` (or an empty string) clears the pin back to the platform
     /// default.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub runtime_image: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub scm: Option<Option<NextflowScmRequest>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub storage: Option<Option<NextflowStorageRequest>>,
 
     /// User-defined tags (DB-only, not stored in the CRD). At most 20, each
     /// at most 64 characters.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub tags: Option<Option<Vec<String>>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub task_quota: Option<Option<NextflowTaskQuotaRequest>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -276,5 +223,66 @@ impl PatchNextflowCrdRequestBody {
     pub fn clear_task_quota(mut self) -> Self {
         self.task_quota = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for PatchNextflowCrdRequestBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("buckets")?;
+        let field_1 = fields.nullable("config")?;
+        let field_2 = fields.nullable("description")?;
+        let field_3 = fields.nullable("egress")?;
+        let field_4 = fields.nullable("head")?;
+        let field_5 = fields.nullable("runtime_image")?;
+        let field_6 = fields.nullable("scm")?;
+        let field_7 = fields.nullable("storage")?;
+        let field_8 = fields.nullable("tags")?;
+        let field_9 = fields.nullable("task_quota")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            buckets: field_0,
+            config: field_1,
+            description: field_2,
+            egress: field_3,
+            head: field_4,
+            runtime_image: field_5,
+            scm: field_6,
+            storage: field_7,
+            tags: field_8,
+            task_quota: field_9,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PatchNextflowCrdRequestBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "buckets", &self.buckets)?;
+        crate::models::codec::put_some(out, "config", &self.config)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "egress", &self.egress)?;
+        crate::models::codec::put_some(out, "head", &self.head)?;
+        crate::models::codec::put_some(out, "runtime_image", &self.runtime_image)?;
+        crate::models::codec::put_some(out, "scm", &self.scm)?;
+        crate::models::codec::put_some(out, "storage", &self.storage)?;
+        crate::models::codec::put_some(out, "tags", &self.tags)?;
+        crate::models::codec::put_some(out, "task_quota", &self.task_quota)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PatchNextflowCrdRequestBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PatchNextflowCrdRequestBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

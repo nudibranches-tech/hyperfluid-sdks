@@ -296,7 +296,7 @@ impl MonitoringModelServings {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/logs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("name", name)
         .with_optional_query_param("range", range)
         .with_optional_query_param("search", search)
@@ -332,7 +332,7 @@ impl MonitoringModelServings {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/monitoring/model-servings/{name}/metrics",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("name", name)
         .with_optional_query_param("range", range)
         .with_options(&self.options)

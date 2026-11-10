@@ -69,7 +69,7 @@ impl DevWorkstationsSkillRegistries {
             http::Method::GET,
             "/api/dev/harbors/{harbor_id}/skill-registries",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -90,7 +90,7 @@ impl DevWorkstationsSkillRegistries {
             http::Method::POST,
             "/api/dev/harbors/{harbor_id}/skill-registries",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_skill_registry_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -113,7 +113,7 @@ impl DevWorkstationsSkillRegistries {
             http::Method::GET,
             "/api/dev/harbors/{harbor_id}/skill-registries/platform/{name}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_path_param("name", name)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -137,8 +137,8 @@ impl DevWorkstationsSkillRegistries {
             http::Method::GET,
             "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("registry_id", &registry_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("registry_id", registry_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -164,8 +164,8 @@ impl DevWorkstationsSkillRegistries {
             http::Method::DELETE,
             "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("registry_id", &registry_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("registry_id", registry_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -189,8 +189,8 @@ impl DevWorkstationsSkillRegistries {
             http::Method::PATCH,
             "/api/dev/harbors/{harbor_id}/skill-registries/{registry_id}",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("registry_id", &registry_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("registry_id", registry_id, "simple", false)
         .with_body_param(update_skill_registry_request)
         .with_options(&self.options)
         .json(&self.cfg)

@@ -32,6 +32,24 @@ impl SecretValue {
     }
 }
 
+impl From<SecretValuePlaintextVariant> for SecretValue {
+    fn from(value: SecretValuePlaintextVariant) -> Self {
+        Self::Plaintext(value)
+    }
+}
+
+impl From<SecretValueJsonVariant> for SecretValue {
+    fn from(value: SecretValueJsonVariant) -> Self {
+        Self::Json(value)
+    }
+}
+
+impl From<SecretValueOciRegistryConfigVariant> for SecretValue {
+    fn from(value: SecretValueOciRegistryConfigVariant) -> Self {
+        Self::OciRegistryConfig(value)
+    }
+}
+
 impl Serialize for SecretValue {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {

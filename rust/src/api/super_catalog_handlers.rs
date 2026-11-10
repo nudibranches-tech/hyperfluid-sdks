@@ -49,7 +49,7 @@ impl SuperCatalogHandlers {
             http::Method::GET,
             "/api/v1/data-docks/{data_dock_id}/catalogs",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -68,7 +68,7 @@ impl SuperCatalogHandlers {
             http::Method::POST,
             "/api/v1/data-docks/{data_dock_id}/catalogs",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_body_param(create_data_dock_catalog_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -88,7 +88,7 @@ impl SuperCatalogHandlers {
             http::Method::DELETE,
             "/api/v1/data-docks/{data_dock_id}/catalogs/{catalog_name}",
         )
-        .with_styled_path_param("data_dock_id", &data_dock_id, "simple", false)
+        .with_styled_path_param("data_dock_id", data_dock_id, "simple", false)
         .with_path_param("catalog_name", catalog_name)
         .with_options(&self.options)
         .empty(&self.cfg)

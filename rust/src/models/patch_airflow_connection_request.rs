@@ -1,15 +1,8 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::permission_level::PermissionLevel;
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchAirflowConnectionRequest {
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub bucket_ref: Option<Option<String>>,
 
     /// Travels with `trino_ref`, never alone: a target edit replaces the whole
@@ -18,45 +11,19 @@ pub struct PatchAirflowConnectionRequest {
     /// reads both back from the projection, so it always has them to send.
     ///
     /// Same charset as the create body's, and checked for the same reason.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub catalog: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub managed_postgresql_ref: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub permission_level: Option<Option<PermissionLevel>>,
 
     /// A collision challenge copied from the current safe projection. The
     /// controller consumes it once after its own final observation.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub takeover_challenge: Option<Option<uuid::Uuid>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub trino_ref: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -157,5 +124,58 @@ impl PatchAirflowConnectionRequest {
     pub fn clear_trino_ref(mut self) -> Self {
         self.trino_ref = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for PatchAirflowConnectionRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("bucket_ref")?;
+        let field_1 = fields.nullable("catalog")?;
+        let field_2 = fields.nullable("managed_postgresql_ref")?;
+        let field_3 = fields.nullable("permission_level")?;
+        let field_4 = fields.nullable("takeover_challenge")?;
+        let field_5 = fields.nullable("trino_ref")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            bucket_ref: field_0,
+            catalog: field_1,
+            managed_postgresql_ref: field_2,
+            permission_level: field_3,
+            takeover_challenge: field_4,
+            trino_ref: field_5,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PatchAirflowConnectionRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "bucket_ref", &self.bucket_ref)?;
+        crate::models::codec::put_some(out, "catalog", &self.catalog)?;
+        crate::models::codec::put_some(
+            out,
+            "managed_postgresql_ref",
+            &self.managed_postgresql_ref,
+        )?;
+        crate::models::codec::put_some(out, "permission_level", &self.permission_level)?;
+        crate::models::codec::put_some(out, "takeover_challenge", &self.takeover_challenge)?;
+        crate::models::codec::put_some(out, "trino_ref", &self.trino_ref)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PatchAirflowConnectionRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PatchAirflowConnectionRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

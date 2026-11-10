@@ -50,8 +50,8 @@ impl ManagedPostgreSqlUsers {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/managed-postgresqls/{cluster_id}/users",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("cluster_id", &cluster_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("cluster_id", cluster_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -71,8 +71,8 @@ impl ManagedPostgreSqlUsers {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/managed-postgresqls/{cluster_id}/users/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("cluster_id", &cluster_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("cluster_id", cluster_id, "simple", false)
         .with_body_param(create_managed_postgresql_user_crd_request_body)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -91,9 +91,9 @@ impl ManagedPostgreSqlUsers {
     ) -> crate::api::Call<crate::models::ManagedPostgresqlUserResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/managed-postgresqls/{cluster_id}/users/{user_id}")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("cluster_id", &cluster_id, "simple", false)
-            .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("cluster_id", cluster_id, "simple", false)
+            .with_styled_path_param("user_id", user_id, "simple", false)
             .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -111,9 +111,9 @@ impl ManagedPostgreSqlUsers {
     ) -> crate::api::Call<crate::models::ManagedPostgresqlUserCrdSpecResponse> {
         crate::request::Request::new(http::Method::GET, "/api/v1/organizations/{organization_id}/managed-postgresqls/{cluster_id}/users/{user_id}/crd")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("cluster_id", &cluster_id, "simple", false)
-            .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("cluster_id", cluster_id, "simple", false)
+            .with_styled_path_param("user_id", user_id, "simple", false)
             .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -131,9 +131,9 @@ impl ManagedPostgreSqlUsers {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::DELETE, "/api/v1/organizations/{organization_id}/managed-postgresqls/{cluster_id}/users/{user_id}/crd")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("cluster_id", &cluster_id, "simple", false)
-            .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("cluster_id", cluster_id, "simple", false)
+            .with_styled_path_param("user_id", user_id, "simple", false)
             .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -152,9 +152,9 @@ impl ManagedPostgreSqlUsers {
     ) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::PATCH, "/api/v1/organizations/{organization_id}/managed-postgresqls/{cluster_id}/users/{user_id}/crd")
 
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-            .with_styled_path_param("cluster_id", &cluster_id, "simple", false)
-            .with_styled_path_param("user_id", &user_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+            .with_styled_path_param("cluster_id", cluster_id, "simple", false)
+            .with_styled_path_param("user_id", user_id, "simple", false)
             .with_body_param(patch_managed_postgresql_user_crd_request_body)
             .with_options(&self.options)
         .empty(&self.cfg)

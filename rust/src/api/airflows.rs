@@ -86,8 +86,8 @@ impl Airflows {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/airflows/{instance_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -106,8 +106,8 @@ impl Airflows {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/airflows/{instance_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -126,8 +126,8 @@ impl Airflows {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/airflows/{instance_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -147,8 +147,8 @@ impl Airflows {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/airflows/{instance_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_body_param(patch_airflow_crd_request_body)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -171,8 +171,8 @@ impl Airflows {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/airflows/{instance_id}/logs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_optional_query_param("tail_lines", tail_lines)
         .with_options(&self.options)
         .events(&self.cfg)
@@ -192,8 +192,8 @@ impl Airflows {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/airflows/{instance_id}/restart",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -212,8 +212,8 @@ impl Airflows {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -233,8 +233,8 @@ impl Airflows {
             http::Method::POST,
             "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/airflows/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_airflow_crd_request_body)
         .with_options(&self.options)
         .json(&self.cfg)

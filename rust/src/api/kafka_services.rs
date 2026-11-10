@@ -98,7 +98,7 @@ impl KafkaServices {
             http::Method::GET,
             "/api/v1/kafka-services/{kafka_service_id}",
         )
-        .with_styled_path_param("kafka_service_id", &kafka_service_id, "simple", false)
+        .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -113,7 +113,7 @@ impl KafkaServices {
             http::Method::DELETE,
             "/api/v1/kafka-services/{kafka_service_id}",
         )
-        .with_styled_path_param("kafka_service_id", &kafka_service_id, "simple", false)
+        .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -132,7 +132,7 @@ impl KafkaServices {
             http::Method::PATCH,
             "/api/v1/kafka-services/{kafka_service_id}",
         )
-        .with_styled_path_param("kafka_service_id", &kafka_service_id, "simple", false)
+        .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
         .with_body_param(update_kafka_hf_service_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -146,12 +146,12 @@ impl KafkaServices {
     pub fn retrieve_last_bundle(
         &self,
         kafka_service_id: uuid::Uuid,
-    ) -> crate::api::Call<bytes::Bytes> {
+    ) -> crate::api::Call<crate::api::BinaryResponse> {
         crate::request::Request::new(
             http::Method::GET,
             "/api/v1/kafka-services/{kafka_service_id}/last-bundle",
         )
-        .with_styled_path_param("kafka_service_id", &kafka_service_id, "simple", false)
+        .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
         .with_options(&self.options)
         .binary(&self.cfg)
     }
@@ -169,7 +169,7 @@ impl KafkaServices {
             http::Method::GET,
             "/api/v1/kafka-services/{kafka_service_id}/metadata",
         )
-        .with_styled_path_param("kafka_service_id", &kafka_service_id, "simple", false)
+        .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -191,8 +191,8 @@ impl KafkaServices {
             http::Method::GET,
             "/api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services",
         )
-        .with_styled_path_param("org_id", &org_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("org_id", org_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_optional_query_param("limit", limit)
         .with_optional_query_param("offset", offset)
         .with_options(&self.options)
@@ -214,8 +214,8 @@ impl KafkaServices {
             http::Method::POST,
             "/api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services",
         )
-        .with_styled_path_param("org_id", &org_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
+        .with_styled_path_param("org_id", org_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
         .with_body_param(create_kafka_hf_service_request)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -243,9 +243,9 @@ impl KafkaServices {
             http::Method::DELETE,
             "/api/v1/organizations/{org_id}/harbors/{harbor_id}/kafka-services/{kafka_service_id}",
         )
-        .with_styled_path_param("org_id", &org_id, "simple", false)
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("kafka_service_id", &kafka_service_id, "simple", false)
+        .with_styled_path_param("org_id", org_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("kafka_service_id", kafka_service_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }

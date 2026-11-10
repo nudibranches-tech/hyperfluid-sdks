@@ -50,8 +50,8 @@ impl DashboardsVersions {
             http::Method::GET,
             "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("dashboard_id", &dashboard_id, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("dashboard_id", dashboard_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -71,9 +71,9 @@ impl DashboardsVersions {
             http::Method::POST,
             "/api/v1/harbors/{harbor_id}/dashboards/{dashboard_id}/versions/{version_no}/restore",
         )
-        .with_styled_path_param("harbor_id", &harbor_id, "simple", false)
-        .with_styled_path_param("dashboard_id", &dashboard_id, "simple", false)
-        .with_styled_path_param("version_no", &version_no, "simple", false)
+        .with_styled_path_param("harbor_id", harbor_id, "simple", false)
+        .with_styled_path_param("dashboard_id", dashboard_id, "simple", false)
+        .with_styled_path_param("version_no", version_no, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

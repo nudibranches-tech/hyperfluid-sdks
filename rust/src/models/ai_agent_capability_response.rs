@@ -1,8 +1,7 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// One capability, as a client lists it.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AiAgentCapabilityResponse {
     /// The word a user and the CLI use for it (`documents`, `platform-ops`), and the
@@ -40,7 +39,6 @@ pub struct AiAgentCapabilityResponse {
     pub tools: Vec<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -66,5 +64,57 @@ impl AiAgentCapabilityResponse {
             tools,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for AiAgentCapabilityResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("capability")?;
+        let field_1 = fields.required("default_enabled")?;
+        let field_2 = fields.required("description")?;
+        let field_3 = fields.required("name")?;
+        let field_4 = fields.required("needs_data_source")?;
+        let field_5 = fields.required("preamble")?;
+        let field_6 = fields.required("tools")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            capability: field_0,
+            default_enabled: field_1,
+            description: field_2,
+            name: field_3,
+            needs_data_source: field_4,
+            preamble: field_5,
+            tools: field_6,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for AiAgentCapabilityResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("capability", &self.capability)?;
+        out.put("default_enabled", &self.default_enabled)?;
+        out.put("description", &self.description)?;
+        out.put("name", &self.name)?;
+        out.put("needs_data_source", &self.needs_data_source)?;
+        out.put("preamble", &self.preamble)?;
+        out.put("tools", &self.tools)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for AiAgentCapabilityResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for AiAgentCapabilityResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

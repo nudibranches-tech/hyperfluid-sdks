@@ -1,37 +1,20 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchHfBucketRequest {
     /// Toggle write freeze. Reads stay unaffected.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub freeze_writes: Option<Option<bool>>,
 
     /// New per-bucket quota in GB. `Some(0)` clears the quota (admins only).
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub quota_gb: Option<Option<i32>>,
 
     /// Raise or lower the data classification (ADR-0048 D3, decision 13).
     /// Raising to `High` is refused when the bucket's zone resolves to a
     /// backend whose perimeter is `Outside` the customer's certified
     /// perimeter.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub sensitivity: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -87,5 +70,45 @@ impl PatchHfBucketRequest {
     pub fn clear_sensitivity(mut self) -> Self {
         self.sensitivity = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for PatchHfBucketRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("freeze_writes")?;
+        let field_1 = fields.nullable("quota_gb")?;
+        let field_2 = fields.nullable("sensitivity")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            freeze_writes: field_0,
+            quota_gb: field_1,
+            sensitivity: field_2,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PatchHfBucketRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "freeze_writes", &self.freeze_writes)?;
+        crate::models::codec::put_some(out, "quota_gb", &self.quota_gb)?;
+        crate::models::codec::put_some(out, "sensitivity", &self.sensitivity)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PatchHfBucketRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PatchHfBucketRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -1,43 +1,21 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
 /// Patch a harbor registry. Absent fields are untouched; an empty string clears
 /// a nullable one. `name` is absent by design — it is immutable.
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct UpdateSkillRegistryRequest {
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub auto_attach: Option<Option<bool>>,
 
     /// Empty string clears it.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
     /// Empty string clears it.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub display_name: Option<Option<String>>,
 
     /// Empty string clears it.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub root_doc: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -108,5 +86,48 @@ impl UpdateSkillRegistryRequest {
     pub fn clear_root_doc(mut self) -> Self {
         self.root_doc = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for UpdateSkillRegistryRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("auto_attach")?;
+        let field_1 = fields.nullable("description")?;
+        let field_2 = fields.nullable("display_name")?;
+        let field_3 = fields.nullable("root_doc")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            auto_attach: field_0,
+            description: field_1,
+            display_name: field_2,
+            root_doc: field_3,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for UpdateSkillRegistryRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "auto_attach", &self.auto_attach)?;
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "display_name", &self.display_name)?;
+        crate::models::codec::put_some(out, "root_doc", &self.root_doc)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for UpdateSkillRegistryRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for UpdateSkillRegistryRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

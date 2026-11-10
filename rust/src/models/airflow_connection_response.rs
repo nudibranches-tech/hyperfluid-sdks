@@ -1,9 +1,7 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::airflow_connection_condition_response::AirflowConnectionConditionResponse;
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct AirflowConnectionResponse {
     pub airflow_name: String,
@@ -16,7 +14,6 @@ pub struct AirflowConnectionResponse {
     /// internals, and the frozen contract §7 keeps host- and login-shaped
     /// fields out of the projection precisely so that a read of the console API
     /// can never assemble half a credential.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub bucket_ref: Option<String>,
 
     /// The Trino catalog this connection opens against. Present only for a
@@ -33,12 +30,10 @@ pub struct AirflowConnectionResponse {
     /// "target display name": a console that could not read it back could not
     /// render the edit form for a connection it just created, and would have to
     /// ask the user to retype the catalog to change the dock.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub catalog: Option<String>,
 
     pub collision: bool,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub collision_existing_connection_type: Option<String>,
 
     pub conditions: Vec<AirflowConnectionConditionResponse>,
@@ -60,23 +55,17 @@ pub struct AirflowConnectionResponse {
     /// rule has one home.
     pub connectivity_testable: bool,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
 
     /// Kubernetes UID of this CR only. It is not the environment UID.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub last_connection_test: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub last_connection_test_at: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub last_drift_check_at: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub managed_postgresql_ref: Option<String>,
 
     pub name: String,
@@ -88,7 +77,6 @@ pub struct AirflowConnectionResponse {
     /// the spec), so the console can say "the platform's default" rather than
     /// claiming a choice the user never made. What that default currently
     /// resolves to is `resolved_permission_level` below.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub permission_level: Option<String>,
 
     /// Whether `permission_level` means anything for this connection's type
@@ -120,7 +108,6 @@ pub struct AirflowConnectionResponse {
     /// because it predates that type and every existing client requires it.
     pub resolved_permission_level: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub source_applied: Option<bool>,
 
     /// `status.observedGeneration == metadata.generation`. Without it a spec
@@ -130,7 +117,6 @@ pub struct AirflowConnectionResponse {
     pub spec_observed: bool,
 
     /// Present only while this exact collision can be explicitly authorized.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub takeover_challenge: Option<uuid::Uuid>,
 
     /// Name of the Trino `DataDock` a `Trino` connection targets, and nothing
@@ -141,14 +127,11 @@ pub struct AirflowConnectionResponse {
     /// contract §7 keeps `host`, `port` and `URI` out of this response. The
     /// name is the whole of what the declaration says, and it is the same
     /// value a `PATCH` sends back to retarget.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub trino_ref: Option<String>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<String>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -196,5 +179,123 @@ impl AirflowConnectionResponse {
             updated_at: None,
             extra: serde_json::Map::new(),
         }
+    }
+}
+
+impl crate::models::codec::Decode for AirflowConnectionResponse {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("airflow_name")?;
+        let field_1 = fields.optional("bucket_ref")?;
+        let field_2 = fields.optional("catalog")?;
+        let field_3 = fields.required("collision")?;
+        let field_4 = fields.optional("collision_existing_connection_type")?;
+        let field_5 = fields.required("conditions")?;
+        let field_6 = fields.required("conn_id")?;
+        let field_7 = fields.required("connection_type")?;
+        let field_8 = fields.required("connectivity_testable")?;
+        let field_9 = fields.optional("created_at")?;
+        let field_10 = fields.optional("id")?;
+        let field_11 = fields.optional("last_connection_test")?;
+        let field_12 = fields.optional("last_connection_test_at")?;
+        let field_13 = fields.optional("last_drift_check_at")?;
+        let field_14 = fields.optional("managed_postgresql_ref")?;
+        let field_15 = fields.required("name")?;
+        let field_16 = fields.optional("permission_level")?;
+        let field_17 = fields.required("permission_level_applies")?;
+        let field_18 = fields.required("phase")?;
+        let field_19 = fields.required("resolved_permission_level")?;
+        let field_20 = fields.optional("source_applied")?;
+        let field_21 = fields.required("spec_observed")?;
+        let field_22 = fields.optional("takeover_challenge")?;
+        let field_23 = fields.optional("trino_ref")?;
+        let field_24 = fields.optional("updated_at")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            airflow_name: field_0,
+            bucket_ref: field_1,
+            catalog: field_2,
+            collision: field_3,
+            collision_existing_connection_type: field_4,
+            conditions: field_5,
+            conn_id: field_6,
+            connection_type: field_7,
+            connectivity_testable: field_8,
+            created_at: field_9,
+            id: field_10,
+            last_connection_test: field_11,
+            last_connection_test_at: field_12,
+            last_drift_check_at: field_13,
+            managed_postgresql_ref: field_14,
+            name: field_15,
+            permission_level: field_16,
+            permission_level_applies: field_17,
+            phase: field_18,
+            resolved_permission_level: field_19,
+            source_applied: field_20,
+            spec_observed: field_21,
+            takeover_challenge: field_22,
+            trino_ref: field_23,
+            updated_at: field_24,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for AirflowConnectionResponse {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("airflow_name", &self.airflow_name)?;
+        crate::models::codec::put_some(out, "bucket_ref", &self.bucket_ref)?;
+        crate::models::codec::put_some(out, "catalog", &self.catalog)?;
+        out.put("collision", &self.collision)?;
+        crate::models::codec::put_some(
+            out,
+            "collision_existing_connection_type",
+            &self.collision_existing_connection_type,
+        )?;
+        out.put("conditions", &self.conditions)?;
+        out.put("conn_id", &self.conn_id)?;
+        out.put("connection_type", &self.connection_type)?;
+        out.put("connectivity_testable", &self.connectivity_testable)?;
+        crate::models::codec::put_some(out, "created_at", &self.created_at)?;
+        crate::models::codec::put_some(out, "id", &self.id)?;
+        crate::models::codec::put_some(out, "last_connection_test", &self.last_connection_test)?;
+        crate::models::codec::put_some(
+            out,
+            "last_connection_test_at",
+            &self.last_connection_test_at,
+        )?;
+        crate::models::codec::put_some(out, "last_drift_check_at", &self.last_drift_check_at)?;
+        crate::models::codec::put_some(
+            out,
+            "managed_postgresql_ref",
+            &self.managed_postgresql_ref,
+        )?;
+        out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "permission_level", &self.permission_level)?;
+        out.put("permission_level_applies", &self.permission_level_applies)?;
+        out.put("phase", &self.phase)?;
+        out.put("resolved_permission_level", &self.resolved_permission_level)?;
+        crate::models::codec::put_some(out, "source_applied", &self.source_applied)?;
+        out.put("spec_observed", &self.spec_observed)?;
+        crate::models::codec::put_some(out, "takeover_challenge", &self.takeover_challenge)?;
+        crate::models::codec::put_some(out, "trino_ref", &self.trino_ref)?;
+        crate::models::codec::put_some(out, "updated_at", &self.updated_at)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for AirflowConnectionResponse {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for AirflowConnectionResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

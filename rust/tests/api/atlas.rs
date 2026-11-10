@@ -26,14 +26,20 @@ async fn retrieve_organization_doc_article() {
 #[tokio::test]
 async fn retrieve_organization_doc_asset() {
     let (client, requests) = mock(200, Some("application/octet-stream"), r#"sample"#);
-    client
-        .atlas()
-        .retrieve_organization_doc_asset(
-            "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
-            "asset_id",
-        )
-        .await
-        .unwrap();
+    assert_eq!(
+        &client
+            .atlas()
+            .retrieve_organization_doc_asset(
+                "3fa85f64-5717-4562-b3fc-2c963f66afa6".parse().unwrap(),
+                "asset_id"
+            )
+            .await
+            .unwrap()
+            .bytes()
+            .await
+            .unwrap()[..],
+        r#"sample"#.as_bytes()
+    );
     assert_eq!(
         *requests.lock().unwrap(),
         ["GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/docs/assets/asset_id"]

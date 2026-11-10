@@ -1,7 +1,6 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct AskAiAgentRequest {
     /// Natural-language question for the agent.
     pub question: String,
@@ -17,11 +16,9 @@ pub struct AskAiAgentRequest {
     /// `GET …/sessions` and addresses the transcript and delete routes. Typed as a
     /// `Uuid` so a value the read routes could not accept is rejected here rather
     /// than reaching the agent.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub session_id: Option<uuid::Uuid>,
+    pub session_id: Option<Option<uuid::Uuid>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -39,7 +36,51 @@ impl AskAiAgentRequest {
     /// Sets `session_id`.
     #[must_use]
     pub fn session_id(mut self, session_id: impl Into<uuid::Uuid>) -> Self {
-        self.session_id = Some(session_id.into());
+        self.session_id = Some(Some(session_id.into()));
         self
+    }
+
+    /// Sends `session_id` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_session_id(mut self) -> Self {
+        self.session_id = Some(None);
+        self
+    }
+}
+
+impl crate::models::codec::Decode for AskAiAgentRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.required("question")?;
+        let field_1 = fields.nullable("session_id")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            question: field_0,
+            session_id: field_1,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for AskAiAgentRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        out.put("question", &self.question)?;
+        crate::models::codec::put_some(out, "session_id", &self.session_id)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for AskAiAgentRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for AskAiAgentRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

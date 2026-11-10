@@ -129,7 +129,7 @@ impl DevWorkstationsAgentChat {
             http::Method::GET,
             "/api/dev/workstations/{id}/agent/catalog",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -148,7 +148,7 @@ impl DevWorkstationsAgentChat {
             options.into().unwrap_or_default();
 
         crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/agent/files")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_optional_query_param("query", query)
             .with_optional_query_param("repo", repo)
             .with_options(&self.options)
@@ -165,7 +165,7 @@ impl DevWorkstationsAgentChat {
         id: uuid::Uuid,
     ) -> crate::api::Call<Vec<crate::models::ModelOption>> {
         crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/agent/models")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -180,7 +180,7 @@ impl DevWorkstationsAgentChat {
         id: uuid::Uuid,
     ) -> crate::api::Call<Vec<crate::models::AgentMode>> {
         crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/agent/modes")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -198,7 +198,7 @@ impl DevWorkstationsAgentChat {
             http::Method::GET,
             "/api/dev/workstations/{id}/agent/permissions",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }

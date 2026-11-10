@@ -50,7 +50,7 @@ impl CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable {
             http::Method::POST,
             "/api/v1/data-containers/iceberg/{data_container_id}/tables/clone",
         )
-        .with_styled_path_param("data_container_id", &data_container_id, "simple", false)
+        .with_styled_path_param("data_container_id", data_container_id, "simple", false)
         .with_body_param(clone_iceberg_table_request_body)
         .with_options(&self.options)
         .empty(&self.cfg)

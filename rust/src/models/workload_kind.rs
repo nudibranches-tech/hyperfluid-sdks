@@ -27,6 +27,7 @@ pub enum WorkloadKind {
     ModelServing,
     ManagedPostgreSql,
     HfKeyValueCache,
+    HfRabbitMq,
     Kafka,
     Trino,
     Registry,
@@ -54,6 +55,7 @@ impl WorkloadKind {
             Self::ModelServing => "ModelServing",
             Self::ManagedPostgreSql => "ManagedPostgreSQL",
             Self::HfKeyValueCache => "HfKeyValueCache",
+            Self::HfRabbitMq => "HfRabbitMq",
             Self::Kafka => "Kafka",
             Self::Trino => "Trino",
             Self::Registry => "Registry",
@@ -80,6 +82,7 @@ impl From<&str> for WorkloadKind {
             "ModelServing" => Self::ModelServing,
             "ManagedPostgreSQL" => Self::ManagedPostgreSql,
             "HfKeyValueCache" => Self::HfKeyValueCache,
+            "HfRabbitMq" => Self::HfRabbitMq,
             "Kafka" => Self::Kafka,
             "Trino" => Self::Trino,
             "Registry" => Self::Registry,
@@ -87,6 +90,20 @@ impl From<&str> for WorkloadKind {
             "Other" => Self::Other,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+impl From<String> for WorkloadKind {
+    fn from(value: String) -> Self {
+        Self::from(value.as_str())
+    }
+}
+
+impl std::str::FromStr for WorkloadKind {
+    type Err = std::convert::Infallible;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        Ok(Self::from(value))
     }
 }
 

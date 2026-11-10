@@ -99,8 +99,8 @@ impl ManagedPostgreSqLsManagedPostgresqls {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -119,8 +119,8 @@ impl ManagedPostgreSqLsManagedPostgresqls {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -129,7 +129,7 @@ impl ManagedPostgreSqLsManagedPostgresqls {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404, 409, 500).
     pub fn delete_crd(
         &self,
         organization_id: uuid::Uuid,
@@ -139,8 +139,8 @@ impl ManagedPostgreSqLsManagedPostgresqls {
             http::Method::DELETE,
             "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_options(&self.options)
         .empty(&self.cfg)
     }
@@ -149,7 +149,7 @@ impl ManagedPostgreSqLsManagedPostgresqls {
     ///
     /// # Errors
     ///
-    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 500).
+    /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (400, 403, 404, 409, 500).
     pub fn update_crd(
         &self,
         organization_id: uuid::Uuid,
@@ -160,8 +160,8 @@ impl ManagedPostgreSqLsManagedPostgresqls {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/crd",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_body_param(patch_managed_postgresql_crd_request_body)
         .with_options(&self.options)
         .empty(&self.cfg)
@@ -185,8 +185,8 @@ impl ManagedPostgreSqLsManagedPostgresqls {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/managed-postgresqls/{instance_id}/logs",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
-        .with_styled_path_param("instance_id", &instance_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
+        .with_styled_path_param("instance_id", instance_id, "simple", false)
         .with_optional_query_param("tail_lines", tail_lines)
         .with_optional_query_param("follow", follow)
         .with_options(&self.options)

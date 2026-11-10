@@ -1,43 +1,32 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::{kpi_threshold::KpiThreshold, value_format::ValueFormat};
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct ChartOptions {
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub format: Option<ValueFormat>,
 
     /// Show the legend (default true when there is more than one series).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub legend: Option<bool>,
 
     /// Stack the y series instead of grouping them.
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub stacked: Option<bool>,
 
     /// Target line drawn on cartesian charts (issue #2959).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub target: Option<f64>,
 
     /// Markdown body for a `text` widget (issue #2959).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
 
     /// KPI thresholds for a `stat` widget, ascending by `at` (issue #2959).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub thresholds: Option<Vec<KpiThreshold>>,
 
     /// Unit suffix rendered next to values (e.g. "€", "ms", "%").
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub unit: Option<String>,
 
     /// Treat the x column as time (temporal axis formatting).
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub x_is_time: Option<bool>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -112,5 +101,60 @@ impl ChartOptions {
     pub fn x_is_time(mut self, x_is_time: impl Into<bool>) -> Self {
         self.x_is_time = Some(x_is_time.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for ChartOptions {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.optional("format")?;
+        let field_1 = fields.optional("legend")?;
+        let field_2 = fields.optional("stacked")?;
+        let field_3 = fields.optional("target")?;
+        let field_4 = fields.optional("text")?;
+        let field_5 = fields.optional("thresholds")?;
+        let field_6 = fields.optional("unit")?;
+        let field_7 = fields.optional("x_is_time")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            format: field_0,
+            legend: field_1,
+            stacked: field_2,
+            target: field_3,
+            text: field_4,
+            thresholds: field_5,
+            unit: field_6,
+            x_is_time: field_7,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for ChartOptions {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "format", &self.format)?;
+        crate::models::codec::put_some(out, "legend", &self.legend)?;
+        crate::models::codec::put_some(out, "stacked", &self.stacked)?;
+        crate::models::codec::put_some(out, "target", &self.target)?;
+        crate::models::codec::put_some(out, "text", &self.text)?;
+        crate::models::codec::put_some(out, "thresholds", &self.thresholds)?;
+        crate::models::codec::put_some(out, "unit", &self.unit)?;
+        crate::models::codec::put_some(out, "x_is_time", &self.x_is_time)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for ChartOptions {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ChartOptions {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

@@ -1,27 +1,21 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct CreateApiKeyRequest {
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub expires_in_days: Option<i32>,
+    pub expires_in_days: Option<Option<i32>>,
 
     /// Optional per-key inference rate ceilings (ADR-0040) — how much of the
     /// organization's own rate this key may use. Absent = no key-level ceiling;
     /// the org's ceiling and the platform policy still apply.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub max_llm_rpm: Option<i32>,
+    pub max_llm_rpm: Option<Option<i32>>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub max_llm_tpm: Option<i64>,
+    pub max_llm_tpm: Option<Option<i64>>,
 
     pub name: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
     pub scopes: Option<Vec<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -42,21 +36,42 @@ impl CreateApiKeyRequest {
     /// Sets `expires_in_days`.
     #[must_use]
     pub fn expires_in_days(mut self, expires_in_days: impl Into<i32>) -> Self {
-        self.expires_in_days = Some(expires_in_days.into());
+        self.expires_in_days = Some(Some(expires_in_days.into()));
+        self
+    }
+
+    /// Sends `expires_in_days` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_expires_in_days(mut self) -> Self {
+        self.expires_in_days = Some(None);
         self
     }
 
     /// Sets `max_llm_rpm`.
     #[must_use]
     pub fn max_llm_rpm(mut self, max_llm_rpm: impl Into<i32>) -> Self {
-        self.max_llm_rpm = Some(max_llm_rpm.into());
+        self.max_llm_rpm = Some(Some(max_llm_rpm.into()));
+        self
+    }
+
+    /// Sends `max_llm_rpm` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_max_llm_rpm(mut self) -> Self {
+        self.max_llm_rpm = Some(None);
         self
     }
 
     /// Sets `max_llm_tpm`.
     #[must_use]
     pub fn max_llm_tpm(mut self, max_llm_tpm: impl Into<i64>) -> Self {
-        self.max_llm_tpm = Some(max_llm_tpm.into());
+        self.max_llm_tpm = Some(Some(max_llm_tpm.into()));
+        self
+    }
+
+    /// Sends `max_llm_tpm` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_max_llm_tpm(mut self) -> Self {
+        self.max_llm_tpm = Some(None);
         self
     }
 
@@ -65,5 +80,51 @@ impl CreateApiKeyRequest {
     pub fn scopes(mut self, scopes: impl Into<Vec<String>>) -> Self {
         self.scopes = Some(scopes.into());
         self
+    }
+}
+
+impl crate::models::codec::Decode for CreateApiKeyRequest {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("expires_in_days")?;
+        let field_1 = fields.nullable("max_llm_rpm")?;
+        let field_2 = fields.nullable("max_llm_tpm")?;
+        let field_3 = fields.required("name")?;
+        let field_4 = fields.optional("scopes")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            expires_in_days: field_0,
+            max_llm_rpm: field_1,
+            max_llm_tpm: field_2,
+            name: field_3,
+            scopes: field_4,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for CreateApiKeyRequest {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "expires_in_days", &self.expires_in_days)?;
+        crate::models::codec::put_some(out, "max_llm_rpm", &self.max_llm_rpm)?;
+        crate::models::codec::put_some(out, "max_llm_tpm", &self.max_llm_tpm)?;
+        out.put("name", &self.name)?;
+        crate::models::codec::put_some(out, "scopes", &self.scopes)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for CreateApiKeyRequest {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for CreateApiKeyRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

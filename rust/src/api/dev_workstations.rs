@@ -80,7 +80,7 @@ impl DevWorkstations {
         id: uuid::Uuid,
     ) -> crate::api::Call<crate::models::DevWorkstationResponse> {
         crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -92,7 +92,7 @@ impl DevWorkstations {
     /// An API error's body is [`ApiErrorBody`](crate::models::ApiErrorBody) (403, 404).
     pub fn delete_dev_workstation(&self, id: uuid::Uuid) -> crate::api::Call<()> {
         crate::request::Request::new(http::Method::DELETE, "/api/dev/workstations/{id}")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_options(&self.options)
             .empty(&self.cfg)
     }
@@ -108,7 +108,7 @@ impl DevWorkstations {
         update_dev_workstation_request: crate::models::UpdateDevWorkstationRequest,
     ) -> crate::api::Call<crate::models::DevWorkstationResponse> {
         crate::request::Request::new(http::Method::PATCH, "/api/dev/workstations/{id}")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_body_param(update_dev_workstation_request)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -124,7 +124,7 @@ impl DevWorkstations {
         id: uuid::Uuid,
     ) -> crate::api::Call<crate::models::DevWorkstationEgressResponse> {
         crate::request::Request::new(http::Method::GET, "/api/dev/workstations/{id}/egress")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_options(&self.options)
             .json(&self.cfg)
     }
@@ -140,7 +140,7 @@ impl DevWorkstations {
         update_dev_workstation_network_request: crate::models::UpdateDevWorkstationNetworkRequest,
     ) -> crate::api::Call<crate::models::DevWorkstationEgressResponse> {
         crate::request::Request::new(http::Method::PATCH, "/api/dev/workstations/{id}/network")
-            .with_styled_path_param("id", &id, "simple", false)
+            .with_styled_path_param("id", id, "simple", false)
             .with_body_param(update_dev_workstation_network_request)
             .with_options(&self.options)
             .json(&self.cfg)
@@ -161,7 +161,7 @@ impl DevWorkstations {
             http::Method::GET,
             "/api/dev/workstations/{id}/skill-registries",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -190,7 +190,7 @@ impl DevWorkstations {
             http::Method::PATCH,
             "/api/dev/workstations/{id}/skill-registries",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_body_param(update_workstation_skill_registries_request)
         .with_options(&self.options)
         .json(&self.cfg)

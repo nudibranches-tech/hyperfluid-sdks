@@ -1,59 +1,26 @@
 // this file is @generated
-use serde::{Deserialize, Serialize};
-
 use super::resource_requirements_spec::ResourceRequirementsSpec;
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct PatchHfKeyValueCacheCrdRequestBody {
     /// Optional description (DB-only, not in CRD).
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub description: Option<Option<String>>,
 
     /// Valkey container image.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub image: Option<Option<String>>,
 
     /// Valkey maxmemory setting.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub maxmemory: Option<Option<String>>,
 
     /// Valkey eviction policy.
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub maxmemory_policy: Option<Option<String>>,
 
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub resources: Option<Option<ResourceRequirementsSpec>>,
 
     /// User-defined tags (DB-only, not in CRD).
-    #[serde(
-        default,
-        skip_serializing_if = "Option::is_none",
-        deserialize_with = "crate::models::codec::nullable"
-    )]
     pub tags: Option<Option<Vec<String>>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
-    #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
 
@@ -154,5 +121,54 @@ impl PatchHfKeyValueCacheCrdRequestBody {
     pub fn clear_tags(mut self) -> Self {
         self.tags = Some(None);
         self
+    }
+}
+
+impl crate::models::codec::Decode for PatchHfKeyValueCacheCrdRequestBody {
+    fn decode(object: crate::models::codec::Object) -> Result<Self, serde_json::Error> {
+        let mut fields = crate::models::codec::Fields::new(object);
+        let field_0 = fields.nullable("description")?;
+        let field_1 = fields.nullable("image")?;
+        let field_2 = fields.nullable("maxmemory")?;
+        let field_3 = fields.nullable("maxmemory_policy")?;
+        let field_4 = fields.nullable("resources")?;
+        let field_5 = fields.nullable("tags")?;
+        let rest = fields.rest()?;
+        Ok(Self {
+            description: field_0,
+            image: field_1,
+            maxmemory: field_2,
+            maxmemory_policy: field_3,
+            resources: field_4,
+            tags: field_5,
+            extra: rest,
+        })
+    }
+}
+
+impl crate::models::codec::Encode for PatchHfKeyValueCacheCrdRequestBody {
+    fn encode(
+        &self,
+        out: &mut dyn crate::models::codec::Out,
+    ) -> Result<(), crate::models::codec::Stop> {
+        crate::models::codec::put_some(out, "description", &self.description)?;
+        crate::models::codec::put_some(out, "image", &self.image)?;
+        crate::models::codec::put_some(out, "maxmemory", &self.maxmemory)?;
+        crate::models::codec::put_some(out, "maxmemory_policy", &self.maxmemory_policy)?;
+        crate::models::codec::put_some(out, "resources", &self.resources)?;
+        crate::models::codec::put_some(out, "tags", &self.tags)?;
+        crate::models::codec::flatten(out, &self.extra)
+    }
+}
+
+impl serde::Serialize for PatchHfKeyValueCacheCrdRequestBody {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::models::codec::serialize(self, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for PatchHfKeyValueCacheCrdRequestBody {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::models::codec::deserialize(deserializer)
     }
 }

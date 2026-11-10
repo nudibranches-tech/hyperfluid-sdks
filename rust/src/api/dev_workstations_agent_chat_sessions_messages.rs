@@ -50,7 +50,7 @@ impl DevWorkstationsAgentChatSessionsMessages {
             http::Method::GET,
             "/api/dev/workstations/{id}/agent/sessions/{sid}/messages",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_path_param("sid", sid)
         .with_options(&self.options)
         .json(&self.cfg)
@@ -71,7 +71,7 @@ impl DevWorkstationsAgentChatSessionsMessages {
             http::Method::POST,
             "/api/dev/workstations/{id}/agent/sessions/{sid}/messages",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_path_param("sid", sid)
         .with_body_param(post_message_request)
         .with_options(&self.options)
@@ -89,12 +89,12 @@ impl DevWorkstationsAgentChatSessionsMessages {
         sid: &str,
         mid: &str,
         pid: &str,
-    ) -> crate::api::Call<bytes::Bytes> {
+    ) -> crate::api::Call<crate::api::BinaryResponse> {
         crate::request::Request::new(
             http::Method::GET,
             "/api/dev/workstations/{id}/agent/sessions/{sid}/messages/{mid}/parts/{pid}/content",
         )
-        .with_styled_path_param("id", &id, "simple", false)
+        .with_styled_path_param("id", id, "simple", false)
         .with_path_param("sid", sid)
         .with_path_param("mid", mid)
         .with_path_param("pid", pid)

@@ -55,7 +55,7 @@ impl OrgStorageHarbors {
             http::Method::GET,
             "/api/v1/organizations/{organization_id}/storage/harbors",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_options(&self.options)
         .json(&self.cfg)
     }
@@ -75,7 +75,7 @@ impl OrgStorageHarbors {
             http::Method::PATCH,
             "/api/v1/organizations/{organization_id}/storage/harbors/{harbor_slug}",
         )
-        .with_styled_path_param("organization_id", &organization_id, "simple", false)
+        .with_styled_path_param("organization_id", organization_id, "simple", false)
         .with_path_param("harbor_slug", harbor_slug)
         .with_body_param(patch_harbor_storage_binding_request)
         .with_options(&self.options)

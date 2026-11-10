@@ -11,7 +11,7 @@ use crate::models::codec;
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub enum InboundEmailSourceConfig {
-    Imap(InboundEmailSourceConfigImapVariant),
+    Imap(Box<InboundEmailSourceConfigImapVariant>),
     /// A variant this version of the SDK does not know yet, as received.
     Unknown(serde_json::Value),
 }
@@ -24,6 +24,12 @@ impl InboundEmailSourceConfig {
             Self::Imap(_) => Some("imap"),
             Self::Unknown(value) => value.get("transport")?.as_str(),
         }
+    }
+}
+
+impl From<InboundEmailSourceConfigImapVariant> for InboundEmailSourceConfig {
+    fn from(value: InboundEmailSourceConfigImapVariant) -> Self {
+        Self::Imap(Box::new(value))
     }
 }
 
