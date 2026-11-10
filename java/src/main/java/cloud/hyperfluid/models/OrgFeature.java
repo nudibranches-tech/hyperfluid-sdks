@@ -15,8 +15,8 @@ import java.util.Objects;
  * <p>Every variant maps 1:1 onto a [<code>ConsoleConfigFeatureFlag</code>] variant — the
  * deployment-wide Helm flag stays the kill switch and the org entitlement decides within it (<code>
  * effective = global AND org</code>). Deployment-posture flags (<code>ShowMarketing</code>, <code>
- * ShowDemoBanner</code>, <code>VaubanPreview</code>) deliberately have no counterpart here: they
- * are unauthenticated-bootstrap state, not entitlements.
+ * ShowDemoBanner</code>) deliberately have no counterpart here: they are unauthenticated-bootstrap
+ * state, not entitlements.
  *
  * <p>Values this version of the SDK does not know are kept, and sent back unchanged: {@link
  * #value()} is an enum to switch on, {@code _UNKNOWN} for them, and {@link #known()} throws on
@@ -75,10 +75,61 @@ public final class OrgFeature implements ToQueryParam {
     public static final OrgFeature VIRTUAL_MACHINES_ENABLED =
             new OrgFeature("virtual_machines_enabled", Value.VIRTUAL_MACHINES_ENABLED);
 
-    /** The value {@code "container_command_override_enabled"}. */
-    public static final OrgFeature CONTAINER_COMMAND_OVERRIDE_ENABLED =
-            new OrgFeature(
-                    "container_command_override_enabled", Value.CONTAINER_COMMAND_OVERRIDE_ENABLED);
+    /** The value {@code "decision_models_enabled"}. */
+    public static final OrgFeature DECISION_MODELS_ENABLED =
+            new OrgFeature("decision_models_enabled", Value.DECISION_MODELS_ENABLED);
+
+    /** The value {@code "object_storage_enabled"}. */
+    public static final OrgFeature OBJECT_STORAGE_ENABLED =
+            new OrgFeature("object_storage_enabled", Value.OBJECT_STORAGE_ENABLED);
+
+    /** The value {@code "sql_engine_enabled"}. */
+    public static final OrgFeature SQL_ENGINE_ENABLED =
+            new OrgFeature("sql_engine_enabled", Value.SQL_ENGINE_ENABLED);
+
+    /** The value {@code "tiny_query_enabled"}. */
+    public static final OrgFeature TINY_QUERY_ENABLED =
+            new OrgFeature("tiny_query_enabled", Value.TINY_QUERY_ENABLED);
+
+    /** The value {@code "dashboards_enabled"}. */
+    public static final OrgFeature DASHBOARDS_ENABLED =
+            new OrgFeature("dashboards_enabled", Value.DASHBOARDS_ENABLED);
+
+    /** The value {@code "pipelines_enabled"}. */
+    public static final OrgFeature PIPELINES_ENABLED =
+            new OrgFeature("pipelines_enabled", Value.PIPELINES_ENABLED);
+
+    /** The value {@code "container_apps_enabled"}. */
+    public static final OrgFeature CONTAINER_APPS_ENABLED =
+            new OrgFeature("container_apps_enabled", Value.CONTAINER_APPS_ENABLED);
+
+    /** The value {@code "registry_enabled"}. */
+    public static final OrgFeature REGISTRY_ENABLED =
+            new OrgFeature("registry_enabled", Value.REGISTRY_ENABLED);
+
+    /** The value {@code "managed_postgresql_enabled"}. */
+    public static final OrgFeature MANAGED_POSTGRESQL_ENABLED =
+            new OrgFeature("managed_postgresql_enabled", Value.MANAGED_POSTGRESQL_ENABLED);
+
+    /** The value {@code "kv_cache_enabled"}. */
+    public static final OrgFeature KV_CACHE_ENABLED =
+            new OrgFeature("kv_cache_enabled", Value.KV_CACHE_ENABLED);
+
+    /** The value {@code "dev_workstations_enabled"}. */
+    public static final OrgFeature DEV_WORKSTATIONS_ENABLED =
+            new OrgFeature("dev_workstations_enabled", Value.DEV_WORKSTATIONS_ENABLED);
+
+    /** The value {@code "source_control_enabled"}. */
+    public static final OrgFeature SOURCE_CONTROL_ENABLED =
+            new OrgFeature("source_control_enabled", Value.SOURCE_CONTROL_ENABLED);
+
+    /** The value {@code "ai_gateway_enabled"}. */
+    public static final OrgFeature AI_GATEWAY_ENABLED =
+            new OrgFeature("ai_gateway_enabled", Value.AI_GATEWAY_ENABLED);
+
+    /** The value {@code "rabbitmq_enabled"}. */
+    public static final OrgFeature RABBITMQ_ENABLED =
+            new OrgFeature("rabbitmq_enabled", Value.RABBITMQ_ENABLED);
 
     private static final Map<String, OrgFeature> constants =
             Map.ofEntries(
@@ -95,9 +146,20 @@ public final class OrgFeature implements ToQueryParam {
                     Map.entry("model_catalog_enabled", MODEL_CATALOG_ENABLED),
                     Map.entry("nextflow_enabled", NEXTFLOW_ENABLED),
                     Map.entry("virtual_machines_enabled", VIRTUAL_MACHINES_ENABLED),
-                    Map.entry(
-                            "container_command_override_enabled",
-                            CONTAINER_COMMAND_OVERRIDE_ENABLED));
+                    Map.entry("decision_models_enabled", DECISION_MODELS_ENABLED),
+                    Map.entry("object_storage_enabled", OBJECT_STORAGE_ENABLED),
+                    Map.entry("sql_engine_enabled", SQL_ENGINE_ENABLED),
+                    Map.entry("tiny_query_enabled", TINY_QUERY_ENABLED),
+                    Map.entry("dashboards_enabled", DASHBOARDS_ENABLED),
+                    Map.entry("pipelines_enabled", PIPELINES_ENABLED),
+                    Map.entry("container_apps_enabled", CONTAINER_APPS_ENABLED),
+                    Map.entry("registry_enabled", REGISTRY_ENABLED),
+                    Map.entry("managed_postgresql_enabled", MANAGED_POSTGRESQL_ENABLED),
+                    Map.entry("kv_cache_enabled", KV_CACHE_ENABLED),
+                    Map.entry("dev_workstations_enabled", DEV_WORKSTATIONS_ENABLED),
+                    Map.entry("source_control_enabled", SOURCE_CONTROL_ENABLED),
+                    Map.entry("ai_gateway_enabled", AI_GATEWAY_ENABLED),
+                    Map.entry("rabbitmq_enabled", RABBITMQ_ENABLED));
 
     private final String value;
     private final Value variant;
@@ -210,8 +272,34 @@ public final class OrgFeature implements ToQueryParam {
         NEXTFLOW_ENABLED,
         /** The {@code VIRTUAL_MACHINES_ENABLED} constant. */
         VIRTUAL_MACHINES_ENABLED,
-        /** The {@code CONTAINER_COMMAND_OVERRIDE_ENABLED} constant. */
-        CONTAINER_COMMAND_OVERRIDE_ENABLED
+        /** The {@code DECISION_MODELS_ENABLED} constant. */
+        DECISION_MODELS_ENABLED,
+        /** The {@code OBJECT_STORAGE_ENABLED} constant. */
+        OBJECT_STORAGE_ENABLED,
+        /** The {@code SQL_ENGINE_ENABLED} constant. */
+        SQL_ENGINE_ENABLED,
+        /** The {@code TINY_QUERY_ENABLED} constant. */
+        TINY_QUERY_ENABLED,
+        /** The {@code DASHBOARDS_ENABLED} constant. */
+        DASHBOARDS_ENABLED,
+        /** The {@code PIPELINES_ENABLED} constant. */
+        PIPELINES_ENABLED,
+        /** The {@code CONTAINER_APPS_ENABLED} constant. */
+        CONTAINER_APPS_ENABLED,
+        /** The {@code REGISTRY_ENABLED} constant. */
+        REGISTRY_ENABLED,
+        /** The {@code MANAGED_POSTGRESQL_ENABLED} constant. */
+        MANAGED_POSTGRESQL_ENABLED,
+        /** The {@code KV_CACHE_ENABLED} constant. */
+        KV_CACHE_ENABLED,
+        /** The {@code DEV_WORKSTATIONS_ENABLED} constant. */
+        DEV_WORKSTATIONS_ENABLED,
+        /** The {@code SOURCE_CONTROL_ENABLED} constant. */
+        SOURCE_CONTROL_ENABLED,
+        /** The {@code AI_GATEWAY_ENABLED} constant. */
+        AI_GATEWAY_ENABLED,
+        /** The {@code RABBITMQ_ENABLED} constant. */
+        RABBITMQ_ENABLED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -242,8 +330,34 @@ public final class OrgFeature implements ToQueryParam {
         NEXTFLOW_ENABLED,
         /** The {@code VIRTUAL_MACHINES_ENABLED} constant. */
         VIRTUAL_MACHINES_ENABLED,
-        /** The {@code CONTAINER_COMMAND_OVERRIDE_ENABLED} constant. */
-        CONTAINER_COMMAND_OVERRIDE_ENABLED,
+        /** The {@code DECISION_MODELS_ENABLED} constant. */
+        DECISION_MODELS_ENABLED,
+        /** The {@code OBJECT_STORAGE_ENABLED} constant. */
+        OBJECT_STORAGE_ENABLED,
+        /** The {@code SQL_ENGINE_ENABLED} constant. */
+        SQL_ENGINE_ENABLED,
+        /** The {@code TINY_QUERY_ENABLED} constant. */
+        TINY_QUERY_ENABLED,
+        /** The {@code DASHBOARDS_ENABLED} constant. */
+        DASHBOARDS_ENABLED,
+        /** The {@code PIPELINES_ENABLED} constant. */
+        PIPELINES_ENABLED,
+        /** The {@code CONTAINER_APPS_ENABLED} constant. */
+        CONTAINER_APPS_ENABLED,
+        /** The {@code REGISTRY_ENABLED} constant. */
+        REGISTRY_ENABLED,
+        /** The {@code MANAGED_POSTGRESQL_ENABLED} constant. */
+        MANAGED_POSTGRESQL_ENABLED,
+        /** The {@code KV_CACHE_ENABLED} constant. */
+        KV_CACHE_ENABLED,
+        /** The {@code DEV_WORKSTATIONS_ENABLED} constant. */
+        DEV_WORKSTATIONS_ENABLED,
+        /** The {@code SOURCE_CONTROL_ENABLED} constant. */
+        SOURCE_CONTROL_ENABLED,
+        /** The {@code AI_GATEWAY_ENABLED} constant. */
+        AI_GATEWAY_ENABLED,
+        /** The {@code RABBITMQ_ENABLED} constant. */
+        RABBITMQ_ENABLED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

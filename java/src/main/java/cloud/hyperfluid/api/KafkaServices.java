@@ -9,6 +9,7 @@ import cloud.hyperfluid.models.CreateKafkaHfServiceRequest;
 import cloud.hyperfluid.models.KafkaHfServiceResponse;
 import cloud.hyperfluid.models.KafkaMetadata;
 import cloud.hyperfluid.models.UpdateKafkaHfServiceRequest;
+import cloud.hyperfluid.streaming.BinaryResponse;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -186,9 +187,9 @@ public final class KafkaServices {
      * {@code GET /api/v1/kafka-services/{kafka_service_id}/last-bundle}.
      *
      * @param kafkaServiceId the {@code kafka_service_id} path parameter
-     * @return the response body
+     * @return the response body, streamed as it arrives: close it
      */
-    public byte[] retrieveLastBundle(final UUID kafkaServiceId) {
+    public BinaryResponse retrieveLastBundle(final UUID kafkaServiceId) {
         return retrieveLastBundle(kafkaServiceId, RequestOptions.none());
     }
 
@@ -197,14 +198,14 @@ public final class KafkaServices {
      *
      * @param kafkaServiceId the {@code kafka_service_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the response body, streamed as it arrives: close it
      */
-    public byte[] retrieveLastBundle(
+    public BinaryResponse retrieveLastBundle(
             final UUID kafkaServiceId, final RequestOptions requestOptions) {
         return exchangeRetrieveLastBundle(kafkaServiceId, requestOptions).send();
     }
 
-    HyperfluidHttpClient.Exchange<byte[]> exchangeRetrieveLastBundle(
+    HyperfluidHttpClient.Exchange<BinaryResponse> exchangeRetrieveLastBundle(
             final UUID kafkaServiceId, final RequestOptions requestOptions) {
         Objects.requireNonNull(kafkaServiceId, "kafka_service_id");
         HttpUrl url =
@@ -223,7 +224,7 @@ public final class KafkaServices {
         return client.call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "500")
                 .options(requestOptions)
-                .returningBytes();
+                .returningBinary();
     }
 
     /**
@@ -586,7 +587,7 @@ public final class KafkaServices {
          * @param kafkaServiceId the {@code kafka_service_id} path parameter
          * @return the status, headers and body
          */
-        public ApiResponse<byte[]> retrieveLastBundle(final UUID kafkaServiceId) {
+        public ApiResponse<BinaryResponse> retrieveLastBundle(final UUID kafkaServiceId) {
             return retrieveLastBundle(kafkaServiceId, RequestOptions.none());
         }
 
@@ -597,7 +598,7 @@ public final class KafkaServices {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<byte[]> retrieveLastBundle(
+        public ApiResponse<BinaryResponse> retrieveLastBundle(
                 final UUID kafkaServiceId, final RequestOptions requestOptions) {
             return KafkaServices.this
                     .exchangeRetrieveLastBundle(kafkaServiceId, requestOptions)

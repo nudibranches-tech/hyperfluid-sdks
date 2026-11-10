@@ -41,6 +41,10 @@ public final class CreateAiAgentRequest {
     @JsonProperty("data_sources")
     private List<AiAgentDataSourceDto> dataSources;
 
+    @JsonProperty("decisions")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<AiAgentDecisionsDto> decisions = JsonField.missing();
+
     @JsonProperty("description")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
@@ -102,6 +106,7 @@ public final class CreateAiAgentRequest {
         this.budgets = builder.budgets;
         this.context = builder.context;
         this.dataSources = Utils.copyList(builder.dataSources);
+        this.decisions = builder.decisions;
         this.description = builder.description;
         this.desiredState = builder.desiredState;
         this.harborId = builder.harborId;
@@ -138,6 +143,7 @@ public final class CreateAiAgentRequest {
         builder.budgets = budgets;
         builder.context = context;
         builder.dataSources = Utils.mutableList(dataSources);
+        builder.decisions = decisions;
         builder.description = description;
         builder.desiredState = desiredState;
         builder.harborId = harborId;
@@ -181,6 +187,15 @@ public final class CreateAiAgentRequest {
      */
     public Optional<List<AiAgentDataSourceDto>> dataSources() {
         return Optional.ofNullable(dataSources);
+    }
+
+    /**
+     * The {@code decisions} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<AiAgentDecisionsDto> decisions() {
+        return decisions.asOptional();
     }
 
     /**
@@ -363,6 +378,7 @@ public final class CreateAiAgentRequest {
         return Objects.equals(budgets, that.budgets)
                 && Objects.equals(context, that.context)
                 && Objects.equals(dataSources, that.dataSources)
+                && Objects.equals(decisions, that.decisions)
                 && Objects.equals(description, that.description)
                 && Objects.equals(desiredState, that.desiredState)
                 && Objects.equals(harborId, that.harborId)
@@ -386,6 +402,7 @@ public final class CreateAiAgentRequest {
                 budgets,
                 context,
                 dataSources,
+                decisions,
                 description,
                 desiredState,
                 harborId,
@@ -412,6 +429,8 @@ public final class CreateAiAgentRequest {
                 + context
                 + ", dataSources="
                 + dataSources
+                + ", decisions="
+                + decisions
                 + ", description="
                 + description
                 + ", desiredState="
@@ -450,6 +469,7 @@ public final class CreateAiAgentRequest {
         private JsonField<AiAgentBudgetsDto> budgets = JsonField.missing();
         private JsonField<String> context = JsonField.missing();
         private List<AiAgentDataSourceDto> dataSources;
+        private JsonField<AiAgentDecisionsDto> decisions = JsonField.missing();
         private JsonField<String> description = JsonField.missing();
         private JsonField<AiAgentDesiredStateDto> desiredState = JsonField.missing();
         private UUID harborId;
@@ -512,6 +532,17 @@ public final class CreateAiAgentRequest {
                 this.dataSources = new ArrayList<>();
             }
             this.dataSources.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code decisions} property.
+         *
+         * @param decisions the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder decisions(AiAgentDecisionsDto decisions) {
+            this.decisions = JsonField.ofNullable(decisions);
             return this;
         }
 

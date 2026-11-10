@@ -40,7 +40,7 @@ class AlertRulesRulesTest {
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.AlertRuleBody.class,
-                                "{\"comparator\":\"lt\",\"panel_id\":\"sample\",\"resource_kind\":\"trino\",\"resource_name\":\"sample\",\"resource_ref\":\"sample\"}"));
+                                "{\"comparator\":\"lt\",\"panel_id\":\"sample\",\"resource_kind\":\"postgres\",\"resource_name\":\"sample\",\"resource_ref\":\"sample\"}"));
         assertEquals(
                 List.of(
                         "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/rules"),
@@ -62,7 +62,7 @@ class AlertRulesRulesTest {
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.AlertRuleBody.class,
-                                "{\"comparator\":\"lt\",\"panel_id\":\"sample\",\"resource_kind\":\"trino\",\"resource_name\":\"sample\",\"resource_ref\":\"sample\"}"));
+                                "{\"comparator\":\"lt\",\"panel_id\":\"sample\",\"resource_kind\":\"postgres\",\"resource_name\":\"sample\",\"resource_ref\":\"sample\"}"));
         assertEquals(
                 List.of(
                         "PUT /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/alerting/rules/3fa85f64-5717-4562-b3fc-2c963f66afa6"),

@@ -34,6 +34,9 @@ public final class WriteFileRequest {
     @JsonProperty("content")
     private String content;
 
+    @JsonProperty("create_only")
+    private Boolean createOnly;
+
     @JsonProperty("path")
     private String path;
 
@@ -48,6 +51,7 @@ public final class WriteFileRequest {
     private WriteFileRequest(Builder builder) {
         this.baseHash = builder.baseHash;
         this.content = builder.content;
+        this.createOnly = builder.createOnly;
         this.path = builder.path;
         this.repo = builder.repo;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -71,6 +75,7 @@ public final class WriteFileRequest {
         Builder builder = new Builder();
         builder.baseHash = baseHash;
         builder.content = content;
+        builder.createOnly = createOnly;
         builder.path = path;
         builder.repo = repo;
         builder.additionalProperties.putAll(additionalProperties);
@@ -94,6 +99,17 @@ public final class WriteFileRequest {
      */
     public String content() {
         return Utils.required(content, "content");
+    }
+
+    /**
+     * Create a NEW file: the write is rejected with 409 when anything already exists at <code>path
+     * </code>, so "new file" in the tree can never clobber a file the listing does not show (an
+     * ignored <code>.env</code>, say).
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> createOnly() {
+        return Optional.ofNullable(createOnly);
     }
 
     /**
@@ -145,6 +161,7 @@ public final class WriteFileRequest {
         WriteFileRequest that = (WriteFileRequest) o;
         return Objects.equals(baseHash, that.baseHash)
                 && Objects.equals(content, that.content)
+                && Objects.equals(createOnly, that.createOnly)
                 && Objects.equals(path, that.path)
                 && Objects.equals(repo, that.repo)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -152,7 +169,7 @@ public final class WriteFileRequest {
 
     @Override
     public int hashCode() {
-        return Objects.hash(baseHash, content, path, repo, additionalProperties);
+        return Objects.hash(baseHash, content, createOnly, path, repo, additionalProperties);
     }
 
     @Override
@@ -162,6 +179,8 @@ public final class WriteFileRequest {
                 + baseHash
                 + ", content="
                 + content
+                + ", createOnly="
+                + createOnly
                 + ", path="
                 + path
                 + ", repo="
@@ -175,6 +194,7 @@ public final class WriteFileRequest {
     public static final class Builder {
         private JsonField<String> baseHash = JsonField.missing();
         private String content;
+        private Boolean createOnly;
         private String path;
         private JsonField<String> repo = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -201,6 +221,19 @@ public final class WriteFileRequest {
          */
         public Builder content(String content) {
             this.content = content;
+            return this;
+        }
+
+        /**
+         * Create a NEW file: the write is rejected with 409 when anything already exists at <code>
+         * path</code>, so "new file" in the tree can never clobber a file the listing does not show
+         * (an ignored <code>.env</code>, say).
+         *
+         * @param createOnly the value
+         * @return this builder
+         */
+        public Builder createOnly(Boolean createOnly) {
+            this.createOnly = createOnly;
             return this;
         }
 

@@ -10,6 +10,7 @@ import cloud.hyperfluid.models.AtlasManifest;
 import cloud.hyperfluid.models.AtlasSearchRequest;
 import cloud.hyperfluid.models.AtlasSearchResponse;
 import cloud.hyperfluid.models.AtlasWorkspace;
+import cloud.hyperfluid.streaming.BinaryResponse;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -127,9 +128,9 @@ public final class AtlasAsync {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param assetId the {@code asset_id} path parameter
-     * @return the response body, once received
+     * @return the response body, streamed as it arrives: close it, once received
      */
-    public CompletableFuture<byte[]> retrieveOrganizationDocAsset(
+    public CompletableFuture<BinaryResponse> retrieveOrganizationDocAsset(
             final UUID organizationId, final String assetId) {
         return retrieveOrganizationDocAsset(organizationId, assetId, RequestOptions.none());
     }
@@ -140,9 +141,9 @@ public final class AtlasAsync {
      * @param organizationId the {@code organization_id} path parameter
      * @param assetId the {@code asset_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the response body, streamed as it arrives: close it, once received
      */
-    public CompletableFuture<byte[]> retrieveOrganizationDocAsset(
+    public CompletableFuture<BinaryResponse> retrieveOrganizationDocAsset(
             final UUID organizationId, final String assetId, final RequestOptions requestOptions) {
         return sync.exchangeRetrieveOrganizationDocAsset(organizationId, assetId, requestOptions)
                 .sendAsync();
@@ -377,7 +378,7 @@ public final class AtlasAsync {
          * @param assetId the {@code asset_id} path parameter
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<byte[]>> retrieveOrganizationDocAsset(
+        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveOrganizationDocAsset(
                 final UUID organizationId, final String assetId) {
             return retrieveOrganizationDocAsset(organizationId, assetId, RequestOptions.none());
         }
@@ -390,7 +391,7 @@ public final class AtlasAsync {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<byte[]>> retrieveOrganizationDocAsset(
+        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveOrganizationDocAsset(
                 final UUID organizationId,
                 final String assetId,
                 final RequestOptions requestOptions) {

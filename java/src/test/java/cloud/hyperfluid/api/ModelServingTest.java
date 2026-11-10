@@ -15,7 +15,7 @@ class ModelServingTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"config\":{},\"display_name\":\"sample\",\"enabled\":false,\"model_id\":\"sample\",\"model_type\":\"ocr\",\"name\":\"sample\",\"ready_replicas\":2147483647,\"resources\":{},\"runtime\":\"vllm\",\"total_replicas\":-2147483648}]");
+                        "[{\"config\":{},\"display_name\":\"sample\",\"enabled\":true,\"model_id\":\"sample\",\"model_type\":\"generation\",\"name\":\"sample\",\"ready_replicas\":-123456789,\"resources\":{},\"runtime\":\"encoder\",\"total_replicas\":-123456789}]");
         mock.client
                 .modelServing()
                 .list(java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"));
@@ -31,14 +31,14 @@ class ModelServingTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"config\":{},\"display_name\":\"sample\",\"enabled\":false,\"model_id\":\"sample\",\"model_type\":\"ocr\",\"name\":\"sample\",\"ready_replicas\":2147483647,\"resources\":{},\"runtime\":\"vllm\",\"total_replicas\":-2147483648}");
+                        "{\"config\":{},\"display_name\":\"sample\",\"enabled\":true,\"model_id\":\"sample\",\"model_type\":\"generation\",\"name\":\"sample\",\"ready_replicas\":-123456789,\"resources\":{},\"runtime\":\"encoder\",\"total_replicas\":-123456789}");
         mock.client
                 .modelServing()
                 .create(
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.CreateModelServingRequest.class,
-                                "{\"display_name\":\"sample\",\"model_id\":\"sample\",\"model_type\":\"generation\",\"runtime\":\"external\"}"));
+                                "{\"display_name\":\"sample\",\"model_id\":\"sample\",\"model_type\":\"embedding\",\"runtime\":\"vllm\"}"));
         assertEquals(
                 List.of(
                         "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/model-servings"),
@@ -68,7 +68,7 @@ class ModelServingTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"config\":{},\"display_name\":\"sample\",\"enabled\":false,\"model_id\":\"sample\",\"model_type\":\"ocr\",\"name\":\"sample\",\"ready_replicas\":2147483647,\"resources\":{},\"runtime\":\"vllm\",\"total_replicas\":-2147483648}");
+                        "{\"config\":{},\"display_name\":\"sample\",\"enabled\":true,\"model_id\":\"sample\",\"model_type\":\"generation\",\"name\":\"sample\",\"ready_replicas\":-123456789,\"resources\":{},\"runtime\":\"encoder\",\"total_replicas\":-123456789}");
         mock.client
                 .modelServing()
                 .retrieve(
@@ -98,7 +98,7 @@ class ModelServingTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"config\":{},\"display_name\":\"sample\",\"enabled\":false,\"model_id\":\"sample\",\"model_type\":\"ocr\",\"name\":\"sample\",\"ready_replicas\":2147483647,\"resources\":{},\"runtime\":\"vllm\",\"total_replicas\":-2147483648}");
+                        "{\"config\":{},\"display_name\":\"sample\",\"enabled\":true,\"model_id\":\"sample\",\"model_type\":\"generation\",\"name\":\"sample\",\"ready_replicas\":-123456789,\"resources\":{},\"runtime\":\"encoder\",\"total_replicas\":-123456789}");
         mock.client
                 .modelServing()
                 .update(

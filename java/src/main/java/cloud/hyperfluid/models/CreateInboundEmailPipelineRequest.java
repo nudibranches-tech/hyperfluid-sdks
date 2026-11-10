@@ -38,6 +38,10 @@ public final class CreateInboundEmailPipelineRequest {
     @JsonProperty("allowed_senders")
     private List<SenderPattern> allowedSenders;
 
+    @JsonProperty("decision")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<DecideStepConfig> decision = JsonField.missing();
+
     @JsonProperty("destination")
     private InboundEmailDestinationConfig destination;
 
@@ -60,6 +64,7 @@ public final class CreateInboundEmailPipelineRequest {
 
     private CreateInboundEmailPipelineRequest(Builder builder) {
         this.allowedSenders = Utils.copyList(builder.allowedSenders);
+        this.decision = builder.decision;
         this.destination = builder.destination;
         this.extraction = builder.extraction;
         this.pipeline = builder.pipeline;
@@ -85,6 +90,7 @@ public final class CreateInboundEmailPipelineRequest {
     public Builder toBuilder() {
         Builder builder = new Builder();
         builder.allowedSenders = Utils.mutableList(allowedSenders);
+        builder.decision = decision;
         builder.destination = destination;
         builder.extraction = extraction;
         builder.pipeline = pipeline;
@@ -103,6 +109,15 @@ public final class CreateInboundEmailPipelineRequest {
      */
     public Optional<List<SenderPattern>> allowedSenders() {
         return Optional.ofNullable(allowedSenders);
+    }
+
+    /**
+     * The {@code decision} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<DecideStepConfig> decision() {
+        return decision.asOptional();
     }
 
     /**
@@ -179,6 +194,7 @@ public final class CreateInboundEmailPipelineRequest {
         }
         CreateInboundEmailPipelineRequest that = (CreateInboundEmailPipelineRequest) o;
         return Objects.equals(allowedSenders, that.allowedSenders)
+                && Objects.equals(decision, that.decision)
                 && Objects.equals(destination, that.destination)
                 && Objects.equals(extraction, that.extraction)
                 && Objects.equals(pipeline, that.pipeline)
@@ -191,6 +207,7 @@ public final class CreateInboundEmailPipelineRequest {
     public int hashCode() {
         return Objects.hash(
                 allowedSenders,
+                decision,
                 destination,
                 extraction,
                 pipeline,
@@ -204,6 +221,8 @@ public final class CreateInboundEmailPipelineRequest {
         return "CreateInboundEmailPipelineRequest{"
                 + "allowedSenders="
                 + allowedSenders
+                + ", decision="
+                + decision
                 + ", destination="
                 + destination
                 + ", extraction="
@@ -222,6 +241,7 @@ public final class CreateInboundEmailPipelineRequest {
     /** Builds {@link CreateInboundEmailPipelineRequest}. */
     public static final class Builder {
         private List<SenderPattern> allowedSenders;
+        private JsonField<DecideStepConfig> decision = JsonField.missing();
         private InboundEmailDestinationConfig destination;
         private JsonField<InboundEmailExtractionConfig> extraction = JsonField.missing();
         private PipelineMetadata pipeline;
@@ -255,6 +275,17 @@ public final class CreateInboundEmailPipelineRequest {
                 this.allowedSenders = new ArrayList<>();
             }
             this.allowedSenders.add(item);
+            return this;
+        }
+
+        /**
+         * The {@code decision} property.
+         *
+         * @param decision the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder decision(DecideStepConfig decision) {
+            this.decision = JsonField.ofNullable(decision);
             return this;
         }
 

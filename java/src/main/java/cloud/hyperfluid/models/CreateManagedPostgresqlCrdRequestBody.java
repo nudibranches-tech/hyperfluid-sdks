@@ -30,8 +30,13 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateManagedPostgresqlCrdRequestBody {
+    @JsonProperty("backup_placement")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<BackupPlacement> backupPlacement = JsonField.missing();
+
     @JsonProperty("backup_policy")
-    private BackupPolicy backupPolicy;
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<BackupPolicy> backupPolicy = JsonField.missing();
 
     @JsonProperty("backup_target_id")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -81,6 +86,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     private CreateManagedPostgresqlCrdRequestBody() {}
 
     private CreateManagedPostgresqlCrdRequestBody(Builder builder) {
+        this.backupPlacement = builder.backupPlacement;
         this.backupPolicy = builder.backupPolicy;
         this.backupTargetId = builder.backupTargetId;
         this.configuration = builder.configuration;
@@ -114,6 +120,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.backupPlacement = backupPlacement;
         builder.backupPolicy = backupPolicy;
         builder.backupTargetId = backupTargetId;
         builder.configuration = configuration;
@@ -133,12 +140,21 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     }
 
     /**
+     * The {@code backup_placement} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<BackupPlacement> backupPlacement() {
+        return backupPlacement.asOptional();
+    }
+
+    /**
      * The {@code backup_policy} property.
      *
-     * @return the value, empty when unset
+     * @return the value, empty when unset or null
      */
     public Optional<BackupPolicy> backupPolicy() {
-        return Optional.ofNullable(backupPolicy);
+        return backupPolicy.asOptional();
     }
 
     /**
@@ -256,7 +272,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     }
 
     /**
-     * PostgreSQL major version (e.g. "17")
+     * PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
      *
      * @return the value, empty when unset
      */
@@ -292,7 +308,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
             return false;
         }
         CreateManagedPostgresqlCrdRequestBody that = (CreateManagedPostgresqlCrdRequestBody) o;
-        return Objects.equals(backupPolicy, that.backupPolicy)
+        return Objects.equals(backupPlacement, that.backupPlacement)
+                && Objects.equals(backupPolicy, that.backupPolicy)
                 && Objects.equals(backupTargetId, that.backupTargetId)
                 && Objects.equals(configuration, that.configuration)
                 && Objects.equals(databaseName, that.databaseName)
@@ -312,6 +329,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     @Override
     public int hashCode() {
         return Objects.hash(
+                backupPlacement,
                 backupPolicy,
                 backupTargetId,
                 configuration,
@@ -332,7 +350,9 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     @Override
     public String toString() {
         return "CreateManagedPostgresqlCrdRequestBody{"
-                + "backupPolicy="
+                + "backupPlacement="
+                + backupPlacement
+                + ", backupPolicy="
                 + backupPolicy
                 + ", backupTargetId="
                 + backupTargetId
@@ -367,7 +387,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
 
     /** Builds {@link CreateManagedPostgresqlCrdRequestBody}. */
     public static final class Builder {
-        private BackupPolicy backupPolicy;
+        private JsonField<BackupPlacement> backupPlacement = JsonField.missing();
+        private JsonField<BackupPolicy> backupPolicy = JsonField.missing();
         private JsonField<UUID> backupTargetId = JsonField.missing();
         private Configuration configuration;
         private String databaseName;
@@ -386,13 +407,24 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         private Builder() {}
 
         /**
+         * The {@code backup_placement} property.
+         *
+         * @param backupPlacement the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder backupPlacement(BackupPlacement backupPlacement) {
+            this.backupPlacement = JsonField.ofNullable(backupPlacement);
+            return this;
+        }
+
+        /**
          * The {@code backup_policy} property.
          *
-         * @param backupPolicy the value
+         * @param backupPolicy the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder backupPolicy(BackupPolicy backupPolicy) {
-            this.backupPolicy = backupPolicy;
+            this.backupPolicy = JsonField.ofNullable(backupPolicy);
             return this;
         }
 
@@ -549,7 +581,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         }
 
         /**
-         * PostgreSQL major version (e.g. "17")
+         * PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
          *
          * @param version the value
          * @return this builder

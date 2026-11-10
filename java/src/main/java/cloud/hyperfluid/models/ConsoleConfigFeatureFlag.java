@@ -18,10 +18,6 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     public static final ConsoleConfigFeatureFlag SHOW_DEMO_BANNER =
             new ConsoleConfigFeatureFlag("show_demo_banner", Value.SHOW_DEMO_BANNER);
 
-    /** The value {@code "vauban_preview"}. */
-    public static final ConsoleConfigFeatureFlag VAUBAN_PREVIEW =
-            new ConsoleConfigFeatureFlag("vauban_preview", Value.VAUBAN_PREVIEW);
-
     /** The value {@code "airflow_enabled"}. */
     public static final ConsoleConfigFeatureFlag AIRFLOW_ENABLED =
             new ConsoleConfigFeatureFlag("airflow_enabled", Value.AIRFLOW_ENABLED);
@@ -81,15 +77,67 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
             new ConsoleConfigFeatureFlag(
                     "virtual_machines_enabled", Value.VIRTUAL_MACHINES_ENABLED);
 
-    /** The value {@code "container_command_override_enabled"}. */
-    public static final ConsoleConfigFeatureFlag CONTAINER_COMMAND_OVERRIDE_ENABLED =
+    /** The value {@code "decision_models_enabled"}. */
+    public static final ConsoleConfigFeatureFlag DECISION_MODELS_ENABLED =
+            new ConsoleConfigFeatureFlag("decision_models_enabled", Value.DECISION_MODELS_ENABLED);
+
+    /** The value {@code "object_storage_enabled"}. */
+    public static final ConsoleConfigFeatureFlag OBJECT_STORAGE_ENABLED =
+            new ConsoleConfigFeatureFlag("object_storage_enabled", Value.OBJECT_STORAGE_ENABLED);
+
+    /** The value {@code "sql_engine_enabled"}. */
+    public static final ConsoleConfigFeatureFlag SQL_ENGINE_ENABLED =
+            new ConsoleConfigFeatureFlag("sql_engine_enabled", Value.SQL_ENGINE_ENABLED);
+
+    /** The value {@code "tiny_query_enabled"}. */
+    public static final ConsoleConfigFeatureFlag TINY_QUERY_ENABLED =
+            new ConsoleConfigFeatureFlag("tiny_query_enabled", Value.TINY_QUERY_ENABLED);
+
+    /** The value {@code "dashboards_enabled"}. */
+    public static final ConsoleConfigFeatureFlag DASHBOARDS_ENABLED =
+            new ConsoleConfigFeatureFlag("dashboards_enabled", Value.DASHBOARDS_ENABLED);
+
+    /** The value {@code "pipelines_enabled"}. */
+    public static final ConsoleConfigFeatureFlag PIPELINES_ENABLED =
+            new ConsoleConfigFeatureFlag("pipelines_enabled", Value.PIPELINES_ENABLED);
+
+    /** The value {@code "container_apps_enabled"}. */
+    public static final ConsoleConfigFeatureFlag CONTAINER_APPS_ENABLED =
+            new ConsoleConfigFeatureFlag("container_apps_enabled", Value.CONTAINER_APPS_ENABLED);
+
+    /** The value {@code "registry_enabled"}. */
+    public static final ConsoleConfigFeatureFlag REGISTRY_ENABLED =
+            new ConsoleConfigFeatureFlag("registry_enabled", Value.REGISTRY_ENABLED);
+
+    /** The value {@code "managed_postgresql_enabled"}. */
+    public static final ConsoleConfigFeatureFlag MANAGED_POSTGRESQL_ENABLED =
             new ConsoleConfigFeatureFlag(
-                    "container_command_override_enabled", Value.CONTAINER_COMMAND_OVERRIDE_ENABLED);
+                    "managed_postgresql_enabled", Value.MANAGED_POSTGRESQL_ENABLED);
+
+    /** The value {@code "kv_cache_enabled"}. */
+    public static final ConsoleConfigFeatureFlag KV_CACHE_ENABLED =
+            new ConsoleConfigFeatureFlag("kv_cache_enabled", Value.KV_CACHE_ENABLED);
+
+    /** The value {@code "dev_workstations_enabled"}. */
+    public static final ConsoleConfigFeatureFlag DEV_WORKSTATIONS_ENABLED =
+            new ConsoleConfigFeatureFlag(
+                    "dev_workstations_enabled", Value.DEV_WORKSTATIONS_ENABLED);
+
+    /** The value {@code "source_control_enabled"}. */
+    public static final ConsoleConfigFeatureFlag SOURCE_CONTROL_ENABLED =
+            new ConsoleConfigFeatureFlag("source_control_enabled", Value.SOURCE_CONTROL_ENABLED);
+
+    /** The value {@code "ai_gateway_enabled"}. */
+    public static final ConsoleConfigFeatureFlag AI_GATEWAY_ENABLED =
+            new ConsoleConfigFeatureFlag("ai_gateway_enabled", Value.AI_GATEWAY_ENABLED);
+
+    /** The value {@code "rabbitmq_enabled"}. */
+    public static final ConsoleConfigFeatureFlag RABBITMQ_ENABLED =
+            new ConsoleConfigFeatureFlag("rabbitmq_enabled", Value.RABBITMQ_ENABLED);
 
     private static final Map<String, ConsoleConfigFeatureFlag> constants =
             Map.ofEntries(
                     Map.entry("show_demo_banner", SHOW_DEMO_BANNER),
-                    Map.entry("vauban_preview", VAUBAN_PREVIEW),
                     Map.entry("airflow_enabled", AIRFLOW_ENABLED),
                     Map.entry("show_marketing", SHOW_MARKETING),
                     Map.entry("sapience_agent_enabled", SAPIENCE_AGENT_ENABLED),
@@ -104,9 +152,20 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
                     Map.entry("nextflow_enabled", NEXTFLOW_ENABLED),
                     Map.entry("model_catalog_enabled", MODEL_CATALOG_ENABLED),
                     Map.entry("virtual_machines_enabled", VIRTUAL_MACHINES_ENABLED),
-                    Map.entry(
-                            "container_command_override_enabled",
-                            CONTAINER_COMMAND_OVERRIDE_ENABLED));
+                    Map.entry("decision_models_enabled", DECISION_MODELS_ENABLED),
+                    Map.entry("object_storage_enabled", OBJECT_STORAGE_ENABLED),
+                    Map.entry("sql_engine_enabled", SQL_ENGINE_ENABLED),
+                    Map.entry("tiny_query_enabled", TINY_QUERY_ENABLED),
+                    Map.entry("dashboards_enabled", DASHBOARDS_ENABLED),
+                    Map.entry("pipelines_enabled", PIPELINES_ENABLED),
+                    Map.entry("container_apps_enabled", CONTAINER_APPS_ENABLED),
+                    Map.entry("registry_enabled", REGISTRY_ENABLED),
+                    Map.entry("managed_postgresql_enabled", MANAGED_POSTGRESQL_ENABLED),
+                    Map.entry("kv_cache_enabled", KV_CACHE_ENABLED),
+                    Map.entry("dev_workstations_enabled", DEV_WORKSTATIONS_ENABLED),
+                    Map.entry("source_control_enabled", SOURCE_CONTROL_ENABLED),
+                    Map.entry("ai_gateway_enabled", AI_GATEWAY_ENABLED),
+                    Map.entry("rabbitmq_enabled", RABBITMQ_ENABLED));
 
     private final String value;
     private final Value variant;
@@ -196,8 +255,6 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
     public enum Known {
         /** The {@code SHOW_DEMO_BANNER} constant. */
         SHOW_DEMO_BANNER,
-        /** The {@code VAUBAN_PREVIEW} constant. */
-        VAUBAN_PREVIEW,
         /** The {@code AIRFLOW_ENABLED} constant. */
         AIRFLOW_ENABLED,
         /** The {@code SHOW_MARKETING} constant. */
@@ -226,16 +283,40 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         MODEL_CATALOG_ENABLED,
         /** The {@code VIRTUAL_MACHINES_ENABLED} constant. */
         VIRTUAL_MACHINES_ENABLED,
-        /** The {@code CONTAINER_COMMAND_OVERRIDE_ENABLED} constant. */
-        CONTAINER_COMMAND_OVERRIDE_ENABLED
+        /** The {@code DECISION_MODELS_ENABLED} constant. */
+        DECISION_MODELS_ENABLED,
+        /** The {@code OBJECT_STORAGE_ENABLED} constant. */
+        OBJECT_STORAGE_ENABLED,
+        /** The {@code SQL_ENGINE_ENABLED} constant. */
+        SQL_ENGINE_ENABLED,
+        /** The {@code TINY_QUERY_ENABLED} constant. */
+        TINY_QUERY_ENABLED,
+        /** The {@code DASHBOARDS_ENABLED} constant. */
+        DASHBOARDS_ENABLED,
+        /** The {@code PIPELINES_ENABLED} constant. */
+        PIPELINES_ENABLED,
+        /** The {@code CONTAINER_APPS_ENABLED} constant. */
+        CONTAINER_APPS_ENABLED,
+        /** The {@code REGISTRY_ENABLED} constant. */
+        REGISTRY_ENABLED,
+        /** The {@code MANAGED_POSTGRESQL_ENABLED} constant. */
+        MANAGED_POSTGRESQL_ENABLED,
+        /** The {@code KV_CACHE_ENABLED} constant. */
+        KV_CACHE_ENABLED,
+        /** The {@code DEV_WORKSTATIONS_ENABLED} constant. */
+        DEV_WORKSTATIONS_ENABLED,
+        /** The {@code SOURCE_CONTROL_ENABLED} constant. */
+        SOURCE_CONTROL_ENABLED,
+        /** The {@code AI_GATEWAY_ENABLED} constant. */
+        AI_GATEWAY_ENABLED,
+        /** The {@code RABBITMQ_ENABLED} constant. */
+        RABBITMQ_ENABLED
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
     public enum Value {
         /** The {@code SHOW_DEMO_BANNER} constant. */
         SHOW_DEMO_BANNER,
-        /** The {@code VAUBAN_PREVIEW} constant. */
-        VAUBAN_PREVIEW,
         /** The {@code AIRFLOW_ENABLED} constant. */
         AIRFLOW_ENABLED,
         /** The {@code SHOW_MARKETING} constant. */
@@ -264,8 +345,34 @@ public final class ConsoleConfigFeatureFlag implements ToQueryParam {
         MODEL_CATALOG_ENABLED,
         /** The {@code VIRTUAL_MACHINES_ENABLED} constant. */
         VIRTUAL_MACHINES_ENABLED,
-        /** The {@code CONTAINER_COMMAND_OVERRIDE_ENABLED} constant. */
-        CONTAINER_COMMAND_OVERRIDE_ENABLED,
+        /** The {@code DECISION_MODELS_ENABLED} constant. */
+        DECISION_MODELS_ENABLED,
+        /** The {@code OBJECT_STORAGE_ENABLED} constant. */
+        OBJECT_STORAGE_ENABLED,
+        /** The {@code SQL_ENGINE_ENABLED} constant. */
+        SQL_ENGINE_ENABLED,
+        /** The {@code TINY_QUERY_ENABLED} constant. */
+        TINY_QUERY_ENABLED,
+        /** The {@code DASHBOARDS_ENABLED} constant. */
+        DASHBOARDS_ENABLED,
+        /** The {@code PIPELINES_ENABLED} constant. */
+        PIPELINES_ENABLED,
+        /** The {@code CONTAINER_APPS_ENABLED} constant. */
+        CONTAINER_APPS_ENABLED,
+        /** The {@code REGISTRY_ENABLED} constant. */
+        REGISTRY_ENABLED,
+        /** The {@code MANAGED_POSTGRESQL_ENABLED} constant. */
+        MANAGED_POSTGRESQL_ENABLED,
+        /** The {@code KV_CACHE_ENABLED} constant. */
+        KV_CACHE_ENABLED,
+        /** The {@code DEV_WORKSTATIONS_ENABLED} constant. */
+        DEV_WORKSTATIONS_ENABLED,
+        /** The {@code SOURCE_CONTROL_ENABLED} constant. */
+        SOURCE_CONTROL_ENABLED,
+        /** The {@code AI_GATEWAY_ENABLED} constant. */
+        AI_GATEWAY_ENABLED,
+        /** The {@code RABBITMQ_ENABLED} constant. */
+        RABBITMQ_ENABLED,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

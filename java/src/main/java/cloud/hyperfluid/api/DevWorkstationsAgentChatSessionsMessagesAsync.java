@@ -5,6 +5,7 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.NormalizedMessage;
 import cloud.hyperfluid.models.PostMessageRequest;
+import cloud.hyperfluid.streaming.BinaryResponse;
 
 import java.util.List;
 import java.util.UUID;
@@ -100,9 +101,9 @@ public final class DevWorkstationsAgentChatSessionsMessagesAsync {
      * @param sid the {@code sid} path parameter
      * @param mid the {@code mid} path parameter
      * @param pid the {@code pid} path parameter
-     * @return the response body, once received
+     * @return the response body, streamed as it arrives: close it, once received
      */
-    public CompletableFuture<byte[]> retrievePartContent(
+    public CompletableFuture<BinaryResponse> retrievePartContent(
             final UUID id, final String sid, final String mid, final String pid) {
         return retrievePartContent(id, sid, mid, pid, RequestOptions.none());
     }
@@ -116,9 +117,9 @@ public final class DevWorkstationsAgentChatSessionsMessagesAsync {
      * @param mid the {@code mid} path parameter
      * @param pid the {@code pid} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the response body, streamed as it arrives: close it, once received
      */
-    public CompletableFuture<byte[]> retrievePartContent(
+    public CompletableFuture<BinaryResponse> retrievePartContent(
             final UUID id,
             final String sid,
             final String mid,
@@ -196,7 +197,7 @@ public final class DevWorkstationsAgentChatSessionsMessagesAsync {
          * @param pid the {@code pid} path parameter
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<byte[]>> retrievePartContent(
+        public CompletableFuture<ApiResponse<BinaryResponse>> retrievePartContent(
                 final UUID id, final String sid, final String mid, final String pid) {
             return retrievePartContent(id, sid, mid, pid, RequestOptions.none());
         }
@@ -212,7 +213,7 @@ public final class DevWorkstationsAgentChatSessionsMessagesAsync {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<byte[]>> retrievePartContent(
+        public CompletableFuture<ApiResponse<BinaryResponse>> retrievePartContent(
                 final UUID id,
                 final String sid,
                 final String mid,

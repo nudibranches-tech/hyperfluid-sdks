@@ -69,6 +69,10 @@ public final class BackupTargetResponse {
     @JsonProperty("phase")
     private String phase;
 
+    @JsonProperty("required_retention_days")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Integer> requiredRetentionDays = JsonField.missing();
+
     @JsonProperty("retention_days")
     private Integer retentionDays;
 
@@ -102,6 +106,7 @@ public final class BackupTargetResponse {
         this.name = builder.name;
         this.organizationId = builder.organizationId;
         this.phase = builder.phase;
+        this.requiredRetentionDays = builder.requiredRetentionDays;
         this.retentionDays = builder.retentionDays;
         this.secretAccessKeySecretName = builder.secretAccessKeySecretName;
         this.slug = builder.slug;
@@ -138,6 +143,7 @@ public final class BackupTargetResponse {
         builder.name = name;
         builder.organizationId = organizationId;
         builder.phase = phase;
+        builder.requiredRetentionDays = requiredRetentionDays;
         builder.retentionDays = retentionDays;
         builder.secretAccessKeySecretName = secretAccessKeySecretName;
         builder.slug = slug;
@@ -256,6 +262,16 @@ public final class BackupTargetResponse {
     }
 
     /**
+     * Set only on the platform's external target: the retention its operating party must configure
+     * there (Object Lock). Required, not verified.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Integer> requiredRetentionDays() {
+        return requiredRetentionDays.asOptional();
+    }
+
+    /**
      * Days of backups and WAL archives this target keeps before expiring them.
      *
      * @return the value, never null
@@ -340,6 +356,7 @@ public final class BackupTargetResponse {
                 && Objects.equals(name, that.name)
                 && Objects.equals(organizationId, that.organizationId)
                 && Objects.equals(phase, that.phase)
+                && Objects.equals(requiredRetentionDays, that.requiredRetentionDays)
                 && Objects.equals(retentionDays, that.retentionDays)
                 && Objects.equals(secretAccessKeySecretName, that.secretAccessKeySecretName)
                 && Objects.equals(slug, that.slug)
@@ -363,6 +380,7 @@ public final class BackupTargetResponse {
                 name,
                 organizationId,
                 phase,
+                requiredRetentionDays,
                 retentionDays,
                 secretAccessKeySecretName,
                 slug,
@@ -398,6 +416,8 @@ public final class BackupTargetResponse {
                 + organizationId
                 + ", phase="
                 + phase
+                + ", requiredRetentionDays="
+                + requiredRetentionDays
                 + ", retentionDays="
                 + retentionDays
                 + ", secretAccessKeySecretName="
@@ -427,6 +447,7 @@ public final class BackupTargetResponse {
         private String name;
         private UUID organizationId;
         private String phase;
+        private JsonField<Integer> requiredRetentionDays = JsonField.missing();
         private Integer retentionDays;
         private JsonField<String> secretAccessKeySecretName = JsonField.missing();
         private String slug;
@@ -565,6 +586,18 @@ public final class BackupTargetResponse {
          */
         public Builder phase(String phase) {
             this.phase = phase;
+            return this;
+        }
+
+        /**
+         * Set only on the platform's external target: the retention its operating party must
+         * configure there (Object Lock). Required, not verified.
+         *
+         * @param requiredRetentionDays the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder requiredRetentionDays(Integer requiredRetentionDays) {
+            this.requiredRetentionDays = JsonField.ofNullable(requiredRetentionDays);
             return this;
         }
 

@@ -7,6 +7,7 @@ import cloud.hyperfluid.models.CreateKafkaHfServiceRequest;
 import cloud.hyperfluid.models.KafkaHfServiceResponse;
 import cloud.hyperfluid.models.KafkaMetadata;
 import cloud.hyperfluid.models.UpdateKafkaHfServiceRequest;
+import cloud.hyperfluid.streaming.BinaryResponse;
 
 import java.util.List;
 import java.util.UUID;
@@ -116,9 +117,9 @@ public final class KafkaServicesAsync {
      * {@code GET /api/v1/kafka-services/{kafka_service_id}/last-bundle}.
      *
      * @param kafkaServiceId the {@code kafka_service_id} path parameter
-     * @return the response body, once received
+     * @return the response body, streamed as it arrives: close it, once received
      */
-    public CompletableFuture<byte[]> retrieveLastBundle(final UUID kafkaServiceId) {
+    public CompletableFuture<BinaryResponse> retrieveLastBundle(final UUID kafkaServiceId) {
         return retrieveLastBundle(kafkaServiceId, RequestOptions.none());
     }
 
@@ -127,9 +128,9 @@ public final class KafkaServicesAsync {
      *
      * @param kafkaServiceId the {@code kafka_service_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the response body, streamed as it arrives: close it, once received
      */
-    public CompletableFuture<byte[]> retrieveLastBundle(
+    public CompletableFuture<BinaryResponse> retrieveLastBundle(
             final UUID kafkaServiceId, final RequestOptions requestOptions) {
         return sync.exchangeRetrieveLastBundle(kafkaServiceId, requestOptions).sendAsync();
     }
@@ -373,7 +374,7 @@ public final class KafkaServicesAsync {
          * @param kafkaServiceId the {@code kafka_service_id} path parameter
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<byte[]>> retrieveLastBundle(
+        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveLastBundle(
                 final UUID kafkaServiceId) {
             return retrieveLastBundle(kafkaServiceId, RequestOptions.none());
         }
@@ -385,7 +386,7 @@ public final class KafkaServicesAsync {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<byte[]>> retrieveLastBundle(
+        public CompletableFuture<ApiResponse<BinaryResponse>> retrieveLastBundle(
                 final UUID kafkaServiceId, final RequestOptions requestOptions) {
             return sync.exchangeRetrieveLastBundle(kafkaServiceId, requestOptions).sendRawAsync();
         }

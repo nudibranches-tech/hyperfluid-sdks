@@ -69,6 +69,9 @@ public final class ManagedPostgresqlResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> description = JsonField.missing();
 
+    @JsonProperty("earlier_recovery_windows")
+    private List<EarlierRecoveryWindow> earlierRecoveryWindows;
+
     @JsonProperty("engine")
     private String engine;
 
@@ -156,6 +159,7 @@ public final class ManagedPostgresqlResponse {
         this.currentPrimary = builder.currentPrimary;
         this.databaseName = builder.databaseName;
         this.description = builder.description;
+        this.earlierRecoveryWindows = Utils.copyList(builder.earlierRecoveryWindows);
         this.engine = builder.engine;
         this.externalEndpoint = builder.externalEndpoint;
         this.firstRecoverabilityPoint = builder.firstRecoverabilityPoint;
@@ -207,6 +211,7 @@ public final class ManagedPostgresqlResponse {
         builder.currentPrimary = currentPrimary;
         builder.databaseName = databaseName;
         builder.description = description;
+        builder.earlierRecoveryWindows = Utils.mutableList(earlierRecoveryWindows);
         builder.engine = engine;
         builder.externalEndpoint = externalEndpoint;
         builder.firstRecoverabilityPoint = firstRecoverabilityPoint;
@@ -339,6 +344,16 @@ public final class ManagedPostgresqlResponse {
     }
 
     /**
+     * Archives this database wrote before it moved to another backup target, each restorable to a
+     * point inside its span until <code>expires_at</code>.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<EarlierRecoveryWindow>> earlierRecoveryWindows() {
+        return Optional.ofNullable(earlierRecoveryWindows);
+    }
+
+    /**
      * The {@code engine} property.
      *
      * @return the value, never null
@@ -361,6 +376,8 @@ public final class ManagedPostgresqlResponse {
      * archives nowhere; <code>first_recoverability_point</code> and <code>
      * last_successful_backup_time</code> are both <code>null</code> on one that archives WAL and
      * has never had a base backup — which is not restorable, however healthy its archiver looks.
+     * Right after a move to another target, the last backup is the earlier archive's until the new
+     * one has its own.
      *
      * @return the value, empty when unset or null
      */
@@ -569,6 +586,7 @@ public final class ManagedPostgresqlResponse {
                 && Objects.equals(currentPrimary, that.currentPrimary)
                 && Objects.equals(databaseName, that.databaseName)
                 && Objects.equals(description, that.description)
+                && Objects.equals(earlierRecoveryWindows, that.earlierRecoveryWindows)
                 && Objects.equals(engine, that.engine)
                 && Objects.equals(externalEndpoint, that.externalEndpoint)
                 && Objects.equals(firstRecoverabilityPoint, that.firstRecoverabilityPoint)
@@ -607,6 +625,7 @@ public final class ManagedPostgresqlResponse {
                 currentPrimary,
                 databaseName,
                 description,
+                earlierRecoveryWindows,
                 engine,
                 externalEndpoint,
                 firstRecoverabilityPoint,
@@ -656,6 +675,8 @@ public final class ManagedPostgresqlResponse {
                 + databaseName
                 + ", description="
                 + description
+                + ", earlierRecoveryWindows="
+                + earlierRecoveryWindows
                 + ", engine="
                 + engine
                 + ", externalEndpoint="
@@ -716,6 +737,7 @@ public final class ManagedPostgresqlResponse {
         private JsonField<String> currentPrimary = JsonField.missing();
         private String databaseName;
         private JsonField<String> description = JsonField.missing();
+        private List<EarlierRecoveryWindow> earlierRecoveryWindows;
         private String engine;
         private JsonField<String> externalEndpoint = JsonField.missing();
         private JsonField<OffsetDateTime> firstRecoverabilityPoint = JsonField.missing();
@@ -870,6 +892,32 @@ public final class ManagedPostgresqlResponse {
         }
 
         /**
+         * Archives this database wrote before it moved to another backup target, each restorable to
+         * a point inside its span until <code>expires_at</code>.
+         *
+         * @param earlierRecoveryWindows the value
+         * @return this builder
+         */
+        public Builder earlierRecoveryWindows(List<EarlierRecoveryWindow> earlierRecoveryWindows) {
+            this.earlierRecoveryWindows = Utils.mutableList(earlierRecoveryWindows);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code earlier_recovery_windows}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addEarlierRecoveryWindowsItem(EarlierRecoveryWindow item) {
+            if (this.earlierRecoveryWindows == null) {
+                this.earlierRecoveryWindows = new ArrayList<>();
+            }
+            this.earlierRecoveryWindows.add(item);
+            return this;
+        }
+
+        /**
          * The {@code engine} property.
          *
          * @param engine the value
@@ -896,7 +944,8 @@ public final class ManagedPostgresqlResponse {
          * that archives nowhere; <code>first_recoverability_point</code> and <code>
          * last_successful_backup_time</code> are both <code>null</code> on one that archives WAL
          * and has never had a base backup — which is not restorable, however healthy its archiver
-         * looks.
+         * looks. Right after a move to another target, the last backup is the earlier archive's
+         * until the new one has its own.
          *
          * @param firstRecoverabilityPoint the value, null to send an explicit {@code null}
          * @return this builder

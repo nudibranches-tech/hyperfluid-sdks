@@ -28,6 +28,9 @@ import java.util.UUID;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateInvitationRequest {
+    @JsonProperty("delivery")
+    private InvitationDelivery delivery;
+
     @JsonProperty("email")
     private String email;
 
@@ -40,6 +43,7 @@ public final class CreateInvitationRequest {
     private CreateInvitationRequest() {}
 
     private CreateInvitationRequest(Builder builder) {
+        this.delivery = builder.delivery;
         this.email = builder.email;
         this.roleId = builder.roleId;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -61,10 +65,20 @@ public final class CreateInvitationRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.delivery = delivery;
         builder.email = email;
         builder.roleId = roleId;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code delivery} property.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<InvitationDelivery> delivery() {
+        return Optional.ofNullable(delivery);
     }
 
     /**
@@ -113,20 +127,23 @@ public final class CreateInvitationRequest {
             return false;
         }
         CreateInvitationRequest that = (CreateInvitationRequest) o;
-        return Objects.equals(email, that.email)
+        return Objects.equals(delivery, that.delivery)
+                && Objects.equals(email, that.email)
                 && Objects.equals(roleId, that.roleId)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(email, roleId, additionalProperties);
+        return Objects.hash(delivery, email, roleId, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "CreateInvitationRequest{"
-                + "email="
+                + "delivery="
+                + delivery
+                + ", email="
                 + email
                 + ", roleId="
                 + roleId
@@ -137,11 +154,23 @@ public final class CreateInvitationRequest {
 
     /** Builds {@link CreateInvitationRequest}. */
     public static final class Builder {
+        private InvitationDelivery delivery;
         private String email;
         private JsonField<UUID> roleId = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code delivery} property.
+         *
+         * @param delivery the value
+         * @return this builder
+         */
+        public Builder delivery(InvitationDelivery delivery) {
+            this.delivery = delivery;
+            return this;
+        }
 
         /**
          * The {@code email} property.

@@ -35,6 +35,9 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class PrincipalUsage {
+    @JsonProperty("decisions")
+    private Long decisions;
+
     @JsonProperty("input_tokens")
     private Long inputTokens;
 
@@ -63,6 +66,7 @@ public final class PrincipalUsage {
     private PrincipalUsage() {}
 
     private PrincipalUsage(Builder builder) {
+        this.decisions = builder.decisions;
         this.inputTokens = builder.inputTokens;
         this.keyPrefix = builder.keyPrefix;
         this.name = builder.name;
@@ -89,6 +93,7 @@ public final class PrincipalUsage {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.decisions = decisions;
         builder.inputTokens = inputTokens;
         builder.keyPrefix = keyPrefix;
         builder.name = name;
@@ -98,6 +103,15 @@ public final class PrincipalUsage {
         builder.requestCount = requestCount;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Decisions this principal asked in the window.
+     *
+     * @return the value, never null
+     */
+    public Long decisions() {
+        return Utils.required(decisions, "decisions");
     }
 
     /**
@@ -191,7 +205,8 @@ public final class PrincipalUsage {
             return false;
         }
         PrincipalUsage that = (PrincipalUsage) o;
-        return Objects.equals(inputTokens, that.inputTokens)
+        return Objects.equals(decisions, that.decisions)
+                && Objects.equals(inputTokens, that.inputTokens)
                 && Objects.equals(keyPrefix, that.keyPrefix)
                 && Objects.equals(name, that.name)
                 && Objects.equals(outputTokens, that.outputTokens)
@@ -204,6 +219,7 @@ public final class PrincipalUsage {
     @Override
     public int hashCode() {
         return Objects.hash(
+                decisions,
                 inputTokens,
                 keyPrefix,
                 name,
@@ -217,7 +233,9 @@ public final class PrincipalUsage {
     @Override
     public String toString() {
         return "PrincipalUsage{"
-                + "inputTokens="
+                + "decisions="
+                + decisions
+                + ", inputTokens="
                 + inputTokens
                 + ", keyPrefix="
                 + keyPrefix
@@ -238,6 +256,7 @@ public final class PrincipalUsage {
 
     /** Builds {@link PrincipalUsage}. */
     public static final class Builder {
+        private Long decisions;
         private Long inputTokens;
         private JsonField<String> keyPrefix = JsonField.missing();
         private JsonField<String> name = JsonField.missing();
@@ -248,6 +267,17 @@ public final class PrincipalUsage {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Decisions this principal asked in the window.
+         *
+         * @param decisions the value
+         * @return this builder
+         */
+        public Builder decisions(Long decisions) {
+            this.decisions = decisions;
+            return this;
+        }
 
         /**
          * The {@code input_tokens} property.
@@ -367,6 +397,7 @@ public final class PrincipalUsage {
          * @throws IllegalStateException when a required property is not set
          */
         public PrincipalUsage build() {
+            Utils.checkRequired(decisions, "decisions");
             Utils.checkRequired(inputTokens, "input_tokens");
             Utils.checkRequired(outputTokens, "output_tokens");
             Utils.checkRequired(principalId, "principal_id");

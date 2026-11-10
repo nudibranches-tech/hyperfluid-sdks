@@ -24,4 +24,20 @@ class DevWorkstationsFilesTest {
                         "PUT /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/file"),
                 mock.requests);
     }
+
+    @Test
+    void createFolder() throws Exception {
+        PerseidMock mock = new PerseidMock(204, null, "");
+        mock.client
+                .devWorkstationsFiles()
+                .createFolder(
+                        java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
+                        PerseidMock.decode(
+                                cloud.hyperfluid.models.CreateFolderRequest.class,
+                                "{\"path\":\"sample\"}"));
+        assertEquals(
+                List.of(
+                        "POST /api/dev/workstations/3fa85f64-5717-4562-b3fc-2c963f66afa6/agent/folder"),
+                mock.requests);
+    }
 }

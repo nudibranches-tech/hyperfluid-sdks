@@ -2,6 +2,8 @@
 package cloud.hyperfluid;
 
 import cloud.hyperfluid.api.AcceptInvitation;
+import cloud.hyperfluid.api.Account;
+import cloud.hyperfluid.api.AgentVerdicts;
 import cloud.hyperfluid.api.AiAgents;
 import cloud.hyperfluid.api.AirflowConnections;
 import cloud.hyperfluid.api.Airflows;
@@ -28,9 +30,11 @@ import cloud.hyperfluid.api.Converters;
 import cloud.hyperfluid.api.CrateHfConsoleInboundHttpHandlersDataContainersIcebergCloneTable;
 import cloud.hyperfluid.api.CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers;
 import cloud.hyperfluid.api.CreateInvitation;
+import cloud.hyperfluid.api.CreateInvitationLink;
 import cloud.hyperfluid.api.CreateSignupRequest;
 import cloud.hyperfluid.api.Dashboards;
 import cloud.hyperfluid.api.DataDocks;
+import cloud.hyperfluid.api.Decisions;
 import cloud.hyperfluid.api.DeclineInvitation;
 import cloud.hyperfluid.api.DevWorkstations;
 import cloud.hyperfluid.api.DevWorkstationsAgentChat;
@@ -68,6 +72,7 @@ import cloud.hyperfluid.api.GitHubRunners;
 import cloud.hyperfluid.api.Handlers;
 import cloud.hyperfluid.api.Harbors;
 import cloud.hyperfluid.api.HfKeyValueCaches;
+import cloud.hyperfluid.api.HfRabbitMqs;
 import cloud.hyperfluid.api.IcebergCreateIcebergDataContainer;
 import cloud.hyperfluid.api.IcebergCreateSchema;
 import cloud.hyperfluid.api.IcebergCreateTable;
@@ -172,6 +177,8 @@ public final class Hyperfluid implements AutoCloseable {
     private final WithRawResponse withRawResponse;
     private final HyperfluidAsync async;
     private final AcceptInvitation acceptInvitation;
+    private final Account account;
+    private final AgentVerdicts agentVerdicts;
     private final AiAgents aiAgents;
     private final AirflowConnections airflowConnections;
     private final Airflows airflows;
@@ -200,9 +207,11 @@ public final class Hyperfluid implements AutoCloseable {
     private final CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers
             crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers;
     private final CreateInvitation createInvitation;
+    private final CreateInvitationLink createInvitationLink;
     private final CreateSignupRequest createSignupRequest;
     private final Dashboards dashboards;
     private final DataDocks dataDocks;
+    private final Decisions decisions;
     private final DeclineInvitation declineInvitation;
     private final DevWorkstations devWorkstations;
     private final DevWorkstationsAgentChat devWorkstationsAgentChat;
@@ -240,6 +249,7 @@ public final class Hyperfluid implements AutoCloseable {
     private final Handlers handlers;
     private final Harbors harbors;
     private final HfKeyValueCaches hfKeyValueCaches;
+    private final HfRabbitMqs hfRabbitMqs;
     private final IcebergCreateIcebergDataContainer icebergCreateIcebergDataContainer;
     private final IcebergCreateSchema icebergCreateSchema;
     private final IcebergCreateTable icebergCreateTable;
@@ -369,6 +379,8 @@ public final class Hyperfluid implements AutoCloseable {
                 new HyperfluidAuth(SECURITY_SCHEMES, List.of(List.of("bearer")), apiKey, options);
         this.httpClient = new HyperfluidHttpClient(parsedUrl, defaultHeaders, options, auth);
         this.acceptInvitation = new AcceptInvitation(httpClient);
+        this.account = new Account(httpClient);
+        this.agentVerdicts = new AgentVerdicts(httpClient);
         this.aiAgents = new AiAgents(httpClient);
         this.airflowConnections = new AirflowConnections(httpClient);
         this.airflows = new Airflows(httpClient);
@@ -397,9 +409,11 @@ public final class Hyperfluid implements AutoCloseable {
         this.crateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers =
                 new CrateHfConsoleInboundHttpHandlersDataDocksDataContainersHandlers(httpClient);
         this.createInvitation = new CreateInvitation(httpClient);
+        this.createInvitationLink = new CreateInvitationLink(httpClient);
         this.createSignupRequest = new CreateSignupRequest(httpClient);
         this.dashboards = new Dashboards(httpClient);
         this.dataDocks = new DataDocks(httpClient);
+        this.decisions = new Decisions(httpClient);
         this.declineInvitation = new DeclineInvitation(httpClient);
         this.devWorkstations = new DevWorkstations(httpClient);
         this.devWorkstationsAgentChat = new DevWorkstationsAgentChat(httpClient);
@@ -437,6 +451,7 @@ public final class Hyperfluid implements AutoCloseable {
         this.handlers = new Handlers(httpClient);
         this.harbors = new Harbors(httpClient);
         this.hfKeyValueCaches = new HfKeyValueCaches(httpClient);
+        this.hfRabbitMqs = new HfRabbitMqs(httpClient);
         this.icebergCreateIcebergDataContainer = new IcebergCreateIcebergDataContainer(httpClient);
         this.icebergCreateSchema = new IcebergCreateSchema(httpClient);
         this.icebergCreateTable = new IcebergCreateTable(httpClient);
@@ -562,6 +577,24 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public AcceptInvitation acceptInvitation() {
         return acceptInvitation;
+    }
+
+    /**
+     * The {@code account} operations.
+     *
+     * @return the operations
+     */
+    public Account account() {
+        return account;
+    }
+
+    /**
+     * The {@code agent_verdicts} operations.
+     *
+     * @return the operations
+     */
+    public AgentVerdicts agentVerdicts() {
+        return agentVerdicts;
     }
 
     /**
@@ -803,6 +836,15 @@ public final class Hyperfluid implements AutoCloseable {
     }
 
     /**
+     * The {@code create_invitation_link} operations.
+     *
+     * @return the operations
+     */
+    public CreateInvitationLink createInvitationLink() {
+        return createInvitationLink;
+    }
+
+    /**
      * The {@code create_signup_request} operations.
      *
      * @return the operations
@@ -827,6 +869,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public DataDocks dataDocks() {
         return dataDocks;
+    }
+
+    /**
+     * The {@code decisions} operations.
+     *
+     * @return the operations
+     */
+    public Decisions decisions() {
+        return decisions;
     }
 
     /**
@@ -1160,6 +1211,15 @@ public final class Hyperfluid implements AutoCloseable {
      */
     public HfKeyValueCaches hfKeyValueCaches() {
         return hfKeyValueCaches;
+    }
+
+    /**
+     * The {@code hf_rabbit_mqs} operations.
+     *
+     * @return the operations
+     */
+    public HfRabbitMqs hfRabbitMqs() {
+        return hfRabbitMqs;
     }
 
     /**
@@ -1815,6 +1875,24 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code account} operations.
+         *
+         * @return the operations
+         */
+        public Account.WithRawResponse account() {
+            return account.withRawResponse();
+        }
+
+        /**
+         * The {@code agent_verdicts} operations.
+         *
+         * @return the operations
+         */
+        public AgentVerdicts.WithRawResponse agentVerdicts() {
+            return agentVerdicts.withRawResponse();
+        }
+
+        /**
          * The {@code ai_agents} operations.
          *
          * @return the operations
@@ -2055,6 +2133,15 @@ public final class Hyperfluid implements AutoCloseable {
         }
 
         /**
+         * The {@code create_invitation_link} operations.
+         *
+         * @return the operations
+         */
+        public CreateInvitationLink.WithRawResponse createInvitationLink() {
+            return createInvitationLink.withRawResponse();
+        }
+
+        /**
          * The {@code create_signup_request} operations.
          *
          * @return the operations
@@ -2079,6 +2166,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public DataDocks.WithRawResponse dataDocks() {
             return dataDocks.withRawResponse();
+        }
+
+        /**
+         * The {@code decisions} operations.
+         *
+         * @return the operations
+         */
+        public Decisions.WithRawResponse decisions() {
+            return decisions.withRawResponse();
         }
 
         /**
@@ -2412,6 +2508,15 @@ public final class Hyperfluid implements AutoCloseable {
          */
         public HfKeyValueCaches.WithRawResponse hfKeyValueCaches() {
             return hfKeyValueCaches.withRawResponse();
+        }
+
+        /**
+         * The {@code hf_rabbit_mqs} operations.
+         *
+         * @return the operations
+         */
+        public HfRabbitMqs.WithRawResponse hfRabbitMqs() {
+            return hfRabbitMqs.withRawResponse();
         }
 
         /**

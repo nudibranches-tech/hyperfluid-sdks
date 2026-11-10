@@ -70,6 +70,9 @@ public final class OrganizationOverviewResponse {
     @JsonProperty("pipelines")
     private ResourceOverviewResponse pipelines;
 
+    @JsonProperty("rabbitmqs")
+    private ResourceOverviewResponse rabbitmqs;
+
     @JsonProperty("registry_projects")
     private ResourceOverviewResponse registryProjects;
 
@@ -93,6 +96,7 @@ public final class OrganizationOverviewResponse {
         this.modelServings = builder.modelServings;
         this.nextflow = builder.nextflow;
         this.pipelines = builder.pipelines;
+        this.rabbitmqs = builder.rabbitmqs;
         this.registryProjects = builder.registryProjects;
         this.sqlClusters = builder.sqlClusters;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -126,6 +130,7 @@ public final class OrganizationOverviewResponse {
         builder.modelServings = modelServings;
         builder.nextflow = nextflow;
         builder.pipelines = pipelines;
+        builder.rabbitmqs = rabbitmqs;
         builder.registryProjects = registryProjects;
         builder.sqlClusters = sqlClusters;
         builder.additionalProperties.putAll(additionalProperties);
@@ -241,6 +246,15 @@ public final class OrganizationOverviewResponse {
     }
 
     /**
+     * The {@code rabbitmqs} property.
+     *
+     * @return the value, never null
+     */
+    public ResourceOverviewResponse rabbitmqs() {
+        return Utils.required(rabbitmqs, "rabbitmqs");
+    }
+
+    /**
      * The {@code registry_projects} property.
      *
      * @return the value, never null
@@ -298,6 +312,7 @@ public final class OrganizationOverviewResponse {
                 && Objects.equals(modelServings, that.modelServings)
                 && Objects.equals(nextflow, that.nextflow)
                 && Objects.equals(pipelines, that.pipelines)
+                && Objects.equals(rabbitmqs, that.rabbitmqs)
                 && Objects.equals(registryProjects, that.registryProjects)
                 && Objects.equals(sqlClusters, that.sqlClusters)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -318,6 +333,7 @@ public final class OrganizationOverviewResponse {
                 modelServings,
                 nextflow,
                 pipelines,
+                rabbitmqs,
                 registryProjects,
                 sqlClusters,
                 additionalProperties);
@@ -350,6 +366,8 @@ public final class OrganizationOverviewResponse {
                 + nextflow
                 + ", pipelines="
                 + pipelines
+                + ", rabbitmqs="
+                + rabbitmqs
                 + ", registryProjects="
                 + registryProjects
                 + ", sqlClusters="
@@ -373,6 +391,7 @@ public final class OrganizationOverviewResponse {
         private ResourceOverviewResponse modelServings;
         private ResourceOverviewResponse nextflow;
         private ResourceOverviewResponse pipelines;
+        private ResourceOverviewResponse rabbitmqs;
         private ResourceOverviewResponse registryProjects;
         private ResourceOverviewResponse sqlClusters;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -512,6 +531,17 @@ public final class OrganizationOverviewResponse {
         }
 
         /**
+         * The {@code rabbitmqs} property.
+         *
+         * @param rabbitmqs the value
+         * @return this builder
+         */
+        public Builder rabbitmqs(ResourceOverviewResponse rabbitmqs) {
+            this.rabbitmqs = rabbitmqs;
+            return this;
+        }
+
+        /**
          * The {@code registry_projects} property.
          *
          * @param registryProjects the value
@@ -586,6 +616,7 @@ public final class OrganizationOverviewResponse {
             Utils.checkRequired(modelServings, "model_servings");
             Utils.checkRequired(nextflow, "nextflow");
             Utils.checkRequired(pipelines, "pipelines");
+            Utils.checkRequired(rabbitmqs, "rabbitmqs");
             Utils.checkRequired(registryProjects, "registry_projects");
             Utils.checkRequired(sqlClusters, "sql_clusters");
             return new OrganizationOverviewResponse(this);

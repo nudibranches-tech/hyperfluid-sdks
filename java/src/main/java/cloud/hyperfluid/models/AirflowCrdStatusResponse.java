@@ -64,6 +64,10 @@ public final class AirflowCrdStatusResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> taskNamespace = JsonField.missing();
 
+    @JsonProperty("ui_permissions")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<AirflowUiPermissionsResponse> uiPermissions = JsonField.missing();
+
     @JsonProperty("unresolved_allowlists")
     private List<String> unresolvedAllowlists;
 
@@ -84,6 +88,7 @@ public final class AirflowCrdStatusResponse {
         this.serviceAccount = builder.serviceAccount;
         this.specObserved = builder.specObserved;
         this.taskNamespace = builder.taskNamespace;
+        this.uiPermissions = builder.uiPermissions;
         this.unresolvedAllowlists = Utils.copyList(builder.unresolvedAllowlists);
         this.webUrl = builder.webUrl;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -113,6 +118,7 @@ public final class AirflowCrdStatusResponse {
         builder.serviceAccount = serviceAccount;
         builder.specObserved = specObserved;
         builder.taskNamespace = taskNamespace;
+        builder.uiPermissions = uiPermissions;
         builder.unresolvedAllowlists = Utils.mutableList(unresolvedAllowlists);
         builder.webUrl = webUrl;
         builder.additionalProperties.putAll(additionalProperties);
@@ -198,6 +204,15 @@ public final class AirflowCrdStatusResponse {
     }
 
     /**
+     * The {@code ui_permissions} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<AirflowUiPermissionsResponse> uiPermissions() {
+        return uiPermissions.asOptional();
+    }
+
+    /**
      * Names from <code>egress.allowlists</code> the operator's last reconcile could not resolve to
      * an <code>EgressAllowlist</code> of this Harbor. Empty is the healthy case; a name here
      * reaches the task policy as nothing at all.
@@ -253,6 +268,7 @@ public final class AirflowCrdStatusResponse {
                 && Objects.equals(serviceAccount, that.serviceAccount)
                 && Objects.equals(specObserved, that.specObserved)
                 && Objects.equals(taskNamespace, that.taskNamespace)
+                && Objects.equals(uiPermissions, that.uiPermissions)
                 && Objects.equals(unresolvedAllowlists, that.unresolvedAllowlists)
                 && Objects.equals(webUrl, that.webUrl)
                 && Objects.equals(additionalProperties, that.additionalProperties);
@@ -269,6 +285,7 @@ public final class AirflowCrdStatusResponse {
                 serviceAccount,
                 specObserved,
                 taskNamespace,
+                uiPermissions,
                 unresolvedAllowlists,
                 webUrl,
                 additionalProperties);
@@ -293,6 +310,8 @@ public final class AirflowCrdStatusResponse {
                 + specObserved
                 + ", taskNamespace="
                 + taskNamespace
+                + ", uiPermissions="
+                + uiPermissions
                 + ", unresolvedAllowlists="
                 + unresolvedAllowlists
                 + ", webUrl="
@@ -312,6 +331,7 @@ public final class AirflowCrdStatusResponse {
         private JsonField<String> serviceAccount = JsonField.missing();
         private Boolean specObserved;
         private JsonField<String> taskNamespace = JsonField.missing();
+        private JsonField<AirflowUiPermissionsResponse> uiPermissions = JsonField.missing();
         private List<String> unresolvedAllowlists;
         private JsonField<String> webUrl = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
@@ -409,6 +429,17 @@ public final class AirflowCrdStatusResponse {
          */
         public Builder taskNamespace(String taskNamespace) {
             this.taskNamespace = JsonField.ofNullable(taskNamespace);
+            return this;
+        }
+
+        /**
+         * The {@code ui_permissions} property.
+         *
+         * @param uiPermissions the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder uiPermissions(AirflowUiPermissionsResponse uiPermissions) {
+            this.uiPermissions = JsonField.ofNullable(uiPermissions);
             return this;
         }
 

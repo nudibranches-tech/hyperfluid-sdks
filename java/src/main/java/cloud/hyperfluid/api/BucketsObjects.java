@@ -7,6 +7,7 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.BucketObjectListing;
 import cloud.hyperfluid.models.DeletePrefixResult;
+import cloud.hyperfluid.streaming.BinaryResponse;
 import cloud.hyperfluid.streaming.Upload;
 
 import okhttp3.HttpUrl;
@@ -191,9 +192,9 @@ public final class BucketsObjects {
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
      * @param key the {@code key} required parameter
-     * @return the response body
+     * @return the response body, streamed as it arrives: close it
      */
-    public byte[] download(final UUID harborId, final String bucketName, final String key) {
+    public BinaryResponse download(final UUID harborId, final String bucketName, final String key) {
         return download(harborId, bucketName, key, RequestOptions.none());
     }
 
@@ -204,9 +205,9 @@ public final class BucketsObjects {
      * @param bucketName the {@code bucket_name} path parameter
      * @param key the {@code key} required parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the response body, streamed as it arrives: close it
      */
-    public byte[] download(
+    public BinaryResponse download(
             final UUID harborId,
             final String bucketName,
             final String key,
@@ -214,7 +215,7 @@ public final class BucketsObjects {
         return exchangeDownload(harborId, bucketName, key, requestOptions).send();
     }
 
-    HyperfluidHttpClient.Exchange<byte[]> exchangeDownload(
+    HyperfluidHttpClient.Exchange<BinaryResponse> exchangeDownload(
             final UUID harborId,
             final String bucketName,
             final String key,
@@ -237,7 +238,7 @@ public final class BucketsObjects {
         return client.call("GET", url.build())
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
                 .options(requestOptions)
-                .returningBytes();
+                .returningBinary();
     }
 
     /**
@@ -459,7 +460,7 @@ public final class BucketsObjects {
          * @param key the {@code key} required parameter
          * @return the status, headers and body
          */
-        public ApiResponse<byte[]> download(
+        public ApiResponse<BinaryResponse> download(
                 final UUID harborId, final String bucketName, final String key) {
             return download(harborId, bucketName, key, RequestOptions.none());
         }
@@ -473,7 +474,7 @@ public final class BucketsObjects {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<byte[]> download(
+        public ApiResponse<BinaryResponse> download(
                 final UUID harborId,
                 final String bucketName,
                 final String key,

@@ -27,6 +27,10 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class CreateModelServingRequest {
+    @JsonProperty("decision")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<DecisionServingConfig> decision = JsonField.missing();
+
     @JsonProperty("display_name")
     private String displayName;
 
@@ -54,6 +58,7 @@ public final class CreateModelServingRequest {
     private CreateModelServingRequest() {}
 
     private CreateModelServingRequest(Builder builder) {
+        this.decision = builder.decision;
         this.displayName = builder.displayName;
         this.gpu = builder.gpu;
         this.maxModelLen = builder.maxModelLen;
@@ -80,6 +85,7 @@ public final class CreateModelServingRequest {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.decision = decision;
         builder.displayName = displayName;
         builder.gpu = gpu;
         builder.maxModelLen = maxModelLen;
@@ -89,6 +95,15 @@ public final class CreateModelServingRequest {
         builder.runtime = runtime;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * The {@code decision} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<DecisionServingConfig> decision() {
+        return decision.asOptional();
     }
 
     /**
@@ -182,7 +197,8 @@ public final class CreateModelServingRequest {
             return false;
         }
         CreateModelServingRequest that = (CreateModelServingRequest) o;
-        return Objects.equals(displayName, that.displayName)
+        return Objects.equals(decision, that.decision)
+                && Objects.equals(displayName, that.displayName)
                 && Objects.equals(gpu, that.gpu)
                 && Objects.equals(maxModelLen, that.maxModelLen)
                 && Objects.equals(memory, that.memory)
@@ -195,6 +211,7 @@ public final class CreateModelServingRequest {
     @Override
     public int hashCode() {
         return Objects.hash(
+                decision,
                 displayName,
                 gpu,
                 maxModelLen,
@@ -208,7 +225,9 @@ public final class CreateModelServingRequest {
     @Override
     public String toString() {
         return "CreateModelServingRequest{"
-                + "displayName="
+                + "decision="
+                + decision
+                + ", displayName="
                 + displayName
                 + ", gpu="
                 + gpu
@@ -229,6 +248,7 @@ public final class CreateModelServingRequest {
 
     /** Builds {@link CreateModelServingRequest}. */
     public static final class Builder {
+        private JsonField<DecisionServingConfig> decision = JsonField.missing();
         private String displayName;
         private Integer gpu;
         private JsonField<Integer> maxModelLen = JsonField.missing();
@@ -239,6 +259,17 @@ public final class CreateModelServingRequest {
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * The {@code decision} property.
+         *
+         * @param decision the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder decision(DecisionServingConfig decision) {
+            this.decision = JsonField.ofNullable(decision);
+            return this;
+        }
 
         /**
          * Human-readable display name

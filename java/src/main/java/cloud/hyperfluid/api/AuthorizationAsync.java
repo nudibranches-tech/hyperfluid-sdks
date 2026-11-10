@@ -10,15 +10,19 @@ import cloud.hyperfluid.models.AddGroupMemberRequestBody;
 import cloud.hyperfluid.models.CreateGrantRequestBody;
 import cloud.hyperfluid.models.CreateGroupRequestBody;
 import cloud.hyperfluid.models.CreateOrganizationPolicyRequestBody;
+import cloud.hyperfluid.models.CreateRoleRequestBody;
 import cloud.hyperfluid.models.Grant;
 import cloud.hyperfluid.models.Group;
 import cloud.hyperfluid.models.GroupMember;
+import cloud.hyperfluid.models.ListRolesResponseData;
 import cloud.hyperfluid.models.OrganizationPolicy;
 import cloud.hyperfluid.models.PermissionCatalogEntry;
 import cloud.hyperfluid.models.ResolvedGrant;
 import cloud.hyperfluid.models.ResourceFamily;
+import cloud.hyperfluid.models.Role;
 import cloud.hyperfluid.models.SetRolePermissionsRequestBody;
 import cloud.hyperfluid.models.UpdateGroupRequestBody;
+import cloud.hyperfluid.models.UpdateRoleRequestBody;
 
 import java.util.List;
 import java.util.UUID;
@@ -1084,6 +1088,190 @@ public final class AuthorizationAsync {
     }
 
     /**
+     * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/roles}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<Role>> listOrganizationUserRoles(
+            final UUID userId, final UUID organizationId) {
+        return listOrganizationUserRoles(userId, organizationId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/roles}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<List<Role>> listOrganizationUserRoles(
+            final UUID userId, final UUID organizationId, final RequestOptions requestOptions) {
+        return sync.exchangeListOrganizationUserRoles(userId, organizationId, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> updateOrganizationUserRole(
+            final UUID userId, final UUID roleId, final UUID organizationId) {
+        return updateOrganizationUserRole(
+                userId,
+                roleId,
+                organizationId,
+                AuthorizationUpdateOrganizationUserRoleOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> updateOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final AuthorizationUpdateOrganizationUserRoleOptions options) {
+        return updateOrganizationUserRole(
+                userId, roleId, organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> updateOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final RequestOptions requestOptions) {
+        return updateOrganizationUserRole(
+                userId,
+                roleId,
+                organizationId,
+                AuthorizationUpdateOrganizationUserRoleOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> updateOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final AuthorizationUpdateOrganizationUserRoleOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeUpdateOrganizationUserRole(
+                        userId, roleId, organizationId, options, requestOptions)
+                .sendAsync();
+    }
+
+    /**
+     * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deleteOrganizationUserRole(
+            final UUID userId, final UUID roleId, final UUID organizationId) {
+        return deleteOrganizationUserRole(
+                userId,
+                roleId,
+                organizationId,
+                AuthorizationDeleteOrganizationUserRoleOptions.none(),
+                RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deleteOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final AuthorizationDeleteOrganizationUserRoleOptions options) {
+        return deleteOrganizationUserRole(
+                userId, roleId, organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deleteOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final RequestOptions requestOptions) {
+        return deleteOrganizationUserRole(
+                userId,
+                roleId,
+                organizationId,
+                AuthorizationDeleteOrganizationUserRoleOptions.none(),
+                requestOptions);
+    }
+
+    /**
+     * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+     *
+     * @param userId the {@code user_id} path parameter
+     * @param roleId the {@code role_id} path parameter
+     * @param organizationId the {@code organization_id} path parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deleteOrganizationUserRole(
+            final UUID userId,
+            final UUID roleId,
+            final UUID organizationId,
+            final AuthorizationDeleteOrganizationUserRoleOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeDeleteOrganizationUserRole(
+                        userId, roleId, organizationId, options, requestOptions)
+                .sendAsync();
+    }
+
+    /**
      * {@code GET /api/v1/permissions}.
      *
      * @return the response body, once received
@@ -1121,6 +1309,150 @@ public final class AuthorizationAsync {
     public CompletableFuture<List<ResourceFamily>> listResourceFamilies(
             final RequestOptions requestOptions) {
         return sync.exchangeListResourceFamilies(requestOptions).sendAsync();
+    }
+
+    /**
+     * {@code GET /api/v1/roles}.
+     *
+     * @param organizationId the {@code organization_id} required parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<ListRolesResponseData> listRoles(final UUID organizationId) {
+        return listRoles(
+                organizationId, AuthorizationListRolesOptions.none(), RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/roles}.
+     *
+     * @param organizationId the {@code organization_id} required parameter
+     * @param options the optional parameters
+     * @return the response body, once received
+     */
+    public CompletableFuture<ListRolesResponseData> listRoles(
+            final UUID organizationId, final AuthorizationListRolesOptions options) {
+        return listRoles(organizationId, options, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/roles}.
+     *
+     * @param organizationId the {@code organization_id} required parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ListRolesResponseData> listRoles(
+            final UUID organizationId, final RequestOptions requestOptions) {
+        return listRoles(organizationId, AuthorizationListRolesOptions.none(), requestOptions);
+    }
+
+    /**
+     * {@code GET /api/v1/roles}.
+     *
+     * @param organizationId the {@code organization_id} required parameter
+     * @param options the optional parameters
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<ListRolesResponseData> listRoles(
+            final UUID organizationId,
+            final AuthorizationListRolesOptions options,
+            final RequestOptions requestOptions) {
+        return sync.exchangeListRoles(organizationId, options, requestOptions).sendAsync();
+    }
+
+    /**
+     * {@code POST /api/v1/roles}.
+     *
+     * @param createRoleRequestBody the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<Role> createRole(final CreateRoleRequestBody createRoleRequestBody) {
+        return createRole(createRoleRequestBody, RequestOptions.none());
+    }
+
+    /**
+     * {@code POST /api/v1/roles}.
+     *
+     * @param createRoleRequestBody the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Role> createRole(
+            final CreateRoleRequestBody createRoleRequestBody,
+            final RequestOptions requestOptions) {
+        return sync.exchangeCreateRole(createRoleRequestBody, requestOptions).sendAsync();
+    }
+
+    /**
+     * {@code GET /api/v1/roles/{role_id}}.
+     *
+     * @param roleId the {@code role_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<Role> retrieveRole(final UUID roleId) {
+        return retrieveRole(roleId, RequestOptions.none());
+    }
+
+    /**
+     * {@code GET /api/v1/roles/{role_id}}.
+     *
+     * @param roleId the {@code role_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Role> retrieveRole(
+            final UUID roleId, final RequestOptions requestOptions) {
+        return sync.exchangeRetrieveRole(roleId, requestOptions).sendAsync();
+    }
+
+    /**
+     * {@code PUT /api/v1/roles/{role_id}}.
+     *
+     * @param roleId the {@code role_id} path parameter
+     * @param updateRoleRequestBody the request body
+     * @return the response body, once received
+     */
+    public CompletableFuture<Role> updateRole(
+            final UUID roleId, final UpdateRoleRequestBody updateRoleRequestBody) {
+        return updateRole(roleId, updateRoleRequestBody, RequestOptions.none());
+    }
+
+    /**
+     * {@code PUT /api/v1/roles/{role_id}}.
+     *
+     * @param roleId the {@code role_id} path parameter
+     * @param updateRoleRequestBody the request body
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Role> updateRole(
+            final UUID roleId,
+            final UpdateRoleRequestBody updateRoleRequestBody,
+            final RequestOptions requestOptions) {
+        return sync.exchangeUpdateRole(roleId, updateRoleRequestBody, requestOptions).sendAsync();
+    }
+
+    /**
+     * {@code DELETE /api/v1/roles/{role_id}}.
+     *
+     * @param roleId the {@code role_id} path parameter
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deleteRole(final UUID roleId) {
+        return deleteRole(roleId, RequestOptions.none());
+    }
+
+    /**
+     * {@code DELETE /api/v1/roles/{role_id}}.
+     *
+     * @param roleId the {@code role_id} path parameter
+     * @param requestOptions headers, timeout and retries of this call
+     * @return the response body, once received
+     */
+    public CompletableFuture<Void> deleteRole(
+            final UUID roleId, final RequestOptions requestOptions) {
+        return sync.exchangeDeleteRole(roleId, requestOptions).sendAsync();
     }
 
     /**
@@ -2292,6 +2624,190 @@ public final class AuthorizationAsync {
         }
 
         /**
+         * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/roles}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<Role>>> listOrganizationUserRoles(
+                final UUID userId, final UUID organizationId) {
+            return listOrganizationUserRoles(userId, organizationId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/organizations/{organization_id}/users/{user_id}/roles}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<List<Role>>> listOrganizationUserRoles(
+                final UUID userId, final UUID organizationId, final RequestOptions requestOptions) {
+            return sync.exchangeListOrganizationUserRoles(userId, organizationId, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> updateOrganizationUserRole(
+                final UUID userId, final UUID roleId, final UUID organizationId) {
+            return updateOrganizationUserRole(
+                    userId,
+                    roleId,
+                    organizationId,
+                    AuthorizationUpdateOrganizationUserRoleOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> updateOrganizationUserRole(
+                final UUID userId,
+                final UUID roleId,
+                final UUID organizationId,
+                final AuthorizationUpdateOrganizationUserRoleOptions options) {
+            return updateOrganizationUserRole(
+                    userId, roleId, organizationId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> updateOrganizationUserRole(
+                final UUID userId,
+                final UUID roleId,
+                final UUID organizationId,
+                final RequestOptions requestOptions) {
+            return updateOrganizationUserRole(
+                    userId,
+                    roleId,
+                    organizationId,
+                    AuthorizationUpdateOrganizationUserRoleOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> updateOrganizationUserRole(
+                final UUID userId,
+                final UUID roleId,
+                final UUID organizationId,
+                final AuthorizationUpdateOrganizationUserRoleOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeUpdateOrganizationUserRole(
+                            userId, roleId, organizationId, options, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deleteOrganizationUserRole(
+                final UUID userId, final UUID roleId, final UUID organizationId) {
+            return deleteOrganizationUserRole(
+                    userId,
+                    roleId,
+                    organizationId,
+                    AuthorizationDeleteOrganizationUserRoleOptions.none(),
+                    RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deleteOrganizationUserRole(
+                final UUID userId,
+                final UUID roleId,
+                final UUID organizationId,
+                final AuthorizationDeleteOrganizationUserRoleOptions options) {
+            return deleteOrganizationUserRole(
+                    userId, roleId, organizationId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deleteOrganizationUserRole(
+                final UUID userId,
+                final UUID roleId,
+                final UUID organizationId,
+                final RequestOptions requestOptions) {
+            return deleteOrganizationUserRole(
+                    userId,
+                    roleId,
+                    organizationId,
+                    AuthorizationDeleteOrganizationUserRoleOptions.none(),
+                    requestOptions);
+        }
+
+        /**
+         * {@code DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}}.
+         *
+         * @param userId the {@code user_id} path parameter
+         * @param roleId the {@code role_id} path parameter
+         * @param organizationId the {@code organization_id} path parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deleteOrganizationUserRole(
+                final UUID userId,
+                final UUID roleId,
+                final UUID organizationId,
+                final AuthorizationDeleteOrganizationUserRoleOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeDeleteOrganizationUserRole(
+                            userId, roleId, organizationId, options, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
          * {@code GET /api/v1/permissions}.
          *
          * @return the status, headers and body, once received
@@ -2329,6 +2845,153 @@ public final class AuthorizationAsync {
         public CompletableFuture<ApiResponse<List<ResourceFamily>>> listResourceFamilies(
                 final RequestOptions requestOptions) {
             return sync.exchangeListResourceFamilies(requestOptions).sendRawAsync();
+        }
+
+        /**
+         * {@code GET /api/v1/roles}.
+         *
+         * @param organizationId the {@code organization_id} required parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ListRolesResponseData>> listRoles(
+                final UUID organizationId) {
+            return listRoles(
+                    organizationId, AuthorizationListRolesOptions.none(), RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/roles}.
+         *
+         * @param organizationId the {@code organization_id} required parameter
+         * @param options the optional parameters
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ListRolesResponseData>> listRoles(
+                final UUID organizationId, final AuthorizationListRolesOptions options) {
+            return listRoles(organizationId, options, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/roles}.
+         *
+         * @param organizationId the {@code organization_id} required parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ListRolesResponseData>> listRoles(
+                final UUID organizationId, final RequestOptions requestOptions) {
+            return listRoles(organizationId, AuthorizationListRolesOptions.none(), requestOptions);
+        }
+
+        /**
+         * {@code GET /api/v1/roles}.
+         *
+         * @param organizationId the {@code organization_id} required parameter
+         * @param options the optional parameters
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<ListRolesResponseData>> listRoles(
+                final UUID organizationId,
+                final AuthorizationListRolesOptions options,
+                final RequestOptions requestOptions) {
+            return sync.exchangeListRoles(organizationId, options, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * {@code POST /api/v1/roles}.
+         *
+         * @param createRoleRequestBody the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Role>> createRole(
+                final CreateRoleRequestBody createRoleRequestBody) {
+            return createRole(createRoleRequestBody, RequestOptions.none());
+        }
+
+        /**
+         * {@code POST /api/v1/roles}.
+         *
+         * @param createRoleRequestBody the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Role>> createRole(
+                final CreateRoleRequestBody createRoleRequestBody,
+                final RequestOptions requestOptions) {
+            return sync.exchangeCreateRole(createRoleRequestBody, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * {@code GET /api/v1/roles/{role_id}}.
+         *
+         * @param roleId the {@code role_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Role>> retrieveRole(final UUID roleId) {
+            return retrieveRole(roleId, RequestOptions.none());
+        }
+
+        /**
+         * {@code GET /api/v1/roles/{role_id}}.
+         *
+         * @param roleId the {@code role_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Role>> retrieveRole(
+                final UUID roleId, final RequestOptions requestOptions) {
+            return sync.exchangeRetrieveRole(roleId, requestOptions).sendRawAsync();
+        }
+
+        /**
+         * {@code PUT /api/v1/roles/{role_id}}.
+         *
+         * @param roleId the {@code role_id} path parameter
+         * @param updateRoleRequestBody the request body
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Role>> updateRole(
+                final UUID roleId, final UpdateRoleRequestBody updateRoleRequestBody) {
+            return updateRole(roleId, updateRoleRequestBody, RequestOptions.none());
+        }
+
+        /**
+         * {@code PUT /api/v1/roles/{role_id}}.
+         *
+         * @param roleId the {@code role_id} path parameter
+         * @param updateRoleRequestBody the request body
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Role>> updateRole(
+                final UUID roleId,
+                final UpdateRoleRequestBody updateRoleRequestBody,
+                final RequestOptions requestOptions) {
+            return sync.exchangeUpdateRole(roleId, updateRoleRequestBody, requestOptions)
+                    .sendRawAsync();
+        }
+
+        /**
+         * {@code DELETE /api/v1/roles/{role_id}}.
+         *
+         * @param roleId the {@code role_id} path parameter
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deleteRole(final UUID roleId) {
+            return deleteRole(roleId, RequestOptions.none());
+        }
+
+        /**
+         * {@code DELETE /api/v1/roles/{role_id}}.
+         *
+         * @param roleId the {@code role_id} path parameter
+         * @param requestOptions headers, timeout and retries of this call
+         * @return the status, headers and body, once received
+         */
+        public CompletableFuture<ApiResponse<Void>> deleteRole(
+                final UUID roleId, final RequestOptions requestOptions) {
+            return sync.exchangeDeleteRole(roleId, requestOptions).sendRawAsync();
         }
 
         /**

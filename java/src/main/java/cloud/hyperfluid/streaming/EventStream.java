@@ -2,6 +2,10 @@
 package cloud.hyperfluid.streaming;
 
 import cloud.hyperfluid.exceptions.ApiConnectionException;
+import cloud.hyperfluid.exceptions.ApiException;
+import cloud.hyperfluid.internal.Utils;
+
+import com.fasterxml.jackson.databind.JsonNode;
 
 import okhttp3.Response;
 
@@ -12,6 +16,7 @@ import java.time.Duration;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
@@ -21,12 +26,17 @@ import java.util.stream.StreamSupport;
  * with {@link #lastEvent()} giving the event behind the last item; untyped ones yield the {@link
  * SseEvent}s. Read errors are thrown as {@link ApiConnectionException}.
  *
+ * <p>In a typed stream, an {@code error} event, or one whose data is an object with an {@code
+ * error} that the item type does not declare, is thrown as an {@link ApiException} holding that
+ * data; {@code ping} and {@code keepalive} events are skipped.
+ *
  * @param <T> the type of the items
  */
 public final class EventStream<T> implements Iterable<T>, AutoCloseable {
     private final Response response;
     private final BufferedSource source;
     private final Function<SseEvent, T> decode;
+    private final Predicate<? super T> declaresError;
     private final boolean typed;
     private final StringBuilder line = new StringBuilder();
     private final StringBuilder data = new StringBuilder();
@@ -37,6 +47,7 @@ public final class EventStream<T> implements Iterable<T>, AutoCloseable {
     private boolean started;
     private boolean done;
     private SseEvent next;
+    private T item;
     private SseEvent last;
 
     /**
@@ -46,7 +57,7 @@ public final class EventStream<T> implements Iterable<T>, AutoCloseable {
      * @return the stream
      */
     public static EventStream<SseEvent> raw(Response response) {
-        return new EventStream<>(response, event -> event, false);
+        return new EventStream<>(response, event -> event, event -> true, false);
     }
 
     /**
@@ -55,16 +66,23 @@ public final class EventStream<T> implements Iterable<T>, AutoCloseable {
      * @param <T> the type of the items
      * @param response the open response
      * @param decode decodes the data of an event
+     * @param declaresError whether an item has an {@code error} property of its own
      * @return the stream
      */
-    public static <T> EventStream<T> typed(Response response, Function<SseEvent, T> decode) {
-        return new EventStream<>(response, decode, true);
+    public static <T> EventStream<T> typed(
+            Response response, Function<SseEvent, T> decode, Predicate<? super T> declaresError) {
+        return new EventStream<>(response, decode, declaresError, true);
     }
 
-    private EventStream(Response response, Function<SseEvent, T> decode, boolean typed) {
+    private EventStream(
+            Response response,
+            Function<SseEvent, T> decode,
+            Predicate<? super T> declaresError,
+            boolean typed) {
         this.response = response;
         this.source = response.body().source();
         this.decode = decode;
+        this.declaresError = declaresError;
         this.typed = typed;
     }
 
@@ -105,16 +123,18 @@ public final class EventStream<T> implements Iterable<T>, AutoCloseable {
         return new Iterator<>() {
             @Override
             public boolean hasNext() {
-                try {
-                    while (next == null && !done && !source.exhausted()) {
-                        next = push(source.readUtf8CodePoint());
-                        if (next != null && typed && next.data().equals("[DONE]")) {
-                            next = null;
-                            done = true;
-                        }
+                while (next == null && !done) {
+                    SseEvent event = read();
+                    if (event == null || (typed && event.data().equals("[DONE]"))) {
+                        done = true;
+                    } else if (!typed) {
+                        item = decode.apply(event);
+                        next = event;
+                    } else if (!(event.event().equals("ping")
+                            || event.event().equals("keepalive"))) {
+                        item = decodeTyped(event);
+                        next = event;
                     }
-                } catch (IOException e) {
-                    throw new ApiConnectionException(e);
                 }
                 return next != null;
             }
@@ -126,9 +146,60 @@ public final class EventStream<T> implements Iterable<T>, AutoCloseable {
                 }
                 last = next;
                 next = null;
-                return decode.apply(last);
+                return item;
             }
         };
+    }
+
+    private SseEvent read() {
+        try {
+            while (!source.exhausted()) {
+                SseEvent event = push(source.readUtf8CodePoint());
+                if (event != null) {
+                    return event;
+                }
+            }
+            return null;
+        } catch (IOException e) {
+            throw new ApiConnectionException(e);
+        }
+    }
+
+    private T decodeTyped(SseEvent event) {
+        JsonNode data = event.data().contains("\"error\"") ? Utils.jsonOrNull(event.data()) : null;
+        boolean reportsError = data != null && data.hasNonNull("error");
+        if (event.event().equals("error")) {
+            throw apiError(event, data != null ? data : Utils.jsonOrNull(event.data()));
+        }
+        T value;
+        try {
+            value = decode.apply(event);
+        } catch (RuntimeException e) {
+            if (reportsError) {
+                throw apiError(event, data);
+            }
+            throw e;
+        }
+        if (reportsError && !declaresError.test(value)) {
+            throw apiError(event, data);
+        }
+        return value;
+    }
+
+    private ApiException apiError(SseEvent event, JsonNode data) {
+        done = true;
+        close();
+        String message = Utils.errorMessage(data);
+        return new ApiException(
+                response.request().method()
+                        + " "
+                        + response.request().url().encodedPath()
+                        + " streamed an error: "
+                        + (message != null ? message : event.data()),
+                response.code(),
+                response.headers(),
+                event.data(),
+                data);
     }
 
     private SseEvent push(int codePoint) {

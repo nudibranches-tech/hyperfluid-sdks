@@ -15,7 +15,7 @@ class ServiceLinksTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"links\":[{\"consumer\":{\"kind\":\"Trino\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":123456789,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"Trino\",\"name\":\"sample\"}}],\"services\":[{\"exposed\":false,\"kind\":\"Trino\",\"name\":\"sample\"}]}");
+                        "{\"links\":[{\"consumer\":{\"kind\":\"ContainerApp\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":123456789,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"Airflow\",\"name\":\"sample\"}}],\"services\":[{\"exposed\":false,\"kind\":\"ContainerApp\",\"name\":\"sample\"}]}");
         mock.client
                 .serviceLinks()
                 .retrieveOrganizationHarborEnvironmentMap(
@@ -33,7 +33,7 @@ class ServiceLinksTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "[{\"consumer\":{\"kind\":\"Trino\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"Kafka\",\"name\":\"sample\"}}]");
+                        "[{\"consumer\":{\"kind\":\"ContainerApp\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"Trino\",\"name\":\"sample\"}}]");
         mock.client
                 .serviceLinks()
                 .list(
@@ -51,7 +51,7 @@ class ServiceLinksTest {
                 new PerseidMock(
                         200,
                         "application/json",
-                        "{\"consumer\":{\"kind\":\"Trino\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"Kafka\",\"name\":\"sample\"}}");
+                        "{\"consumer\":{\"kind\":\"ContainerApp\",\"name\":\"sample\"},\"harbor\":{\"name\":\"sample\"},\"name\":\"sample\",\"ports\":[{\"port\":-2147483648,\"protocol\":\"sample\"}],\"ready\":false,\"target\":{\"kind\":\"Trino\",\"name\":\"sample\"}}");
         mock.client
                 .serviceLinks()
                 .create(
@@ -59,7 +59,7 @@ class ServiceLinksTest {
                         java.util.UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"),
                         PerseidMock.decode(
                                 cloud.hyperfluid.models.CreateServiceLinkRequestBody.class,
-                                "{\"consumer\":{\"kind\":\"Trino\",\"name\":\"sample\"},\"target\":{\"kind\":\"Airflow\",\"name\":\"sample\"}}"));
+                                "{\"consumer\":{\"kind\":\"ContainerApp\",\"name\":\"sample\"},\"target\":{\"kind\":\"Trino\",\"name\":\"sample\"}}"));
         assertEquals(
                 List.of(
                         "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/service-links"),

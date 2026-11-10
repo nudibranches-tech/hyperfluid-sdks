@@ -190,7 +190,8 @@ public final class IcebergOptimizeRun {
     }
 
     /**
-     * The {@code error_details} property.
+     * Errors the runner reported. Always <code>null</code> in the history list; read the run itself
+     * (<code>GET …/optimize/runs/{run_id}</code>) for it.
      *
      * @return the value, empty when unset
      */
@@ -229,7 +230,7 @@ public final class IcebergOptimizeRun {
     /**
      * Raw log lines the runner reported, newest last. The pod's full output lives in the log store
      * and is read through the run's <code>/logs</code> route; this is the summary the runner chose
-     * to persist.
+     * to persist. Always <code>null</code> in the history list; read the run itself for it.
      *
      * @return the value, empty when unset or null
      */
@@ -293,7 +294,8 @@ public final class IcebergOptimizeRun {
     }
 
     /**
-     * Per-table results — see [<code>OptimizeTableResult</code>].
+     * Per-table results — see [<code>OptimizeTableResult</code>]. Always <code>null</code> in the
+     * history list; read the run itself for it.
      *
      * @return the value, empty when unset
      */
@@ -517,7 +519,8 @@ public final class IcebergOptimizeRun {
         }
 
         /**
-         * The {@code error_details} property.
+         * Errors the runner reported. Always <code>null</code> in the history list; read the run
+         * itself (<code>GET …/optimize/runs/{run_id}</code>) for it.
          *
          * @param errorDetails the value
          * @return this builder
@@ -564,7 +567,8 @@ public final class IcebergOptimizeRun {
         /**
          * Raw log lines the runner reported, newest last. The pod's full output lives in the log
          * store and is read through the run's <code>/logs</code> route; this is the summary the
-         * runner chose to persist.
+         * runner chose to persist. Always <code>null</code> in the history list; read the run
+         * itself for it.
          *
          * @param logOutput the value, null to send an explicit {@code null}
          * @return this builder
@@ -642,7 +646,8 @@ public final class IcebergOptimizeRun {
         }
 
         /**
-         * Per-table results — see [<code>OptimizeTableResult</code>].
+         * Per-table results — see [<code>OptimizeTableResult</code>]. Always <code>null</code> in
+         * the history list; read the run itself for it.
          *
          * @param tableResults the value
          * @return this builder

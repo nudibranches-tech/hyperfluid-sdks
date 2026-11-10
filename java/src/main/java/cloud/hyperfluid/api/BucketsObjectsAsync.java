@@ -5,6 +5,7 @@ import cloud.hyperfluid.ApiResponse;
 import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.models.BucketObjectListing;
 import cloud.hyperfluid.models.DeletePrefixResult;
+import cloud.hyperfluid.streaming.BinaryResponse;
 import cloud.hyperfluid.streaming.Upload;
 
 import java.util.UUID;
@@ -128,9 +129,9 @@ public final class BucketsObjectsAsync {
      * @param harborId the {@code harbor_id} path parameter
      * @param bucketName the {@code bucket_name} path parameter
      * @param key the {@code key} required parameter
-     * @return the response body, once received
+     * @return the response body, streamed as it arrives: close it, once received
      */
-    public CompletableFuture<byte[]> download(
+    public CompletableFuture<BinaryResponse> download(
             final UUID harborId, final String bucketName, final String key) {
         return download(harborId, bucketName, key, RequestOptions.none());
     }
@@ -142,9 +143,9 @@ public final class BucketsObjectsAsync {
      * @param bucketName the {@code bucket_name} path parameter
      * @param key the {@code key} required parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body, once received
+     * @return the response body, streamed as it arrives: close it, once received
      */
-    public CompletableFuture<byte[]> download(
+    public CompletableFuture<BinaryResponse> download(
             final UUID harborId,
             final String bucketName,
             final String key,
@@ -315,7 +316,7 @@ public final class BucketsObjectsAsync {
          * @param key the {@code key} required parameter
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<byte[]>> download(
+        public CompletableFuture<ApiResponse<BinaryResponse>> download(
                 final UUID harborId, final String bucketName, final String key) {
             return download(harborId, bucketName, key, RequestOptions.none());
         }
@@ -329,7 +330,7 @@ public final class BucketsObjectsAsync {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body, once received
          */
-        public CompletableFuture<ApiResponse<byte[]>> download(
+        public CompletableFuture<ApiResponse<BinaryResponse>> download(
                 final UUID harborId,
                 final String bucketName,
                 final String key,

@@ -12,6 +12,7 @@ import cloud.hyperfluid.models.AtlasManifest;
 import cloud.hyperfluid.models.AtlasSearchRequest;
 import cloud.hyperfluid.models.AtlasSearchResponse;
 import cloud.hyperfluid.models.AtlasWorkspace;
+import cloud.hyperfluid.streaming.BinaryResponse;
 
 import okhttp3.HttpUrl;
 
@@ -162,9 +163,10 @@ public final class Atlas {
      *
      * @param organizationId the {@code organization_id} path parameter
      * @param assetId the {@code asset_id} path parameter
-     * @return the response body
+     * @return the response body, streamed as it arrives: close it
      */
-    public byte[] retrieveOrganizationDocAsset(final UUID organizationId, final String assetId) {
+    public BinaryResponse retrieveOrganizationDocAsset(
+            final UUID organizationId, final String assetId) {
         return retrieveOrganizationDocAsset(organizationId, assetId, RequestOptions.none());
     }
 
@@ -174,14 +176,14 @@ public final class Atlas {
      * @param organizationId the {@code organization_id} path parameter
      * @param assetId the {@code asset_id} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the response body, streamed as it arrives: close it
      */
-    public byte[] retrieveOrganizationDocAsset(
+    public BinaryResponse retrieveOrganizationDocAsset(
             final UUID organizationId, final String assetId, final RequestOptions requestOptions) {
         return exchangeRetrieveOrganizationDocAsset(organizationId, assetId, requestOptions).send();
     }
 
-    HyperfluidHttpClient.Exchange<byte[]> exchangeRetrieveOrganizationDocAsset(
+    HyperfluidHttpClient.Exchange<BinaryResponse> exchangeRetrieveOrganizationDocAsset(
             final UUID organizationId, final String assetId, final RequestOptions requestOptions) {
         Objects.requireNonNull(organizationId, "organization_id");
         Objects.requireNonNull(assetId, "asset_id");
@@ -202,7 +204,7 @@ public final class Atlas {
         return client.call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404")
                 .options(requestOptions)
-                .returningBytes();
+                .returningBinary();
     }
 
     /**
@@ -534,7 +536,7 @@ public final class Atlas {
          * @param assetId the {@code asset_id} path parameter
          * @return the status, headers and body
          */
-        public ApiResponse<byte[]> retrieveOrganizationDocAsset(
+        public ApiResponse<BinaryResponse> retrieveOrganizationDocAsset(
                 final UUID organizationId, final String assetId) {
             return retrieveOrganizationDocAsset(organizationId, assetId, RequestOptions.none());
         }
@@ -547,7 +549,7 @@ public final class Atlas {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<byte[]> retrieveOrganizationDocAsset(
+        public ApiResponse<BinaryResponse> retrieveOrganizationDocAsset(
                 final UUID organizationId,
                 final String assetId,
                 final RequestOptions requestOptions) {

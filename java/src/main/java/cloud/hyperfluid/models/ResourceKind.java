@@ -46,6 +46,10 @@ public final class ResourceKind implements ToQueryParam {
     public static final ResourceKind HF_KEY_VALUE_CACHE =
             new ResourceKind("hf_key_value_cache", Value.HF_KEY_VALUE_CACHE);
 
+    /** The value {@code "hf_rabbitmq"}. */
+    public static final ResourceKind HF_RABBITMQ =
+            new ResourceKind("hf_rabbitmq", Value.HF_RABBITMQ);
+
     /** The value {@code "dev_workstation"}. */
     public static final ResourceKind DEV_WORKSTATION =
             new ResourceKind("dev_workstation", Value.DEV_WORKSTATION);
@@ -66,6 +70,7 @@ public final class ResourceKind implements ToQueryParam {
                     Map.entry("trino", TRINO),
                     Map.entry("kafka", KAFKA),
                     Map.entry("hf_key_value_cache", HF_KEY_VALUE_CACHE),
+                    Map.entry("hf_rabbitmq", HF_RABBITMQ),
                     Map.entry("dev_workstation", DEV_WORKSTATION),
                     Map.entry("github_runner_pool", GITHUB_RUNNER_POOL),
                     Map.entry("scheduled_query", SCHEDULED_QUERY));
@@ -167,6 +172,8 @@ public final class ResourceKind implements ToQueryParam {
         KAFKA,
         /** The {@code HF_KEY_VALUE_CACHE} constant. */
         HF_KEY_VALUE_CACHE,
+        /** The {@code HF_RABBITMQ} constant. */
+        HF_RABBITMQ,
         /** The {@code DEV_WORKSTATION} constant. */
         DEV_WORKSTATION,
         /** The {@code GITHUB_RUNNER_POOL} constant. */
@@ -189,6 +196,8 @@ public final class ResourceKind implements ToQueryParam {
         KAFKA,
         /** The {@code HF_KEY_VALUE_CACHE} constant. */
         HF_KEY_VALUE_CACHE,
+        /** The {@code HF_RABBITMQ} constant. */
+        HF_RABBITMQ,
         /** The {@code DEV_WORKSTATION} constant. */
         DEV_WORKSTATION,
         /** The {@code GITHUB_RUNNER_POOL} constant. */

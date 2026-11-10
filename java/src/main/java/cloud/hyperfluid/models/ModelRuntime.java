@@ -26,11 +26,15 @@ public final class ModelRuntime implements ToQueryParam {
     /** The value {@code "external"}. */
     public static final ModelRuntime EXTERNAL = new ModelRuntime("external", Value.EXTERNAL);
 
+    /** The value {@code "encoder"}. */
+    public static final ModelRuntime ENCODER = new ModelRuntime("encoder", Value.ENCODER);
+
     private static final Map<String, ModelRuntime> constants =
             Map.ofEntries(
                     Map.entry("vllm", VLLM),
                     Map.entry("tgi", TGI),
-                    Map.entry("external", EXTERNAL));
+                    Map.entry("external", EXTERNAL),
+                    Map.entry("encoder", ENCODER));
 
     private final String value;
     private final Value variant;
@@ -122,7 +126,9 @@ public final class ModelRuntime implements ToQueryParam {
         /** The {@code TGI} constant. */
         TGI,
         /** The {@code EXTERNAL} constant. */
-        EXTERNAL
+        EXTERNAL,
+        /** The {@code ENCODER} constant. */
+        ENCODER
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -133,6 +139,8 @@ public final class ModelRuntime implements ToQueryParam {
         TGI,
         /** The {@code EXTERNAL} constant. */
         EXTERNAL,
+        /** The {@code ENCODER} constant. */
+        ENCODER,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

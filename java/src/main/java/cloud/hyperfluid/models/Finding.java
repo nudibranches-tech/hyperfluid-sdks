@@ -13,13 +13,25 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 
+import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
-/** Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}. */
+/**
+ * One compacted finding — the shape both <code>compact_findings</code> callers (the console's
+ * <code>WorkloadVulnerability</code> DTO, and any future consumer) mirror.
+ *
+ * <p>The scoring fields (ADR-0055 §1) are optional on the wire: rows written before they existed,
+ * and scanners that do not report them, read back as <code>None</code>/empty rather than failing to
+ * deserialize.
+ *
+ * <p>Immutable: build one with {@link #builder()}, change a copy with {@link #toBuilder()}.
+ */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonAutoDetect(
@@ -27,6 +39,25 @@ import java.util.Optional;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class Finding {
+    @JsonProperty("cvss_score")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Double> cvssScore = JsonField.missing();
+
+    @JsonProperty("cvss_vector")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> cvssVector = JsonField.missing();
+
+    @JsonProperty("cwe_ids")
+    private List<String> cweIds;
+
+    @JsonProperty("description")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> description = JsonField.missing();
+
+    @JsonProperty("epss")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<Double> epss = JsonField.missing();
+
     @JsonProperty("fixed_version")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> fixedVersion = JsonField.missing();
@@ -37,12 +68,19 @@ public final class Finding {
     @JsonProperty("installed_version")
     private String installedVersion;
 
+    @JsonProperty("kev")
+    private Boolean kev;
+
     @JsonProperty("pkg_name")
     private String pkgName;
 
     @JsonProperty("primary_url")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> primaryUrl = JsonField.missing();
+
+    @JsonProperty("published_at")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<OffsetDateTime> publishedAt = JsonField.missing();
 
     @JsonProperty("severity")
     private String severity;
@@ -59,11 +97,18 @@ public final class Finding {
     private Finding() {}
 
     private Finding(Builder builder) {
+        this.cvssScore = builder.cvssScore;
+        this.cvssVector = builder.cvssVector;
+        this.cweIds = Utils.copyList(builder.cweIds);
+        this.description = builder.description;
+        this.epss = builder.epss;
         this.fixedVersion = builder.fixedVersion;
         this.id = builder.id;
         this.installedVersion = builder.installedVersion;
+        this.kev = builder.kev;
         this.pkgName = builder.pkgName;
         this.primaryUrl = builder.primaryUrl;
+        this.publishedAt = builder.publishedAt;
         this.severity = builder.severity;
         this.target = builder.target;
         this.title = builder.title;
@@ -86,16 +131,69 @@ public final class Finding {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.cvssScore = cvssScore;
+        builder.cvssVector = cvssVector;
+        builder.cweIds = Utils.mutableList(cweIds);
+        builder.description = description;
+        builder.epss = epss;
         builder.fixedVersion = fixedVersion;
         builder.id = id;
         builder.installedVersion = installedVersion;
+        builder.kev = kev;
         builder.pkgName = pkgName;
         builder.primaryUrl = primaryUrl;
+        builder.publishedAt = publishedAt;
         builder.severity = severity;
         builder.target = target;
         builder.title = title;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * Highest relevant CVSS base score (v4 or v3), see [<code>crate::workload_security::scan_report
+     * </code>] for the source order.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Double> cvssScore() {
+        return cvssScore.asOptional();
+    }
+
+    /**
+     * The vector that score came from, e.g. <code>CVSS:3.1/AV:N/AC:L/PR:N/…</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> cvssVector() {
+        return cvssVector.asOptional();
+    }
+
+    /**
+     * <code>CWE-&lt;n&gt;</code> identifiers, as the scanner reports them.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<List<String>> cweIds() {
+        return Optional.ofNullable(cweIds);
+    }
+
+    /**
+     * Longer free text, kept short: the RCE classifier reads it when there is no CWE (Grype).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> description() {
+        return description.asOptional();
+    }
+
+    /**
+     * FIRST EPSS probability, when the scanner reports one (Grype).
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<Double> epss() {
+        return epss.asOptional();
     }
 
     /**
@@ -108,7 +206,7 @@ public final class Finding {
     }
 
     /**
-     * The {@code id} property.
+     * <code>VulnerabilityID</code>, e.g. <code>CVE-2024-12345</code>.
      *
      * @return the value, never null
      */
@@ -123,6 +221,16 @@ public final class Finding {
      */
     public String installedVersion() {
         return Utils.required(installedVersion, "installed_version");
+    }
+
+    /**
+     * Known exploited, when the scanner itself says so (Grype). The console also joins its own CISA
+     * KEV copy at evaluation time.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> kev() {
+        return Optional.ofNullable(kev);
     }
 
     /**
@@ -144,7 +252,16 @@ public final class Finding {
     }
 
     /**
-     * The {@code severity} property.
+     * The {@code published_at} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<OffsetDateTime> publishedAt() {
+        return publishedAt.asOptional();
+    }
+
+    /**
+     * Canonical UPPERCASE severity token.
      *
      * @return the value, never null
      */
@@ -153,7 +270,8 @@ public final class Finding {
     }
 
     /**
-     * The {@code target} property.
+     * The scanned <code>Target</code> (e.g. the layer or lockfile) this finding came from — the
+     * enclosing <code>Results[]</code> entry's <code>Target</code>, not per-finding.
      *
      * @return the value, never null
      */
@@ -198,11 +316,18 @@ public final class Finding {
             return false;
         }
         Finding that = (Finding) o;
-        return Objects.equals(fixedVersion, that.fixedVersion)
+        return Objects.equals(cvssScore, that.cvssScore)
+                && Objects.equals(cvssVector, that.cvssVector)
+                && Objects.equals(cweIds, that.cweIds)
+                && Objects.equals(description, that.description)
+                && Objects.equals(epss, that.epss)
+                && Objects.equals(fixedVersion, that.fixedVersion)
                 && Objects.equals(id, that.id)
                 && Objects.equals(installedVersion, that.installedVersion)
+                && Objects.equals(kev, that.kev)
                 && Objects.equals(pkgName, that.pkgName)
                 && Objects.equals(primaryUrl, that.primaryUrl)
+                && Objects.equals(publishedAt, that.publishedAt)
                 && Objects.equals(severity, that.severity)
                 && Objects.equals(target, that.target)
                 && Objects.equals(title, that.title)
@@ -212,11 +337,18 @@ public final class Finding {
     @Override
     public int hashCode() {
         return Objects.hash(
+                cvssScore,
+                cvssVector,
+                cweIds,
+                description,
+                epss,
                 fixedVersion,
                 id,
                 installedVersion,
+                kev,
                 pkgName,
                 primaryUrl,
+                publishedAt,
                 severity,
                 target,
                 title,
@@ -226,16 +358,30 @@ public final class Finding {
     @Override
     public String toString() {
         return "Finding{"
-                + "fixedVersion="
+                + "cvssScore="
+                + cvssScore
+                + ", cvssVector="
+                + cvssVector
+                + ", cweIds="
+                + cweIds
+                + ", description="
+                + description
+                + ", epss="
+                + epss
+                + ", fixedVersion="
                 + fixedVersion
                 + ", id="
                 + id
                 + ", installedVersion="
                 + installedVersion
+                + ", kev="
+                + kev
                 + ", pkgName="
                 + pkgName
                 + ", primaryUrl="
                 + primaryUrl
+                + ", publishedAt="
+                + publishedAt
                 + ", severity="
                 + severity
                 + ", target="
@@ -249,17 +395,94 @@ public final class Finding {
 
     /** Builds {@link Finding}. */
     public static final class Builder {
+        private JsonField<Double> cvssScore = JsonField.missing();
+        private JsonField<String> cvssVector = JsonField.missing();
+        private List<String> cweIds;
+        private JsonField<String> description = JsonField.missing();
+        private JsonField<Double> epss = JsonField.missing();
         private JsonField<String> fixedVersion = JsonField.missing();
         private String id;
         private String installedVersion;
+        private Boolean kev;
         private String pkgName;
         private JsonField<String> primaryUrl = JsonField.missing();
+        private JsonField<OffsetDateTime> publishedAt = JsonField.missing();
         private String severity;
         private String target;
         private JsonField<String> title = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * Highest relevant CVSS base score (v4 or v3), see [<code>
+         * crate::workload_security::scan_report</code>] for the source order.
+         *
+         * @param cvssScore the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cvssScore(Double cvssScore) {
+            this.cvssScore = JsonField.ofNullable(cvssScore);
+            return this;
+        }
+
+        /**
+         * The vector that score came from, e.g. <code>CVSS:3.1/AV:N/AC:L/PR:N/…</code>.
+         *
+         * @param cvssVector the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder cvssVector(String cvssVector) {
+            this.cvssVector = JsonField.ofNullable(cvssVector);
+            return this;
+        }
+
+        /**
+         * <code>CWE-&lt;n&gt;</code> identifiers, as the scanner reports them.
+         *
+         * @param cweIds the value
+         * @return this builder
+         */
+        public Builder cweIds(List<String> cweIds) {
+            this.cweIds = Utils.mutableList(cweIds);
+            return this;
+        }
+
+        /**
+         * Adds an item to {@code cwe_ids}.
+         *
+         * @param item the item
+         * @return this builder
+         */
+        public Builder addCweIdsItem(String item) {
+            if (this.cweIds == null) {
+                this.cweIds = new ArrayList<>();
+            }
+            this.cweIds.add(item);
+            return this;
+        }
+
+        /**
+         * Longer free text, kept short: the RCE classifier reads it when there is no CWE (Grype).
+         *
+         * @param description the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder description(String description) {
+            this.description = JsonField.ofNullable(description);
+            return this;
+        }
+
+        /**
+         * FIRST EPSS probability, when the scanner reports one (Grype).
+         *
+         * @param epss the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder epss(Double epss) {
+            this.epss = JsonField.ofNullable(epss);
+            return this;
+        }
 
         /**
          * The {@code fixed_version} property.
@@ -273,7 +496,7 @@ public final class Finding {
         }
 
         /**
-         * The {@code id} property.
+         * <code>VulnerabilityID</code>, e.g. <code>CVE-2024-12345</code>.
          *
          * @param id the value
          * @return this builder
@@ -291,6 +514,18 @@ public final class Finding {
          */
         public Builder installedVersion(String installedVersion) {
             this.installedVersion = installedVersion;
+            return this;
+        }
+
+        /**
+         * Known exploited, when the scanner itself says so (Grype). The console also joins its own
+         * CISA KEV copy at evaluation time.
+         *
+         * @param kev the value
+         * @return this builder
+         */
+        public Builder kev(Boolean kev) {
+            this.kev = kev;
             return this;
         }
 
@@ -317,7 +552,18 @@ public final class Finding {
         }
 
         /**
-         * The {@code severity} property.
+         * The {@code published_at} property.
+         *
+         * @param publishedAt the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder publishedAt(OffsetDateTime publishedAt) {
+            this.publishedAt = JsonField.ofNullable(publishedAt);
+            return this;
+        }
+
+        /**
+         * Canonical UPPERCASE severity token.
          *
          * @param severity the value
          * @return this builder
@@ -328,7 +574,8 @@ public final class Finding {
         }
 
         /**
-         * The {@code target} property.
+         * The scanned <code>Target</code> (e.g. the layer or lockfile) this finding came from — the
+         * enclosing <code>Results[]</code> entry's <code>Target</code>, not per-finding.
          *
          * @param target the value
          * @return this builder

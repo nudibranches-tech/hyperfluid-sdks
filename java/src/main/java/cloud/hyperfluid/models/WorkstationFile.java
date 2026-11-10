@@ -16,6 +16,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * One repo file surfaced by the read-only file finder. <code>path</code> is repo-relative (the
@@ -31,6 +32,9 @@ import java.util.Objects;
         isGetterVisibility = Visibility.NONE,
         setterVisibility = Visibility.NONE)
 public final class WorkstationFile {
+    @JsonProperty("is_dir")
+    private Boolean isDir;
+
     @JsonProperty("name")
     private String name;
 
@@ -42,6 +46,7 @@ public final class WorkstationFile {
     private WorkstationFile() {}
 
     private WorkstationFile(Builder builder) {
+        this.isDir = builder.isDir;
         this.name = builder.name;
         this.path = builder.path;
         this.additionalProperties.putAll(builder.additionalProperties);
@@ -63,10 +68,22 @@ public final class WorkstationFile {
      */
     public Builder toBuilder() {
         Builder builder = new Builder();
+        builder.isDir = isDir;
         builder.name = name;
         builder.path = path;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
+    }
+
+    /**
+     * True for an EMPTY folder. The tree infers every other folder from the file paths nested under
+     * it, so only a folder with nothing inside (just created from the tree, say) needs its own
+     * entry. Always false in search results.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<Boolean> isDir() {
+        return Optional.ofNullable(isDir);
     }
 
     /**
@@ -115,20 +132,23 @@ public final class WorkstationFile {
             return false;
         }
         WorkstationFile that = (WorkstationFile) o;
-        return Objects.equals(name, that.name)
+        return Objects.equals(isDir, that.isDir)
+                && Objects.equals(name, that.name)
                 && Objects.equals(path, that.path)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, path, additionalProperties);
+        return Objects.hash(isDir, name, path, additionalProperties);
     }
 
     @Override
     public String toString() {
         return "WorkstationFile{"
-                + "name="
+                + "isDir="
+                + isDir
+                + ", name="
                 + name
                 + ", path="
                 + path
@@ -139,11 +159,25 @@ public final class WorkstationFile {
 
     /** Builds {@link WorkstationFile}. */
     public static final class Builder {
+        private Boolean isDir;
         private String name;
         private String path;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
+
+        /**
+         * True for an EMPTY folder. The tree infers every other folder from the file paths nested
+         * under it, so only a folder with nothing inside (just created from the tree, say) needs
+         * its own entry. Always false in search results.
+         *
+         * @param isDir the value
+         * @return this builder
+         */
+        public Builder isDir(Boolean isDir) {
+            this.isDir = isDir;
+            return this;
+        }
 
         /**
          * Basename, e.g. <code>main.rs</code>.

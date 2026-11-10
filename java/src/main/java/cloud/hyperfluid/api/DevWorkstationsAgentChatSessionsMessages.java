@@ -7,6 +7,7 @@ import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.NormalizedMessage;
 import cloud.hyperfluid.models.PostMessageRequest;
+import cloud.hyperfluid.streaming.BinaryResponse;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -148,9 +149,9 @@ public final class DevWorkstationsAgentChatSessionsMessages {
      * @param sid the {@code sid} path parameter
      * @param mid the {@code mid} path parameter
      * @param pid the {@code pid} path parameter
-     * @return the response body
+     * @return the response body, streamed as it arrives: close it
      */
-    public byte[] retrievePartContent(
+    public BinaryResponse retrievePartContent(
             final UUID id, final String sid, final String mid, final String pid) {
         return retrievePartContent(id, sid, mid, pid, RequestOptions.none());
     }
@@ -164,9 +165,9 @@ public final class DevWorkstationsAgentChatSessionsMessages {
      * @param mid the {@code mid} path parameter
      * @param pid the {@code pid} path parameter
      * @param requestOptions headers, timeout and retries of this call
-     * @return the response body
+     * @return the response body, streamed as it arrives: close it
      */
-    public byte[] retrievePartContent(
+    public BinaryResponse retrievePartContent(
             final UUID id,
             final String sid,
             final String mid,
@@ -175,7 +176,7 @@ public final class DevWorkstationsAgentChatSessionsMessages {
         return exchangeRetrievePartContent(id, sid, mid, pid, requestOptions).send();
     }
 
-    HyperfluidHttpClient.Exchange<byte[]> exchangeRetrievePartContent(
+    HyperfluidHttpClient.Exchange<BinaryResponse> exchangeRetrievePartContent(
             final UUID id,
             final String sid,
             final String mid,
@@ -202,7 +203,7 @@ public final class DevWorkstationsAgentChatSessionsMessages {
         return client.call("GET", url)
                 .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "404", "502")
                 .options(requestOptions)
-                .returningBytes();
+                .returningBinary();
     }
 
     /** The operations, returning the status and headers along with the body. */
@@ -277,7 +278,7 @@ public final class DevWorkstationsAgentChatSessionsMessages {
          * @param pid the {@code pid} path parameter
          * @return the status, headers and body
          */
-        public ApiResponse<byte[]> retrievePartContent(
+        public ApiResponse<BinaryResponse> retrievePartContent(
                 final UUID id, final String sid, final String mid, final String pid) {
             return retrievePartContent(id, sid, mid, pid, RequestOptions.none());
         }
@@ -293,7 +294,7 @@ public final class DevWorkstationsAgentChatSessionsMessages {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<byte[]> retrievePartContent(
+        public ApiResponse<BinaryResponse> retrievePartContent(
                 final UUID id,
                 final String sid,
                 final String mid,

@@ -26,11 +26,15 @@ public final class ModelType implements ToQueryParam {
     /** The value {@code "ocr"}. */
     public static final ModelType OCR = new ModelType("ocr", Value.OCR);
 
+    /** The value {@code "decision"}. */
+    public static final ModelType DECISION = new ModelType("decision", Value.DECISION);
+
     private static final Map<String, ModelType> constants =
             Map.ofEntries(
                     Map.entry("generation", GENERATION),
                     Map.entry("embedding", EMBEDDING),
-                    Map.entry("ocr", OCR));
+                    Map.entry("ocr", OCR),
+                    Map.entry("decision", DECISION));
 
     private final String value;
     private final Value variant;
@@ -122,7 +126,9 @@ public final class ModelType implements ToQueryParam {
         /** The {@code EMBEDDING} constant. */
         EMBEDDING,
         /** The {@code OCR} constant. */
-        OCR
+        OCR,
+        /** The {@code DECISION} constant. */
+        DECISION
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -133,6 +139,8 @@ public final class ModelType implements ToQueryParam {
         EMBEDDING,
         /** The {@code OCR} constant. */
         OCR,
+        /** The {@code DECISION} constant. */
+        DECISION,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

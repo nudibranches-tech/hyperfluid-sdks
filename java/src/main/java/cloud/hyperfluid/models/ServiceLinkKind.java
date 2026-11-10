@@ -34,6 +34,10 @@ public final class ServiceLinkKind implements ToQueryParam {
     public static final ServiceLinkKind HF_KEY_VALUE_CACHE =
             new ServiceLinkKind("HfKeyValueCache", Value.HF_KEY_VALUE_CACHE);
 
+    /** The value {@code "HfRabbitMq"}. */
+    public static final ServiceLinkKind HF_RABBIT_MQ =
+            new ServiceLinkKind("HfRabbitMq", Value.HF_RABBIT_MQ);
+
     /** The value {@code "ManagedPostgreSQL"}. */
     public static final ServiceLinkKind MANAGED_POSTGRE_SQL =
             new ServiceLinkKind("ManagedPostgreSQL", Value.MANAGED_POSTGRE_SQL);
@@ -52,6 +56,7 @@ public final class ServiceLinkKind implements ToQueryParam {
                     Map.entry("Airflow", AIRFLOW),
                     Map.entry("ContainerApp", CONTAINER_APP),
                     Map.entry("HfKeyValueCache", HF_KEY_VALUE_CACHE),
+                    Map.entry("HfRabbitMq", HF_RABBIT_MQ),
                     Map.entry("ManagedPostgreSQL", MANAGED_POSTGRE_SQL),
                     Map.entry("Trino", TRINO),
                     Map.entry("Kafka", KAFKA),
@@ -148,6 +153,8 @@ public final class ServiceLinkKind implements ToQueryParam {
         CONTAINER_APP,
         /** The {@code HF_KEY_VALUE_CACHE} constant. */
         HF_KEY_VALUE_CACHE,
+        /** The {@code HF_RABBIT_MQ} constant. */
+        HF_RABBIT_MQ,
         /** The {@code MANAGED_POSTGRE_SQL} constant. */
         MANAGED_POSTGRE_SQL,
         /** The {@code TRINO} constant. */
@@ -166,6 +173,8 @@ public final class ServiceLinkKind implements ToQueryParam {
         CONTAINER_APP,
         /** The {@code HF_KEY_VALUE_CACHE} constant. */
         HF_KEY_VALUE_CACHE,
+        /** The {@code HF_RABBIT_MQ} constant. */
+        HF_RABBIT_MQ,
         /** The {@code MANAGED_POSTGRE_SQL} constant. */
         MANAGED_POSTGRE_SQL,
         /** The {@code TRINO} constant. */

@@ -49,6 +49,10 @@ public final class RefusalReason implements ToQueryParam {
     public static final RefusalReason AGENT_SCOPE =
             new RefusalReason("agent_scope", Value.AGENT_SCOPE);
 
+    /** The value {@code "agent_verdict"}. */
+    public static final RefusalReason AGENT_VERDICT =
+            new RefusalReason("agent_verdict", Value.AGENT_VERDICT);
+
     private static final Map<String, RefusalReason> constants =
             Map.ofEntries(
                     Map.entry("grant", GRANT),
@@ -59,7 +63,8 @@ public final class RefusalReason implements ToQueryParam {
                     Map.entry("office_hours", OFFICE_HOURS),
                     Map.entry("impersonation", IMPERSONATION),
                     Map.entry("maintenance", MAINTENANCE),
-                    Map.entry("agent_scope", AGENT_SCOPE));
+                    Map.entry("agent_scope", AGENT_SCOPE),
+                    Map.entry("agent_verdict", AGENT_VERDICT));
 
     private final String value;
     private final Value variant;
@@ -163,7 +168,9 @@ public final class RefusalReason implements ToQueryParam {
         /** The {@code MAINTENANCE} constant. */
         MAINTENANCE,
         /** The {@code AGENT_SCOPE} constant. */
-        AGENT_SCOPE
+        AGENT_SCOPE,
+        /** The {@code AGENT_VERDICT} constant. */
+        AGENT_VERDICT
     }
 
     /** The values this version of the SDK knows, and {@code _UNKNOWN} for the others. */
@@ -186,6 +193,8 @@ public final class RefusalReason implements ToQueryParam {
         MAINTENANCE,
         /** The {@code AGENT_SCOPE} constant. */
         AGENT_SCOPE,
+        /** The {@code AGENT_VERDICT} constant. */
+        AGENT_VERDICT,
         /** A value this version of the SDK does not know. */
         _UNKNOWN
     }

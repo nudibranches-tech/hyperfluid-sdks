@@ -137,7 +137,7 @@ public final class ModelServing {
                         .build();
         return client.call("POST", url)
                 .json(createModelServingRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "403", "409", "500")
+                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "409", "500")
                 .options(requestOptions)
                 .returning(ModelServingResponse.class);
     }

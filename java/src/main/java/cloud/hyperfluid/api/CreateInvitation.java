@@ -6,7 +6,7 @@ import cloud.hyperfluid.RequestOptions;
 import cloud.hyperfluid.internal.HyperfluidHttpClient;
 import cloud.hyperfluid.internal.Utils;
 import cloud.hyperfluid.models.CreateInvitationRequest;
-import cloud.hyperfluid.models.OrganizationInvitation;
+import cloud.hyperfluid.models.IssuedInvitation;
 
 import okhttp3.HttpUrl;
 
@@ -47,7 +47,7 @@ public final class CreateInvitation {
      * @param createInvitationRequest the request body
      * @return the response body
      */
-    public OrganizationInvitation createOrganizationInvitation(
+    public IssuedInvitation createOrganizationInvitation(
             final UUID organizationId, final CreateInvitationRequest createInvitationRequest) {
         return createOrganizationInvitation(
                 organizationId, createInvitationRequest, RequestOptions.none());
@@ -61,7 +61,7 @@ public final class CreateInvitation {
      * @param requestOptions headers, timeout and retries of this call
      * @return the response body
      */
-    public OrganizationInvitation createOrganizationInvitation(
+    public IssuedInvitation createOrganizationInvitation(
             final UUID organizationId,
             final CreateInvitationRequest createInvitationRequest,
             final RequestOptions requestOptions) {
@@ -70,7 +70,7 @@ public final class CreateInvitation {
                 .send();
     }
 
-    HyperfluidHttpClient.Exchange<OrganizationInvitation> exchangeCreateOrganizationInvitation(
+    HyperfluidHttpClient.Exchange<IssuedInvitation> exchangeCreateOrganizationInvitation(
             final UUID organizationId,
             final CreateInvitationRequest createInvitationRequest,
             final RequestOptions requestOptions) {
@@ -99,7 +99,7 @@ public final class CreateInvitation {
                         "409",
                         "500")
                 .options(requestOptions)
-                .returning(OrganizationInvitation.class);
+                .returning(IssuedInvitation.class);
     }
 
     /** The operations, returning the status and headers along with the body. */
@@ -113,7 +113,7 @@ public final class CreateInvitation {
          * @param createInvitationRequest the request body
          * @return the status, headers and body
          */
-        public ApiResponse<OrganizationInvitation> createOrganizationInvitation(
+        public ApiResponse<IssuedInvitation> createOrganizationInvitation(
                 final UUID organizationId, final CreateInvitationRequest createInvitationRequest) {
             return createOrganizationInvitation(
                     organizationId, createInvitationRequest, RequestOptions.none());
@@ -127,7 +127,7 @@ public final class CreateInvitation {
          * @param requestOptions headers, timeout and retries of this call
          * @return the status, headers and body
          */
-        public ApiResponse<OrganizationInvitation> createOrganizationInvitation(
+        public ApiResponse<IssuedInvitation> createOrganizationInvitation(
                 final UUID organizationId,
                 final CreateInvitationRequest createInvitationRequest,
                 final RequestOptions requestOptions) {
