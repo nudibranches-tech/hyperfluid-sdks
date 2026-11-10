@@ -3,6 +3,7 @@ spec = "openapi.json"
 source = { repo = "nudibranches-tech/hyperfluid", id = 813140093, target_id = 1405942192 }
 name = "Hyperfluid"
 sdks = ["rust", "typescript", "python", "go", "java", "csharp"]
+auto_merge = true
 
 [metadata]
 description = "Hyperfluid API client"
