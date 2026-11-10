@@ -9,7 +9,7 @@ import { type ExposureMode, ExposureModeSerializer } from "./exposureMode.js";
 
 export interface CatalogExposureResponse {
   exposedTables: number;
-  exposureMode: ExposureMode;
+  exposureMode: ExposureMode | (string & {});
   /** Tables known from the last Trino introspection (unfiltered). */
   tables: CatalogExposureTableEntry[];
   totalTables: number;

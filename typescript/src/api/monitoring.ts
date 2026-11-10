@@ -20,6 +20,7 @@ import { MonitoringDataDocks } from "./monitoringDataDocks.js";
 import { MonitoringDevWorkstations } from "./monitoringDevWorkstations.js";
 import { MonitoringHarbors } from "./monitoringHarbors.js";
 import { MonitoringHfKeyValueCaches } from "./monitoringHfKeyValueCaches.js";
+import { MonitoringHfRabbitmqs } from "./monitoringHfRabbitmqs.js";
 import { MonitoringKafkaServices } from "./monitoringKafkaServices.js";
 import { MonitoringManagedPostgresqls } from "./monitoringManagedPostgresqls.js";
 import { MonitoringModelServings } from "./monitoringModelServings.js";
@@ -221,6 +222,7 @@ export class Monitoring {
   private _devWorkstations?: MonitoringDevWorkstations;
   private _harbors?: MonitoringHarbors;
   private _hfKeyValueCaches?: MonitoringHfKeyValueCaches;
+  private _hfRabbitmqs?: MonitoringHfRabbitmqs;
   private _kafkaServices?: MonitoringKafkaServices;
   private _managedPostgresqls?: MonitoringManagedPostgresqls;
   private _modelServings?: MonitoringModelServings;
@@ -267,6 +269,12 @@ export class Monitoring {
   public get hfKeyValueCaches(): MonitoringHfKeyValueCaches {
     this._hfKeyValueCaches ??= new MonitoringHfKeyValueCaches(this.requestCtx);
     return this._hfKeyValueCaches;
+  }
+
+  /** The hf rabbitmqs operations. */
+  public get hfRabbitmqs(): MonitoringHfRabbitmqs {
+    this._hfRabbitmqs ??= new MonitoringHfRabbitmqs(this.requestCtx);
+    return this._hfRabbitmqs;
   }
 
   /** The kafka services operations. */

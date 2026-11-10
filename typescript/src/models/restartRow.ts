@@ -13,7 +13,7 @@ export interface RestartRow {
   container: string;
   exitCode?: number | null | undefined;
   finishedAt?: Date | null | undefined;
-  kind: WorkloadKind;
+  kind: WorkloadKind | (string & {});
   lastTerminationReason?: string | null | undefined;
   name: string;
   namespace: string;

@@ -39,7 +39,7 @@ export interface RuntimeSecurityAlertLog {
   /** Falco's rendered message, **after the D4 scrubber** — never verbatim. */
   output: string;
   pod?: string | null | undefined;
-  priority: RuntimeAlertPriority;
+  priority: RuntimeAlertPriority | (string & {});
   process?: string | null | undefined;
   /**
    * Scrubbed and length-capped before storage — see

@@ -9,9 +9,9 @@ import { type Unit, UnitSerializer } from "./unit.js";
  */
 export interface AlertablePanelDto {
   panelId: string;
-  resourceKind: ResourceKind;
+  resourceKind: ResourceKind | (string & {});
   title: string;
-  unit: Unit;
+  unit: Unit | (string & {});
 }
 
 /** Converts `AlertablePanelDto` values from (`parse`) and to (`serialize`) their JSON form. */

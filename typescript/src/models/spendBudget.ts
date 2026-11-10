@@ -17,9 +17,9 @@ export interface SpendBudget {
   id: string;
   limitMicroCredits: number;
   organizationId: string;
-  setBy: BudgetAuthor;
+  setBy: BudgetAuthor | (string & {});
   updatedAt: Date;
-  window: SpendWindow;
+  window: SpendWindow | (string & {});
 }
 
 /** Converts `SpendBudget` values from (`parse`) and to (`serialize`) their JSON form. */

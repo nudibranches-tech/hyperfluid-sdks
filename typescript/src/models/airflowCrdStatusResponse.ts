@@ -1,6 +1,16 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
-import { decodeBoolean, decodeList, decodeObject, decodeString } from "../decode.js";
+import {
+  decodeBoolean,
+  decodeList,
+  decodeObject,
+  decodePath,
+  decodeString,
+} from "../decode.js";
+import {
+  type AirflowUiPermissionsResponse,
+  AirflowUiPermissionsResponseSerializer,
+} from "./airflowUiPermissionsResponse.js";
 /**
  * Operator-owned runtime state read straight off the `Airflow` CR status —
  * the fields the console DB does not cache (task namespace, network mode,
@@ -29,6 +39,7 @@ export interface AirflowCrdStatusResponse {
   specObserved: boolean;
   /** Dedicated namespace the environment's task pods run in. */
   taskNamespace?: string | null | undefined;
+  uiPermissions?: AirflowUiPermissionsResponse | null | undefined;
   /**
    * Names from `egress.allowlists` the operator's last reconcile could not
    * resolve to an `EgressAllowlist` of this Harbor. Empty is the healthy
@@ -53,6 +64,7 @@ export const AirflowCrdStatusResponseSerializer = {
         "service_account",
         "spec_observed",
         "task_namespace",
+        "ui_permissions",
         "unresolved_allowlists",
         "web_url",
       ]),
@@ -82,6 +94,13 @@ export const AirflowCrdStatusResponseSerializer = {
         json["task_namespace"] != null
           ? decodeString(json["task_namespace"], path, "task_namespace")
           : json["task_namespace"],
+      uiPermissions:
+        json["ui_permissions"] != null
+          ? AirflowUiPermissionsResponseSerializer.parse(
+              json["ui_permissions"],
+              decodePath(path, "ui_permissions")
+            )
+          : json["ui_permissions"],
       unresolvedAllowlists: decodeList(
         json["unresolved_allowlists"],
         path,
@@ -106,6 +125,7 @@ export const AirflowCrdStatusResponseSerializer = {
         "serviceAccount",
         "specObserved",
         "taskNamespace",
+        "uiPermissions",
         "unresolvedAllowlists",
         "webUrl",
       ]),
@@ -117,6 +137,10 @@ export const AirflowCrdStatusResponseSerializer = {
       service_account: value.serviceAccount,
       spec_observed: value.specObserved,
       task_namespace: value.taskNamespace,
+      ui_permissions:
+        value.uiPermissions != null
+          ? AirflowUiPermissionsResponseSerializer.serialize(value.uiPermissions)
+          : value.uiPermissions,
       unresolved_allowlists: value.unresolvedAllowlists,
       web_url: value.webUrl,
     };

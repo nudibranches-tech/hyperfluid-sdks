@@ -6,16 +6,15 @@ export const ArchiveOperationType = {
   Export: "export",
 } as const;
 export type ArchiveOperationType =
-  | (typeof ArchiveOperationType)[keyof typeof ArchiveOperationType]
-  | (string & {});
+  (typeof ArchiveOperationType)[keyof typeof ArchiveOperationType];
 
 /** Converts `ArchiveOperationType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ArchiveOperationTypeSerializer = {
   parse(json: any, path = "$"): ArchiveOperationType {
-    return decodeString(json, path);
+    return decodeString(json, path) as ArchiveOperationType;
   },
 
-  serialize(value: ArchiveOperationType): any {
+  serialize(value: ArchiveOperationType | (string & {})): any {
     return value;
   },
 };

@@ -7,16 +7,15 @@ export const TableHealthFindingKind = {
   HistoryBloat: "history_bloat",
 } as const;
 export type TableHealthFindingKind =
-  | (typeof TableHealthFindingKind)[keyof typeof TableHealthFindingKind]
-  | (string & {});
+  (typeof TableHealthFindingKind)[keyof typeof TableHealthFindingKind];
 
 /** Converts `TableHealthFindingKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TableHealthFindingKindSerializer = {
   parse(json: any, path = "$"): TableHealthFindingKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as TableHealthFindingKind;
   },
 
-  serialize(value: TableHealthFindingKind): any {
+  serialize(value: TableHealthFindingKind | (string & {})): any {
     return value;
   },
 };

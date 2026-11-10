@@ -10,16 +10,15 @@ export const ManagedPostgresqlImportFormat = {
   Tar: "tar",
 } as const;
 export type ManagedPostgresqlImportFormat =
-  | (typeof ManagedPostgresqlImportFormat)[keyof typeof ManagedPostgresqlImportFormat]
-  | (string & {});
+  (typeof ManagedPostgresqlImportFormat)[keyof typeof ManagedPostgresqlImportFormat];
 
 /** Converts `ManagedPostgresqlImportFormat` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlImportFormatSerializer = {
   parse(json: any, path = "$"): ManagedPostgresqlImportFormat {
-    return decodeString(json, path);
+    return decodeString(json, path) as ManagedPostgresqlImportFormat;
   },
 
-  serialize(value: ManagedPostgresqlImportFormat): any {
+  serialize(value: ManagedPostgresqlImportFormat | (string & {})): any {
     return value;
   },
 };

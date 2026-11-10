@@ -15,7 +15,7 @@ import {
 export interface EffectiveSecuritySettingsResponse {
   columnLabelMatching: boolean;
   contextualRestrictionsEnabled: boolean;
-  dataAccessBaseline: DataAccessBaseline;
+  dataAccessBaseline: DataAccessBaseline | (string & {});
   officeHoursEnabled: boolean;
   officeHoursEndUtc?: string | null | undefined;
   officeHoursStartUtc?: string | null | undefined;

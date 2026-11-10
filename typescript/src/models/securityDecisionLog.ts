@@ -26,7 +26,7 @@ export interface SecurityDecisionLog {
   clientIp?: string | null | undefined;
   /** Data dock being accessed. */
   dataDockId?: string | null | undefined;
-  decision: SecurityDecision;
+  decision: SecurityDecision | (string & {});
   /** Human-readable reason for the decision (especially for denials). */
   decisionReason?: string | null | undefined;
   /** Contextual restrictions that were evaluated. */
@@ -41,7 +41,7 @@ export interface SecurityDecisionLog {
   requestId?: string | null | undefined;
   /** Full path to the resource (e.g., "catalog.schema.table.column"). */
   resourcePath: string;
-  resourceType: SecurityResourceType;
+  resourceType: SecurityResourceType | (string & {});
   /** User agent string. */
   userAgent?: string | null | undefined;
   /** Snapshot of user context at decision time (attributes, clearance, etc.). */

@@ -5,15 +5,15 @@ export const Comparator = {
   Gt: "gt",
   Lt: "lt",
 } as const;
-export type Comparator = (typeof Comparator)[keyof typeof Comparator] | (string & {});
+export type Comparator = (typeof Comparator)[keyof typeof Comparator];
 
 /** Converts `Comparator` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ComparatorSerializer = {
   parse(json: any, path = "$"): Comparator {
-    return decodeString(json, path);
+    return decodeString(json, path) as Comparator;
   },
 
-  serialize(value: Comparator): any {
+  serialize(value: Comparator | (string & {})): any {
     return value;
   },
 };

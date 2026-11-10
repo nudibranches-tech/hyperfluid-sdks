@@ -26,6 +26,7 @@ export interface OrganizationOverviewResponse {
   modelServings: ResourceOverviewResponse;
   nextflow: ResourceOverviewResponse;
   pipelines: ResourceOverviewResponse;
+  rabbitmqs: ResourceOverviewResponse;
   registryProjects: ResourceOverviewResponse;
   sqlClusters: ResourceOverviewResponse;
 }
@@ -48,6 +49,7 @@ export const OrganizationOverviewResponseSerializer = {
         "model_servings",
         "nextflow",
         "pipelines",
+        "rabbitmqs",
         "registry_projects",
         "sql_clusters",
       ]),
@@ -99,6 +101,10 @@ export const OrganizationOverviewResponseSerializer = {
         json["pipelines"],
         decodePath(path, "pipelines")
       ),
+      rabbitmqs: ResourceOverviewResponseSerializer.parse(
+        json["rabbitmqs"],
+        decodePath(path, "rabbitmqs")
+      ),
       registryProjects: ResourceOverviewResponseSerializer.parse(
         json["registry_projects"],
         decodePath(path, "registry_projects")
@@ -125,6 +131,7 @@ export const OrganizationOverviewResponseSerializer = {
         "modelServings",
         "nextflow",
         "pipelines",
+        "rabbitmqs",
         "registryProjects",
         "sqlClusters",
       ]),
@@ -144,6 +151,7 @@ export const OrganizationOverviewResponseSerializer = {
       model_servings: ResourceOverviewResponseSerializer.serialize(value.modelServings),
       nextflow: ResourceOverviewResponseSerializer.serialize(value.nextflow),
       pipelines: ResourceOverviewResponseSerializer.serialize(value.pipelines),
+      rabbitmqs: ResourceOverviewResponseSerializer.serialize(value.rabbitmqs),
       registry_projects: ResourceOverviewResponseSerializer.serialize(
         value.registryProjects
       ),

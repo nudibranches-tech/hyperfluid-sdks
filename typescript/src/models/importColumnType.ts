@@ -9,17 +9,15 @@ export const ImportColumnType = {
   Date: "date",
   Timestamp: "timestamp",
 } as const;
-export type ImportColumnType =
-  | (typeof ImportColumnType)[keyof typeof ImportColumnType]
-  | (string & {});
+export type ImportColumnType = (typeof ImportColumnType)[keyof typeof ImportColumnType];
 
 /** Converts `ImportColumnType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ImportColumnTypeSerializer = {
   parse(json: any, path = "$"): ImportColumnType {
-    return decodeString(json, path);
+    return decodeString(json, path) as ImportColumnType;
   },
 
-  serialize(value: ImportColumnType): any {
+  serialize(value: ImportColumnType | (string & {})): any {
     return value;
   },
 };

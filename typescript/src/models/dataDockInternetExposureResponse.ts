@@ -26,7 +26,7 @@ export interface DataDockInternetExposureResponse {
    * keep a resolved default out of the spec.
    */
   exposeToInternet?: boolean | null | undefined;
-  state: InternetExposureState;
+  state: InternetExposureState | (string & {});
 }
 
 /** Converts `DataDockInternetExposureResponse` values from (`parse`) and to (`serialize`) their JSON form. */

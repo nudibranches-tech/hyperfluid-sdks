@@ -23,7 +23,7 @@ export interface VirtualMachineConsoleSessionLog {
    * `access_revoked` or `error`. Absent on `opened`.
    */
   endReason?: string | null | undefined;
-  phase: ConsoleSessionPhase;
+  phase: ConsoleSessionPhase | (string & {});
   /**
    * `<harbor_slug>/<virtual_machine_id>`, the VM's HRN path, named
    * `resource_id` so the audit-log API's existing

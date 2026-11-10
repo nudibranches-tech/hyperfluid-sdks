@@ -10,16 +10,15 @@ export const CredentialLocation = {
   Literal: "literal",
 } as const;
 export type CredentialLocation =
-  | (typeof CredentialLocation)[keyof typeof CredentialLocation]
-  | (string & {});
+  (typeof CredentialLocation)[keyof typeof CredentialLocation];
 
 /** Converts `CredentialLocation` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CredentialLocationSerializer = {
   parse(json: any, path = "$"): CredentialLocation {
-    return decodeString(json, path);
+    return decodeString(json, path) as CredentialLocation;
   },
 
-  serialize(value: CredentialLocation): any {
+  serialize(value: CredentialLocation | (string & {})): any {
     return value;
   },
 };

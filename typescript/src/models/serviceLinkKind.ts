@@ -14,22 +14,21 @@ export const ServiceLinkKind = {
   Airflow: "Airflow",
   ContainerApp: "ContainerApp",
   HfKeyValueCache: "HfKeyValueCache",
+  HfRabbitMq: "HfRabbitMq",
   ManagedPostgreSql: "ManagedPostgreSQL",
   Trino: "Trino",
   Kafka: "Kafka",
   Pipeline: "Pipeline",
 } as const;
-export type ServiceLinkKind =
-  | (typeof ServiceLinkKind)[keyof typeof ServiceLinkKind]
-  | (string & {});
+export type ServiceLinkKind = (typeof ServiceLinkKind)[keyof typeof ServiceLinkKind];
 
 /** Converts `ServiceLinkKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ServiceLinkKindSerializer = {
   parse(json: any, path = "$"): ServiceLinkKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as ServiceLinkKind;
   },
 
-  serialize(value: ServiceLinkKind): any {
+  serialize(value: ServiceLinkKind | (string & {})): any {
     return value;
   },
 };

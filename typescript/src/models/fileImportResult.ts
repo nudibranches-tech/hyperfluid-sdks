@@ -15,7 +15,7 @@ export interface FileImportResult {
   /** `true` if the rows were appended to a table that already existed. */
   appended: boolean;
   columns: ImportedColumn[];
-  format: ImportFileFormat;
+  format: ImportFileFormat | (string & {});
   rowsImported: number;
   /** `catalog.schema` the table lives in. */
   schemaFullName: string;

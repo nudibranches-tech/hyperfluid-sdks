@@ -7,7 +7,7 @@ test("organization_features.list_org_features", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"features":[{"enabled":false,"feature":"kafka_enabled"}]}',
+    body: '{"features":[{"enabled":false,"feature":"model_serving_enabled"}]}',
   });
   await client.organizationFeatures.listOrgFeatures(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6"

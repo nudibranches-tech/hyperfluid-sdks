@@ -15,16 +15,15 @@ export const RuntimeAlertPriority = {
   Debug: "debug",
 } as const;
 export type RuntimeAlertPriority =
-  | (typeof RuntimeAlertPriority)[keyof typeof RuntimeAlertPriority]
-  | (string & {});
+  (typeof RuntimeAlertPriority)[keyof typeof RuntimeAlertPriority];
 
 /** Converts `RuntimeAlertPriority` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RuntimeAlertPrioritySerializer = {
   parse(json: any, path = "$"): RuntimeAlertPriority {
-    return decodeString(json, path);
+    return decodeString(json, path) as RuntimeAlertPriority;
   },
 
-  serialize(value: RuntimeAlertPriority): any {
+  serialize(value: RuntimeAlertPriority | (string & {})): any {
     return value;
   },
 };

@@ -13,7 +13,7 @@ import { type RunnerFlavorName, RunnerFlavorNameSerializer } from "./runnerFlavo
 /** The platform's runner sizing catalog. */
 export interface RunnerFlavorCatalogResponse {
   customBounds: CustomFlavorBoundsDto;
-  defaultFlavor: RunnerFlavorName;
+  defaultFlavor: RunnerFlavorName | (string & {});
   flavors: RunnerFlavorCatalogEntry[];
 }
 

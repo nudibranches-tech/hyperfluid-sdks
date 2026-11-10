@@ -22,8 +22,8 @@ export interface AiAgentMailStatusDto {
    */
   address?: string | null | undefined;
   message?: string | null | undefined;
-  mode: AiAgentMailModeDto;
-  phase?: AiAgentMailboxPhaseDto | null | undefined;
+  mode: AiAgentMailModeDto | (string & {});
+  phase?: (AiAgentMailboxPhaseDto | (string & {})) | null | undefined;
 }
 
 /** Converts `AiAgentMailStatusDto` values from (`parse`) and to (`serialize`) their JSON form. */

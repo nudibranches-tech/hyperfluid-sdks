@@ -9,16 +9,15 @@ export const GithubRunnerEgressModeDto = {
   Unrestricted: "unrestricted",
 } as const;
 export type GithubRunnerEgressModeDto =
-  | (typeof GithubRunnerEgressModeDto)[keyof typeof GithubRunnerEgressModeDto]
-  | (string & {});
+  (typeof GithubRunnerEgressModeDto)[keyof typeof GithubRunnerEgressModeDto];
 
 /** Converts `GithubRunnerEgressModeDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GithubRunnerEgressModeDtoSerializer = {
   parse(json: any, path = "$"): GithubRunnerEgressModeDto {
-    return decodeString(json, path);
+    return decodeString(json, path) as GithubRunnerEgressModeDto;
   },
 
-  serialize(value: GithubRunnerEgressModeDto): any {
+  serialize(value: GithubRunnerEgressModeDto | (string & {})): any {
     return value;
   },
 };

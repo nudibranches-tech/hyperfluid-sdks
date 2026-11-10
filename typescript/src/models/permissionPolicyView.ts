@@ -13,7 +13,7 @@ export interface PermissionPolicyView {
    * runs without a prompt. When true, `tools` is empty.
    */
   allowAll: boolean;
-  preset: PolicyPreset;
+  preset: PolicyPreset | (string & {});
   /**
    * Per-tool actions for the known tool set, sorted by tool name. Empty when
    * `allow_all` is true.

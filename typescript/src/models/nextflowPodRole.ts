@@ -12,17 +12,15 @@ export const NextflowPodRole = {
   Task: "task",
   Cleanup: "cleanup",
 } as const;
-export type NextflowPodRole =
-  | (typeof NextflowPodRole)[keyof typeof NextflowPodRole]
-  | (string & {});
+export type NextflowPodRole = (typeof NextflowPodRole)[keyof typeof NextflowPodRole];
 
 /** Converts `NextflowPodRole` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NextflowPodRoleSerializer = {
   parse(json: any, path = "$"): NextflowPodRole {
-    return decodeString(json, path);
+    return decodeString(json, path) as NextflowPodRole;
   },
 
-  serialize(value: NextflowPodRole): any {
+  serialize(value: NextflowPodRole | (string & {})): any {
     return value;
   },
 };

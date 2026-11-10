@@ -15,7 +15,7 @@ import { type QuotaStatus, QuotaStatusSerializer } from "./quotaStatus.js";
 
 export interface CapacityUsageItemResponse {
   current: number;
-  dimension: QuotaCapacityDimension;
+  dimension: QuotaCapacityDimension | (string & {});
   limit: number;
   /**
    * Usage percentage (0-100+) based on post-admission value (current + requested),
@@ -23,7 +23,7 @@ export interface CapacityUsageItemResponse {
    */
   percentage: number;
   requested: number;
-  status: QuotaStatus;
+  status: QuotaStatus | (string & {});
   /** Canonical display unit for the dimension's values (millicores / MiB / GiB). */
   unit: string;
 }

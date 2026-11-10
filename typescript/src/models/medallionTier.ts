@@ -6,17 +6,15 @@ export const MedallionTier = {
   Silver: "silver",
   Gold: "gold",
 } as const;
-export type MedallionTier =
-  | (typeof MedallionTier)[keyof typeof MedallionTier]
-  | (string & {});
+export type MedallionTier = (typeof MedallionTier)[keyof typeof MedallionTier];
 
 /** Converts `MedallionTier` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MedallionTierSerializer = {
   parse(json: any, path = "$"): MedallionTier {
-    return decodeString(json, path);
+    return decodeString(json, path) as MedallionTier;
   },
 
-  serialize(value: MedallionTier): any {
+  serialize(value: MedallionTier | (string & {})): any {
     return value;
   },
 };

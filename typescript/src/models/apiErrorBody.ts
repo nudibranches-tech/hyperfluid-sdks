@@ -3,6 +3,8 @@ import { extraProperties } from "../json.js";
 import { decodeObject, decodeString } from "../decode.js";
 
 export interface ApiErrorBody {
+  /** The reason, on a surface that answers `{"error":{"type","message"}}` or `{"error":".."}` */
+  error?: unknown | undefined;
   /** Validation detail of a 422: a string or a map of field errors */
   errors?: unknown | undefined;
   message?: string | null | undefined;
@@ -17,12 +19,14 @@ export const ApiErrorBodySerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "error",
         "errors",
         "message",
         "organization_id",
         "required_permission",
         "resource",
       ]),
+      error: json["error"],
       errors: json["errors"],
       message:
         json["message"] != null
@@ -46,12 +50,14 @@ export const ApiErrorBodySerializer = {
   serialize(value: ApiErrorBody): any {
     return {
       ...extraProperties(value, [
+        "error",
         "errors",
         "message",
         "organizationId",
         "requiredPermission",
         "resource",
       ]),
+      error: value.error,
       errors: value.errors,
       message: value.message,
       organization_id: value.organizationId,

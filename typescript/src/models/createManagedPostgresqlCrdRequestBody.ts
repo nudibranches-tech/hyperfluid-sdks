@@ -8,6 +8,7 @@ import {
   decodePath,
   decodeString,
 } from "../decode.js";
+import { type BackupPlacement, BackupPlacementSerializer } from "./backupPlacement.js";
 import { type BackupPolicy, BackupPolicySerializer } from "./backupPolicy.js";
 import { type Configuration, ConfigurationSerializer } from "./configuration.js";
 import { type Engine, EngineSerializer } from "./engine.js";
@@ -19,7 +20,8 @@ import {
 } from "./restoreFromBackup.js";
 
 export interface CreateManagedPostgresqlCrdRequestBody {
-  backupPolicy?: BackupPolicy | undefined;
+  backupPlacement?: BackupPlacement | null | undefined;
+  backupPolicy?: BackupPolicy | null | undefined;
   /**
    * BackupTarget to use for on-demand and scheduled backups. Required when
    * `backup_policy` is `automated`. Optional for `manual`, where it enables
@@ -50,7 +52,7 @@ export interface CreateManagedPostgresqlCrdRequestBody {
   storageCapacity?: number | undefined;
   /** User-defined tags */
   tags?: string[] | undefined;
-  /** PostgreSQL major version (e.g. "17") */
+  /** PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life. */
   version?: string | undefined;
 }
 
@@ -60,6 +62,7 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "backup_placement",
         "backup_policy",
         "backup_target_id",
         "configuration",
@@ -75,13 +78,20 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         "tags",
         "version",
       ]),
+      backupPlacement:
+        json["backup_placement"] != null
+          ? BackupPlacementSerializer.parse(
+              json["backup_placement"],
+              decodePath(path, "backup_placement")
+            )
+          : json["backup_placement"],
       backupPolicy:
         json["backup_policy"] != null
           ? BackupPolicySerializer.parse(
               json["backup_policy"],
               decodePath(path, "backup_policy")
             )
-          : undefined,
+          : json["backup_policy"],
       backupTargetId:
         json["backup_target_id"] != null
           ? decodeString(json["backup_target_id"], path, "backup_target_id")
@@ -142,6 +152,7 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
   serialize(value: CreateManagedPostgresqlCrdRequestBody): any {
     return {
       ...extraProperties(value, [
+        "backupPlacement",
         "backupPolicy",
         "backupTargetId",
         "configuration",
@@ -157,10 +168,14 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         "tags",
         "version",
       ]),
+      backup_placement:
+        value.backupPlacement != null
+          ? BackupPlacementSerializer.serialize(value.backupPlacement)
+          : value.backupPlacement,
       backup_policy:
         value.backupPolicy != null
           ? BackupPolicySerializer.serialize(value.backupPolicy)
-          : undefined,
+          : value.backupPolicy,
       backup_target_id: value.backupTargetId,
       configuration:
         value.configuration != null

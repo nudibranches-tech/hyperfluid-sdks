@@ -3,7 +3,6 @@ import { decodeString } from "../decode.js";
 
 export const ConsoleConfigFeatureFlag = {
   ShowDemoBanner: "show_demo_banner",
-  VaubanPreview: "vauban_preview",
   AirflowEnabled: "airflow_enabled",
   ShowMarketing: "show_marketing",
   SapienceAgentEnabled: "sapience_agent_enabled",
@@ -18,19 +17,31 @@ export const ConsoleConfigFeatureFlag = {
   NextflowEnabled: "nextflow_enabled",
   ModelCatalogEnabled: "model_catalog_enabled",
   VirtualMachinesEnabled: "virtual_machines_enabled",
-  ContainerCommandOverrideEnabled: "container_command_override_enabled",
+  DecisionModelsEnabled: "decision_models_enabled",
+  ObjectStorageEnabled: "object_storage_enabled",
+  SqlEngineEnabled: "sql_engine_enabled",
+  TinyQueryEnabled: "tiny_query_enabled",
+  DashboardsEnabled: "dashboards_enabled",
+  PipelinesEnabled: "pipelines_enabled",
+  ContainerAppsEnabled: "container_apps_enabled",
+  RegistryEnabled: "registry_enabled",
+  ManagedPostgresqlEnabled: "managed_postgresql_enabled",
+  KvCacheEnabled: "kv_cache_enabled",
+  DevWorkstationsEnabled: "dev_workstations_enabled",
+  SourceControlEnabled: "source_control_enabled",
+  AiGatewayEnabled: "ai_gateway_enabled",
+  RabbitmqEnabled: "rabbitmq_enabled",
 } as const;
 export type ConsoleConfigFeatureFlag =
-  | (typeof ConsoleConfigFeatureFlag)[keyof typeof ConsoleConfigFeatureFlag]
-  | (string & {});
+  (typeof ConsoleConfigFeatureFlag)[keyof typeof ConsoleConfigFeatureFlag];
 
 /** Converts `ConsoleConfigFeatureFlag` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ConsoleConfigFeatureFlagSerializer = {
   parse(json: any, path = "$"): ConsoleConfigFeatureFlag {
-    return decodeString(json, path);
+    return decodeString(json, path) as ConsoleConfigFeatureFlag;
   },
 
-  serialize(value: ConsoleConfigFeatureFlag): any {
+  serialize(value: ConsoleConfigFeatureFlag | (string & {})): any {
     return value;
   },
 };

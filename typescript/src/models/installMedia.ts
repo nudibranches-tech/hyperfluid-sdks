@@ -5,17 +5,15 @@ export const InstallMedia = {
   Attached: "Attached",
   Removed: "Removed",
 } as const;
-export type InstallMedia =
-  | (typeof InstallMedia)[keyof typeof InstallMedia]
-  | (string & {});
+export type InstallMedia = (typeof InstallMedia)[keyof typeof InstallMedia];
 
 /** Converts `InstallMedia` values from (`parse`) and to (`serialize`) their JSON form. */
 export const InstallMediaSerializer = {
   parse(json: any, path = "$"): InstallMedia {
-    return decodeString(json, path);
+    return decodeString(json, path) as InstallMedia;
   },
 
-  serialize(value: InstallMedia): any {
+  serialize(value: InstallMedia | (string & {})): any {
     return value;
   },
 };

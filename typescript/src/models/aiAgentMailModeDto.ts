@@ -10,16 +10,15 @@ export const AiAgentMailModeDto = {
   Managed: "managed",
 } as const;
 export type AiAgentMailModeDto =
-  | (typeof AiAgentMailModeDto)[keyof typeof AiAgentMailModeDto]
-  | (string & {});
+  (typeof AiAgentMailModeDto)[keyof typeof AiAgentMailModeDto];
 
 /** Converts `AiAgentMailModeDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentMailModeDtoSerializer = {
   parse(json: any, path = "$"): AiAgentMailModeDto {
-    return decodeString(json, path);
+    return decodeString(json, path) as AiAgentMailModeDto;
   },
 
-  serialize(value: AiAgentMailModeDto): any {
+  serialize(value: AiAgentMailModeDto | (string & {})): any {
     return value;
   },
 };

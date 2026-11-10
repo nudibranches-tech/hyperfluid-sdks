@@ -11,15 +11,15 @@ export const HfDataType = {
   Timestamp: "Timestamp",
   StringArray: "StringArray",
 } as const;
-export type HfDataType = (typeof HfDataType)[keyof typeof HfDataType] | (string & {});
+export type HfDataType = (typeof HfDataType)[keyof typeof HfDataType];
 
 /** Converts `HfDataType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const HfDataTypeSerializer = {
   parse(json: any, path = "$"): HfDataType {
-    return decodeString(json, path);
+    return decodeString(json, path) as HfDataType;
   },
 
-  serialize(value: HfDataType): any {
+  serialize(value: HfDataType | (string & {})): any {
     return value;
   },
 };

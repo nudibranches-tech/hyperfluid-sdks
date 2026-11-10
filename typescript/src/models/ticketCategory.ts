@@ -12,17 +12,15 @@ export const TicketCategory = {
   FeatureRequest: "feature_request",
   Other: "other",
 } as const;
-export type TicketCategory =
-  | (typeof TicketCategory)[keyof typeof TicketCategory]
-  | (string & {});
+export type TicketCategory = (typeof TicketCategory)[keyof typeof TicketCategory];
 
 /** Converts `TicketCategory` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TicketCategorySerializer = {
   parse(json: any, path = "$"): TicketCategory {
-    return decodeString(json, path);
+    return decodeString(json, path) as TicketCategory;
   },
 
-  serialize(value: TicketCategory): any {
+  serialize(value: TicketCategory | (string & {})): any {
     return value;
   },
 };

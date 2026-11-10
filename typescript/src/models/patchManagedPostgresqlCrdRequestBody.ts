@@ -8,16 +8,20 @@ import {
   decodePath,
   decodeString,
 } from "../decode.js";
+import { type BackupPlacement, BackupPlacementSerializer } from "./backupPlacement.js";
 import { type BackupPolicy, BackupPolicySerializer } from "./backupPolicy.js";
 import { type Configuration, ConfigurationSerializer } from "./configuration.js";
 import { type NodeTier, NodeTierSerializer } from "./nodeTier.js";
 import { type PitrRequest, PitrRequestSerializer } from "./pitrRequest.js";
 
 export interface PatchManagedPostgresqlCrdRequestBody {
+  backupPlacement?: BackupPlacement | null | undefined;
   backupPolicy?: BackupPolicy | null | undefined;
   /**
-   * Attach or change the backup target (by id). Enables on-demand backups on a
-   * previously target-less database. `None` leaves the current target unchanged.
+   * Attach a backup target (by id) to a database that has none yet, which
+   * enables its backups. Refused with 409 once it archives somewhere: moving
+   * it would strand its backups on the old target. Re-sending the current
+   * target is a no-op. `None` leaves the current target unchanged.
    */
   backupTargetId?: string | null | undefined;
   configuration?: Configuration | null | undefined;
@@ -42,6 +46,7 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "backup_placement",
         "backup_policy",
         "backup_target_id",
         "configuration",
@@ -52,6 +57,13 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
         "storage_capacity",
         "tags",
       ]),
+      backupPlacement:
+        json["backup_placement"] != null
+          ? BackupPlacementSerializer.parse(
+              json["backup_placement"],
+              decodePath(path, "backup_placement")
+            )
+          : json["backup_placement"],
       backupPolicy:
         json["backup_policy"] != null
           ? BackupPolicySerializer.parse(
@@ -102,6 +114,7 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
   serialize(value: PatchManagedPostgresqlCrdRequestBody): any {
     return {
       ...extraProperties(value, [
+        "backupPlacement",
         "backupPolicy",
         "backupTargetId",
         "configuration",
@@ -112,6 +125,10 @@ export const PatchManagedPostgresqlCrdRequestBodySerializer = {
         "storageCapacity",
         "tags",
       ]),
+      backup_placement:
+        value.backupPlacement != null
+          ? BackupPlacementSerializer.serialize(value.backupPlacement)
+          : value.backupPlacement,
       backup_policy:
         value.backupPolicy != null
           ? BackupPolicySerializer.serialize(value.backupPolicy)

@@ -65,7 +65,7 @@ export interface IcebergTableHealth {
   partialMeasurement: boolean;
   recordCount?: number | null | undefined;
   schemaName: string;
-  severity: TableHealthSeverity;
+  severity: TableHealthSeverity | (string & {});
   /** Bare table name, split out so the UI does not have to parse the FQN. */
   shortName: string;
   smallDataFileCount?: number | null | undefined;

@@ -12,6 +12,11 @@ export interface CreditLedgerLine {
   balanceAfterMicroCredits: number;
   completionTokens?: number | null | undefined;
   createdAt: Date;
+  /**
+   * Decisions a decision-model debit paid for (decision-models.md
+   * section 7). `None` on every other line.
+   */
+  decisions?: number | null | undefined;
   id: string;
   kind: string;
   modelId?: string | null | undefined;
@@ -32,6 +37,7 @@ export const CreditLedgerLineSerializer = {
         "balance_after_micro_credits",
         "completion_tokens",
         "created_at",
+        "decisions",
         "id",
         "kind",
         "model_id",
@@ -59,6 +65,10 @@ export const CreditLedgerLineSerializer = {
           ? decodeInteger(json["completion_tokens"], path, "completion_tokens")
           : json["completion_tokens"],
       createdAt: decodeDateTime(json["created_at"], path, "created_at"),
+      decisions:
+        json["decisions"] != null
+          ? decodeInteger(json["decisions"], path, "decisions")
+          : json["decisions"],
       id: decodeString(json["id"], path, "id"),
       kind: decodeString(json["kind"], path, "kind"),
       modelId:
@@ -90,6 +100,7 @@ export const CreditLedgerLineSerializer = {
         "balanceAfterMicroCredits",
         "completionTokens",
         "createdAt",
+        "decisions",
         "id",
         "kind",
         "modelId",
@@ -103,6 +114,7 @@ export const CreditLedgerLineSerializer = {
       balance_after_micro_credits: value.balanceAfterMicroCredits,
       completion_tokens: value.completionTokens,
       created_at: value.createdAt,
+      decisions: value.decisions,
       id: value.id,
       kind: value.kind,
       model_id: value.modelId,

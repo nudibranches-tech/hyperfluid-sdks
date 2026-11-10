@@ -8,7 +8,7 @@ import {
 /** Why a check produced no image. */
 export interface ImageSourceError {
   message: string;
-  reason: ResolveFailureReason;
+  reason: ResolveFailureReason | (string & {});
 }
 
 /** Converts `ImageSourceError` values from (`parse`) and to (`serialize`) their JSON form. */

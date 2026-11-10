@@ -8,17 +8,15 @@ export const ImportFileFormat = {
   Xls: "xls",
   Ods: "ods",
 } as const;
-export type ImportFileFormat =
-  | (typeof ImportFileFormat)[keyof typeof ImportFileFormat]
-  | (string & {});
+export type ImportFileFormat = (typeof ImportFileFormat)[keyof typeof ImportFileFormat];
 
 /** Converts `ImportFileFormat` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ImportFileFormatSerializer = {
   parse(json: any, path = "$"): ImportFileFormat {
-    return decodeString(json, path);
+    return decodeString(json, path) as ImportFileFormat;
   },
 
-  serialize(value: ImportFileFormat): any {
+  serialize(value: ImportFileFormat | (string & {})): any {
     return value;
   },
 };

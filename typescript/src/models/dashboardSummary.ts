@@ -20,7 +20,7 @@ export interface DashboardSummary {
   id: string;
   name: string;
   organizationId: string;
-  status: DashboardStatus;
+  status: DashboardStatus | (string & {});
   updatedAt: Date;
   widgetCount: number;
 }

@@ -11,7 +11,7 @@ import {
 } from "./tableHealthSeverity.js";
 /** One reason a table is not healthy. */
 export interface TableHealthFinding {
-  kind: TableHealthFindingKind;
+  kind: TableHealthFindingKind | (string & {});
   /** The measured value. Its unit depends on `kind`; see the variant docs. */
   observed: number;
   /**
@@ -19,7 +19,7 @@ export interface TableHealthFinding {
    * `expire_snapshots`.
    */
   remedy: string;
-  severity: TableHealthSeverity;
+  severity: TableHealthSeverity | (string & {});
   /**
    * The value `observed` had to cross for this finding to fire, on the same
    * scale. Returned so the UI can say what the verdict was measured against

@@ -10,6 +10,10 @@ import {
   AiAgentDataSourceDtoSerializer,
 } from "./aiAgentDataSourceDto.js";
 import {
+  type AiAgentDecisionsDto,
+  AiAgentDecisionsDtoSerializer,
+} from "./aiAgentDecisionsDto.js";
+import {
   type AiAgentDesiredStateDto,
   AiAgentDesiredStateDtoSerializer,
 } from "./aiAgentDesiredStateDto.js";
@@ -25,6 +29,7 @@ export interface CreateAiAgentRequest {
   context?: string | null | undefined;
   /** Data docks the agent may read. */
   dataSources?: AiAgentDataSourceDto[] | undefined;
+  decisions?: AiAgentDecisionsDto | null | undefined;
   description?: string | null | undefined;
   desiredState?: AiAgentDesiredStateDto | null | undefined;
   /** Harbor (environment) the agent belongs to. Must be in the path org. */
@@ -97,6 +102,7 @@ export const CreateAiAgentRequestSerializer = {
         "budgets",
         "context",
         "data_sources",
+        "decisions",
         "description",
         "desired_state",
         "harbor_id",
@@ -133,6 +139,13 @@ export const CreateAiAgentRequestSerializer = {
                 AiAgentDataSourceDtoSerializer.parse(item, decodePath(p, i))
             )
           : undefined,
+      decisions:
+        json["decisions"] != null
+          ? AiAgentDecisionsDtoSerializer.parse(
+              json["decisions"],
+              decodePath(path, "decisions")
+            )
+          : json["decisions"],
       description:
         json["description"] != null
           ? decodeString(json["description"], path, "description")
@@ -208,6 +221,7 @@ export const CreateAiAgentRequestSerializer = {
         "budgets",
         "context",
         "dataSources",
+        "decisions",
         "description",
         "desiredState",
         "harborId",
@@ -234,6 +248,10 @@ export const CreateAiAgentRequestSerializer = {
               AiAgentDataSourceDtoSerializer.serialize(item)
             )
           : undefined,
+      decisions:
+        value.decisions != null
+          ? AiAgentDecisionsDtoSerializer.serialize(value.decisions)
+          : value.decisions,
       description: value.description,
       desired_state:
         value.desiredState != null

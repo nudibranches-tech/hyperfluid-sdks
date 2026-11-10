@@ -8,7 +8,7 @@ import {
 } from "./runnerResourcesDto.js";
 /** One rung of the catalog. */
 export interface RunnerFlavorCatalogEntry {
-  flavor: RunnerFlavorName;
+  flavor: RunnerFlavorName | (string & {});
   resources: RunnerResourcesDto;
 }
 

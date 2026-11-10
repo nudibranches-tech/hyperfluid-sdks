@@ -26,6 +26,11 @@ export function mock(response: MockResponse): { client: Hyperfluid; requests: st
       headers,
     });
   };
-  const client = new Hyperfluid({ baseURL: "http://localhost", fetch, maxRetries: 0 });
+  const client = new Hyperfluid({
+    apiKey: "test",
+    baseURL: "http://localhost",
+    fetch,
+    maxRetries: 0,
+  });
   return { client, requests };
 }

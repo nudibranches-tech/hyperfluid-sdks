@@ -9,6 +9,10 @@ import {
   CreatePipelineRequestV2CopyVariantSerializer,
 } from "./createPipelineRequestV2CopyVariant.js";
 import {
+  type CreatePipelineRequestV2DecisionScanVariant,
+  CreatePipelineRequestV2DecisionScanVariantSerializer,
+} from "./createPipelineRequestV2DecisionScanVariant.js";
+import {
   type CreatePipelineRequestV2FileRouterVariant,
   CreatePipelineRequestV2FileRouterVariantSerializer,
 } from "./createPipelineRequestV2FileRouterVariant.js";
@@ -88,6 +92,10 @@ export interface CreatePipelineRequestV2SharePoint
   extends CreatePipelineRequestV2SharePointVariant {
   type: "share_point";
 }
+export interface CreatePipelineRequestV2DecisionScan
+  extends CreatePipelineRequestV2DecisionScanVariant {
+  type: "decision_scan";
+}
 
 /** Discriminated union for pipeline creation requests */
 export type CreatePipelineRequestV2 =
@@ -101,7 +109,8 @@ export type CreatePipelineRequestV2 =
   | CreatePipelineRequestV2GDrive
   | CreatePipelineRequestV2InboundEmail
   | CreatePipelineRequestV2OpenData
-  | CreatePipelineRequestV2SharePoint;
+  | CreatePipelineRequestV2SharePoint
+  | CreatePipelineRequestV2DecisionScan;
 
 /** Converts `CreatePipelineRequestV2` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CreatePipelineRequestV2Serializer = {
@@ -162,6 +171,11 @@ export const CreatePipelineRequestV2Serializer = {
         return {
           ...CreatePipelineRequestV2SharePointVariantSerializer.parse(json, path),
           type: "share_point",
+        };
+      case "decision_scan":
+        return {
+          ...CreatePipelineRequestV2DecisionScanVariantSerializer.parse(json, path),
+          type: "decision_scan",
         };
       default:
         // A variant added to the API after this SDK was generated, kept as received.
@@ -225,6 +239,11 @@ export const CreatePipelineRequestV2Serializer = {
         return {
           ...CreatePipelineRequestV2SharePointVariantSerializer.serialize(value),
           type: "share_point",
+        };
+      case "decision_scan":
+        return {
+          ...CreatePipelineRequestV2DecisionScanVariantSerializer.serialize(value),
+          type: "decision_scan",
         };
       default:
         return value;

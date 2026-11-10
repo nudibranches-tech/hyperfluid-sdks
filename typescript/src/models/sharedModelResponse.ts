@@ -3,10 +3,12 @@ import { extraProperties } from "../json.js";
 import {
   decodeBoolean,
   decodeInteger,
+  decodeList,
   decodeObject,
   decodePath,
   decodeString,
 } from "../decode.js";
+import { type DecisionSurface, DecisionSurfaceSerializer } from "./decisionSurface.js";
 import { type ModelProtocol, ModelProtocolSerializer } from "./modelProtocol.js";
 
 export interface SharedModelResponse {
@@ -19,6 +21,21 @@ export interface SharedModelResponse {
   contextTokens?: number | null | undefined;
   /** CPU resources */
   cpu: string;
+  /**
+   * Price of one decision in micro-credits, as the gateway bills it: the
+   * serving's own price, else the gateway default for a decision model. A
+   * decision flavor carries its active target's. `null` when no decision
+   * price applies to the row.
+   */
+  decisionPriceMicroCredits?: number | null | undefined;
+  /**
+   * Decision surfaces the serving declares (`systemone`, `chat-logprobs`,
+   * `score`); a decision flavor carries its active target's. Empty for a
+   * model that declares none — a generation model still answers decisions
+   * through `chat-logprobs` without declaring it. `serde(default)` so a
+   * gateway that predates decision models parses as "none declared".
+   */
+  decisionSurfaces?: (DecisionSurface | (string & {}))[] | undefined;
   /** Endpoint URL */
   endpoint?: string | null | undefined;
   /**
@@ -53,7 +70,7 @@ export interface SharedModelResponse {
    * (Bound, Degraded, Unbound) when `kind == "flavor"`
    */
   phase: string;
-  protocol?: ModelProtocol | undefined;
+  protocol?: (ModelProtocol | (string & {})) | undefined;
   /**
    * Pods behind the serving: `1` for the ordinary single-pod serving, `0`
    * for one scaled to zero, the autoscaler's floor when `max_replicas` is
@@ -108,6 +125,8 @@ export const SharedModelResponseSerializer = {
         "active_model",
         "context_tokens",
         "cpu",
+        "decision_price_micro_credits",
+        "decision_surfaces",
         "endpoint",
         "gpu",
         "kind",
@@ -134,6 +153,24 @@ export const SharedModelResponseSerializer = {
           ? decodeInteger(json["context_tokens"], path, "context_tokens")
           : json["context_tokens"],
       cpu: decodeString(json["cpu"], path, "cpu"),
+      decisionPriceMicroCredits:
+        json["decision_price_micro_credits"] != null
+          ? decodeInteger(
+              json["decision_price_micro_credits"],
+              path,
+              "decision_price_micro_credits"
+            )
+          : json["decision_price_micro_credits"],
+      decisionSurfaces:
+        json["decision_surfaces"] != null
+          ? decodeList(
+              json["decision_surfaces"],
+              path,
+              "decision_surfaces",
+              (item: any, p: string, i: number) =>
+                DecisionSurfaceSerializer.parse(item, decodePath(p, i))
+            )
+          : undefined,
       endpoint:
         json["endpoint"] != null
           ? decodeString(json["endpoint"], path, "endpoint")
@@ -186,6 +223,8 @@ export const SharedModelResponseSerializer = {
         "activeModel",
         "contextTokens",
         "cpu",
+        "decisionPriceMicroCredits",
+        "decisionSurfaces",
         "endpoint",
         "gpu",
         "kind",
@@ -206,6 +245,13 @@ export const SharedModelResponseSerializer = {
       active_model: value.activeModel,
       context_tokens: value.contextTokens,
       cpu: value.cpu,
+      decision_price_micro_credits: value.decisionPriceMicroCredits,
+      decision_surfaces:
+        value.decisionSurfaces != null
+          ? value.decisionSurfaces.map((item: any) =>
+              DecisionSurfaceSerializer.serialize(item)
+            )
+          : undefined,
       endpoint: value.endpoint,
       gpu: value.gpu,
       kind: value.kind,

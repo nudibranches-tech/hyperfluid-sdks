@@ -27,16 +27,15 @@ export const DataDockCatalogKind = {
   Faker: "Faker",
 } as const;
 export type DataDockCatalogKind =
-  | (typeof DataDockCatalogKind)[keyof typeof DataDockCatalogKind]
-  | (string & {});
+  (typeof DataDockCatalogKind)[keyof typeof DataDockCatalogKind];
 
 /** Converts `DataDockCatalogKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DataDockCatalogKindSerializer = {
   parse(json: any, path = "$"): DataDockCatalogKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as DataDockCatalogKind;
   },
 
-  serialize(value: DataDockCatalogKind): any {
+  serialize(value: DataDockCatalogKind | (string & {})): any {
     return value;
   },
 };

@@ -6,17 +6,15 @@ export const TimeseriesMetric = {
   Rows: "rows",
   Bytes: "bytes",
 } as const;
-export type TimeseriesMetric =
-  | (typeof TimeseriesMetric)[keyof typeof TimeseriesMetric]
-  | (string & {});
+export type TimeseriesMetric = (typeof TimeseriesMetric)[keyof typeof TimeseriesMetric];
 
 /** Converts `TimeseriesMetric` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TimeseriesMetricSerializer = {
   parse(json: any, path = "$"): TimeseriesMetric {
-    return decodeString(json, path);
+    return decodeString(json, path) as TimeseriesMetric;
   },
 
-  serialize(value: TimeseriesMetric): any {
+  serialize(value: TimeseriesMetric | (string & {})): any {
     return value;
   },
 };

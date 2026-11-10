@@ -29,7 +29,7 @@ export interface ResourceLogsResponse {
   histogram: HistogramBucketDto[];
   /** Effective (clamped) entry cap applied to this query. */
   limit: number;
-  range: MetricsRange;
+  range: MetricsRange | (string & {});
   resourceId: string;
   resourceType: string;
   /**

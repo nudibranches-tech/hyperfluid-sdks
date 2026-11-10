@@ -28,7 +28,7 @@ export interface IcebergTableResponseData {
   medallionTier: string;
   schemaId: string;
   schemaName: string;
-  source: ResourceSource;
+  source: ResourceSource | (string & {});
   status?: CrdStatusSnapshot | null | undefined;
   tableName: string;
   updatedAt: Date;

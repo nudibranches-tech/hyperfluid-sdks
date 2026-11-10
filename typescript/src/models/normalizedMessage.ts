@@ -44,7 +44,7 @@ export interface NormalizedMessage {
   id: string;
   /** Ordered agentic parts: prose, reasoning, tool calls, patches. */
   parts: MessagePart[];
-  role: MessageRole;
+  role: MessageRole | (string & {});
   sessionId: string;
   /** Total tokens for the turn, if opencode reported a step-finish. */
   tokens?: number | null | undefined;

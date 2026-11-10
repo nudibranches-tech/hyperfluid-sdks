@@ -9,6 +9,10 @@ import {
   decodePath,
   decodeString,
 } from "../decode.js";
+import {
+  type EarlierRecoveryWindow,
+  EarlierRecoveryWindowSerializer,
+} from "./earlierRecoveryWindow.js";
 import { type ResourceOrigin, ResourceOriginSerializer } from "./resourceOrigin.js";
 
 export interface ManagedPostgresqlResponse {
@@ -34,6 +38,11 @@ export interface ManagedPostgresqlResponse {
   currentPrimary?: string | null | undefined;
   databaseName: string;
   description?: string | null | undefined;
+  /**
+   * Archives this database wrote before it moved to another backup target,
+   * each restorable to a point inside its span until `expires_at`.
+   */
+  earlierRecoveryWindows?: EarlierRecoveryWindow[] | undefined;
   engine: string;
   externalEndpoint?: string | null | undefined;
   /**
@@ -41,7 +50,8 @@ export interface ManagedPostgresqlResponse {
    * database that archives nowhere; `first_recoverability_point` and
    * `last_successful_backup_time` are both `null` on one that archives WAL
    * and has never had a base backup — which is not restorable, however
-   * healthy its archiver looks.
+   * healthy its archiver looks. Right after a move to another target, the
+   * last backup is the earlier archive's until the new one has its own.
    */
   firstRecoverabilityPoint?: Date | null | undefined;
   harborId: string;
@@ -81,6 +91,7 @@ export const ManagedPostgresqlResponseSerializer = {
         "current_primary",
         "database_name",
         "description",
+        "earlier_recovery_windows",
         "engine",
         "external_endpoint",
         "first_recoverability_point",
@@ -137,6 +148,16 @@ export const ManagedPostgresqlResponseSerializer = {
         json["description"] != null
           ? decodeString(json["description"], path, "description")
           : json["description"],
+      earlierRecoveryWindows:
+        json["earlier_recovery_windows"] != null
+          ? decodeList(
+              json["earlier_recovery_windows"],
+              path,
+              "earlier_recovery_windows",
+              (item: any, p: string, i: number) =>
+                EarlierRecoveryWindowSerializer.parse(item, decodePath(p, i))
+            )
+          : undefined,
       engine: decodeString(json["engine"], path, "engine"),
       externalEndpoint:
         json["external_endpoint"] != null
@@ -213,6 +234,7 @@ export const ManagedPostgresqlResponseSerializer = {
         "currentPrimary",
         "databaseName",
         "description",
+        "earlierRecoveryWindows",
         "engine",
         "externalEndpoint",
         "firstRecoverabilityPoint",
@@ -246,6 +268,12 @@ export const ManagedPostgresqlResponseSerializer = {
       current_primary: value.currentPrimary,
       database_name: value.databaseName,
       description: value.description,
+      earlier_recovery_windows:
+        value.earlierRecoveryWindows != null
+          ? value.earlierRecoveryWindows.map((item: any) =>
+              EarlierRecoveryWindowSerializer.serialize(item)
+            )
+          : undefined,
       engine: value.engine,
       external_endpoint: value.externalEndpoint,
       first_recoverability_point: value.firstRecoverabilityPoint,

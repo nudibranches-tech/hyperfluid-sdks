@@ -20,7 +20,13 @@ import {
 } from "./auth.js";
 import { parseJson, stringifyJson } from "./json.js";
 import { type Middleware, withMiddleware } from "./middleware.js";
-import { EventStream, type MultipartBody, Stream, type UploadBody } from "./streaming.js";
+import {
+  BinaryResponse,
+  EventStream,
+  type MultipartBody,
+  Stream,
+  type UploadBody,
+} from "./streaming.js";
 
 export const LIB_VERSION = "0.5.0"; // x-release-please-version
 const USER_AGENT = `hyperfluid-typescript/${LIB_VERSION}`;
@@ -293,6 +299,7 @@ function checkedPath(name: string, path: string): string {
 /** @internal */
 export class HyperfluidRequest {
   private body?: BodyInit;
+  private multipart: MultipartBody | undefined;
   private oneShot = false;
   private retrySafe = false;
   private security?: Security;
@@ -460,9 +467,9 @@ export class HyperfluidRequest {
       typeof ReadableStream !== "undefined" && value instanceof ReadableStream;
   }
 
-  /** Sets a `multipart/form-data` body. */
+  /** Sets a `multipart/form-data` body, read before the first attempt. */
   public setMultipartBody(value: MultipartBody) {
-    this.body = value.blob();
+    this.multipart = value;
     this.headers["content-type"] = `multipart/form-data; boundary=${value.boundary}`;
   }
 
@@ -472,9 +479,9 @@ export class HyperfluidRequest {
    *
    * A non-2xx response throws an `APIError`, of a subclass such as `NotFoundError` for common
    * statuses; no response an `APIConnectionError`, or `APIConnectionTimeoutError` once the
-   * last attempt timed out. Connection errors, timeouts, 408, 429 and 5xx responses are
-   * retried with exponential backoff, honouring `Retry-After`, when the request is idempotent
-   * or carries an `Idempotency-Key`.
+   * last attempt timed out. Connection errors, timeouts, 408 and 5xx responses are retried with
+   * exponential backoff, honouring `Retry-After`, when the request is idempotent or carries an
+   * `Idempotency-Key`; 429 responses whatever the method.
    */
   public send<R>(
     ctx: HyperfluidRequestContext,
@@ -526,15 +533,26 @@ export class HyperfluidRequest {
     });
   }
 
-  /** Same as `send`, returning the response body as bytes. */
+  /**
+   * Same as `send`, returning the response with its body unread. Retries end once the headers
+   * arrive; the timeout covers them, then each read of the body.
+   */
   public sendBinary(
     ctx: HyperfluidRequestContext,
     options?: RequestOptions
-  ): APIPromise<Uint8Array> {
+  ): APIPromise<BinaryResponse> {
+    const reading = new AbortController();
     return new APIPromise(
-      this.sendInner(ctx, options),
-      async (response) =>
-        new Uint8Array(await read(response, (r) => r.arrayBuffer(), options?.signal))
+      this.sendInner(ctx, options, true, reading.signal),
+      async (response) => {
+        const body = guardBody(
+          response.body,
+          attemptTimeout(ctx, options),
+          reading,
+          options?.signal
+        );
+        return new BinaryResponse(response, body);
+      }
     );
   }
 
@@ -559,14 +577,24 @@ export class HyperfluidRequest {
     );
   }
 
-  /** Same as `sendEventStream`, decoding the JSON `data` of each event, up to `[DONE]`. */
+  /**
+   * Same as `sendEventStream`, decoding the JSON `data` of each event, up to `[DONE]`. An `error`
+   * event throws an `APIError`, and so does data with an `error` property unless `declaresError`:
+   * the event model declares that property.
+   */
   public sendJsonStream<T>(
     ctx: HyperfluidRequestContext,
     parse: (json: any) => T,
-    options?: RequestOptions
+    options?: RequestOptions,
+    declaresError = false
   ): APIPromise<Stream<T>> {
     return new APIPromise(this.openEventStream(ctx, options), async (response) =>
-      Stream.json(response, parse)
+      Stream.json(
+        response,
+        parse,
+        (data, json) => this.errorOf(ctx, response.status, data, response.headers, json),
+        declaresError
+      )
     );
   }
 
@@ -600,8 +628,13 @@ export class HyperfluidRequest {
   private async sendInner(
     ctx: HyperfluidRequestContext,
     options: RequestOptions = {},
-    stream = false
+    stream = false,
+    reading?: AbortSignal
   ): Promise<Response> {
+    if (this.multipart !== undefined) {
+      this.body = await this.multipart.blob();
+      this.multipart = undefined;
+    }
     const url = new URL(
       /^[a-z][a-z0-9+.-]*:\/\//i.test(this.path) ? this.path : ctx.baseUrl + this.path
     );
@@ -659,8 +692,9 @@ export class HyperfluidRequest {
       headers["idempotency-key"] = `auto_${randomUUID()}`;
     }
 
+    const replayable = !this.oneShot;
     const retryable =
-      !this.oneShot &&
+      replayable &&
       (this.retrySafe ||
         IDEMPOTENT_METHODS.has(this.method) ||
         headers["idempotency-key"] !== undefined);
@@ -670,9 +704,7 @@ export class HyperfluidRequest {
       ctx.retryScheduleInMs?.length ??
       DEFAULT_RETRIES;
     const fetchImpl = withMiddleware(ctx.fetch, ctx.middleware) ?? fetch;
-    const configured = options.timeout ?? ctx.timeout;
-    const timeout =
-      configured !== undefined && Number.isFinite(configured) ? configured : undefined;
+    const timeout = attemptTimeout(ctx, options);
     // Cloudflare Workers fail if the credentials option is used in a fetch call.
     const credentials = "credentials" in Request.prototype ? "same-origin" : undefined;
     const log = (message: string) => {
@@ -697,9 +729,11 @@ export class HyperfluidRequest {
       const openTimer = opening && setTimeout(() => opening.abort(), timeout);
       try {
         const init: RequestInit & { duplex?: "half" } = { method: this.method, headers };
+        const caller =
+          reading === undefined ? options.signal : anySignal(options.signal, reading);
         const signal = opening
-          ? anySignal(options.signal, opening.signal)
-          : attemptSignal(options.signal, timeout);
+          ? anySignal(caller, opening.signal)
+          : attemptSignal(caller, timeout);
         if (signal !== undefined) {
           init.signal = signal;
         }
@@ -751,7 +785,10 @@ export class HyperfluidRequest {
           attempt--;
           continue;
         }
-        if (attempt >= maxRetries || !shouldRetry(response.status, retryable)) {
+        if (
+          attempt >= maxRetries ||
+          !shouldRetry(response.status, retryable, replayable)
+        ) {
           throw await this.error(ctx, response, options.signal);
         }
         response.body?.cancel().catch(() => {});
@@ -776,7 +813,18 @@ export class HyperfluidRequest {
     } catch {
       return apiError(response.status, body, response.headers, undefined);
     }
-    const parse = errorParser(this.errors, response.status) ?? ctx.parseError;
+    return this.errorOf(ctx, response.status, body, response.headers, json);
+  }
+
+  /** The `APIError` of `status`, its JSON `body` parsed with the error schema of the status. */
+  private errorOf(
+    ctx: HyperfluidRequestContext,
+    status: number,
+    body: string,
+    headers: Headers,
+    json: unknown
+  ) {
+    const parse = errorParser(this.errors, status) ?? ctx.parseError;
     let error: unknown = json;
     if (parse && json !== undefined) {
       try {
@@ -785,7 +833,7 @@ export class HyperfluidRequest {
         error = json;
       }
     }
-    return apiError(response.status, body, response.headers, error);
+    return apiError(status, body, headers, error);
   }
 }
 
@@ -840,12 +888,60 @@ async function read<T>(
   }
 }
 
+/**
+ * The body of a binary response, failing with the SDK's errors. A read that takes longer than
+ * `timeout` aborts the request with an `APIConnectionTimeoutError`.
+ */
+function guardBody(
+  source: ReadableStream<Uint8Array> | null,
+  timeout: number | undefined,
+  request: AbortController,
+  signal?: AbortSignal
+): ReadableStream<Uint8Array> {
+  const reader = source?.getReader();
+  return new ReadableStream<Uint8Array>(
+    {
+      async pull(controller) {
+        if (reader === undefined) {
+          controller.close();
+          return;
+        }
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const idle = new Promise<never>((_, reject) => {
+          if (timeout !== undefined) {
+            timer = setTimeout(() => reject(new APIConnectionTimeoutError()), timeout);
+          }
+        });
+        try {
+          const chunk = await Promise.race([reader.read(), idle]);
+          if (chunk.done) {
+            controller.close();
+          } else {
+            controller.enqueue(chunk.value);
+          }
+        } catch (error) {
+          request.abort();
+          reader.cancel().catch(() => undefined);
+          controller.error(transportError(error, signal));
+        } finally {
+          clearTimeout(timer);
+        }
+      },
+      cancel(reason) {
+        return reader?.cancel(reason);
+      },
+    },
+    { highWaterMark: 0 }
+  );
+}
+
 function errorParser(errors: ErrorParsers | undefined, status: number) {
   return errors?.[status] ?? errors?.[`${Math.floor(status / 100)}XX`] ?? errors?.default;
 }
 
-function shouldRetry(status: number, retryable: boolean): boolean {
-  return retryable && (status === 408 || status === 429 || status >= 500);
+// A 429 was refused before being processed, so resending it cannot apply it twice.
+function shouldRetry(status: number, retryable: boolean, replayable: boolean): boolean {
+  return status === 429 ? replayable : retryable && (status === 408 || status >= 500);
 }
 
 function retryDelay(attempt: number, schedule?: number[], response?: Response): number {
@@ -874,6 +970,15 @@ function parseRetryAfter(headers: Headers | undefined): number | undefined {
   const seconds = Number(value);
   const ms = Number.isNaN(seconds) ? Date.parse(value) - Date.now() : seconds * 1000;
   return Number.isNaN(ms) ? undefined : Math.max(ms, 0);
+}
+
+/** The timeout of each attempt in milliseconds, if any. */
+function attemptTimeout(
+  ctx: HyperfluidRequestContext,
+  options: RequestOptions = {}
+): number | undefined {
+  const configured = options.timeout ?? ctx.timeout;
+  return configured !== undefined && Number.isFinite(configured) ? configured : undefined;
 }
 
 function attemptSignal(signal?: AbortSignal, timeout?: number): AbortSignal | undefined {

@@ -4,7 +4,7 @@ import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type HfDataType, HfDataTypeSerializer } from "./hfDataType.js";
 
 export interface HfCollumn {
-  dataType: HfDataType;
+  dataType: HfDataType | (string & {});
   name: string;
 }
 

@@ -9,7 +9,7 @@ import {
 export interface TestOciLoginFailure {
   code: string;
   message: string;
-  reason: TestOciLoginFailureReason;
+  reason: TestOciLoginFailureReason | (string & {});
   registry: string;
 }
 

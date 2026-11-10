@@ -15,16 +15,15 @@ export const TableHealthSeverity = {
   Critical: "critical",
 } as const;
 export type TableHealthSeverity =
-  | (typeof TableHealthSeverity)[keyof typeof TableHealthSeverity]
-  | (string & {});
+  (typeof TableHealthSeverity)[keyof typeof TableHealthSeverity];
 
 /** Converts `TableHealthSeverity` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TableHealthSeveritySerializer = {
   parse(json: any, path = "$"): TableHealthSeverity {
-    return decodeString(json, path);
+    return decodeString(json, path) as TableHealthSeverity;
   },
 
-  serialize(value: TableHealthSeverity): any {
+  serialize(value: TableHealthSeverity | (string & {})): any {
     return value;
   },
 };

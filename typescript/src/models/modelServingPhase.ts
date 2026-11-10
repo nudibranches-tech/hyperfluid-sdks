@@ -10,16 +10,15 @@ export const ModelServingPhase = {
   Disabled: "Disabled",
 } as const;
 export type ModelServingPhase =
-  | (typeof ModelServingPhase)[keyof typeof ModelServingPhase]
-  | (string & {});
+  (typeof ModelServingPhase)[keyof typeof ModelServingPhase];
 
 /** Converts `ModelServingPhase` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ModelServingPhaseSerializer = {
   parse(json: any, path = "$"): ModelServingPhase {
-    return decodeString(json, path);
+    return decodeString(json, path) as ModelServingPhase;
   },
 
-  serialize(value: ModelServingPhase): any {
+  serialize(value: ModelServingPhase | (string & {})): any {
     return value;
   },
 };

@@ -16,6 +16,7 @@ import {
   type HyperfluidRequestContext,
   type RequestOptions,
 } from "../request.js";
+import type { BinaryResponse } from "../streaming.js";
 
 /** The query and header parameters of `listByModel`. */
 export interface TokenUsageListByModelOptions {
@@ -108,7 +109,7 @@ export class TokenUsage {
     organizationId: string,
     options?: TokenUsageRetrieveReportOptions,
     requestOptions?: RequestOptions
-  ): APIPromise<Uint8Array> {
+  ): APIPromise<BinaryResponse> {
     const request = new HyperfluidRequest(
       "GET",
       "/api/v1/organizations/{organization_id}/sapience/token-usage/report.pdf"

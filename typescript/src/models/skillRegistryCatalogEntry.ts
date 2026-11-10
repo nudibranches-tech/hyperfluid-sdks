@@ -25,7 +25,7 @@ export interface SkillRegistryCatalogEntry {
   name: string;
   readOnly: boolean;
   revision: number;
-  scope: SkillRegistryScopeDto;
+  scope: SkillRegistryScopeDto | (string & {});
   skillCount: number;
   updatedAt?: Date | null | undefined;
 }

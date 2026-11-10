@@ -7,16 +7,15 @@ export const PersistenceAccess = {
   PerReplica: "perReplica",
 } as const;
 export type PersistenceAccess =
-  | (typeof PersistenceAccess)[keyof typeof PersistenceAccess]
-  | (string & {});
+  (typeof PersistenceAccess)[keyof typeof PersistenceAccess];
 
 /** Converts `PersistenceAccess` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PersistenceAccessSerializer = {
   parse(json: any, path = "$"): PersistenceAccess {
-    return decodeString(json, path);
+    return decodeString(json, path) as PersistenceAccess;
   },
 
-  serialize(value: PersistenceAccess): any {
+  serialize(value: PersistenceAccess | (string & {})): any {
     return value;
   },
 };

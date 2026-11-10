@@ -11,17 +11,15 @@ export const MetricsRange = {
   Value7d: "7d",
   Value30d: "30d",
 } as const;
-export type MetricsRange =
-  | (typeof MetricsRange)[keyof typeof MetricsRange]
-  | (string & {});
+export type MetricsRange = (typeof MetricsRange)[keyof typeof MetricsRange];
 
 /** Converts `MetricsRange` values from (`parse`) and to (`serialize`) their JSON form. */
 export const MetricsRangeSerializer = {
   parse(json: any, path = "$"): MetricsRange {
-    return decodeString(json, path);
+    return decodeString(json, path) as MetricsRange;
   },
 
-  serialize(value: MetricsRange): any {
+  serialize(value: MetricsRange | (string & {})): any {
     return value;
   },
 };

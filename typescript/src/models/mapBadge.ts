@@ -22,9 +22,9 @@ export interface MapBadge {
    */
   fixableHigh: number;
   high: number;
-  kind: WorkloadKind;
+  kind: WorkloadKind | (string & {});
   name: string;
-  scanState: ScanState;
+  scanState: ScanState | (string & {});
   severityMax?: string | null | undefined;
 }
 

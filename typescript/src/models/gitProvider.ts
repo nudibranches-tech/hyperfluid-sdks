@@ -6,15 +6,15 @@ export const GitProvider = {
   Gitlab: "gitlab",
   Forgejo: "forgejo",
 } as const;
-export type GitProvider = (typeof GitProvider)[keyof typeof GitProvider] | (string & {});
+export type GitProvider = (typeof GitProvider)[keyof typeof GitProvider];
 
 /** Converts `GitProvider` values from (`parse`) and to (`serialize`) their JSON form. */
 export const GitProviderSerializer = {
   parse(json: any, path = "$"): GitProvider {
-    return decodeString(json, path);
+    return decodeString(json, path) as GitProvider;
   },
 
-  serialize(value: GitProvider): any {
+  serialize(value: GitProvider | (string & {})): any {
     return value;
   },
 };

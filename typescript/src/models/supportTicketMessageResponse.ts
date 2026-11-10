@@ -15,7 +15,7 @@ import {
  */
 export interface SupportTicketMessageResponse {
   authorDisplay: string;
-  authorKind: MessageAuthorKind;
+  authorKind: MessageAuthorKind | (string & {});
   bodyMarkdown: string;
   createdAt: Date;
   id: string;

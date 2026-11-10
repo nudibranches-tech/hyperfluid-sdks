@@ -31,7 +31,7 @@ export interface Dashboard {
   /** Auto-refresh cadence in seconds; `None` = manual only (issue #2958). */
   refreshIntervalSeconds?: number | null | undefined;
   specVersion: number;
-  status: DashboardStatus;
+  status: DashboardStatus | (string & {});
   updatedAt: Date;
   /** Dashboard-level filters (issue #2948). */
   variables?: DashboardVariable[] | undefined;

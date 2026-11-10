@@ -5,6 +5,7 @@ import {
   type ClassificationConfig,
   ClassificationConfigSerializer,
 } from "./classificationConfig.js";
+import { type DecideStepConfig, DecideStepConfigSerializer } from "./decideStepConfig.js";
 import {
   type FileSorterSourceConfig,
   FileSorterSourceConfigSerializer,
@@ -22,6 +23,7 @@ import { type PipelineType, PipelineTypeSerializer } from "./pipelineType.js";
 /** Trino-based pipeline request (Markitdown, HephaistosPdfeed, Labelizer, Omnifeed) */
 export interface CreateTrinoPipelineRequest {
   classification?: ClassificationConfig | null | undefined;
+  decision?: DecideStepConfig | null | undefined;
   metadataStorage: MetadataStorageConfig;
   ocrProvider?: OcrProviderConfig | null | undefined;
   pipeline: PipelineMetadata;
@@ -41,6 +43,7 @@ export const CreateTrinoPipelineRequestSerializer = {
     return {
       ...extraProperties(json, [
         "classification",
+        "decision",
         "metadata_storage",
         "ocr_provider",
         "pipeline",
@@ -55,6 +58,13 @@ export const CreateTrinoPipelineRequestSerializer = {
               decodePath(path, "classification")
             )
           : json["classification"],
+      decision:
+        json["decision"] != null
+          ? DecideStepConfigSerializer.parse(
+              json["decision"],
+              decodePath(path, "decision")
+            )
+          : json["decision"],
       metadataStorage: MetadataStorageConfigSerializer.parse(
         json["metadata_storage"],
         decodePath(path, "metadata_storage")
@@ -89,6 +99,7 @@ export const CreateTrinoPipelineRequestSerializer = {
     return {
       ...extraProperties(value, [
         "classification",
+        "decision",
         "metadataStorage",
         "ocrProvider",
         "pipeline",
@@ -100,6 +111,10 @@ export const CreateTrinoPipelineRequestSerializer = {
         value.classification != null
           ? ClassificationConfigSerializer.serialize(value.classification)
           : value.classification,
+      decision:
+        value.decision != null
+          ? DecideStepConfigSerializer.serialize(value.decision)
+          : value.decision,
       metadata_storage: MetadataStorageConfigSerializer.serialize(value.metadataStorage),
       ocr_provider:
         value.ocrProvider != null

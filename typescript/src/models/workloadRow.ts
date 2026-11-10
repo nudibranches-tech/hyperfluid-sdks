@@ -38,14 +38,14 @@ export interface WorkloadRow {
    * organization never sees such a workload at all.
    */
   internal: boolean;
-  kind: WorkloadKind;
+  kind: WorkloadKind | (string & {});
   lastTerminationReason?: string | null | undefined;
   name: string;
   namespace: string;
   organizationId?: string | null | undefined;
   restartCount: number;
   riskTier: number;
-  scanState: ScanState;
+  scanState: ScanState | (string & {});
   severityMax?: string | null | undefined;
 }
 

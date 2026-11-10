@@ -22,7 +22,7 @@ import {
 
 export interface ManagedPostgresqlImportResponse {
   bucketName: string;
-  compression: ManagedPostgresqlImportCompression;
+  compression: ManagedPostgresqlImportCompression | (string & {});
   conditions?: unknown | undefined;
   createdAt: Date;
   dbUsername: string;
@@ -31,7 +31,7 @@ export interface ManagedPostgresqlImportResponse {
   errorCode?: string | null | undefined;
   etag?: string | null | undefined;
   fileName: string;
-  format: ManagedPostgresqlImportFormat;
+  format: ManagedPostgresqlImportFormat | (string & {});
   harborId: string;
   id: string;
   managedPostgresqlId: string;
@@ -43,7 +43,7 @@ export interface ManagedPostgresqlImportResponse {
   name: string;
   objectKey: string;
   organizationId: string;
-  phase: ManagedPostgresqlImportPhase;
+  phase: ManagedPostgresqlImportPhase | (string & {});
   sizeBytes: number;
   slug: string;
   /** When the staged object was removed from the bucket. */

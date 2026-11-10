@@ -15,17 +15,15 @@ export const TicketStatus = {
   Resolved: "resolved",
   Closed: "closed",
 } as const;
-export type TicketStatus =
-  | (typeof TicketStatus)[keyof typeof TicketStatus]
-  | (string & {});
+export type TicketStatus = (typeof TicketStatus)[keyof typeof TicketStatus];
 
 /** Converts `TicketStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TicketStatusSerializer = {
   parse(json: any, path = "$"): TicketStatus {
-    return decodeString(json, path);
+    return decodeString(json, path) as TicketStatus;
   },
 
-  serialize(value: TicketStatus): any {
+  serialize(value: TicketStatus | (string & {})): any {
     return value;
   },
 };

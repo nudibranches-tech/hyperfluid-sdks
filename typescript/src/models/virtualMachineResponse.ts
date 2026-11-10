@@ -32,7 +32,7 @@ export interface VirtualMachineResponse {
    * import runs.
    */
   importProgress?: number | null | undefined;
-  installMedia?: InstallMedia | null | undefined;
+  installMedia?: (InstallMedia | (string & {})) | null | undefined;
   ipAddress?: string | null | undefined;
   memory: string;
   name: string;

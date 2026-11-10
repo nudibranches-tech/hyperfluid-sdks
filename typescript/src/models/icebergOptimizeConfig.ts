@@ -32,7 +32,6 @@ export interface IcebergOptimizeConfig {
   /** How many tables the runner may optimize concurrently. */
   maxParallelTables: number;
   removeOrphanFilesEnabled: boolean;
-  removeOrphanFilesRetention?: string | null | undefined;
   schedule: string;
   /**
    * Skip a table whose current snapshot is the one a previous run already
@@ -65,7 +64,6 @@ export const IcebergOptimizeConfigSerializer = {
         "max_duration_minutes",
         "max_parallel_tables",
         "remove_orphan_files_enabled",
-        "remove_orphan_files_retention",
         "schedule",
         "skip_unchanged",
         "suspend",
@@ -140,14 +138,6 @@ export const IcebergOptimizeConfigSerializer = {
         path,
         "remove_orphan_files_enabled"
       ),
-      removeOrphanFilesRetention:
-        json["remove_orphan_files_retention"] != null
-          ? decodeString(
-              json["remove_orphan_files_retention"],
-              path,
-              "remove_orphan_files_retention"
-            )
-          : json["remove_orphan_files_retention"],
       schedule: decodeString(json["schedule"], path, "schedule"),
       skipUnchanged: decodeBoolean(json["skip_unchanged"], path, "skip_unchanged"),
       suspend: decodeBoolean(json["suspend"], path, "suspend"),
@@ -177,7 +167,6 @@ export const IcebergOptimizeConfigSerializer = {
         "maxDurationMinutes",
         "maxParallelTables",
         "removeOrphanFilesEnabled",
-        "removeOrphanFilesRetention",
         "schedule",
         "skipUnchanged",
         "suspend",
@@ -199,7 +188,6 @@ export const IcebergOptimizeConfigSerializer = {
       max_duration_minutes: value.maxDurationMinutes,
       max_parallel_tables: value.maxParallelTables,
       remove_orphan_files_enabled: value.removeOrphanFilesEnabled,
-      remove_orphan_files_retention: value.removeOrphanFilesRetention,
       schedule: value.schedule,
       skip_unchanged: value.skipUnchanged,
       suspend: value.suspend,

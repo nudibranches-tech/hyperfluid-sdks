@@ -6,16 +6,15 @@ export const DomainVerificationStateDto = {
   Verified: "verified",
 } as const;
 export type DomainVerificationStateDto =
-  | (typeof DomainVerificationStateDto)[keyof typeof DomainVerificationStateDto]
-  | (string & {});
+  (typeof DomainVerificationStateDto)[keyof typeof DomainVerificationStateDto];
 
 /** Converts `DomainVerificationStateDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DomainVerificationStateDtoSerializer = {
   parse(json: any, path = "$"): DomainVerificationStateDto {
-    return decodeString(json, path);
+    return decodeString(json, path) as DomainVerificationStateDto;
   },
 
-  serialize(value: DomainVerificationStateDto): any {
+  serialize(value: DomainVerificationStateDto | (string & {})): any {
     return value;
   },
 };

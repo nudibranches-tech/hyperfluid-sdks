@@ -12,15 +12,15 @@ export const NodeTier = {
   Large: "large",
   Xlarge: "xlarge",
 } as const;
-export type NodeTier = (typeof NodeTier)[keyof typeof NodeTier] | (string & {});
+export type NodeTier = (typeof NodeTier)[keyof typeof NodeTier];
 
 /** Converts `NodeTier` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NodeTierSerializer = {
   parse(json: any, path = "$"): NodeTier {
-    return decodeString(json, path);
+    return decodeString(json, path) as NodeTier;
   },
 
-  serialize(value: NodeTier): any {
+  serialize(value: NodeTier | (string & {})): any {
     return value;
   },
 };

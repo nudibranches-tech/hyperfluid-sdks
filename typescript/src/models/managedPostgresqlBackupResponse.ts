@@ -22,7 +22,7 @@ export interface ManagedPostgresqlBackupResponse {
   method: string;
   name: string;
   organizationId: string;
-  origin: BackupOrigin;
+  origin: BackupOrigin | (string & {});
   phase: string;
   scheduledBackupName?: string | null | undefined;
   sizeBytes?: number | null | undefined;

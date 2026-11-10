@@ -7,16 +7,15 @@ export const TestOciLoginFailureReason = {
   Protocol: "PROTOCOL",
 } as const;
 export type TestOciLoginFailureReason =
-  | (typeof TestOciLoginFailureReason)[keyof typeof TestOciLoginFailureReason]
-  | (string & {});
+  (typeof TestOciLoginFailureReason)[keyof typeof TestOciLoginFailureReason];
 
 /** Converts `TestOciLoginFailureReason` values from (`parse`) and to (`serialize`) their JSON form. */
 export const TestOciLoginFailureReasonSerializer = {
   parse(json: any, path = "$"): TestOciLoginFailureReason {
-    return decodeString(json, path);
+    return decodeString(json, path) as TestOciLoginFailureReason;
   },
 
-  serialize(value: TestOciLoginFailureReason): any {
+  serialize(value: TestOciLoginFailureReason | (string & {})): any {
     return value;
   },
 };

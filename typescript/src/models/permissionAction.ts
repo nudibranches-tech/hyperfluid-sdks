@@ -10,17 +10,15 @@ export const PermissionAction = {
   Allow: "allow",
   Deny: "deny",
 } as const;
-export type PermissionAction =
-  | (typeof PermissionAction)[keyof typeof PermissionAction]
-  | (string & {});
+export type PermissionAction = (typeof PermissionAction)[keyof typeof PermissionAction];
 
 /** Converts `PermissionAction` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PermissionActionSerializer = {
   parse(json: any, path = "$"): PermissionAction {
-    return decodeString(json, path);
+    return decodeString(json, path) as PermissionAction;
   },
 
-  serialize(value: PermissionAction): any {
+  serialize(value: PermissionAction | (string & {})): any {
     return value;
   },
 };

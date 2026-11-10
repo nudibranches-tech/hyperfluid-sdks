@@ -20,6 +20,7 @@ import {
 } from "../models/rescanResponse.js";
 import { type RestartRow, RestartRowSerializer } from "../models/restartRow.js";
 import { decodeList, decodePath } from "../decode.js";
+import { WorkloadSecurityCvePolicies } from "./workloadSecurityCvePolicies.js";
 import { WorkloadSecuritySettings } from "./workloadSecuritySettings.js";
 import { WorkloadSecurityWorkloads } from "./workloadSecurityWorkloads.js";
 import type { APIPromise } from "../apiPromise.js";
@@ -36,10 +37,17 @@ export interface WorkloadSecurityListRestartsOptions {
 
 /** The workload security operations, reached through the client's `workloadSecurity`. */
 export class WorkloadSecurity {
+  private _cvePolicies?: WorkloadSecurityCvePolicies;
   private _settings?: WorkloadSecuritySettings;
   private _workloads?: WorkloadSecurityWorkloads;
   /** @internal */
   public constructor(private readonly requestCtx: HyperfluidRequestContext) {}
+
+  /** The cve policies operations. */
+  public get cvePolicies(): WorkloadSecurityCvePolicies {
+    this._cvePolicies ??= new WorkloadSecurityCvePolicies(this.requestCtx);
+    return this._cvePolicies;
+  }
 
   /** The settings operations. */
   public get settings(): WorkloadSecuritySettings {

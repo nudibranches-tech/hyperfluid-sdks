@@ -7,7 +7,7 @@ test("token_usage.list_by_model", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"input_tokens":-9007199254740993,"model":"sample","output_tokens":-9007199254740993,"request_count":9007199254740993}]',
+    body: '[{"decisions":-9007199254740993,"input_tokens":9007199254740993,"model":"sample","output_tokens":9007199254740993,"request_count":-9007199254740993}]',
   });
   await client.tokenUsage.listByModel("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [
@@ -19,7 +19,7 @@ test("token_usage.list_by_principal", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"input_tokens":-9007199254740993,"output_tokens":9007199254740993,"principal_id":"sample","principal_type":"sample","request_count":-9007199254740993}]',
+    body: '[{"decisions":-9007199254740993,"input_tokens":9007199254740993,"output_tokens":-9007199254740993,"principal_id":"sample","principal_type":"sample","request_count":9007199254740993}]',
   });
   await client.tokenUsage.listByPrincipal("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [
@@ -33,7 +33,12 @@ test("token_usage.retrieve_report", async () => {
     contentType: "application/octet-stream",
     body: "sample",
   });
-  await client.tokenUsage.retrieveReport("3fa85f64-5717-4562-b3fc-2c963f66afa6");
+  assert.equal(
+    await (
+      await client.tokenUsage.retrieveReport("3fa85f64-5717-4562-b3fc-2c963f66afa6")
+    ).text(),
+    "sample"
+  );
   assert.deepEqual(requests, [
     "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/sapience/token-usage/report.pdf",
   ]);
@@ -43,7 +48,7 @@ test("token_usage.retrieve_summary", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"input_tokens":-9007199254740993,"output_tokens":9007199254740993,"request_count":-9007199254740993,"total_tokens":9007199254740993}',
+    body: '{"decisions":-9007199254740993,"input_tokens":9007199254740993,"output_tokens":-9007199254740993,"request_count":9007199254740993,"total_tokens":-9007199254740993}',
   });
   await client.tokenUsage.retrieveSummary("3fa85f64-5717-4562-b3fc-2c963f66afa6");
   assert.deepEqual(requests, [

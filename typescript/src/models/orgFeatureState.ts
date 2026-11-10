@@ -5,7 +5,7 @@ import { type OrgFeature, OrgFeatureSerializer } from "./orgFeature.js";
 
 export interface OrgFeatureState {
   enabled: boolean;
-  feature: OrgFeature;
+  feature: OrgFeature | (string & {});
 }
 
 /** Converts `OrgFeatureState` values from (`parse`) and to (`serialize`) their JSON form. */

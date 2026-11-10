@@ -13,16 +13,15 @@ export const ScheduledRunStatus = {
   Failed: "failed",
 } as const;
 export type ScheduledRunStatus =
-  | (typeof ScheduledRunStatus)[keyof typeof ScheduledRunStatus]
-  | (string & {});
+  (typeof ScheduledRunStatus)[keyof typeof ScheduledRunStatus];
 
 /** Converts `ScheduledRunStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ScheduledRunStatusSerializer = {
   parse(json: any, path = "$"): ScheduledRunStatus {
-    return decodeString(json, path);
+    return decodeString(json, path) as ScheduledRunStatus;
   },
 
-  serialize(value: ScheduledRunStatus): any {
+  serialize(value: ScheduledRunStatus | (string & {})): any {
     return value;
   },
 };

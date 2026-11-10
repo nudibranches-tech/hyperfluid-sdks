@@ -6,16 +6,15 @@ export const ManagedPostgresqlImportCompression = {
   Gzip: "gzip",
 } as const;
 export type ManagedPostgresqlImportCompression =
-  | (typeof ManagedPostgresqlImportCompression)[keyof typeof ManagedPostgresqlImportCompression]
-  | (string & {});
+  (typeof ManagedPostgresqlImportCompression)[keyof typeof ManagedPostgresqlImportCompression];
 
 /** Converts `ManagedPostgresqlImportCompression` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ManagedPostgresqlImportCompressionSerializer = {
   parse(json: any, path = "$"): ManagedPostgresqlImportCompression {
-    return decodeString(json, path);
+    return decodeString(json, path) as ManagedPostgresqlImportCompression;
   },
 
-  serialize(value: ManagedPostgresqlImportCompression): any {
+  serialize(value: ManagedPostgresqlImportCompression | (string & {})): any {
     return value;
   },
 };

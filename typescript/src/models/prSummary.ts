@@ -10,7 +10,7 @@ import {
 import { type PrChecks, PrChecksSerializer } from "./prChecks.js";
 
 export interface PrSummary {
-  checks: PrChecks;
+  checks: PrChecks | (string & {});
   /**
    * Whether this PR was opened from a Hyperfluid workstation (branch prefix
    * `hf/`), so the UI can surface "your" PRs first.

@@ -16,7 +16,7 @@ import { type ResourceKind, ResourceKindSerializer } from "./resourceKind.js";
  * pending/firing from raw timestamps itself.
  */
 export interface AlertRuleDto {
-  comparator: Comparator;
+  comparator: Comparator | (string & {});
   createdAt: Date;
   criticalValue?: number | null | undefined;
   enabled: boolean;
@@ -26,7 +26,7 @@ export interface AlertRuleDto {
   lastValue?: number | null | undefined;
   organizationId: string;
   panelId: string;
-  resourceKind: ResourceKind;
+  resourceKind: ResourceKind | (string & {});
   resourceName: string;
   resourceRef: string;
   /**

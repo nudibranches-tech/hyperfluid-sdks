@@ -24,7 +24,7 @@ export interface DataDockExternalResponseData {
   refreshInterval: number;
   refreshedAt?: Date | null | undefined;
   slug: string;
-  status: DataDockStatus;
+  status: DataDockStatus | (string & {});
 }
 
 /** Converts `DataDockExternalResponseData` values from (`parse`) and to (`serialize`) their JSON form. */

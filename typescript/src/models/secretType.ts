@@ -7,15 +7,15 @@ export const SecretType = {
   OciRegistryConfig: "oci_registry_config",
   ScmCredential: "scm_credential",
 } as const;
-export type SecretType = (typeof SecretType)[keyof typeof SecretType] | (string & {});
+export type SecretType = (typeof SecretType)[keyof typeof SecretType];
 
 /** Converts `SecretType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SecretTypeSerializer = {
   parse(json: any, path = "$"): SecretType {
-    return decodeString(json, path);
+    return decodeString(json, path) as SecretType;
   },
 
-  serialize(value: SecretType): any {
+  serialize(value: SecretType | (string & {})): any {
     return value;
   },
 };

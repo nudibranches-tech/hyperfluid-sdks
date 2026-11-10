@@ -1,6 +1,10 @@
 // this file is @generated
 
 import {
+  type AcknowledgeChangelogsRequest,
+  AcknowledgeChangelogsRequestSerializer,
+} from "../models/acknowledgeChangelogsRequest.js";
+import {
   type ListChangelogsResponse,
   ListChangelogsResponseSerializer,
 } from "../models/listChangelogsResponse.js";
@@ -31,5 +35,24 @@ export class Changelogs {
       ListChangelogsResponseSerializer.parse,
       requestOptions
     );
+  }
+
+  /**
+   * Marks release notes as read for the calling user.
+   *
+   * Idempotent. Ids that are not published entries (drafts, deleted rows,
+   * invented ids) are ignored rather than rejected, so a stale console cannot
+   * make the call fail.
+   */
+  public createAcknowledgement(
+    acknowledgeChangelogsRequest: AcknowledgeChangelogsRequest,
+    requestOptions?: RequestOptions
+  ): APIPromise<void> {
+    const request = new HyperfluidRequest("POST", "/api/v1/changelogs/acknowledgements");
+
+    request.setBody(
+      AcknowledgeChangelogsRequestSerializer.serialize(acknowledgeChangelogsRequest)
+    );
+    return request.sendNoResponseBody(this.requestCtx, requestOptions);
   }
 }

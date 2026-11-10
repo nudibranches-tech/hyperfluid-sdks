@@ -14,16 +14,15 @@ export const CatalogFailureKind = {
   Other: "other",
 } as const;
 export type CatalogFailureKind =
-  | (typeof CatalogFailureKind)[keyof typeof CatalogFailureKind]
-  | (string & {});
+  (typeof CatalogFailureKind)[keyof typeof CatalogFailureKind];
 
 /** Converts `CatalogFailureKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const CatalogFailureKindSerializer = {
   parse(json: any, path = "$"): CatalogFailureKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as CatalogFailureKind;
   },
 
-  serialize(value: CatalogFailureKind): any {
+  serialize(value: CatalogFailureKind | (string & {})): any {
     return value;
   },
 };

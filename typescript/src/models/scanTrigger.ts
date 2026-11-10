@@ -10,15 +10,15 @@ export const ScanTrigger = {
   Scheduled: "scheduled",
   Manual: "manual",
 } as const;
-export type ScanTrigger = (typeof ScanTrigger)[keyof typeof ScanTrigger] | (string & {});
+export type ScanTrigger = (typeof ScanTrigger)[keyof typeof ScanTrigger];
 
 /** Converts `ScanTrigger` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ScanTriggerSerializer = {
   parse(json: any, path = "$"): ScanTrigger {
-    return decodeString(json, path);
+    return decodeString(json, path) as ScanTrigger;
   },
 
-  serialize(value: ScanTrigger): any {
+  serialize(value: ScanTrigger | (string & {})): any {
     return value;
   },
 };

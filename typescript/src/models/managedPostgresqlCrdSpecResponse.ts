@@ -11,10 +11,20 @@ export interface ManagedPostgresqlCrdSpecResponse {
   engine: string;
   exposeToInternet: boolean;
   hasBackup: boolean;
+  /**
+   * Whether the database archives somewhere: its `spec.backupTarget`, or
+   * the target the platform placed it on. Without one, no backup can run.
+   */
+  hasBackupTarget: boolean;
   hasPooler: boolean;
   instances: number;
   memoryLimit?: string | null | undefined;
   memoryRequest?: string | null | undefined;
+  /**
+   * The platform chooses its backup target (`spec.backupPlacement:
+   * platform`), whether or not it has placed it on one yet.
+   */
+  platformPlaced: boolean;
   storageClass?: string | null | undefined;
   storageSize: string;
   version: string;
@@ -34,10 +44,12 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
         "engine",
         "expose_to_internet",
         "has_backup",
+        "has_backup_target",
         "has_pooler",
         "instances",
         "memory_limit",
         "memory_request",
+        "platform_placed",
         "storage_class",
         "storage_size",
         "version",
@@ -70,6 +82,11 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
         "expose_to_internet"
       ),
       hasBackup: decodeBoolean(json["has_backup"], path, "has_backup"),
+      hasBackupTarget: decodeBoolean(
+        json["has_backup_target"],
+        path,
+        "has_backup_target"
+      ),
       hasPooler: decodeBoolean(json["has_pooler"], path, "has_pooler"),
       instances: decodeInteger(json["instances"], path, "instances"),
       memoryLimit:
@@ -80,6 +97,7 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
         json["memory_request"] != null
           ? decodeString(json["memory_request"], path, "memory_request")
           : json["memory_request"],
+      platformPlaced: decodeBoolean(json["platform_placed"], path, "platform_placed"),
       storageClass:
         json["storage_class"] != null
           ? decodeString(json["storage_class"], path, "storage_class")
@@ -100,10 +118,12 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
         "engine",
         "exposeToInternet",
         "hasBackup",
+        "hasBackupTarget",
         "hasPooler",
         "instances",
         "memoryLimit",
         "memoryRequest",
+        "platformPlaced",
         "storageClass",
         "storageSize",
         "version",
@@ -116,10 +136,12 @@ export const ManagedPostgresqlCrdSpecResponseSerializer = {
       engine: value.engine,
       expose_to_internet: value.exposeToInternet,
       has_backup: value.hasBackup,
+      has_backup_target: value.hasBackupTarget,
       has_pooler: value.hasPooler,
       instances: value.instances,
       memory_limit: value.memoryLimit,
       memory_request: value.memoryRequest,
+      platform_placed: value.platformPlaced,
       storage_class: value.storageClass,
       storage_size: value.storageSize,
       version: value.version,

@@ -9,7 +9,7 @@ import { type PreviewPosture, PreviewPostureSerializer } from "./previewPosture.
 export interface DevWorkstationAuditStatus {
   /** Requests sent to the agent are recorded. */
   agentRequestsRecorded: boolean;
-  previewPosture: PreviewPosture;
+  previewPosture: PreviewPosture | (string & {});
   /** Is anything at all being recorded on this workstation? */
   recording: boolean;
   /** Days a record is kept. `None` when nothing is being recorded. */

@@ -9,6 +9,8 @@ import {
   CreateGrantRequestBodySerializer,
   AddGroupMemberRequestBodySerializer,
   CreateOrganizationPolicyRequestBodySerializer,
+  CreateRoleRequestBodySerializer,
+  UpdateRoleRequestBodySerializer,
   SetRolePermissionsRequestBodySerializer,
 } from "../../src/index.js";
 import { mock } from "./mock.js";
@@ -17,12 +19,12 @@ test("authorization.check_access", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '[{"action":"dashboard:write","allowed":true,"resource_id":"sample"}]',
+    body: '[{"action":"app_instance:create","allowed":true,"resource_id":"sample"}]',
   });
   await client.authorization.checkAccess(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     AccessCheckRequestBodySerializer.parse(
-      parseJson('{"checks":[{"action":"label:delete"}]}')
+      parseJson('{"checks":[{"action":"sql_engine_table:drop"}]}')
     )
   );
   assert.deepEqual(requests, [
@@ -413,6 +415,53 @@ test("authorization.create_organization_user_grant", async () => {
   ]);
 });
 
+test("authorization.list_organization_user_roles", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '[{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}]',
+  });
+  await client.authorization.listOrganizationUserRoles(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles",
+  ]);
+});
+
+test("authorization.update_organization_user_role", async () => {
+  const { client, requests } = mock({
+    status: 204,
+    contentType: null,
+    body: "",
+  });
+  await client.authorization.updateOrganizationUserRole(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  ]);
+});
+
+test("authorization.delete_organization_user_role", async () => {
+  const { client, requests } = mock({
+    status: 204,
+    contentType: null,
+    body: "",
+  });
+  await client.authorization.deleteOrganizationUserRole(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  );
+  assert.deepEqual(requests, [
+    "DELETE /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/users/3fa85f64-5717-4562-b3fc-2c963f66afa6/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  ]);
+});
+
 test("authorization.list_permissions", async () => {
   const { client, requests } = mock({
     status: 200,
@@ -431,6 +480,57 @@ test("authorization.list_resource_families", async () => {
   });
   await client.authorization.listResourceFamilies();
   assert.deepEqual(requests, ["GET /api/v1/resource-families"]);
+});
+
+test("authorization.create_role", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}',
+  });
+  await client.authorization.createRole(
+    CreateRoleRequestBodySerializer.parse(
+      parseJson(
+        '{"name":"sample","organization_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6"}'
+      )
+    )
+  );
+  assert.deepEqual(requests, ["POST /api/v1/roles"]);
+});
+
+test("authorization.retrieve_role", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}',
+  });
+  await client.authorization.retrieveRole("3fa85f64-5717-4562-b3fc-2c963f66afa6");
+  assert.deepEqual(requests, ["GET /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6"]);
+});
+
+test("authorization.update_role", async () => {
+  const { client, requests } = mock({
+    status: 200,
+    contentType: "application/json",
+    body: '{"created_at":"2024-03-15T10:30:45.123+02:00","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","is_system":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","updated_at":"2024-03-15T10:30:45.123+02:00"}',
+  });
+  await client.authorization.updateRole(
+    "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    UpdateRoleRequestBodySerializer.parse(parseJson('{"name":"sample"}'))
+  );
+  assert.deepEqual(requests, ["PUT /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6"]);
+});
+
+test("authorization.delete_role", async () => {
+  const { client, requests } = mock({
+    status: 204,
+    contentType: null,
+    body: "",
+  });
+  await client.authorization.deleteRole("3fa85f64-5717-4562-b3fc-2c963f66afa6");
+  assert.deepEqual(requests, [
+    "DELETE /api/v1/roles/3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  ]);
 });
 
 test("authorization.list_role_permissions", async () => {

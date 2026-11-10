@@ -10,15 +10,15 @@ export const ScanStatus = {
   Succeeded: "succeeded",
   Failed: "failed",
 } as const;
-export type ScanStatus = (typeof ScanStatus)[keyof typeof ScanStatus] | (string & {});
+export type ScanStatus = (typeof ScanStatus)[keyof typeof ScanStatus];
 
 /** Converts `ScanStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ScanStatusSerializer = {
   parse(json: any, path = "$"): ScanStatus {
-    return decodeString(json, path);
+    return decodeString(json, path) as ScanStatus;
   },
 
-  serialize(value: ScanStatus): any {
+  serialize(value: ScanStatus | (string & {})): any {
     return value;
   },
 };

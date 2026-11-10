@@ -4,7 +4,7 @@ import { decodeObject, decodePath, decodeString } from "../decode.js";
 import { type ImportColumnType, ImportColumnTypeSerializer } from "./importColumnType.js";
 
 export interface ImportedColumn {
-  dataType: ImportColumnType;
+  dataType: ImportColumnType | (string & {});
   /** The column name in the table. */
   name: string;
   /** The header as it reads in the file. */

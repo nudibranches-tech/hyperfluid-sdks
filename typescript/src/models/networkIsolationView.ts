@@ -10,16 +10,15 @@ export const NetworkIsolationView = {
   Strict: "strict",
 } as const;
 export type NetworkIsolationView =
-  | (typeof NetworkIsolationView)[keyof typeof NetworkIsolationView]
-  | (string & {});
+  (typeof NetworkIsolationView)[keyof typeof NetworkIsolationView];
 
 /** Converts `NetworkIsolationView` values from (`parse`) and to (`serialize`) their JSON form. */
 export const NetworkIsolationViewSerializer = {
   parse(json: any, path = "$"): NetworkIsolationView {
-    return decodeString(json, path);
+    return decodeString(json, path) as NetworkIsolationView;
   },
 
-  serialize(value: NetworkIsolationView): any {
+  serialize(value: NetworkIsolationView | (string & {})): any {
     return value;
   },
 };

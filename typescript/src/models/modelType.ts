@@ -5,16 +5,17 @@ export const ModelType = {
   Generation: "generation",
   Embedding: "embedding",
   Ocr: "ocr",
+  Decision: "decision",
 } as const;
-export type ModelType = (typeof ModelType)[keyof typeof ModelType] | (string & {});
+export type ModelType = (typeof ModelType)[keyof typeof ModelType];
 
 /** Converts `ModelType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ModelTypeSerializer = {
   parse(json: any, path = "$"): ModelType {
-    return decodeString(json, path);
+    return decodeString(json, path) as ModelType;
   },
 
-  serialize(value: ModelType): any {
+  serialize(value: ModelType | (string & {})): any {
     return value;
   },
 };

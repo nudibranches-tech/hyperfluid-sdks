@@ -9,6 +9,8 @@ import { decodeInteger, decodeObject, decodeString } from "../decode.js";
  * populated for API-key principals only.
  */
 export interface PrincipalUsage {
+  /** Decisions this principal asked in the window. */
+  decisions: number;
   inputTokens: number;
   keyPrefix?: string | null | undefined;
   name?: string | null | undefined;
@@ -24,6 +26,7 @@ export const PrincipalUsageSerializer = {
     decodeObject(json, path);
     return {
       ...extraProperties(json, [
+        "decisions",
         "input_tokens",
         "key_prefix",
         "name",
@@ -32,6 +35,7 @@ export const PrincipalUsageSerializer = {
         "principal_type",
         "request_count",
       ]),
+      decisions: decodeInteger(json["decisions"], path, "decisions"),
       inputTokens: decodeInteger(json["input_tokens"], path, "input_tokens"),
       keyPrefix:
         json["key_prefix"] != null
@@ -49,6 +53,7 @@ export const PrincipalUsageSerializer = {
   serialize(value: PrincipalUsage): any {
     return {
       ...extraProperties(value, [
+        "decisions",
         "inputTokens",
         "keyPrefix",
         "name",
@@ -57,6 +62,7 @@ export const PrincipalUsageSerializer = {
         "principalType",
         "requestCount",
       ]),
+      decisions: value.decisions,
       input_tokens: value.inputTokens,
       key_prefix: value.keyPrefix,
       name: value.name,

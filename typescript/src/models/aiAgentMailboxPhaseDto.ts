@@ -10,16 +10,15 @@ export const AiAgentMailboxPhaseDto = {
   Error: "error",
 } as const;
 export type AiAgentMailboxPhaseDto =
-  | (typeof AiAgentMailboxPhaseDto)[keyof typeof AiAgentMailboxPhaseDto]
-  | (string & {});
+  (typeof AiAgentMailboxPhaseDto)[keyof typeof AiAgentMailboxPhaseDto];
 
 /** Converts `AiAgentMailboxPhaseDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentMailboxPhaseDtoSerializer = {
   parse(json: any, path = "$"): AiAgentMailboxPhaseDto {
-    return decodeString(json, path);
+    return decodeString(json, path) as AiAgentMailboxPhaseDto;
   },
 
-  serialize(value: AiAgentMailboxPhaseDto): any {
+  serialize(value: AiAgentMailboxPhaseDto | (string & {})): any {
     return value;
   },
 };

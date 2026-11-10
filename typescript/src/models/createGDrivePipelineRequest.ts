@@ -1,6 +1,7 @@
 // this file is @generated
 import { extraProperties } from "../json.js";
 import { decodeObject, decodePath, decodeString } from "../decode.js";
+import { type DecideStepConfig, DecideStepConfigSerializer } from "./decideStepConfig.js";
 import {
   type GDriveExtractionConfig,
   GDriveExtractionConfigSerializer,
@@ -14,6 +15,7 @@ import { type PipelineMetadata, PipelineMetadataSerializer } from "./pipelineMet
 export interface CreateGDrivePipelineRequest {
   /** HFBucket CRD name (must be Ready) */
   bucketName: string;
+  decision?: DecideStepConfig | null | undefined;
   /** Optional prefix path within the destination bucket */
   destinationPrefix?: string | null | undefined;
   extraction?: GDriveExtractionConfig | null | undefined;
@@ -30,6 +32,7 @@ export const CreateGDrivePipelineRequestSerializer = {
     return {
       ...extraProperties(json, [
         "bucket_name",
+        "decision",
         "destination_prefix",
         "extraction",
         "harbor_id",
@@ -37,6 +40,13 @@ export const CreateGDrivePipelineRequestSerializer = {
         "source",
       ]),
       bucketName: decodeString(json["bucket_name"], path, "bucket_name"),
+      decision:
+        json["decision"] != null
+          ? DecideStepConfigSerializer.parse(
+              json["decision"],
+              decodePath(path, "decision")
+            )
+          : json["decision"],
       destinationPrefix:
         json["destination_prefix"] != null
           ? decodeString(json["destination_prefix"], path, "destination_prefix")
@@ -64,6 +74,7 @@ export const CreateGDrivePipelineRequestSerializer = {
     return {
       ...extraProperties(value, [
         "bucketName",
+        "decision",
         "destinationPrefix",
         "extraction",
         "harborId",
@@ -71,6 +82,10 @@ export const CreateGDrivePipelineRequestSerializer = {
         "source",
       ]),
       bucket_name: value.bucketName,
+      decision:
+        value.decision != null
+          ? DecideStepConfigSerializer.serialize(value.decision)
+          : value.decision,
       destination_prefix: value.destinationPrefix,
       extraction:
         value.extraction != null

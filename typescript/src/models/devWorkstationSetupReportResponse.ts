@@ -17,7 +17,7 @@ export interface DevWorkstationSetupReportResponse {
   finishedAt?: string | null | undefined;
   /** The raw marker line the verdict was derived from. */
   message?: string | null | undefined;
-  outcome: SetupOutcome;
+  outcome: SetupOutcome | (string & {});
   outputTruncated: boolean;
   /**
    * The script's own output for the reported run, oldest first, with the

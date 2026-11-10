@@ -9,17 +9,15 @@ export const BifrostProtocol = {
   Vector: "vector",
   Fts: "fts",
 } as const;
-export type BifrostProtocol =
-  | (typeof BifrostProtocol)[keyof typeof BifrostProtocol]
-  | (string & {});
+export type BifrostProtocol = (typeof BifrostProtocol)[keyof typeof BifrostProtocol];
 
 /** Converts `BifrostProtocol` values from (`parse`) and to (`serialize`) their JSON form. */
 export const BifrostProtocolSerializer = {
   parse(json: any, path = "$"): BifrostProtocol {
-    return decodeString(json, path);
+    return decodeString(json, path) as BifrostProtocol;
   },
 
-  serialize(value: BifrostProtocol): any {
+  serialize(value: BifrostProtocol | (string & {})): any {
     return value;
   },
 };

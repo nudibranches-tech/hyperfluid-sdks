@@ -9,17 +9,15 @@ export const RequestedSize = {
   S: "s",
   M: "m",
 } as const;
-export type RequestedSize =
-  | (typeof RequestedSize)[keyof typeof RequestedSize]
-  | (string & {});
+export type RequestedSize = (typeof RequestedSize)[keyof typeof RequestedSize];
 
 /** Converts `RequestedSize` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RequestedSizeSerializer = {
   parse(json: any, path = "$"): RequestedSize {
-    return decodeString(json, path);
+    return decodeString(json, path) as RequestedSize;
   },
 
-  serialize(value: RequestedSize): any {
+  serialize(value: RequestedSize | (string & {})): any {
     return value;
   },
 };

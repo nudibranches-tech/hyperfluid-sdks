@@ -29,6 +29,7 @@ import {
   type HyperfluidRequestContext,
   type RequestOptions,
 } from "../request.js";
+import type { BinaryResponse } from "../streaming.js";
 
 /** The query and header parameters of `retrieveOrganizationDocArticle`. */
 export interface AtlasRetrieveOrganizationDocArticleOptions {
@@ -75,7 +76,7 @@ export class Atlas {
     organizationId: string,
     assetId: string,
     requestOptions?: RequestOptions
-  ): APIPromise<Uint8Array> {
+  ): APIPromise<BinaryResponse> {
     const request = new HyperfluidRequest(
       "GET",
       "/api/v1/organizations/{organization_id}/docs/assets/{asset_id}"

@@ -8,17 +8,15 @@ export const DashboardStatus = {
   Draft: "draft",
   Published: "published",
 } as const;
-export type DashboardStatus =
-  | (typeof DashboardStatus)[keyof typeof DashboardStatus]
-  | (string & {});
+export type DashboardStatus = (typeof DashboardStatus)[keyof typeof DashboardStatus];
 
 /** Converts `DashboardStatus` values from (`parse`) and to (`serialize`) their JSON form. */
 export const DashboardStatusSerializer = {
   parse(json: any, path = "$"): DashboardStatus {
-    return decodeString(json, path);
+    return decodeString(json, path) as DashboardStatus;
   },
 
-  serialize(value: DashboardStatus): any {
+  serialize(value: DashboardStatus | (string & {})): any {
     return value;
   },
 };

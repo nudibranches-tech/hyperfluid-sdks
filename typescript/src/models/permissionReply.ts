@@ -11,17 +11,15 @@ export const PermissionReply = {
   Always: "always",
   Reject: "reject",
 } as const;
-export type PermissionReply =
-  | (typeof PermissionReply)[keyof typeof PermissionReply]
-  | (string & {});
+export type PermissionReply = (typeof PermissionReply)[keyof typeof PermissionReply];
 
 /** Converts `PermissionReply` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PermissionReplySerializer = {
   parse(json: any, path = "$"): PermissionReply {
-    return decodeString(json, path);
+    return decodeString(json, path) as PermissionReply;
   },
 
-  serialize(value: PermissionReply): any {
+  serialize(value: PermissionReply | (string & {})): any {
     return value;
   },
 };

@@ -17,7 +17,7 @@ import {
  */
 export interface SupportTicketEventResponse {
   actorDisplay: string;
-  actorKind: MessageAuthorKind;
+  actorKind: MessageAuthorKind | (string & {});
   createdAt: Date;
   fromValue?: string | null | undefined;
   id: string;

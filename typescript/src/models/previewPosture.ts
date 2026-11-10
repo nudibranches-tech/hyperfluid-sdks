@@ -13,17 +13,15 @@ export const PreviewPosture = {
   Record: "record",
   Block: "block",
 } as const;
-export type PreviewPosture =
-  | (typeof PreviewPosture)[keyof typeof PreviewPosture]
-  | (string & {});
+export type PreviewPosture = (typeof PreviewPosture)[keyof typeof PreviewPosture];
 
 /** Converts `PreviewPosture` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PreviewPostureSerializer = {
   parse(json: any, path = "$"): PreviewPosture {
-    return decodeString(json, path);
+    return decodeString(json, path) as PreviewPosture;
   },
 
-  serialize(value: PreviewPosture): any {
+  serialize(value: PreviewPosture | (string & {})): any {
     return value;
   },
 };

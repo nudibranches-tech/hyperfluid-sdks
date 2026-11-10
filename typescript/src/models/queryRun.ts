@@ -9,7 +9,7 @@ export interface QueryRun {
   error?: QueryRunError | null | undefined;
   queryId: string;
   result?: QueryResult | null | undefined;
-  status: QueryRunStatus;
+  status: QueryRunStatus | (string & {});
   /**
    * The timeout the run executes with, in seconds. Absent when this
    * console instance no longer tracks the run.

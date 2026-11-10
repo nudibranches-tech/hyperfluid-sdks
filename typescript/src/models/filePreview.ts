@@ -5,7 +5,7 @@ import { type ImportFileFormat, ImportFileFormatSerializer } from "./importFileF
 import { type SheetPreview, SheetPreviewSerializer } from "./sheetPreview.js";
 
 export interface FilePreview {
-  format: ImportFileFormat;
+  format: ImportFileFormat | (string & {});
   /** CSV only: the delimiter used — the one sent, or the one guessed. */
   separator?: string | null | undefined;
   /**

@@ -15,6 +15,7 @@ import {
   type HyperfluidRequestContext,
   type RequestOptions,
 } from "../request.js";
+import type { BinaryResponse } from "../streaming.js";
 
 /** The dev workstations agent chat sessions messages operations, reached through the client's `devWorkstationsAgentChat.sessions.messages`. */
 export class DevWorkstationsAgentChatSessionsMessages {
@@ -69,7 +70,7 @@ export class DevWorkstationsAgentChatSessionsMessages {
     mid: string,
     pid: string,
     requestOptions?: RequestOptions
-  ): APIPromise<Uint8Array> {
+  ): APIPromise<BinaryResponse> {
     const request = new HyperfluidRequest(
       "GET",
       "/api/dev/workstations/{id}/agent/sessions/{sid}/messages/{mid}/parts/{pid}/content"

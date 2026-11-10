@@ -47,7 +47,7 @@ export interface PipelineRun {
    */
   podName?: string | null | undefined;
   runDurationMillis: number;
-  status: PipelineRunStatus;
+  status: PipelineRunStatus | (string & {});
   updatedAt: Date;
 }
 

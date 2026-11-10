@@ -11,17 +11,15 @@ export const RequesterKind = {
   Company: "company",
   PublicInstitution: "public_institution",
 } as const;
-export type RequesterKind =
-  | (typeof RequesterKind)[keyof typeof RequesterKind]
-  | (string & {});
+export type RequesterKind = (typeof RequesterKind)[keyof typeof RequesterKind];
 
 /** Converts `RequesterKind` values from (`parse`) and to (`serialize`) their JSON form. */
 export const RequesterKindSerializer = {
   parse(json: any, path = "$"): RequesterKind {
-    return decodeString(json, path);
+    return decodeString(json, path) as RequesterKind;
   },
 
-  serialize(value: RequesterKind): any {
+  serialize(value: RequesterKind | (string & {})): any {
     return value;
   },
 };

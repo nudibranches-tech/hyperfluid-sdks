@@ -11,18 +11,18 @@ import { decodeString } from "../decode.js";
  */
 export const SecurityPolicy = {
   ContainerAppsGitAutoSync: "container_apps_git_auto_sync",
+  ContainerAppsCommandOverride: "container_apps_command_override",
+  InvitationLinks: "invitation_links",
 } as const;
-export type SecurityPolicy =
-  | (typeof SecurityPolicy)[keyof typeof SecurityPolicy]
-  | (string & {});
+export type SecurityPolicy = (typeof SecurityPolicy)[keyof typeof SecurityPolicy];
 
 /** Converts `SecurityPolicy` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SecurityPolicySerializer = {
   parse(json: any, path = "$"): SecurityPolicy {
-    return decodeString(json, path);
+    return decodeString(json, path) as SecurityPolicy;
   },
 
-  serialize(value: SecurityPolicy): any {
+  serialize(value: SecurityPolicy | (string & {})): any {
     return value;
   },
 };

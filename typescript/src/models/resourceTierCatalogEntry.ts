@@ -28,7 +28,7 @@ export interface ResourceTierCatalogEntry {
   entitlementCpuMillis: number;
   /** Memory request and limit (equal — RAM does not get a burst ceiling). */
   memory: string;
-  tier: ResourceTier;
+  tier: ResourceTier | (string & {});
 }
 
 /** Converts `ResourceTierCatalogEntry` values from (`parse`) and to (`serialize`) their JSON form. */

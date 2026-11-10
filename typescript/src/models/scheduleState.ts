@@ -53,7 +53,7 @@ export interface ScheduleState {
    */
   lastError?: string | null | undefined;
   lastRunAt?: Date | null | undefined;
-  lastStatus?: ScheduledRunStatus | null | undefined;
+  lastStatus?: (ScheduledRunStatus | (string & {})) | null | undefined;
   /**
    * When this schedule last completed successfully, distinct from
    * `last_run_at` (which updates on every attempt, success or failure).

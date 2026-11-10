@@ -10,16 +10,15 @@ export const AiAgentDesiredStateDto = {
   Stopped: "Stopped",
 } as const;
 export type AiAgentDesiredStateDto =
-  | (typeof AiAgentDesiredStateDto)[keyof typeof AiAgentDesiredStateDto]
-  | (string & {});
+  (typeof AiAgentDesiredStateDto)[keyof typeof AiAgentDesiredStateDto];
 
 /** Converts `AiAgentDesiredStateDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const AiAgentDesiredStateDtoSerializer = {
   parse(json: any, path = "$"): AiAgentDesiredStateDto {
-    return decodeString(json, path);
+    return decodeString(json, path) as AiAgentDesiredStateDto;
   },
 
-  serialize(value: AiAgentDesiredStateDto): any {
+  serialize(value: AiAgentDesiredStateDto | (string & {})): any {
     return value;
   },
 };

@@ -26,7 +26,7 @@ test("alert_rules.rules.create", async () => {
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     AlertRuleBodySerializer.parse(
       parseJson(
-        '{"comparator":"lt","panel_id":"sample","resource_kind":"trino","resource_name":"sample","resource_ref":"sample"}'
+        '{"comparator":"lt","panel_id":"sample","resource_kind":"postgres","resource_name":"sample","resource_ref":"sample"}'
       )
     )
   );
@@ -46,7 +46,7 @@ test("alert_rules.rules.update", async () => {
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     AlertRuleBodySerializer.parse(
       parseJson(
-        '{"comparator":"lt","panel_id":"sample","resource_kind":"trino","resource_name":"sample","resource_ref":"sample"}'
+        '{"comparator":"lt","panel_id":"sample","resource_kind":"postgres","resource_name":"sample","resource_ref":"sample"}'
       )
     )
   );

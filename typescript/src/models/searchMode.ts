@@ -19,15 +19,15 @@ export const SearchMode = {
   Text: "text",
   Regex: "regex",
 } as const;
-export type SearchMode = (typeof SearchMode)[keyof typeof SearchMode] | (string & {});
+export type SearchMode = (typeof SearchMode)[keyof typeof SearchMode];
 
 /** Converts `SearchMode` values from (`parse`) and to (`serialize`) their JSON form. */
 export const SearchModeSerializer = {
   parse(json: any, path = "$"): SearchMode {
-    return decodeString(json, path);
+    return decodeString(json, path) as SearchMode;
   },
 
-  serialize(value: SearchMode): any {
+  serialize(value: SearchMode | (string & {})): any {
     return value;
   },
 };

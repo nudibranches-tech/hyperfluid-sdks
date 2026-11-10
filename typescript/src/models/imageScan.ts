@@ -29,8 +29,8 @@ export interface ImageScan {
    * (`CRITICAL`/`HIGH`/…); `None` when clean or not yet scanned.
    */
   severityMax?: string | null | undefined;
-  status: ScanStatus;
-  trigger: ScanTrigger;
+  status: ScanStatus | (string & {});
+  trigger: ScanTrigger | (string & {});
   updatedAt: Date;
 }
 

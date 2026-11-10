@@ -7,16 +7,15 @@ export const EgressDestinationKindDto = {
   Identity: "identity",
 } as const;
 export type EgressDestinationKindDto =
-  | (typeof EgressDestinationKindDto)[keyof typeof EgressDestinationKindDto]
-  | (string & {});
+  (typeof EgressDestinationKindDto)[keyof typeof EgressDestinationKindDto];
 
 /** Converts `EgressDestinationKindDto` values from (`parse`) and to (`serialize`) their JSON form. */
 export const EgressDestinationKindDtoSerializer = {
   parse(json: any, path = "$"): EgressDestinationKindDto {
-    return decodeString(json, path);
+    return decodeString(json, path) as EgressDestinationKindDto;
   },
 
-  serialize(value: EgressDestinationKindDto): any {
+  serialize(value: EgressDestinationKindDto | (string & {})): any {
     return value;
   },
 };

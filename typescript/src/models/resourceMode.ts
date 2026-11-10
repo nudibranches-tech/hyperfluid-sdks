@@ -24,17 +24,15 @@ export const ResourceMode = {
   Advisory: "advisory",
   Managed: "managed",
 } as const;
-export type ResourceMode =
-  | (typeof ResourceMode)[keyof typeof ResourceMode]
-  | (string & {});
+export type ResourceMode = (typeof ResourceMode)[keyof typeof ResourceMode];
 
 /** Converts `ResourceMode` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ResourceModeSerializer = {
   parse(json: any, path = "$"): ResourceMode {
-    return decodeString(json, path);
+    return decodeString(json, path) as ResourceMode;
   },
 
-  serialize(value: ResourceMode): any {
+  serialize(value: ResourceMode | (string & {})): any {
     return value;
   },
 };

@@ -12,15 +12,15 @@ export const ScanState = {
   Stale: "stale",
   Failed: "failed",
 } as const;
-export type ScanState = (typeof ScanState)[keyof typeof ScanState] | (string & {});
+export type ScanState = (typeof ScanState)[keyof typeof ScanState];
 
 /** Converts `ScanState` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ScanStateSerializer = {
   parse(json: any, path = "$"): ScanState {
-    return decodeString(json, path);
+    return decodeString(json, path) as ScanState;
   },
 
-  serialize(value: ScanState): any {
+  serialize(value: ScanState | (string & {})): any {
     return value;
   },
 };

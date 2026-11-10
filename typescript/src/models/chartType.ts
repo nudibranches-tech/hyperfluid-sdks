@@ -15,15 +15,15 @@ export const ChartType = {
   Text: "text",
   Combo: "combo",
 } as const;
-export type ChartType = (typeof ChartType)[keyof typeof ChartType] | (string & {});
+export type ChartType = (typeof ChartType)[keyof typeof ChartType];
 
 /** Converts `ChartType` values from (`parse`) and to (`serialize`) their JSON form. */
 export const ChartTypeSerializer = {
   parse(json: any, path = "$"): ChartType {
-    return decodeString(json, path);
+    return decodeString(json, path) as ChartType;
   },
 
-  serialize(value: ChartType): any {
+  serialize(value: ChartType | (string & {})): any {
     return value;
   },
 };

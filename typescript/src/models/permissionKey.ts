@@ -84,6 +84,15 @@ export const PermissionKey = {
   AirflowRead: "airflow:read",
   AirflowUpdate: "airflow:update",
   AirflowDelete: "airflow:delete",
+  AirflowOperate: "airflow:operate",
+  AirflowDagsWrite: "airflow:dags_write",
+  AirflowConnectionsManage: "airflow:connections_manage",
+  AirflowEnvironmentLogsRead: "airflow:environment_logs_read",
+  AirflowRunLogsRead: "airflow:run_logs_read",
+  AirflowUiAccess: "airflow:ui_access",
+  AirflowDagRun: "airflow:dag_run",
+  AirflowUiOperate: "airflow:ui_operate",
+  AirflowUiAdmin: "airflow:ui_admin",
   ContainerAppCreate: "container_app:create",
   ContainerAppRead: "container_app:read",
   ContainerAppUpdate: "container_app:update",
@@ -114,6 +123,8 @@ export const PermissionKey = {
   DevWorkstationUpdate: "dev_workstation:update",
   DevWorkstationDelete: "dev_workstation:delete",
   DevWorkstationAuditRead: "dev_workstation:audit_read",
+  AgentVerdictsRead: "agent_verdicts:read",
+  AgentVerdictsLift: "agent_verdicts:lift",
   AiAgentCreate: "ai_agent:create",
   AiAgentRead: "ai_agent:read",
   AiAgentUpdate: "ai_agent:update",
@@ -174,6 +185,8 @@ export const PermissionKey = {
   ForgejoRunnerManage: "forgejo_runner:manage",
   HfKeyValueCacheRead: "hf_key_value_cache:read",
   HfKeyValueCacheManage: "hf_key_value_cache:manage",
+  HfRabbitmqRead: "hf_rabbitmq:read",
+  HfRabbitmqManage: "hf_rabbitmq:manage",
   ServiceLinkRead: "service_link:read",
   ServiceLinkManage: "service_link:manage",
   DashboardRead: "dashboard:read",
@@ -195,17 +208,15 @@ export const PermissionKey = {
   SqlEngineTableCreate: "sql_engine_table:create",
   SqlEngineTableDrop: "sql_engine_table:drop",
 } as const;
-export type PermissionKey =
-  | (typeof PermissionKey)[keyof typeof PermissionKey]
-  | (string & {});
+export type PermissionKey = (typeof PermissionKey)[keyof typeof PermissionKey];
 
 /** Converts `PermissionKey` values from (`parse`) and to (`serialize`) their JSON form. */
 export const PermissionKeySerializer = {
   parse(json: any, path = "$"): PermissionKey {
-    return decodeString(json, path);
+    return decodeString(json, path) as PermissionKey;
   },
 
-  serialize(value: PermissionKey): any {
+  serialize(value: PermissionKey | (string & {})): any {
     return value;
   },
 };
