@@ -30,7 +30,12 @@ export interface CreateComputeDockCrdRequestBody {
   engine?: ComputeEngineInput | undefined;
   /** Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`). */
   homeSize?: string | undefined;
-  /** RWX StorageClass for `/home`. Falls back to the operator default. */
+  /**
+   * RWX StorageClass for `/home`. Falls back to the operator default.
+   * Under the `Enforced` volume catalogue the class must belong to a
+   * backend granted to the environment (else 422); prefer `volume_backend`.
+   * Mutually exclusive with `volume_backend`.
+   */
   homeStorageClass?: string | null | undefined;
   /** Whether to run an SSH login node. Defaults to true. */
   loginEnabled?: boolean | undefined;
@@ -59,6 +64,16 @@ export interface CreateComputeDockCrdRequestBody {
    * operator uses its configured default.
    */
   version?: string | null | undefined;
+  /**
+   * Volume backend (a `VolumeBackend` id, from
+   * `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for
+   * `/home`, which needs `ReadWriteMany`. Absent, the platform resolves
+   * the default when the dock is reconciled and nothing is stored. Mutually
+   * exclusive with `home_storage_class`; `403` when the backend is not
+   * granted to the environment, `422` when it is not ready or is not
+   * `ReadWriteMany`.
+   */
+  volumeBackend?: string | null | undefined;
 }
 
 /** Converts `CreateComputeDockCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -83,6 +98,7 @@ export const CreateComputeDockCrdRequestBodySerializer = {
         "rest_api_replicas",
         "tags",
         "version",
+        "volume_backend",
       ]),
       accountingEnabled:
         json["accounting_enabled"] != null
@@ -153,6 +169,10 @@ export const CreateComputeDockCrdRequestBodySerializer = {
         json["version"] != null
           ? decodeString(json["version"], path, "version")
           : json["version"],
+      volumeBackend:
+        json["volume_backend"] != null
+          ? decodeString(json["volume_backend"], path, "volume_backend")
+          : json["volume_backend"],
     };
   },
 
@@ -175,6 +195,7 @@ export const CreateComputeDockCrdRequestBodySerializer = {
         "restApiReplicas",
         "tags",
         "version",
+        "volumeBackend",
       ]),
       accounting_enabled: value.accountingEnabled,
       auto_suspend:
@@ -200,6 +221,7 @@ export const CreateComputeDockCrdRequestBodySerializer = {
       rest_api_replicas: value.restApiReplicas,
       tags: value.tags,
       version: value.version,
+      volume_backend: value.volumeBackend,
     };
   },
 };

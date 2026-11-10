@@ -48,6 +48,15 @@ export interface EnableSqlEngineRequest {
    * CRD name and as the `data_dock_ref` in the TrinoCatalog.
    */
   slug: string;
+  /**
+   * Volume backend (a `VolumeBackend` id, from
+   * `GET /organizations/{id}/volume-backends?product=Trino`) the cluster's
+   * Trino volume sits on. Absent, the platform resolves the default when
+   * the cluster is reconciled and nothing is stored in the DataDock spec.
+   * `403` when the backend is not granted to the environment, `422` when
+   * it is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
+   */
+  volumeBackend?: string | null | undefined;
   /** Number of Trino worker replicas. Clamped to ≥1. Defaults to 2. */
   workerReplicas?: number | undefined;
 }
@@ -64,6 +73,7 @@ export const EnableSqlEngineRequestSerializer = {
         "name",
         "seed_demo_catalog",
         "slug",
+        "volume_backend",
         "worker_replicas",
       ]),
       bucketName:
@@ -84,6 +94,10 @@ export const EnableSqlEngineRequestSerializer = {
           ? decodeBoolean(json["seed_demo_catalog"], path, "seed_demo_catalog")
           : undefined,
       slug: decodeString(json["slug"], path, "slug"),
+      volumeBackend:
+        json["volume_backend"] != null
+          ? decodeString(json["volume_backend"], path, "volume_backend")
+          : json["volume_backend"],
       workerReplicas:
         json["worker_replicas"] != null
           ? decodeInteger(json["worker_replicas"], path, "worker_replicas")
@@ -100,6 +114,7 @@ export const EnableSqlEngineRequestSerializer = {
         "name",
         "seedDemoCatalog",
         "slug",
+        "volumeBackend",
         "workerReplicas",
       ]),
       bucket_name: value.bucketName,
@@ -108,6 +123,7 @@ export const EnableSqlEngineRequestSerializer = {
       name: value.name,
       seed_demo_catalog: value.seedDemoCatalog,
       slug: value.slug,
+      volume_backend: value.volumeBackend,
       worker_replicas: value.workerReplicas,
     };
   },

@@ -39,6 +39,10 @@ public final class ComputeDockCrdSpecResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Integer> autoSuspendIdleMinutes = JsonField.missing();
 
+    @JsonProperty("effective_volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
+
     @JsonProperty("enabled")
     private Boolean enabled;
 
@@ -79,6 +83,7 @@ public final class ComputeDockCrdSpecResponse {
         this.accountingEnabled = builder.accountingEnabled;
         this.autoSuspendEnabled = builder.autoSuspendEnabled;
         this.autoSuspendIdleMinutes = builder.autoSuspendIdleMinutes;
+        this.effectiveVolumeBackend = builder.effectiveVolumeBackend;
         this.enabled = builder.enabled;
         this.engine = builder.engine;
         this.homeSize = builder.homeSize;
@@ -111,6 +116,7 @@ public final class ComputeDockCrdSpecResponse {
         builder.accountingEnabled = accountingEnabled;
         builder.autoSuspendEnabled = autoSuspendEnabled;
         builder.autoSuspendIdleMinutes = autoSuspendIdleMinutes;
+        builder.effectiveVolumeBackend = effectiveVolumeBackend;
         builder.enabled = enabled;
         builder.engine = engine;
         builder.homeSize = homeSize;
@@ -150,6 +156,15 @@ public final class ComputeDockCrdSpecResponse {
      */
     public Optional<Integer> autoSuspendIdleMinutes() {
         return autoSuspendIdleMinutes.asOptional();
+    }
+
+    /**
+     * The {@code effective_volume_backend} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<EffectiveVolumeBackend> effectiveVolumeBackend() {
+        return effectiveVolumeBackend.asOptional();
     }
 
     /**
@@ -273,6 +288,7 @@ public final class ComputeDockCrdSpecResponse {
         return Objects.equals(accountingEnabled, that.accountingEnabled)
                 && Objects.equals(autoSuspendEnabled, that.autoSuspendEnabled)
                 && Objects.equals(autoSuspendIdleMinutes, that.autoSuspendIdleMinutes)
+                && Objects.equals(effectiveVolumeBackend, that.effectiveVolumeBackend)
                 && Objects.equals(enabled, that.enabled)
                 && Objects.equals(engine, that.engine)
                 && Objects.equals(homeSize, that.homeSize)
@@ -292,6 +308,7 @@ public final class ComputeDockCrdSpecResponse {
                 accountingEnabled,
                 autoSuspendEnabled,
                 autoSuspendIdleMinutes,
+                effectiveVolumeBackend,
                 enabled,
                 engine,
                 homeSize,
@@ -314,6 +331,8 @@ public final class ComputeDockCrdSpecResponse {
                 + autoSuspendEnabled
                 + ", autoSuspendIdleMinutes="
                 + autoSuspendIdleMinutes
+                + ", effectiveVolumeBackend="
+                + effectiveVolumeBackend
                 + ", enabled="
                 + enabled
                 + ", engine="
@@ -344,6 +363,7 @@ public final class ComputeDockCrdSpecResponse {
         private Boolean accountingEnabled;
         private Boolean autoSuspendEnabled;
         private JsonField<Integer> autoSuspendIdleMinutes = JsonField.missing();
+        private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
         private Boolean enabled;
         private String engine;
         private String homeSize;
@@ -388,6 +408,17 @@ public final class ComputeDockCrdSpecResponse {
          */
         public Builder autoSuspendIdleMinutes(Integer autoSuspendIdleMinutes) {
             this.autoSuspendIdleMinutes = JsonField.ofNullable(autoSuspendIdleMinutes);
+            return this;
+        }
+
+        /**
+         * The {@code effective_volume_backend} property.
+         *
+         * @param effectiveVolumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder effectiveVolumeBackend(EffectiveVolumeBackend effectiveVolumeBackend) {
+            this.effectiveVolumeBackend = JsonField.ofNullable(effectiveVolumeBackend);
             return this;
         }
 

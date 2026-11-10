@@ -64,6 +64,15 @@ class CreateManagedPostgresqlCrdRequestBody(BaseModel):
     version: str | None = None
     """PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life."""
 
+    volume_backend: str | None | Unset = UNSET
+    """Volume backend (a `VolumeBackend` id, from
+    `GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`)
+    to place the database volume on, WAL included. Absent, the platform
+    resolves the default (environment, organization, then platform) when
+    the database is reconciled, and nothing is stored in the resource; a
+    restore does not inherit the source's backend. `403` when the backend
+    is not granted to the environment, `422` when it is not ready."""
+
 
 class _CreateManagedPostgresqlCrdRequestBodyParamRequired(t.TypedDict):
     database_name: str
@@ -114,3 +123,12 @@ class CreateManagedPostgresqlCrdRequestBodyParam(
 
     version: str
     """PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life."""
+
+    volume_backend: str | None
+    """Volume backend (a `VolumeBackend` id, from
+    `GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`)
+    to place the database volume on, WAL included. Absent, the platform
+    resolves the default (environment, organization, then platform) when
+    the database is reconciled, and nothing is stored in the resource; a
+    restore does not inherit the source's backend. `403` when the backend
+    is not granted to the environment, `422` when it is not ready."""

@@ -7,6 +7,7 @@ import typing as t
 from ..serialization import BaseModel
 
 if t.TYPE_CHECKING:
+    from .effective_volume_backend import EffectiveVolumeBackend
     from .nextflow_crd_status_response import NextflowCrdStatusResponse
     from .nextflow_egress_request import NextflowEgressRequest
     from .nextflow_head_request import NextflowHeadRequest
@@ -26,6 +27,8 @@ class NextflowCrdResponse(BaseModel):
     """Nextflow config text applied to every run; empty = none set."""
 
     status: NextflowCrdStatusResponse
+
+    effective_volume_backend: EffectiveVolumeBackend | None = None
 
     egress: NextflowEgressRequest | None = None
 

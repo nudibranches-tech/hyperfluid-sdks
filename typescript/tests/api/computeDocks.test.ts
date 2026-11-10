@@ -44,7 +44,7 @@ test("compute_docks.retrieve_crd", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"accounting_enabled":false,"auto_suspend_enabled":true,"enabled":true,"engine":"sample","home_size":"sample","login_enabled":true,"login_replicas":-2147483648,"partitions":[{"cpu":"sample","default":false,"memory":"sample","name":"sample","node_max":2147483647,"node_min":2147483647}],"rest_api_enabled":false,"rest_api_replicas":2147483647}',
+    body: '{"accounting_enabled":false,"auto_suspend_enabled":true,"enabled":false,"engine":"sample","home_size":"sample","login_enabled":false,"login_replicas":2147483647,"partitions":[{"cpu":"sample","default":true,"memory":"sample","name":"sample","node_max":123456789,"node_min":-2147483648}],"rest_api_enabled":true,"rest_api_replicas":-2147483648}',
   });
   await client.computeDocks.retrieveCrd(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

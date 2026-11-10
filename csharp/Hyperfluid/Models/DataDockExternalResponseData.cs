@@ -22,6 +22,10 @@ public sealed partial record DataDockExternalResponseData
     [JsonPropertyName("description")]
     public required string Description { get; init; }
 
+    /// <summary>The <c>effective_volume_backend</c> property.</summary>
+    [JsonPropertyName("effective_volume_backend")]
+    public EffectiveVolumeBackend? EffectiveVolumeBackend { get; init; }
+
     /// <summary>The <c>harbor_id</c> property.</summary>
     [JsonPropertyName("harbor_id")]
     public required Guid HarborId { get; init; }
@@ -69,6 +73,7 @@ public sealed partial record DataDockExternalResponseData
         other is not null
         && global::Hyperfluid.Equality.Equal(ConnectionKind, other.ConnectionKind)
         && global::Hyperfluid.Equality.Equal(Description, other.Description)
+        && global::Hyperfluid.Equality.Equal(EffectiveVolumeBackend, other.EffectiveVolumeBackend)
         && global::Hyperfluid.Equality.Equal(HarborId, other.HarborId)
         && global::Hyperfluid.Equality.Equal(Host, other.Host)
         && global::Hyperfluid.Equality.Equal(Id, other.Id)
@@ -86,6 +91,7 @@ public sealed partial record DataDockExternalResponseData
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(ConnectionKind));
         hash.Add(global::Hyperfluid.Equality.Hash(Description));
+        hash.Add(global::Hyperfluid.Equality.Hash(EffectiveVolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(HarborId));
         hash.Add(global::Hyperfluid.Equality.Hash(Host));
         hash.Add(global::Hyperfluid.Equality.Hash(Id));

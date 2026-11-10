@@ -64,6 +64,10 @@ public final class CreateKafkaHfServiceRequest {
     @JsonProperty("storage_size_gb")
     private Integer storageSizeGb;
 
+    @JsonProperty("volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> volumeBackend = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private CreateKafkaHfServiceRequest() {}
@@ -80,6 +84,7 @@ public final class CreateKafkaHfServiceRequest {
         this.replicationFactor = builder.replicationFactor;
         this.schemaRegistryEnabled = builder.schemaRegistryEnabled;
         this.storageSizeGb = builder.storageSizeGb;
+        this.volumeBackend = builder.volumeBackend;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -110,6 +115,7 @@ public final class CreateKafkaHfServiceRequest {
         builder.replicationFactor = replicationFactor;
         builder.schemaRegistryEnabled = schemaRegistryEnabled;
         builder.storageSizeGb = storageSizeGb;
+        builder.volumeBackend = volumeBackend;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -214,6 +220,20 @@ public final class CreateKafkaHfServiceRequest {
     }
 
     /**
+     * Volume backend (a <code>VolumeBackend</code> id, from <code>
+     * GET /organizations/{id}/volume-backends?product=Kafka</code>) the brokers' volumes sit on.
+     * Absent, the platform resolves the default when the cluster is reconciled and nothing is
+     * stored in the KafkaHFService spec. <code>403</code> when the backend is not granted to the
+     * environment, <code>422</code> when it is not ready or cannot serve a <code>ReadWriteOnce
+     * </code> filesystem volume.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> volumeBackend() {
+        return volumeBackend.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -252,6 +272,7 @@ public final class CreateKafkaHfServiceRequest {
                 && Objects.equals(replicationFactor, that.replicationFactor)
                 && Objects.equals(schemaRegistryEnabled, that.schemaRegistryEnabled)
                 && Objects.equals(storageSizeGb, that.storageSizeGb)
+                && Objects.equals(volumeBackend, that.volumeBackend)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -269,6 +290,7 @@ public final class CreateKafkaHfServiceRequest {
                 replicationFactor,
                 schemaRegistryEnabled,
                 storageSizeGb,
+                volumeBackend,
                 additionalProperties);
     }
 
@@ -297,6 +319,8 @@ public final class CreateKafkaHfServiceRequest {
                 + schemaRegistryEnabled
                 + ", storageSizeGb="
                 + storageSizeGb
+                + ", volumeBackend="
+                + volumeBackend
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -315,6 +339,7 @@ public final class CreateKafkaHfServiceRequest {
         private Integer replicationFactor;
         private Boolean schemaRegistryEnabled;
         private Integer storageSizeGb;
+        private JsonField<String> volumeBackend = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -437,6 +462,22 @@ public final class CreateKafkaHfServiceRequest {
          */
         public Builder storageSizeGb(Integer storageSizeGb) {
             this.storageSizeGb = storageSizeGb;
+            return this;
+        }
+
+        /**
+         * Volume backend (a <code>VolumeBackend</code> id, from <code>
+         * GET /organizations/{id}/volume-backends?product=Kafka</code>) the brokers' volumes sit
+         * on. Absent, the platform resolves the default when the cluster is reconciled and nothing
+         * is stored in the KafkaHFService spec. <code>403</code> when the backend is not granted to
+         * the environment, <code>422</code> when it is not ready or cannot serve a <code>
+         * ReadWriteOnce</code> filesystem volume.
+         *
+         * @param volumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackend(String volumeBackend) {
+            this.volumeBackend = JsonField.ofNullable(volumeBackend);
             return this;
         }
 

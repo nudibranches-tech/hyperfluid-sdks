@@ -80,6 +80,9 @@ public final class GetConsoleConfigResponse {
     @JsonProperty("sapience_api_url")
     private String sapienceApiUrl;
 
+    @JsonProperty("volume_storage_catalogue")
+    private CatalogueMode volumeStorageCatalogue;
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private GetConsoleConfigResponse() {}
@@ -101,6 +104,7 @@ public final class GetConsoleConfigResponse {
         this.oidcExpectedAudiences = Utils.copyList(builder.oidcExpectedAudiences);
         this.previewHostSuffix = builder.previewHostSuffix;
         this.sapienceApiUrl = builder.sapienceApiUrl;
+        this.volumeStorageCatalogue = builder.volumeStorageCatalogue;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -136,6 +140,7 @@ public final class GetConsoleConfigResponse {
         builder.oidcExpectedAudiences = Utils.mutableList(oidcExpectedAudiences);
         builder.previewHostSuffix = previewHostSuffix;
         builder.sapienceApiUrl = sapienceApiUrl;
+        builder.volumeStorageCatalogue = volumeStorageCatalogue;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -301,6 +306,15 @@ public final class GetConsoleConfigResponse {
     }
 
     /**
+     * The {@code volume_storage_catalogue} property.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<CatalogueMode> volumeStorageCatalogue() {
+        return Optional.ofNullable(volumeStorageCatalogue);
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -344,6 +358,7 @@ public final class GetConsoleConfigResponse {
                 && Objects.equals(oidcExpectedAudiences, that.oidcExpectedAudiences)
                 && Objects.equals(previewHostSuffix, that.previewHostSuffix)
                 && Objects.equals(sapienceApiUrl, that.sapienceApiUrl)
+                && Objects.equals(volumeStorageCatalogue, that.volumeStorageCatalogue)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -366,6 +381,7 @@ public final class GetConsoleConfigResponse {
                 oidcExpectedAudiences,
                 previewHostSuffix,
                 sapienceApiUrl,
+                volumeStorageCatalogue,
                 additionalProperties);
     }
 
@@ -404,6 +420,8 @@ public final class GetConsoleConfigResponse {
                 + previewHostSuffix
                 + ", sapienceApiUrl="
                 + sapienceApiUrl
+                + ", volumeStorageCatalogue="
+                + volumeStorageCatalogue
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -427,6 +445,7 @@ public final class GetConsoleConfigResponse {
         private List<String> oidcExpectedAudiences;
         private JsonField<String> previewHostSuffix = JsonField.missing();
         private String sapienceApiUrl;
+        private CatalogueMode volumeStorageCatalogue;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -662,6 +681,17 @@ public final class GetConsoleConfigResponse {
          */
         public Builder sapienceApiUrl(String sapienceApiUrl) {
             this.sapienceApiUrl = sapienceApiUrl;
+            return this;
+        }
+
+        /**
+         * The {@code volume_storage_catalogue} property.
+         *
+         * @param volumeStorageCatalogue the value
+         * @return this builder
+         */
+        public Builder volumeStorageCatalogue(CatalogueMode volumeStorageCatalogue) {
+            this.volumeStorageCatalogue = volumeStorageCatalogue;
             return this;
         }
 

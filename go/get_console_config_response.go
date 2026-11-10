@@ -61,6 +61,8 @@ type GetConsoleConfigResponse struct {
 
 	SapienceAPIURL string `json:"sapience_api_url"`
 
+	VolumeStorageCatalogue *CatalogueMode `json:"volume_storage_catalogue,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -76,7 +78,7 @@ func (v *GetConsoleConfigResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "app_version", "apps_base_domain", "bifrost_api_url", "bifrost_sql_endpoint", "ceph_zones", "console_base_domain", "console_public_url", "console_service_account_client_id", "custom_domain_target", "feature_flags", "llm_gateway_public_url", "managed_mail", "oidc_base_url", "oidc_expected_audiences", "preview_host_suffix", "sapience_api_url")
+	v.ExtraFields = extraFields(fields, "app_version", "apps_base_domain", "bifrost_api_url", "bifrost_sql_endpoint", "ceph_zones", "console_base_domain", "console_public_url", "console_service_account_client_id", "custom_domain_target", "feature_flags", "llm_gateway_public_url", "managed_mail", "oidc_base_url", "oidc_expected_audiences", "preview_host_suffix", "sapience_api_url", "volume_storage_catalogue")
 	return nil
 }
 

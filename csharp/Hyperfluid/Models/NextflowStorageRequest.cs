@@ -29,6 +29,18 @@ public sealed partial record NextflowStorageRequest
     [JsonPropertyName("storage_class_name")]
     public string? StorageClassName { get; init; }
 
+    /// <summary>
+    /// Volume backend (a <c>VolumeBackend</c> id, from
+    /// <c>GET /organizations/{id}/volume-backends?product=NextflowWork</c>) for the
+    /// work volume, which needs <c>ReadWriteMany</c>. Omitted, the platform
+    /// resolves the default at reconcile time and nothing is stored. Mutually
+    /// exclusive with <c>storage_class_name</c>; <c>403</c> when the backend is not
+    /// granted to the environment, <c>422</c> when it is not ready or is not
+    /// <c>ReadWriteMany</c>. Never returned: reads show the effective backend.
+    /// </summary>
+    [JsonPropertyName("volume_backend")]
+    public string? VolumeBackend { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -40,6 +52,7 @@ public sealed partial record NextflowStorageRequest
         other is not null
         && global::Hyperfluid.Equality.Equal(Size, other.Size)
         && global::Hyperfluid.Equality.Equal(StorageClassName, other.StorageClassName)
+        && global::Hyperfluid.Equality.Equal(VolumeBackend, other.VolumeBackend)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -48,6 +61,7 @@ public sealed partial record NextflowStorageRequest
         var hash = new HashCode();
         hash.Add(global::Hyperfluid.Equality.Hash(Size));
         hash.Add(global::Hyperfluid.Equality.Hash(StorageClassName));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

@@ -38,6 +38,14 @@ public final class ContainerAppVolumeUsageDto {
     @JsonProperty("claim_name")
     private String claimName;
 
+    @JsonProperty("effective_storage_class")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> effectiveStorageClass = JsonField.missing();
+
+    @JsonProperty("effective_volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
+
     @JsonProperty("mount_path")
     private String mountPath;
 
@@ -59,6 +67,10 @@ public final class ContainerAppVolumeUsageDto {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<Long> usedBytes = JsonField.missing();
 
+    @JsonProperty("volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> volumeBackend = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private ContainerAppVolumeUsageDto() {}
@@ -66,12 +78,15 @@ public final class ContainerAppVolumeUsageDto {
     private ContainerAppVolumeUsageDto(Builder builder) {
         this.capacityBytes = builder.capacityBytes;
         this.claimName = builder.claimName;
+        this.effectiveStorageClass = builder.effectiveStorageClass;
+        this.effectiveVolumeBackend = builder.effectiveVolumeBackend;
         this.mountPath = builder.mountPath;
         this.name = builder.name;
         this.size = builder.size;
         this.storageClass = builder.storageClass;
         this.usagePercent = builder.usagePercent;
         this.usedBytes = builder.usedBytes;
+        this.volumeBackend = builder.volumeBackend;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -93,12 +108,15 @@ public final class ContainerAppVolumeUsageDto {
         Builder builder = new Builder();
         builder.capacityBytes = capacityBytes;
         builder.claimName = claimName;
+        builder.effectiveStorageClass = effectiveStorageClass;
+        builder.effectiveVolumeBackend = effectiveVolumeBackend;
         builder.mountPath = mountPath;
         builder.name = name;
         builder.size = size;
         builder.storageClass = storageClass;
         builder.usagePercent = usagePercent;
         builder.usedBytes = usedBytes;
+        builder.volumeBackend = volumeBackend;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -120,6 +138,26 @@ public final class ContainerAppVolumeUsageDto {
      */
     public String claimName() {
         return Utils.required(claimName, "claim_name");
+    }
+
+    /**
+     * The class the volume is actually on: the class the operator recorded for it (<code>
+     * status.volumes</code>), else the cluster default's name when the volume took it, else <code>
+     * storage_class</code>. <code>null</code> when none is known.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> effectiveStorageClass() {
+        return effectiveStorageClass.asOptional();
+    }
+
+    /**
+     * The {@code effective_volume_backend} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<EffectiveVolumeBackend> effectiveVolumeBackend() {
+        return effectiveVolumeBackend.asOptional();
     }
 
     /**
@@ -179,6 +217,17 @@ public final class ContainerAppVolumeUsageDto {
     }
 
     /**
+     * The <code>VolumeBackend</code> <code>effective_storage_class</code> belongs to, when the
+     * platform's volume catalogue links it. <code>null</code> when the class is not linked to a
+     * backend.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> volumeBackend() {
+        return volumeBackend.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -208,12 +257,15 @@ public final class ContainerAppVolumeUsageDto {
         ContainerAppVolumeUsageDto that = (ContainerAppVolumeUsageDto) o;
         return Objects.equals(capacityBytes, that.capacityBytes)
                 && Objects.equals(claimName, that.claimName)
+                && Objects.equals(effectiveStorageClass, that.effectiveStorageClass)
+                && Objects.equals(effectiveVolumeBackend, that.effectiveVolumeBackend)
                 && Objects.equals(mountPath, that.mountPath)
                 && Objects.equals(name, that.name)
                 && Objects.equals(size, that.size)
                 && Objects.equals(storageClass, that.storageClass)
                 && Objects.equals(usagePercent, that.usagePercent)
                 && Objects.equals(usedBytes, that.usedBytes)
+                && Objects.equals(volumeBackend, that.volumeBackend)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -222,12 +274,15 @@ public final class ContainerAppVolumeUsageDto {
         return Objects.hash(
                 capacityBytes,
                 claimName,
+                effectiveStorageClass,
+                effectiveVolumeBackend,
                 mountPath,
                 name,
                 size,
                 storageClass,
                 usagePercent,
                 usedBytes,
+                volumeBackend,
                 additionalProperties);
     }
 
@@ -238,6 +293,10 @@ public final class ContainerAppVolumeUsageDto {
                 + capacityBytes
                 + ", claimName="
                 + claimName
+                + ", effectiveStorageClass="
+                + effectiveStorageClass
+                + ", effectiveVolumeBackend="
+                + effectiveVolumeBackend
                 + ", mountPath="
                 + mountPath
                 + ", name="
@@ -250,6 +309,8 @@ public final class ContainerAppVolumeUsageDto {
                 + usagePercent
                 + ", usedBytes="
                 + usedBytes
+                + ", volumeBackend="
+                + volumeBackend
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -259,12 +320,15 @@ public final class ContainerAppVolumeUsageDto {
     public static final class Builder {
         private JsonField<Long> capacityBytes = JsonField.missing();
         private String claimName;
+        private JsonField<String> effectiveStorageClass = JsonField.missing();
+        private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
         private String mountPath;
         private String name;
         private String size;
         private JsonField<String> storageClass = JsonField.missing();
         private JsonField<Double> usagePercent = JsonField.missing();
         private JsonField<Long> usedBytes = JsonField.missing();
+        private JsonField<String> volumeBackend = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -290,6 +354,30 @@ public final class ContainerAppVolumeUsageDto {
          */
         public Builder claimName(String claimName) {
             this.claimName = claimName;
+            return this;
+        }
+
+        /**
+         * The class the volume is actually on: the class the operator recorded for it (<code>
+         * status.volumes</code>), else the cluster default's name when the volume took it, else
+         * <code>storage_class</code>. <code>null</code> when none is known.
+         *
+         * @param effectiveStorageClass the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder effectiveStorageClass(String effectiveStorageClass) {
+            this.effectiveStorageClass = JsonField.ofNullable(effectiveStorageClass);
+            return this;
+        }
+
+        /**
+         * The {@code effective_volume_backend} property.
+         *
+         * @param effectiveVolumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder effectiveVolumeBackend(EffectiveVolumeBackend effectiveVolumeBackend) {
+            this.effectiveVolumeBackend = JsonField.ofNullable(effectiveVolumeBackend);
             return this;
         }
 
@@ -358,6 +446,19 @@ public final class ContainerAppVolumeUsageDto {
          */
         public Builder usedBytes(Long usedBytes) {
             this.usedBytes = JsonField.ofNullable(usedBytes);
+            return this;
+        }
+
+        /**
+         * The <code>VolumeBackend</code> <code>effective_storage_class</code> belongs to, when the
+         * platform's volume catalogue links it. <code>null</code> when the class is not linked to a
+         * backend.
+         *
+         * @param volumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackend(String volumeBackend) {
+            this.volumeBackend = JsonField.ofNullable(volumeBackend);
             return this;
         }
 

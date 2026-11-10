@@ -196,6 +196,7 @@ pub mod catalog_item;
 pub mod catalog_model;
 pub mod catalog_repository_response;
 pub mod catalog_response;
+pub mod catalogue_mode;
 pub mod ceph_zone_response;
 pub mod changelog_entry_response;
 pub mod channel_body;
@@ -458,6 +459,7 @@ pub mod earlier_recovery_window;
 pub mod effect;
 pub mod effective_data_access_response;
 pub mod effective_security_settings_response;
+pub mod effective_volume_backend;
 pub mod egress_allowlist_response;
 pub mod egress_destination_kind_dto;
 pub mod egress_flow_summary_dto;
@@ -546,10 +548,15 @@ pub mod grant;
 pub mod group;
 pub mod group_member;
 pub mod harbor;
+pub mod harbor_budget_cell;
+pub mod harbor_budget_response;
+pub mod harbor_budget_view;
+pub mod harbor_budgets_response;
 pub mod harbor_network_isolation_response;
 pub mod harbor_posture;
 pub mod harbor_ref;
 pub mod harbor_storage_binding_view;
+pub mod harbor_storage_budget;
 pub mod health_thresholds;
 pub mod hf_bucket_detail;
 pub mod hf_bucket_view;
@@ -864,6 +871,7 @@ pub mod requested_size;
 pub mod requester_kind;
 pub mod rescan_response;
 pub mod rescan_scope;
+pub mod resolution_source;
 pub mod resolve_failure_reason;
 pub mod resolved_grant;
 pub mod resolved_image;
@@ -998,6 +1006,10 @@ pub mod sql_copilot_repair_context;
 pub mod sql_copilot_request;
 pub mod sql_copilot_response;
 pub mod start_health_scan_response;
+pub mod storage_limit_cell;
+pub mod storage_limit_matrix;
+pub mod storage_limit_scope;
+pub mod storage_limits;
 pub mod storage_zone_view;
 pub mod support_ticket_event_response;
 pub mod support_ticket_message_response;
@@ -1123,6 +1135,13 @@ pub mod virtual_machine_user_response;
 pub mod virtual_machine_users_page;
 pub mod virtual_machines_page;
 pub mod vm_image_kind;
+pub mod volume_access_mode;
+pub mod volume_backend_default;
+pub mod volume_backend_listing;
+pub mod volume_backend_view;
+pub mod volume_default_level;
+pub mod volume_mode;
+pub mod volume_product;
 pub mod vulnerability_counts;
 pub mod warning_severity;
 pub mod widget_chart;
@@ -1271,10 +1290,11 @@ pub use self::{
     catalog_failure_kind::CatalogFailureKind,
     catalog_introspection_failure::CatalogIntrospectionFailure, catalog_item::CatalogItem,
     catalog_model::CatalogModel, catalog_repository_response::CatalogRepositoryResponse,
-    catalog_response::CatalogResponse, ceph_zone_response::CephZoneResponse,
-    changelog_entry_response::ChangelogEntryResponse, channel_body::ChannelBody,
-    channel_kind::ChannelKind, chart_encodings::ChartEncodings, chart_options::ChartOptions,
-    chart_type::ChartType, check_image_source_response::CheckImageSourceResponse,
+    catalog_response::CatalogResponse, catalogue_mode::CatalogueMode,
+    ceph_zone_response::CephZoneResponse, changelog_entry_response::ChangelogEntryResponse,
+    channel_body::ChannelBody, channel_kind::ChannelKind, chart_encodings::ChartEncodings,
+    chart_options::ChartOptions, chart_type::ChartType,
+    check_image_source_response::CheckImageSourceResponse,
     check_name_availability_response_data::CheckNameAvailabilityResponseData,
     check_organization_name_availability_response_data::CheckOrganizationNameAvailabilityResponseData,
     checkout_request::CheckoutRequest, classification_config::ClassificationConfig,
@@ -1478,6 +1498,7 @@ pub use self::{
     earlier_recovery_window::EarlierRecoveryWindow, effect::Effect,
     effective_data_access_response::EffectiveDataAccessResponse,
     effective_security_settings_response::EffectiveSecuritySettingsResponse,
+    effective_volume_backend::EffectiveVolumeBackend,
     egress_allowlist_response::EgressAllowlistResponse,
     egress_destination_kind_dto::EgressDestinationKindDto,
     egress_flow_summary_dto::EgressFlowSummaryDto, egress_verdict_dto::EgressVerdictDto,
@@ -1533,10 +1554,13 @@ pub use self::{
     gpu_availability_response::GpuAvailabilityResponse, gpu_consumer_view::GpuConsumerView,
     gpu_fleet_summary::GpuFleetSummary, gpu_node_view::GpuNodeView,
     gpu_resources_response::GpuResourcesResponse, grant::Grant, group::Group,
-    group_member::GroupMember, harbor::Harbor,
+    group_member::GroupMember, harbor::Harbor, harbor_budget_cell::HarborBudgetCell,
+    harbor_budget_response::HarborBudgetResponse, harbor_budget_view::HarborBudgetView,
+    harbor_budgets_response::HarborBudgetsResponse,
     harbor_network_isolation_response::HarborNetworkIsolationResponse,
     harbor_posture::HarborPosture, harbor_ref::HarborRef,
-    harbor_storage_binding_view::HarborStorageBindingView, health_thresholds::HealthThresholds,
+    harbor_storage_binding_view::HarborStorageBindingView,
+    harbor_storage_budget::HarborStorageBudget, health_thresholds::HealthThresholds,
     hf_bucket_detail::HfBucketDetail, hf_bucket_view::HfBucketView, hf_collumn::HfCollumn,
     hf_data_type::HfDataType, hf_key_value_cache_crd_spec_response::HfKeyValueCacheCrdSpecResponse,
     hf_key_value_cache_response::HfKeyValueCacheResponse,
@@ -1737,10 +1761,10 @@ pub use self::{
     registry_response::RegistryResponse, registry_usage_response::RegistryUsageResponse,
     rename_terminal_request::RenameTerminalRequest, requested_size::RequestedSize,
     requester_kind::RequesterKind, rescan_response::RescanResponse, rescan_scope::RescanScope,
-    resolve_failure_reason::ResolveFailureReason, resolved_grant::ResolvedGrant,
-    resolved_image::ResolvedImage, resource_denial_count::ResourceDenialCount,
-    resource_family::ResourceFamily, resource_kind::ResourceKind,
-    resource_logs_response::ResourceLogsResponse,
+    resolution_source::ResolutionSource, resolve_failure_reason::ResolveFailureReason,
+    resolved_grant::ResolvedGrant, resolved_image::ResolvedImage,
+    resource_denial_count::ResourceDenialCount, resource_family::ResourceFamily,
+    resource_kind::ResourceKind, resource_logs_response::ResourceLogsResponse,
     resource_metrics_response::ResourceMetricsResponse, resource_mode::ResourceMode,
     resource_origin::ResourceOrigin, resource_overview_response::ResourceOverviewResponse,
     resource_requirements_spec::ResourceRequirementsSpec, resource_source::ResourceSource,
@@ -1818,6 +1842,8 @@ pub use self::{
     spend_budget::SpendBudget, spend_window::SpendWindow,
     sql_copilot_repair_context::SqlCopilotRepairContext, sql_copilot_request::SqlCopilotRequest,
     sql_copilot_response::SqlCopilotResponse, start_health_scan_response::StartHealthScanResponse,
+    storage_limit_cell::StorageLimitCell, storage_limit_matrix::StorageLimitMatrix,
+    storage_limit_scope::StorageLimitScope, storage_limits::StorageLimits,
     storage_zone_view::StorageZoneView, support_ticket_event_response::SupportTicketEventResponse,
     support_ticket_message_response::SupportTicketMessageResponse,
     support_ticket_response::SupportTicketResponse,
@@ -1917,9 +1943,12 @@ pub use self::{
     virtual_machine_user_response::VirtualMachineUserResponse,
     virtual_machine_users_page::VirtualMachineUsersPage,
     virtual_machines_page::VirtualMachinesPage, vm_image_kind::VmImageKind,
-    vulnerability_counts::VulnerabilityCounts, warning_severity::WarningSeverity,
-    widget_chart::WidgetChart, widget_health::WidgetHealth, widget_layout::WidgetLayout,
-    worker_auto_scaling::WorkerAutoScaling,
+    volume_access_mode::VolumeAccessMode, volume_backend_default::VolumeBackendDefault,
+    volume_backend_listing::VolumeBackendListing, volume_backend_view::VolumeBackendView,
+    volume_default_level::VolumeDefaultLevel, volume_mode::VolumeMode,
+    volume_product::VolumeProduct, vulnerability_counts::VulnerabilityCounts,
+    warning_severity::WarningSeverity, widget_chart::WidgetChart, widget_health::WidgetHealth,
+    widget_layout::WidgetLayout, worker_auto_scaling::WorkerAutoScaling,
     worker_auto_scaling_response::WorkerAutoScalingResponse, workload_detail::WorkloadDetail,
     workload_kind::WorkloadKind, workload_ref::WorkloadRef, workload_row::WorkloadRow,
     workload_scan_trigger::WorkloadScanTrigger, workspace_mode::WorkspaceMode,

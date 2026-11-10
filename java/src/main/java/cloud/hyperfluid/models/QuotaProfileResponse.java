@@ -95,6 +95,9 @@ public final class QuotaProfileResponse {
     @JsonProperty("slug")
     private String slug;
 
+    @JsonProperty("storage_limits")
+    private StorageLimits storageLimits;
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private QuotaProfileResponse() {}
@@ -122,6 +125,7 @@ public final class QuotaProfileResponse {
         this.maxVcpu = builder.maxVcpu;
         this.name = builder.name;
         this.slug = builder.slug;
+        this.storageLimits = builder.storageLimits;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -163,6 +167,7 @@ public final class QuotaProfileResponse {
         builder.maxVcpu = maxVcpu;
         builder.name = name;
         builder.slug = slug;
+        builder.storageLimits = storageLimits;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -367,6 +372,15 @@ public final class QuotaProfileResponse {
     }
 
     /**
+     * The {@code storage_limits} property.
+     *
+     * @return the value, empty when unset
+     */
+    public Optional<StorageLimits> storageLimits() {
+        return Optional.ofNullable(storageLimits);
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -416,6 +430,7 @@ public final class QuotaProfileResponse {
                 && Objects.equals(maxVcpu, that.maxVcpu)
                 && Objects.equals(name, that.name)
                 && Objects.equals(slug, that.slug)
+                && Objects.equals(storageLimits, that.storageLimits)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -444,6 +459,7 @@ public final class QuotaProfileResponse {
                 maxVcpu,
                 name,
                 slug,
+                storageLimits,
                 additionalProperties);
     }
 
@@ -494,6 +510,8 @@ public final class QuotaProfileResponse {
                 + name
                 + ", slug="
                 + slug
+                + ", storageLimits="
+                + storageLimits
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -523,6 +541,7 @@ public final class QuotaProfileResponse {
         private Integer maxVcpu;
         private String name;
         private String slug;
+        private StorageLimits storageLimits;
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -768,6 +787,17 @@ public final class QuotaProfileResponse {
          */
         public Builder slug(String slug) {
             this.slug = slug;
+            return this;
+        }
+
+        /**
+         * The {@code storage_limits} property.
+         *
+         * @param storageLimits the value
+         * @return this builder
+         */
+        public Builder storageLimits(StorageLimits storageLimits) {
+            this.storageLimits = storageLimits;
             return this;
         }
 

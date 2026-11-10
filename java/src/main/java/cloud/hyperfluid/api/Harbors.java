@@ -183,6 +183,7 @@ public final class Harbors {
                         "400",
                         "403",
                         "404",
+                        "422",
                         "429",
                         "500")
                 .options(requestOptions)

@@ -15,6 +15,13 @@ type ContainerAppVolumeUsageDto struct {
 	// The `PersistentVolumeClaim` backing it (`<app>-<name>`).
 	ClaimName string `json:"claim_name"`
 
+	// The class the volume is actually on: the class the operator recorded
+	// for it (`status.volumes`), else the cluster default's name when the
+	// volume took it, else `storage_class`. `null` when none is known.
+	EffectiveStorageClass *string `json:"effective_storage_class,omitempty"`
+
+	EffectiveVolumeBackend *EffectiveVolumeBackend `json:"effective_volume_backend,omitempty"`
+
 	// Absolute mount path inside the container.
 	MountPath string `json:"mount_path"`
 
@@ -35,6 +42,11 @@ type ContainerAppVolumeUsageDto struct {
 	// sample — the kubelet only reports a volume while a pod has it mounted.
 	UsedBytes *int64 `json:"used_bytes,omitempty"`
 
+	// The `VolumeBackend` `effective_storage_class` belongs to, when the
+	// platform's volume catalogue links it. `null` when the class is not
+	// linked to a backend.
+	VolumeBackend *string `json:"volume_backend,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -50,7 +62,7 @@ func (v *ContainerAppVolumeUsageDto) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "capacity_bytes", "claim_name", "mount_path", "name", "size", "storage_class", "usage_percent", "used_bytes")
+	v.ExtraFields = extraFields(fields, "capacity_bytes", "claim_name", "effective_storage_class", "effective_volume_backend", "mount_path", "name", "size", "storage_class", "usage_percent", "used_bytes", "volume_backend")
 	return nil
 }
 

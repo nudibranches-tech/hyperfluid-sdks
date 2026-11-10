@@ -1,5 +1,6 @@
 // this file is @generated
 use super::{
+    effective_volume_backend::EffectiveVolumeBackend,
     nextflow_crd_status_response::NextflowCrdStatusResponse,
     nextflow_egress_request::NextflowEgressRequest, nextflow_head_request::NextflowHeadRequest,
     nextflow_scm_request::NextflowScmRequest, nextflow_storage_request::NextflowStorageRequest,
@@ -15,6 +16,8 @@ pub struct NextflowCrdResponse {
 
     /// Nextflow config text applied to every run; empty = none set.
     pub config: String,
+
+    pub effective_volume_backend: Option<EffectiveVolumeBackend>,
 
     pub egress: Option<NextflowEgressRequest>,
 
@@ -45,6 +48,7 @@ impl NextflowCrdResponse {
         Self {
             buckets,
             config: config.into(),
+            effective_volume_backend: None,
             egress: None,
             head: None,
             runtime_image: None,
@@ -62,24 +66,26 @@ impl crate::models::codec::Decode for NextflowCrdResponse {
         let mut fields = crate::models::codec::Fields::new(object);
         let field_0 = fields.required("buckets")?;
         let field_1 = fields.required("config")?;
-        let field_2 = fields.optional("egress")?;
-        let field_3 = fields.optional("head")?;
-        let field_4 = fields.optional("runtime_image")?;
-        let field_5 = fields.optional("scm")?;
-        let field_6 = fields.required("status")?;
-        let field_7 = fields.optional("storage")?;
-        let field_8 = fields.optional("task_quota")?;
+        let field_2 = fields.optional("effective_volume_backend")?;
+        let field_3 = fields.optional("egress")?;
+        let field_4 = fields.optional("head")?;
+        let field_5 = fields.optional("runtime_image")?;
+        let field_6 = fields.optional("scm")?;
+        let field_7 = fields.required("status")?;
+        let field_8 = fields.optional("storage")?;
+        let field_9 = fields.optional("task_quota")?;
         let rest = fields.rest()?;
         Ok(Self {
             buckets: field_0,
             config: field_1,
-            egress: field_2,
-            head: field_3,
-            runtime_image: field_4,
-            scm: field_5,
-            status: field_6,
-            storage: field_7,
-            task_quota: field_8,
+            effective_volume_backend: field_2,
+            egress: field_3,
+            head: field_4,
+            runtime_image: field_5,
+            scm: field_6,
+            status: field_7,
+            storage: field_8,
+            task_quota: field_9,
             extra: rest,
         })
     }
@@ -92,6 +98,11 @@ impl crate::models::codec::Encode for NextflowCrdResponse {
     ) -> Result<(), crate::models::codec::Stop> {
         out.put("buckets", &self.buckets)?;
         out.put("config", &self.config)?;
+        crate::models::codec::put_some(
+            out,
+            "effective_volume_backend",
+            &self.effective_volume_backend,
+        )?;
         crate::models::codec::put_some(out, "egress", &self.egress)?;
         crate::models::codec::put_some(out, "head", &self.head)?;
         crate::models::codec::put_some(out, "runtime_image", &self.runtime_image)?;

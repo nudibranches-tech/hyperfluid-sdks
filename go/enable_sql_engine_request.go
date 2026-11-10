@@ -47,6 +47,14 @@ type EnableSQLEngineRequest struct {
 	// CRD name and as the `data_dock_ref` in the TrinoCatalog.
 	Slug string `json:"slug"`
 
+	// Volume backend (a `VolumeBackend` id, from
+	// `GET /organizations/{id}/volume-backends?product=Trino`) the cluster's
+	// Trino volume sits on. Absent, the platform resolves the default when
+	// the cluster is reconciled and nothing is stored in the DataDock spec.
+	// `403` when the backend is not granted to the environment, `422` when
+	// it is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
+	VolumeBackend *string `json:"volume_backend,omitempty"`
+
 	// Number of Trino worker replicas. Clamped to ≥1. Defaults to 2.
 	WorkerReplicas *int32 `json:"worker_replicas,omitempty"`
 
@@ -65,7 +73,7 @@ func (v *EnableSQLEngineRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "bucket_name", "catalog_name", "expose_to_internet", "name", "seed_demo_catalog", "slug", "worker_replicas")
+	v.ExtraFields = extraFields(fields, "bucket_name", "catalog_name", "expose_to_internet", "name", "seed_demo_catalog", "slug", "volume_backend", "worker_replicas")
 	return nil
 }
 

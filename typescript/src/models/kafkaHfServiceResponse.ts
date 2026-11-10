@@ -5,8 +5,13 @@ import {
   decodeDateTime,
   decodeInteger,
   decodeObject,
+  decodePath,
   decodeString,
 } from "../decode.js";
+import {
+  type EffectiveVolumeBackend,
+  EffectiveVolumeBackendSerializer,
+} from "./effectiveVolumeBackend.js";
 
 export interface KafkaHfServiceResponse {
   bootstrapServers?: string | null | undefined;
@@ -15,6 +20,7 @@ export interface KafkaHfServiceResponse {
   cpuRequest?: string | null | undefined;
   createdAt: Date;
   description: string;
+  effectiveVolumeBackend?: EffectiveVolumeBackend | null | undefined;
   externalBootstrapServers?: string | null | undefined;
   harborId: string;
   id: string;
@@ -48,6 +54,7 @@ export const KafkaHfServiceResponseSerializer = {
         "cpu_request",
         "created_at",
         "description",
+        "effective_volume_backend",
         "external_bootstrap_servers",
         "harbor_id",
         "id",
@@ -83,6 +90,13 @@ export const KafkaHfServiceResponseSerializer = {
           : json["cpu_request"],
       createdAt: decodeDateTime(json["created_at"], path, "created_at"),
       description: decodeString(json["description"], path, "description"),
+      effectiveVolumeBackend:
+        json["effective_volume_backend"] != null
+          ? EffectiveVolumeBackendSerializer.parse(
+              json["effective_volume_backend"],
+              decodePath(path, "effective_volume_backend")
+            )
+          : json["effective_volume_backend"],
       externalBootstrapServers:
         json["external_bootstrap_servers"] != null
           ? decodeString(
@@ -161,6 +175,7 @@ export const KafkaHfServiceResponseSerializer = {
         "cpuRequest",
         "createdAt",
         "description",
+        "effectiveVolumeBackend",
         "externalBootstrapServers",
         "harborId",
         "id",
@@ -187,6 +202,10 @@ export const KafkaHfServiceResponseSerializer = {
       cpu_request: value.cpuRequest,
       created_at: value.createdAt,
       description: value.description,
+      effective_volume_backend:
+        value.effectiveVolumeBackend != null
+          ? EffectiveVolumeBackendSerializer.serialize(value.effectiveVolumeBackend)
+          : value.effectiveVolumeBackend,
       external_bootstrap_servers: value.externalBootstrapServers,
       harbor_id: value.harborId,
       id: value.id,

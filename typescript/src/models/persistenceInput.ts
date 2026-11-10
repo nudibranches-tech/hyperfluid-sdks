@@ -25,8 +25,22 @@ export interface PersistenceInput {
   name: string;
   /** K8s storage quantity, e.g. `"10Gi"`, `"500Mi"`. */
   size: string;
-  /** StorageClass name. When omitted, the cluster default is used. */
+  /**
+   * StorageClass name. When omitted, the cluster default is used. Under
+   * the `Enforced` volume catalogue the class must belong to a backend
+   * granted to the environment (else 422); prefer `volume_backend`.
+   * Mutually exclusive with `volume_backend`.
+   */
   storageClass?: string | null | undefined;
+  /**
+   * Volume backend (a `VolumeBackend` id, from
+   * `GET /organizations/{id}/volume-backends`) to place the volume on.
+   * Omitted, the platform resolves the default at reconcile time and
+   * nothing is stored. Mutually exclusive with `storage_class`; `403` when
+   * the backend is not granted to the environment, `422` when it is not
+   * ready or does not serve this volume's access mode.
+   */
+  volumeBackend?: string | null | undefined;
 }
 
 /** Converts `PersistenceInput` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -34,7 +48,14 @@ export const PersistenceInputSerializer = {
   parse(json: any, path = "$"): PersistenceInput {
     decodeObject(json, path);
     return {
-      ...extraProperties(json, ["access", "mount_path", "name", "size", "storage_class"]),
+      ...extraProperties(json, [
+        "access",
+        "mount_path",
+        "name",
+        "size",
+        "storage_class",
+        "volume_backend",
+      ]),
       access:
         json["access"] != null
           ? PersistenceAccessSerializer.parse(json["access"], decodePath(path, "access"))
@@ -46,12 +67,23 @@ export const PersistenceInputSerializer = {
         json["storage_class"] != null
           ? decodeString(json["storage_class"], path, "storage_class")
           : json["storage_class"],
+      volumeBackend:
+        json["volume_backend"] != null
+          ? decodeString(json["volume_backend"], path, "volume_backend")
+          : json["volume_backend"],
     };
   },
 
   serialize(value: PersistenceInput): any {
     return {
-      ...extraProperties(value, ["access", "mountPath", "name", "size", "storageClass"]),
+      ...extraProperties(value, [
+        "access",
+        "mountPath",
+        "name",
+        "size",
+        "storageClass",
+        "volumeBackend",
+      ]),
       access:
         value.access != null
           ? PersistenceAccessSerializer.serialize(value.access)
@@ -60,6 +92,7 @@ export const PersistenceInputSerializer = {
       name: value.name,
       size: value.size,
       storage_class: value.storageClass,
+      volume_backend: value.volumeBackend,
     };
   },
 };

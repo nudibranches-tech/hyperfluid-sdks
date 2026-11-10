@@ -756,6 +756,11 @@ func (c *Client) VirtualMachines() *VirtualMachines {
 	return &VirtualMachines{client: c}
 }
 
+// VolumeBackends returns the volume backends API.
+func (c *Client) VolumeBackends() *VolumeBackends {
+	return &VolumeBackends{client: c}
+}
+
 // WorkloadSecurity returns the workload security API.
 func (c *Client) WorkloadSecurity() *WorkloadSecurity {
 	return &WorkloadSecurity{client: c}

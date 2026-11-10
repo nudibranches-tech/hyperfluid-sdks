@@ -1,4 +1,5 @@
 // this file is @generated
+use super::storage_limits::StorageLimits;
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -51,6 +52,8 @@ pub struct QuotaProfileResponse {
     pub name: String,
 
     pub slug: String,
+
+    pub storage_limits: Option<StorageLimits>,
 
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -105,6 +108,7 @@ impl QuotaProfileResponse {
             max_vcpu,
             name: name.into(),
             slug: slug.into(),
+            storage_limits: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -135,6 +139,7 @@ impl crate::models::codec::Decode for QuotaProfileResponse {
         let field_19 = fields.required("max_vcpu")?;
         let field_20 = fields.required("name")?;
         let field_21 = fields.required("slug")?;
+        let field_22 = fields.optional("storage_limits")?;
         let rest = fields.rest()?;
         Ok(Self {
             description: field_0,
@@ -159,6 +164,7 @@ impl crate::models::codec::Decode for QuotaProfileResponse {
             max_vcpu: field_19,
             name: field_20,
             slug: field_21,
+            storage_limits: field_22,
             extra: rest,
         })
     }
@@ -191,6 +197,7 @@ impl crate::models::codec::Encode for QuotaProfileResponse {
         out.put("max_vcpu", &self.max_vcpu)?;
         out.put("name", &self.name)?;
         out.put("slug", &self.slug)?;
+        crate::models::codec::put_some(out, "storage_limits", &self.storage_limits)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

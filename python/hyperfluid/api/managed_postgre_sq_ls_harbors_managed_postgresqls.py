@@ -111,6 +111,7 @@ class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
         storage_capacity: int | None = None,
         tags: builtins.list[str] | None = None,
         version: str | None = None,
+        volume_backend: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -126,7 +127,8 @@ class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
         :param storage_capacity: Storage capacity in GB (1-30)
         :param tags: User-defined tags
-        :param version: PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life."""
+        :param version: PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
+        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`) to place the database volume on, WAL included. Absent, the platform resolves the default (environment, organization, then platform) when the database is reconciled, and nothing is stored in the resource; a restore does not inherit the source's backend. `403` when the backend is not granted to the environment, `422` when it is not ready."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -156,6 +158,7 @@ class AsyncManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseAsync):
                         storage_capacity=storage_capacity,
                         tags=tags,
                         version=version,
+                        volume_backend=volume_backend,
                     ),
                     CreateManagedPostgresqlCrdRequestBody,
                 ),
@@ -251,6 +254,7 @@ class ManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseSync):
         storage_capacity: int | None = None,
         tags: builtins.list[str] | None = None,
         version: str | None = None,
+        volume_backend: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -266,7 +270,8 @@ class ManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseSync):
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
         :param storage_capacity: Storage capacity in GB (1-30)
         :param tags: User-defined tags
-        :param version: PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life."""
+        :param version: PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
+        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`) to place the database volume on, WAL included. Absent, the platform resolves the default (environment, organization, then platform) when the database is reconciled, and nothing is stored in the resource; a restore does not inherit the source's backend. `403` when the backend is not granted to the environment, `422` when it is not ready."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -296,6 +301,7 @@ class ManagedPostgreSqLsHarborsManagedPostgresqls(ApiBaseSync):
                         storage_capacity=storage_capacity,
                         tags=tags,
                         version=version,
+                        volume_backend=volume_backend,
                     ),
                     CreateManagedPostgresqlCrdRequestBody,
                 ),

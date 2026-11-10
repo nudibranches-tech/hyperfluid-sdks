@@ -50,6 +50,14 @@ class EnableSqlEngineRequest(BaseModel):
     with medallion scaffold enabled. Both are idempotent (409 = already
     exists is treated as success). Defaults to false."""
 
+    volume_backend: str | None | Unset = UNSET
+    """Volume backend (a `VolumeBackend` id, from
+    `GET /organizations/{id}/volume-backends?product=Trino`) the cluster's
+    Trino volume sits on. Absent, the platform resolves the default when
+    the cluster is reconciled and nothing is stored in the DataDock spec.
+    `403` when the backend is not granted to the environment, `422` when
+    it is not ready or cannot serve a `ReadWriteOnce` filesystem volume."""
+
     worker_replicas: int | None = None
     """Number of Trino worker replicas. Clamped to ≥1. Defaults to 2."""
 
@@ -92,6 +100,14 @@ class EnableSqlEngineRequestParam(_EnableSqlEngineRequestParamRequired, total=Fa
     """When true, also creates a demo HFBucket and an Iceberg TrinoCatalog
     with medallion scaffold enabled. Both are idempotent (409 = already
     exists is treated as success). Defaults to false."""
+
+    volume_backend: str | None
+    """Volume backend (a `VolumeBackend` id, from
+    `GET /organizations/{id}/volume-backends?product=Trino`) the cluster's
+    Trino volume sits on. Absent, the platform resolves the default when
+    the cluster is reconciled and nothing is stored in the DataDock spec.
+    `403` when the backend is not granted to the environment, `422` when
+    it is not ready or cannot serve a `ReadWriteOnce` filesystem volume."""
 
     worker_replicas: int
     """Number of Trino worker replicas. Clamped to ≥1. Defaults to 2."""

@@ -863,6 +863,12 @@ if t.TYPE_CHECKING:
         VirtualMachines,
         VirtualMachinesWithRawResponse,
     )
+    from .volume_backends import (
+        AsyncVolumeBackends,
+        AsyncVolumeBackendsWithRawResponse,
+        VolumeBackends,
+        VolumeBackendsWithRawResponse,
+    )
     from .workload_security import (
         AsyncWorkloadSecurity,
         AsyncWorkloadSecurityWithRawResponse,
@@ -2036,6 +2042,13 @@ class Hyperfluid:
         return VirtualMachines(self._cfg, self._httpx_client)
 
     @functools.cached_property
+    def volume_backends(self) -> VolumeBackends:
+        """The volume backends API."""
+        from .volume_backends import VolumeBackends
+
+        return VolumeBackends(self._cfg, self._httpx_client)
+
+    @functools.cached_property
     def workload_security(self) -> WorkloadSecurity:
         """The workload security API."""
         from .workload_security import WorkloadSecurity
@@ -3178,6 +3191,13 @@ class HyperfluidWithRawResponse:
         return VirtualMachinesWithRawResponse(self._client.virtual_machines)
 
     @property
+    def volume_backends(self) -> VolumeBackendsWithRawResponse:
+        """The volume backends API."""
+        from .volume_backends import VolumeBackendsWithRawResponse
+
+        return VolumeBackendsWithRawResponse(self._client.volume_backends)
+
+    @property
     def workload_security(self) -> WorkloadSecurityWithRawResponse:
         """The workload security API."""
         from .workload_security import WorkloadSecurityWithRawResponse
@@ -4318,6 +4338,13 @@ class AsyncHyperfluid:
         from .virtual_machines import AsyncVirtualMachines
 
         return AsyncVirtualMachines(self._cfg, self._httpx_client)
+
+    @functools.cached_property
+    def volume_backends(self) -> AsyncVolumeBackends:
+        """The volume backends API."""
+        from .volume_backends import AsyncVolumeBackends
+
+        return AsyncVolumeBackends(self._cfg, self._httpx_client)
 
     @functools.cached_property
     def workload_security(self) -> AsyncWorkloadSecurity:
@@ -5514,6 +5541,13 @@ class AsyncHyperfluidWithRawResponse:
         from .virtual_machines import AsyncVirtualMachinesWithRawResponse
 
         return AsyncVirtualMachinesWithRawResponse(self._client.virtual_machines)
+
+    @property
+    def volume_backends(self) -> AsyncVolumeBackendsWithRawResponse:
+        """The volume backends API."""
+        from .volume_backends import AsyncVolumeBackendsWithRawResponse
+
+        return AsyncVolumeBackendsWithRawResponse(self._client.volume_backends)
 
     @property
     def workload_security(self) -> AsyncWorkloadSecurityWithRawResponse:

@@ -33,7 +33,18 @@ class PersistenceInput(BaseModel):
     access: PersistenceAccess | PersistenceAccessLiteral | None | Unset = UNSET
 
     storage_class: str | None | Unset = UNSET
-    """StorageClass name. When omitted, the cluster default is used."""
+    """StorageClass name. When omitted, the cluster default is used. Under
+    the `Enforced` volume catalogue the class must belong to a backend
+    granted to the environment (else 422); prefer `volume_backend`.
+    Mutually exclusive with `volume_backend`."""
+
+    volume_backend: str | None | Unset = UNSET
+    """Volume backend (a `VolumeBackend` id, from
+    `GET /organizations/{id}/volume-backends`) to place the volume on.
+    Omitted, the platform resolves the default at reconcile time and
+    nothing is stored. Mutually exclusive with `storage_class`; `403` when
+    the backend is not granted to the environment, `422` when it is not
+    ready or does not serve this volume's access mode."""
 
 
 class _PersistenceInputParamRequired(t.TypedDict):
@@ -55,4 +66,15 @@ class PersistenceInputParam(_PersistenceInputParamRequired, total=False):
     access: PersistenceAccess | PersistenceAccessLiteral | None
 
     storage_class: str | None
-    """StorageClass name. When omitted, the cluster default is used."""
+    """StorageClass name. When omitted, the cluster default is used. Under
+    the `Enforced` volume catalogue the class must belong to a backend
+    granted to the environment (else 422); prefer `volume_backend`.
+    Mutually exclusive with `volume_backend`."""
+
+    volume_backend: str | None
+    """Volume backend (a `VolumeBackend` id, from
+    `GET /organizations/{id}/volume-backends`) to place the volume on.
+    Omitted, the platform resolves the default at reconcile time and
+    nothing is stored. Mutually exclusive with `storage_class`; `403` when
+    the backend is not granted to the environment, `422` when it is not
+    ready or does not serve this volume's access mode."""

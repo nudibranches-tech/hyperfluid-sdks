@@ -947,6 +947,12 @@ impl Hyperfluid {
         super::VirtualMachines::new(self.cfg.clone())
     }
 
+    /// The volume backends API.
+    #[must_use]
+    pub fn volume_backends(&self) -> super::VolumeBackends {
+        super::VolumeBackends::new(self.cfg.clone())
+    }
+
     /// The workload security API.
     #[must_use]
     pub fn workload_security(&self) -> super::WorkloadSecurity {

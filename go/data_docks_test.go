@@ -10,13 +10,13 @@ import (
 import "github.com/google/uuid"
 
 func TestDataDocks_CreateCrd(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"connection_kind":{"type":"TrinoInternal","content":{"worker_replicas":123456789}},"description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","host":"sample","id":"00000000-0000-0000-0000-000000000000","name":"sample","port":-123456789,"refresh_interval":123456789,"slug":"sample","status":"Online"}`)
+	client, requests := mock(200, "application/json", `{"connection_kind":{"type":"TrinoInternal","content":{"worker_replicas":123456789}},"description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","host":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","port":123456789,"refresh_interval":-2147483648,"slug":"sample","status":"Deleting"}`)
 	call(t, client.DataDocks().CreateCrd, decode[hyperfluid.CreateDataDockRequestBody](t, `{"connection_kind":{"type":"TrinoInternal","content":{"worker_replicas":123456789}},"harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","slug":"sample"}`))
 	expect(t, requests, "POST /api/v1/data-docks/crd")
 }
 
 func TestDataDocks_Update(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"connection_kind":{"type":"TrinoInternal","content":{"worker_replicas":123456789}},"description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","host":"sample","id":"00000000-0000-0000-0000-000000000000","name":"sample","port":-123456789,"refresh_interval":123456789,"slug":"sample","status":"Online"}`)
+	client, requests := mock(200, "application/json", `{"connection_kind":{"type":"TrinoInternal","content":{"worker_replicas":123456789}},"description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","host":"sample","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","name":"sample","port":123456789,"refresh_interval":-2147483648,"slug":"sample","status":"Deleting"}`)
 	call(t, client.DataDocks().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateDataDockRequest](t, `{}`))
 	expect(t, requests, "PATCH /api/v1/data-docks/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }

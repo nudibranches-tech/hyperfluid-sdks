@@ -24,6 +24,10 @@ public sealed partial record ComputeDockCrdSpecResponse
     [JsonPropertyName("auto_suspend_idle_minutes")]
     public int? AutoSuspendIdleMinutes { get; init; }
 
+    /// <summary>The <c>effective_volume_backend</c> property.</summary>
+    [JsonPropertyName("effective_volume_backend")]
+    public EffectiveVolumeBackend? EffectiveVolumeBackend { get; init; }
+
     /// <summary>The <c>enabled</c> property.</summary>
     [JsonPropertyName("enabled")]
     public required bool Enabled { get; init; }
@@ -76,6 +80,7 @@ public sealed partial record ComputeDockCrdSpecResponse
         && global::Hyperfluid.Equality.Equal(AccountingEnabled, other.AccountingEnabled)
         && global::Hyperfluid.Equality.Equal(AutoSuspendEnabled, other.AutoSuspendEnabled)
         && global::Hyperfluid.Equality.Equal(AutoSuspendIdleMinutes, other.AutoSuspendIdleMinutes)
+        && global::Hyperfluid.Equality.Equal(EffectiveVolumeBackend, other.EffectiveVolumeBackend)
         && global::Hyperfluid.Equality.Equal(Enabled, other.Enabled)
         && global::Hyperfluid.Equality.Equal(Engine, other.Engine)
         && global::Hyperfluid.Equality.Equal(HomeSize, other.HomeSize)
@@ -95,6 +100,7 @@ public sealed partial record ComputeDockCrdSpecResponse
         hash.Add(global::Hyperfluid.Equality.Hash(AccountingEnabled));
         hash.Add(global::Hyperfluid.Equality.Hash(AutoSuspendEnabled));
         hash.Add(global::Hyperfluid.Equality.Hash(AutoSuspendIdleMinutes));
+        hash.Add(global::Hyperfluid.Equality.Hash(EffectiveVolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(Enabled));
         hash.Add(global::Hyperfluid.Equality.Hash(Engine));
         hash.Add(global::Hyperfluid.Equality.Hash(HomeSize));

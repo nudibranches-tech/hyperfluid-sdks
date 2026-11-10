@@ -63,6 +63,7 @@ func (a *Harbors) EnableSQLEngine(ctx context.Context, harborID uuid.UUID, enabl
 		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"404": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
 		"429": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],
 	}

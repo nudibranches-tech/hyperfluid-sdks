@@ -53,6 +53,10 @@ public final class PersistenceInput {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> storageClass = JsonField.missing();
 
+    @JsonProperty("volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> volumeBackend = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private PersistenceInput() {}
@@ -63,6 +67,7 @@ public final class PersistenceInput {
         this.name = builder.name;
         this.size = builder.size;
         this.storageClass = builder.storageClass;
+        this.volumeBackend = builder.volumeBackend;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -87,6 +92,7 @@ public final class PersistenceInput {
         builder.name = name;
         builder.size = size;
         builder.storageClass = storageClass;
+        builder.volumeBackend = volumeBackend;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -129,12 +135,27 @@ public final class PersistenceInput {
     }
 
     /**
-     * StorageClass name. When omitted, the cluster default is used.
+     * StorageClass name. When omitted, the cluster default is used. Under the <code>Enforced</code>
+     * volume catalogue the class must belong to a backend granted to the environment (else 422);
+     * prefer <code>volume_backend</code>. Mutually exclusive with <code>volume_backend</code>.
      *
      * @return the value, empty when unset or null
      */
     public Optional<String> storageClass() {
         return storageClass.asOptional();
+    }
+
+    /**
+     * Volume backend (a <code>VolumeBackend</code> id, from <code>
+     * GET /organizations/{id}/volume-backends</code>) to place the volume on. Omitted, the platform
+     * resolves the default at reconcile time and nothing is stored. Mutually exclusive with <code>
+     * storage_class</code>; <code>403</code> when the backend is not granted to the environment,
+     * <code>422</code> when it is not ready or does not serve this volume's access mode.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> volumeBackend() {
+        return volumeBackend.asOptional();
     }
 
     /**
@@ -170,12 +191,14 @@ public final class PersistenceInput {
                 && Objects.equals(name, that.name)
                 && Objects.equals(size, that.size)
                 && Objects.equals(storageClass, that.storageClass)
+                && Objects.equals(volumeBackend, that.volumeBackend)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(access, mountPath, name, size, storageClass, additionalProperties);
+        return Objects.hash(
+                access, mountPath, name, size, storageClass, volumeBackend, additionalProperties);
     }
 
     @Override
@@ -191,6 +214,8 @@ public final class PersistenceInput {
                 + size
                 + ", storageClass="
                 + storageClass
+                + ", volumeBackend="
+                + volumeBackend
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -203,6 +228,7 @@ public final class PersistenceInput {
         private String name;
         private String size;
         private JsonField<String> storageClass = JsonField.missing();
+        private JsonField<String> volumeBackend = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -253,13 +279,32 @@ public final class PersistenceInput {
         }
 
         /**
-         * StorageClass name. When omitted, the cluster default is used.
+         * StorageClass name. When omitted, the cluster default is used. Under the <code>Enforced
+         * </code> volume catalogue the class must belong to a backend granted to the environment
+         * (else 422); prefer <code>volume_backend</code>. Mutually exclusive with <code>
+         * volume_backend</code>.
          *
          * @param storageClass the value, null to send an explicit {@code null}
          * @return this builder
          */
         public Builder storageClass(String storageClass) {
             this.storageClass = JsonField.ofNullable(storageClass);
+            return this;
+        }
+
+        /**
+         * Volume backend (a <code>VolumeBackend</code> id, from <code>
+         * GET /organizations/{id}/volume-backends</code>) to place the volume on. Omitted, the
+         * platform resolves the default at reconcile time and nothing is stored. Mutually exclusive
+         * with <code>storage_class</code>; <code>403</code> when the backend is not granted to the
+         * environment, <code>422</code> when it is not ready or does not serve this volume's access
+         * mode.
+         *
+         * @param volumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackend(String volumeBackend) {
+            this.volumeBackend = JsonField.ofNullable(volumeBackend);
             return this;
         }
 

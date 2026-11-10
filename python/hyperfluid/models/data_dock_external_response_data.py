@@ -11,6 +11,7 @@ from ..serialization import BaseModel
 if t.TYPE_CHECKING:
     from .data_dock_kind_external_response import DataDockKindExternalResponse
     from .data_dock_status import DataDockStatus
+    from .effective_volume_backend import EffectiveVolumeBackend
 
 
 @dataclasses.dataclass(kw_only=True)
@@ -36,5 +37,7 @@ class DataDockExternalResponseData(BaseModel):
     slug: str
 
     status: DataDockStatus
+
+    effective_volume_backend: EffectiveVolumeBackend | None = None
 
     refreshed_at: datetime | None = None

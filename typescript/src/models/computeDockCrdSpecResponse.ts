@@ -12,11 +12,16 @@ import {
   type ComputeDockCrdPartition,
   ComputeDockCrdPartitionSerializer,
 } from "./computeDockCrdPartition.js";
+import {
+  type EffectiveVolumeBackend,
+  EffectiveVolumeBackendSerializer,
+} from "./effectiveVolumeBackend.js";
 
 export interface ComputeDockCrdSpecResponse {
   accountingEnabled: boolean;
   autoSuspendEnabled: boolean;
   autoSuspendIdleMinutes?: number | null | undefined;
+  effectiveVolumeBackend?: EffectiveVolumeBackend | null | undefined;
   enabled: boolean;
   engine: string;
   homeSize: string;
@@ -38,6 +43,7 @@ export const ComputeDockCrdSpecResponseSerializer = {
         "accounting_enabled",
         "auto_suspend_enabled",
         "auto_suspend_idle_minutes",
+        "effective_volume_backend",
         "enabled",
         "engine",
         "home_size",
@@ -67,6 +73,13 @@ export const ComputeDockCrdSpecResponseSerializer = {
               "auto_suspend_idle_minutes"
             )
           : json["auto_suspend_idle_minutes"],
+      effectiveVolumeBackend:
+        json["effective_volume_backend"] != null
+          ? EffectiveVolumeBackendSerializer.parse(
+              json["effective_volume_backend"],
+              decodePath(path, "effective_volume_backend")
+            )
+          : json["effective_volume_backend"],
       enabled: decodeBoolean(json["enabled"], path, "enabled"),
       engine: decodeString(json["engine"], path, "engine"),
       homeSize: decodeString(json["home_size"], path, "home_size"),
@@ -102,6 +115,7 @@ export const ComputeDockCrdSpecResponseSerializer = {
         "accountingEnabled",
         "autoSuspendEnabled",
         "autoSuspendIdleMinutes",
+        "effectiveVolumeBackend",
         "enabled",
         "engine",
         "homeSize",
@@ -116,6 +130,10 @@ export const ComputeDockCrdSpecResponseSerializer = {
       accounting_enabled: value.accountingEnabled,
       auto_suspend_enabled: value.autoSuspendEnabled,
       auto_suspend_idle_minutes: value.autoSuspendIdleMinutes,
+      effective_volume_backend:
+        value.effectiveVolumeBackend != null
+          ? EffectiveVolumeBackendSerializer.serialize(value.effectiveVolumeBackend)
+          : value.effectiveVolumeBackend,
       enabled: value.enabled,
       engine: value.engine,
       home_size: value.homeSize,

@@ -10,7 +10,7 @@ import (
 import "github.com/google/uuid"
 
 func TestKafkaServices_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","min_insync_replicas":-2147483648,"name":"sample","replication_factor":2147483647,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":2147483647,"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
+	client, requests := mock(200, "application/json", `{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
 	call(t, client.KafkaServices().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
@@ -22,7 +22,7 @@ func TestKafkaServices_DeleteKafkaHfService(t *testing.T) {
 }
 
 func TestKafkaServices_Update(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","min_insync_replicas":-2147483648,"name":"sample","replication_factor":2147483647,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":2147483647,"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
+	client, requests := mock(200, "application/json", `{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
 	call(t, client.KafkaServices().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.UpdateKafkaHfServiceRequest](t, `{}`))
 	expect(t, requests, "PATCH /api/v1/kafka-services/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
@@ -40,13 +40,13 @@ func TestKafkaServices_RetrieveMetadata(t *testing.T) {
 }
 
 func TestKafkaServices_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","min_insync_replicas":-2147483648,"name":"sample","replication_factor":2147483647,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":2147483647,"updated_at":"2023-12-31T23:59:59.999-05:30"}]`)
+	client, requests := mock(200, "application/json", `[{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}]`)
 	call(t, client.KafkaServices().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/kafka-services")
 }
 
 func TestKafkaServices_Create(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","id":"00000000-0000-0000-0000-000000000000","min_insync_replicas":-2147483648,"name":"sample","replication_factor":2147483647,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":2147483647,"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
+	client, requests := mock(200, "application/json", `{"broker_replicas":123456789,"created_at":"2023-12-31T23:59:59.999-05:30","description":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","min_insync_replicas":-123456789,"name":"sample","replication_factor":123456789,"schema_registry_enabled":true,"slug":"sample","status":"sample","storage_size_gb":123456789,"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
 	call(t, client.KafkaServices().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateKafkaHfServiceRequest](t, `{"name":"sample"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/kafka-services")
 }

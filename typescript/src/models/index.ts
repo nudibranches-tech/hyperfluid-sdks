@@ -366,6 +366,7 @@ export type { CatalogRepositoryResponse } from "./catalogRepositoryResponse.js";
 export { CatalogRepositoryResponseSerializer } from "./catalogRepositoryResponse.js";
 export type { CatalogResponse } from "./catalogResponse.js";
 export { CatalogResponseSerializer } from "./catalogResponse.js";
+export { CatalogueMode, CatalogueModeSerializer } from "./catalogueMode.js";
 export type { CephZoneResponse } from "./cephZoneResponse.js";
 export { CephZoneResponseSerializer } from "./cephZoneResponse.js";
 export type { ChangelogEntryResponse } from "./changelogEntryResponse.js";
@@ -893,6 +894,8 @@ export type { EffectiveDataAccessResponse } from "./effectiveDataAccessResponse.
 export { EffectiveDataAccessResponseSerializer } from "./effectiveDataAccessResponse.js";
 export type { EffectiveSecuritySettingsResponse } from "./effectiveSecuritySettingsResponse.js";
 export { EffectiveSecuritySettingsResponseSerializer } from "./effectiveSecuritySettingsResponse.js";
+export type { EffectiveVolumeBackend } from "./effectiveVolumeBackend.js";
+export { EffectiveVolumeBackendSerializer } from "./effectiveVolumeBackend.js";
 export type { EgressAllowlistResponse } from "./egressAllowlistResponse.js";
 export { EgressAllowlistResponseSerializer } from "./egressAllowlistResponse.js";
 export {
@@ -1073,6 +1076,14 @@ export type { HfBucketView } from "./hfBucketView.js";
 export { HfBucketViewSerializer } from "./hfBucketView.js";
 export type { Harbor } from "./harbor.js";
 export { HarborSerializer } from "./harbor.js";
+export type { HarborBudgetCell } from "./harborBudgetCell.js";
+export { HarborBudgetCellSerializer } from "./harborBudgetCell.js";
+export type { HarborBudgetResponse } from "./harborBudgetResponse.js";
+export { HarborBudgetResponseSerializer } from "./harborBudgetResponse.js";
+export type { HarborBudgetView } from "./harborBudgetView.js";
+export { HarborBudgetViewSerializer } from "./harborBudgetView.js";
+export type { HarborBudgetsResponse } from "./harborBudgetsResponse.js";
+export { HarborBudgetsResponseSerializer } from "./harborBudgetsResponse.js";
 export type { HarborNetworkIsolationResponse } from "./harborNetworkIsolationResponse.js";
 export { HarborNetworkIsolationResponseSerializer } from "./harborNetworkIsolationResponse.js";
 export type { HarborPosture } from "./harborPosture.js";
@@ -1081,6 +1092,8 @@ export type { HarborRef } from "./harborRef.js";
 export { HarborRefSerializer } from "./harborRef.js";
 export type { HarborStorageBindingView } from "./harborStorageBindingView.js";
 export { HarborStorageBindingViewSerializer } from "./harborStorageBindingView.js";
+export type { HarborStorageBudget } from "./harborStorageBudget.js";
+export { HarborStorageBudgetSerializer } from "./harborStorageBudget.js";
 export type { HealthThresholds } from "./healthThresholds.js";
 export { HealthThresholdsSerializer } from "./healthThresholds.js";
 export type { HfCollumn } from "./hfCollumn.js";
@@ -1683,6 +1696,7 @@ export { RequesterKind, RequesterKindSerializer } from "./requesterKind.js";
 export type { RescanResponse } from "./rescanResponse.js";
 export { RescanResponseSerializer } from "./rescanResponse.js";
 export { RescanScope, RescanScopeSerializer } from "./rescanScope.js";
+export { ResolutionSource, ResolutionSourceSerializer } from "./resolutionSource.js";
 export {
   ResolveFailureReason,
   ResolveFailureReasonSerializer,
@@ -1939,6 +1953,13 @@ export type { SqlCopilotResponse } from "./sqlCopilotResponse.js";
 export { SqlCopilotResponseSerializer } from "./sqlCopilotResponse.js";
 export type { StartHealthScanResponse } from "./startHealthScanResponse.js";
 export { StartHealthScanResponseSerializer } from "./startHealthScanResponse.js";
+export type { StorageLimitCell } from "./storageLimitCell.js";
+export { StorageLimitCellSerializer } from "./storageLimitCell.js";
+export type { StorageLimitMatrix } from "./storageLimitMatrix.js";
+export { StorageLimitMatrixSerializer } from "./storageLimitMatrix.js";
+export { StorageLimitScope, StorageLimitScopeSerializer } from "./storageLimitScope.js";
+export type { StorageLimits } from "./storageLimits.js";
+export { StorageLimitsSerializer } from "./storageLimits.js";
 export type { StorageZoneView } from "./storageZoneView.js";
 export { StorageZoneViewSerializer } from "./storageZoneView.js";
 export type { SupportTicketEventResponse } from "./supportTicketEventResponse.js";
@@ -2187,6 +2208,19 @@ export { VirtualMachineUsersPageSerializer } from "./virtualMachineUsersPage.js"
 export type { VirtualMachinesPage } from "./virtualMachinesPage.js";
 export { VirtualMachinesPageSerializer } from "./virtualMachinesPage.js";
 export { VmImageKind, VmImageKindSerializer } from "./vmImageKind.js";
+export { VolumeAccessMode, VolumeAccessModeSerializer } from "./volumeAccessMode.js";
+export type { VolumeBackendDefault } from "./volumeBackendDefault.js";
+export { VolumeBackendDefaultSerializer } from "./volumeBackendDefault.js";
+export type { VolumeBackendListing } from "./volumeBackendListing.js";
+export { VolumeBackendListingSerializer } from "./volumeBackendListing.js";
+export type { VolumeBackendView } from "./volumeBackendView.js";
+export { VolumeBackendViewSerializer } from "./volumeBackendView.js";
+export {
+  VolumeDefaultLevel,
+  VolumeDefaultLevelSerializer,
+} from "./volumeDefaultLevel.js";
+export { VolumeMode, VolumeModeSerializer } from "./volumeMode.js";
+export { VolumeProduct, VolumeProductSerializer } from "./volumeProduct.js";
 export type { VulnerabilityCounts } from "./vulnerabilityCounts.js";
 export { VulnerabilityCountsSerializer } from "./vulnerabilityCounts.js";
 export { WarningSeverity, WarningSeveritySerializer } from "./warningSeverity.js";

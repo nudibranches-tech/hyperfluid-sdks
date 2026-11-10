@@ -1,4 +1,5 @@
 // this file is @generated
+use super::effective_volume_backend::EffectiveVolumeBackend;
 
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
@@ -10,6 +11,8 @@ pub struct ManagedPostgresqlCrdSpecResponse {
     pub cpu_limit: Option<String>,
 
     pub cpu_request: Option<String>,
+
+    pub effective_volume_backend: Option<EffectiveVolumeBackend>,
 
     pub enable_superuser_access: bool,
 
@@ -65,6 +68,7 @@ impl ManagedPostgresqlCrdSpecResponse {
             backup_schedule: None,
             cpu_limit: None,
             cpu_request: None,
+            effective_volume_backend: None,
             enable_superuser_access,
             engine: engine.into(),
             expose_to_internet,
@@ -90,38 +94,40 @@ impl crate::models::codec::Decode for ManagedPostgresqlCrdSpecResponse {
         let field_1 = fields.optional("backup_schedule")?;
         let field_2 = fields.optional("cpu_limit")?;
         let field_3 = fields.optional("cpu_request")?;
-        let field_4 = fields.required("enable_superuser_access")?;
-        let field_5 = fields.required("engine")?;
-        let field_6 = fields.required("expose_to_internet")?;
-        let field_7 = fields.required("has_backup")?;
-        let field_8 = fields.required("has_backup_target")?;
-        let field_9 = fields.required("has_pooler")?;
-        let field_10 = fields.required("instances")?;
-        let field_11 = fields.optional("memory_limit")?;
-        let field_12 = fields.optional("memory_request")?;
-        let field_13 = fields.required("platform_placed")?;
-        let field_14 = fields.optional("storage_class")?;
-        let field_15 = fields.required("storage_size")?;
-        let field_16 = fields.required("version")?;
+        let field_4 = fields.optional("effective_volume_backend")?;
+        let field_5 = fields.required("enable_superuser_access")?;
+        let field_6 = fields.required("engine")?;
+        let field_7 = fields.required("expose_to_internet")?;
+        let field_8 = fields.required("has_backup")?;
+        let field_9 = fields.required("has_backup_target")?;
+        let field_10 = fields.required("has_pooler")?;
+        let field_11 = fields.required("instances")?;
+        let field_12 = fields.optional("memory_limit")?;
+        let field_13 = fields.optional("memory_request")?;
+        let field_14 = fields.required("platform_placed")?;
+        let field_15 = fields.optional("storage_class")?;
+        let field_16 = fields.required("storage_size")?;
+        let field_17 = fields.required("version")?;
         let rest = fields.rest()?;
         Ok(Self {
             backup_retention: field_0,
             backup_schedule: field_1,
             cpu_limit: field_2,
             cpu_request: field_3,
-            enable_superuser_access: field_4,
-            engine: field_5,
-            expose_to_internet: field_6,
-            has_backup: field_7,
-            has_backup_target: field_8,
-            has_pooler: field_9,
-            instances: field_10,
-            memory_limit: field_11,
-            memory_request: field_12,
-            platform_placed: field_13,
-            storage_class: field_14,
-            storage_size: field_15,
-            version: field_16,
+            effective_volume_backend: field_4,
+            enable_superuser_access: field_5,
+            engine: field_6,
+            expose_to_internet: field_7,
+            has_backup: field_8,
+            has_backup_target: field_9,
+            has_pooler: field_10,
+            instances: field_11,
+            memory_limit: field_12,
+            memory_request: field_13,
+            platform_placed: field_14,
+            storage_class: field_15,
+            storage_size: field_16,
+            version: field_17,
             extra: rest,
         })
     }
@@ -136,6 +142,11 @@ impl crate::models::codec::Encode for ManagedPostgresqlCrdSpecResponse {
         crate::models::codec::put_some(out, "backup_schedule", &self.backup_schedule)?;
         crate::models::codec::put_some(out, "cpu_limit", &self.cpu_limit)?;
         crate::models::codec::put_some(out, "cpu_request", &self.cpu_request)?;
+        crate::models::codec::put_some(
+            out,
+            "effective_volume_backend",
+            &self.effective_volume_backend,
+        )?;
         out.put("enable_superuser_access", &self.enable_superuser_access)?;
         out.put("engine", &self.engine)?;
         out.put("expose_to_internet", &self.expose_to_internet)?;

@@ -42,6 +42,14 @@ pub struct EnableSqlEngineRequest {
     /// CRD name and as the `data_dock_ref` in the TrinoCatalog.
     pub slug: String,
 
+    /// Volume backend (a `VolumeBackend` id, from
+    /// `GET /organizations/{id}/volume-backends?product=Trino`) the cluster's
+    /// Trino volume sits on. Absent, the platform resolves the default when
+    /// the cluster is reconciled and nothing is stored in the DataDock spec.
+    /// `403` when the backend is not granted to the environment, `422` when
+    /// it is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
+    pub volume_backend: Option<Option<String>>,
+
     /// Number of Trino worker replicas. Clamped to ≥1. Defaults to 2.
     pub worker_replicas: Option<i32>,
 
@@ -60,6 +68,7 @@ impl EnableSqlEngineRequest {
             name: name.into(),
             seed_demo_catalog: None,
             slug: slug.into(),
+            volume_backend: None,
             worker_replicas: None,
             extra: serde_json::Map::new(),
         }
@@ -100,6 +109,20 @@ impl EnableSqlEngineRequest {
         self
     }
 
+    /// Sets `volume_backend`.
+    #[must_use]
+    pub fn volume_backend(mut self, volume_backend: impl Into<String>) -> Self {
+        self.volume_backend = Some(Some(volume_backend.into()));
+        self
+    }
+
+    /// Sends `volume_backend` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backend(mut self) -> Self {
+        self.volume_backend = Some(None);
+        self
+    }
+
     /// Sets `worker_replicas`.
     #[must_use]
     pub fn worker_replicas(mut self, worker_replicas: impl Into<i32>) -> Self {
@@ -117,7 +140,8 @@ impl crate::models::codec::Decode for EnableSqlEngineRequest {
         let field_3 = fields.required("name")?;
         let field_4 = fields.optional("seed_demo_catalog")?;
         let field_5 = fields.required("slug")?;
-        let field_6 = fields.optional("worker_replicas")?;
+        let field_6 = fields.nullable("volume_backend")?;
+        let field_7 = fields.optional("worker_replicas")?;
         let rest = fields.rest()?;
         Ok(Self {
             bucket_name: field_0,
@@ -126,7 +150,8 @@ impl crate::models::codec::Decode for EnableSqlEngineRequest {
             name: field_3,
             seed_demo_catalog: field_4,
             slug: field_5,
-            worker_replicas: field_6,
+            volume_backend: field_6,
+            worker_replicas: field_7,
             extra: rest,
         })
     }
@@ -143,6 +168,7 @@ impl crate::models::codec::Encode for EnableSqlEngineRequest {
         out.put("name", &self.name)?;
         crate::models::codec::put_some(out, "seed_demo_catalog", &self.seed_demo_catalog)?;
         out.put("slug", &self.slug)?;
+        crate::models::codec::put_some(out, "volume_backend", &self.volume_backend)?;
         crate::models::codec::put_some(out, "worker_replicas", &self.worker_replicas)?;
         crate::models::codec::flatten(out, &self.extra)
     }

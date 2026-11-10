@@ -28,6 +28,14 @@ type CreateKafkaHfServiceRequest struct {
 
 	StorageSizeGb *int32 `json:"storage_size_gb,omitempty"`
 
+	// Volume backend (a `VolumeBackend` id, from
+	// `GET /organizations/{id}/volume-backends?product=Kafka`) the brokers'
+	// volumes sit on. Absent, the platform resolves the default when the
+	// cluster is reconciled and nothing is stored in the KafkaHFService spec.
+	// `403` when the backend is not granted to the environment, `422` when it
+	// is not ready or cannot serve a `ReadWriteOnce` filesystem volume.
+	VolumeBackend *string `json:"volume_backend,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -43,7 +51,7 @@ func (v *CreateKafkaHfServiceRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "broker_replicas", "cpu_limit", "cpu_request", "description", "memory_limit", "memory_request", "min_insync_replicas", "name", "replication_factor", "schema_registry_enabled", "storage_size_gb")
+	v.ExtraFields = extraFields(fields, "broker_replicas", "cpu_limit", "cpu_request", "description", "memory_limit", "memory_request", "min_insync_replicas", "name", "replication_factor", "schema_registry_enabled", "storage_size_gb", "volume_backend")
 	return nil
 }
 

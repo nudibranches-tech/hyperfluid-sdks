@@ -81,6 +81,10 @@ public final class CreateComputeDockCrdRequestBody {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> version = JsonField.missing();
 
+    @JsonProperty("volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> volumeBackend = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private CreateComputeDockCrdRequestBody() {}
@@ -102,6 +106,7 @@ public final class CreateComputeDockCrdRequestBody {
         this.restApiReplicas = builder.restApiReplicas;
         this.tags = Utils.copyList(builder.tags);
         this.version = builder.version;
+        this.volumeBackend = builder.volumeBackend;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -137,6 +142,7 @@ public final class CreateComputeDockCrdRequestBody {
         builder.restApiReplicas = restApiReplicas;
         builder.tags = Utils.mutableList(tags);
         builder.version = version;
+        builder.volumeBackend = volumeBackend;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -198,7 +204,10 @@ public final class CreateComputeDockCrdRequestBody {
     }
 
     /**
-     * RWX StorageClass for <code>/home</code>. Falls back to the operator default.
+     * RWX StorageClass for <code>/home</code>. Falls back to the operator default. Under the <code>
+     * Enforced</code> volume catalogue the class must belong to a backend granted to the
+     * environment (else 422); prefer <code>volume_backend</code>. Mutually exclusive with <code>
+     * volume_backend</code>.
      *
      * @return the value, empty when unset or null
      */
@@ -291,6 +300,20 @@ public final class CreateComputeDockCrdRequestBody {
     }
 
     /**
+     * Volume backend (a <code>VolumeBackend</code> id, from <code>
+     * GET /organizations/{id}/volume-backends?product=ComputeDockHome</code>) for <code>/home
+     * </code>, which needs <code>ReadWriteMany</code>. Absent, the platform resolves the default
+     * when the dock is reconciled and nothing is stored. Mutually exclusive with <code>
+     * home_storage_class</code>; <code>403</code> when the backend is not granted to the
+     * environment, <code>422</code> when it is not ready or is not <code>ReadWriteMany</code>.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> volumeBackend() {
+        return volumeBackend.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -334,6 +357,7 @@ public final class CreateComputeDockCrdRequestBody {
                 && Objects.equals(restApiReplicas, that.restApiReplicas)
                 && Objects.equals(tags, that.tags)
                 && Objects.equals(version, that.version)
+                && Objects.equals(volumeBackend, that.volumeBackend)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -356,6 +380,7 @@ public final class CreateComputeDockCrdRequestBody {
                 restApiReplicas,
                 tags,
                 version,
+                volumeBackend,
                 additionalProperties);
     }
 
@@ -394,6 +419,8 @@ public final class CreateComputeDockCrdRequestBody {
                 + tags
                 + ", version="
                 + version
+                + ", volumeBackend="
+                + volumeBackend
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -417,6 +444,7 @@ public final class CreateComputeDockCrdRequestBody {
         private Integer restApiReplicas;
         private List<String> tags;
         private JsonField<String> version = JsonField.missing();
+        private JsonField<String> volumeBackend = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -491,7 +519,10 @@ public final class CreateComputeDockCrdRequestBody {
         }
 
         /**
-         * RWX StorageClass for <code>/home</code>. Falls back to the operator default.
+         * RWX StorageClass for <code>/home</code>. Falls back to the operator default. Under the
+         * <code>Enforced</code> volume catalogue the class must belong to a backend granted to the
+         * environment (else 422); prefer <code>volume_backend</code>. Mutually exclusive with
+         * <code>volume_backend</code>.
          *
          * @param homeStorageClass the value, null to send an explicit {@code null}
          * @return this builder
@@ -628,6 +659,22 @@ public final class CreateComputeDockCrdRequestBody {
          */
         public Builder version(String version) {
             this.version = JsonField.ofNullable(version);
+            return this;
+        }
+
+        /**
+         * Volume backend (a <code>VolumeBackend</code> id, from <code>
+         * GET /organizations/{id}/volume-backends?product=ComputeDockHome</code>) for <code>/home
+         * </code>, which needs <code>ReadWriteMany</code>. Absent, the platform resolves the
+         * default when the dock is reconciled and nothing is stored. Mutually exclusive with <code>
+         * home_storage_class</code>; <code>403</code> when the backend is not granted to the
+         * environment, <code>422</code> when it is not ready or is not <code>ReadWriteMany</code>.
+         *
+         * @param volumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackend(String volumeBackend) {
+            this.volumeBackend = JsonField.ofNullable(volumeBackend);
             return this;
         }
 

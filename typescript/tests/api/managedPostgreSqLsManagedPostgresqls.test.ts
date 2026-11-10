@@ -26,7 +26,7 @@ test("managed_postgre_sq_ls.managed_postgresqls.retrieve_crd", async () => {
   const { client, requests } = mock({
     status: 200,
     contentType: "application/json",
-    body: '{"enable_superuser_access":false,"engine":"sample","expose_to_internet":false,"has_backup":true,"has_backup_target":false,"has_pooler":true,"instances":-123456789,"platform_placed":false,"storage_size":"sample","version":"sample"}',
+    body: '{"enable_superuser_access":true,"engine":"sample","expose_to_internet":true,"has_backup":false,"has_backup_target":true,"has_pooler":false,"instances":2147483647,"platform_placed":false,"storage_size":"sample","version":"sample"}',
   });
   await client.managedPostgreSqLs.managedPostgresqls.retrieveCrd(
     "3fa85f64-5717-4562-b3fc-2c963f66afa6",

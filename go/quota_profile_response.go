@@ -59,6 +59,8 @@ type QuotaProfileResponse struct {
 
 	Slug string `json:"slug"`
 
+	StorageLimits *StorageLimits `json:"storage_limits,omitempty"`
+
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
 	ExtraFields map[string]json.RawMessage `json:"-"`
@@ -74,7 +76,7 @@ func (v *QuotaProfileResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "description", "id", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "name", "slug")
+	v.ExtraFields = extraFields(fields, "description", "id", "max_api_calls_daily", "max_api_keys", "max_data_docks", "max_gpus", "max_harbors", "max_kafka_services", "max_llm_rpm", "max_llm_tokens_monthly", "max_llm_tpm", "max_model_servings", "max_nextflow_environments", "max_pipeline_runs_monthly", "max_pipelines", "max_ram_gb", "max_service_accounts", "max_storage_gb", "max_users", "max_vcpu", "name", "slug", "storage_limits")
 	return nil
 }
 

@@ -22,8 +22,19 @@ pub struct PersistenceInput {
     /// K8s storage quantity, e.g. `"10Gi"`, `"500Mi"`.
     pub size: String,
 
-    /// StorageClass name. When omitted, the cluster default is used.
+    /// StorageClass name. When omitted, the cluster default is used. Under
+    /// the `Enforced` volume catalogue the class must belong to a backend
+    /// granted to the environment (else 422); prefer `volume_backend`.
+    /// Mutually exclusive with `volume_backend`.
     pub storage_class: Option<Option<String>>,
+
+    /// Volume backend (a `VolumeBackend` id, from
+    /// `GET /organizations/{id}/volume-backends`) to place the volume on.
+    /// Omitted, the platform resolves the default at reconcile time and
+    /// nothing is stored. Mutually exclusive with `storage_class`; `403` when
+    /// the backend is not granted to the environment, `422` when it is not
+    /// ready or does not serve this volume's access mode.
+    pub volume_backend: Option<Option<String>>,
 
     /// Properties this version of the SDK does not know, sent back as received.
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -43,6 +54,7 @@ impl PersistenceInput {
             name: name.into(),
             size: size.into(),
             storage_class: None,
+            volume_backend: None,
             extra: serde_json::Map::new(),
         }
     }
@@ -74,6 +86,20 @@ impl PersistenceInput {
         self.storage_class = Some(None);
         self
     }
+
+    /// Sets `volume_backend`.
+    #[must_use]
+    pub fn volume_backend(mut self, volume_backend: impl Into<String>) -> Self {
+        self.volume_backend = Some(Some(volume_backend.into()));
+        self
+    }
+
+    /// Sends `volume_backend` as `null`, clearing it.
+    #[must_use]
+    pub fn clear_volume_backend(mut self) -> Self {
+        self.volume_backend = Some(None);
+        self
+    }
 }
 
 impl crate::models::codec::Decode for PersistenceInput {
@@ -84,6 +110,7 @@ impl crate::models::codec::Decode for PersistenceInput {
         let field_2 = fields.required("name")?;
         let field_3 = fields.required("size")?;
         let field_4 = fields.nullable("storage_class")?;
+        let field_5 = fields.nullable("volume_backend")?;
         let rest = fields.rest()?;
         Ok(Self {
             access: field_0,
@@ -91,6 +118,7 @@ impl crate::models::codec::Decode for PersistenceInput {
             name: field_2,
             size: field_3,
             storage_class: field_4,
+            volume_backend: field_5,
             extra: rest,
         })
     }
@@ -106,6 +134,7 @@ impl crate::models::codec::Encode for PersistenceInput {
         out.put("name", &self.name)?;
         out.put("size", &self.size)?;
         crate::models::codec::put_some(out, "storage_class", &self.storage_class)?;
+        crate::models::codec::put_some(out, "volume_backend", &self.volume_backend)?;
         crate::models::codec::flatten(out, &self.extra)
     }
 }

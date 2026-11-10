@@ -142,6 +142,7 @@ import cloud.hyperfluid.api.UserAttributesAsync;
 import cloud.hyperfluid.api.VerifySignupRequestAsync;
 import cloud.hyperfluid.api.VirtualMachineUsersAsync;
 import cloud.hyperfluid.api.VirtualMachinesAsync;
+import cloud.hyperfluid.api.VolumeBackendsAsync;
 import cloud.hyperfluid.api.WorkloadSecurityAsync;
 import cloud.hyperfluid.api.WorkstationTemplatesAsync;
 
@@ -297,6 +298,7 @@ public final class HyperfluidAsync implements AutoCloseable {
     private final VerifySignupRequestAsync verifySignupRequest;
     private final VirtualMachineUsersAsync virtualMachineUsers;
     private final VirtualMachinesAsync virtualMachines;
+    private final VolumeBackendsAsync volumeBackends;
     private final WorkloadSecurityAsync workloadSecurity;
     private final WorkstationTemplatesAsync workstationTemplates;
 
@@ -476,6 +478,7 @@ public final class HyperfluidAsync implements AutoCloseable {
         this.verifySignupRequest = new VerifySignupRequestAsync(sync.verifySignupRequest());
         this.virtualMachineUsers = new VirtualMachineUsersAsync(sync.virtualMachineUsers());
         this.virtualMachines = new VirtualMachinesAsync(sync.virtualMachines());
+        this.volumeBackends = new VolumeBackendsAsync(sync.volumeBackends());
         this.workloadSecurity = new WorkloadSecurityAsync(sync.workloadSecurity());
         this.workstationTemplates = new WorkstationTemplatesAsync(sync.workstationTemplates());
         this.withRawResponse = new WithRawResponse();
@@ -1770,6 +1773,15 @@ public final class HyperfluidAsync implements AutoCloseable {
      */
     public VirtualMachinesAsync virtualMachines() {
         return virtualMachines;
+    }
+
+    /**
+     * The {@code volume_backends} operations.
+     *
+     * @return the operations
+     */
+    public VolumeBackendsAsync volumeBackends() {
+        return volumeBackends;
     }
 
     /**
@@ -3079,6 +3091,15 @@ public final class HyperfluidAsync implements AutoCloseable {
          */
         public VirtualMachinesAsync.WithRawResponse virtualMachines() {
             return virtualMachines.withRawResponse();
+        }
+
+        /**
+         * The {@code volume_backends} operations.
+         *
+         * @return the operations
+         */
+        public VolumeBackendsAsync.WithRawResponse volumeBackends() {
+            return volumeBackends.withRawResponse();
         }
 
         /**

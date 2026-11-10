@@ -26,8 +26,19 @@ type PersistenceInput struct {
 	// K8s storage quantity, e.g. `"10Gi"`, `"500Mi"`.
 	Size string `json:"size"`
 
-	// StorageClass name. When omitted, the cluster default is used.
+	// StorageClass name. When omitted, the cluster default is used. Under
+	// the `Enforced` volume catalogue the class must belong to a backend
+	// granted to the environment (else 422); prefer `volume_backend`.
+	// Mutually exclusive with `volume_backend`.
 	StorageClass *string `json:"storage_class,omitempty"`
+
+	// Volume backend (a `VolumeBackend` id, from
+	// `GET /organizations/{id}/volume-backends`) to place the volume on.
+	// Omitted, the platform resolves the default at reconcile time and
+	// nothing is stored. Mutually exclusive with `storage_class`; `403` when
+	// the backend is not granted to the environment, `422` when it is not
+	// ready or does not serve this volume's access mode.
+	VolumeBackend *string `json:"volume_backend,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
 	// decoded, and sends them along when encoding.
@@ -44,7 +55,7 @@ func (v *PersistenceInput) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "access", "mount_path", "name", "size", "storage_class")
+	v.ExtraFields = extraFields(fields, "access", "mount_path", "name", "size", "storage_class", "volume_backend")
 	return nil
 }
 

@@ -40,6 +40,10 @@ public final class NextflowCrdResponse {
     @JsonProperty("config")
     private String config;
 
+    @JsonProperty("effective_volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
+
     @JsonProperty("egress")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<NextflowEgressRequest> egress = JsonField.missing();
@@ -74,6 +78,7 @@ public final class NextflowCrdResponse {
     private NextflowCrdResponse(Builder builder) {
         this.buckets = Utils.copyList(builder.buckets);
         this.config = builder.config;
+        this.effectiveVolumeBackend = builder.effectiveVolumeBackend;
         this.egress = builder.egress;
         this.head = builder.head;
         this.runtimeImage = builder.runtimeImage;
@@ -102,6 +107,7 @@ public final class NextflowCrdResponse {
         Builder builder = new Builder();
         builder.buckets = Utils.mutableList(buckets);
         builder.config = config;
+        builder.effectiveVolumeBackend = effectiveVolumeBackend;
         builder.egress = egress;
         builder.head = head;
         builder.runtimeImage = runtimeImage;
@@ -129,6 +135,15 @@ public final class NextflowCrdResponse {
      */
     public String config() {
         return Utils.required(config, "config");
+    }
+
+    /**
+     * The {@code effective_volume_backend} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<EffectiveVolumeBackend> effectiveVolumeBackend() {
+        return effectiveVolumeBackend.asOptional();
     }
 
     /**
@@ -224,6 +239,7 @@ public final class NextflowCrdResponse {
         NextflowCrdResponse that = (NextflowCrdResponse) o;
         return Objects.equals(buckets, that.buckets)
                 && Objects.equals(config, that.config)
+                && Objects.equals(effectiveVolumeBackend, that.effectiveVolumeBackend)
                 && Objects.equals(egress, that.egress)
                 && Objects.equals(head, that.head)
                 && Objects.equals(runtimeImage, that.runtimeImage)
@@ -239,6 +255,7 @@ public final class NextflowCrdResponse {
         return Objects.hash(
                 buckets,
                 config,
+                effectiveVolumeBackend,
                 egress,
                 head,
                 runtimeImage,
@@ -256,6 +273,8 @@ public final class NextflowCrdResponse {
                 + buckets
                 + ", config="
                 + config
+                + ", effectiveVolumeBackend="
+                + effectiveVolumeBackend
                 + ", egress="
                 + egress
                 + ", head="
@@ -279,6 +298,7 @@ public final class NextflowCrdResponse {
     public static final class Builder {
         private List<String> buckets;
         private String config;
+        private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
         private JsonField<NextflowEgressRequest> egress = JsonField.missing();
         private JsonField<NextflowHeadRequest> head = JsonField.missing();
         private JsonField<String> runtimeImage = JsonField.missing();
@@ -323,6 +343,17 @@ public final class NextflowCrdResponse {
          */
         public Builder config(String config) {
             this.config = config;
+            return this;
+        }
+
+        /**
+         * The {@code effective_volume_backend} property.
+         *
+         * @param effectiveVolumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder effectiveVolumeBackend(EffectiveVolumeBackend effectiveVolumeBackend) {
+            this.effectiveVolumeBackend = JsonField.ofNullable(effectiveVolumeBackend);
             return this;
         }
 

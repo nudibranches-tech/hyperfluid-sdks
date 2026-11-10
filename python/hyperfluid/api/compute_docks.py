@@ -320,6 +320,7 @@ class AsyncComputeDocks(ApiBaseAsync):
         rest_api_replicas: int | None = None,
         tags: builtins.list[str] | None = None,
         version: str | None | Unset = UNSET,
+        volume_backend: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -332,7 +333,7 @@ class AsyncComputeDocks(ApiBaseAsync):
         :param description: Optional description (DB-only, not stored in the CRD).
         :param enabled: When false, the operator suspends the cluster. Defaults to true.
         :param home_size: Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`).
-        :param home_storage_class: RWX StorageClass for `/home`. Falls back to the operator default.
+        :param home_storage_class: RWX StorageClass for `/home`. Falls back to the operator default. Under the `Enforced` volume catalogue the class must belong to a backend granted to the environment (else 422); prefer `volume_backend`. Mutually exclusive with `volume_backend`.
         :param login_enabled: Whether to run an SSH login node. Defaults to true.
         :param login_replicas: Number of load-balanced login replicas.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
@@ -341,7 +342,8 @@ class AsyncComputeDocks(ApiBaseAsync):
         :param rest_api_enabled: Whether to run `slurmrestd` (REST submission). Defaults to true.
         :param rest_api_replicas: Number of `slurmrestd` replicas.
         :param tags: User-defined tags (DB-only, not stored in the CRD).
-        :param version: Slinky image tag shared by all Slurm components. When omitted the operator uses its configured default."""
+        :param version: Slinky image tag shared by all Slurm components. When omitted the operator uses its configured default.
+        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for `/home`, which needs `ReadWriteMany`. Absent, the platform resolves the default when the dock is reconciled and nothing is stored. Mutually exclusive with `home_storage_class`; `403` when the backend is not granted to the environment, `422` when it is not ready or is not `ReadWriteMany`."""
         response = await self._request(
             ApiRequest(
                 method="post",
@@ -372,6 +374,7 @@ class AsyncComputeDocks(ApiBaseAsync):
                         rest_api_replicas=rest_api_replicas,
                         tags=tags,
                         version=version,
+                        volume_backend=volume_backend,
                     ),
                     CreateComputeDockCrdRequestBody,
                 ),
@@ -682,6 +685,7 @@ class ComputeDocks(ApiBaseSync):
         rest_api_replicas: int | None = None,
         tags: builtins.list[str] | None = None,
         version: str | None | Unset = UNSET,
+        volume_backend: str | None | Unset = UNSET,
         extra_headers: t.Mapping[str, str] | None = None,
         extra_query: t.Mapping[str, object] | None = None,
         extra_body: t.Mapping[str, object] | None = None,
@@ -694,7 +698,7 @@ class ComputeDocks(ApiBaseSync):
         :param description: Optional description (DB-only, not stored in the CRD).
         :param enabled: When false, the operator suspends the cluster. Defaults to true.
         :param home_size: Shared `/home` volume size (K8s `Quantity`, e.g. `"20Gi"`).
-        :param home_storage_class: RWX StorageClass for `/home`. Falls back to the operator default.
+        :param home_storage_class: RWX StorageClass for `/home`. Falls back to the operator default. Under the `Enforced` volume catalogue the class must belong to a backend granted to the environment (else 422); prefer `volume_backend`. Mutually exclusive with `volume_backend`.
         :param login_enabled: Whether to run an SSH login node. Defaults to true.
         :param login_replicas: Number of load-balanced login replicas.
         :param name: Must be a valid slug: lowercase letters, digits, and hyphens only; cannot start or end with a hyphen.
@@ -703,7 +707,8 @@ class ComputeDocks(ApiBaseSync):
         :param rest_api_enabled: Whether to run `slurmrestd` (REST submission). Defaults to true.
         :param rest_api_replicas: Number of `slurmrestd` replicas.
         :param tags: User-defined tags (DB-only, not stored in the CRD).
-        :param version: Slinky image tag shared by all Slurm components. When omitted the operator uses its configured default."""
+        :param version: Slinky image tag shared by all Slurm components. When omitted the operator uses its configured default.
+        :param volume_backend: Volume backend (a `VolumeBackend` id, from `GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for `/home`, which needs `ReadWriteMany`. Absent, the platform resolves the default when the dock is reconciled and nothing is stored. Mutually exclusive with `home_storage_class`; `403` when the backend is not granted to the environment, `422` when it is not ready or is not `ReadWriteMany`."""
         response = self._request(
             ApiRequest(
                 method="post",
@@ -734,6 +739,7 @@ class ComputeDocks(ApiBaseSync):
                         rest_api_replicas=rest_api_replicas,
                         tags=tags,
                         version=version,
+                        volume_backend=volume_backend,
                     ),
                     CreateComputeDockCrdRequestBody,
                 ),

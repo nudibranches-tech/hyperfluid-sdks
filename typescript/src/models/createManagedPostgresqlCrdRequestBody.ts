@@ -54,6 +54,16 @@ export interface CreateManagedPostgresqlCrdRequestBody {
   tags?: string[] | undefined;
   /** PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life. */
   version?: string | undefined;
+  /**
+   * Volume backend (a `VolumeBackend` id, from
+   * `GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`)
+   * to place the database volume on, WAL included. Absent, the platform
+   * resolves the default (environment, organization, then platform) when
+   * the database is reconciled, and nothing is stored in the resource; a
+   * restore does not inherit the source's backend. `403` when the backend
+   * is not granted to the environment, `422` when it is not ready.
+   */
+  volumeBackend?: string | null | undefined;
 }
 
 /** Converts `CreateManagedPostgresqlCrdRequestBody` values from (`parse`) and to (`serialize`) their JSON form. */
@@ -77,6 +87,7 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         "storage_capacity",
         "tags",
         "version",
+        "volume_backend",
       ]),
       backupPlacement:
         json["backup_placement"] != null
@@ -146,6 +157,10 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         json["version"] != null
           ? decodeString(json["version"], path, "version")
           : undefined,
+      volumeBackend:
+        json["volume_backend"] != null
+          ? decodeString(json["volume_backend"], path, "volume_backend")
+          : json["volume_backend"],
     };
   },
 
@@ -167,6 +182,7 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
         "storageCapacity",
         "tags",
         "version",
+        "volumeBackend",
       ]),
       backup_placement:
         value.backupPlacement != null
@@ -196,6 +212,7 @@ export const CreateManagedPostgresqlCrdRequestBodySerializer = {
       storage_capacity: value.storageCapacity,
       tags: value.tags,
       version: value.version,
+      volume_backend: value.volumeBackend,
     };
   },
 };

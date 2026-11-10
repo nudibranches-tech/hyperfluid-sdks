@@ -274,6 +274,7 @@ public final class ManagedPostgreSqLsManagedPostgresqls {
                         "403",
                         "404",
                         "409",
+                        "422",
                         "500")
                 .options(requestOptions)
                 .returningNothing();

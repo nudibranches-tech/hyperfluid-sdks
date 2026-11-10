@@ -307,6 +307,7 @@ if _t.TYPE_CHECKING:
     from .catalog_model import CatalogModel
     from .catalog_repository_response import CatalogRepositoryResponse
     from .catalog_response import CatalogResponse
+    from .catalogue_mode import CatalogueMode, CatalogueModeLiteral
     from .ceph_zone_response import CephZoneResponse
     from .changelog_entry_response import ChangelogEntryResponse
     from .channel_body import ChannelBody, ChannelBodyParam
@@ -863,6 +864,7 @@ if _t.TYPE_CHECKING:
     from .effect import Effect, EffectLiteral
     from .effective_data_access_response import EffectiveDataAccessResponse
     from .effective_security_settings_response import EffectiveSecuritySettingsResponse
+    from .effective_volume_backend import EffectiveVolumeBackend
     from .egress_allowlist_response import EgressAllowlistResponse
     from .egress_destination_kind_dto import (
         EgressDestinationKindDto,
@@ -1017,10 +1019,15 @@ if _t.TYPE_CHECKING:
     from .group import Group
     from .group_member import GroupMember
     from .harbor import Harbor
+    from .harbor_budget_cell import HarborBudgetCell
+    from .harbor_budget_response import HarborBudgetResponse
+    from .harbor_budget_view import HarborBudgetView
+    from .harbor_budgets_response import HarborBudgetsResponse
     from .harbor_network_isolation_response import HarborNetworkIsolationResponse
     from .harbor_posture import HarborPosture
     from .harbor_ref import HarborRef
     from .harbor_storage_binding_view import HarborStorageBindingView
+    from .harbor_storage_budget import HarborStorageBudget, HarborStorageBudgetParam
     from .health_thresholds import HealthThresholds
     from .hf_bucket_detail import HfBucketDetail
     from .hf_bucket_view import HfBucketView
@@ -1508,6 +1515,7 @@ if _t.TYPE_CHECKING:
     from .requester_kind import RequesterKind, RequesterKindLiteral
     from .rescan_response import RescanResponse
     from .rescan_scope import RescanScope, RescanScopeLiteral
+    from .resolution_source import ResolutionSource, ResolutionSourceLiteral
     from .resolve_failure_reason import (
         ResolveFailureReason,
         ResolveFailureReasonLiteral,
@@ -1718,6 +1726,10 @@ if _t.TYPE_CHECKING:
     from .sql_copilot_request import SqlCopilotRequest, SqlCopilotRequestParam
     from .sql_copilot_response import SqlCopilotResponse
     from .start_health_scan_response import StartHealthScanResponse
+    from .storage_limit_cell import StorageLimitCell
+    from .storage_limit_matrix import StorageLimitMatrix
+    from .storage_limit_scope import StorageLimitScope, StorageLimitScopeLiteral
+    from .storage_limits import StorageLimits
     from .storage_zone_view import StorageZoneView
     from .support_ticket_event_response import SupportTicketEventResponse
     from .support_ticket_message_response import SupportTicketMessageResponse
@@ -2008,6 +2020,13 @@ if _t.TYPE_CHECKING:
     from .virtual_machine_users_page import VirtualMachineUsersPage
     from .virtual_machines_page import VirtualMachinesPage
     from .vm_image_kind import VmImageKind, VmImageKindLiteral
+    from .volume_access_mode import VolumeAccessMode, VolumeAccessModeLiteral
+    from .volume_backend_default import VolumeBackendDefault
+    from .volume_backend_listing import VolumeBackendListing
+    from .volume_backend_view import VolumeBackendView
+    from .volume_default_level import VolumeDefaultLevel, VolumeDefaultLevelLiteral
+    from .volume_mode import VolumeMode, VolumeModeLiteral
+    from .volume_product import VolumeProduct, VolumeProductLiteral
     from .vulnerability_counts import VulnerabilityCounts
     from .warning_severity import WarningSeverity, WarningSeverityLiteral
     from .widget_chart import WidgetChart, WidgetChartParam
@@ -2292,6 +2311,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "CatalogModel": "catalog_model",
     "CatalogRepositoryResponse": "catalog_repository_response",
     "CatalogResponse": "catalog_response",
+    "CatalogueMode": "catalogue_mode",
+    "CatalogueModeLiteral": "catalogue_mode",
     "CephZoneResponse": "ceph_zone_response",
     "ChangelogEntryResponse": "changelog_entry_response",
     "ChannelBody": "channel_body",
@@ -2702,6 +2723,7 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "EffectLiteral": "effect",
     "EffectiveDataAccessResponse": "effective_data_access_response",
     "EffectiveSecuritySettingsResponse": "effective_security_settings_response",
+    "EffectiveVolumeBackend": "effective_volume_backend",
     "EgressAllowlistResponse": "egress_allowlist_response",
     "EgressDestinationKindDto": "egress_destination_kind_dto",
     "EgressDestinationKindDtoLiteral": "egress_destination_kind_dto",
@@ -2834,10 +2856,16 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "HfBucketDetail": "hf_bucket_detail",
     "HfBucketView": "hf_bucket_view",
     "Harbor": "harbor",
+    "HarborBudgetCell": "harbor_budget_cell",
+    "HarborBudgetResponse": "harbor_budget_response",
+    "HarborBudgetView": "harbor_budget_view",
+    "HarborBudgetsResponse": "harbor_budgets_response",
     "HarborNetworkIsolationResponse": "harbor_network_isolation_response",
     "HarborPosture": "harbor_posture",
     "HarborRef": "harbor_ref",
     "HarborStorageBindingView": "harbor_storage_binding_view",
+    "HarborStorageBudget": "harbor_storage_budget",
+    "HarborStorageBudgetParam": "harbor_storage_budget",
     "HealthThresholds": "health_thresholds",
     "HfCollumn": "hf_collumn",
     "HfDataType": "hf_data_type",
@@ -3267,6 +3295,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "RescanResponse": "rescan_response",
     "RescanScope": "rescan_scope",
     "RescanScopeLiteral": "rescan_scope",
+    "ResolutionSource": "resolution_source",
+    "ResolutionSourceLiteral": "resolution_source",
     "ResolveFailureReason": "resolve_failure_reason",
     "ResolveFailureReasonLiteral": "resolve_failure_reason",
     "ResolvedGrant": "resolved_grant",
@@ -3468,6 +3498,11 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "SqlCopilotRequestParam": "sql_copilot_request",
     "SqlCopilotResponse": "sql_copilot_response",
     "StartHealthScanResponse": "start_health_scan_response",
+    "StorageLimitCell": "storage_limit_cell",
+    "StorageLimitMatrix": "storage_limit_matrix",
+    "StorageLimitScope": "storage_limit_scope",
+    "StorageLimitScopeLiteral": "storage_limit_scope",
+    "StorageLimits": "storage_limits",
     "StorageZoneView": "storage_zone_view",
     "SupportTicketEventResponse": "support_ticket_event_response",
     "SupportTicketMessageResponse": "support_ticket_message_response",
@@ -3667,6 +3702,17 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VirtualMachinesPage": "virtual_machines_page",
     "VmImageKind": "vm_image_kind",
     "VmImageKindLiteral": "vm_image_kind",
+    "VolumeAccessMode": "volume_access_mode",
+    "VolumeAccessModeLiteral": "volume_access_mode",
+    "VolumeBackendDefault": "volume_backend_default",
+    "VolumeBackendListing": "volume_backend_listing",
+    "VolumeBackendView": "volume_backend_view",
+    "VolumeDefaultLevel": "volume_default_level",
+    "VolumeDefaultLevelLiteral": "volume_default_level",
+    "VolumeMode": "volume_mode",
+    "VolumeModeLiteral": "volume_mode",
+    "VolumeProduct": "volume_product",
+    "VolumeProductLiteral": "volume_product",
     "VulnerabilityCounts": "vulnerability_counts",
     "WarningSeverity": "warning_severity",
     "WarningSeverityLiteral": "warning_severity",
@@ -3972,6 +4018,8 @@ __all__ = [
     "CatalogModel",
     "CatalogRepositoryResponse",
     "CatalogResponse",
+    "CatalogueMode",
+    "CatalogueModeLiteral",
     "CephZoneResponse",
     "ChangelogEntryResponse",
     "ChannelBody",
@@ -4382,6 +4430,7 @@ __all__ = [
     "EffectLiteral",
     "EffectiveDataAccessResponse",
     "EffectiveSecuritySettingsResponse",
+    "EffectiveVolumeBackend",
     "EgressAllowlistResponse",
     "EgressDestinationKindDto",
     "EgressDestinationKindDtoLiteral",
@@ -4514,10 +4563,16 @@ __all__ = [
     "HfBucketDetail",
     "HfBucketView",
     "Harbor",
+    "HarborBudgetCell",
+    "HarborBudgetResponse",
+    "HarborBudgetView",
+    "HarborBudgetsResponse",
     "HarborNetworkIsolationResponse",
     "HarborPosture",
     "HarborRef",
     "HarborStorageBindingView",
+    "HarborStorageBudget",
+    "HarborStorageBudgetParam",
     "HealthThresholds",
     "HfCollumn",
     "HfDataType",
@@ -4947,6 +5002,8 @@ __all__ = [
     "RescanResponse",
     "RescanScope",
     "RescanScopeLiteral",
+    "ResolutionSource",
+    "ResolutionSourceLiteral",
     "ResolveFailureReason",
     "ResolveFailureReasonLiteral",
     "ResolvedGrant",
@@ -5148,6 +5205,11 @@ __all__ = [
     "SqlCopilotRequestParam",
     "SqlCopilotResponse",
     "StartHealthScanResponse",
+    "StorageLimitCell",
+    "StorageLimitMatrix",
+    "StorageLimitScope",
+    "StorageLimitScopeLiteral",
+    "StorageLimits",
     "StorageZoneView",
     "SupportTicketEventResponse",
     "SupportTicketMessageResponse",
@@ -5347,6 +5409,17 @@ __all__ = [
     "VirtualMachinesPage",
     "VmImageKind",
     "VmImageKindLiteral",
+    "VolumeAccessMode",
+    "VolumeAccessModeLiteral",
+    "VolumeBackendDefault",
+    "VolumeBackendListing",
+    "VolumeBackendView",
+    "VolumeDefaultLevel",
+    "VolumeDefaultLevelLiteral",
+    "VolumeMode",
+    "VolumeModeLiteral",
+    "VolumeProduct",
+    "VolumeProductLiteral",
     "VulnerabilityCounts",
     "WarningSeverity",
     "WarningSeverityLiteral",

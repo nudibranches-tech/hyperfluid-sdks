@@ -81,6 +81,10 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     @JsonProperty("version")
     private String version;
 
+    @JsonProperty("volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<String> volumeBackend = JsonField.missing();
+
     private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
     private CreateManagedPostgresqlCrdRequestBody() {}
@@ -101,6 +105,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         this.storageCapacity = builder.storageCapacity;
         this.tags = Utils.copyList(builder.tags);
         this.version = builder.version;
+        this.volumeBackend = builder.volumeBackend;
         this.additionalProperties.putAll(builder.additionalProperties);
     }
 
@@ -135,6 +140,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         builder.storageCapacity = storageCapacity;
         builder.tags = Utils.mutableList(tags);
         builder.version = version;
+        builder.volumeBackend = volumeBackend;
         builder.additionalProperties.putAll(additionalProperties);
         return builder;
     }
@@ -281,6 +287,20 @@ public final class CreateManagedPostgresqlCrdRequestBody {
     }
 
     /**
+     * Volume backend (a <code>VolumeBackend</code> id, from <code>
+     * GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL</code>) to place the
+     * database volume on, WAL included. Absent, the platform resolves the default (environment,
+     * organization, then platform) when the database is reconciled, and nothing is stored in the
+     * resource; a restore does not inherit the source's backend. <code>403</code> when the backend
+     * is not granted to the environment, <code>422</code> when it is not ready.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<String> volumeBackend() {
+        return volumeBackend.asOptional();
+    }
+
+    /**
      * Properties this version of the SDK does not know, kept as received and sent back.
      *
      * @return the properties by name, unmodifiable
@@ -323,6 +343,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
                 && Objects.equals(storageCapacity, that.storageCapacity)
                 && Objects.equals(tags, that.tags)
                 && Objects.equals(version, that.version)
+                && Objects.equals(volumeBackend, that.volumeBackend)
                 && Objects.equals(additionalProperties, that.additionalProperties);
     }
 
@@ -344,6 +365,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
                 storageCapacity,
                 tags,
                 version,
+                volumeBackend,
                 additionalProperties);
     }
 
@@ -380,6 +402,8 @@ public final class CreateManagedPostgresqlCrdRequestBody {
                 + tags
                 + ", version="
                 + version
+                + ", volumeBackend="
+                + volumeBackend
                 + ", additionalProperties="
                 + additionalProperties
                 + "}";
@@ -402,6 +426,7 @@ public final class CreateManagedPostgresqlCrdRequestBody {
         private Integer storageCapacity;
         private List<String> tags;
         private String version;
+        private JsonField<String> volumeBackend = JsonField.missing();
         private final Map<String, JsonNode> additionalProperties = new LinkedHashMap<>();
 
         private Builder() {}
@@ -588,6 +613,22 @@ public final class CreateManagedPostgresqlCrdRequestBody {
          */
         public Builder version(String version) {
             this.version = version;
+            return this;
+        }
+
+        /**
+         * Volume backend (a <code>VolumeBackend</code> id, from <code>
+         * GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL</code>) to place the
+         * database volume on, WAL included. Absent, the platform resolves the default (environment,
+         * organization, then platform) when the database is reconciled, and nothing is stored in
+         * the resource; a restore does not inherit the source's backend. <code>403</code> when the
+         * backend is not granted to the environment, <code>422</code> when it is not ready.
+         *
+         * @param volumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder volumeBackend(String volumeBackend) {
+            this.volumeBackend = JsonField.ofNullable(volumeBackend);
             return this;
         }
 

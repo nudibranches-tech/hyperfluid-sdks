@@ -490,6 +490,7 @@ if _t.TYPE_CHECKING:
     from .verify_signup_request import AsyncVerifySignupRequest, VerifySignupRequest
     from .virtual_machine_users import AsyncVirtualMachineUsers, VirtualMachineUsers
     from .virtual_machines import AsyncVirtualMachines, VirtualMachines
+    from .volume_backends import AsyncVolumeBackends, VolumeBackends
     from .workload_security import AsyncWorkloadSecurity, WorkloadSecurity
     from .workload_security_cve_policies import (
         AsyncWorkloadSecurityCvePolicies,
@@ -927,6 +928,8 @@ _MODULES: _builtins.dict[_builtins.str, _builtins.str] = {
     "VirtualMachineUsers": "virtual_machine_users",
     "AsyncVirtualMachines": "virtual_machines",
     "VirtualMachines": "virtual_machines",
+    "AsyncVolumeBackends": "volume_backends",
+    "VolumeBackends": "volume_backends",
     "AsyncWorkloadSecurity": "workload_security",
     "WorkloadSecurity": "workload_security",
     "AsyncWorkloadSecurityCvePolicies": "workload_security_cve_policies",
@@ -1437,6 +1440,8 @@ __all__ = [
     "VirtualMachineUsers",
     "AsyncVirtualMachines",
     "VirtualMachines",
+    "AsyncVolumeBackends",
+    "VolumeBackends",
     "AsyncWorkloadSecurity",
     "WorkloadSecurity",
     "AsyncWorkloadSecurityCvePolicies",

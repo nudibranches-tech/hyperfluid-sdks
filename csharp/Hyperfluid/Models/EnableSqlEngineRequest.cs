@@ -74,6 +74,17 @@ public sealed partial record EnableSqlEngineRequest
     public required string Slug { get; init; }
 
     /// <summary>
+    /// Volume backend (a <c>VolumeBackend</c> id, from
+    /// <c>GET /organizations/{id}/volume-backends?product=Trino</c>) the cluster's
+    /// Trino volume sits on. Absent, the platform resolves the default when
+    /// the cluster is reconciled and nothing is stored in the DataDock spec.
+    /// <c>403</c> when the backend is not granted to the environment, <c>422</c> when
+    /// it is not ready or cannot serve a <c>ReadWriteOnce</c> filesystem volume.
+    /// </summary>
+    [JsonPropertyName("volume_backend")]
+    public string? VolumeBackend { get; init; }
+
+    /// <summary>
     /// Number of Trino worker replicas. Clamped to ≥1. Defaults to 2.
     /// </summary>
     [JsonPropertyName("worker_replicas")]
@@ -94,6 +105,7 @@ public sealed partial record EnableSqlEngineRequest
         && global::Hyperfluid.Equality.Equal(Name, other.Name)
         && global::Hyperfluid.Equality.Equal(SeedDemoCatalog, other.SeedDemoCatalog)
         && global::Hyperfluid.Equality.Equal(Slug, other.Slug)
+        && global::Hyperfluid.Equality.Equal(VolumeBackend, other.VolumeBackend)
         && global::Hyperfluid.Equality.Equal(WorkerReplicas, other.WorkerReplicas)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
@@ -107,6 +119,7 @@ public sealed partial record EnableSqlEngineRequest
         hash.Add(global::Hyperfluid.Equality.Hash(Name));
         hash.Add(global::Hyperfluid.Equality.Hash(SeedDemoCatalog));
         hash.Add(global::Hyperfluid.Equality.Hash(Slug));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeBackend));
         hash.Add(global::Hyperfluid.Equality.Hash(WorkerReplicas));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();

@@ -106,6 +106,10 @@ public sealed partial record GetConsoleConfigResponse
     [JsonPropertyName("sapience_api_url")]
     public required string SapienceApiUrl { get; init; }
 
+    /// <summary>The <c>volume_storage_catalogue</c> property.</summary>
+    [JsonPropertyName("volume_storage_catalogue")]
+    public CatalogueMode? VolumeStorageCatalogue { get; init; }
+
     /// <summary>The properties of the JSON object this SDK version does not know, sent back as they came.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }
@@ -131,6 +135,7 @@ public sealed partial record GetConsoleConfigResponse
         && global::Hyperfluid.Equality.Equal(OidcExpectedAudiences, other.OidcExpectedAudiences)
         && global::Hyperfluid.Equality.Equal(PreviewHostSuffix, other.PreviewHostSuffix)
         && global::Hyperfluid.Equality.Equal(SapienceApiUrl, other.SapienceApiUrl)
+        && global::Hyperfluid.Equality.Equal(VolumeStorageCatalogue, other.VolumeStorageCatalogue)
         && global::Hyperfluid.Equality.Equal(AdditionalProperties, other.AdditionalProperties);
 
     /// <inheritdoc/>
@@ -153,6 +158,7 @@ public sealed partial record GetConsoleConfigResponse
         hash.Add(global::Hyperfluid.Equality.Hash(OidcExpectedAudiences));
         hash.Add(global::Hyperfluid.Equality.Hash(PreviewHostSuffix));
         hash.Add(global::Hyperfluid.Equality.Hash(SapienceApiUrl));
+        hash.Add(global::Hyperfluid.Equality.Hash(VolumeStorageCatalogue));
         hash.Add(global::Hyperfluid.Equality.Hash(AdditionalProperties));
         return hash.ToHashCode();
     }

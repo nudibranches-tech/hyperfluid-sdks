@@ -418,7 +418,13 @@ public final class KafkaServices {
                         .build();
         return client.call("POST", url)
                 .json(createKafkaHfServiceRequest)
-                .errors(cloud.hyperfluid.models.ApiErrorBody.class, "400", "403", "404", "500")
+                .errors(
+                        cloud.hyperfluid.models.ApiErrorBody.class,
+                        "400",
+                        "403",
+                        "404",
+                        "422",
+                        "500")
                 .options(requestOptions)
                 .returning(KafkaHfServiceResponse.class);
     }

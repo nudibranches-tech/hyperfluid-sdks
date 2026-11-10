@@ -435,6 +435,9 @@ public interface IHyperfluidClient : IDisposable
     /// <summary>The <c>virtual_machines</c> operations.</summary>
     IVirtualMachinesApi VirtualMachines { get; }
 
+    /// <summary>The <c>volume_backends</c> operations.</summary>
+    IVolumeBackendsApi VolumeBackends { get; }
+
     /// <summary>The <c>workload_security</c> operations.</summary>
     IWorkloadSecurityApi WorkloadSecurity { get; }
 
@@ -609,6 +612,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         VerifySignupRequest = new(_transport);
         VirtualMachineUsers = new(_transport);
         VirtualMachines = new(_transport);
+        VolumeBackends = new(_transport);
         WorkloadSecurity = new(_transport);
         WorkstationTemplates = new(_transport);
     }
@@ -765,6 +769,7 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
         VerifySignupRequest = new(_transport);
         VirtualMachineUsers = new(_transport);
         VirtualMachines = new(_transport);
+        VolumeBackends = new(_transport);
         WorkloadSecurity = new(_transport);
         WorkstationTemplates = new(_transport);
     }
@@ -1492,6 +1497,11 @@ public sealed partial class HyperfluidClient : IHyperfluidClient
     public VirtualMachinesApi VirtualMachines { get; }
 
     IVirtualMachinesApi IHyperfluidClient.VirtualMachines => VirtualMachines;
+
+    /// <summary>The <c>volume_backends</c> operations.</summary>
+    public VolumeBackendsApi VolumeBackends { get; }
+
+    IVolumeBackendsApi IHyperfluidClient.VolumeBackends => VolumeBackends;
 
     /// <summary>The <c>workload_security</c> operations.</summary>
     public WorkloadSecurityApi WorkloadSecurity { get; }

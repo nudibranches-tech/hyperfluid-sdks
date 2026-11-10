@@ -2,6 +2,10 @@
 import { extraProperties } from "../json.js";
 import { decodeList, decodeObject, decodePath, decodeString } from "../decode.js";
 import {
+  type EffectiveVolumeBackend,
+  EffectiveVolumeBackendSerializer,
+} from "./effectiveVolumeBackend.js";
+import {
   type NextflowCrdStatusResponse,
   NextflowCrdStatusResponseSerializer,
 } from "./nextflowCrdStatusResponse.js";
@@ -33,6 +37,7 @@ export interface NextflowCrdResponse {
   buckets: string[];
   /** Nextflow config text applied to every run; empty = none set. */
   config: string;
+  effectiveVolumeBackend?: EffectiveVolumeBackend | null | undefined;
   egress?: NextflowEgressRequest | null | undefined;
   head?: NextflowHeadRequest | null | undefined;
   runtimeImage?: string | null | undefined;
@@ -50,6 +55,7 @@ export const NextflowCrdResponseSerializer = {
       ...extraProperties(json, [
         "buckets",
         "config",
+        "effective_volume_backend",
         "egress",
         "head",
         "runtime_image",
@@ -65,6 +71,13 @@ export const NextflowCrdResponseSerializer = {
         (item: any, p: string, i: number) => decodeString(item, p, i)
       ),
       config: decodeString(json["config"], path, "config"),
+      effectiveVolumeBackend:
+        json["effective_volume_backend"] != null
+          ? EffectiveVolumeBackendSerializer.parse(
+              json["effective_volume_backend"],
+              decodePath(path, "effective_volume_backend")
+            )
+          : json["effective_volume_backend"],
       egress:
         json["egress"] != null
           ? NextflowEgressRequestSerializer.parse(
@@ -110,6 +123,7 @@ export const NextflowCrdResponseSerializer = {
       ...extraProperties(value, [
         "buckets",
         "config",
+        "effectiveVolumeBackend",
         "egress",
         "head",
         "runtimeImage",
@@ -120,6 +134,10 @@ export const NextflowCrdResponseSerializer = {
       ]),
       buckets: value.buckets,
       config: value.config,
+      effective_volume_backend:
+        value.effectiveVolumeBackend != null
+          ? EffectiveVolumeBackendSerializer.serialize(value.effectiveVolumeBackend)
+          : value.effectiveVolumeBackend,
       egress:
         value.egress != null
           ? NextflowEgressRequestSerializer.serialize(value.egress)

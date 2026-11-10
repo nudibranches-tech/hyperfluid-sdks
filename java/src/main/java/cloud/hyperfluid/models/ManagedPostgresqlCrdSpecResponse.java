@@ -43,6 +43,10 @@ public final class ManagedPostgresqlCrdSpecResponse {
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private JsonField<String> cpuRequest = JsonField.missing();
 
+    @JsonProperty("effective_volume_backend")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
+
     @JsonProperty("enable_superuser_access")
     private Boolean enableSuperuserAccess;
 
@@ -94,6 +98,7 @@ public final class ManagedPostgresqlCrdSpecResponse {
         this.backupSchedule = builder.backupSchedule;
         this.cpuLimit = builder.cpuLimit;
         this.cpuRequest = builder.cpuRequest;
+        this.effectiveVolumeBackend = builder.effectiveVolumeBackend;
         this.enableSuperuserAccess = builder.enableSuperuserAccess;
         this.engine = builder.engine;
         this.exposeToInternet = builder.exposeToInternet;
@@ -130,6 +135,7 @@ public final class ManagedPostgresqlCrdSpecResponse {
         builder.backupSchedule = backupSchedule;
         builder.cpuLimit = cpuLimit;
         builder.cpuRequest = cpuRequest;
+        builder.effectiveVolumeBackend = effectiveVolumeBackend;
         builder.enableSuperuserAccess = enableSuperuserAccess;
         builder.engine = engine;
         builder.exposeToInternet = exposeToInternet;
@@ -181,6 +187,15 @@ public final class ManagedPostgresqlCrdSpecResponse {
      */
     public Optional<String> cpuRequest() {
         return cpuRequest.asOptional();
+    }
+
+    /**
+     * The {@code effective_volume_backend} property.
+     *
+     * @return the value, empty when unset or null
+     */
+    public Optional<EffectiveVolumeBackend> effectiveVolumeBackend() {
+        return effectiveVolumeBackend.asOptional();
     }
 
     /**
@@ -334,6 +349,7 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 && Objects.equals(backupSchedule, that.backupSchedule)
                 && Objects.equals(cpuLimit, that.cpuLimit)
                 && Objects.equals(cpuRequest, that.cpuRequest)
+                && Objects.equals(effectiveVolumeBackend, that.effectiveVolumeBackend)
                 && Objects.equals(enableSuperuserAccess, that.enableSuperuserAccess)
                 && Objects.equals(engine, that.engine)
                 && Objects.equals(exposeToInternet, that.exposeToInternet)
@@ -357,6 +373,7 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 backupSchedule,
                 cpuLimit,
                 cpuRequest,
+                effectiveVolumeBackend,
                 enableSuperuserAccess,
                 engine,
                 exposeToInternet,
@@ -384,6 +401,8 @@ public final class ManagedPostgresqlCrdSpecResponse {
                 + cpuLimit
                 + ", cpuRequest="
                 + cpuRequest
+                + ", effectiveVolumeBackend="
+                + effectiveVolumeBackend
                 + ", enableSuperuserAccess="
                 + enableSuperuserAccess
                 + ", engine="
@@ -421,6 +440,7 @@ public final class ManagedPostgresqlCrdSpecResponse {
         private JsonField<String> backupSchedule = JsonField.missing();
         private JsonField<String> cpuLimit = JsonField.missing();
         private JsonField<String> cpuRequest = JsonField.missing();
+        private JsonField<EffectiveVolumeBackend> effectiveVolumeBackend = JsonField.missing();
         private Boolean enableSuperuserAccess;
         private String engine;
         private Boolean exposeToInternet;
@@ -479,6 +499,17 @@ public final class ManagedPostgresqlCrdSpecResponse {
          */
         public Builder cpuRequest(String cpuRequest) {
             this.cpuRequest = JsonField.ofNullable(cpuRequest);
+            return this;
+        }
+
+        /**
+         * The {@code effective_volume_backend} property.
+         *
+         * @param effectiveVolumeBackend the value, null to send an explicit {@code null}
+         * @return this builder
+         */
+        public Builder effectiveVolumeBackend(EffectiveVolumeBackend effectiveVolumeBackend) {
+            this.effectiveVolumeBackend = JsonField.ofNullable(effectiveVolumeBackend);
             return this;
         }
 
