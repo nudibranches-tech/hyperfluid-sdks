@@ -215,6 +215,11 @@ func (a *Monitoring) HfKeyValueCaches() *MonitoringHfKeyValueCaches {
 	return &MonitoringHfKeyValueCaches{client: a.client}
 }
 
+// HfRabbitmqs returns the hf rabbitmqs API.
+func (a *Monitoring) HfRabbitmqs() *MonitoringHfRabbitmqs {
+	return &MonitoringHfRabbitmqs{client: a.client}
+}
+
 // KafkaServices returns the kafka services API.
 func (a *Monitoring) KafkaServices() *MonitoringKafkaServices {
 	return &MonitoringKafkaServices{client: a.client}

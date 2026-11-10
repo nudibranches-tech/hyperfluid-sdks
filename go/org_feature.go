@@ -10,7 +10,7 @@ package hyperfluid
 // Every variant maps 1:1 onto a [`ConsoleConfigFeatureFlag`] variant — the
 // deployment-wide Helm flag stays the kill switch and the org entitlement
 // decides within it (`effective = global AND org`). Deployment-posture flags
-// (`ShowMarketing`, `ShowDemoBanner`, `VaubanPreview`) deliberately have no
+// (`ShowMarketing`, `ShowDemoBanner`) deliberately have no
 // counterpart here: they are unauthenticated-bootstrap state, not
 // entitlements.
 type OrgFeature string
@@ -19,20 +19,33 @@ type OrgFeature string
 //
 // The API may add new values over time; unknown values round-trip unchanged.
 const (
-	OrgFeatureAirflowEnabled                  OrgFeature = "airflow_enabled"
-	OrgFeatureSapienceAgentEnabled            OrgFeature = "sapience_agent_enabled"
-	OrgFeatureSapienceResourcesEnabled        OrgFeature = "sapience_resources_enabled"
-	OrgFeatureOntologyEnabled                 OrgFeature = "ontology_enabled"
-	OrgFeatureAlertingEnabled                 OrgFeature = "alerting_enabled"
-	OrgFeatureModelServingEnabled             OrgFeature = "model_serving_enabled"
-	OrgFeatureCiFarmEnabled                   OrgFeature = "ci_farm_enabled"
-	OrgFeatureKafkaEnabled                    OrgFeature = "kafka_enabled"
-	OrgFeatureScheduledQueriesEnabled         OrgFeature = "scheduled_queries_enabled"
-	OrgFeatureComputeDocksEnabled             OrgFeature = "compute_docks_enabled"
-	OrgFeatureModelCatalogEnabled             OrgFeature = "model_catalog_enabled"
-	OrgFeatureNextflowEnabled                 OrgFeature = "nextflow_enabled"
-	OrgFeatureVirtualMachinesEnabled          OrgFeature = "virtual_machines_enabled"
-	OrgFeatureContainerCommandOverrideEnabled OrgFeature = "container_command_override_enabled"
+	OrgFeatureAirflowEnabled           OrgFeature = "airflow_enabled"
+	OrgFeatureSapienceAgentEnabled     OrgFeature = "sapience_agent_enabled"
+	OrgFeatureSapienceResourcesEnabled OrgFeature = "sapience_resources_enabled"
+	OrgFeatureOntologyEnabled          OrgFeature = "ontology_enabled"
+	OrgFeatureAlertingEnabled          OrgFeature = "alerting_enabled"
+	OrgFeatureModelServingEnabled      OrgFeature = "model_serving_enabled"
+	OrgFeatureCiFarmEnabled            OrgFeature = "ci_farm_enabled"
+	OrgFeatureKafkaEnabled             OrgFeature = "kafka_enabled"
+	OrgFeatureScheduledQueriesEnabled  OrgFeature = "scheduled_queries_enabled"
+	OrgFeatureComputeDocksEnabled      OrgFeature = "compute_docks_enabled"
+	OrgFeatureModelCatalogEnabled      OrgFeature = "model_catalog_enabled"
+	OrgFeatureNextflowEnabled          OrgFeature = "nextflow_enabled"
+	OrgFeatureVirtualMachinesEnabled   OrgFeature = "virtual_machines_enabled"
+	OrgFeatureDecisionModelsEnabled    OrgFeature = "decision_models_enabled"
+	OrgFeatureObjectStorageEnabled     OrgFeature = "object_storage_enabled"
+	OrgFeatureSQLEngineEnabled         OrgFeature = "sql_engine_enabled"
+	OrgFeatureTinyQueryEnabled         OrgFeature = "tiny_query_enabled"
+	OrgFeatureDashboardsEnabled        OrgFeature = "dashboards_enabled"
+	OrgFeaturePipelinesEnabled         OrgFeature = "pipelines_enabled"
+	OrgFeatureContainerAppsEnabled     OrgFeature = "container_apps_enabled"
+	OrgFeatureRegistryEnabled          OrgFeature = "registry_enabled"
+	OrgFeatureManagedPostgresqlEnabled OrgFeature = "managed_postgresql_enabled"
+	OrgFeatureKvCacheEnabled           OrgFeature = "kv_cache_enabled"
+	OrgFeatureDevWorkstationsEnabled   OrgFeature = "dev_workstations_enabled"
+	OrgFeatureSourceControlEnabled     OrgFeature = "source_control_enabled"
+	OrgFeatureAiGatewayEnabled         OrgFeature = "ai_gateway_enabled"
+	OrgFeatureRabbitmqEnabled          OrgFeature = "rabbitmq_enabled"
 )
 
 // AllOrgFeatureValues lists every OrgFeature value known to this SDK version.
@@ -50,7 +63,20 @@ var AllOrgFeatureValues = []OrgFeature{
 	OrgFeatureModelCatalogEnabled,
 	OrgFeatureNextflowEnabled,
 	OrgFeatureVirtualMachinesEnabled,
-	OrgFeatureContainerCommandOverrideEnabled,
+	OrgFeatureDecisionModelsEnabled,
+	OrgFeatureObjectStorageEnabled,
+	OrgFeatureSQLEngineEnabled,
+	OrgFeatureTinyQueryEnabled,
+	OrgFeatureDashboardsEnabled,
+	OrgFeaturePipelinesEnabled,
+	OrgFeatureContainerAppsEnabled,
+	OrgFeatureRegistryEnabled,
+	OrgFeatureManagedPostgresqlEnabled,
+	OrgFeatureKvCacheEnabled,
+	OrgFeatureDevWorkstationsEnabled,
+	OrgFeatureSourceControlEnabled,
+	OrgFeatureAiGatewayEnabled,
+	OrgFeatureRabbitmqEnabled,
 }
 
 // String returns the wire representation of the value.

@@ -8,7 +8,7 @@ import (
 import "github.com/google/uuid"
 
 func TestOrganizationFeatures_ListOrgFeatures(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"features":[{"enabled":false,"feature":"kafka_enabled"}]}`)
+	client, requests := mock(200, "application/json", `{"features":[{"enabled":false,"feature":"model_serving_enabled"}]}`)
 	call(t, client.OrganizationFeatures().ListOrgFeatures, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/orgs/3fa85f64-5717-4562-b3fc-2c963f66afa6/features")
 }

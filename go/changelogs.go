@@ -30,3 +30,20 @@ func (a *Changelogs) List(ctx context.Context, opts ...RequestOption) (*ListChan
 	}
 	return &out, nil
 }
+
+// CreateAcknowledgement sends POST /api/v1/changelogs/acknowledgements.
+//
+// Marks release notes as read for the calling user.
+//
+// Idempotent. Ids that are not published entries (drafts, deleted rows,
+// invented ids) are ignored rather than rejected, so a stale console cannot
+// make the call fail.
+func (a *Changelogs) CreateAcknowledgement(ctx context.Context, acknowledgeChangelogsRequest AcknowledgeChangelogsRequest, opts ...RequestOption) error {
+	req := newRequest(http.MethodPost, "/api/v1/changelogs/acknowledgements", opts)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(acknowledgeChangelogsRequest)
+	return a.client.execute(ctx, req, nil)
+}

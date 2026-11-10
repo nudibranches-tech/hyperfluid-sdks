@@ -89,12 +89,12 @@ func (u UpdatePipelineConfigRequest) MarshalJSON() ([]byte, error) {
 		if u.SharePoint == nil {
 			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.SharePoint)
+		return marshalUnionVariant("type", "share_point", u.SharePoint)
 	case UpdatePipelineConfigRequestGDrive:
 		if u.GDrive == nil {
 			return nil, &UnionError{Union: "UpdatePipelineConfigRequest", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.GDrive)
+		return marshalUnionVariant("type", "g_drive", u.GDrive)
 	}
 
 	if len(u.raw) > 0 {

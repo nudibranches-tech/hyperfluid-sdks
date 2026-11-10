@@ -10,7 +10,7 @@ import (
 import "github.com/google/uuid"
 
 func TestBackupTargets_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","destination_path":"sample","endpoint_url":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","insecure":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","phase":"sample","retention_days":-2147483648,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
+	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","destination_path":"sample","endpoint_url":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","insecure":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","phase":"sample","retention_days":-2147483648,"slug":"sample","tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}`)
 	call(t, client.BackupTargets().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/backup-targets/3fa85f64-5717-4562-b3fc-2c963f66afa6")
 }
@@ -34,13 +34,13 @@ func TestBackupTargets_UpdateCrd(t *testing.T) {
 }
 
 func TestBackupTargets_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"created_at":"2023-12-31T23:59:59.999-05:30","destination_path":"sample","endpoint_url":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","insecure":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","phase":"sample","retention_days":-2147483648,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}]`)
+	client, requests := mock(200, "application/json", `[{"created_at":"2023-12-31T23:59:59.999-05:30","destination_path":"sample","endpoint_url":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","insecure":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","phase":"sample","retention_days":-2147483648,"slug":"sample","tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}]`)
 	call(t, client.BackupTargets().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/backup-targets")
 }
 
 func TestBackupTargets_CreateCrd(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","destination_path":"sample","endpoint_url":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","insecure":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","phase":"sample","retention_days":-2147483648,"slug":"sample","tags":["sample"],"updated_at":"2023-12-31T23:59:59.999-05:30"}`)
+	client, requests := mock(200, "application/json", `{"created_at":"2023-12-31T23:59:59.999-05:30","destination_path":"sample","endpoint_url":"sample","harbor_id":"00000000-0000-0000-0000-000000000000","id":"3fa85f64-5717-4562-b3fc-2c963f66afa6","insecure":false,"name":"sample","organization_id":"00000000-0000-0000-0000-000000000000","phase":"sample","retention_days":-2147483648,"slug":"sample","tags":["sample"],"updated_at":"2024-03-15T10:30:45.123+02:00"}`)
 	call(t, client.BackupTargets().CreateCrd, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateBackupTargetCrdRequestBody](t, `{"name":"sample","source":{"mode":"internal","bucket_name":"sample"}}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/harbors/3fa85f64-5717-4562-b3fc-2c963f66afa6/backup-targets/crd")
 }

@@ -64,7 +64,10 @@ func (a *BucketsObjects) Delete(ctx context.Context, harborID uuid.UUID, bucketN
 }
 
 // Download sends GET /api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download.
-func (a *BucketsObjects) Download(ctx context.Context, harborID uuid.UUID, bucketName string, key string, opts ...RequestOption) ([]byte, error) {
+//
+// It returns once the headers arrive: read the body as it streams in, or whole with Bytes,
+// and close it.
+func (a *BucketsObjects) Download(ctx context.Context, harborID uuid.UUID, bucketName string, key string, opts ...RequestOption) (*BinaryResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/harbors/{harbor_id}/buckets/{bucket_name}/objects/download", opts)
 	req.SetStyledPathParam("harbor_id", harborID, "simple", false)
 	req.SetPathParam("bucket_name", bucketName)

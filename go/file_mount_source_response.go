@@ -84,12 +84,12 @@ func (u FileMountSourceResponse) MarshalJSON() ([]byte, error) {
 		if u.Inline == nil {
 			return nil, &UnionError{Union: "FileMountSourceResponse", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.Inline)
+		return marshalUnionVariant("type", "Inline", u.Inline)
 	case FileMountSourceResponseSecretManager:
 		if u.SecretManager == nil {
 			return nil, &UnionError{Union: "FileMountSourceResponse", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.SecretManager)
+		return marshalUnionVariant("type", "SecretManager", u.SecretManager)
 	}
 
 	if len(u.raw) > 0 {

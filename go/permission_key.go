@@ -94,6 +94,15 @@ const (
 	PermissionKeyAirflowRead                     PermissionKey = "airflow:read"
 	PermissionKeyAirflowUpdate                   PermissionKey = "airflow:update"
 	PermissionKeyAirflowDelete                   PermissionKey = "airflow:delete"
+	PermissionKeyAirflowOperate                  PermissionKey = "airflow:operate"
+	PermissionKeyAirflowDagsWrite                PermissionKey = "airflow:dags_write"
+	PermissionKeyAirflowConnectionsManage        PermissionKey = "airflow:connections_manage"
+	PermissionKeyAirflowEnvironmentLogsRead      PermissionKey = "airflow:environment_logs_read"
+	PermissionKeyAirflowRunLogsRead              PermissionKey = "airflow:run_logs_read"
+	PermissionKeyAirflowUIAccess                 PermissionKey = "airflow:ui_access"
+	PermissionKeyAirflowDagRun                   PermissionKey = "airflow:dag_run"
+	PermissionKeyAirflowUIOperate                PermissionKey = "airflow:ui_operate"
+	PermissionKeyAirflowUIAdmin                  PermissionKey = "airflow:ui_admin"
 	PermissionKeyContainerAppCreate              PermissionKey = "container_app:create"
 	PermissionKeyContainerAppRead                PermissionKey = "container_app:read"
 	PermissionKeyContainerAppUpdate              PermissionKey = "container_app:update"
@@ -124,6 +133,8 @@ const (
 	PermissionKeyDevWorkstationUpdate            PermissionKey = "dev_workstation:update"
 	PermissionKeyDevWorkstationDelete            PermissionKey = "dev_workstation:delete"
 	PermissionKeyDevWorkstationAuditRead         PermissionKey = "dev_workstation:audit_read"
+	PermissionKeyAgentVerdictsRead               PermissionKey = "agent_verdicts:read"
+	PermissionKeyAgentVerdictsLift               PermissionKey = "agent_verdicts:lift"
 	PermissionKeyAiAgentCreate                   PermissionKey = "ai_agent:create"
 	PermissionKeyAiAgentRead                     PermissionKey = "ai_agent:read"
 	PermissionKeyAiAgentUpdate                   PermissionKey = "ai_agent:update"
@@ -184,6 +195,8 @@ const (
 	PermissionKeyForgejoRunnerManage             PermissionKey = "forgejo_runner:manage"
 	PermissionKeyHfKeyValueCacheRead             PermissionKey = "hf_key_value_cache:read"
 	PermissionKeyHfKeyValueCacheManage           PermissionKey = "hf_key_value_cache:manage"
+	PermissionKeyHfRabbitmqRead                  PermissionKey = "hf_rabbitmq:read"
+	PermissionKeyHfRabbitmqManage                PermissionKey = "hf_rabbitmq:manage"
 	PermissionKeyServiceLinkRead                 PermissionKey = "service_link:read"
 	PermissionKeyServiceLinkManage               PermissionKey = "service_link:manage"
 	PermissionKeyDashboardRead                   PermissionKey = "dashboard:read"
@@ -290,6 +303,15 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyAirflowRead,
 	PermissionKeyAirflowUpdate,
 	PermissionKeyAirflowDelete,
+	PermissionKeyAirflowOperate,
+	PermissionKeyAirflowDagsWrite,
+	PermissionKeyAirflowConnectionsManage,
+	PermissionKeyAirflowEnvironmentLogsRead,
+	PermissionKeyAirflowRunLogsRead,
+	PermissionKeyAirflowUIAccess,
+	PermissionKeyAirflowDagRun,
+	PermissionKeyAirflowUIOperate,
+	PermissionKeyAirflowUIAdmin,
 	PermissionKeyContainerAppCreate,
 	PermissionKeyContainerAppRead,
 	PermissionKeyContainerAppUpdate,
@@ -320,6 +342,8 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyDevWorkstationUpdate,
 	PermissionKeyDevWorkstationDelete,
 	PermissionKeyDevWorkstationAuditRead,
+	PermissionKeyAgentVerdictsRead,
+	PermissionKeyAgentVerdictsLift,
 	PermissionKeyAiAgentCreate,
 	PermissionKeyAiAgentRead,
 	PermissionKeyAiAgentUpdate,
@@ -380,6 +404,8 @@ var AllPermissionKeyValues = []PermissionKey{
 	PermissionKeyForgejoRunnerManage,
 	PermissionKeyHfKeyValueCacheRead,
 	PermissionKeyHfKeyValueCacheManage,
+	PermissionKeyHfRabbitmqRead,
+	PermissionKeyHfRabbitmqManage,
 	PermissionKeyServiceLinkRead,
 	PermissionKeyServiceLinkManage,
 	PermissionKeyDashboardRead,

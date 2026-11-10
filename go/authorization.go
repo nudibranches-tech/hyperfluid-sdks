@@ -75,6 +75,33 @@ type AuthorizationDeleteOrganizationServiceAccountRoleOptions struct {
 	ResourceType *string
 }
 
+// AuthorizationUpdateOrganizationUserRoleOptions carries the optional query and header parameters of
+// [Authorization.UpdateOrganizationUserRole]. Leave a field nil to omit it.
+type AuthorizationUpdateOrganizationUserRoleOptions struct {
+	ScopePath *string
+
+	ResourceUUID *uuid.UUID
+
+	// Resource family of the bound resource (e.g. `secret`). Filters the role
+	// bundle to that family so a scoped role grant ("Editor on this secret")
+	// applies only its same-family permissions. Only valid with an exact
+	// `scope_path`.
+	ResourceType *string
+}
+
+// AuthorizationDeleteOrganizationUserRoleOptions carries the optional query and header parameters of
+// [Authorization.DeleteOrganizationUserRole]. Leave a field nil to omit it.
+type AuthorizationDeleteOrganizationUserRoleOptions struct {
+	ScopePath *string
+}
+
+// AuthorizationListRolesOptions carries the optional query and header parameters of
+// [Authorization.ListRoles]. Leave a field nil to omit it.
+type AuthorizationListRolesOptions struct {
+	// Case-insensitive substring filter on the role name.
+	Name *string
+}
+
 // Authorization groups the authorization operations of the Hyperfluid API.
 type Authorization struct {
 	client *Client
@@ -510,6 +537,64 @@ func (a *Authorization) CreateOrganizationUserGrant(ctx context.Context, organiz
 	return &out, nil
 }
 
+// ListOrganizationUserRoles sends GET /api/v1/organizations/{organization_id}/users/{user_id}/roles.
+func (a *Authorization) ListOrganizationUserRoles(ctx context.Context, userID uuid.UUID, organizationID uuid.UUID, opts ...RequestOption) ([]Role, error) {
+	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/users/{user_id}/roles", opts)
+	req.SetStyledPathParam("user_id", userID, "simple", false)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	var out []Role
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdateOrganizationUserRole sends POST /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}.
+func (a *Authorization) UpdateOrganizationUserRole(ctx context.Context, userID uuid.UUID, roleID uuid.UUID, organizationID uuid.UUID, options *AuthorizationUpdateOrganizationUserRoleOptions, opts ...RequestOption) error {
+	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}", opts)
+	req.SetStyledPathParam("user_id", userID, "simple", false)
+	req.SetStyledPathParam("role_id", roleID, "simple", false)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.ScopePath != nil {
+		req.SetQueryParam("scope_path", *options.ScopePath)
+	}
+	if options != nil && options.ResourceUUID != nil {
+		req.SetQueryParam("resource_uuid", (*options.ResourceUUID).String())
+	}
+	if options != nil && options.ResourceType != nil {
+		req.SetQueryParam("resource_type", *options.ResourceType)
+	}
+	return a.client.execute(ctx, req, nil)
+}
+
+// DeleteOrganizationUserRole sends DELETE /api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}.
+func (a *Authorization) DeleteOrganizationUserRole(ctx context.Context, userID uuid.UUID, roleID uuid.UUID, organizationID uuid.UUID, options *AuthorizationDeleteOrganizationUserRoleOptions, opts ...RequestOption) error {
+	req := newRequest(http.MethodDelete, "/api/v1/organizations/{organization_id}/users/{user_id}/roles/{role_id}", opts)
+	req.SetStyledPathParam("user_id", userID, "simple", false)
+	req.SetStyledPathParam("role_id", roleID, "simple", false)
+	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.ScopePath != nil {
+		req.SetQueryParam("scope_path", *options.ScopePath)
+	}
+	return a.client.execute(ctx, req, nil)
+}
+
 // ListPermissions sends GET /api/v1/permissions.
 func (a *Authorization) ListPermissions(ctx context.Context, opts ...RequestOption) ([]PermissionCatalogEntry, error) {
 	req := newRequest(http.MethodGet, "/api/v1/permissions", opts)
@@ -535,6 +620,88 @@ func (a *Authorization) ListResourceFamilies(ctx context.Context, opts ...Reques
 		return nil, err
 	}
 	return out, nil
+}
+
+// ListRoles sends GET /api/v1/roles.
+func (a *Authorization) ListRoles(ctx context.Context, organizationID uuid.UUID, options *AuthorizationListRolesOptions, opts ...RequestOption) (*ListRolesResponseData, error) {
+	req := newRequest(http.MethodGet, "/api/v1/roles", opts)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	if options != nil && options.Name != nil {
+		req.SetQueryParam("name", *options.Name)
+	}
+	req.SetQueryParam("organization_id", organizationID.String())
+	var out ListRolesResponseData
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CreateRole sends POST /api/v1/roles.
+func (a *Authorization) CreateRole(ctx context.Context, createRoleRequestBody CreateRoleRequestBody, opts ...RequestOption) (*Role, error) {
+	req := newRequest(http.MethodPost, "/api/v1/roles", opts)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(createRoleRequestBody)
+	var out Role
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetrieveRole sends GET /api/v1/roles/{role_id}.
+func (a *Authorization) RetrieveRole(ctx context.Context, roleID uuid.UUID, opts ...RequestOption) (*Role, error) {
+	req := newRequest(http.MethodGet, "/api/v1/roles/{role_id}", opts)
+	req.SetStyledPathParam("role_id", roleID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	var out Role
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateRole sends PUT /api/v1/roles/{role_id}.
+func (a *Authorization) UpdateRole(ctx context.Context, roleID uuid.UUID, updateRoleRequestBody UpdateRoleRequestBody, opts ...RequestOption) (*Role, error) {
+	req := newRequest(http.MethodPut, "/api/v1/roles/{role_id}", opts)
+	req.SetStyledPathParam("role_id", roleID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+		"422": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(updateRoleRequestBody)
+	var out Role
+	if err := a.client.execute(ctx, req, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeleteRole sends DELETE /api/v1/roles/{role_id}.
+func (a *Authorization) DeleteRole(ctx context.Context, roleID uuid.UUID, opts ...RequestOption) error {
+	req := newRequest(http.MethodDelete, "/api/v1/roles/{role_id}", opts)
+	req.SetStyledPathParam("role_id", roleID, "simple", false)
+	req.errors = errorSchemas{
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+		"500": errorSchema[APIErrorBody],
+	}
+	return a.client.execute(ctx, req, nil)
 }
 
 // ListRolePermissions sends GET /api/v1/roles/{role_id}/permissions.

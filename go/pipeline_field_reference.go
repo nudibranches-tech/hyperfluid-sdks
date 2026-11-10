@@ -106,22 +106,22 @@ func (u PipelineFieldReference) MarshalJSON() ([]byte, error) {
 		if u.Bucket == nil {
 			return nil, &UnionError{Union: "PipelineFieldReference", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Bucket)
+		return marshalUnionVariant("kind", "bucket", u.Bucket)
 	case PipelineFieldReferenceSharedModel:
 		if u.SharedModel == nil {
 			return nil, &UnionError{Union: "PipelineFieldReference", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.SharedModel)
+		return marshalUnionVariant("kind", "shared_model", u.SharedModel)
 	case PipelineFieldReferenceTable:
 		if u.Table == nil {
 			return nil, &UnionError{Union: "PipelineFieldReference", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Table)
+		return marshalUnionVariant("kind", "table", u.Table)
 	case PipelineFieldReferenceCredential:
 		if u.Credential == nil {
 			return nil, &UnionError{Union: "PipelineFieldReference", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Credential)
+		return marshalUnionVariant("kind", "credential", u.Credential)
 	}
 
 	if len(u.raw) > 0 {

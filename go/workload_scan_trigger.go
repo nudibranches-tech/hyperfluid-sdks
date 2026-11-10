@@ -21,6 +21,7 @@ const (
 	WorkloadScanTriggerFirstSight WorkloadScanTrigger = "first_sight"
 	WorkloadScanTriggerScheduled  WorkloadScanTrigger = "scheduled"
 	WorkloadScanTriggerManual     WorkloadScanTrigger = "manual"
+	WorkloadScanTriggerDBUpdate   WorkloadScanTrigger = "db_update"
 )
 
 // AllWorkloadScanTriggerValues lists every WorkloadScanTrigger value known to this SDK version.
@@ -28,6 +29,7 @@ var AllWorkloadScanTriggerValues = []WorkloadScanTrigger{
 	WorkloadScanTriggerFirstSight,
 	WorkloadScanTriggerScheduled,
 	WorkloadScanTriggerManual,
+	WorkloadScanTriggerDBUpdate,
 }
 
 // String returns the wire representation of the value.

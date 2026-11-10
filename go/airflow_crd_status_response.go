@@ -36,6 +36,8 @@ type AirflowCrdStatusResponse struct {
 	// Dedicated namespace the environment's task pods run in.
 	TaskNamespace *string `json:"task_namespace,omitempty"`
 
+	UIPermissions *AirflowUIPermissionsResponse `json:"ui_permissions,omitempty"`
+
 	// Names from `egress.allowlists` the operator's last reconcile could not
 	// resolve to an `EgressAllowlist` of this Harbor. Empty is the healthy
 	// case; a name here reaches the task policy as nothing at all.
@@ -59,7 +61,7 @@ func (v *AirflowCrdStatusResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "dag_bucket", "message", "network_mode", "phase", "public_host", "service_account", "spec_observed", "task_namespace", "unresolved_allowlists", "web_url")
+	v.ExtraFields = extraFields(fields, "dag_bucket", "message", "network_mode", "phase", "public_host", "service_account", "spec_observed", "task_namespace", "ui_permissions", "unresolved_allowlists", "web_url")
 	return nil
 }
 

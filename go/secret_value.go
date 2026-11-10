@@ -86,17 +86,17 @@ func (u SecretValue) MarshalJSON() ([]byte, error) {
 		if u.Plaintext == nil {
 			return nil, &UnionError{Union: "SecretValue", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.Plaintext)
+		return marshalUnionVariant("type", "plaintext", u.Plaintext)
 	case SecretValueJSON:
 		if u.JSON == nil {
 			return nil, &UnionError{Union: "SecretValue", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.JSON)
+		return marshalUnionVariant("type", "json", u.JSON)
 	case SecretValueOciRegistryConfig:
 		if u.OciRegistryConfig == nil {
 			return nil, &UnionError{Union: "SecretValue", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.OciRegistryConfig)
+		return marshalUnionVariant("type", "oci_registry_config", u.OciRegistryConfig)
 	}
 
 	if len(u.raw) > 0 {

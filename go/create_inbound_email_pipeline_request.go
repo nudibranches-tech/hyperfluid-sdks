@@ -14,6 +14,8 @@ type CreateInboundEmailPipelineRequest struct {
 	// skipped and marked as seen without uploading attachments.
 	AllowedSenders []SenderPattern `json:"allowed_senders,omitempty"`
 
+	Decision *DecideStepConfig `json:"decision,omitempty"`
+
 	Destination InboundEmailDestinationConfig `json:"destination"`
 
 	Extraction *InboundEmailExtractionConfig `json:"extraction,omitempty"`
@@ -39,7 +41,7 @@ func (v *CreateInboundEmailPipelineRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "allowed_senders", "destination", "extraction", "pipeline", "security", "source")
+	v.ExtraFields = extraFields(fields, "allowed_senders", "decision", "destination", "extraction", "pipeline", "security", "source")
 	return nil
 }
 

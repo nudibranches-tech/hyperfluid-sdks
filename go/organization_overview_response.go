@@ -37,6 +37,8 @@ type OrganizationOverviewResponse struct {
 
 	Pipelines ResourceOverviewResponse `json:"pipelines"`
 
+	Rabbitmqs ResourceOverviewResponse `json:"rabbitmqs"`
+
 	RegistryProjects ResourceOverviewResponse `json:"registry_projects"`
 
 	SQLClusters ResourceOverviewResponse `json:"sql_clusters"`
@@ -52,11 +54,11 @@ func (v *OrganizationOverviewResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "OrganizationOverviewResponse", "ai_agents", "app_instances", "catalogs", "container_apps", "dashboards", "databases", "dev_workstations", "key_value_caches", "message_queues", "model_servings", "nextflow", "pipelines", "registry_projects", "sql_clusters")
+	fields, err := objectFields(data, "OrganizationOverviewResponse", "ai_agents", "app_instances", "catalogs", "container_apps", "dashboards", "databases", "dev_workstations", "key_value_caches", "message_queues", "model_servings", "nextflow", "pipelines", "rabbitmqs", "registry_projects", "sql_clusters")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "ai_agents", "app_instances", "catalogs", "container_apps", "dashboards", "databases", "dev_workstations", "key_value_caches", "message_queues", "model_servings", "nextflow", "pipelines", "registry_projects", "sql_clusters")
+	v.ExtraFields = extraFields(fields, "ai_agents", "app_instances", "catalogs", "container_apps", "dashboards", "databases", "dev_workstations", "key_value_caches", "message_queues", "model_servings", "nextflow", "pipelines", "rabbitmqs", "registry_projects", "sql_clusters")
 	return nil
 }
 

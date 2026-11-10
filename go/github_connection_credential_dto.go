@@ -88,12 +88,12 @@ func (u GithubConnectionCredentialDto) MarshalJSON() ([]byte, error) {
 		if u.Pat == nil {
 			return nil, &UnionError{Union: "GithubConnectionCredentialDto", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Pat)
+		return marshalUnionVariant("kind", "pat", u.Pat)
 	case GithubConnectionCredentialDtoGithubApp:
 		if u.GithubApp == nil {
 			return nil, &UnionError{Union: "GithubConnectionCredentialDto", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.GithubApp)
+		return marshalUnionVariant("kind", "github_app", u.GithubApp)
 	}
 
 	if len(u.raw) > 0 {

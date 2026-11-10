@@ -22,6 +22,10 @@ type ManagedPostgresqlCrdSpecResponse struct {
 
 	HasBackup bool `json:"has_backup"`
 
+	// Whether the database archives somewhere: its `spec.backupTarget`, or
+	// the target the platform placed it on. Without one, no backup can run.
+	HasBackupTarget bool `json:"has_backup_target"`
+
 	HasPooler bool `json:"has_pooler"`
 
 	Instances int32 `json:"instances"`
@@ -29,6 +33,10 @@ type ManagedPostgresqlCrdSpecResponse struct {
 	MemoryLimit *string `json:"memory_limit,omitempty"`
 
 	MemoryRequest *string `json:"memory_request,omitempty"`
+
+	// The platform chooses its backup target (`spec.backupPlacement:
+	// platform`), whether or not it has placed it on one yet.
+	PlatformPlaced bool `json:"platform_placed"`
 
 	StorageClass *string `json:"storage_class,omitempty"`
 
@@ -47,11 +55,11 @@ func (v *ManagedPostgresqlCrdSpecResponse) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "ManagedPostgresqlCrdSpecResponse", "enable_superuser_access", "engine", "expose_to_internet", "has_backup", "has_pooler", "instances", "storage_size", "version")
+	fields, err := objectFields(data, "ManagedPostgresqlCrdSpecResponse", "enable_superuser_access", "engine", "expose_to_internet", "has_backup", "has_backup_target", "has_pooler", "instances", "platform_placed", "storage_size", "version")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "backup_retention", "backup_schedule", "cpu_limit", "cpu_request", "enable_superuser_access", "engine", "expose_to_internet", "has_backup", "has_pooler", "instances", "memory_limit", "memory_request", "storage_class", "storage_size", "version")
+	v.ExtraFields = extraFields(fields, "backup_retention", "backup_schedule", "cpu_limit", "cpu_request", "enable_superuser_access", "engine", "expose_to_internet", "has_backup", "has_backup_target", "has_pooler", "instances", "memory_limit", "memory_request", "platform_placed", "storage_class", "storage_size", "version")
 	return nil
 }
 

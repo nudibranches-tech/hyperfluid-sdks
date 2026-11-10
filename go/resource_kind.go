@@ -28,6 +28,7 @@ const (
 	ResourceKindTrino            ResourceKind = "trino"
 	ResourceKindKafka            ResourceKind = "kafka"
 	ResourceKindHfKeyValueCache  ResourceKind = "hf_key_value_cache"
+	ResourceKindHfRabbitmq       ResourceKind = "hf_rabbitmq"
 	ResourceKindDevWorkstation   ResourceKind = "dev_workstation"
 	ResourceKindGithubRunnerPool ResourceKind = "github_runner_pool"
 	ResourceKindScheduledQuery   ResourceKind = "scheduled_query"
@@ -41,6 +42,7 @@ var AllResourceKindValues = []ResourceKind{
 	ResourceKindTrino,
 	ResourceKindKafka,
 	ResourceKindHfKeyValueCache,
+	ResourceKindHfRabbitmq,
 	ResourceKindDevWorkstation,
 	ResourceKindGithubRunnerPool,
 	ResourceKindScheduledQuery,

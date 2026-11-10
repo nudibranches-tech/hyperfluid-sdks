@@ -22,6 +22,7 @@ const (
 	ServiceLinkKindAirflow           ServiceLinkKind = "Airflow"
 	ServiceLinkKindContainerApp      ServiceLinkKind = "ContainerApp"
 	ServiceLinkKindHfKeyValueCache   ServiceLinkKind = "HfKeyValueCache"
+	ServiceLinkKindHfRabbitMq        ServiceLinkKind = "HfRabbitMq"
 	ServiceLinkKindManagedPostgreSQL ServiceLinkKind = "ManagedPostgreSQL"
 	ServiceLinkKindTrino             ServiceLinkKind = "Trino"
 	ServiceLinkKindKafka             ServiceLinkKind = "Kafka"
@@ -33,6 +34,7 @@ var AllServiceLinkKindValues = []ServiceLinkKind{
 	ServiceLinkKindAirflow,
 	ServiceLinkKindContainerApp,
 	ServiceLinkKindHfKeyValueCache,
+	ServiceLinkKindHfRabbitMq,
 	ServiceLinkKindManagedPostgreSQL,
 	ServiceLinkKindTrino,
 	ServiceLinkKindKafka,

@@ -51,7 +51,10 @@ func (a *Atlas) RetrieveOrganizationDocArticle(ctx context.Context, organization
 }
 
 // RetrieveOrganizationDocAsset sends GET /api/v1/organizations/{organization_id}/docs/assets/{asset_id}.
-func (a *Atlas) RetrieveOrganizationDocAsset(ctx context.Context, organizationID uuid.UUID, assetID string, opts ...RequestOption) ([]byte, error) {
+//
+// It returns once the headers arrive: read the body as it streams in, or whole with Bytes,
+// and close it.
+func (a *Atlas) RetrieveOrganizationDocAsset(ctx context.Context, organizationID uuid.UUID, assetID string, opts ...RequestOption) (*BinaryResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/docs/assets/{asset_id}", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.SetPathParam("asset_id", assetID)

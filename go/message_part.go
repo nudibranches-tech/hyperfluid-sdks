@@ -107,27 +107,27 @@ func (u MessagePart) MarshalJSON() ([]byte, error) {
 		if u.Text == nil {
 			return nil, &UnionError{Union: "MessagePart", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Text)
+		return marshalUnionVariant("kind", "text", u.Text)
 	case MessagePartReasoning:
 		if u.Reasoning == nil {
 			return nil, &UnionError{Union: "MessagePart", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Reasoning)
+		return marshalUnionVariant("kind", "reasoning", u.Reasoning)
 	case MessagePartTool:
 		if u.Tool == nil {
 			return nil, &UnionError{Union: "MessagePart", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Tool)
+		return marshalUnionVariant("kind", "tool", u.Tool)
 	case MessagePartPatch:
 		if u.Patch == nil {
 			return nil, &UnionError{Union: "MessagePart", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Patch)
+		return marshalUnionVariant("kind", "patch", u.Patch)
 	case MessagePartFile:
 		if u.File == nil {
 			return nil, &UnionError{Union: "MessagePart", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.File)
+		return marshalUnionVariant("kind", "file", u.File)
 	}
 
 	if len(u.raw) > 0 {

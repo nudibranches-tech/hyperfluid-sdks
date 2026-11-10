@@ -36,6 +36,10 @@ type BackupTargetResponse struct {
 
 	Phase string `json:"phase"`
 
+	// Set only on the platform's external target: the retention its operating
+	// party must configure there (Object Lock). Required, not verified.
+	RequiredRetentionDays *int32 `json:"required_retention_days,omitempty"`
+
 	// Days of backups and WAL archives this target keeps before expiring them.
 	RetentionDays int32 `json:"retention_days"`
 
@@ -63,7 +67,7 @@ func (v *BackupTargetResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "access_key_secret_name", "conditions", "created_at", "description", "destination_path", "endpoint_url", "harbor_id", "id", "insecure", "name", "organization_id", "phase", "retention_days", "secret_access_key_secret_name", "slug", "tags", "updated_at")
+	v.ExtraFields = extraFields(fields, "access_key_secret_name", "conditions", "created_at", "description", "destination_path", "endpoint_url", "harbor_id", "id", "insecure", "name", "organization_id", "phase", "required_retention_days", "retention_days", "secret_access_key_secret_name", "slug", "tags", "updated_at")
 	return nil
 }
 

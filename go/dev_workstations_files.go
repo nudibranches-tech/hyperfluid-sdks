@@ -18,6 +18,15 @@ type DevWorkstationsFilesRetrieveDevWorkstationAgentFileOptions struct {
 	Repo *string
 }
 
+// DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions carries the optional query and header parameters of
+// [DevWorkstationsFiles.DeleteDevWorkstationAgentFile]. Leave a field nil to omit it.
+type DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions struct {
+	// Clone directory of the repository the path is relative to, as returned by
+	// `GET /api/dev/workstations/{id}/repositories`. Absent = the primary
+	// repository, which is what a single-repo workstation always resolves to.
+	Repo *string
+}
+
 // DevWorkstationsFiles groups the dev workstations files operations of the Hyperfluid API.
 type DevWorkstationsFiles struct {
 	client *Client
@@ -56,4 +65,33 @@ func (a *DevWorkstationsFiles) UpdateDevWorkstationAgentFile(ctx context.Context
 		return nil, err
 	}
 	return &out, nil
+}
+
+// DeleteDevWorkstationAgentFile sends DELETE /api/dev/workstations/{id}/agent/file.
+func (a *DevWorkstationsFiles) DeleteDevWorkstationAgentFile(ctx context.Context, id uuid.UUID, path string, options *DevWorkstationsFilesDeleteDevWorkstationAgentFileOptions, opts ...RequestOption) error {
+	req := newRequest(http.MethodDelete, "/api/dev/workstations/{id}/agent/file", opts)
+	req.SetStyledPathParam("id", id, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"404": errorSchema[APIErrorBody],
+	}
+	req.SetQueryParam("path", path)
+	if options != nil && options.Repo != nil {
+		req.SetQueryParam("repo", *options.Repo)
+	}
+	return a.client.execute(ctx, req, nil)
+}
+
+// CreateFolder sends POST /api/dev/workstations/{id}/agent/folder.
+func (a *DevWorkstationsFiles) CreateFolder(ctx context.Context, id uuid.UUID, createFolderRequest CreateFolderRequest, opts ...RequestOption) error {
+	req := newRequest(http.MethodPost, "/api/dev/workstations/{id}/agent/folder", opts)
+	req.SetStyledPathParam("id", id, "simple", false)
+	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
+		"403": errorSchema[APIErrorBody],
+		"409": errorSchema[APIErrorBody],
+	}
+	req.SetJSONBody(createFolderRequest)
+	return a.client.execute(ctx, req, nil)
 }

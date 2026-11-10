@@ -89,17 +89,17 @@ func (u SecurityPolicyValue) MarshalJSON() ([]byte, error) {
 		if u.Bool == nil {
 			return nil, &UnionError{Union: "SecurityPolicyValue", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.Bool)
+		return marshalUnionVariant("type", "bool", u.Bool)
 	case SecurityPolicyValueChoice:
 		if u.Choice == nil {
 			return nil, &UnionError{Union: "SecurityPolicyValue", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.Choice)
+		return marshalUnionVariant("type", "choice", u.Choice)
 	case SecurityPolicyValueStringList:
 		if u.StringList == nil {
 			return nil, &UnionError{Union: "SecurityPolicyValue", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.StringList)
+		return marshalUnionVariant("type", "string_list", u.StringList)
 	}
 
 	if len(u.raw) > 0 {

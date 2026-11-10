@@ -10,14 +10,14 @@ import (
 import "github.com/google/uuid"
 
 func TestModelServing_List(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"config":{},"display_name":"sample","enabled":false,"model_id":"sample","model_type":"ocr","name":"sample","ready_replicas":2147483647,"resources":{},"runtime":"vllm","total_replicas":-2147483648}]`)
+	client, requests := mock(200, "application/json", `[{"config":{},"display_name":"sample","enabled":true,"model_id":"sample","model_type":"generation","name":"sample","ready_replicas":-123456789,"resources":{},"runtime":"encoder","total_replicas":-123456789}]`)
 	call(t, client.ModelServing().List, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"))
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/model-servings")
 }
 
 func TestModelServing_Create(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"config":{},"display_name":"sample","enabled":false,"model_id":"sample","model_type":"ocr","name":"sample","ready_replicas":2147483647,"resources":{},"runtime":"vllm","total_replicas":-2147483648}`)
-	call(t, client.ModelServing().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateModelServingRequest](t, `{"display_name":"sample","model_id":"sample","model_type":"generation","runtime":"external"}`))
+	client, requests := mock(200, "application/json", `{"config":{},"display_name":"sample","enabled":true,"model_id":"sample","model_type":"generation","name":"sample","ready_replicas":-123456789,"resources":{},"runtime":"encoder","total_replicas":-123456789}`)
+	call(t, client.ModelServing().Create, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), decode[hyperfluid.CreateModelServingRequest](t, `{"display_name":"sample","model_id":"sample","model_type":"embedding","runtime":"vllm"}`))
 	expect(t, requests, "POST /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/model-servings")
 }
 
@@ -28,7 +28,7 @@ func TestModelServing_RetrieveGpuAvailability(t *testing.T) {
 }
 
 func TestModelServing_Retrieve(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"config":{},"display_name":"sample","enabled":false,"model_id":"sample","model_type":"ocr","name":"sample","ready_replicas":2147483647,"resources":{},"runtime":"vllm","total_replicas":-2147483648}`)
+	client, requests := mock(200, "application/json", `{"config":{},"display_name":"sample","enabled":true,"model_id":"sample","model_type":"generation","name":"sample","ready_replicas":-123456789,"resources":{},"runtime":"encoder","total_replicas":-123456789}`)
 	call(t, client.ModelServing().Retrieve, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "name")
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/model-servings/name")
 }
@@ -40,7 +40,7 @@ func TestModelServing_Delete(t *testing.T) {
 }
 
 func TestModelServing_Update(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"config":{},"display_name":"sample","enabled":false,"model_id":"sample","model_type":"ocr","name":"sample","ready_replicas":2147483647,"resources":{},"runtime":"vllm","total_replicas":-2147483648}`)
+	client, requests := mock(200, "application/json", `{"config":{},"display_name":"sample","enabled":true,"model_id":"sample","model_type":"generation","name":"sample","ready_replicas":-123456789,"resources":{},"runtime":"encoder","total_replicas":-123456789}`)
 	call(t, client.ModelServing().Update, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "name", decode[hyperfluid.PatchModelServingRequest](t, `{}`))
 	expect(t, requests, "PATCH /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/model-servings/name")
 }

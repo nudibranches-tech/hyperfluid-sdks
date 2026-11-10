@@ -78,12 +78,12 @@ func (u PrepareArchiveImportResponse) MarshalJSON() ([]byte, error) {
 		if u.Simple == nil {
 			return nil, &UnionError{Union: "PrepareArchiveImportResponse", Discriminator: string(u.UploadType), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("upload_type", string(u.UploadType), u.Simple)
+		return marshalUnionVariant("upload_type", "simple", u.Simple)
 	case PrepareArchiveImportResponseMultipart:
 		if u.Multipart == nil {
 			return nil, &UnionError{Union: "PrepareArchiveImportResponse", Discriminator: string(u.UploadType), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("upload_type", string(u.UploadType), u.Multipart)
+		return marshalUnionVariant("upload_type", "multipart", u.Multipart)
 	}
 
 	if len(u.raw) > 0 {

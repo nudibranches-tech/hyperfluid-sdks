@@ -23,6 +23,7 @@ const (
 	PipelineTypeGDriveConnector     PipelineType = "GDriveConnector"
 	PipelineTypeInboundEmail        PipelineType = "InboundEmail"
 	PipelineTypeSharePointConnector PipelineType = "SharePointConnector"
+	PipelineTypeDecisionScan        PipelineType = "DecisionScan"
 )
 
 // AllPipelineTypeValues lists every PipelineType value known to this SDK version.
@@ -40,6 +41,7 @@ var AllPipelineTypeValues = []PipelineType{
 	PipelineTypeGDriveConnector,
 	PipelineTypeInboundEmail,
 	PipelineTypeSharePointConnector,
+	PipelineTypeDecisionScan,
 }
 
 // String returns the wire representation of the value.

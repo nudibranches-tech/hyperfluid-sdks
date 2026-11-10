@@ -14,11 +14,14 @@ import (
 // An invitation row as returned to API callers.
 //
 // The token itself is deliberately absent: only its SHA-256 hash is persisted
-// (`token_hash`), and the raw token is delivered to the invitee by email. This
-// keeps the org-viewer-gated list endpoint from ever exposing a usable token.
+// (`token_hash`), and the raw token only ever leaves the console once, by
+// email or in the response that generated a link. This keeps the
+// org-viewer-gated list endpoint from ever exposing a usable token.
 type OrganizationInvitation struct {
 	// RFC 3339 timestamp.
 	CreatedAt time.Time `json:"created_at"`
+
+	Delivery *InvitationDelivery `json:"delivery,omitempty"`
 
 	Email string `json:"email"`
 
@@ -30,6 +33,14 @@ type OrganizationInvitation struct {
 	// `None` for owner-bootstrap invitations sent by the platform cockpit,
 	// whose admins are not console users.
 	InvitedBy *uuid.UUID `json:"invited_by,omitempty"`
+
+	// When a shareable link was last generated for this invitation.
+	// RFC 3339 timestamp.
+	LinkGeneratedAt *time.Time `json:"link_generated_at,omitempty"`
+
+	// Who last generated a shareable link: the console user's email, or the
+	// platform label for owner invitations (the admin is logged by the cockpit).
+	LinkGeneratedBy *string `json:"link_generated_by,omitempty"`
 
 	OrganizationID uuid.UUID `json:"organization_id"`
 
@@ -55,7 +66,7 @@ func (v *OrganizationInvitation) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "created_at", "email", "expires_at", "id", "invited_by", "organization_id", "responded_at", "role_id", "status")
+	v.ExtraFields = extraFields(fields, "created_at", "delivery", "email", "expires_at", "id", "invited_by", "link_generated_at", "link_generated_by", "organization_id", "responded_at", "role_id", "status")
 	return nil
 }
 

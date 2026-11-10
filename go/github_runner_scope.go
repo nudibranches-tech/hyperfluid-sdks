@@ -80,12 +80,12 @@ func (u GithubRunnerScope) MarshalJSON() ([]byte, error) {
 		if u.Org == nil {
 			return nil, &UnionError{Union: "GithubRunnerScope", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Org)
+		return marshalUnionVariant("kind", "org", u.Org)
 	case GithubRunnerScopeRepo:
 		if u.Repo == nil {
 			return nil, &UnionError{Union: "GithubRunnerScope", Discriminator: string(u.Kind), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("kind", string(u.Kind), u.Repo)
+		return marshalUnionVariant("kind", "repo", u.Repo)
 	}
 
 	if len(u.raw) > 0 {

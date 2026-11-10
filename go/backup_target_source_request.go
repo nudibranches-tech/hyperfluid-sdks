@@ -80,12 +80,12 @@ func (u BackupTargetSourceRequest) MarshalJSON() ([]byte, error) {
 		if u.Internal == nil {
 			return nil, &UnionError{Union: "BackupTargetSourceRequest", Discriminator: string(u.Mode), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("mode", string(u.Mode), u.Internal)
+		return marshalUnionVariant("mode", "internal", u.Internal)
 	case BackupTargetSourceRequestExternal:
 		if u.External == nil {
 			return nil, &UnionError{Union: "BackupTargetSourceRequest", Discriminator: string(u.Mode), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("mode", string(u.Mode), u.External)
+		return marshalUnionVariant("mode", "external", u.External)
 	}
 
 	if len(u.raw) > 0 {

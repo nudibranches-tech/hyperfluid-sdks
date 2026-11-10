@@ -10,6 +10,8 @@ import (
 
 // CreateManagedPostgresqlCrdRequestBody is the CreateManagedPostgresqlCrdRequestBody object of the Hyperfluid API.
 type CreateManagedPostgresqlCrdRequestBody struct {
+	BackupPlacement *BackupPlacement `json:"backup_placement,omitempty"`
+
 	BackupPolicy *BackupPolicy `json:"backup_policy,omitempty"`
 
 	// BackupTarget to use for on-demand and scheduled backups. Required when
@@ -48,7 +50,7 @@ type CreateManagedPostgresqlCrdRequestBody struct {
 	// User-defined tags
 	Tags []string `json:"tags,omitempty"`
 
-	// PostgreSQL major version (e.g. "17")
+	// PostgreSQL major version, 14 or newer (e.g. "17"); PostgreSQL 13 is end of life.
 	Version *string `json:"version,omitempty"`
 
 	// ExtraFields holds the properties this SDK version does not know, as
@@ -66,7 +68,7 @@ func (v *CreateManagedPostgresqlCrdRequestBody) UnmarshalJSON(data []byte) error
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "backup_policy", "backup_target_id", "configuration", "database_name", "description", "engine", "expose_to_internet", "name", "node_tier", "pitr", "restore", "storage_capacity", "tags", "version")
+	v.ExtraFields = extraFields(fields, "backup_placement", "backup_policy", "backup_target_id", "configuration", "database_name", "description", "engine", "expose_to_internet", "name", "node_tier", "pitr", "restore", "storage_capacity", "tags", "version")
 	return nil
 }
 

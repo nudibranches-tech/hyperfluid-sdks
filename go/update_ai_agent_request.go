@@ -19,6 +19,8 @@ type UpdateAiAgentRequest struct {
 
 	DataSources *Nullable[[]AiAgentDataSourceDto] `json:"data_sources,omitempty"`
 
+	Decisions *Nullable[AiAgentDecisionsDto] `json:"decisions,omitempty"`
+
 	Description *Nullable[string] `json:"description,omitempty"`
 
 	DesiredState *Nullable[AiAgentDesiredStateDto] `json:"desired_state,omitempty"`
@@ -66,7 +68,7 @@ func (v *UpdateAiAgentRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "budgets", "context", "data_sources", "description", "desired_state", "detach_service_account", "inference", "interfaces", "mail", "mission", "question_set", "service_account_id", "speciality", "subagent_of", "system_prompt", "tools")
+	v.ExtraFields = extraFields(fields, "budgets", "context", "data_sources", "decisions", "description", "desired_state", "detach_service_account", "inference", "interfaces", "mail", "mission", "question_set", "service_account_id", "speciality", "subagent_of", "system_prompt", "tools")
 	return nil
 }
 

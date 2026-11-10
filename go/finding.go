@@ -2,22 +2,60 @@
 
 package hyperfluid
 
-import "encoding/json"
+import (
+	"encoding/json"
+	"time"
+)
 
 // Finding is the Finding object of the Hyperfluid API.
+//
+// One compacted finding — the shape both `compact_findings` callers (the
+// console's `WorkloadVulnerability` DTO, and any future consumer) mirror.
+//
+// The scoring fields (ADR-0055 §1) are optional on the wire: rows written
+// before they existed, and scanners that do not report them, read back as
+// `None`/empty rather than failing to deserialize.
 type Finding struct {
+	// Highest relevant CVSS base score (v4 or v3), see
+	// [`crate::workload_security::scan_report`] for the source order.
+	CvssScore *float64 `json:"cvss_score,omitempty"`
+
+	// The vector that score came from, e.g. `CVSS:3.1/AV:N/AC:L/PR:N/…`.
+	CvssVector *string `json:"cvss_vector,omitempty"`
+
+	// `CWE-<n>` identifiers, as the scanner reports them.
+	CweIDs []string `json:"cwe_ids,omitempty"`
+
+	// Longer free text, kept short: the RCE classifier reads it when there is
+	// no CWE (Grype).
+	Description *string `json:"description,omitempty"`
+
+	// FIRST EPSS probability, when the scanner reports one (Grype).
+	Epss *float64 `json:"epss,omitempty"`
+
 	FixedVersion *string `json:"fixed_version,omitempty"`
 
+	// `VulnerabilityID`, e.g. `CVE-2024-12345`.
 	ID string `json:"id"`
 
 	InstalledVersion string `json:"installed_version"`
+
+	// Known exploited, when the scanner itself says so (Grype). The console
+	// also joins its own CISA KEV copy at evaluation time.
+	Kev *bool `json:"kev,omitempty"`
 
 	PkgName string `json:"pkg_name"`
 
 	PrimaryURL *string `json:"primary_url,omitempty"`
 
+	// RFC 3339 timestamp.
+	PublishedAt *time.Time `json:"published_at,omitempty"`
+
+	// Canonical UPPERCASE severity token.
 	Severity string `json:"severity"`
 
+	// The scanned `Target` (e.g. the layer or lockfile) this finding came
+	// from — the enclosing `Results[]` entry's `Target`, not per-finding.
 	Target string `json:"target"`
 
 	Title *string `json:"title,omitempty"`
@@ -37,7 +75,7 @@ func (v *Finding) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "fixed_version", "id", "installed_version", "pkg_name", "primary_url", "severity", "target", "title")
+	v.ExtraFields = extraFields(fields, "cvss_score", "cvss_vector", "cwe_ids", "description", "epss", "fixed_version", "id", "installed_version", "kev", "pkg_name", "primary_url", "published_at", "severity", "target", "title")
 	return nil
 }
 

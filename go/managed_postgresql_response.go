@@ -43,6 +43,10 @@ type ManagedPostgresqlResponse struct {
 
 	Description *string `json:"description,omitempty"`
 
+	// Archives this database wrote before it moved to another backup target,
+	// each restorable to a point inside its span until `expires_at`.
+	EarlierRecoveryWindows []EarlierRecoveryWindow `json:"earlier_recovery_windows,omitempty"`
+
 	Engine string `json:"engine"`
 
 	ExternalEndpoint *string `json:"external_endpoint,omitempty"`
@@ -51,7 +55,8 @@ type ManagedPostgresqlResponse struct {
 	// database that archives nowhere; `first_recoverability_point` and
 	// `last_successful_backup_time` are both `null` on one that archives WAL
 	// and has never had a base backup — which is not restorable, however
-	// healthy its archiver looks.
+	// healthy its archiver looks. Right after a move to another target, the
+	// last backup is the earlier archive's until the new one has its own.
 	// RFC 3339 timestamp.
 	FirstRecoverabilityPoint *time.Time `json:"first_recoverability_point,omitempty"`
 
@@ -109,7 +114,7 @@ func (v *ManagedPostgresqlResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "archive_interval_seconds", "backup_policy", "backup_schedule", "backup_schedule_suspend", "backup_schedule_target", "conditions", "configuration", "created_at", "current_primary", "database_name", "description", "engine", "external_endpoint", "first_recoverability_point", "harbor_id", "id", "instances", "last_failed_backup_time", "last_successful_backup_time", "name", "node_tier", "organization_id", "phase", "read_endpoint", "ready_instances", "slug", "source", "storage_size", "tags", "updated_at", "version", "write_endpoint")
+	v.ExtraFields = extraFields(fields, "archive_interval_seconds", "backup_policy", "backup_schedule", "backup_schedule_suspend", "backup_schedule_target", "conditions", "configuration", "created_at", "current_primary", "database_name", "description", "earlier_recovery_windows", "engine", "external_endpoint", "first_recoverability_point", "harbor_id", "id", "instances", "last_failed_backup_time", "last_successful_backup_time", "name", "node_tier", "organization_id", "phase", "read_endpoint", "ready_instances", "slug", "source", "storage_size", "tags", "updated_at", "version", "write_endpoint")
 	return nil
 }
 

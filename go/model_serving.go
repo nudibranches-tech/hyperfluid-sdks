@@ -34,6 +34,7 @@ func (a *ModelServing) Create(ctx context.Context, organizationID uuid.UUID, cre
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/model-servings", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
+		"400": errorSchema[APIErrorBody],
 		"403": errorSchema[APIErrorBody],
 		"409": errorSchema[APIErrorBody],
 		"500": errorSchema[APIErrorBody],

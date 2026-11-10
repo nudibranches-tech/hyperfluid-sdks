@@ -15,6 +15,7 @@ const (
 	ModelTypeGeneration ModelType = "generation"
 	ModelTypeEmbedding  ModelType = "embedding"
 	ModelTypeOcr        ModelType = "ocr"
+	ModelTypeDecision   ModelType = "decision"
 )
 
 // AllModelTypeValues lists every ModelType value known to this SDK version.
@@ -22,6 +23,7 @@ var AllModelTypeValues = []ModelType{
 	ModelTypeGeneration,
 	ModelTypeEmbedding,
 	ModelTypeOcr,
+	ModelTypeDecision,
 }
 
 // String returns the wire representation of the value.

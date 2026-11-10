@@ -99,7 +99,10 @@ func (a *TokenUsage) ListByPrincipal(ctx context.Context, organizationID uuid.UU
 //
 // Accounting report as a downloadable PDF (totals + by-model + by-principal
 // tables) for the range.
-func (a *TokenUsage) RetrieveReport(ctx context.Context, organizationID uuid.UUID, options *TokenUsageRetrieveReportOptions, opts ...RequestOption) ([]byte, error) {
+//
+// It returns once the headers arrive: read the body as it streams in, or whole with Bytes,
+// and close it.
+func (a *TokenUsage) RetrieveReport(ctx context.Context, organizationID uuid.UUID, options *TokenUsageRetrieveReportOptions, opts ...RequestOption) (*BinaryResponse, error) {
 	req := newRequest(http.MethodGet, "/api/v1/organizations/{organization_id}/sapience/token-usage/report.pdf", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{

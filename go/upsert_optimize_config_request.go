@@ -27,8 +27,6 @@ type UpsertOptimizeConfigRequest struct {
 
 	RemoveOrphanFilesEnabled *bool `json:"remove_orphan_files_enabled,omitempty"`
 
-	RemoveOrphanFilesRetention *string `json:"remove_orphan_files_retention,omitempty"`
-
 	Schedule *string `json:"schedule,omitempty"`
 
 	SkipUnchanged *bool `json:"skip_unchanged,omitempty"`
@@ -50,7 +48,7 @@ func (v *UpsertOptimizeConfigRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "analyze_statistics_enabled", "compact_files_enabled", "compact_files_size_threshold", "exclude_patterns", "expire_snapshots_enabled", "expire_snapshots_retention", "include_patterns", "max_duration_minutes", "max_parallel_tables", "remove_orphan_files_enabled", "remove_orphan_files_retention", "schedule", "skip_unchanged", "suspend")
+	v.ExtraFields = extraFields(fields, "analyze_statistics_enabled", "compact_files_enabled", "compact_files_size_threshold", "exclude_patterns", "expire_snapshots_enabled", "expire_snapshots_retention", "include_patterns", "max_duration_minutes", "max_parallel_tables", "remove_orphan_files_enabled", "schedule", "skip_unchanged", "suspend")
 	return nil
 }
 

@@ -20,6 +20,11 @@ type WorkloadSecurity struct {
 	client *Client
 }
 
+// CvePolicies returns the cve policies API.
+func (a *WorkloadSecurity) CvePolicies() *WorkloadSecurityCvePolicies {
+	return &WorkloadSecurityCvePolicies{client: a.client}
+}
+
 // Settings returns the settings API.
 func (a *WorkloadSecurity) Settings() *WorkloadSecuritySettings {
 	return &WorkloadSecuritySettings{client: a.client}

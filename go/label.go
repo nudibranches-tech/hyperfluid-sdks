@@ -109,12 +109,12 @@ func (u Label) MarshalJSON() ([]byte, error) {
 		if u.Static == nil {
 			return nil, &UnionError{Union: "Label", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.Static, shared)
+		return marshalUnionVariant("type", "static", u.Static, shared)
 	case LabelDynamic:
 		if u.Dynamic == nil {
 			return nil, &UnionError{Union: "Label", Discriminator: string(u.Type), Reason: "variant payload is nil"}
 		}
-		return marshalUnionVariant("type", string(u.Type), u.Dynamic, shared)
+		return marshalUnionVariant("type", "dynamic", u.Dynamic, shared)
 	}
 
 	if len(u.raw) > 0 {

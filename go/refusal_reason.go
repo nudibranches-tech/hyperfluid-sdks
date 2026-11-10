@@ -21,6 +21,7 @@ const (
 	RefusalReasonImpersonation RefusalReason = "impersonation"
 	RefusalReasonMaintenance   RefusalReason = "maintenance"
 	RefusalReasonAgentScope    RefusalReason = "agent_scope"
+	RefusalReasonAgentVerdict  RefusalReason = "agent_verdict"
 )
 
 // AllRefusalReasonValues lists every RefusalReason value known to this SDK version.
@@ -34,6 +35,7 @@ var AllRefusalReasonValues = []RefusalReason{
 	RefusalReasonImpersonation,
 	RefusalReasonMaintenance,
 	RefusalReasonAgentScope,
+	RefusalReasonAgentVerdict,
 }
 
 // String returns the wire representation of the value.

@@ -15,7 +15,7 @@ type CreateInvitation struct {
 }
 
 // CreateOrganizationInvitation sends POST /api/v1/organizations/{organization_id}/invitations.
-func (a *CreateInvitation) CreateOrganizationInvitation(ctx context.Context, organizationID uuid.UUID, createInvitationRequest CreateInvitationRequest, opts ...RequestOption) (*OrganizationInvitation, error) {
+func (a *CreateInvitation) CreateOrganizationInvitation(ctx context.Context, organizationID uuid.UUID, createInvitationRequest CreateInvitationRequest, opts ...RequestOption) (*IssuedInvitation, error) {
 	req := newRequest(http.MethodPost, "/api/v1/organizations/{organization_id}/invitations", opts)
 	req.SetStyledPathParam("organization_id", organizationID, "simple", false)
 	req.errors = errorSchemas{
@@ -26,7 +26,7 @@ func (a *CreateInvitation) CreateOrganizationInvitation(ctx context.Context, org
 		"500": errorSchema[APIErrorBody],
 	}
 	req.SetJSONBody(createInvitationRequest)
-	var out OrganizationInvitation
+	var out IssuedInvitation
 	if err := a.client.execute(ctx, req, &out); err != nil {
 		return nil, err
 	}

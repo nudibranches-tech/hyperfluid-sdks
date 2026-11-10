@@ -10,6 +10,8 @@ import "encoding/json"
 type CreatePipelineRequestV2TrinoVariant struct {
 	Classification *ClassificationConfig `json:"classification,omitempty"`
 
+	Decision *DecideStepConfig `json:"decision,omitempty"`
+
 	MetadataStorage MetadataStorageConfig `json:"metadata_storage"`
 
 	OcrProvider *OcrProviderConfig `json:"ocr_provider,omitempty"`
@@ -42,7 +44,7 @@ func (v *CreatePipelineRequestV2TrinoVariant) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "classification", "metadata_storage", "ocr_provider", "pipeline", "pipeline_type", "source", "split_by_page", "type")
+	v.ExtraFields = extraFields(fields, "classification", "decision", "metadata_storage", "ocr_provider", "pipeline", "pipeline_type", "source", "split_by_page", "type")
 	return nil
 }
 

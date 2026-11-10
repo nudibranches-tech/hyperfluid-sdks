@@ -15,6 +15,7 @@ const (
 	ModelRuntimeVllm     ModelRuntime = "vllm"
 	ModelRuntimeTgi      ModelRuntime = "tgi"
 	ModelRuntimeExternal ModelRuntime = "external"
+	ModelRuntimeEncoder  ModelRuntime = "encoder"
 )
 
 // AllModelRuntimeValues lists every ModelRuntime value known to this SDK version.
@@ -22,6 +23,7 @@ var AllModelRuntimeValues = []ModelRuntime{
 	ModelRuntimeVllm,
 	ModelRuntimeTgi,
 	ModelRuntimeExternal,
+	ModelRuntimeEncoder,
 }
 
 // String returns the wire representation of the value.

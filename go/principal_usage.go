@@ -12,6 +12,9 @@ import "encoding/json"
 // unknown sentinel or a principal that has since been deleted; `key_prefix` is
 // populated for API-key principals only.
 type PrincipalUsage struct {
+	// Decisions this principal asked in the window.
+	Decisions int64 `json:"decisions"`
+
 	InputTokens int64 `json:"input_tokens"`
 
 	KeyPrefix *string `json:"key_prefix,omitempty"`
@@ -37,11 +40,11 @@ func (v *PrincipalUsage) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, (*plain)(v)); err != nil {
 		return err
 	}
-	fields, err := objectFields(data, "PrincipalUsage", "input_tokens", "output_tokens", "principal_id", "principal_type", "request_count")
+	fields, err := objectFields(data, "PrincipalUsage", "decisions", "input_tokens", "output_tokens", "principal_id", "principal_type", "request_count")
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "input_tokens", "key_prefix", "name", "output_tokens", "principal_id", "principal_type", "request_count")
+	v.ExtraFields = extraFields(fields, "decisions", "input_tokens", "key_prefix", "name", "output_tokens", "principal_id", "principal_type", "request_count")
 	return nil
 }
 

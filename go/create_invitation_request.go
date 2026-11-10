@@ -10,6 +10,8 @@ import (
 
 // CreateInvitationRequest is the CreateInvitationRequest object of the Hyperfluid API.
 type CreateInvitationRequest struct {
+	Delivery *InvitationDelivery `json:"delivery,omitempty"`
+
 	Email string `json:"email"`
 
 	RoleID *uuid.UUID `json:"role_id,omitempty"`
@@ -29,7 +31,7 @@ func (v *CreateInvitationRequest) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "email", "role_id")
+	v.ExtraFields = extraFields(fields, "delivery", "email", "role_id")
 	return nil
 }
 

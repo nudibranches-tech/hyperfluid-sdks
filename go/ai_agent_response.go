@@ -20,6 +20,8 @@ type AiAgentResponse struct {
 
 	DataSources RequiredSlice[AiAgentDataSourceDto] `json:"data_sources"`
 
+	Decisions *AiAgentDecisionsDto `json:"decisions,omitempty"`
+
 	Description *string `json:"description,omitempty"`
 
 	DesiredState AiAgentDesiredStateDto `json:"desired_state"`
@@ -87,7 +89,7 @@ func (v *AiAgentResponse) UnmarshalJSON(data []byte) error {
 	if err != nil {
 		return err
 	}
-	v.ExtraFields = extraFields(fields, "budgets", "context", "created_at", "data_sources", "description", "desired_state", "harbor_id", "id", "inference", "interfaces", "mail", "mission", "name", "organization_id", "owner_user_id", "question_set", "service_account_id", "slug", "speciality", "status", "subagent_of", "system_prompt", "tools", "updated_at")
+	v.ExtraFields = extraFields(fields, "budgets", "context", "created_at", "data_sources", "decisions", "description", "desired_state", "harbor_id", "id", "inference", "interfaces", "mail", "mission", "name", "organization_id", "owner_user_id", "question_set", "service_account_id", "slug", "speciality", "status", "subagent_of", "system_prompt", "tools", "updated_at")
 	return nil
 }
 

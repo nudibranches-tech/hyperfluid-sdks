@@ -8,13 +8,13 @@ import (
 import "github.com/google/uuid"
 
 func TestTokenUsage_ListByModel(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"input_tokens":-9007199254740993,"model":"sample","output_tokens":-9007199254740993,"request_count":9007199254740993}]`)
+	client, requests := mock(200, "application/json", `[{"decisions":-9007199254740993,"input_tokens":9007199254740993,"model":"sample","output_tokens":9007199254740993,"request_count":-9007199254740993}]`)
 	call(t, client.TokenUsage().ListByModel, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/sapience/token-usage/by-model")
 }
 
 func TestTokenUsage_ListByPrincipal(t *testing.T) {
-	client, requests := mock(200, "application/json", `[{"input_tokens":-9007199254740993,"output_tokens":9007199254740993,"principal_id":"sample","principal_type":"sample","request_count":-9007199254740993}]`)
+	client, requests := mock(200, "application/json", `[{"decisions":-9007199254740993,"input_tokens":9007199254740993,"output_tokens":-9007199254740993,"principal_id":"sample","principal_type":"sample","request_count":9007199254740993}]`)
 	call(t, client.TokenUsage().ListByPrincipal, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/sapience/token-usage/by-principal")
 }
@@ -26,7 +26,7 @@ func TestTokenUsage_RetrieveReport(t *testing.T) {
 }
 
 func TestTokenUsage_RetrieveSummary(t *testing.T) {
-	client, requests := mock(200, "application/json", `{"input_tokens":-9007199254740993,"output_tokens":9007199254740993,"request_count":-9007199254740993,"total_tokens":9007199254740993}`)
+	client, requests := mock(200, "application/json", `{"decisions":-9007199254740993,"input_tokens":9007199254740993,"output_tokens":-9007199254740993,"request_count":9007199254740993,"total_tokens":-9007199254740993}`)
 	call(t, client.TokenUsage().RetrieveSummary, uuid.MustParse("3fa85f64-5717-4562-b3fc-2c963f66afa6"), nil)
 	expect(t, requests, "GET /api/v1/organizations/3fa85f64-5717-4562-b3fc-2c963f66afa6/sapience/token-usage/summary")
 }

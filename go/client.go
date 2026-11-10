@@ -20,7 +20,7 @@ var defaultSecurity = [][]string{{"bearer"}}
 // reached through an accessor method:
 //
 //	client := hyperfluid.New("", nil) // reads HYPERFLUID_API_KEY
-//	result, err := client.AppTemplates().List(ctx)
+//	result, err := client.Account().ListUsersSessions(ctx)
 //
 // Homepage: https://hyperfluid.cloud
 // Source: https://github.com/nudibranches-tech/hyperfluid-sdks
@@ -54,6 +54,16 @@ func (e *APIError) Detail() *APIErrorBody {
 // AcceptInvitation returns the accept invitation API.
 func (c *Client) AcceptInvitation() *AcceptInvitation {
 	return &AcceptInvitation{client: c}
+}
+
+// Account returns the account API.
+func (c *Client) Account() *Account {
+	return &Account{client: c}
+}
+
+// AgentVerdicts returns the agent verdicts API.
+func (c *Client) AgentVerdicts() *AgentVerdicts {
+	return &AgentVerdicts{client: c}
 }
 
 // AiAgents returns the ai agents API.
@@ -186,6 +196,11 @@ func (c *Client) CreateInvitation() *CreateInvitation {
 	return &CreateInvitation{client: c}
 }
 
+// CreateInvitationLink returns the create invitation link API.
+func (c *Client) CreateInvitationLink() *CreateInvitationLink {
+	return &CreateInvitationLink{client: c}
+}
+
 // CreateSignupRequest returns the create signup request API.
 func (c *Client) CreateSignupRequest() *CreateSignupRequest {
 	return &CreateSignupRequest{client: c}
@@ -199,6 +214,11 @@ func (c *Client) Dashboards() *Dashboards {
 // DataDocks returns the data docks API.
 func (c *Client) DataDocks() *DataDocks {
 	return &DataDocks{client: c}
+}
+
+// Decisions returns the decisions API.
+func (c *Client) Decisions() *Decisions {
+	return &Decisions{client: c}
 }
 
 // DeclineInvitation returns the decline invitation API.
@@ -384,6 +404,11 @@ func (c *Client) Harbors() *Harbors {
 // HfKeyValueCaches returns the hf key value caches API.
 func (c *Client) HfKeyValueCaches() *HfKeyValueCaches {
 	return &HfKeyValueCaches{client: c}
+}
+
+// HfRabbitMqs returns the hf rabbit mqs API.
+func (c *Client) HfRabbitMqs() *HfRabbitMqs {
+	return &HfRabbitMqs{client: c}
 }
 
 // IcebergCreateIcebergDataContainer returns the iceberg create iceberg data container API.
