@@ -12579,7 +12579,7 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "Forbidden, or the volume backend is not granted to the environment",
             "content": {
               "application/json": {
                 "schema": {
@@ -12590,6 +12590,16 @@
           },
           "404": {
             "description": "Harbor not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The volume backend is not ready, does not exist, or does not serve the Trino volume",
             "content": {
               "application/json": {
                 "schema": {
@@ -13706,6 +13716,16 @@
               }
             }
           },
+          "403": {
+            "description": "The broker resize exceeds a storage limit; nothing was changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found",
             "content": {
@@ -13718,16 +13738,6 @@
           },
           "500": {
             "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
@@ -14704,6 +14714,16 @@
               }
             }
           },
+          "403": {
+            "description": "The volume backend is not granted to the environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Harbor not found in the organization",
             "content": {
@@ -14714,8 +14734,8 @@
               }
             }
           },
-          "500": {
-            "description": "Internal server error",
+          "422": {
+            "description": "The volume backend is not ready, does not exist, or does not serve the brokers' volumes",
             "content": {
               "application/json": {
                 "schema": {
@@ -14724,8 +14744,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -18851,6 +18871,16 @@
               }
             }
           },
+          "422": {
+            "description": "The `/home` volume's backend does not support volume expansion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -19273,7 +19303,7 @@
             }
           },
           "403": {
-            "description": "Organization capacity quota exceeded",
+            "description": "Organization capacity quota exceeded, or the volume backend is not granted to the environment",
             "content": {
               "application/json": {
                 "schema": {
@@ -19294,6 +19324,16 @@
           },
           "409": {
             "description": "Conflict: live resourceVersion differs from the supplied precondition, a custom domain is already claimed by another container app, or image fields were sent while a Git source is attached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue",
             "content": {
               "application/json": {
                 "schema": {
@@ -23438,7 +23478,7 @@
             }
           },
           "403": {
-            "description": "Organization capacity quota exceeded",
+            "description": "Organization capacity quota exceeded, or the volume backend is not granted to the environment",
             "content": {
               "application/json": {
                 "schema": {
@@ -23459,6 +23499,16 @@
           },
           "409": {
             "description": "Compute dock already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue",
             "content": {
               "application/json": {
                 "schema": {
@@ -23594,7 +23644,7 @@
             }
           },
           "403": {
-            "description": "Organization capacity quota exceeded",
+            "description": "Organization capacity quota exceeded, or the volume backend is not granted to the environment",
             "content": {
               "application/json": {
                 "schema": {
@@ -23615,6 +23665,16 @@
           },
           "409": {
             "description": "A custom domain is already claimed by another container app",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue",
             "content": {
               "application/json": {
                 "schema": {
@@ -25444,7 +25504,7 @@
             }
           },
           "403": {
-            "description": "Organization capacity quota exceeded",
+            "description": "Organization capacity quota exceeded, or the volume backend is not granted to the environment",
             "content": {
               "application/json": {
                 "schema": {
@@ -25465,6 +25525,16 @@
           },
           "409": {
             "description": "Managed PostgreSQL already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue",
             "content": {
               "application/json": {
                 "schema": {
@@ -25677,7 +25747,7 @@
             }
           },
           "403": {
-            "description": "Organization capacity quota exceeded",
+            "description": "Organization capacity quota exceeded, or the volume backend is not granted to the environment",
             "content": {
               "application/json": {
                 "schema": {
@@ -25698,6 +25768,16 @@
           },
           "409": {
             "description": "An environment with this name already exists in the Harbor's workload namespace (the message names the owning Harbor)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The volume backend is not ready, does not exist, or does not serve the volume's access mode; or a raw storage class is linked to no volume backend under the Enforced catalogue",
             "content": {
               "application/json": {
                 "schema": {
@@ -27321,6 +27401,229 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/harbors/{harbor_id}/storage-budget": {
+      "get": {
+        "tags": [
+          "Volume backends"
+        ],
+        "summary": "The storage budget of one harbor.",
+        "operationId": "get_storage_budget",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The harbor's budget",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HarborBudgetResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The harbor is not one of the organization's, or has no budget",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The budget could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Volume backends"
+        ],
+        "summary": "Set the storage budget of a harbor, replacing any previous one.",
+        "description": "Each cell must be at most the organization's effective limit at the same\nlevel (an absent or unlimited organization level allows any budget);\nbudgets may add up to more than the organization's limit. `-1` is\nunlimited. The budget bounds the harbor in the locked admission of every\ncreate and, through the operator, as a per-class `ResourceQuota` in the\nharbor namespace.",
+        "operationId": "put_storage_budget",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HarborStorageBudget"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The budget as stored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HarborBudgetResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The harbor is not one of the organization's",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The budget is malformed, empty, or above the organization's limit at some level",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The budget could not be written",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Volume backends"
+        ],
+        "summary": "Remove the storage budget of a harbor: it shares the organization's limits\nagain. Volumes already there are untouched.",
+        "operationId": "delete_storage_budget",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The budget was removed"
+          },
+          "404": {
+            "description": "The harbor is not one of the organization's, or has no budget",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The budget could not be removed",
             "content": {
               "application/json": {
                 "schema": {
@@ -30608,6 +30911,16 @@
           },
           "409": {
             "description": "The database already has a backup target; changing it is not supported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The volume's backend does not support volume expansion",
             "content": {
               "application/json": {
                 "schema": {
@@ -36488,6 +36801,16 @@
               }
             }
           },
+          "403": {
+            "description": "The volume backend is not granted to the environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Nextflow environment not found",
             "content": {
@@ -36508,8 +36831,8 @@
               }
             }
           },
-          "500": {
-            "description": "Internal server error",
+          "422": {
+            "description": "The volume backend is not ready, does not exist, or is not ReadWriteMany; or a raw storage class is linked to no volume backend under the Enforced catalogue",
             "content": {
               "application/json": {
                 "schema": {
@@ -36518,8 +36841,8 @@
               }
             }
           },
-          "403": {
-            "description": "Forbidden",
+          "500": {
+            "description": "Internal server error",
             "content": {
               "application/json": {
                 "schema": {
@@ -41621,6 +41944,121 @@
         }
       }
     },
+    "/api/v1/organizations/{organization_id}/storage-budgets": {
+      "get": {
+        "tags": [
+          "Volume backends"
+        ],
+        "summary": "Every storage budget of the organization.",
+        "operationId": "list_storage_budgets",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The organization's harbor budgets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HarborBudgetsResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The budgets could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/storage-limits": {
+      "get": {
+        "tags": [
+          "Volume backends"
+        ],
+        "summary": "The organization's granular storage limits, usage and harbor budgets.",
+        "description": "One cell per backend, per counted product and per (backend, product) pair\nthat has a limit or a volume, plus `max_volume_gb` and `max_volumes`. A\ncell over its limit (a limit lowered below what is in use) is flagged\n`over_limit`: nothing is deleted, the cell just cannot grow.",
+        "operationId": "get_storage_limits",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The storage-limits matrix",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorageLimitMatrix"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The organization has no active subscription",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The limits could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/storage/harbors": {
       "get": {
         "tags": [
@@ -44008,6 +44446,90 @@
           },
           "500": {
             "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{organization_id}/volume-backends": {
+      "get": {
+        "tags": [
+          "Volume backends"
+        ],
+        "summary": "The volume backends the organization may use.",
+        "description": "Backends that are not `Ready` are listed with `ready: false`; a create\nnaming one is refused. Under the `Off` catalogue mode the list is the\nsame and `default` is `null`.",
+        "operationId": "list_volume_backends",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "harbor",
+            "in": "query",
+            "description": "Harbor id. Absent: every backend granted to the organization, each\nwith the harbors its grant restricts it to.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "nullable": true
+            }
+          },
+          {
+            "name": "product",
+            "in": "query",
+            "description": "Keep only the backends whose declared modes serve this product, and\nreport its default. Absent: no mode filter and no default.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/VolumeProduct",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usable volume backends and the default",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumeBackendListing"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The harbor is not one of the organization's",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The volume catalogue could not be read",
             "content": {
               "application/json": {
                 "schema": {
@@ -56812,6 +57334,14 @@
           }
         }
       },
+      "CatalogueMode": {
+        "type": "string",
+        "description": "Whether the catalogue drives placement (ADR-0056 D8). One switch, from the\nHelm value `volumeStorage.catalogue`, read by the operator, the console\nand the cockpit.",
+        "enum": [
+          "Off",
+          "Enforced"
+        ]
+      },
       "CephZoneResponse": {
         "type": "object",
         "required": [
@@ -57379,6 +57909,10 @@
             "type": "integer",
             "format": "int32",
             "minimum": 0,
+            "nullable": true
+          },
+          "effective_volume_backend": {
+            "$ref": "#/components/schemas/EffectiveVolumeBackend",
             "nullable": true
           },
           "enabled": {
@@ -58384,6 +58918,15 @@
             "type": "string",
             "description": "The `PersistentVolumeClaim` backing it (`<app>-<name>`)."
           },
+          "effective_storage_class": {
+            "type": "string",
+            "description": "The class the volume is actually on: the class the operator recorded\nfor it (`status.volumes`), else the cluster default's name when the\nvolume took it, else `storage_class`. `null` when none is known.",
+            "nullable": true
+          },
+          "effective_volume_backend": {
+            "$ref": "#/components/schemas/EffectiveVolumeBackend",
+            "nullable": true
+          },
           "mount_path": {
             "type": "string",
             "description": "Absolute mount path inside the container."
@@ -58412,6 +58955,11 @@
             "format": "int64",
             "description": "Bytes in use on the volume's filesystem. `null` without a recent\nsample — the kubelet only reports a volume while a pod has it mounted.",
             "minimum": 0,
+            "nullable": true
+          },
+          "volume_backend": {
+            "type": "string",
+            "description": "The `VolumeBackend` `effective_storage_class` belongs to, when the\nplatform's volume catalogue links it. `null` when the class is not\nlinked to a backend.",
             "nullable": true
           }
         }
@@ -59498,7 +60046,7 @@
           },
           "home_storage_class": {
             "type": "string",
-            "description": "RWX StorageClass for `/home`. Falls back to the operator default.",
+            "description": "RWX StorageClass for `/home`. Falls back to the operator default.\nUnder the `Enforced` volume catalogue the class must belong to a\nbackend granted to the environment (else 422); prefer `volume_backend`.\nMutually exclusive with `volume_backend`.",
             "nullable": true
           },
           "login_enabled": {
@@ -59546,6 +60094,11 @@
           "version": {
             "type": "string",
             "description": "Slinky image tag shared by all Slurm components. When omitted the\noperator uses its configured default.",
+            "nullable": true
+          },
+          "volume_backend": {
+            "type": "string",
+            "description": "Volume backend (a `VolumeBackend` id, from\n`GET /organizations/{id}/volume-backends?product=ComputeDockHome`) for\n`/home`, which needs `ReadWriteMany`. Absent, the platform resolves\nthe default when the dock is reconciled and nothing is stored. Mutually\nexclusive with `home_storage_class`; `403` when the backend is not\ngranted to the environment, `422` when it is not ready or is not\n`ReadWriteMany`.",
             "nullable": true
           }
         }
@@ -60847,6 +61400,11 @@
           "storage_size_gb": {
             "type": "integer",
             "format": "int32"
+          },
+          "volume_backend": {
+            "type": "string",
+            "description": "Volume backend (a `VolumeBackend` id, from\n`GET /organizations/{id}/volume-backends?product=Kafka`) the brokers'\nvolumes sit on. Absent, the platform resolves the default when the\ncluster is reconciled and nothing is stored in the KafkaHFService spec.\n`403` when the backend is not granted to the environment, `422` when it\nis not ready or cannot serve a `ReadWriteOnce` filesystem volume.",
+            "nullable": true
           }
         }
       },
@@ -60998,6 +61556,11 @@
           "version": {
             "type": "string",
             "description": "PostgreSQL major version, 14 or newer (e.g. \"17\"); PostgreSQL 13 is end of life."
+          },
+          "volume_backend": {
+            "type": "string",
+            "description": "Volume backend (a `VolumeBackend` id, from\n`GET /organizations/{id}/volume-backends?product=ManagedPostgreSQL`)\nto place the database volume on, WAL included. Absent, the platform\nresolves the default (environment, organization, then platform) when\nthe database is reconciled, and nothing is stored in the resource; a\nrestore does not inherit the source's backend. `403` when the backend\nis not granted to the environment, `422` when it is not ready.",
+            "nullable": true
           }
         }
       },
@@ -63671,6 +64234,10 @@
           "description": {
             "type": "string"
           },
+          "effective_volume_backend": {
+            "$ref": "#/components/schemas/EffectiveVolumeBackend",
+            "nullable": true
+          },
           "harbor_id": {
             "type": "string",
             "format": "uuid"
@@ -65222,6 +65789,33 @@
           }
         }
       },
+      "EffectiveVolumeBackend": {
+        "type": "object",
+        "description": "The backend a volume sits on, as a read DTO shows it.",
+        "required": [
+          "id",
+          "display_name",
+          "revoked",
+          "source"
+        ],
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "description": "The backend's display name; its id when the backend no longer exists."
+          },
+          "id": {
+            "type": "string",
+            "description": "The backend id (`VolumeBackend` name)."
+          },
+          "revoked": {
+            "type": "boolean",
+            "description": "Under `Enforced`, the backend is no longer granted to this harbor (or\nno longer exists): the volume keeps working, but no new volume may be\nplaced there."
+          },
+          "source": {
+            "$ref": "#/components/schemas/ResolutionSource"
+          }
+        }
+      },
       "EgressAllowlistResponse": {
         "type": "object",
         "description": "An `EgressAllowlist` CR as returned by the harbor-scoped egress-allowlists API.",
@@ -65349,6 +65943,11 @@
           "slug": {
             "type": "string",
             "description": "K8s-safe slug (lowercase alphanumeric + hyphens). Used as the DataDock\nCRD name and as the `data_dock_ref` in the TrinoCatalog."
+          },
+          "volume_backend": {
+            "type": "string",
+            "description": "Volume backend (a `VolumeBackend` id, from\n`GET /organizations/{id}/volume-backends?product=Trino`) the cluster's\nTrino volume sits on. Absent, the platform resolves the default when\nthe cluster is reconciled and nothing is stored in the DataDock spec.\n`403` when the backend is not granted to the environment, `422` when\nit is not ready or cannot serve a `ReadWriteOnce` filesystem volume.",
+            "nullable": true
           },
           "worker_replicas": {
             "type": "integer",
@@ -66657,6 +67256,9 @@
           },
           "sapience_api_url": {
             "type": "string"
+          },
+          "volume_storage_catalogue": {
+            "$ref": "#/components/schemas/CatalogueMode"
           }
         }
       },
@@ -67849,6 +68451,142 @@
           }
         }
       },
+      "HarborBudgetCell": {
+        "type": "object",
+        "description": "One harbor budget cell, with the organization's limit at the same level.",
+        "required": [
+          "key",
+          "scope",
+          "budget",
+          "effective",
+          "clipped",
+          "usage",
+          "status",
+          "over_limit"
+        ],
+        "properties": {
+          "backend": {
+            "type": "string",
+            "nullable": true
+          },
+          "budget": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The budget, GiB, `-1` = unlimited."
+          },
+          "clipped": {
+            "type": "boolean",
+            "description": "The organization's limit is the tighter one, so it clips the budget\n(an org limit lowered below a budget never rewrites the budget)."
+          },
+          "effective": {
+            "type": "integer",
+            "format": "int64",
+            "description": "`min(budget, organization limit)`: what actually bounds the harbor at\nthis level. `-1` = unlimited."
+          },
+          "key": {
+            "type": "string",
+            "description": "`total_gb`, `by_backend.<backend>` or `by_product.<Product>`."
+          },
+          "organization_limit": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The organization's effective limit at the same level, when it has one\n(`-1` = unlimited). `total_gb` has none: it counts Kafka, which\n`max_storage_gb` does not, so the two are not compared.",
+            "nullable": true
+          },
+          "over_limit": {
+            "type": "boolean"
+          },
+          "product": {
+            "$ref": "#/components/schemas/VolumeProduct",
+            "nullable": true
+          },
+          "scope": {
+            "$ref": "#/components/schemas/StorageLimitScope"
+          },
+          "status": {
+            "$ref": "#/components/schemas/QuotaStatus"
+          },
+          "usage": {
+            "type": "integer",
+            "format": "int64",
+            "description": "GiB the harbor holds at this level."
+          }
+        }
+      },
+      "HarborBudgetResponse": {
+        "type": "object",
+        "description": "A harbor's storage budget.",
+        "required": [
+          "harbor_id",
+          "harbor_slug",
+          "budget",
+          "updated_by",
+          "updated_at"
+        ],
+        "properties": {
+          "budget": {
+            "$ref": "#/components/schemas/HarborStorageBudget"
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "harbor_slug": {
+            "type": "string",
+            "description": "The environment's slug."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_by": {
+            "type": "string",
+            "description": "Who wrote the budget last (`user:<id>` or `serviceaccount:<id>`)."
+          }
+        }
+      },
+      "HarborBudgetView": {
+        "type": "object",
+        "description": "A harbor's budget with its usage.",
+        "required": [
+          "harbor_id",
+          "harbor_slug",
+          "budget",
+          "cells"
+        ],
+        "properties": {
+          "budget": {
+            "$ref": "#/components/schemas/HarborStorageBudget"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HarborBudgetCell"
+            }
+          },
+          "harbor_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "harbor_slug": {
+            "type": "string"
+          }
+        }
+      },
+      "HarborBudgetsResponse": {
+        "type": "object",
+        "required": [
+          "budgets"
+        ],
+        "properties": {
+          "budgets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HarborBudgetResponse"
+            }
+          }
+        }
+      },
       "HarborNetworkIsolationResponse": {
         "type": "object",
         "required": [
@@ -68009,6 +68747,35 @@
             "description": "Storage zone this tenant lives in (`\"default\"` for the primary)."
           }
         }
+      },
+      "HarborStorageBudget": {
+        "type": "object",
+        "description": "An org admin's budget for one harbor (`harbor_storage_budgets.budget`),\ninside the organization's limits. GiB values, `-1` = unlimited, absent =\nthe harbor shares the organization's limits at that level.",
+        "properties": {
+          "by_backend": {
+            "type": "object",
+            "description": "GiB per backend id.",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "by_product": {
+            "type": "object",
+            "description": "GiB per product.",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "total_gb": {
+            "type": "integer",
+            "format": "int64",
+            "description": "GiB across every counted volume of the harbor.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "HealthThresholds": {
         "type": "object",
@@ -70354,6 +71121,10 @@
           "description": {
             "type": "string"
           },
+          "effective_volume_backend": {
+            "$ref": "#/components/schemas/EffectiveVolumeBackend",
+            "nullable": true
+          },
           "external_bootstrap_servers": {
             "type": "string",
             "nullable": true
@@ -71360,6 +72131,10 @@
           },
           "cpu_request": {
             "type": "string",
+            "nullable": true
+          },
+          "effective_volume_backend": {
+            "$ref": "#/components/schemas/EffectiveVolumeBackend",
             "nullable": true
           },
           "enable_superuser_access": {
@@ -72813,6 +73588,10 @@
             "type": "string",
             "description": "Nextflow config text applied to every run; empty = none set."
           },
+          "effective_volume_backend": {
+            "$ref": "#/components/schemas/EffectiveVolumeBackend",
+            "nullable": true
+          },
           "egress": {
             "$ref": "#/components/schemas/NextflowEgressRequest",
             "nullable": true
@@ -73430,6 +74209,11 @@
           "storage_class_name": {
             "type": "string",
             "description": "`ReadWriteMany` StorageClass. Immutable once bound: a PATCH that would\nchange it away from an already-set value is refused with a 400.",
+            "nullable": true
+          },
+          "volume_backend": {
+            "type": "string",
+            "description": "Volume backend (a `VolumeBackend` id, from\n`GET /organizations/{id}/volume-backends?product=NextflowWork`) for the\nwork volume, which needs `ReadWriteMany`. Omitted, the platform\nresolves the default at reconcile time and nothing is stored. Mutually\nexclusive with `storage_class_name`; `403` when the backend is not\ngranted to the environment, `422` when it is not ready or is not\n`ReadWriteMany`. Never returned: reads show the effective backend.",
             "nullable": true
           }
         }
@@ -76212,7 +76996,12 @@
           },
           "storage_class": {
             "type": "string",
-            "description": "StorageClass name. When omitted, the cluster default is used.",
+            "description": "StorageClass name. When omitted, the cluster default is used. Under\nthe `Enforced` volume catalogue the class must belong to a backend\ngranted to the environment (else 422); prefer `volume_backend`.\nMutually exclusive with `volume_backend`.",
+            "nullable": true
+          },
+          "volume_backend": {
+            "type": "string",
+            "description": "Volume backend (a `VolumeBackend` id, from\n`GET /organizations/{id}/volume-backends`) to place the volume on.\nOmitted, the platform resolves the default at reconcile time and\nnothing is stored. Mutually exclusive with `storage_class`; `403` when\nthe backend is not granted to the environment, `422` when it is not\nready or does not serve this volume's access mode.",
             "nullable": true
           }
         }
@@ -78064,6 +78853,9 @@
           },
           "slug": {
             "type": "string"
+          },
+          "storage_limits": {
+            "$ref": "#/components/schemas/StorageLimits"
           }
         }
       },
@@ -78518,6 +79310,18 @@
           "digest",
           "workload",
           "organization"
+        ]
+      },
+      "ResolutionSource": {
+        "type": "string",
+        "description": "The level that answered.",
+        "enum": [
+          "Explicit",
+          "HarborDefault",
+          "OrganizationDefault",
+          "PlatformDefault",
+          "HelmFallback",
+          "ClusterDefault"
         ]
       },
       "ResolveFailureReason": {
@@ -81620,7 +82424,7 @@
           },
           "signal": {
             "type": "string",
-            "description": "`pvc_disk` | `bucket_quota`. `cfs_throttling` never appears here — its\nthreshold is fixed platform-wide (see `AlertSignal::is_overridable`)."
+            "description": "`pvc_disk` | `bucket_quota` | `storage_limit`. `cfs_throttling` never appears here — its\nthreshold is fixed platform-wide (see `AlertSignal::is_overridable`)."
           },
           "warning_is_override": {
             "type": "boolean"
@@ -82062,6 +82866,182 @@
             "$ref": "#/components/schemas/IcebergHealthScan"
           }
         }
+      },
+      "StorageLimitCell": {
+        "type": "object",
+        "description": "One cell of the organization's limits.",
+        "required": [
+          "key",
+          "scope",
+          "unit",
+          "status",
+          "over_limit",
+          "inert"
+        ],
+        "properties": {
+          "backend": {
+            "type": "string",
+            "nullable": true
+          },
+          "effective": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What applies, `-1` = unlimited. Absent: no limit at this cell.",
+            "nullable": true
+          },
+          "inert": {
+            "type": "boolean",
+            "description": "The key names a backend this cluster does not have: the limit is\ninert (a plan is platform-wide, so this is legal, just worth a look)."
+          },
+          "key": {
+            "type": "string",
+            "description": "The key in `storage_limits`, e.g. `by_backend.ceph-block`."
+          },
+          "over_limit": {
+            "type": "boolean",
+            "description": "Usage is above the effective limit (a limit lowered below what is in\nuse). Nothing is deleted; the cell just cannot grow."
+          },
+          "override_limit": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The organization's override, `-1` = unlimited. Absent: none, or the\nview carries no plan provenance.",
+            "nullable": true
+          },
+          "plan": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The plan's value, `-1` = unlimited. Absent: the plan sets none, or the\nview carries no plan provenance.",
+            "nullable": true
+          },
+          "product": {
+            "$ref": "#/components/schemas/VolumeProduct",
+            "nullable": true
+          },
+          "scope": {
+            "$ref": "#/components/schemas/StorageLimitScope"
+          },
+          "status": {
+            "$ref": "#/components/schemas/QuotaStatus"
+          },
+          "unit": {
+            "type": "string",
+            "description": "`GiB` or `volumes`."
+          },
+          "usage": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What is in use at this cell. Absent for `max_volume_gb` (a per-volume\nceiling has no running total).",
+            "nullable": true
+          }
+        }
+      },
+      "StorageLimitMatrix": {
+        "type": "object",
+        "description": "The matrix of one organization.",
+        "required": [
+          "organization_id",
+          "backends",
+          "products",
+          "cells",
+          "unplaced_gib",
+          "harbors"
+        ],
+        "properties": {
+          "backends": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every backend a row is shown for, in order: the cluster's backends,\nthen any other backend a limit or a volume names."
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StorageLimitCell"
+            }
+          },
+          "harbors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HarborBudgetView"
+            },
+            "description": "One entry per budgeted harbor."
+          },
+          "organization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VolumeProduct"
+            },
+            "description": "The products counted in storage limits."
+          },
+          "unplaced_gib": {
+            "type": "integer",
+            "format": "int64",
+            "description": "GiB of volumes whose backend is not resolved yet (a legacy class, or a\nrow the operator has not registered). They count in every level that\nnames no backend."
+          }
+        }
+      },
+      "StorageLimitScope": {
+        "type": "string",
+        "description": "The level a cell sits at.",
+        "enum": [
+          "backend",
+          "product",
+          "backend_product",
+          "max_volume_gb",
+          "max_volumes",
+          "total"
+        ]
+      },
+      "StorageLimits": {
+        "type": "object",
+        "description": "Granular volume limits of an organization: on a plan\n(`quota_profiles.storage_limits`) and, merged per key on top of it, in the\norg's `custom_limits.storage_limits`. GiB values, `-1` = unlimited.\n\nBackend keys are backend ids (DNS-1123 labels). A key naming no backend of\nthis cluster is inert: a plan is platform-wide. Product keys are the D5\nproduct names; only [`VolumeProduct::COUNTED`] products are accepted.",
+        "properties": {
+          "by_backend": {
+            "type": "object",
+            "description": "GiB per backend id, every counted product together.",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "by_backend_product": {
+            "type": "object",
+            "description": "GiB per product on one backend: `{ backend: { product: GiB } }`.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          },
+          "by_product": {
+            "type": "object",
+            "description": "GiB per product, every backend together.",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "max_volume_gb": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Largest single volume, in GiB (no instance/replica multiplier).",
+            "nullable": true
+          },
+          "max_volumes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Number of volumes (each instance, broker or per-replica claim counts).",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "StorageZoneView": {
         "type": "object",
@@ -85606,6 +86586,143 @@
           "installer"
         ]
       },
+      "VolumeAccessMode": {
+        "type": "string",
+        "description": "An access mode a StorageClass's driver serves, Kubernetes spelling on the\nwire.",
+        "enum": [
+          "ReadWriteOnce",
+          "ReadWriteOncePod",
+          "ReadWriteMany",
+          "ReadOnlyMany"
+        ]
+      },
+      "VolumeBackendDefault": {
+        "type": "object",
+        "description": "The backend a volume of the product lands on when the request names none.",
+        "required": [
+          "backend",
+          "level"
+        ],
+        "properties": {
+          "backend": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/VolumeDefaultLevel"
+          }
+        }
+      },
+      "VolumeBackendListing": {
+        "type": "object",
+        "description": "What `GET …/volume-backends` answers.",
+        "required": [
+          "catalogue",
+          "items"
+        ],
+        "properties": {
+          "catalogue": {
+            "$ref": "#/components/schemas/CatalogueMode"
+          },
+          "default": {
+            "$ref": "#/components/schemas/VolumeBackendDefault",
+            "nullable": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VolumeBackendView"
+            },
+            "description": "The backends granted to the organization (in the harbor, when one is\nnamed) that fit the product (any product when none is named), by id."
+          }
+        }
+      },
+      "VolumeBackendView": {
+        "type": "object",
+        "description": "One backend a tenant may pick.",
+        "required": [
+          "id",
+          "display_name",
+          "access_modes",
+          "volume_modes",
+          "ready",
+          "is_default"
+        ],
+        "properties": {
+          "access_modes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VolumeAccessMode"
+            }
+          },
+          "description": {
+            "type": "string",
+            "description": "Written by the platform administrator, shown as is.",
+            "nullable": true
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "harbors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The organization's harbors (slugs) the grant restricts the backend\nto; `null` means every harbor.",
+            "nullable": true
+          },
+          "id": {
+            "type": "string"
+          },
+          "is_default": {
+            "type": "boolean",
+            "description": "The backend is the `default` below."
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "The operator declared the backend `Ready`. A backend that is not is\nlisted, but a create naming it is refused."
+          },
+          "volume_modes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VolumeMode"
+            }
+          }
+        }
+      },
+      "VolumeDefaultLevel": {
+        "type": "string",
+        "description": "The catalogue level a default comes from (ADR-0056 D5 levels 2-4). Levels\n5-6 (Helm fallback, cluster default) are reported as no default: the\nplatform chooses.",
+        "enum": [
+          "Harbor",
+          "Organization",
+          "Platform"
+        ]
+      },
+      "VolumeMode": {
+        "type": "string",
+        "description": "A volume mode a StorageClass's driver serves, Kubernetes spelling on the\nwire.",
+        "enum": [
+          "Filesystem",
+          "Block"
+        ]
+      },
+      "VolumeProduct": {
+        "type": "string",
+        "description": "A product whose volumes the catalogue places. The wire form is the variant\nname (PascalCase, no `rename_all`).",
+        "enum": [
+          "ContainerApp",
+          "ContainerAppShared",
+          "ManagedPostgreSQL",
+          "Kafka",
+          "Trino",
+          "ComputeDockHome",
+          "NextflowWork",
+          "VirtualMachine",
+          "DevWorkstation",
+          "DevWorkstationOci",
+          "CiRunner"
+        ]
+      },
       "VulnerabilityCounts": {
         "type": "object",
         "description": "Per-severity finding counts for one scanned digest. v1 is informational only\n(the blocking quality gate is a v2.x follow-up).",
@@ -86772,6 +87889,10 @@
     {
       "name": "Audit Logs",
       "description": "Audit logs and security decision monitoring"
+    },
+    {
+      "name": "Volume backends",
+      "description": "Volume backends an organization may place volumes on (ADR-0056)"
     }
   ]
 }
