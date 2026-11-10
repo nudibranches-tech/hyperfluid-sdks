@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.0](https://github.com/nudibranches-tech/hyperfluid-sdks/compare/rust/v0.1.0...rust/v0.2.0) (2026-11-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** update the rust SDK to Hyperfluid Console API 0.1.0 ([#15](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/15))
+* **api:** `POST /api/v2/pipelines`: removed `subschema #2, subschema #8, subschema #9, subschema #11` from the request body `oneOf` list
+
+### Features
+
+* **api:** `POST /api/v2/pipelines`: removed `subschema [#2](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/2), subschema [#8](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/8), subschema [#9](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/9), subschema [#11](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/11)` from the request body `oneOf` list ([c4c4c64](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/c4c4c6429422949a6aac6ee6e6d475d87283da92))
+* **api:** add `DELETE /api/dev/workstations/{id}/agent/file` ([c4c4c64](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/c4c4c6429422949a6aac6ee6e6d475d87283da92))
+* **api:** update `DELETE /api/dev/harbors/{harbor_id}/egress-allowlists/{name}`, `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}`, `DELETE /api/dev/harbors/{harbor_id}/skill-registries/{registry_id}/skills/{skill_id}`, `DELETE /api/dev/workstations/{id}`, `DELETE /api/dev/workstations/{id}/agent/sessions/{sid}` and 2133 more ([c4c4c64](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/c4c4c6429422949a6aac6ee6e6d475d87283da92))
+* **api:** update the rust SDK to Hyperfluid Console API 0.1.0 ([#15](https://github.com/nudibranches-tech/hyperfluid-sdks/issues/15)) ([c4c4c64](https://github.com/nudibranches-tech/hyperfluid-sdks/commit/c4c4c6429422949a6aac6ee6e6d475d87283da92))
+
 ## 0.1.0 (2026-10-21)
 
 
